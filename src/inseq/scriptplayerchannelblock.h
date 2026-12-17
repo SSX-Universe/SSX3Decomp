@@ -47,7 +47,7 @@ public:
     void LoadNextScriptKey();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
-    virtual bool Update(float frame, float prevFrame, int& events);
+    virtual bool Update(float currFrameNum, float frameDelta, int& events);
     virtual ~cScriptPlayerChannelBlock();
     virtual void* GetValue();
     virtual void* GetCustom();
@@ -55,7 +55,7 @@ public:
     virtual cScriptPlayerEntity* GetOwner();
     virtual bool IsPlaying();
     int GetNextKeyFrame();
-    tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* key);
+    tBlockEntry* AddActiveKey(tInSeqBlockChannelKey* pKey);
 
     /* 0x08 */ const char* mpData;
     /* 0x0C */ cScriptPlayerEntity* mpOwner;

@@ -24,12 +24,12 @@ void cBEProfileLib::initAllAggression()
 
 INCLUDE_ASM("be/beprofilelib", copy__13cBEProfileLibPC13cBEProfileLib);
 #ifdef SKIP_ASM
-void cBEProfileLib::copy(const cBEProfileLib* source)
+void cBEProfileLib::copy(const cBEProfileLib* pSrcProfileLib)
 {
     for (int i = 0; i < 10; i++) {
         cBEProfileLib* record = &this[i];
         short* map = record->mpBoltsMap;
-        MEM_copy(record, &source[i], sizeof(cBEProfileLib));
+        MEM_copy(record, &pSrcProfileLib[i], sizeof(cBEProfileLib));
         record->mpBoltsMap = map;
         for (int j = 0; j < gTotalNumBolts; j++) {
             map[j] = -1;

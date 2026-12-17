@@ -75,12 +75,12 @@ void cWipeoutMotion::throwItem(const t4Vector& velocity, const t4Vector& angVelo
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", throwRider__14cWipeoutMotionRC8t4VectorT1);
 #ifdef SKIP_ASM
-void cWipeoutMotion::throwRider(const t4Vector& velocity, const t4Vector& angVelocity)
+void cWipeoutMotion::throwRider(const t4Vector& initVel, const t4Vector& initAngVel)
 {
-    RiderAngVelocity = angVelocity;
-    Velocity = velocity;
+    RiderAngVelocity = initAngVel;
+    Velocity = initVel;
     if (WipeoutMotionState == kWMS_Ground) {
-        Velocity -= GroundNormal * (GroundNormal * velocity);
+        Velocity -= GroundNormal * (GroundNormal * initVel);
     } else {
         AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 3333.3335f); // kph2cps(120) in the PSP build
     }
@@ -453,25 +453,25 @@ void cWipeoutMotion::resolveGroundMotion()
 INCLUDE_ASM("ai/motion/wipeoutmotion", intersectGround__14cWipeoutMotionR14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
 // Looks for the ground along the axis, 200 either side of the rider, and takes the patch hit.
-float cWipeoutMotion::intersectGround(tIntersectInfo& info, const t4Vector& axis)
+float cWipeoutMotion::intersectGround(tIntersectInfo& ti, const t4Vector& groundNorm)
 {
     cRider* rider = this;
-    cWorldLine line(rider->Orientation.P - axis * 200.0f, rider->Orientation.P + axis * 200.0f, (30.0f + 200.0f) * 0.5f / 200.0f,
+    cWorldLine line(rider->Orientation.P - groundNorm * 200.0f, rider->Orientation.P + groundNorm * 200.0f, (30.0f + 200.0f) * 0.5f / 200.0f,
                     kIntPrecision_High);
-    float depth = OverlapList->terrainIntersect(line, info, LineHint);
+    float depth = OverlapList->terrainIntersect(line, ti, LineHint);
     if (depth >= 0.0f) {
-        if (info.Patch) {
-            PatchRID = info.Patch->m_RID;
-            PatchUV.x = info.u;
-            PatchUV.y = info.v;
-            SurfaceFlags = info.Patch->m_sSurfaceFlags;
+        if (ti.Patch) {
+            PatchRID = ti.Patch->m_RID;
+            PatchUV.x = ti.u;
+            PatchUV.y = ti.v;
+            SurfaceFlags = ti.Patch->m_sSurfaceFlags;
         } else {
             PatchRID.m_uiRID = 0xFFFFFFFF;
         }
-        if (info.Inst) {
-            cInstanceNode* node = info.Inst->m_pActiveNode;
+        if (ti.Inst) {
+            cInstanceNode* node = ti.Inst->m_pActiveNode;
             if (node) {
-                node->updateIntersectInfo(info);
+                node->updateIntersectInfo(ti);
             }
         }
     }
@@ -481,16 +481,16 @@ float cWipeoutMotion::intersectGround(tIntersectInfo& info, const t4Vector& axis
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", writeToReplayFrame__14cWipeoutMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWipeoutMotion::writeToReplayFrame(cReplayFramePtr* frame)
+void cWipeoutMotion::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cWipeoutMotionState*>(this)), sizeof(cWipeoutMotionState));
+    data->write(reinterpret_cast<const char*>(static_cast<cWipeoutMotionState*>(this)), sizeof(cWipeoutMotionState));
 }
 #endif
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", readFromReplayFrame__14cWipeoutMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWipeoutMotion::readFromReplayFrame(cReplayFramePtr* frame)
+void cWipeoutMotion::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cWipeoutMotionState*>(this)), sizeof(cWipeoutMotionState));
+    data->read(reinterpret_cast<char*>(static_cast<cWipeoutMotionState*>(this)), sizeof(cWipeoutMotionState));
 }
 #endif

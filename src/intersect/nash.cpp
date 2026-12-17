@@ -10,20 +10,20 @@ char D_004A3FC0[] = "Cell";
 INCLUDE_ASM("intersect/nash", remnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3);
 #ifdef SKIP_ASM
 // Takes a node out of the cell at key (this cell is at cellKey), freeing child cells that end up empty.
-void nash::Cell::remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey)
+void nash::Cell::remnode(NodeType type, Node* node, const CellKey& key, const CellKey& mykey)
 {
-    if (key.level == cellKey.level) {
+    if (key.level == mykey.level) {
         nodesinside[type].remove(node);
     } else {
-        int shift = cellKey.level - key.level - 1;
-        int x = (key.x >> shift) - cellKey.x * 2;
-        int y = (key.y >> shift) - cellKey.y * 2;
-        int z = (key.z >> shift) - cellKey.z * 2;
+        int shift = mykey.level - key.level - 1;
+        int x = (key.x >> shift) - mykey.x * 2;
+        int y = (key.y >> shift) - mykey.y * 2;
+        int z = (key.z >> shift) - mykey.z * 2;
         CellKey childKey;
-        childKey.level = cellKey.level - 1;
-        childKey.x = cellKey.x * 2 + x;
-        childKey.y = cellKey.y * 2 + y;
-        childKey.z = cellKey.z * 2 + z;
+        childKey.level = mykey.level - 1;
+        childKey.x = mykey.x * 2 + x;
+        childKey.y = mykey.y * 2 + y;
+        childKey.z = mykey.z * 2 + z;
         Cell*& child = children[x][y][z];
         child->remnode(type, node, key, childKey);
         if (child->empty()) {
@@ -37,26 +37,26 @@ void nash::Cell::remnode(NodeType type, Node* node, const CellKey& key, const Ce
 INCLUDE_ASM("intersect/nash", addnode__Q24nash4CellQ24nash8NodeTypePQ24nash4NodeRCQ24nash7CellKeyT3);
 #ifdef SKIP_ASM
 // Adds a node to the cell at key (this cell is at cellKey), creating the cells on the way down.
-void nash::Cell::addnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey)
+void nash::Cell::addnode(NodeType type, Node* node, const CellKey& key, const CellKey& mykey)
 {
-    CellKey current = cellKey;
-    Cell* cell = this;
-    while (current.level != key.level) {
-        int shift = current.level - key.level - 1;
-        int x = (key.x >> shift) - current.x * 2;
-        int y = (key.y >> shift) - current.y * 2;
-        int z = (key.z >> shift) - current.z * 2;
-        current.level = current.level - 1;
-        current.x = current.x * 2 + x;
-        current.y = current.y * 2 + y;
-        current.z = current.z * 2 + z;
-        Cell*& child = cell->children[x][y][z];
+    CellKey ikey = mykey;
+    Cell* icell = this;
+    while (ikey.level != key.level) {
+        int shift = ikey.level - key.level - 1;
+        int x = (key.x >> shift) - ikey.x * 2;
+        int y = (key.y >> shift) - ikey.y * 2;
+        int z = (key.z >> shift) - ikey.z * 2;
+        ikey.level = ikey.level - 1;
+        ikey.x = ikey.x * 2 + x;
+        ikey.y = ikey.y * 2 + y;
+        ikey.z = ikey.z * 2 + z;
+        Cell*& child = icell->children[x][y][z];
         if (!child) {
             child = new ("Cell", 0x20000000, 0) Cell;
         }
-        cell = child;
+        icell = child;
     }
-    cell->nodesinside[type].add(node);
+    icell->nodesinside[type].add(node);
 }
 #endif
 
@@ -64,54 +64,54 @@ INCLUDE_ASM("intersect/nash", movenode__Q24nash4CellQ24nash8NodeTypePQ24nash4Nod
 #ifdef SKIP_ASM
 // Moves a node from the cell at oldKey to the one at newKey (this cell is at cellKey), freeing child cells that
 // end up empty and creating those that are missing.
-void nash::Cell::movenode(NodeType type, Node* node, const CellKey& oldKey, const CellKey& newKey,
-                          const CellKey& cellKey)
+void nash::Cell::movenode(NodeType type, Node* node, const CellKey& oldkey, const CellKey& newkey,
+                          const CellKey& mykey)
 {
-    if (newKey.level == cellKey.level) {
-        remnode(type, node, oldKey, cellKey);
+    if (newkey.level == mykey.level) {
+        remnode(type, node, oldkey, mykey);
         nodesinside[type].add(node);
-    } else if (oldKey.level == cellKey.level) {
+    } else if (oldkey.level == mykey.level) {
         nodesinside[type].remove(node);
-        addnode(type, node, newKey, cellKey);
+        addnode(type, node, newkey, mykey);
     } else {
-        int oldShift = cellKey.level - oldKey.level - 1;
-        int newShift = cellKey.level - newKey.level - 1;
-        int oldX = (oldKey.x >> oldShift) - cellKey.x * 2;
-        int oldY = (oldKey.y >> oldShift) - cellKey.y * 2;
-        int oldZ = (oldKey.z >> oldShift) - cellKey.z * 2;
-        int newX = (newKey.x >> newShift) - cellKey.x * 2;
-        int newY = (newKey.y >> newShift) - cellKey.y * 2;
-        int newZ = (newKey.z >> newShift) - cellKey.z * 2;
+        int oldShift = mykey.level - oldkey.level - 1;
+        int newShift = mykey.level - newkey.level - 1;
+        int oldX = (oldkey.x >> oldShift) - mykey.x * 2;
+        int oldY = (oldkey.y >> oldShift) - mykey.y * 2;
+        int oldZ = (oldkey.z >> oldShift) - mykey.z * 2;
+        int newX = (newkey.x >> newShift) - mykey.x * 2;
+        int newY = (newkey.y >> newShift) - mykey.y * 2;
+        int newZ = (newkey.z >> newShift) - mykey.z * 2;
         if (oldX == newX && oldY == newY && oldZ == newZ) {
             CellKey childKey;
-            childKey.level = cellKey.level - 1;
-            childKey.x = cellKey.x * 2 + newX;
-            childKey.y = cellKey.y * 2 + newY;
-            childKey.z = cellKey.z * 2 + newZ;
+            childKey.level = mykey.level - 1;
+            childKey.x = mykey.x * 2 + newX;
+            childKey.y = mykey.y * 2 + newY;
+            childKey.z = mykey.z * 2 + newZ;
             Cell*& child = children[newX][newY][newZ];
-            child->movenode(type, node, oldKey, newKey, childKey);
+            child->movenode(type, node, oldkey, newkey, childKey);
         } else {
             CellKey oldChildKey;
-            oldChildKey.level = cellKey.level - 1;
-            oldChildKey.x = cellKey.x * 2 + oldX;
-            oldChildKey.y = cellKey.y * 2 + oldY;
-            oldChildKey.z = cellKey.z * 2 + oldZ;
+            oldChildKey.level = mykey.level - 1;
+            oldChildKey.x = mykey.x * 2 + oldX;
+            oldChildKey.y = mykey.y * 2 + oldY;
+            oldChildKey.z = mykey.z * 2 + oldZ;
             Cell*& oldChild = children[oldX][oldY][oldZ];
-            oldChild->remnode(type, node, oldKey, oldChildKey);
+            oldChild->remnode(type, node, oldkey, oldChildKey);
             if (oldChild->empty()) {
                 delete oldChild;
                 oldChild = 0;
             }
             CellKey newChildKey;
-            newChildKey.level = cellKey.level - 1;
-            newChildKey.x = cellKey.x * 2 + newX;
-            newChildKey.y = cellKey.y * 2 + newY;
-            newChildKey.z = cellKey.z * 2 + newZ;
+            newChildKey.level = mykey.level - 1;
+            newChildKey.x = mykey.x * 2 + newX;
+            newChildKey.y = mykey.y * 2 + newY;
+            newChildKey.z = mykey.z * 2 + newZ;
             Cell*& newChild = children[newX][newY][newZ];
             if (!newChild) {
                 newChild = new ("Cell", 0x20000000, 0) Cell;
             }
-            newChild->addnode(type, node, newKey, newChildKey);
+            newChild->addnode(type, node, newkey, newChildKey);
         }
     }
 }
@@ -184,12 +184,12 @@ void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
 INCLUDE_ASM("intersect/nash", movenode__Q24nash4NashQ24nash8NodeTypePQ24nash4NodeRC9tBoundBoxT3);
 #ifdef SKIP_ASM
 // Moves a node to the cell for its new bounds, going from one octant to another when the key changes sign.
-void nash::Nash::movenode(NodeType type, Node* node, const tBoundBox& newBox, const tBoundBox& oldBox)
+void nash::Nash::movenode(NodeType type, Node* node, const tBoundBox& newbox, const tBoundBox& oldbox)
 {
     CellKey oldKey;
-    findkey(oldKey, oldBox);
+    findkey(oldKey, oldbox);
     CellKey newKey;
-    findkey(newKey, newBox);
+    findkey(newKey, newbox);
     if (!(newKey == oldKey)) {
         int newX = newKey.x < 0;
         int newY = newKey.y < 0;

@@ -128,22 +128,22 @@ int cCameraTriggerList::loadFromFile(const char* fileName)
 INCLUDE_ASM("camera/trigger/cameratriggerlist", loadFromBuffer__18cCameraTriggerListPc);
 #ifdef SKIP_ASM
 // Reads the file's header and triggers. 0 on success, 3 for the wrong file version, otherwise the read error.
-int cCameraTriggerList::loadFromBuffer(char* buffer)
+int cCameraTriggerList::loadFromBuffer(char* readBuffer)
 {
     initHeader();
-    readCookie(&buffer);
+    readCookie(&readBuffer);
     if (Cookie != 7) {
         Cookie = 7;
         return 3;
     }
-    int result = readHeader(&buffer, Cookie);
+    int result = readHeader(&readBuffer, Cookie);
     if (result) {
         return result;
     }
     Triggers = new ("Camera Trigger Array", 0, 0) tCameraTrigger*[NumTriggers];
     for (int i = 0; i < NumTriggers; i++) {
         tCameraTrigger* trigger = new ("Camera Trigger", 0, 0) tCameraTrigger;
-        result = readTrigger(&buffer, trigger, Cookie);
+        result = readTrigger(&readBuffer, trigger, Cookie);
         if (result) {
             delete trigger;
             return result;
@@ -177,38 +177,38 @@ void cCameraTriggerList::initHeader()
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readCookie__18cCameraTriggerListPPc);
 #ifdef SKIP_ASM
-void cCameraTriggerList::readCookie(char** buffer)
+void cCameraTriggerList::readCookie(char** readBuffer)
 {
-    get_uint(buffer, (unsigned int&)Cookie);
+    get_uint(readBuffer, (unsigned int&)Cookie);
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readHeader__18cCameraTriggerListPPci);
 #ifdef SKIP_ASM
-int cCameraTriggerList::readHeader(char** buffer, int version)
+int cCameraTriggerList::readHeader(char** readBuffer, int cookie)
 {
-    get_uint(buffer, (unsigned int&)Time);
-    get_uint(buffer, (unsigned int&)NumTriggers);
-    get_uint(buffer, NextID);
+    get_uint(readBuffer, (unsigned int&)Time);
+    get_uint(readBuffer, (unsigned int&)NumTriggers);
+    get_uint(readBuffer, NextID);
     return 0;
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readTrigger__FPPcRP14tCameraTriggeri);
 #ifdef SKIP_ASM
-int readTrigger(char** buffer, tCameraTrigger*& trigger, int version)
+int readTrigger(char** p, tCameraTrigger*& trigger, int cookie)
 {
-    get_uint(buffer, trigger->TriggerID);
-    get_uint(buffer, trigger->GameMode);
-    int result = readVolume(buffer, trigger->Volume, version);
+    get_uint(p, trigger->TriggerID);
+    get_uint(p, trigger->GameMode);
+    int result = readVolume(p, trigger->Volume, cookie);
     if (result) {
         return result;
     }
-    result = readAction(buffer, trigger->EnterAction, version);
+    result = readAction(p, trigger->EnterAction, cookie);
     if (result) {
         return result;
     }
-    result = readAction(buffer, trigger->ExitAction, version);
+    result = readAction(p, trigger->ExitAction, cookie);
     if (result) {
         return result;
     }
@@ -219,9 +219,9 @@ int readTrigger(char** buffer, tCameraTrigger*& trigger, int version)
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readVolume__FPPcRP9cCTVolumei);
 #ifdef SKIP_ASM
 // Returns 0, or 4 when the volume fails to load.
-int readVolume(char** buffer, cCTVolume*& volume, int version)
+int readVolume(char** p, cCTVolume*& volume, int cookie)
 {
-    if (get_camvolume(buffer, volume)) {
+    if (get_camvolume(p, volume)) {
         return 0;
     }
     return 4;
@@ -231,9 +231,9 @@ int readVolume(char** buffer, cCTVolume*& volume, int version)
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readBoundObj__FPPcRP11cCTBoundObji);
 #ifdef SKIP_ASM
 // Returns 0, or 5 when the bounding object fails to load.
-int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version)
+int readBoundObj(char** p, cCTBoundObj*& boundObj, int cookie)
 {
-    if (get_camboundobj(buffer, boundObj)) {
+    if (get_camboundobj(p, boundObj)) {
         return 0;
     }
     return 5;
@@ -242,16 +242,16 @@ int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version)
 
 INCLUDE_ASM("camera/trigger/cameratriggerlist", readAction__FPPcRP9cCTActioni);
 #ifdef SKIP_ASM
-int readAction(char** buffer, cCTAction*& action, int version)
+int readAction(char** p, cCTAction*& action, int cookie)
 {
-    if (!get_camaction(buffer, action)) {
+    if (!get_camaction(p, action)) {
         return 6;
     }
     if (action->Type == eCTActionBoundedCam) {
-        return readBoundObj(buffer, static_cast<cCTActionBoundedCam*>(action)->BoundObj, version);
+        return readBoundObj(p, static_cast<cCTActionBoundedCam*>(action)->BoundObj, cookie);
     }
     if (action->Type == eCTActionSpline) {
-        get_camspline(buffer, static_cast<cCTActionSpline*>(action)->Spline);
+        get_camspline(p, static_cast<cCTActionSpline*>(action)->Spline);
     }
     return 0;
 }

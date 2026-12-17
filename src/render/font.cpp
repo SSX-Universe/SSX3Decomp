@@ -86,11 +86,11 @@ cFont::~cFont()
 
 INCLUDE_ASM("render/font", loadFont__5cFontPCci);
 #ifdef SKIP_ASM
-void cFont::loadFont(const char* fileName, int memFlags)
+void cFont::loadFont(const char* name, int memtype)
 {
-    sprintf(FontName, "font:%24s", fileName);
-    char* data = FILE_load(fileName, memFlags ^ 0x100);
-    linkFont(data, memFlags);
+    sprintf(FontName, "font:%24s", name);
+    char* data = FILE_load(name, memtype ^ 0x100);
+    linkFont(data, memtype);
     delete[] data;
 }
 #endif
@@ -98,13 +98,13 @@ void cFont::loadFont(const char* fileName, int memFlags)
 INCLUDE_ASM("render/font", linkFont__5cFontPCci);
 #ifdef SKIP_ASM
 // Copies the file's glyph table, then downloads its texture. A non-breaking space takes the space's glyph.
-void cFont::linkFont(const char* data, int memFlags)
+void cFont::linkFont(const char* data, int memtype)
 {
     const tFontFile* file = reinterpret_cast<const tFontFile*>(data);
     const tGlyph* table = reinterpret_cast<const tGlyph*>(data + file->GlyphTableOffset);
     Offset = t2Vector(file->OffsetX, file->OffsetY);
     NumGlyphs = file->NumGlyphs;
-    Glyphs = new ("Glyphs", memFlags, 0) tGlyph[NumGlyphs];
+    Glyphs = new ("Glyphs", memtype, 0) tGlyph[NumGlyphs];
     MaxCharHeight = 0;
     LastLinearCode = FirstCode = table[0].code;
     int space = 0;
@@ -196,10 +196,10 @@ void cFont::downloadTexture(const SHAPE* shape)
 
 INCLUDE_ASM("render/font", vtextf__5cFontffPCcPc);
 #ifdef SKIP_ASM
-void cFont::vtextf(float x, float y, const char* format, char* args)
+void cFont::vtextf(float x, float y, const char* fmt, char* va)
 {
     static char buffer[0x400];
-    vsprintf(buffer, format, args);
+    vsprintf(buffer, fmt, va);
     text(x, y, buffer);
 }
 #endif
@@ -209,23 +209,23 @@ INCLUDE_ASM("render/font", text__5cFontffPCc);
 // Draws str at (x, y), with a drop shadow one layer further back when the font has a shadow offset.
 void cFont::text(float x, float y, const char* str)
 {
-    cGraphicsMan* graphics = GrMan;
-    graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
-    t4Vector position(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
+    cGraphicsMan* grMan = GrMan;
+    grMan->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
+    t4Vector pos(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
 
     if (ShadowOffset.x != 0.0f || ShadowOffset.y != 0.0f) {
-        int layer = graphics->m_pCurrentDrawState->getDrawLayer();
+        int layer = grMan->m_pCurrentDrawState->getDrawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
-        graphics->m_pCurrentDrawState->setDrawLayer(shadowLayer);
-        graphics->DrawString3D(*this, position.x + ShadowOffset.x, position.y + ShadowOffset.y, str, Scale.x,
-            Scale.y, UVScale.x, UVScale.y, ShadowColor, position.z);
-        graphics->m_pCurrentDrawState->setDrawLayer(layer);
+        grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
+        grMan->DrawString3D(*this, pos.x + ShadowOffset.x, pos.y + ShadowOffset.y, str, Scale.x,
+            Scale.y, UVScale.x, UVScale.y, ShadowColor, pos.z);
+        grMan->m_pCurrentDrawState->setDrawLayer(layer);
     }
-    graphics->DrawString3D(*this, position.x, position.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
-        position.z);
+    grMan->DrawString3D(*this, pos.x, pos.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
+        pos.z);
 }
 #endif
 
@@ -233,23 +233,23 @@ INCLUDE_ASM("render/font", text__5cFontffPCUs);
 #ifdef SKIP_ASM
 void cFont::text(float x, float y, const unsigned short* str)
 {
-    cGraphicsMan* graphics = GrMan;
-    graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
-    t4Vector position(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
+    cGraphicsMan* grMan = GrMan;
+    grMan->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
+    t4Vector pos(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
 
     if (ShadowOffset.x != 0.0f || ShadowOffset.y != 0.0f) {
-        int layer = graphics->m_pCurrentDrawState->getDrawLayer();
+        int layer = grMan->m_pCurrentDrawState->getDrawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
-        graphics->m_pCurrentDrawState->setDrawLayer(shadowLayer);
-        graphics->DrawString3D(*this, position.x + ShadowOffset.x, position.y + ShadowOffset.y, str, Scale.x,
-            Scale.y, UVScale.x, UVScale.y, ShadowColor, position.z);
-        graphics->m_pCurrentDrawState->setDrawLayer(layer);
+        grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
+        grMan->DrawString3D(*this, pos.x + ShadowOffset.x, pos.y + ShadowOffset.y, str, Scale.x,
+            Scale.y, UVScale.x, UVScale.y, ShadowColor, pos.z);
+        grMan->m_pCurrentDrawState->setDrawLayer(layer);
     }
-    graphics->DrawString3D(*this, position.x, position.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
-        position.z);
+    grMan->DrawString3D(*this, pos.x, pos.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
+        pos.z);
 }
 #endif
 
@@ -257,7 +257,7 @@ INCLUDE_ASM("render/font", textExtent__C5cFontffPCcP5tRectb);
 #ifdef SKIP_ASM
 // The bounds of str at the given scale, including the shadow offset; returns the width. With shadow set, a
 // character reaches its advance rather than its glyph width.
-float cFont::textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const
+float cFont::textExtent(float sx, float sy, const char* str, tRect* rect, bool addCharAdvanceOnEnd) const
 {
     tRect bounds;
     tRect* box = rect ? rect : &bounds;
@@ -270,14 +270,14 @@ float cFont::textExtent(float scaleX, float scaleY, const char* str, tRect* rect
     for (; *str; str++) {
         const tGlyph* glyph = findChar(static_cast<unsigned char>(*str));
         if (glyph) {
-            float advance = glyph->advance * scaleX;
-            box->X = x + glyph->xoffset * scaleX <? box->X;
-            box->Y = y + glyph->yoffset * scaleY <? box->Y;
-            box->H = y + (glyph->yoffset + glyph->height) * scaleY >? box->H;
+            float advance = glyph->advance * sx;
+            box->X = x + glyph->xoffset * sx <? box->X;
+            box->Y = y + glyph->yoffset * sy <? box->Y;
+            box->H = y + (glyph->yoffset + glyph->height) * sy >? box->H;
             float next;
-            if (!shadow) {
+            if (!addCharAdvanceOnEnd) {
                 next = x + advance;
-                box->W = x + (glyph->xoffset + glyph->width) * scaleX >? box->W;
+                box->W = x + (glyph->xoffset + glyph->width) * sx >? box->W;
             } else {
                 box->W = x + advance >? box->W;
                 next = x + advance;
@@ -307,7 +307,7 @@ INCLUDE_ASM("render/font", textExtent__C5cFontffPCUsP5tRectb);
 #ifdef SKIP_ASM
 // The bounds of str at the given scale, including the shadow offset; returns the width. With shadow set, a
 // character reaches its advance rather than its glyph width.
-float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, tRect* rect, bool shadow) const
+float cFont::textExtent(float sx, float sy, const unsigned short* str, tRect* rect, bool addCharAdvanceOnEnd) const
 {
     tRect bounds;
     tRect* box = rect ? rect : &bounds;
@@ -320,14 +320,14 @@ float cFont::textExtent(float scaleX, float scaleY, const unsigned short* str, t
     for (; *str; str++) {
         const tGlyph* glyph = findChar(*str);
         if (glyph) {
-            float advance = glyph->advance * scaleX;
-            box->X = x + glyph->xoffset * scaleX <? box->X;
-            box->Y = y + glyph->yoffset * scaleY <? box->Y;
-            box->H = y + (glyph->yoffset + glyph->height) * scaleY >? box->H;
+            float advance = glyph->advance * sx;
+            box->X = x + glyph->xoffset * sx <? box->X;
+            box->Y = y + glyph->yoffset * sy <? box->Y;
+            box->H = y + (glyph->yoffset + glyph->height) * sy >? box->H;
             float next;
-            if (!shadow) {
+            if (!addCharAdvanceOnEnd) {
                 next = x + advance;
-                box->W = x + (glyph->xoffset + glyph->width) * scaleX >? box->W;
+                box->W = x + (glyph->xoffset + glyph->width) * sx >? box->W;
             } else {
                 box->W = x + advance >? box->W;
                 next = x + advance;
@@ -357,11 +357,11 @@ INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCcfPci);
 #ifdef SKIP_ASM
 // Copies the part of str that fits in width at scale into dest (max characters, breaking after a whole word) and
 // returns where the rest starts, or 0 when it all fits.
-const char* cFont::textSmartLimit(float scale, const char* str, float width, char* dest, int max) const
+const char* cFont::textSmartLimit(float sx, const char* str, float maxWidth, char* pTextLimited, int textLimitedCharsMax) const
 {
-    width -= EA::Math::fAbs(ShadowOffset.x);
-    if (width < 0.0f)
-        width = 0.0f;
+    maxWidth -= EA::Math::fAbs(ShadowOffset.x);
+    if (maxWidth < 0.0f)
+        maxWidth = 0.0f;
     const char* start = str;
     float extent = 0.0f;
     float trailing = extent;
@@ -371,8 +371,8 @@ const char* cFont::textSmartLimit(float scale, const char* str, float width, cha
     while (*str) {
         int isSpace = *str == 0x20;
         if (isSpace) {
-            if (width <= extent) {
-                dest[lastSpace + 1] = 0;
+            if (maxWidth <= extent) {
+                pTextLimited[lastSpace + 1] = 0;
                 const char* rest = start + lastSpace;
                 do {
                     rest++;
@@ -384,30 +384,30 @@ const char* cFont::textSmartLimit(float scale, const char* str, float width, cha
         }
         const tGlyph* glyph = findChar(static_cast<unsigned char>(*str));
         if (glyph) {
-            float right = (glyph->xoffset + glyph->width) * scale;
+            float right = (glyph->xoffset + glyph->width) * sx;
             extent += trailing + right;
-            trailing = glyph->advance * scale - right;
+            trailing = glyph->advance * sx - right;
         }
-        if (width <= extent && lastSpace == -1) {
-            dest[count] = 0;
+        if (maxWidth <= extent && lastSpace == -1) {
+            pTextLimited[count] = 0;
             return str;
         }
-        dest[count] = *str;
+        pTextLimited[count] = *str;
         count++;
         index++;
         str++;
-        if (count == max - 1)
+        if (count == textLimitedCharsMax - 1)
             break;
     }
-    if (width <= extent) {
-        dest[lastSpace + 1] = 0;
+    if (maxWidth <= extent) {
+        pTextLimited[lastSpace + 1] = 0;
         const char* rest = start + lastSpace;
         do {
             rest++;
         } while (*rest == ' ');
         return rest;
     }
-    dest[count] = 0;
+    pTextLimited[count] = 0;
     return 0;
 }
 #endif
@@ -415,12 +415,12 @@ const char* cFont::textSmartLimit(float scale, const char* str, float width, cha
 INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCUsfPUsi);
 #ifdef SKIP_ASM
 // The unsigned short version of textSmartLimit.
-const unsigned short* cFont::textSmartLimit(float scale, const unsigned short* str, float width, unsigned short* dest,
-                                            int max) const
+const unsigned short* cFont::textSmartLimit(float sx, const unsigned short* str, float maxWidth, unsigned short* pTextLimited,
+                                            int textLimitedCharsMax) const
 {
-    width -= EA::Math::fAbs(ShadowOffset.x);
-    if (width < 0.0f)
-        width = 0.0f;
+    maxWidth -= EA::Math::fAbs(ShadowOffset.x);
+    if (maxWidth < 0.0f)
+        maxWidth = 0.0f;
     const unsigned short* start = str;
     float extent = 0.0f;
     float trailing = extent;
@@ -430,8 +430,8 @@ const unsigned short* cFont::textSmartLimit(float scale, const unsigned short* s
     while (*str) {
         int isSpace = *str == 0x20;
         if (isSpace) {
-            if (width <= extent) {
-                dest[lastSpace + 1] = 0;
+            if (maxWidth <= extent) {
+                pTextLimited[lastSpace + 1] = 0;
                 const unsigned short* rest = start + lastSpace;
                 do {
                     rest++;
@@ -443,30 +443,30 @@ const unsigned short* cFont::textSmartLimit(float scale, const unsigned short* s
         }
         const tGlyph* glyph = findChar(*str);
         if (glyph) {
-            float right = (glyph->xoffset + glyph->width) * scale;
+            float right = (glyph->xoffset + glyph->width) * sx;
             extent += trailing + right;
-            trailing = glyph->advance * scale - right;
+            trailing = glyph->advance * sx - right;
         }
-        if (width <= extent && lastSpace == -1) {
-            dest[count] = 0;
+        if (maxWidth <= extent && lastSpace == -1) {
+            pTextLimited[count] = 0;
             return str;
         }
-        dest[count] = *str;
+        pTextLimited[count] = *str;
         count++;
         index++;
         str++;
-        if (count == max - 1)
+        if (count == textLimitedCharsMax - 1)
             break;
     }
-    if (width <= extent) {
-        dest[lastSpace + 1] = 0;
+    if (maxWidth <= extent) {
+        pTextLimited[lastSpace + 1] = 0;
         const unsigned short* rest = start + lastSpace;
         do {
             rest++;
         } while (*rest == 0x20);
         return rest;
     }
-    dest[count] = 0;
+    pTextLimited[count] = 0;
     return 0;
 }
 #endif
@@ -489,10 +489,10 @@ void cFont::centertext(float x, float y, const unsigned short* str)
 
 INCLUDE_ASM("render/font", vcentertextf__5cFontffPCcPc);
 #ifdef SKIP_ASM
-void cFont::vcentertextf(float x, float y, const char* format, char* args)
+void cFont::vcentertextf(float x, float y, const char* fmt, char* va)
 {
     cBXString buffer;
-    buffer.vprintf(format, args);
+    buffer.vprintf(fmt, va);
     centertext(x, y, buffer);
 }
 #endif
@@ -515,19 +515,19 @@ void cFont::righttext(float x, float y, const unsigned short* str)
 
 INCLUDE_ASM("render/font", vrighttextf__5cFontffPCcPc);
 #ifdef SKIP_ASM
-void cFont::vrighttextf(float x, float y, const char* format, char* args)
+void cFont::vrighttextf(float x, float y, const char* fmt, char* va)
 {
     cBXString buffer;
-    buffer.vprintf(format, args);
+    buffer.vprintf(fmt, va);
     righttext(x, y, buffer);
 }
 #endif
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontc);
 #ifdef SKIP_ASM
-float cFont::charAdvance(char ch) const
+float cFont::charAdvance(char c) const
 {
-    const tGlyph* glyph = findChar(ch);
+    const tGlyph* glyph = findChar(c);
     if (glyph != 0) {
         return glyph->advance;
     }
@@ -537,9 +537,9 @@ float cFont::charAdvance(char ch) const
 
 INCLUDE_ASM("render/font", charAdvance__C5cFontUs);
 #ifdef SKIP_ASM
-float cFont::charAdvance(unsigned short ch) const
+float cFont::charAdvance(unsigned short c) const
 {
-    const tGlyph* glyph = findChar(ch);
+    const tGlyph* glyph = findChar(c);
     if (glyph != 0) {
         return glyph->advance;
     }

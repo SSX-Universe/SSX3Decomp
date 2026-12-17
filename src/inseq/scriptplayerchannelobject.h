@@ -46,7 +46,7 @@ public:
     cScriptPlayerChannelObject();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
-    virtual bool Update(float currFrame, float frameDelta, int& eventBits);
+    virtual bool Update(float currFrameNum, float frameDelta, int& events);
     virtual ~cScriptPlayerChannelObject(); // slot 10, as in the event and block channels
     virtual void* GetValue();
     virtual void* GetCustom();
@@ -56,7 +56,7 @@ public:
 
     int GetNextKeyFrame();
     // Puts a key's object in its track's entry and adds the entry to the active list.
-    tObjectEntry* AddActiveKey(tInSeqObjectChannelKey* key);
+    tObjectEntry* AddActiveKey(tInSeqObjectChannelKey* pKey);
     void LoadNextScriptKey();
 
     /* 0x08 */ const char* mpData;

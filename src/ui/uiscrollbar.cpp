@@ -20,9 +20,9 @@ cUIScrollBar::~cUIScrollBar()
 
 INCLUDE_ASM("ui/uiscrollbar", setUIData__12cUIScrollBarP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIScrollBar::setUIData(tUIBaseObject* data)
+void cUIScrollBar::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
 }
 #endif
 
@@ -47,9 +47,9 @@ INCLUDE_ASM("ui/uiscrollbar", setValues__12cUIScrollBariii);
 #ifdef SKIP_ASM
 // Plays the up or down highlight when the value moves, then sizes and places the knob over the background and
 // shows or hides the parts (mUnknown88 says what to hide when everything fits).
-void cUIScrollBar::setValues(int offset, int numVisible, int num)
+void cUIScrollBar::setValues(int pos, int page, int range)
 {
-    if (strlen(mszUpHighlight) != 0 && offset < mValue) {
+    if (strlen(mszUpHighlight) != 0 && pos < mValue) {
         cUIScreen* screen = getScreen();
         if (screen != 0) {
             int frame = screen->getFrameByLabel(GetHashValue32(mszUpHighlight));
@@ -58,7 +58,7 @@ void cUIScrollBar::setValues(int offset, int numVisible, int num)
             }
         }
     }
-    if (strlen(mszDownHighlight) != 0 && mValue < offset) {
+    if (strlen(mszDownHighlight) != 0 && mValue < pos) {
         cUIScreen* screen = getScreen();
         if (screen != 0) {
             int frame = screen->getFrameByLabel(GetHashValue32(mszDownHighlight));
@@ -67,9 +67,9 @@ void cUIScrollBar::setValues(int offset, int numVisible, int num)
             }
         }
     }
-    mNumValues = num;
-    mValue = offset;
-    mPage = numVisible;
+    mNumValues = range;
+    mValue = pos;
+    mPage = page;
     if (mpObjBackground == 0 || mpObjKnob == 0) {
         return;
     }
@@ -152,18 +152,18 @@ void cUIScrollBar::setValues(int offset, int numVisible, int num)
 INCLUDE_ASM("ui/uiscrollbar", setScrollVisibile__12cUIScrollBarb);
 #ifdef SKIP_ASM
 // The arrows and the hide-on-empty object are optional; the knob and background aren't.
-void cUIScrollBar::setScrollVisibile(bool visible)
+void cUIScrollBar::setScrollVisibile(bool bVisible)
 {
     if (mpUpArrow != 0) {
-        mpUpArrow->setVisible(visible);
+        mpUpArrow->setVisible(bVisible);
     }
     if (mpDownArrow != 0) {
-        mpDownArrow->setVisible(visible);
+        mpDownArrow->setVisible(bVisible);
     }
     if (mpHideOnEmpty != 0) {
-        mpHideOnEmpty->setVisible(visible);
+        mpHideOnEmpty->setVisible(bVisible);
     }
-    mpObjKnob->setVisible(visible);
-    mpObjBackground->setVisible(visible);
+    mpObjKnob->setVisible(bVisible);
+    mpObjBackground->setVisible(bVisible);
 }
 #endif

@@ -244,8 +244,8 @@ struct tMakeParticleData : public tAddParticleData {
 // A moving node that emits particles.
 class cParticleNode : public cMoveNode {
 public:
-    cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data, cInstanceNode* oldNode);
-    cParticleNode(const int id, cBxReplayFrame* data);
+    cParticleNode(const int bucket, tInstanceRecord* pInst, tMakeParticleData* pdata, cInstanceNode* pOldNode);
+    cParticleNode(const int bucket, cBxReplayFrame* data);
     virtual ~cParticleNode();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -257,7 +257,7 @@ struct tResourceID;
 
 class cMultiParticle {
 public:
-    cMultiParticle(tParticleData* data, int maxInst);
+    cMultiParticle(tParticleData* pdata, int maxInst);
     cMultiParticle(cBxReplayFrame* data);
     void setupMultiParticle();
     ~cMultiParticle();
@@ -265,8 +265,8 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     void update();
     void render();
-    void remInst(tResourceID resourceID);
-    void addInst(tResourceID resourceID);
+    void remInst(tResourceID instId);
+    void addInst(tResourceID instId);
 
     /* 0x00 */ int MaxInst;
     /* 0x04 */ int NumInst;
@@ -285,12 +285,12 @@ public:
     void reset();
     void update();
     void render();
-    void remInst(int index, tResourceID resourceID);
+    void remInst(int id, tResourceID instId);
     void unloadSection(unsigned int sectionId);
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
-    void addParticle(int index, tParticleData* data, int maxInst);
-    void addInst(int index, tResourceID resourceID);
+    void addParticle(int id, tParticleData* pdata, int numInst);
+    void addInst(int id, tResourceID instId);
 
     /* 0x0 */ cMultiParticle* Particles[4];
 

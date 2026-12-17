@@ -15,7 +15,7 @@ public:
     float getLength() const { return mLength; }
     bool isVisible() const; // PSP name
     // The point, direction and change of direction at distance along the spline (PSP name and signature).
-    void getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir) const;
+    void getPos(float dist, t4Vector& pos, t4Vector& dir, t4Vector& dDir) const;
     float getDistance() const { return mDistance; }
     cSplineSegment* getNextSegment() const { return mpNext; }
     cSplineSegment* getPrevSegment() const { return mpPrevious; }
@@ -81,9 +81,9 @@ public:
     float calcLength();
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
-    void draw(const tARGB& colour);
+    void draw(const tARGB& col);
     // The point, direction and change of direction at distance along the spline (PSP name).
-    void getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir);
+    void getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& dDir);
 
     // The saved state (cSplineState in the PSP build).
     /* 0x00 */ tResourceID SplineId;

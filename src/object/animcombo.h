@@ -67,22 +67,22 @@ struct tMakeAnimComboData {
 // A node blending two object animations. Only what decompiled code uses is declared.
 class cAnimComboNode : public cAnimComboNodeState, public cAnimObjectNode {
 public:
-    cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAnimComboData* data);
+    cAnimComboNode(int bucket, tInstanceRecord* pInstance, const tMakeAnimComboData* adata);
     virtual void* getNodeState();
 // An animated object node that combines two animations. Only what decompiled code uses is declared.
-    cAnimComboNode(const int id, cBxReplayFrame* data);
+    cAnimComboNode(const int bucket, cBxReplayFrame* data);
     virtual ~cAnimComboNode();
     virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int getAnimDir() const;
     virtual bool updateNode();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     virtual void cacheFrame();
     // Copies every animated mesh's frame matrix into ComboXform.
     void setComboXform();
 
     /* 0x84 */ t4Matrix* ComboXform; // PSP 0x80; one per mesh
-    void updateIntersectInfo(tIntersectInfo& info);
+    void updateIntersectInfo(tIntersectInfo& intInfo);
 };
 
 // Inline bodies (their out-of-line copies are in inline/animcombo_361D88).

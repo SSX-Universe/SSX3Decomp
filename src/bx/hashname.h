@@ -5,7 +5,7 @@
 
 // 32-bit string hash (PJW/ELF-style), used for script, process and resource names.
 struct tHashName32 {
-    unsigned int getHashValue(const char* name);
+    unsigned int getHashValue(const char* pString);
 
     /* 0x0 */ unsigned int Value;
 };
@@ -31,8 +31,8 @@ struct tHashName128 {
     /* 0x0 */ tHashValue128 Value;
 };
 
-unsigned int GetHashValue32(const char* name);
-unsigned long GetHashValue64(const char* name);
+unsigned int GetHashValue32(const char* pString);
+unsigned long GetHashValue64(const char* pString);
 tHashValue128 GetHashValue128(const char* name);
 
 #endif /* BX_HASHNAME_H */

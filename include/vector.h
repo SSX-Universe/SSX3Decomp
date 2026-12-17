@@ -12,13 +12,13 @@ struct t2vect {
 // (tHUDPictureDB, built by the front end's static initialiser func_002127E8).
 struct t2Vector : t2vect {
     t2Vector() {}
-    t2Vector(float x_, float y_)
+    t2Vector(float ix, float iy)
     {
-        x = x_;
-        y = y_;
+        x = ix;
+        y = iy;
     }
-    inline t2Vector(const struct t3Vector& v); // the x and y of v (t2Vector(const t3vect&) in the PSP build)
-    inline t2Vector(const struct t4Vector& v); // the x and y components (PSP signature); defined after t4Vector
+    inline t2Vector(const struct t3Vector& a); // the x and y of v (t2Vector(const t3vect&) in the PSP build)
+    inline t2Vector(const struct t4Vector& a); // the x and y components (PSP signature); defined after t4Vector
     inline float operator~() const;           // length (t2vect::operator~); defined in eamath.h
     inline t2Vector operator!() const;        // unit vector (t2vect::operator!); defined in eamath.h
 
@@ -41,32 +41,32 @@ struct t2Vector : t2vect {
 inline t2Vector operator*(float scale, const t2Vector& v) { return t2Vector(v.x * scale, v.y * scale); }
 
 // Evaluates a four-point piecewise linear graph at x, clamped to its end values (PSP name).
-inline float cfmGraphEval(const t2Vector* points, float x)
+inline float cfmGraphEval(const t2Vector* graph, float x)
 {
-    if (x > points[1].x) {
-        if (x > points[2].x) {
-            if (x > points[3].x) {
-                return points[3].y;
+    if (x > graph[1].x) {
+        if (x > graph[2].x) {
+            if (x > graph[3].x) {
+                return graph[3].y;
             }
-            float x0 = points[2].x;
-            float y0 = points[2].y;
-            float x1 = points[3].x;
-            float y1 = points[3].y;
+            float x0 = graph[2].x;
+            float y0 = graph[2].y;
+            float x1 = graph[3].x;
+            float y1 = graph[3].y;
             return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
         }
-        float x0 = points[1].x;
-        float y0 = points[1].y;
-        float x1 = points[2].x;
-        float y1 = points[2].y;
+        float x0 = graph[1].x;
+        float y0 = graph[1].y;
+        float x1 = graph[2].x;
+        float y1 = graph[2].y;
         return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
     }
-    if (x < points[0].x) {
-        return points[0].y;
+    if (x < graph[0].x) {
+        return graph[0].y;
     }
-    float x0 = points[0].x;
-    float y0 = points[0].y;
-    float x1 = points[1].x;
-    float y1 = points[1].y;
+    float x0 = graph[0].x;
+    float y0 = graph[0].y;
+    float x1 = graph[1].x;
+    float y1 = graph[1].y;
     return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
 }
 
@@ -83,11 +83,11 @@ struct t3vect {
 
 struct t3Vector : t3vect {
     t3Vector() {}
-    t3Vector(float x_, float y_, float z_)
+    t3Vector(float ix, float iy, float iz)
     {
-        x = x_;
-        y = y_;
-        z = z_;
+        x = ix;
+        y = iy;
+        z = iz;
     }
     t3Vector operator+(const t3Vector& v) const { return t3Vector(x + v.x, y + v.y, z + v.z); }
     t3Vector operator-(const t3Vector& v) const { return t3Vector(x - v.x, y - v.y, z - v.z); }
@@ -117,9 +117,9 @@ struct t3Vector : t3vect {
     float operator~() const; // length (t3vect::operator~ in the PSP build)
     t3Vector operator!() const; // unit vector, or the vector itself when its length is 0 (t3vect::operator!)
     // The x, y and z of a four-component vector (t3Vector(const t4vect&) in the PSP build); defined after t4Vector.
-    explicit inline t3Vector(const struct t4Vector& v);
+    explicit inline t3Vector(const struct t4Vector& a);
     // Takes x, y and z from a four-component vector (operator=(const t3vect&) in the PSP build).
-    inline t3Vector& operator=(const t4Vector& v);
+    inline t3Vector& operator=(const t4Vector& a);
 
     static const t3Vector Zero; // (0, 0, 0); t3vect::Zero in the PSP build
     static const t3Vector XAxis; // (1, 0, 0)
@@ -127,10 +127,10 @@ struct t3Vector : t3vect {
     static const t3Vector ZAxis; // (0, 0, 1)
 };
 
-inline t2Vector::t2Vector(const t3Vector& v)
+inline t2Vector::t2Vector(const t3Vector& a)
 {
-    x = v.x;
-    y = v.y;
+    x = a.x;
+    y = a.y;
 }
 
 // A 128-bit EE quadword (lq/sq, MMI registers): t4Vector::clear and t4Matrix::transpose.
@@ -204,10 +204,10 @@ struct __attribute__((aligned(16))) t4Vector : t4vect {
     inline t4Vector projectedOnto(const t4Vector& onto) const; // PSP name; defined after the dot product
 };
 
-inline t2Vector::t2Vector(const t4Vector& v)
+inline t2Vector::t2Vector(const t4Vector& a)
 {
-    x = v.x;
-    y = v.y;
+    x = a.x;
+    y = a.y;
 }
 
 // A quaternion (PSP name). setAxisAngle is defined in animation/animmodel.h.
@@ -220,18 +220,18 @@ struct tquat : public t4Vector {
     void setAxisAngle(const t4Vector& axis, float angle);
     inline void setrotation(const t4Vector& axis, float angle); // PSP name; defined in eamath.h
     inline void rotate(const t4Vector& axis, float angle); // PSP name; defined in animation/animmodel.h
-    tquat operator*(const t4Vector& q) const;
-    inline tquat deriv(const t4Vector& angVel) const; // PSP name; the rate of change under angVel (VU0, below)
-    t4Vector xform(const t4Vector& v) const;
-    inline t4Vector invxform(const t4Vector& v) const; // PSP name; the inverse rotation (VU0, below)
+    tquat operator*(const t4Vector& b) const;
+    inline tquat deriv(const t4Vector& w) const; // PSP name; the rate of change under angVel (VU0, below)
+    t4Vector xform(const t4Vector& ip) const;
+    inline t4Vector invxform(const t4Vector& ip) const; // PSP name; the inverse rotation (VU0, below)
     inline tquat invert() const; // PSP name; the inverse rotation (defined after tQuaternion)
     inline void getAngleAxis(float& angle, t4Vector& axis) const; // PSP name; defined after operator/
     void rotateto(const t4Vector& from, const t4Vector& to);    // PSP names; defined in bx/math3d.cpp
-    void prerotateto(const t4Vector& from, const t4Vector& to);
+    void prerotateto(const t4Vector& r, const t4Vector& t);
     tquat slerp(float t, const tquat& other) const;
     inline void prerotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
     inline void normalize(); // PSP name; scales to unit length in place (VU0, below)
-    inline void matrix(t4Matrix& m) const; // PSP name; the rotation as a matrix (VU0, below)
+    inline void matrix(t4Matrix& mat) const; // PSP name; the rotation as a matrix (VU0, below)
     // The rotated x axis (PSP tquat::getXAxis).
     t4Vector getXAxis() const
     {
@@ -252,20 +252,20 @@ struct tquat : public t4Vector {
 // A quaternion with its own constructors (PSP name; derives from tquat there too).
 struct tQuaternion : public tquat {
     tQuaternion() {}
-    tQuaternion(const tquat& q) { *static_cast<tquat*>(this) = q; } // PSP signature
-    tQuaternion(float w_, const t3Vector& v) // PSP signature and order
+    tQuaternion(const tquat& a) { *static_cast<tquat*>(this) = a; } // PSP signature
+    tQuaternion(float is, const t3Vector& v) // PSP signature and order
     {
-        w = w_;
+        w = is;
         x = v.x;
         y = v.y;
         z = v.z;
     }
-    tQuaternion(float w_, float x_, float y_, float z_) // PSP signature: w first
+    tQuaternion(float is, float ix, float iy, float iz) // PSP signature: w first
     {
-        w = w_;
-        x = x_;
-        y = y_;
-        z = z_;
+        w = is;
+        x = ix;
+        y = iy;
+        z = iz;
     }
 };
 
@@ -282,7 +282,7 @@ inline tquat tquat::invert() const
 }
 
 // The quaternion product, in VU0 macro code.
-inline tquat tquat::operator*(const t4Vector& q) const
+inline tquat tquat::operator*(const t4Vector& b) const
 {
     tquat result;
     asm("lqc2 $vf4, %1
@@ -309,7 +309,7 @@ inline tquat tquat::operator*(const t4Vector& q) const
 "
                  "sqc2 $vf8, %0"
                  : "=m"(result)
-                 : "m"(*this), "m"(q)
+                 : "m"(*this), "m"(b)
         : "memory");
     return result;
 }
@@ -317,7 +317,7 @@ inline tquat tquat::operator*(const t4Vector& q) const
 // The rate of change of the rotation under the angular velocity angVel (tquat::deriv in the PSP build), in VU0 macro
 // code: 0.5 * angVel * q, with angVel taken as a pure quaternion. vf1.x holds the 0.5, passed as its bits
 // (0x3F000000) so that it is built in an integer register, as retail does.
-inline tquat tquat::deriv(const t4Vector& angVel) const
+inline tquat tquat::deriv(const t4Vector& w) const
 {
     tquat result;
     asm("qmtc2.ni %3, $vf1\n"
@@ -336,13 +336,13 @@ inline tquat tquat::deriv(const t4Vector& angVel) const
         "vmaddx.xyz $vf8, $vf6, $vf1x\n"
         "sqc2 $vf8, %0"
         : "=m"(result)
-        : "m"(*this), "m"(angVel), "r"(0x3F000000)
+        : "m"(*this), "m"(w), "r"(0x3F000000)
         : "memory");
     return result;
 }
 
 // Rotates a vector by the quaternion, in VU0 macro code (tquat::xform in the PSP build).
-inline t4Vector tquat::xform(const t4Vector& v) const
+inline t4Vector tquat::xform(const t4Vector& ip) const
 {
     t4Vector result;
     asm("lqc2 $vf4, %1\n"
@@ -359,14 +359,14 @@ inline t4Vector tquat::xform(const t4Vector& v) const
                  "vmaddw.xyz $vf8, $vf7, $vf0w\n"
                  "sqc2 $vf8, %0"
                  : "=m"(result)
-                 : "m"(*this), "m"(v)
+                 : "m"(*this), "m"(ip)
                  : "memory");
     return result;
 }
 
 // Rotates a vector by the inverse of the quaternion, in VU0 macro code (tquat::invxform in the PSP build): xform with
 // the two w terms subtracted.
-inline t4Vector tquat::invxform(const t4Vector& v) const
+inline t4Vector tquat::invxform(const t4Vector& ip) const
 {
     t4Vector result;
     asm("lqc2 $vf4, %1\n"
@@ -383,23 +383,23 @@ inline t4Vector tquat::invxform(const t4Vector& v) const
         "vmaddw.xyz $vf8, $vf7, $vf0w\n"
         "sqc2 $vf8, %0"
         : "=m"(result)
-        : "m"(*this), "m"(v)
+        : "m"(*this), "m"(ip)
         : "memory");
     return result;
 }
 
-inline t3Vector::t3Vector(const t4Vector& v)
+inline t3Vector::t3Vector(const t4Vector& a)
 {
-    x = v.x;
-    y = v.y;
-    z = v.z;
+    x = a.x;
+    y = a.y;
+    z = a.z;
 }
 
-inline t3Vector& t3Vector::operator=(const t4Vector& v)
+inline t3Vector& t3Vector::operator=(const t4Vector& a)
 {
-    x = v.x;
-    y = v.y;
-    z = v.z;
+    x = a.x;
+    y = a.y;
+    z = a.z;
     return *this;
 }
 
@@ -454,7 +454,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
 }
 
 // The same scale with the factor first (operator*(float, const t4vect&) in the PSP build).
-inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
+inline t4Vector operator*(float a, const t4Vector& b) { return b * a; }
 
 // The negated vector (t4vect::operator-() const in the PSP build): retail scales by -1 on VU0.
 inline t4Vector operator-(const t4Vector& a) { return a * -1.0f; }
@@ -704,53 +704,53 @@ struct tBoundBox {
     }
     // The box between two corners (PSP signature).
     tBoundBox(const t4Vector& min, const t4Vector& max) : MinPoint(min), MaxPoint(max) {}
-    tBoundBox(const t4Vector& point)
+    tBoundBox(const t4Vector& degeneratePoint)
     {
-        MinPoint = point;
-        MaxPoint = point;
+        MinPoint = degeneratePoint;
+        MaxPoint = degeneratePoint;
     }
     t4Vector getCenter() { return (MinPoint + MaxPoint) * 0.5f; } // PSP name
     // True when the box between min and max overlaps this one, touching included (PSP name and spelling).
-    bool isOverlaping(const t3Vector& min, const t3Vector& max) const
+    bool isOverlaping(const t3Vector& imin, const t3Vector& imax) const
     {
-        return MinPoint.x <= max.x && MaxPoint.x >= min.x && MinPoint.y <= max.y && MaxPoint.y >= min.y
-            && MinPoint.z <= max.z && MaxPoint.z >= min.z;
+        return MinPoint.x <= imax.x && MaxPoint.x >= imin.x && MinPoint.y <= imax.y && MaxPoint.y >= imin.y
+            && MinPoint.z <= imax.z && MaxPoint.z >= imin.z;
     }
     // True when the boxes overlap, touching included (PSP name and spelling).
-    bool isOverlaping(const tBoundBox& other) const
+    bool isOverlaping(const tBoundBox& b) const
     {
-        return MinPoint.x <= other.MaxPoint.x && MaxPoint.x >= other.MinPoint.x && MinPoint.y <= other.MaxPoint.y
-            && MaxPoint.y >= other.MinPoint.y && MinPoint.z <= other.MaxPoint.z && MaxPoint.z >= other.MinPoint.z;
+        return MinPoint.x <= b.MaxPoint.x && MaxPoint.x >= b.MinPoint.x && MinPoint.y <= b.MaxPoint.y
+            && MaxPoint.y >= b.MinPoint.y && MinPoint.z <= b.MaxPoint.z && MaxPoint.z >= b.MinPoint.z;
     }
     // Grows the box by amount on every side.
     // Grows the box to take in the point (PSP tBoundBox::add(const t4vect&)).
-    void add(const t4Vector& point)
+    void add(const t4Vector& p)
     {
-        if (point.x < MinPoint.x) {
-            MinPoint.x = point.x;
+        if (p.x < MinPoint.x) {
+            MinPoint.x = p.x;
         }
-        if (point.y < MinPoint.y) {
-            MinPoint.y = point.y;
+        if (p.y < MinPoint.y) {
+            MinPoint.y = p.y;
         }
-        if (point.z < MinPoint.z) {
-            MinPoint.z = point.z;
+        if (p.z < MinPoint.z) {
+            MinPoint.z = p.z;
         }
-        if (point.x > MaxPoint.x) {
-            MaxPoint.x = point.x;
+        if (p.x > MaxPoint.x) {
+            MaxPoint.x = p.x;
         }
-        if (point.y > MaxPoint.y) {
-            MaxPoint.y = point.y;
+        if (p.y > MaxPoint.y) {
+            MaxPoint.y = p.y;
         }
-        if (point.z > MaxPoint.z) {
-            MaxPoint.z = point.z;
+        if (p.z > MaxPoint.z) {
+            MaxPoint.z = p.z;
         }
     }
-    void expand(float amount)
+    void expand(float d)
     {
         t4Vector delta;
-        delta.x = amount;
-        delta.y = amount;
-        delta.z = amount;
+        delta.x = d;
+        delta.y = d;
+        delta.z = d;
         delta.w = 0.0f;
         MinPoint -= delta;
         MaxPoint += delta;
@@ -765,17 +765,17 @@ struct t3Matrix {
     static const t3Matrix Identity; // PSP name (t3mat::Identity)
     t3Matrix() {}
     // The nine elements column by column, matching t4Matrix's constructor.
-    t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
+    t3Matrix(float c00, float c01, float c02, float c10, float c11, float c12, float c20, float c21, float c22)
     {
-        Matrix.M[0][0] = m00;
-        Matrix.M[1][0] = m10;
-        Matrix.M[2][0] = m20;
-        Matrix.M[0][1] = m01;
-        Matrix.M[1][1] = m11;
-        Matrix.M[2][1] = m21;
-        Matrix.M[0][2] = m02;
-        Matrix.M[1][2] = m12;
-        Matrix.M[2][2] = m22;
+        Matrix.M[0][0] = c00;
+        Matrix.M[1][0] = c01;
+        Matrix.M[2][0] = c02;
+        Matrix.M[0][1] = c10;
+        Matrix.M[1][1] = c11;
+        Matrix.M[2][1] = c12;
+        Matrix.M[0][2] = c20;
+        Matrix.M[1][2] = c21;
+        Matrix.M[2][2] = c22;
     }
     // A copy of Identity (PSP name).
     void setIdentity() { *this = Identity; }
@@ -1343,25 +1343,25 @@ inline void t4Matrix::transposeInverse()
 
 // local * parent (local in parent space), with the translation of local scaled first (a global helper in the PSP
 // build).
-inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, const t4Vector& scale)
+inline t4Matrix animscalemult(const t4Matrix& r, const t4Matrix& l, const t4Vector& s)
 {
     t4Matrix scaled;
-    scaled.Rows.XAxis = local.getXAxis();
-    scaled.Rows.YAxis = local.getYAxis();
-    scaled.Rows.ZAxis = local.getZAxis();
+    scaled.Rows.XAxis = l.getXAxis();
+    scaled.Rows.YAxis = l.getYAxis();
+    scaled.Rows.ZAxis = l.getZAxis();
     t4Vector scaledOffset;
-    t4Vector offset = local.getOffset();
-    scaledOffset.x = offset.x * scale.x;
-    scaledOffset.y = offset.y * scale.y;
-    scaledOffset.z = offset.z * scale.z;
-    scaledOffset.w = offset.w * scale.w;
+    t4Vector offset = l.getOffset();
+    scaledOffset.x = offset.x * s.x;
+    scaledOffset.y = offset.y * s.y;
+    scaledOffset.z = offset.z * s.z;
+    scaledOffset.w = offset.w * s.w;
     scaled.setOffset(scaledOffset);
-    return scaled * parent;
+    return scaled * r;
 }
 
 // The rotation as a matrix: three rows from the quaternion (which must be unit length), then (0, 0, 0, 1)
 // (VU0; tquat::matrix(t4mat&) const in the PSP build). The same block as tPose::matrix without the position.
-inline void tquat::matrix(t4Matrix& m) const
+inline void tquat::matrix(t4Matrix& mat) const
 {
     asm(".set push\n"
         ".set noreorder\n"
@@ -1399,14 +1399,14 @@ inline void tquat::matrix(t4Matrix& m) const
         "sqc2 $vf12, 0x20(%1)\n"
         ".set pop"
         :
-        : "m"(*this), "r"(&m)
+        : "m"(*this), "r"(&mat)
         : "memory");
 }
 
 // A bone's pose: position, then rotation (a quaternion, not declared yet). Size 0x20.
 // Four floats read as a vector or a quaternion (PSP names; cAnimModel::compile reads its bones' rest pose so).
-inline const t4Vector& as4Vector(const float* f) { return *reinterpret_cast<const t4Vector*>(f); }
-inline const tQuaternion& asQuaternion(const float* f) { return *reinterpret_cast<const tQuaternion*>(f); }
+inline const t4Vector& as4Vector(const float* a) { return *reinterpret_cast<const t4Vector*>(a); }
+inline const tQuaternion& asQuaternion(const float* a) { return *reinterpret_cast<const tQuaternion*>(a); }
 
 struct tPose {
     /* 0x00 */ t4Vector P;
@@ -1431,31 +1431,31 @@ struct tPose {
         P = t4Vector::Origin;
     }
     // v turned by Q and, for a point (w not 0), moved by P (PSP tPose::xform).
-    t4Vector xform(const t4Vector& v) const
+    t4Vector xform(const t4Vector& p) const
     {
-        if (v.w == 0.0f) {
-            return static_cast<const tquat&>(Q).xform(v);
+        if (p.w == 0.0f) {
+            return static_cast<const tquat&>(Q).xform(p);
         }
-        return static_cast<const tquat&>(Q).xform(v - t4Vector::Origin) + P;
+        return static_cast<const tquat&>(Q).xform(p - t4Vector::Origin) + P;
     }
     // Moves P by v turned by Q (PSP tPose::translate).
     void translate(const t4Vector& v) { P += static_cast<const tquat&>(Q).xform(v); }
-    inline void rotate(const t4Vector& axis, float angle); // defined in animation/animmodel.h
+    inline void rotate(const t4Vector& r, float a); // defined in animation/animmodel.h
     // The inverse pose (PSP tPose::invert): the inverse rotation, and the position turned back by it and negated.
     tPose invert() const
     {
-        tPose result;
-        result.Q = static_cast<const tquat&>(Q).invert();
-        result.P = -static_cast<const tquat&>(result.Q).xform(P - t4Vector::Origin) + t4Vector::Origin;
-        return result;
+        tPose inv;
+        inv.Q = static_cast<const tquat&>(Q).invert();
+        inv.P = -static_cast<const tquat&>(inv.Q).xform(P - t4Vector::Origin) + t4Vector::Origin;
+        return inv;
     }
     // PSP tPose::operator==: the rotation, then the position.
-    bool operator==(const tPose& other) const { return Q == other.Q && P == other.P; }
+    bool operator==(const tPose& b) const { return Q == b.Q && P == b.P; }
 
     // The pose as a matrix: the rotation rows from Q (which must be unit length), then P as the offset row
     // (VU0; tPose::matrix(t4Matrix&) const in the PSP build). noreorder inside the block: retail never lets the
     // assembler move the last sqc2 into a following delay slot.
-    void matrix(t4Matrix& m) const
+    void matrix(t4Matrix& mat) const
     {
         asm(".set push\n"
             ".set noreorder\n"
@@ -1494,7 +1494,7 @@ struct tPose {
             "sqc2 $vf12, 0x20(%2)\n"
             ".set pop"
             :
-            : "m"(P), "m"(Q), "r"(&m)
+            : "m"(P), "m"(Q), "r"(&mat)
             : "memory");
     }
 };
@@ -1502,10 +1502,10 @@ struct tPose {
 // b's pose placed in a's frame (operator*(const tPose&, const tPose&) in the PSP build).
 inline tPose operator*(const tPose& a, const tPose& b)
 {
-    tPose result;
-    result.Q = static_cast<const tquat&>(a.Q) * b.Q;
-    result.P = static_cast<const tquat&>(a.Q).xform(b.P - t4Vector::Origin) + a.P;
-    return result;
+    tPose r;
+    r.Q = static_cast<const tquat&>(a.Q) * b.Q;
+    r.P = static_cast<const tquat&>(a.Q).xform(b.P - t4Vector::Origin) + a.P;
+    return r;
 }
 
 #endif /* VECTOR_H */

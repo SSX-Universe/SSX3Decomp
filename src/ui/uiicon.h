@@ -30,7 +30,7 @@ public:
     cUIIcon() : cUIThing(0, 0) {}
     virtual ~cUIIcon() {}
     virtual char getType() { return 0x11; }
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setUIData(tUIBaseObject* pUIBase);
     virtual void render2D(float x, float y);
 
     // Inline in the PSP build too.
@@ -40,12 +40,12 @@ public:
         mpTextureElem = 0;
     }
 
-    void setTextureByHashValue(int hashValue);
+    void setTextureByHashValue(int hashVal);
     void setTileUV(float u, float v) { mTileUV = t2Vector(u, v); } // PSP name
-    void setElement(const cTextureElement* element)
+    void setElement(const cTextureElement* pElement)
     {
         mTextureID = -1;
-        mpTextureElem = element;
+        mpTextureElem = pElement;
     }
 
     void setTexture(int textureID)
@@ -63,7 +63,7 @@ public:
     const cTextureElement* getElement() const { return mpTextureElem; }
     int getTexture() const { return mTextureID; }
     t2Vector getTileUV() { return mTileUV; }            // PSP and July 17 name
-    void setTileUV(t2Vector uv) { mTileUV = uv; }      // PSP and July 17 name
+    void setTileUV(t2Vector tileUV) { mTileUV = tileUV; }      // PSP and July 17 name
 
     /* 0x74 */ tAttrIcon mAttrIcon;
     /* 0x78 */ int mTextureID;

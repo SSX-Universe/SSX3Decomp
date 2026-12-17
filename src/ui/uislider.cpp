@@ -23,9 +23,9 @@ cUISlider::~cUISlider()
 
 INCLUDE_ASM("ui/uislider", setUIData__9cUISliderP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUISlider::setUIData(tUIBaseObject* data)
+void cUISlider::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
     mNumValues = 10;
     mBackWidth = 100;
 }
@@ -36,14 +36,14 @@ INCLUDE_ASM("ui/uislider", onInput__9cUISliderPC8cUIInput);
 extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 // Moves the slider, playing the screen's animation for that direction (keyframer events 8 and 9).
-bool cUISlider::onInput(const cUIInput* input)
+bool cUISlider::onInput(const cUIInput* pInput)
 {
     cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;
     }
-    if (input->isLeft()) {
+    if (pInput->isLeft()) {
         if (mValue > 0) {
             unsigned short frame = getKeyframerEvent(8);
             if (frame != 0xFFFF) {
@@ -54,7 +54,7 @@ bool cUISlider::onInput(const cUIInput* input)
             sound->playSound(1);
         }
         return true;
-    } else if (input->isRight()) {
+    } else if (pInput->isRight()) {
         if (mValue + 1 < mNumValues) {
             unsigned short frame = getKeyframerEvent(9);
             if (frame != 0xFFFF) {

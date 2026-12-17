@@ -130,14 +130,14 @@ INCLUDE_RODATA("main/gamemode", D_0047C0B8);
 INCLUDE_ASM("main/gamemode", initGameMode__12cGameModeMani);
 #ifdef SKIP_ASM
 // Game path 2 has its own handlers.
-void cGameModeMan::initGameMode(int gameEvent)
+void cGameModeMan::initGameMode(int iBEGameEvent)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     aHandler[iCurrModeHandler]->purge();
-    iCurrentGameEvent = gameEvent;
+    iCurrentGameEvent = iBEGameEvent;
     iCurrentGamePath = newRace->getGamePath();
     if (iCurrentGamePath == 2) {
-        switch (gameEvent) {
+        switch (iBEGameEvent) {
         case 0:
             iCurrModeHandler = 8;
             break;
@@ -161,7 +161,7 @@ void cGameModeMan::initGameMode(int gameEvent)
             break;
         }
     } else {
-        switch (gameEvent) {
+        switch (iBEGameEvent) {
         case 1:
         case 2:
         case 3:
@@ -237,9 +237,9 @@ INCLUDE_ASM("main/gamemode", raceFinish__12cGameModeManiPC11tRiderStats);
 // Passes the finish to the mode's handler; outside replays (and only at locations up to 16), records the rider's
 // stats and score, gives the conquest award when the player first conquers the mountain, and ranks the rider
 // once the results are locked.
-void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
+void cGameModeMan::raceFinish(int iRider, const tRiderStats* pRiderStats)
 {
-    aHandler[iCurrModeHandler]->raceFinish(aiIndex);
+    aHandler[iCurrModeHandler]->raceFinish(iRider);
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID
         >= kLOCATION_HUB_A) {
         return;
@@ -250,9 +250,9 @@ void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
         return;
     }
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    unsigned int finalScore = uiFinalScores[aiIndex];
-    score->processEventRiderStats(aiIndex, stats, finalScore);
-    if (aiIndex == 0) {
+    unsigned int finalScore = uiFinalScores[iRider];
+    score->processEventRiderStats(iRider, pRiderStats, finalScore);
+    if (iRider == 0) {
         int profile = cBELibrary::getProfileIndex(0);
         int character = cBELibrary::getCharacterID(0);
         cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
@@ -262,32 +262,32 @@ void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
         }
     }
     if (bAreResultsLocked) {
-        score->processRiderRanking(aiIndex, cGameModeMan::iRanking[aiIndex], finalScore);
+        score->processRiderRanking(iRider, cGameModeMan::iRanking[iRider], finalScore);
     }
 }
 #endif
 
 INCLUDE_ASM("main/gamemode", riderCheckpointHit__12cGameModeManii);
 #ifdef SKIP_ASM
-bool cGameModeMan::riderCheckpointHit(int aiIndex, int checkpoint)
+bool cGameModeMan::riderCheckpointHit(int iRider, int iSecsAdded)
 {
-    return aHandler[iCurrModeHandler]->riderCheckpointHit(aiIndex, checkpoint);
+    return aHandler[iCurrModeHandler]->riderCheckpointHit(iRider, iSecsAdded);
 }
 #endif
 
 INCLUDE_ASM("main/gamemode", riderGateHit__12cGameModeManii);
 #ifdef SKIP_ASM
-void cGameModeMan::riderGateHit(int aiIndex, int gate)
+void cGameModeMan::riderGateHit(int iRider, int iGateID)
 {
-    aHandler[iCurrModeHandler]->riderGateHit(aiIndex, gate);
+    aHandler[iCurrModeHandler]->riderGateHit(iRider, iGateID);
 }
 #endif
 
 INCLUDE_ASM("main/gamemode", getHeatScore__12cGameModeManii);
 #ifdef SKIP_ASM
-int cGameModeMan::getHeatScore(int aiIndex, int heat)
+int cGameModeMan::getHeatScore(int iRider, int iHeat)
 {
-    return aHandler[iCurrModeHandler]->getHeatScore(aiIndex, heat);
+    return aHandler[iCurrModeHandler]->getHeatScore(iRider, iHeat);
 }
 #endif
 
@@ -356,27 +356,27 @@ void cGameModeMan::readFromReplayFrame(cReplayFramePtr* frame)
 
 INCLUDE_ASM("main/gamemode", sortScores__12cGameModeMani);
 #ifdef SKIP_ASM
-void cGameModeMan::sortScores(int count)
+void cGameModeMan::sortScores(int NumberOfRiders)
 {
     for (int i = 0; i < 10; i++) {
         cGameModeMan::iRanking[i] = i;
         cGameModeMan::iCharRank[i] = i;
     }
-    qsort(cGameModeMan::iCharRank, count, sizeof(int), cmpScores);
-    qsort(cGameModeMan::iRanking, count, sizeof(int), cmpRanks);
+    qsort(cGameModeMan::iCharRank, NumberOfRiders, sizeof(int), cmpScores);
+    qsort(cGameModeMan::iRanking, NumberOfRiders, sizeof(int), cmpRanks);
 }
 #endif
 
 INCLUDE_ASM("main/gamemode", sortTimes__12cGameModeMani);
 #ifdef SKIP_ASM
-void cGameModeMan::sortTimes(int count)
+void cGameModeMan::sortTimes(int NumberOfRiders)
 {
     for (int i = 0; i < 10; i++) {
         cGameModeMan::iRanking[i] = i;
         cGameModeMan::iCharRank[i] = i;
     }
-    qsort(cGameModeMan::iCharRank, count, sizeof(int), cmpTimes);
-    qsort(cGameModeMan::iRanking, count, sizeof(int), cmpRanks);
+    qsort(cGameModeMan::iCharRank, NumberOfRiders, sizeof(int), cmpTimes);
+    qsort(cGameModeMan::iRanking, NumberOfRiders, sizeof(int), cmpRanks);
 }
 #endif
 

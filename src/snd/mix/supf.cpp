@@ -23,10 +23,10 @@ int SFILTER_unpackfgetframe(void* pstate)
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Converts framestoup frames of the sample to floats, zero-filling past its end; -1 once it has ended.
-int SFILTER_unpackf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     unsigned int startframe = pups->curframe;
     unsigned int end = pups->totalframes;
     if (startframe >= end) {
@@ -50,9 +50,9 @@ int SFILTER_unpackf(void* pstate, int framestoup, void* psrcp, void* pdstv, int 
 
 INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfinit__FPvP16UNPACKINITPARAMS);
 #ifdef SKIP_ASM
-void SFILTER_unpackfinit(void* pstate, UNPACKINITPARAMS* pupip)
+void SFILTER_unpackfinit(void* pupsin, UNPACKINITPARAMS* pupip)
 {
-    UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;
+    UNPACKFSTATE* pups = (UNPACKFSTATE*)pupsin;
     pups->sfn.filterfn = SFILTER_unpackf;
     pups->psample = (char*)pupip->psample;
     pups->curframe = 0;

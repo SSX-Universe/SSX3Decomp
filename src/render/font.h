@@ -43,38 +43,38 @@ public:
     cFont(const char* fileName, int memFlags);
     ~cFont();
     void purge();
-    void loadFont(const char* fileName, int memFlags);
-    void linkFont(const char* data, int memFlags);
+    void loadFont(const char* name, int memtype);
+    void linkFont(const char* data, int memtype);
     void downloadTexture(const SHAPE* shape);
     void text(float x, float y, const char* str);
     void text(float x, float y, const unsigned short* str);
-    void vtextf(float x, float y, const char* format, char* args);
+    void vtextf(float x, float y, const char* fmt, char* va);
     void textf(float x, float y, const char* format, ...);
     // Unnamed: the same body as textf(x, y, format, ...), emitted a second time (inline/font_1DC990).
     void func_001DC990(float x, float y, const char* format, ...);
-    void textf(float x, float y, float scaleX, float scaleY, const char* format, ...);
+    void textf(float x, float y, float sx, float sy, const char* fmt, ...);
     void centertext(float x, float y, const char* str);
     void centertext(float x, float y, const unsigned short* str);
     // Copy the part of str that fits in width at scale into dest (max characters, breaking after a whole word) and
     // return where the rest starts, or 0 when it all fits. Parameter order from the PSP map:
     // textSmartLimit(float, const char*, float, char*, int) const.
-    const char* textSmartLimit(float scale, const char* str, float width, char* dest, int max) const;
-    const unsigned short* textSmartLimit(float scale, const unsigned short* str, float width, unsigned short* dest,
-                                         int max) const;
+    const char* textSmartLimit(float sx, const char* str, float maxWidth, char* pTextLimited, int textLimitedCharsMax) const;
+    const unsigned short* textSmartLimit(float sx, const unsigned short* str, float maxWidth, unsigned short* pTextLimited,
+                                         int textLimitedCharsMax) const;
     // At the current x scale (a PSP inline).
-    const char* textSmartLimit(const char* str, float width, char* dest, int max) const
+    const char* textSmartLimit(const char* str, float maxWidth, char* pTextLimited, int textLimitedCharsMax) const
     {
-        return textSmartLimit(Scale.x, str, width, dest, max);
+        return textSmartLimit(Scale.x, str, maxWidth, pTextLimited, textLimitedCharsMax);
     }
-    void vcentertextf(float x, float y, const char* format, char* args);
-    void centertextf(float x, float y, const char* format, ...);
+    void vcentertextf(float x, float y, const char* fmt, char* va);
+    void centertextf(float x, float y, const char* fmt, ...);
     void righttext(float x, float y, const char* str);
     void righttext(float x, float y, const unsigned short* str);
-    void vrighttextf(float x, float y, const char* format, char* args);
-    void righttextf(float x, float y, const char* format, ...);
+    void vrighttextf(float x, float y, const char* fmt, char* va);
+    void righttextf(float x, float y, const char* fmt, ...);
     // Width of str drawn at the given scale; fills rect with its bounds if rect isn't null.
-    float textExtent(float scaleX, float scaleY, const char* str, tRect* rect, bool shadow) const;
-    float textExtent(float scaleX, float scaleY, const unsigned short* str, tRect* rect, bool shadow) const;
+    float textExtent(float sx, float sy, const char* str, tRect* rect, bool addCharAdvanceOnEnd) const;
+    float textExtent(float sx, float sy, const unsigned short* str, tRect* rect, bool addCharAdvanceOnEnd) const;
     float textExtent(const char* str, tRect* rect, bool shadow) const
     {
         return textExtent(Scale.x, Scale.y, str, rect, shadow);
@@ -87,26 +87,26 @@ public:
     void clearShadowOffset() { setShadowOffset(t2Vector(0.0f, 0.0f)); }
     int getTextureID() const { return TextureID; }
     float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
-    float charAdvance(char ch) const;
-    float charAdvance(unsigned short ch) const;
+    float charAdvance(char c) const;
+    float charAdvance(unsigned short c) const;
     // Codes up to LastLinearCode index Glyphs directly; the rest are sorted and binary searched.
-    const tGlyph* findChar(int code) const
+    const tGlyph* findChar(int c) const
     {
-        if (code < FirstCode) {
+        if (c < FirstCode) {
             return 0;
         }
-        if (code <= LastLinearCode) {
-            return Glyphs + code - FirstCode;
+        if (c <= LastLinearCode) {
+            return Glyphs + c - FirstCode;
         }
         int low = LastLinearCode - FirstCode;
         int high = NumGlyphs;
         do {
             int mid = (low + high) >> 1;
             const tGlyph* glyph = &Glyphs[mid];
-            if (code == glyph->code) {
+            if (c == glyph->code) {
                 return glyph;
             }
-            if (code < glyph->code) {
+            if (c < glyph->code) {
                 high = mid;
             } else {
                 low = mid + 1;
@@ -154,13 +154,13 @@ public:
 #include <stdarg.h>
 
 // textf at a scale relative to the font's base scale.
-inline void cFont::textf(float x, float y, float scaleX, float scaleY, const char* format, ...)
+inline void cFont::textf(float x, float y, float sx, float sy, const char* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    Scale.x = BaseScale.x * scaleX;
-    Scale.y = BaseScale.y * scaleY;
-    vtextf(x, y, format, args);
+    va_start(args, fmt);
+    Scale.x = BaseScale.x * sx;
+    Scale.y = BaseScale.y * sy;
+    vtextf(x, y, fmt, args);
     Scale = BaseScale;
 }
 
@@ -171,18 +171,18 @@ inline void cFont::func_001DC990(float x, float y, const char* format, ...)
     vtextf(x, y, format, args);
 }
 
-inline void cFont::centertextf(float x, float y, const char* format, ...)
+inline void cFont::centertextf(float x, float y, const char* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    vcentertextf(x, y, format, args);
+    va_start(args, fmt);
+    vcentertextf(x, y, fmt, args);
 }
 
-inline void cFont::righttextf(float x, float y, const char* format, ...)
+inline void cFont::righttextf(float x, float y, const char* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    vrighttextf(x, y, format, args);
+    va_start(args, fmt);
+    vrighttextf(x, y, fmt, args);
 }
 #endif
 

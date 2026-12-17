@@ -124,11 +124,11 @@ void cBEOptionInterface::defaultCtrl()
 INCLUDE_ASM("be/beintoption", getDefaultQuickKeyMessageHashValue__18cBEOptionInterfacei);
 #ifdef SKIP_ASM
 // Returns the hash of the text key of a quick message's default text ("kT_206QuickMessage<n>").
-unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int message)
+unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int iEntryNum)
 {
     char key[24];
 
-    sprintf(key, "kT_206QuickMessage%d", message);
+    sprintf(key, "kT_206QuickMessage%d", iEntryNum);
     return GetHashValue32(key);
 }
 #endif
@@ -136,9 +136,9 @@ unsigned int cBEOptionInterface::getDefaultQuickKeyMessageHashValue(int message)
 INCLUDE_ASM("be/beintoption", getQuickKeyMessage__18cBEOptionInterfacei);
 #ifdef SKIP_ASM
 // The quick chat text for a message slot, or 0 when it is empty.
-char* cBEOptionInterface::getQuickKeyMessage(int message)
+char* cBEOptionInterface::getQuickKeyMessage(int iEntryNum)
 {
-    char* text = mOption.QuickKeyMessage[message];
+    char* text = mOption.QuickKeyMessage[iEntryNum];
     return strlen(text) != 0 ? text : 0;
 }
 #endif

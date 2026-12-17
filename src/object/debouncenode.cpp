@@ -6,17 +6,17 @@
 
 INCLUDE_ASM("object/debouncenode", __13cDebounceNodeiP15tInstanceRecordPC17tMakeDebounceDataP13cInstanceNode);
 #ifdef SKIP_ASM
-cDebounceNode::cDebounceNode(const int id, tInstanceRecord* instance, const tMakeDebounceData* data,
-                             cInstanceNode* oldNode)
-    : cMoveNode(id, ATYPE_DEBOUNCE, instance)
+cDebounceNode::cDebounceNode(const int bucket, tInstanceRecord* pInst, const tMakeDebounceData* ddata,
+                             cInstanceNode* pOldNode)
+    : cMoveNode(bucket, ATYPE_DEBOUNCE, pInst)
 {
-    Life = static_cast<int>(data->Time * cAppMan::getAppMan()->getTimerHz());
-    Type = data->Type;
-    transferFromOld(oldNode);
+    Life = static_cast<int>(ddata->Time * cAppMan::getAppMan()->getTimerHz());
+    Type = ddata->Type;
+    transferFromOld(pOldNode);
     // The instance's low four flag bits, by what the debounced instance should still do.
-    if (data->Visible == 0) {
+    if (ddata->Visible == 0) {
         Instance->m_iFlags &= ~0xFu;
-    } else if (data->Visible == 1) {
+    } else if (ddata->Visible == 1) {
         Instance->m_iFlags |= 1;
         Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
     } else if ((Instance->m_iFlags & 3) == 3) {
@@ -27,7 +27,7 @@ cDebounceNode::cDebounceNode(const int id, tInstanceRecord* instance, const tMak
 
 INCLUDE_ASM("object/debouncenode", __13cDebounceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cDebounceNode::cDebounceNode(const int id, cBxReplayFrame* data) : cMoveNode(id, data)
+cDebounceNode::cDebounceNode(const int bucket, cBxReplayFrame* data) : cMoveNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(&Life), 4);
     data->read(reinterpret_cast<char*>(&Type), 4);
@@ -67,18 +67,18 @@ void cDebounceNode::loseFocus()
 
 INCLUDE_ASM("object/debouncenode", signal__13cDebounceNodeif);
 #ifdef SKIP_ASM
-void cDebounceNode::signal(int signal, float value)
+void cDebounceNode::signal(int signal, float arg)
 {
-    cMoveNode::signal(signal, value);
+    cMoveNode::signal(signal, arg);
 }
 #endif
 
 INCLUDE_ASM("object/debouncenode", expire__13cDebounceNodeb);
 #ifdef SKIP_ASM
 // Unless the expire script takes over: type 0 leaves a dead node behind, type 3 a restore node.
-void cDebounceNode::expire(const bool runScript)
+void cDebounceNode::expire(const bool runscript)
 {
-    if (runScript && runExpireScript()) {
+    if (runscript && runExpireScript()) {
         return;
     }
     if (Life < 0) {

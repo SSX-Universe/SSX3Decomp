@@ -117,15 +117,15 @@ char D_004A26F0[] = "%s: %d";
 
 INCLUDE_ASM("fe/ovstatemap", getMapLocationInfo__Fiii);
 #ifdef SKIP_ASM
-tMapLocation getMapLocationInfo(int peak, int index, int event)
+tMapLocation getMapLocationInfo(int peak, int index, int mode)
 {
-    if (event == kMAPEVENT_RACE) {
+    if (mode == kMAPEVENT_RACE) {
         return kPeakRaceLocations[peak][index];
     }
-    if (event == kMAPEVENT_FREESTYLE) {
+    if (mode == kMAPEVENT_FREESTYLE) {
         return kPeakFreestyleLocations[peak][index];
     }
-    if (event == kMAPEVENT_FREERIDE) {
+    if (mode == kMAPEVENT_FREERIDE) {
         return kPeakFreerideLocations[peak][index];
     }
     return kPeakRaceLocations[0][0];
@@ -146,9 +146,9 @@ void cUITemplate_MAP::init()
 INCLUDE_ASM("fe/ovstatemap", onCreateScreen__15cUITemplate_MAPP9cUIScreenP8cUIState);
 #ifdef SKIP_ASM
 // The map state is only reset outside the front-end peak-event map, or when the map starts on the peaks.
-void cUITemplate_MAP::onCreateScreen(cUIScreen* screen, cUIState* state)
+void cUITemplate_MAP::onCreateScreen(cUIScreen* screen, cUIState* pState)
 {
-    mpState = state;
+    mpState = pState;
     mpScreen = screen;
     if (mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT || mMapStyle == kMAPSTYLE_TRANSPORT || mMapStyle == kMAPSTYLE_EOE_TRANSPORT) {
         cOVStateManager::addPDATemplate();
@@ -214,11 +214,11 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__15cUITemplate_MAPP8cUIThing);
 #ifdef SKIP_ASM
 // The peak list runs from the last peak to the first: for a peak event it starts on the first peak (entry 2),
 // otherwise on the current location's peak.
-void cUITemplate_MAP::onWidgetCreate(cUIThing* widget)
+void cUITemplate_MAP::onWidgetCreate(cUIThing* pWidget)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (widget->getHashName() == GetHashValue32("SP_PeakList")) {
-        cUIMenu* menu = static_cast<cUIMenu*>(widget);
+    if (pWidget->getHashName() == GetHashValue32("SP_PeakList")) {
+        cUIMenu* menu = static_cast<cUIMenu*>(pWidget);
         if (isSelectPeakEvent()) {
             menu->setSelectedByIndex(2);
         } else {
@@ -230,9 +230,9 @@ void cUITemplate_MAP::onWidgetCreate(cUIThing* widget)
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__15cUITemplate_MAPb);
 #ifdef SKIP_ASM
-bool cUITemplate_MAP::onGainTransition(bool gained)
+bool cUITemplate_MAP::onGainTransition(bool bFirstTime)
 {
-    if (gained) {
+    if (bFirstTime) {
         setupMenuFocus(mMapState);
         setupMenus();
         setupLocationInfo();
@@ -268,56 +268,56 @@ INCLUDE_ASM("fe/ovstatemap", isMapEventCompleted__15cUITemplate_MAPG12tMapLocati
 #ifdef SKIP_ASM
 // Game events 4 and 5 count as completed once the peak's event (6-8 or 9-11) is unlocked; the others need a
 // medal.
-bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
+bool cUITemplate_MAP::isMapEventCompleted(tMapLocation currentLoc, eBEPeakID peakID)
 {
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     int character = cBELibrary::getCharacterID(0);
-    if (location.location == 0x17) {
+    if (currentLoc.location == 0x17) {
         return false;
     }
-    if (location.gameEvent == 4) {
+    if (currentLoc.gameEvent == 4) {
         int gameEvent = 6;
-        if (peak == 1) {
+        if (peakID == 1) {
             gameEvent = 7;
         }
-        if (peak == 2) {
+        if (peakID == 2) {
             gameEvent = 8;
         }
         return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
                                        static_cast<eBEGameEvent>(gameEvent));
     }
-    if (location.gameEvent == 5) {
+    if (currentLoc.gameEvent == 5) {
         int gameEvent = 9;
-        if (peak == 1) {
+        if (peakID == 1) {
             gameEvent = 10;
         }
-        if (peak == 2) {
+        if (peakID == 2) {
             gameEvent = 11;
         }
         return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
                                        static_cast<eBEGameEvent>(gameEvent));
     }
-    return rewards->getTrackMedal(0, character, location.gameEvent, location.location) != kMEDAL_NONE;
+    return rewards->getTrackMedal(0, character, currentLoc.gameEvent, currentLoc.location) != kMEDAL_NONE;
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", isMapEventLocked__15cUITemplate_MAP12eBEGameEvent9eBEPeakID);
 #ifdef SKIP_ASM
-bool cUITemplate_MAP::isMapEventLocked(eBEGameEvent event, eBEPeakID peak)
+bool cUITemplate_MAP::isMapEventLocked(eBEGameEvent gameEvent, eBEPeakID peakID)
 {
     cBENewPlayerInterface* player =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     // nothing is locked on the selection maps
     if (isSelectPeakEvent())
         return false;
-    if (event == kGAMEEVENT_RIVALTIME)
-        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, true);
-    if (event == kGAMEEVENT_RIVALPOINTS)
-        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peak, false);
-    if (event >= kGAMEEVENT_TIME_PEAK1 && event <= kGAMEEVENT_POINTS_PEAK3)
-        return player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), event);
+    if (gameEvent == kGAMEEVENT_RIVALTIME)
+        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peakID, true);
+    if (gameEvent == kGAMEEVENT_RIVALPOINTS)
+        return player->isRivalEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), peakID, false);
+    if (gameEvent >= kGAMEEVENT_TIME_PEAK1 && gameEvent <= kGAMEEVENT_POINTS_PEAK3)
+        return player->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), gameEvent);
     return false;
 }
 #endif
@@ -609,7 +609,7 @@ static inline bool isFreerideMode(int mode)
 // 0xE is the cGFUserSelectState; game mode 4 and event 12 are the free ride the map returns to (raw PS2 values).
 // cBENewRaceInterface::setNextLocationID and cBERules::reset are written out: retail inlines them here although
 // both also have out-of-line copies.
-int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
+int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBENewPlayerInterface* newPlayer =
@@ -620,31 +620,31 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
     if (engineSound) {
         sound = engineSound;
     }
-    if (!widget) {
+    if (!pWidget) {
         return 0;
     }
 
-    switch (event) {
+    switch (Event) {
     case 5:
         switch (mMapState) {
         case kMAPSTATE_SELECTPEAK:
             if (!mTransportPopupActive) {
-                if (widget->getMiscData() < 3 && mbPeakUnlocked[widget->getMiscData()]) {
+                if (pWidget->getMiscData() < 3 && mbPeakUnlocked[pWidget->getMiscData()]) {
                     sound->playSound(6);
                     // The second and third peaks open with a transport to their first track.
                     bool checkFirstTime = false;
                     eBELocationID location = kLOCATION_DBC2;
-                    if (widget->getMiscData() == 1) {
+                    if (pWidget->getMiscData() == 1) {
                         checkFirstTime = true;
-                    } else if (widget->getMiscData() == 2) {
+                    } else if (pWidget->getMiscData() == 2) {
                         checkFirstTime = true;
                         location = kLOCATION_EBC3;
                     }
                     if (checkFirstTime && newPlayer->isFirstTimeOnTrack(0, location) && !isSelectPeakEvent()) {
-                        if (widget->getMiscData() == 1) {
-                            mSelectedLocation = kPeakFreerideLocations[widget->getMiscData()][4];
+                        if (pWidget->getMiscData() == 1) {
+                            mSelectedLocation = kPeakFreerideLocations[pWidget->getMiscData()][4];
                         } else {
-                            mSelectedLocation = kPeakFreerideLocations[widget->getMiscData()][0];
+                            mSelectedLocation = kPeakFreerideLocations[pWidget->getMiscData()][0];
                         }
                         mTransportPopupActive = true;
                         setShowInfo(false);
@@ -653,7 +653,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                         setupLayout();
                         setupPopup();
                     } else {
-                        mPeak = widget->getMiscData();
+                        mPeak = pWidget->getMiscData();
                         setupMenuFocus(kMAPSTATE_SELECTGOAL);
                         setupLayout();
                         setupMapPic();
@@ -663,7 +663,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                 }
             } else {
                 sound->playSound(6);
-                if (widget->getMiscData() == 0) {
+                if (pWidget->getMiscData() == 0) {
                     cBENewRaceInterface* race =
                         static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
                     cGameModeMan* gameModeMan = SSXApp->getGameManager();
@@ -697,9 +697,9 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             return 0;
         case kMAPSTATE_SELECTGOAL:
-            if (mbEventUnlocked[widget->getMiscData()]) {
+            if (mbEventUnlocked[pWidget->getMiscData()]) {
                 sound->playSound(6);
-                mSelectedEvent = static_cast<eMapSelectableEvent>(widget->getMiscData());
+                mSelectedEvent = static_cast<eMapSelectableEvent>(pWidget->getMiscData());
                 setupMenuFocus(kMAPSTATE_SELECTLOCATION);
                 setupLayout();
                 setupMapPic();
@@ -708,14 +708,14 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             return 0;
         case kMAPSTATE_SELECTLOCATION:
-            if (isSelectPeakEvent() && mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]) {
+            if (isSelectPeakEvent() && mbLocationUnlocked[mPeak][mSelectedEvent][pWidget->getMiscData()]) {
                 cBENewRaceInterface* race =
                     static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
                 sound->playSound(6);
                 if (mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT) {
                     cBE::setState(0);
                 }
-                tMapLocation location = getMapLocationInfo(mPeak, widget->getMiscData(), mSelectedEvent);
+                tMapLocation location = getMapLocationInfo(mPeak, pWidget->getMiscData(), mSelectedEvent);
                 eBEGameMode gameMode = race->getGameMode();
                 race->setLocationID(location.location);
                 race->setGameMode(static_cast<eBEGameMode>(location.gameMode));
@@ -732,7 +732,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             if (mTransportPopupActive) {
                 sound->playSound(6);
-                if (widget->getMiscData() == 0) {
+                if (pWidget->getMiscData() == 0) {
                     if (static_cast<unsigned int>(mSelectedLocation.gameMode - 5) < 2) {
                         cBENewRaceInterface* race =
                             static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
@@ -776,11 +776,11 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                     setupLayout();
                     setupPopup();
                 }
-            } else if (mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]) {
+            } else if (mbLocationUnlocked[mPeak][mSelectedEvent][pWidget->getMiscData()]) {
                 sound->playSound(6);
                 mTransportPopupActive = true;
                 setShowInfo(false);
-                mSelectedLocation = getMapLocationInfo(mPeak, widget->getMiscData(), mSelectedEvent);
+                mSelectedLocation = getMapLocationInfo(mPeak, pWidget->getMiscData(), mSelectedEvent);
                 setupMenuFocus(mMapState);
                 setupLayout();
                 setupPopup();
@@ -859,8 +859,8 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
 
     case 1:
         if (mTransportPopupActive) {
-            setWidgetHiliteColor(static_cast<cUIText*>(widget), true);
-            if (widget->getMiscData() == 0) {
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), true);
+            if (pWidget->getMiscData() == 0) {
                 mpState->showObjSafe("ConfirmMenu_Yes_x");
                 mpState->hideObjSafe("ConfirmMenu_No_x");
                 mpState->showObjSafe("ConfirmMenu_Yes_a");
@@ -879,17 +879,17 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         switch (mMapState) {
         case kMAPSTATE_SELECTPEAK:
-            setWidgetHiliteColor(static_cast<cUIText*>(widget), mbPeakUnlocked[widget->getMiscData()]);
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), mbPeakUnlocked[pWidget->getMiscData()]);
             break;
         case kMAPSTATE_SELECTGOAL:
-            setWidgetHiliteColor(static_cast<cUIText*>(widget), mbEventUnlocked[widget->getMiscData()]);
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), mbEventUnlocked[pWidget->getMiscData()]);
             {
                 // Moves the highlight bar level with the widget.
                 cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(D_004A25F8));
                 if (bar) {
                     t3Vector pos;
                     t3Vector barPos;
-                    widget->getPosition(pos);
+                    pWidget->getPosition(pos);
                     bar->getPosition(barPos);
                     barPos.y = pos.y + 100.0f;
                     bar->setPosition(barPos);
@@ -897,14 +897,14 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         case kMAPSTATE_SELECTLOCATION:
-            setWidgetHiliteColor(static_cast<cUIText*>(widget),
-                                 mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]);
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget),
+                                 mbLocationUnlocked[mPeak][mSelectedEvent][pWidget->getMiscData()]);
             {
                 cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(D_004A2600));
                 if (bar) {
                     t3Vector pos;
                     t3Vector barPos;
-                    widget->getPosition(pos);
+                    pWidget->getPosition(pos);
                     bar->getPosition(barPos);
                     barPos.y = pos.y + 100.0f;
                     bar->setPosition(barPos);
@@ -912,29 +912,29 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         default:
-            widget->setColour(kMAPCOLOR_HIGHLIGHTED);
+            pWidget->setColour(kMAPCOLOR_HIGHLIGHTED);
             break;
         }
         break;
 
     case 2:
         if (mTransportPopupActive) {
-            setWidgetUnHiliteColor(static_cast<cUIText*>(widget), true);
+            setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), true);
             break;
         }
         switch (mMapState) {
         case kMAPSTATE_SELECTPEAK:
-            setWidgetUnHiliteColor(static_cast<cUIText*>(widget), mbPeakUnlocked[widget->getMiscData()]);
+            setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), mbPeakUnlocked[pWidget->getMiscData()]);
             break;
         case kMAPSTATE_SELECTGOAL:
-            setWidgetUnHiliteColor(static_cast<cUIText*>(widget), mbEventUnlocked[widget->getMiscData()]);
+            setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), mbEventUnlocked[pWidget->getMiscData()]);
             break;
         case kMAPSTATE_SELECTLOCATION:
-            setWidgetUnHiliteColor(static_cast<cUIText*>(widget),
-                                   mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]);
+            setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget),
+                                   mbLocationUnlocked[mPeak][mSelectedEvent][pWidget->getMiscData()]);
             break;
         default:
-            widget->setColour(kMAPCOLOR_HIGHLIGHTED);
+            pWidget->setColour(kMAPCOLOR_HIGHLIGHTED);
             break;
         }
         break;
@@ -946,9 +946,9 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__15cUITemplate_MAPP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // 0x101 is cUIState::onWidgetMenu's result.
-int cUITemplate_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cUITemplate_MAP::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (event == cUIMenu::kONNEXT || event == cUIMenu::kONMISC || event == cUIMenu::kONOPTION) {
+    if (Event == cUIMenu::kONNEXT || Event == cUIMenu::kONMISC || Event == cUIMenu::kONOPTION) {
         return cUIThing::kDONOTHING;
     }
     return cUIThing::kDODEFAULT;
@@ -957,7 +957,7 @@ int cUITemplate_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned in
 
 INCLUDE_ASM("fe/ovstatemap", onInputBegin__15cUITemplate_MAPP8cUIInput);
 #ifdef SKIP_ASM
-bool cUITemplate_MAP::onInputBegin(cUIInput* input)
+bool cUITemplate_MAP::onInputBegin(cUIInput* pInput)
 {
     return false;
 }
@@ -966,9 +966,9 @@ bool cUITemplate_MAP::onInputBegin(cUIInput* input)
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__15cUITemplate_MAPP8cUIInput);
 #ifdef SKIP_ASM
 // Up or down redraws whichever page of the map is showing.
-void cUITemplate_MAP::onInputAlways(cUIInput* input)
+void cUITemplate_MAP::onInputAlways(cUIInput* pInput)
 {
-    if (input->isUp() || input->isDown()) {
+    if (pInput->isUp() || pInput->isDown()) {
         if (mMapState == kMAPSTATE_SELECTPEAK) {
             setupPeakInfo();
             setupLayout();
@@ -1181,10 +1181,10 @@ INCLUDE_ASM("fe/ovstatemap", setupMenuFocus__15cUITemplate_MAP9eMapState);
 #ifdef SKIP_ASM
 // Hides every menu of the map and gives the focus to the one for the new state (the transport popup's
 // confirm menu while it is up). it sets kORIENTATION_VERTICAL.
-void cUITemplate_MAP::setupMenuFocus(eMapState state)
+void cUITemplate_MAP::setupMenuFocus(eMapState menu)
 {
     setShowInfo(false);
-    mMapState = state;
+    mMapState = menu;
     cUIThing* peakList = mpScreen->getObjectByHashName(GetHashValue32("SP_PeakList"));
     if (peakList) {
         peakList->setFocus(false);
@@ -1350,12 +1350,12 @@ INCLUDE_ASM("fe/ovstatemap", setupMapPic__15cUITemplate_MAP);
 // Loads the picture the map state needs, if it isn't the one loaded.
 void cUITemplate_MAP::setupMapPic()
 {
-    cFEAsyncManager* async = SSXApp->GetFEAsyncManager();
+    cFEAsyncManager* pFEAsyncManager = SSXApp->GetFEAsyncManager();
     switch (mMapState) {
     case kMAPSTATE_SELECTPEAK:
         if (mMapPicType != 1) {
-            async->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
-            async->Load3PeakPic(mFEAsyncMapFileIndex, true);
+            pFEAsyncManager->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+            pFEAsyncManager->Load3PeakPic(mFEAsyncMapFileIndex, true);
             mMapPicType = 1;
             mMapTextureSet = false;
         }
@@ -1363,8 +1363,8 @@ void cUITemplate_MAP::setupMapPic()
     case kMAPSTATE_SELECTGOAL:
     case kMAPSTATE_SELECTLOCATION:
         if (mMapPicType != mPeak + 2) {
-            async->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
-            async->Load1PeakPic(mPeak, mFEAsyncMapFileIndex, true);
+            pFEAsyncManager->UnloadFEAsyncFile(mFEAsyncMapFileIndex);
+            pFEAsyncManager->Load1PeakPic(mPeak, mFEAsyncMapFileIndex, true);
             mMapTextureSet = false;
             mMapPicType = mPeak + 2;
         }
@@ -1431,9 +1431,9 @@ void cUITemplate_MAP::setupPopup()
 INCLUDE_ASM("fe/ovstatemap", setShowInfo__15cUITemplate_MAPb);
 #ifdef SKIP_ASM
 // The tab button offers the map while the info is shown, and the info otherwise.
-void cUITemplate_MAP::setShowInfo(bool show)
+void cUITemplate_MAP::setShowInfo(bool showInfo)
 {
-    mShowInfo = show;
+    mShowInfo = showInfo;
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("maptab text")));
     if (mShowInfo) {
         text->setUnicodeStringByID(GetHashValue32("kT_BTNShowMap"));
@@ -2116,7 +2116,7 @@ void cUITemplate_MAP::setupPeakGoals()
 
 INCLUDE_ASM("fe/ovstatemap", showEventPath__15cUITemplate_MAPPc);
 #ifdef SKIP_ASM
-void cUITemplate_MAP::showEventPath(char* name)
+void cUITemplate_MAP::showEventPath(char* pathName)
 {
     tARGB col0(1.0f, 0.8901961445808411f, 0.16470588743686676f, 0.03529411926865578f);
     tARGB col1(1.0f, 0.8705883026123047f, 0.5176470875740051f, 0.13333334028720856f);
@@ -2131,13 +2131,13 @@ void cUITemplate_MAP::showEventPath(char* name)
     const char* peak3Freestyle[2] = { "ebc3path", "ess3path" };
     cUIThing* obj;
 
-    if (mpScreen->getObjectByHashName(GetHashValue32(name)) || strcmp(name, "") == 0) {
+    if (mpScreen->getObjectByHashName(GetHashValue32(pathName)) || strcmp(pathName, "") == 0) {
         switch (mPeak) {
         case 0:
             for (int i = 0; i < 6; i++) {
                 obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
                 if (obj) {
-                    if (strcmp(namesA[i], name) == 0) {
+                    if (strcmp(namesA[i], pathName) == 0) {
                         obj->setColour(col0);
                     } else {
                         obj->setColour(col1);
@@ -2149,7 +2149,7 @@ void cUITemplate_MAP::showEventPath(char* name)
             for (int i = 0; i < 6; i++) {
                 obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
                 if (obj) {
-                    if (strcmp(namesB[i], name) == 0) {
+                    if (strcmp(namesB[i], pathName) == 0) {
                         obj->setColour(col0);
                     } else {
                         obj->setColour(col1);
@@ -2161,7 +2161,7 @@ void cUITemplate_MAP::showEventPath(char* name)
             for (int i = 0; i < 5; i++) {
                 obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
                 if (obj) {
-                    if (strcmp(namesC[i], name) == 0) {
+                    if (strcmp(namesC[i], pathName) == 0) {
                         obj->setColour(col0);
                     } else {
                         obj->setColour(col1);
@@ -2170,7 +2170,7 @@ void cUITemplate_MAP::showEventPath(char* name)
             }
             break;
         }
-    } else if (strcmp(name, "peak1racepath") == 0) {
+    } else if (strcmp(pathName, "peak1racepath") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
             if (obj) {
@@ -2182,7 +2182,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak1fspath") == 0) {
+    } else if (strcmp(pathName, "peak1fspath") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
             if (obj) {
@@ -2194,7 +2194,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak2racepath") == 0) {
+    } else if (strcmp(pathName, "peak2racepath") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
             if (obj) {
@@ -2206,7 +2206,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak2fspath") == 0) {
+    } else if (strcmp(pathName, "peak2fspath") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
             if (obj) {
@@ -2218,7 +2218,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak3racepath") == 0) {
+    } else if (strcmp(pathName, "peak3racepath") == 0) {
         for (int i = 0; i < 5; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
             if (obj) {
@@ -2230,7 +2230,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak3fspath") == 0) {
+    } else if (strcmp(pathName, "peak3fspath") == 0) {
         for (int i = 0; i < 5; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
             if (obj) {
@@ -2242,7 +2242,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 }
             }
         }
-    } else if (strcmp(name, "peak1racegroup") == 0) {
+    } else if (strcmp(pathName, "peak1racegroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
             if (obj) {
@@ -2255,7 +2255,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak1fsgroup") == 0) {
+    } else if (strcmp(pathName, "peak1fsgroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
             if (obj) {
@@ -2268,14 +2268,14 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak1freeridegroup") == 0) {
+    } else if (strcmp(pathName, "peak1freeridegroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesA[i]));
             if (obj) {
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak2racegroup") == 0) {
+    } else if (strcmp(pathName, "peak2racegroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
             if (obj) {
@@ -2288,7 +2288,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak2fsgroup") == 0) {
+    } else if (strcmp(pathName, "peak2fsgroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
             if (obj) {
@@ -2301,14 +2301,14 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak2freeridegroup") == 0) {
+    } else if (strcmp(pathName, "peak2freeridegroup") == 0) {
         for (int i = 0; i < 6; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesB[i]));
             if (obj) {
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak3racegroup") == 0) {
+    } else if (strcmp(pathName, "peak3racegroup") == 0) {
         for (int i = 0; i < 5; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
             if (obj) {
@@ -2321,7 +2321,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak3fsgroup") == 0) {
+    } else if (strcmp(pathName, "peak3fsgroup") == 0) {
         for (int i = 0; i < 5; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
             if (obj) {
@@ -2334,7 +2334,7 @@ void cUITemplate_MAP::showEventPath(char* name)
                 obj->setColour(col0);
             }
         }
-    } else if (strcmp(name, "peak3freeridegroup") == 0) {
+    } else if (strcmp(pathName, "peak3freeridegroup") == 0) {
         for (int i = 0; i < 5; i++) {
             obj = mpScreen->getObjectByHashName(GetHashValue32(namesC[i]));
             if (obj) {
@@ -3022,14 +3022,14 @@ void cUITemplate_MAP::setupLocationInfo()
 
 INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
-void cUITemplate_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
+void cUITemplate_MAP::setWidgetHiliteColor(cUIText* pText, bool unlocked)
 {
     extern const tARGB kMAPCOLOR_HIGHLIGHTED_LOCKED;
-    if (text) {
-        if (hilite) {
-            text->setColour(kMAPCOLOR_HIGHLIGHTED);
+    if (pText) {
+        if (unlocked) {
+            pText->setColour(kMAPCOLOR_HIGHLIGHTED);
         } else {
-            text->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
+            pText->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
         }
     }
 }
@@ -3038,13 +3038,13 @@ void cUITemplate_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
 INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__15cUITemplate_MAPP7cUITextb);
 #ifdef SKIP_ASM
 
-void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
+void cUITemplate_MAP::setWidgetUnHiliteColor(cUIText* pText, bool unlocked)
 {
-    if (text) {
-        if (hilite) {
-            text->setColour(kMAPCOLOR_REGULAR);
+    if (pText) {
+        if (unlocked) {
+            pText->setColour(kMAPCOLOR_REGULAR);
         } else {
-            text->setColour(kMAPCOLOR_REGULAR_LOCKED);
+            pText->setColour(kMAPCOLOR_REGULAR_LOCKED);
         }
     }
 }
@@ -3065,25 +3065,25 @@ void cOVState_TRANSPORT::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetCreate__18cOVState_TRANSPORTP8cUIThing);
 #ifdef SKIP_ASM
-void cOVState_TRANSPORT::onWidgetCreate(cUIThing* widget)
+void cOVState_TRANSPORT::onWidgetCreate(cUIThing* pWidget)
 {
-    mMap.onWidgetCreate(widget);
+    mMap.onWidgetCreate(pWidget);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainTransition__18cOVState_TRANSPORTb);
 #ifdef SKIP_ASM
-bool cOVState_TRANSPORT::onGainTransition(bool gained)
+bool cOVState_TRANSPORT::onGainTransition(bool bFirstTime)
 {
-    return mMap.onGainTransition(gained);
+    return mMap.onGainTransition(bFirstTime);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onGainFocus__18cOVState_TRANSPORTP8cUIState);
 #ifdef SKIP_ASM
-void cOVState_TRANSPORT::onGainFocus(cUIState* state)
+void cOVState_TRANSPORT::onGainFocus(cUIState* pPrevState)
 {
-    cUIState::onGainFocus(state);
+    cUIState::onGainFocus(pPrevState);
     mMap.onGainFocus();
 }
 #endif
@@ -3099,9 +3099,9 @@ void cOVState_TRANSPORT::onDestroyScreen()
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__18cOVState_TRANSPORTP8cUIThingUi);
 #ifdef SKIP_ASM
-void cOVState_TRANSPORT::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_TRANSPORT::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (mMap.onWidgetEvent(widget, event) == 1) {
+    if (mMap.onWidgetEvent(pWidget, Event) == 1) {
         getEngine()->mStateStack.pop(1);
         setMode(cUIState::kLOSEFOCUS);
         setPendingDelete(true);
@@ -3111,25 +3111,25 @@ void cOVState_TRANSPORT::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__18cOVState_TRANSPORTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVState_TRANSPORT::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVState_TRANSPORT::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return mMap.onWidgetMenu(menu, event, value) ? 0x101 : 0;
+    return mMap.onWidgetMenu(pMenu, Event, index) ? 0x101 : 0;
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputBegin__18cOVState_TRANSPORTP8cUIInput);
 #ifdef SKIP_ASM
-bool cOVState_TRANSPORT::onInputBegin(cUIInput* input)
+bool cOVState_TRANSPORT::onInputBegin(cUIInput* pInput)
 {
-    return mMap.onInputBegin(input);
+    return mMap.onInputBegin(pInput);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__18cOVState_TRANSPORTP8cUIInput);
 #ifdef SKIP_ASM
-void cOVState_TRANSPORT::onInputAlways(cUIInput* input)
+void cOVState_TRANSPORT::onInputAlways(cUIInput* pInput)
 {
-    mMap.onInputAlways(input);
+    mMap.onInputAlways(pInput);
 }
 #endif
 
@@ -3185,9 +3185,9 @@ INCLUDE_ASM("fe/ovstatemap", onGainTransition__12cOVState_MAPb);
 #ifdef SKIP_ASM
 // Labels the track's session points (the first is the top of the run, the last the bottom unless there are
 // only two), hides the unused ones, highlights the point nearest the player and sets up the confirm menu.
-bool cOVState_MAP::onGainTransition(bool gained)
+bool cOVState_MAP::onGainTransition(bool bFirstTime)
 {
-    if (gained) {
+    if (bFirstTime) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         cBEMissionInterface* mission =
             static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
@@ -3302,15 +3302,15 @@ INCLUDE_RODATA("fe/ovstatemap", D_00471850);
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__12cOVState_MAPP8cUIThingUi);
 #ifdef SKIP_ASM
 // Picking a session point asks for confirmation; "yes" moves there, and backing out leaves the map.
-void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT:
         if (mSessionPopupActive) {
-            if (widget->getMiscData() == 0) {
+            if (pWidget->getMiscData() == 0) {
                 static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->nextSessionID =
                     mSelectedSessionPoint;
                 cAudioInterface::bxAudio()->NextMapSong();
@@ -3325,7 +3325,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
         } else {
             mSessionPopupActive = true;
-            mSelectedSessionPoint = widget->getMiscData();
+            mSelectedSessionPoint = pWidget->getMiscData();
             setupPopup();
             cUIThing* no = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
             tARGB colour;
@@ -3346,8 +3346,8 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONGAINFOCUS:
         if (mSessionPopupActive) {
-            setWidgetHiliteColor(static_cast<cUIText*>(widget), true);
-            if (widget->getMiscData() == 0) {
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), true);
+            if (pWidget->getMiscData() == 0) {
                 showObjSafe("ConfirmMenu_Yes_x");
                 hideObjSafe("ConfirmMenu_No_x");
                 showObjSafe("ConfirmMenu_Yes_a");
@@ -3366,7 +3366,7 @@ void cOVState_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONLOSEFOCUS:
         if (mSessionPopupActive) {
-            setWidgetUnHiliteColor(static_cast<cUIText*>(widget), true);
+            setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), true);
         }
         break;
     // Nothing to do; listing it gives retail's jump table.
@@ -3380,9 +3380,9 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Every menu event but 8 and 9 gets cUIState::onWidgetMenu's result. The PSP build calls it; retail has it
 // inlined (it only returns 0x101).
-int cOVState_MAP::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVState_MAP::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return (event == cUIMenu::kONOPTION || event == cUIMenu::kONMISC) ? 0 : 0x101;
+    return (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) ? 0 : 0x101;
 }
 #endif
 
@@ -3475,9 +3475,9 @@ void cOVState_MAP::setupPopup()
 
 INCLUDE_ASM("fe/ovstatemap", onInputAlways__12cOVState_MAPP8cUIInput);
 #ifdef SKIP_ASM
-void cOVState_MAP::onInputAlways(cUIInput* input)
+void cOVState_MAP::onInputAlways(cUIInput* pInput)
 {
-    if (input->isUp() || input->isDown()) {
+    if (pInput->isUp() || pInput->isDown()) {
         showIndicators();
     }
 }
@@ -3540,12 +3540,12 @@ INCLUDE_ASM("fe/ovstatemap", setWidgetHiliteColor__12cOVState_MAPP7cUITextb);
 // The map screen's text colours; the real names aren't known.
 extern const tARGB kMAPCOLOR_HIGHLIGHTED_LOCKED;
 
-void cOVState_MAP::setWidgetHiliteColor(cUIText* text, bool hilite)
+void cOVState_MAP::setWidgetHiliteColor(cUIText* pText, bool unlocked)
 {
-    if (hilite) {
-        text->setColour(kMAPCOLOR_HIGHLIGHTED);
+    if (unlocked) {
+        pText->setColour(kMAPCOLOR_HIGHLIGHTED);
     } else {
-        text->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
+        pText->setColour(kMAPCOLOR_HIGHLIGHTED_LOCKED);
     }
 }
 #endif
@@ -3556,12 +3556,12 @@ INCLUDE_ASM("fe/ovstatemap", setWidgetUnHiliteColor__12cOVState_MAPP7cUITextb);
 extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
 extern const tARGB kMAPCOLOR_REGULAR;
 
-void cOVState_MAP::setWidgetUnHiliteColor(cUIText* text, bool hilite)
+void cOVState_MAP::setWidgetUnHiliteColor(cUIText* pText, bool unlocked)
 {
-    if (hilite) {
-        text->setColour(kMAPCOLOR_REGULAR);
+    if (unlocked) {
+        pText->setColour(kMAPCOLOR_REGULAR);
     } else {
-        text->setColour(kMAPCOLOR_REGULAR_LOCKED);
+        pText->setColour(kMAPCOLOR_REGULAR_LOCKED);
     }
 }
 #endif

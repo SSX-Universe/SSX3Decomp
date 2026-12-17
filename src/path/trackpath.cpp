@@ -12,10 +12,10 @@ void cTrackPath::populateDataWithDefaults()
 
 INCLUDE_ASM("path/trackpath", populateData__10cTrackPathPcii);
 #ifdef SKIP_ASM
-void cTrackPath::populateData(char* data, int type, int size)
+void cTrackPath::populateData(char* p, int id, int size)
 {
-    if (type == 0) {
-        pathREAD_float(&BaseDistanceLeft, data);
+    if (id == 0) {
+        pathREAD_float(&BaseDistanceLeft, p);
     }
 }
 #endif
@@ -23,18 +23,18 @@ void cTrackPath::populateData(char* data, int type, int size)
 INCLUDE_ASM("path/trackpath", getEventsInRange__10cTrackPathffP14tPathEventNodei);
 #ifdef SKIP_ASM
 // The track path measures distances back from the finish, so they're turned around before the base looks.
-int cTrackPath::getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents)
+int cTrackPath::getEventsInRange(float ldist, float hdist, tPathEventNode* events, int maxEvents)
 {
-    return cPath::getEventsInRange(BaseDistanceLeft - start, BaseDistanceLeft - end, events, maxEvents);
+    return cPath::getEventsInRange(BaseDistanceLeft - ldist, BaseDistanceLeft - hdist, events, maxEvents);
 }
 #endif
 
 INCLUDE_ASM("path/trackpath", isForkInPath__10cTrackPathff);
 #ifdef SKIP_ASM
-bool cTrackPath::isForkInPath(float start, float end)
+bool cTrackPath::isForkInPath(float ldist, float hdist)
 {
-    float from = start >= 0.0f ? BaseDistanceLeft - start : 0.0f;
-    float to = end < 0.0f ? getLength() : BaseDistanceLeft - end;
+    float from = ldist >= 0.0f ? BaseDistanceLeft - ldist : 0.0f;
+    float to = hdist < 0.0f ? getLength() : BaseDistanceLeft - hdist;
     return cPath::isForkInPath(from, to);
 }
 #endif

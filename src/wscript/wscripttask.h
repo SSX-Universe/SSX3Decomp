@@ -50,8 +50,8 @@ public:
     virtual void eventOnEvent2();
     virtual void eventOnEvent3();
 
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     luno::cLunoTable* getLocalTable() { return Process->getLocalTable(); } // PSP name
     unsigned int getTaskId() const { return TaskId; }
     void abortTask() { State = kTaskState_End; }

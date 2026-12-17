@@ -489,10 +489,10 @@ INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", GetState__Q23Snd12CEAXABLKDecf);
 #ifdef SKIP_ASM
 Snd::XAFSTATE Snd::CEAXABLKDecf::GetState()
 {
-    XAFSTATE state;
-    state.sample1 = xap.sample1;
-    state.sample2 = xap.sample2;
-    return state;
+    XAFSTATE xtmp;
+    xtmp.sample1 = xap.sample1;
+    xtmp.sample2 = xap.sample2;
+    return xtmp;
 }
 #endif
 

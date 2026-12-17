@@ -23,7 +23,7 @@ inline cUITextScroll::tAttrTextScroll::tAttrTextScroll()
 
 INCLUDE_ASM("ui/uitextscroll", __13cUITextScrollP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-cUITextScroll::cUITextScroll(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+cUITextScroll::cUITextScroll(cUIScreen* pState, cUIThing* pParent) : cUIThing(pState, pParent)
 {
     mpScrollBar = 0;
     mpLineOffset = 0;
@@ -38,10 +38,10 @@ cUITextScroll::cUITextScroll(cUIScreen* screen, cUIThing* parent) : cUIThing(scr
 
 INCLUDE_ASM("ui/uitextscroll", setUIData__13cUITextScrollP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUITextScroll::setUIData(tUIBaseObject* data)
+void cUITextScroll::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
-    tUITextScroll* scrollData = static_cast<tUITextScroll*>(data);
+    cUIThing::setUIData(pUIBase);
+    tUITextScroll* scrollData = static_cast<tUITextScroll*>(pUIBase);
     mAttrTextScroll.mFont = scrollData->mFontID;
     setShadow(scrollData->mTextFlags & 1);
     if (scrollData->mStringID) {
@@ -73,9 +73,9 @@ cFont* cUITextScroll::getFont()
 
 INCLUDE_ASM("ui/uitextscroll", setInputMap__13cUITextScrollc);
 #ifdef SKIP_ASM
-void cUITextScroll::setInputMap(char map)
+void cUITextScroll::setInputMap(char value)
 {
-    if (map == 0) {
+    if (value == 0) {
         mInputMap[0] = 0;
         mInputMap[1] = 1;
         mInputMap[2] = 2;
@@ -110,7 +110,7 @@ void cUITextScroll::updateLocale()
 INCLUDE_ASM("ui/uitextscroll", onInput__13cUITextScrollPC8cUIInput);
 #ifdef SKIP_ASM
 // In chat window mode the keys move the selected line and the view follows it; otherwise they scroll the view.
-bool cUITextScroll::onInput(const cUIInput* input)
+bool cUITextScroll::onInput(const cUIInput* pInput)
 {
     cFont* font = getFont();
     if (!font) {
@@ -118,12 +118,12 @@ bool cUITextScroll::onInput(const cUIInput* input)
     }
     signed char visibleLines = static_cast<int>(mSize.y / (mScale.y * font->getMaxCharHeight() + 3.0f));
     if (isChatWindowMode()) {
-        if (input->getState(mInputMap[0])) {
+        if (pInput->getState(mInputMap[0])) {
             if (mSelectedIndex) {
                 mSelectedIndex--;
             }
             return true;
-        } else if (input->getState(mInputMap[1])) {
+        } else if (pInput->getState(mInputMap[1])) {
             if (mSelectedIndex < mLineSize - 1) {
                 mSelectedIndex++;
             }
@@ -137,12 +137,12 @@ bool cUITextScroll::onInput(const cUIInput* input)
             }
         }
     } else {
-        if (input->getState(mInputMap[0])) {
+        if (pInput->getState(mInputMap[0])) {
             if (mLinesOffset) {
                 mLinesOffset--;
             }
             return true;
-        } else if (input->getState(mInputMap[1])) {
+        } else if (pInput->getState(mInputMap[1])) {
             if (mLinesOffset < mLineSize - visibleLines) {
                 mLinesOffset++;
             }
@@ -309,11 +309,11 @@ void cUITextScroll::addAsciiString(const char* string)
 INCLUDE_ASM("ui/uitextscroll", addUnicodeString__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
 // Appends a copy of text as a new line.
-void cUITextScroll::addUnicodeString(const unsigned short* text)
+void cUITextScroll::addUnicodeString(const unsigned short* pString)
 {
     int line = allocLine();
-    unsigned short* copy = new ("UITXTSCRSTR", 0x100, 0) unsigned short[USTR_length(text) + 1];
-    USTR_copy(copy, text);
+    unsigned short* copy = new ("UITXTSCRSTR", 0x100, 0) unsigned short[USTR_length(pString) + 1];
+    USTR_copy(copy, pString);
     mpLineOffset[line] = copy;
 }
 #endif
@@ -334,28 +334,28 @@ void cUITextScroll::setAsciiString(const char* text)
 INCLUDE_ASM("ui/uitextscroll", setUnicodeStringWrap__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
 // Replaces the whole buffer with the wrapped text.
-void cUITextScroll::setUnicodeStringWrap(const unsigned short* text)
+void cUITextScroll::setUnicodeStringWrap(const unsigned short* pString)
 {
     clearBuffer();
-    addUnicodeStringWrap(text);
+    addUnicodeStringWrap(pString);
 }
 #endif
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringWrap__13cUITextScrollPCUs);
 #ifdef SKIP_ASM
 // Appends text as lines that fit the widget's width, broken at spaces. Two backslashes also end a line.
-void cUITextScroll::addUnicodeStringWrap(const unsigned short* string)
+void cUITextScroll::addUnicodeStringWrap(const unsigned short* pString)
 {
     setCached(true);
     cFont* font = getFont();
     if (font) {
-        int length = USTR_length(string);
+        int length = USTR_length(pString);
         int lastSpace = -1;
         int i = 0;
         float width = 0.0f;
         unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
         int start = 0;
-        USTR_copy(text, string);
+        USTR_copy(text, pString);
         while (i < length) {
             if (text[i] == '\\' && text[i + 1] == '\\') {
                 text[i] = 0;
@@ -395,9 +395,9 @@ void cUITextScroll::addUnicodeStringWrap(const unsigned short* string)
 
 INCLUDE_ASM("ui/uitextscroll", addUnicodeStringByID__13cUITextScrollUi);
 #ifdef SKIP_ASM
-void cUITextScroll::addUnicodeStringByID(unsigned int stringID)
+void cUITextScroll::addUnicodeStringByID(unsigned int hashname)
 {
-    mStringID = stringID;
+    mStringID = hashname;
     cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
     if (locale) {
         const unsigned short* text = locale->getStringByHash(mStringID);

@@ -119,19 +119,19 @@ cPopupInfo::~cPopupInfo()
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCc);
 #ifdef SKIP_ASM
-void cPopupInfo::setPopupOptionNames(int index, const char* name)
+void cPopupInfo::setPopupOptionNames(int iEntryNum, const char* pustrOptionNames)
 {
-    mtOptionNames[index].Data = reinterpret_cast<int>(name);
-    mtOptionNames[index].eType = ePopupStringType_Ascii;
+    mtOptionNames[iEntryNum].Data = reinterpret_cast<int>(pustrOptionNames);
+    mtOptionNames[iEntryNum].eType = ePopupStringType_Ascii;
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", setPopupOptionNames__10cPopupInfoiPCUs);
 #ifdef SKIP_ASM
-void cPopupInfo::setPopupOptionNames(int index, const unsigned short* name)
+void cPopupInfo::setPopupOptionNames(int iEntryNum, const unsigned short* pustrOptionNames)
 {
-    mtOptionNames[index].Data = reinterpret_cast<int>(name);
-    mtOptionNames[index].eType = ePopupStringType_Unicode;
+    mtOptionNames[iEntryNum].Data = reinterpret_cast<int>(pustrOptionNames);
+    mtOptionNames[iEntryNum].eType = ePopupStringType_Unicode;
 }
 #endif
 
@@ -154,9 +154,9 @@ void cPopupInfo::setPopupOptionNames(int index, const tPopupElement* element)
 
 INCLUDE_ASM("fe/fepopup", getPopupOptionNames__10cPopupInfoi);
 #ifdef SKIP_ASM
-tPopupElement* cPopupInfo::getPopupOptionNames(int index)
+tPopupElement* cPopupInfo::getPopupOptionNames(int iEntryNum)
 {
-    return &mtOptionNames[index];
+    return &mtOptionNames[iEntryNum];
 }
 #endif
 
@@ -208,15 +208,15 @@ void cPopupInfo::setPopupConfirmation(int index, const tConfirmElement* element)
 
 INCLUDE_ASM("fe/fepopup", getPopupConfirmation__10cPopupInfoi);
 #ifdef SKIP_ASM
-tConfirmElement* cPopupInfo::getPopupConfirmation(int index)
+tConfirmElement* cPopupInfo::getPopupConfirmation(int iEntryNum)
 {
-    return &mtConfirmation[index];
+    return &mtConfirmation[iEntryNum];
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", __12cScreenPopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-cScreenPopup::cScreenPopup(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState)
+cScreenPopup::cScreenPopup(cUIEngine* pEngine, cUIState* pParentState) : cUIState(pEngine, pParentState)
 {
     mpKeyboard = 0;
     mbShowing = false;
@@ -291,7 +291,7 @@ void cScreenPopup::onDestroyScreen()
 INCLUDE_ASM("fe/fepopup", onGainFocus__12cScreenPopupP8cUIState);
 #ifdef SKIP_ASM
 // Shows the text and puts the focus back on the default button.
-void cScreenPopup::onGainFocus(cUIState* previous)
+void cScreenPopup::onGainFocus(cUIState* pPrevState)
 {
     if (mpMenu) {
         SetTextObjectsAlpha(1.0f);
@@ -400,55 +400,55 @@ void cScreenPopup::SetTextObjectsVisibility(bool visible)
 INCLUDE_ASM("fe/fepopup", SetTextObjectsAlpha__12cScreenPopupf);
 #ifdef SKIP_ASM
 // Fades every text, the button prompts and the options.
-void cScreenPopup::SetTextObjectsAlpha(float alpha)
+void cScreenPopup::SetTextObjectsAlpha(float fAlpha)
 {
     if (mpButtonGroup) {
         tARGB colour = mpButtonGroup->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         mpButtonGroup->setColour(colour);
     }
     if (mpMessageText) {
         tARGB colour = mpMessageText->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         mpMessageText->setColour(colour);
     }
     if (mpPostText) {
         tARGB colour = mpPostText->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         mpPostText->setColour(colour);
     }
     if (mpTitleText) {
         tARGB colour = mpTitleText->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         mpTitleText->setColour(colour);
     }
     if (mpTextBoxPair) {
         tARGB colour = mpTextBoxPair->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         mpTextBoxPair->setColour(colour);
     }
     cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("ngca"));
     if (back) {
         tARGB colour = back->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         back->setColour(colour);
     }
     cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32("xba"));
     if (cross) {
         tARGB colour = cross->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         cross->setColour(colour);
     }
     cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
     if (confirm) {
         tARGB colour = confirm->mColour;
-        colour.A = alpha;
+        colour.A = fAlpha;
         confirm->setColour(colour);
     }
     for (int i = 0; i < 5; i++) {
         if (mpOptions[i]) {
             tARGB colour = mpOptions[i]->mColour;
-            colour.A = alpha;
+            colour.A = fAlpha;
             mpOptions[i]->setColour(colour);
         }
     }
@@ -563,7 +563,7 @@ void cScreenPopup::FillObjectPointers()
 INCLUDE_ASM("fe/fepopup", setupBackgroundType__12cScreenPopup16ePopupBackground);
 #ifdef SKIP_ASM
 // The parameter is unused: the popup draws the art named by meBackgroundType.
-void cScreenPopup::setupBackgroundType(ePopupBackground type)
+void cScreenPopup::setupBackgroundType(ePopupBackground eType)
 {
     switch (meBackgroundType) {
     case ePopupBackground_Online:
@@ -774,40 +774,40 @@ INCLUDE_ASM("fe/fepopup", setTextObjectSize__12cScreenPopupR8t3Vector);
 #ifdef SKIP_ASM
 // Gives the popup's texts a new width and height; a 0 keeps the current one. As in retail, only the post text
 // gets the merged size: the message and title texts are given size itself.
-void cScreenPopup::setTextObjectSize(t3Vector& size)
+void cScreenPopup::setTextObjectSize(t3Vector& vSize)
 {
     if (mpMessageText != 0) {
         t3Vector objectSize;
         mpMessageText->getSize(objectSize);
-        if (size.x != 0.0f) {
-            objectSize.x = size.x;
+        if (vSize.x != 0.0f) {
+            objectSize.x = vSize.x;
         }
-        if (size.y != 0.0f) {
-            objectSize.y = size.y;
+        if (vSize.y != 0.0f) {
+            objectSize.y = vSize.y;
         }
-        mpMessageText->setSize(size);
+        mpMessageText->setSize(vSize);
     }
     if (mpPostText != 0) {
         t3Vector objectSize;
         mpPostText->getSize(objectSize);
-        if (size.x != 0.0f) {
-            objectSize.x = size.x;
+        if (vSize.x != 0.0f) {
+            objectSize.x = vSize.x;
         }
-        if (size.y != 0.0f) {
-            objectSize.y = size.y;
+        if (vSize.y != 0.0f) {
+            objectSize.y = vSize.y;
         }
         mpPostText->setSize(objectSize);
     }
     if (mpTitleText != 0) {
         t3Vector objectSize;
         mpTitleText->getSize(objectSize);
-        if (size.x != 0.0f) {
-            objectSize.x = size.x;
+        if (vSize.x != 0.0f) {
+            objectSize.x = vSize.x;
         }
-        if (size.y != 0.0f) {
-            objectSize.y = size.y;
+        if (vSize.y != 0.0f) {
+            objectSize.y = vSize.y;
         }
-        mpTitleText->setSize(size);
+        mpTitleText->setSize(vSize);
     }
 }
 #endif
@@ -891,39 +891,39 @@ void cScreenPopup::FillOptions(cPopupInfo* pInfo)
 INCLUDE_ASM("fe/fepopup", setPrivateDefaultOption__12cScreenPopupP7cUIMenui10ePopupType);
 #ifdef SKIP_ASM
 // Selects the button after the given option, kept within the popup's buttons (an entry box has two).
-void cScreenPopup::setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type)
+void cScreenPopup::setPrivateDefaultOption(cUIMenu* pMenu, int iDefaultOption, ePopupType eType)
 {
-    option = option + 1;
+    iDefaultOption = iDefaultOption + 1;
     int min;
     int max;
-    if (type == ePopupType_EntryBox) {
+    if (eType == ePopupType_EntryBox) {
         min = 0;
         max = 1;
     } else {
         min = 1;
-        max = type;
+        max = eType;
     }
-    if (option < min) {
-        option = min;
-    } else if (max < option) {
-        option = max;
+    if (iDefaultOption < min) {
+        iDefaultOption = min;
+    } else if (max < iDefaultOption) {
+        iDefaultOption = max;
     }
-    menu->setSelectedByIndex(option);
+    pMenu->setSelectedByIndex(iDefaultOption);
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", determineAndSetScaling__12cScreenPopupG8t3Vector);
 #ifdef SKIP_ASM
-void cScreenPopup::determineAndSetScaling(t3Vector size)
+void cScreenPopup::determineAndSetScaling(t3Vector vSize)
 {
     switch (meBackgroundType) {
     case ePopupBackground_Online:
-        mvCurrentScale.x = (size.x + 15.0f) / mvSizeBackWhite.x;
-        mvCurrentScale.y = (size.y + 10.0f) / mvSizeBackWhite.y;
+        mvCurrentScale.x = (vSize.x + 15.0f) / mvSizeBackWhite.x;
+        mvCurrentScale.y = (vSize.y + 10.0f) / mvSizeBackWhite.y;
         break;
     case ePopupBackground_Blue:
-        mvCurrentScale.x = (size.x + 20.0f) / mvSizeBackSmall.x * 1.05;
-        mvCurrentScale.y = (size.y + 15.0f) / mvSizeBackSmall.y;
+        mvCurrentScale.x = (vSize.x + 20.0f) / mvSizeBackSmall.x * 1.05;
+        mvCurrentScale.y = (vSize.y + 15.0f) / mvSizeBackSmall.y;
         break;
     case ePopupBackground_Black:
         mvCurrentScale.x = 1.0f;
@@ -936,37 +936,37 @@ void cScreenPopup::determineAndSetScaling(t3Vector size)
 INCLUDE_ASM("fe/fepopup", scaleBackground__12cScreenPopupG8t3Vector);
 #ifdef SKIP_ASM
 // Scales the art of the popup's kind of background.
-void cScreenPopup::scaleBackground(t3Vector size)
+void cScreenPopup::scaleBackground(t3Vector vScale)
 {
     switch (meBackgroundType) {
     case ePopupBackground_Online:
         if (mpBackGroundWhite != 0) {
-            mpBackGroundWhite->mScale = size;
+            mpBackGroundWhite->mScale = vScale;
         }
         if (mpBackGroundRed != 0) {
-            mpBackGroundRed->mScale = size;
+            mpBackGroundRed->mScale = vScale;
         }
         break;
     case ePopupBackground_Blue:
         if (mpBackGroundSmall != 0) {
-            mpBackGroundSmall->mScale = size;
+            mpBackGroundSmall->mScale = vScale;
         }
         if (mpBackGroundSmallOutline != 0) {
-            mpBackGroundSmallOutline->mScale = size;
+            mpBackGroundSmallOutline->mScale = vScale;
         }
         if (mpBackGroundLarge != 0) {
-            mpBackGroundLarge->mScale = size;
+            mpBackGroundLarge->mScale = vScale;
         }
         if (mpBackGroundLargeOutline != 0) {
-            mpBackGroundLargeOutline->mScale = size;
+            mpBackGroundLargeOutline->mScale = vScale;
         }
         if (mpBackGroundShadow != 0) {
-            mpBackGroundShadow->mScale = size;
+            mpBackGroundShadow->mScale = vScale;
         }
         break;
     case ePopupBackground_Black:
         if (mpBackGroundBlack != 0) {
-            mpBackGroundBlack->mScale = size;
+            mpBackGroundBlack->mScale = vScale;
         }
         break;
     }
@@ -976,55 +976,55 @@ void cScreenPopup::scaleBackground(t3Vector size)
 INCLUDE_ASM("fe/fepopup", resizeBackground__12cScreenPopupG8t3Vectorff);
 #ifdef SKIP_ASM
 // Moves the background art so that it sits behind a box of this size.
-void cScreenPopup::resizeBackground(t3Vector size, float x, float y)
+void cScreenPopup::resizeBackground(t3Vector vSize, float fXOffset, float fYOffset)
 {
-    float centerY = 0.0f;
+    float fNewYPos = 0.0f;
     switch (meBackgroundType) {
     case ePopupBackground_Online:
         if (mpBackGroundWhite) {
             t3Vector position = mvPosBackWhite;
-            centerY = mvPosTitle.y + y + size.y * 0.5f - 5.0f;
-            position.x += x;
-            position.y = centerY;
+            fNewYPos = mvPosTitle.y + fYOffset + vSize.y * 0.5f - 5.0f;
+            position.x += fXOffset;
+            position.y = fNewYPos;
             mpBackGroundWhite->setPosition(position);
         }
         if (mpBackGroundRed) {
             t3Vector position = mvPosBackRed;
-            position.y = centerY;
-            position.x += x;
+            position.y = fNewYPos;
+            position.x += fXOffset;
             mpBackGroundRed->setPosition(position);
         }
         break;
     case ePopupBackground_Blue:
         if (mpBackGroundSmall) {
             t3Vector position = mvPosBackSmall;
-            centerY = mvPosTitle.y + y + size.y * 0.5f - 7.5;
-            position.x += x;
-            position.y = centerY;
+            fNewYPos = mvPosTitle.y + fYOffset + vSize.y * 0.5f - 7.5;
+            position.x += fXOffset;
+            position.y = fNewYPos;
             mpBackGroundSmall->setPosition(position);
         }
         if (mpBackGroundSmallOutline) {
             t3Vector position = mvPosBackSmallOutline;
-            position.y = centerY;
-            position.x += x;
+            position.y = fNewYPos;
+            position.x += fXOffset;
             mpBackGroundSmallOutline->setPosition(position);
         }
         if (mpBackGroundLarge) {
             t3Vector position = mvPosBackLarge;
-            position.y = centerY;
-            position.x += x;
+            position.y = fNewYPos;
+            position.x += fXOffset;
             mpBackGroundLarge->setPosition(position);
         }
         if (mpBackGroundLargeOutline) {
             t3Vector position = mvPosBackLargeOutline;
-            position.y = centerY;
-            position.x += x;
+            position.y = fNewYPos;
+            position.x += fXOffset;
             mpBackGroundLargeOutline->setPosition(position);
         }
         if (mpBackGroundShadow) {
             t3Vector position = mvPosBackShadow;
-            position.y = centerY;
-            position.x += x;
+            position.y = fNewYPos;
+            position.x += fXOffset;
             mpBackGroundShadow->setPosition(position);
         }
         break;
@@ -1136,20 +1136,20 @@ void cScreenPopup::FillTextEntryBox()
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupP7cUITextPC13tPopupElement);
 #ifdef SKIP_ASM
 // Puts the element's string in the widget; an invalid element clears it.
-void cScreenPopup::setTextString(cUIText* text, const tPopupElement* element)
+void cScreenPopup::setTextString(cUIText* pText, const tPopupElement* ptElement)
 {
-    switch (element->eType) {
+    switch (ptElement->eType) {
     case ePopupStringType_Unicode:
-        text->setUnicodeString(reinterpret_cast<const unsigned short*>(element->Data));
+        pText->setUnicodeString(reinterpret_cast<const unsigned short*>(ptElement->Data));
         break;
     case ePopupStringType_Ascii:
-        text->setAsciiString(reinterpret_cast<const char*>(element->Data));
+        pText->setAsciiString(reinterpret_cast<const char*>(ptElement->Data));
         break;
     case ePopupStringType_ID:
-        text->setUnicodeStringByID(element->Data);
+        pText->setUnicodeStringByID(ptElement->Data);
         break;
     case ePopupStringType_Invalid:
-        text->setAsciiString("");
+        pText->setAsciiString("");
         break;
     }
 }
@@ -1158,39 +1158,39 @@ void cScreenPopup::setTextString(cUIText* text, const tPopupElement* element)
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringPC13tPopupElement);
 #ifdef SKIP_ASM
 // The element's text as a narrow string; an invalid element gives an empty one.
-void cScreenPopup::setTextString(cBXString& string, const tPopupElement* element)
+void cScreenPopup::setTextString(cBXString& bxString, const tPopupElement* ptElement)
 {
-    switch (element->eType) {
+    switch (ptElement->eType) {
     case ePopupStringType_Unicode: {
-        char* buffer = new ("setTextString", 0x100, 0) char[USTR_length(reinterpret_cast<const unsigned short*>(element->Data)) + 1];
-        strcpy(buffer, reinterpret_cast<const unsigned short*>(element->Data));
-        string = buffer;
+        char* buffer = new ("setTextString", 0x100, 0) char[USTR_length(reinterpret_cast<const unsigned short*>(ptElement->Data)) + 1];
+        strcpy(buffer, reinterpret_cast<const unsigned short*>(ptElement->Data));
+        bxString = buffer;
         if (buffer != 0) {
             delete[] buffer;
         }
         break;
     }
     case ePopupStringType_Ascii:
-        string = reinterpret_cast<const char*>(element->Data);
+        bxString = reinterpret_cast<const char*>(ptElement->Data);
         break;
     case ePopupStringType_ID: {
-        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(element->Data);
+        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(ptElement->Data);
         if (unicode != 0) {
             char* buffer = new ("setTextString", 0x100, 0) char[USTR_length(unicode) + 1];
             strcpy(buffer, unicode);
-            string = buffer;
+            bxString = buffer;
             if (buffer != 0) {
                 delete[] buffer;
             }
         } else {
             char fallback[64];
-            sprintf(fallback, "String %08x", element->Data);
-            string = fallback;
+            sprintf(fallback, "String %08x", ptElement->Data);
+            bxString = fallback;
         }
         break;
     }
     case ePopupStringType_Invalid:
-        string = "";
+        bxString = "";
         break;
     }
 }
@@ -1199,20 +1199,20 @@ void cScreenPopup::setTextString(cBXString& string, const tPopupElement* element
 INCLUDE_ASM("fe/fepopup", setTextString__12cScreenPopupR9cBXStringP7cUIText);
 #ifdef SKIP_ASM
 // Reads the widget's text into the string, narrowing a Unicode text.
-void cScreenPopup::setTextString(cBXString& string, cUIText* text)
+void cScreenPopup::setTextString(cBXString& bxString, cUIText* pText)
 {
-    const char* ascii = text->getAsciiString();
-    if (ascii) {
-        string = ascii;
+    const char* szText = pText->getAsciiString();
+    if (szText) {
+        bxString = szText;
     } else {
-        const unsigned short* unicode = text->getUnicodeString();
+        const unsigned short* unicode = pText->getUnicodeString();
         if (unicode) {
             char* buffer = new ("ScreenPopuponWidgetEvent", 0x100, 0) char[USTR_length(unicode) + 1];
             strcpy(buffer, unicode);
-            string = buffer;
+            bxString = buffer;
             delete[] buffer;
         } else {
-            string = "";
+            bxString = "";
         }
     }
 }
@@ -1221,32 +1221,32 @@ void cScreenPopup::setTextString(cBXString& string, cUIText* text)
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPC13tPopupElementP5tRect);
 #ifdef SKIP_ASM
 // Measures the element's text in the widget's font and scale; an invalid element has no size.
-void cScreenPopup::getStringSize(cUIText* text, const tPopupElement* element, tRect* rect)
+void cScreenPopup::getStringSize(cUIText* pText, const tPopupElement* ptElement, tRect* pRect)
 {
-    t3Vector scale;
-    text->getScale(scale);
-    text->getFont()->setScale(scale.x, scale.y);
-    switch (element->eType) {
+    t3Vector vScale;
+    pText->getScale(vScale);
+    pText->getFont()->setScale(vScale.x, vScale.y);
+    switch (ptElement->eType) {
     case ePopupStringType_Unicode:
-        text->getFont()->textExtent(reinterpret_cast<const unsigned short*>(element->Data), rect, false);
+        pText->getFont()->textExtent(reinterpret_cast<const unsigned short*>(ptElement->Data), pRect, false);
         break;
     case ePopupStringType_Ascii:
-        text->getFont()->textExtent(reinterpret_cast<const char*>(element->Data), rect, false);
+        pText->getFont()->textExtent(reinterpret_cast<const char*>(ptElement->Data), pRect, false);
         break;
     case ePopupStringType_ID: {
-        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(element->Data);
+        const unsigned short* unicode = SSXApp->getFELocale()->getStringByHash(ptElement->Data);
         if (unicode != 0) {
-            text->getFont()->textExtent(unicode, rect, false);
+            pText->getFont()->textExtent(unicode, pRect, false);
         } else {
             char fallback[64];
-            sprintf(fallback, "String %08x", element->Data);
-            text->getFont()->textExtent(fallback, rect, false);
+            sprintf(fallback, "String %08x", ptElement->Data);
+            pText->getFont()->textExtent(fallback, pRect, false);
         }
         break;
     }
     case ePopupStringType_Invalid:
-        rect->W = 0;
-        rect->H = 0;
+        pRect->W = 0;
+        pRect->H = 0;
         break;
     }
 }
@@ -1255,38 +1255,38 @@ void cScreenPopup::getStringSize(cUIText* text, const tPopupElement* element, tR
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPCcP5tRect);
 #ifdef SKIP_ASM
 // Measures string in the widget's font and scale; the height is one line.
-void cScreenPopup::getStringSize(cUIText* text, const char* string, tRect* rect)
+void cScreenPopup::getStringSize(cUIText* pText, const char* szString, tRect* pRect)
 {
-    t3Vector scale;
-    text->getScale(scale);
-    text->getFont()->setScale(scale.x, scale.y);
-    text->getFont()->textExtent(string, rect, false);
-    rect->H = scale.y * text->getFont()->getMaxCharHeight();
+    t3Vector vScale;
+    pText->getScale(vScale);
+    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->textExtent(szString, pRect, false);
+    pRect->H = vScale.y * pText->getFont()->getMaxCharHeight();
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextPCUsP5tRect);
 #ifdef SKIP_ASM
 // Measures string in the widget's font and scale; the height is one line.
-void cScreenPopup::getStringSize(cUIText* text, const unsigned short* string, tRect* rect)
+void cScreenPopup::getStringSize(cUIText* pText, const unsigned short* ustrString, tRect* pRect)
 {
-    t3Vector scale;
-    text->getScale(scale);
-    text->getFont()->setScale(scale.x, scale.y);
-    text->getFont()->textExtent(string, rect, false);
-    rect->H = scale.y * text->getFont()->getMaxCharHeight();
+    t3Vector vScale;
+    pText->getScale(vScale);
+    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->textExtent(ustrString, pRect, false);
+    pRect->H = vScale.y * pText->getFont()->getMaxCharHeight();
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", getStringSize__12cScreenPopupP7cUITextP5tRect);
 #ifdef SKIP_ASM
 // Stores the text widget's width and height in rect.
-void cScreenPopup::getStringSize(cUIText* text, tRect* rect)
+void cScreenPopup::getStringSize(cUIText* pText, tRect* pRect)
 {
-    t3Vector size;
-    text->getSize(size);
-    rect->W = size.x;
-    rect->H = size.y;
+    t3Vector vSize;
+    pText->getSize(vSize);
+    pRect->W = vSize.x;
+    pRect->H = vSize.y;
 }
 #endif
 
@@ -1364,30 +1364,30 @@ void cScreenPopup::adjustButtonPosition()
 INCLUDE_ASM("fe/fepopup", changePivot__12cScreenPopupP7cUITextUcf);
 #ifdef SKIP_ASM
 // Changes a text's pivot, moving it sideways by offset (half its width when 0) to match.
-void cScreenPopup::changePivot(cUIText* text, unsigned char pivot, float offset)
+void cScreenPopup::changePivot(cUIText* pText, unsigned char ucPivot, float fOffset)
 {
-    if (text->getPivot() == pivot) {
+    if (pText->getPivot() == ucPivot) {
         return;
     }
     t3Vector size;
     t3Vector position;
-    text->getSize(size);
-    text->getPosition(position);
-    text->setPivot(pivot);
-    if (offset == 0.0f) {
-        offset = size.x * 0.5f;
+    pText->getSize(size);
+    pText->getPosition(position);
+    pText->setPivot(ucPivot);
+    if (fOffset == 0.0f) {
+        fOffset = size.x * 0.5f;
     }
-    switch (pivot) {
+    switch (ucPivot) {
     case 17:
     case 18:
-        position.x += offset;
+        position.x += fOffset;
         break;
     case 9:
     case 10:
-        position.x -= offset;
+        position.x -= fOffset;
         break;
     }
-    text->setPosition(position);
+    pText->setPosition(position);
 }
 #endif
 
@@ -1503,31 +1503,31 @@ void cScreenPopup::getTextBoxSize(tPopupElement* element, t3Vector& size, float 
 INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 #ifdef SKIP_ASM
 // Adds each line's size to the box; lines end at "\\" or a carriage return.
-void cScreenPopup::getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size)
+void cScreenPopup::getTextBoxSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize)
 {
     tRect rect;
     int count = 0;
     int i = 0;
-    unsigned short* line = new ("getTextBoxSize", 0x100, 0) unsigned short[USTR_length(string) + 1];
+    unsigned short* line = new ("getTextBoxSize", 0x100, 0) unsigned short[USTR_length(pustrString) + 1];
     line[0] = 0;
-    int length = USTR_length(string);
+    int length = USTR_length(pustrString);
     while (i < length) {
-        unsigned short c = string[i];
-        unsigned short next = string[i + 1];
+        unsigned short c = pustrString[i];
+        unsigned short next = pustrString[i + 1];
         if (c == D_004A1C38 && next == c) {
             line[count] = 0;
-            getStringSize(text, line, &rect);
+            getStringSize(pText, line, &rect);
             i += 2;
             count = 0;
-            increaseBoxSize(size, rect);
-            size.y += 3.0f;
+            increaseBoxSize(vSize, rect);
+            vSize.y += 3.0f;
         } else if (c == 0xD) {
             line[count] = 0;
-            getStringSize(text, line, &rect);
+            getStringSize(pText, line, &rect);
             i++;
             count = 0;
-            increaseBoxSize(size, rect);
-            size.y += 3.0f;
+            increaseBoxSize(vSize, rect);
+            vSize.y += 3.0f;
         } else {
             line[count] = c;
             i++;
@@ -1536,9 +1536,9 @@ void cScreenPopup::getTextBoxSize(cUIText* text, const unsigned short* string, t
     }
     if (count != 0) {
         line[count] = 0;
-        getStringSize(text, line, &rect);
-        increaseBoxSize(size, rect);
-        size.y += 3.0f;
+        getStringSize(pText, line, &rect);
+        increaseBoxSize(vSize, rect);
+        vSize.y += 3.0f;
     }
     if (line) {
         delete[] line;
@@ -1548,31 +1548,31 @@ void cScreenPopup::getTextBoxSize(cUIText* text, const unsigned short* string, t
 
 INCLUDE_ASM("fe/fepopup", getTextBoxSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 #ifdef SKIP_ASM
-void cScreenPopup::getTextBoxSize(cUIText* text, const char* string, t3Vector& size)
+void cScreenPopup::getTextBoxSize(cUIText* pText, const char* szString, t3Vector& vSize)
 {
     tRect rect;
     int count = 0;
     int i = 0;
-    char* line = new ("getTextBoxSize", 0x100, 0) char[strlen(string) + 1];
+    char* line = new ("getTextBoxSize", 0x100, 0) char[strlen(szString) + 1];
     line[0] = 0;
-    int length = strlen(string);
+    int length = strlen(szString);
     while (i < length) {
-        char c = string[i];
-        char next = string[i + 1];
+        char c = szString[i];
+        char next = szString[i + 1];
         if (c == '\\' && next == c) {
             line[count] = 0;
-            getStringSize(text, line, &rect);
+            getStringSize(pText, line, &rect);
             i += 2;
-            increaseBoxSize(size, rect);
+            increaseBoxSize(vSize, rect);
             count = 0;
-            size.y += 3.0f;
+            vSize.y += 3.0f;
         } else if (c == 0xD) {
             line[count] = 0;
-            getStringSize(text, line, &rect);
+            getStringSize(pText, line, &rect);
             i++;
-            increaseBoxSize(size, rect);
+            increaseBoxSize(vSize, rect);
             count = 0;
-            size.y += 3.0f;
+            vSize.y += 3.0f;
         } else {
             line[count] = c;
             i++;
@@ -1581,8 +1581,8 @@ void cScreenPopup::getTextBoxSize(cUIText* text, const char* string, t3Vector& s
     }
     if (count != 0) {
         line[count] = 0;
-        getStringSize(text, line, &rect);
-        increaseBoxSize(size, rect);
+        getStringSize(pText, line, &rect);
+        increaseBoxSize(vSize, rect);
     }
     if (line) {
         delete[] line;
@@ -1593,28 +1593,28 @@ void cScreenPopup::getTextBoxSize(cUIText* text, const char* string, t3Vector& s
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP13tPopupElementR8t3Vector);
 #ifdef SKIP_ASM
 // A string ID with no string is shown as its number.
-void cScreenPopup::getMessageLineWrapSize(tPopupElement* element, t3Vector& size)
+void cScreenPopup::getMessageLineWrapSize(tPopupElement* ptElement, t3Vector& vSize)
 {
     if (mpMessageText == 0) {
         return;
     }
-    switch (element->eType) {
+    switch (ptElement->eType) {
     case ePopupStringType_Invalid:
         break;
     case ePopupStringType_Ascii:
-        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const char*>(element->Data), size);
+        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const char*>(ptElement->Data), vSize);
         break;
     case ePopupStringType_Unicode:
-        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const unsigned short*>(element->Data), size);
+        getMessageLineWrapSize(mpMessageText, reinterpret_cast<const unsigned short*>(ptElement->Data), vSize);
         break;
     case ePopupStringType_ID: {
-        const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
+        const unsigned short* string = SSXApp->getFELocale()->getStringByHash(ptElement->Data);
         if (string != 0) {
-            getMessageLineWrapSize(mpMessageText, string, size);
+            getMessageLineWrapSize(mpMessageText, string, vSize);
         } else {
             char number[64];
-            sprintf(number, "String %08x", element->Data);
-            getMessageLineWrapSize(mpMessageText, number, size);
+            sprintf(number, "String %08x", ptElement->Data);
+            getMessageLineWrapSize(mpMessageText, number, vSize);
         }
         break;
     }
@@ -1627,21 +1627,21 @@ INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCUsR8t
 // The break character: two in a row end a line (unnamed small data).
 
 // Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
-void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size)
+void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize)
 {
-    text->setWrap(true);
-    cFont* font = text->getFont();
+    pText->setWrap(true);
+    cFont* font = pText->getFont();
     if (font != 0) {
         int i = 0;
-        int length = USTR_length(string);
+        int length = USTR_length(pustrString);
         float width = 0.0f;
         bool wrapped = false;
         unsigned short* copy = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
-        USTR_copy(copy, string);
+        USTR_copy(copy, pustrString);
         t3Vector scale;
         t3Vector textSize;
-        text->getSize(textSize);
-        text->getScale(scale);
+        pText->getSize(textSize);
+        pText->getScale(scale);
         while (i < length) {
             if (copy[i] == D_004A1C38 && copy[i + 1] == copy[i]) {
                 width = 0.0f;
@@ -1650,7 +1650,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* s
                 float advance = font->charAdvance(copy[i]) * scale.x;
                 width += advance;
                 if (width > textSize.x) {
-                    size.x = width - advance;
+                    vSize.x = width - advance;
                     wrapped = true;
                     break;
                 }
@@ -1658,7 +1658,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const unsigned short* s
             }
         }
         if (!wrapped) {
-            size.x = width;
+            vSize.x = width;
         }
         if (copy != 0) {
             delete[] copy;
@@ -1671,19 +1671,19 @@ INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3
 #ifdef SKIP_ASM
 // Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
 // A doubled backslash or a carriage return starts the width again.
-void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3Vector& size)
+void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const char* pString, t3Vector& vSize)
 {
-    text->setWrap(true);
-    cFont* font = text->getFont();
+    pText->setWrap(true);
+    cFont* font = pText->getFont();
     if (font != 0) {
         float width = 0.0f;
         bool wrapped = false;
-        char* copy = new ("getMessageLineWrapSize", 0x100, 0) char[strlen(string) + 1];
-        strcpy(copy, string);
+        char* copy = new ("getMessageLineWrapSize", 0x100, 0) char[strlen(pString) + 1];
+        strcpy(copy, pString);
         t3Vector scale;
         t3Vector textSize;
-        text->getSize(textSize);
-        text->getScale(scale);
+        pText->getSize(textSize);
+        pText->getScale(scale);
         int i = 0;
         while (copy[i] != 0) {
             char ch = copy[i];
@@ -1698,7 +1698,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3V
                 float advance = font->charAdvance(copy[i]) * scale.x;
                 width += advance;
                 if (width > textSize.x) {
-                    size.x = width - advance;
+                    vSize.x = width - advance;
                     wrapped = true;
                     break;
                 }
@@ -1706,7 +1706,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3V
             }
         }
         if (!wrapped) {
-            size.x = width;
+            vSize.x = width;
         }
         if (copy != 0) {
             delete[] copy;
@@ -1718,34 +1718,34 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* text, const char* string, t3V
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP13tPopupElementR8t3Vectorfb);
 #ifdef SKIP_ASM
 // Sets the message (flag) or post text from the element, adding its wrapped height and the margin to size.
-void cScreenPopup::getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag)
+void cScreenPopup::getTextBoxWrapSize(tPopupElement* ptElement, t3Vector& vSize, float fGapDistance, bool bMessage)
 {
-    cUIText* text = flag ? mpMessageText : mpPostText;
-    if (text) {
-        switch (element->eType) {
+    cUIText* pText = bMessage ? mpMessageText : mpPostText;
+    if (pText) {
+        switch (ptElement->eType) {
         case 2:
-            getTextBoxWrapSize(text, reinterpret_cast<const char*>(element->Data), size);
+            getTextBoxWrapSize(pText, reinterpret_cast<const char*>(ptElement->Data), vSize);
             break;
         case 1:
-            getTextBoxWrapSize(text, reinterpret_cast<const unsigned short*>(element->Data), size);
+            getTextBoxWrapSize(pText, reinterpret_cast<const unsigned short*>(ptElement->Data), vSize);
             break;
         case 3: {
-            const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
+            const unsigned short* string = SSXApp->getFELocale()->getStringByHash(ptElement->Data);
             if (string) {
-                getTextBoxWrapSize(text, string, size);
+                getTextBoxWrapSize(pText, string, vSize);
             } else {
                 char buffer[64];
-                sprintf(buffer, "String %08x", element->Data);
-                getTextBoxWrapSize(text, buffer, size);
+                sprintf(buffer, "String %08x", ptElement->Data);
+                getTextBoxWrapSize(pText, buffer, vSize);
                 return; // the placeholder gets no margin
             }
             break;
         }
         case 0:
-            setTextString(text, element);
+            setTextString(pText, ptElement);
             return;
         }
-        size.y += margin;
+        vSize.y += fGapDistance;
     }
 }
 #endif
@@ -1753,21 +1753,21 @@ void cScreenPopup::getTextBoxWrapSize(tPopupElement* element, t3Vector& size, fl
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCUsR8t3Vector);
 #ifdef SKIP_ASM
 // Breaks the string at spaces so that no line is wider than the widget, adds its size and shows it.
-void cScreenPopup::getTextBoxWrapSize(cUIText* text, const unsigned short* string, t3Vector& size)
+void cScreenPopup::getTextBoxWrapSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize)
 {
-    text->setWrap(true);
-    cFont* font = text->getFont();
+    pText->setWrap(true);
+    cFont* font = pText->getFont();
     if (font != 0) {
-        int length = USTR_length(string);
+        int length = USTR_length(pustrString);
         int space = -1;
         float width = 0.0f;
         unsigned short* copy = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
         int i = 0;
-        USTR_copy(copy, string);
+        USTR_copy(copy, pustrString);
         t3Vector scale;
         t3Vector textSize;
-        text->getSize(textSize);
-        text->getScale(scale);
+        pText->getSize(textSize);
+        pText->getScale(scale);
         while (i < length) {
             if (copy[i] == D_004A1C38 && copy[i + 1] == copy[i]) {
                 space = -1;
@@ -1791,8 +1791,8 @@ void cScreenPopup::getTextBoxWrapSize(cUIText* text, const unsigned short* strin
                 i++;
             }
         }
-        getTextBoxSize(text, copy, size);
-        text->setUnicodeString(copy);
+        getTextBoxSize(pText, copy, vSize);
+        pText->setUnicodeString(copy);
         if (copy != 0) {
             delete[] copy;
         }
@@ -1803,30 +1803,30 @@ void cScreenPopup::getTextBoxWrapSize(cUIText* text, const unsigned short* strin
 INCLUDE_ASM("fe/fepopup", getTextBoxWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 #ifdef SKIP_ASM
 // An ASCII string is not wrapped.
-void cScreenPopup::getTextBoxWrapSize(cUIText* text, const char* string, t3Vector& size)
+void cScreenPopup::getTextBoxWrapSize(cUIText* pText, const char* pString, t3Vector& vSize)
 {
-    getTextBoxSize(text, string, size);
-    text->setAsciiString(string);
+    getTextBoxSize(pText, pString, vSize);
+    pText->setAsciiString(pString);
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", increaseBoxSize__12cScreenPopupR8t3VectorR5tRect);
 #ifdef SKIP_ASM
 // Grows the box to the widest line and adds the line's height.
-void cScreenPopup::increaseBoxSize(t3Vector& size, tRect& rect)
+void cScreenPopup::increaseBoxSize(t3Vector& vBox, tRect& rectString)
 {
-    if (size.x < rect.W)
+    if (vBox.x < rectString.W)
     {
-        size.x = rect.W;
+        vBox.x = rectString.W;
     }
-    size.y += rect.H;
+    vBox.y += rectString.H;
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", createConfirmationPopup__12cScreenPopupi);
 #ifdef SKIP_ASM
 // Pushes a yes/no popup that asks the player to confirm the chosen option.
-void cScreenPopup::createConfirmationPopup(int index)
+void cScreenPopup::createConfirmationPopup(int iEntryNum)
 {
     cScreenPopup* popup = new ("Confirmation Popup", 0x100, 0) cScreenPopup(mpEngine, this);
     mpConfirmPopup = popup;
@@ -1835,9 +1835,9 @@ void cScreenPopup::createConfirmationPopup(int index)
     popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
     popup->info.mvOffset = t3Vector(30.0f, 40.0f, 0.0f);
     popup->info.setLayerOffset(miLayerOffset + 3);
-    popup->info.setDefaultOption(mtConfirmation[index].iDefaultOption);
-    popup->info.mtMessage = mtConfirmation[index];
-    miActiveConfirmation = index;
+    popup->info.setDefaultOption(mtConfirmation[iEntryNum].iDefaultOption);
+    popup->info.mtMessage = mtConfirmation[iEntryNum];
+    miActiveConfirmation = iEntryNum;
     mpScreen->getEngine()->getStateStack()->pushPopup(mpConfirmPopup);
 }
 #endif
@@ -1845,88 +1845,88 @@ void cScreenPopup::createConfirmationPopup(int index)
 INCLUDE_ASM("fe/fepopup", adjustLayer__12cScreenPopupi);
 #ifdef SKIP_ASM
 // Raises every element's draw layer by layer. One drawLayer local for all of them, as in the PSP build.
-void cScreenPopup::adjustLayer(int layer)
+void cScreenPopup::adjustLayer(int iLayerOffset)
 {
     unsigned char drawLayer;
     if (mpBackGroundWhite) {
         drawLayer = mpBackGroundWhite->getDrawLayer();
-        mpBackGroundWhite->setDrawLayer(drawLayer + layer);
+        mpBackGroundWhite->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundRed) {
         drawLayer = mpBackGroundRed->getDrawLayer();
-        mpBackGroundRed->setDrawLayer(drawLayer + layer);
+        mpBackGroundRed->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundLarge) {
         drawLayer = mpBackGroundLarge->getDrawLayer();
-        mpBackGroundLarge->setDrawLayer(drawLayer + layer);
+        mpBackGroundLarge->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundLargeOutline) {
         drawLayer = mpBackGroundLargeOutline->getDrawLayer();
-        mpBackGroundLargeOutline->setDrawLayer(drawLayer + layer);
+        mpBackGroundLargeOutline->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundSmall) {
         drawLayer = mpBackGroundSmall->getDrawLayer();
-        mpBackGroundSmall->setDrawLayer(drawLayer + layer);
+        mpBackGroundSmall->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundSmallOutline) {
         drawLayer = mpBackGroundSmallOutline->getDrawLayer();
-        mpBackGroundSmallOutline->setDrawLayer(drawLayer + layer);
+        mpBackGroundSmallOutline->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundShadow) {
         drawLayer = mpBackGroundShadow->getDrawLayer();
-        mpBackGroundShadow->setDrawLayer(drawLayer + layer);
+        mpBackGroundShadow->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundGreyFade) {
         drawLayer = mpBackGroundGreyFade->getDrawLayer();
-        mpBackGroundGreyFade->setDrawLayer(drawLayer + layer);
+        mpBackGroundGreyFade->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpBackGroundBlack) {
         drawLayer = mpBackGroundBlack->getDrawLayer();
-        mpBackGroundBlack->setDrawLayer(drawLayer + layer);
+        mpBackGroundBlack->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpMessageText) {
         drawLayer = mpMessageText->getDrawLayer();
-        mpMessageText->setDrawLayer(drawLayer + layer);
+        mpMessageText->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpTitleText) {
         drawLayer = mpTitleText->getDrawLayer();
-        mpTitleText->setDrawLayer(drawLayer + layer);
+        mpTitleText->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpPostText) {
         drawLayer = mpPostText->getDrawLayer();
-        mpPostText->setDrawLayer(drawLayer + layer);
+        mpPostText->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpEntryText) {
         drawLayer = mpEntryText->getDrawLayer();
-        mpEntryText->setDrawLayer(drawLayer + layer);
+        mpEntryText->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpStaticBox) {
         drawLayer = mpStaticBox->getDrawLayer();
-        mpStaticBox->setDrawLayer(drawLayer + layer);
+        mpStaticBox->setDrawLayer(drawLayer + iLayerOffset);
     }
     if (mpEnterBoxBackground) {
         drawLayer = mpEnterBoxBackground->getDrawLayer();
-        mpEnterBoxBackground->setDrawLayer(drawLayer + layer);
+        mpEnterBoxBackground->setDrawLayer(drawLayer + iLayerOffset);
     }
     cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C50));
     if (back) {
         drawLayer = back->getDrawLayer();
-        back->setDrawLayer(drawLayer + layer);
+        back->setDrawLayer(drawLayer + iLayerOffset);
     }
     cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C58));
     if (cross) {
         drawLayer = cross->getDrawLayer();
-        cross->setDrawLayer(drawLayer + layer);
+        cross->setDrawLayer(drawLayer + iLayerOffset);
     }
     cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32(D_004A15E0));
     if (confirm) {
         drawLayer = confirm->getDrawLayer();
-        confirm->setDrawLayer(drawLayer + layer);
+        confirm->setDrawLayer(drawLayer + iLayerOffset);
     }
     for (int i = 0; i < 5; i++) {
         if (mpOptions[i]) {
             drawLayer = mpOptions[i]->getDrawLayer();
-            mpOptions[i]->setDrawLayer(drawLayer + layer);
+            mpOptions[i]->setDrawLayer(drawLayer + iLayerOffset);
         }
     }
 }
@@ -2008,16 +2008,16 @@ INCLUDE_RODATA("fe/fepopup", D_00466110);
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__12cScreenPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Event 5 colours the selected option; the pair's static box is coloured in its place.
-int cScreenPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cScreenPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event)
+    switch (Event)
     {
     case 5:
     {
-        int selected = menu->mScrollItemCurrent;
-        for (int i = 0; i < menu->mScrollItemNum; i++)
+        int selected = pMenu->mScrollItemCurrent;
+        for (int i = 0; i < pMenu->mScrollItemNum; i++)
         {
-            cUIThing* thing = static_cast<cUIThing*>(menu->mList.getByIndex(i));
+            cUIThing* thing = static_cast<cUIThing*>(pMenu->mList.getByIndex(i));
             if (thing == mpTextBoxPair)
             {
                 thing = mpStaticBox;
@@ -2048,15 +2048,15 @@ int cScreenPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int i
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__12cScreenPopupP8cUIThingUi);
 #ifdef SKIP_ASM
 // The options either ask for a confirmation or report to the parent; the text box opens the keyboard.
-void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cScreenPopup::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT:
         if (meType != 0) {
             bool handled = false;
             mbNoEntryOnNext = false;
             for (int i = 0; i < 5; i++) {
-                if (widget == mpOptions[i]) {
+                if (pWidget == mpOptions[i]) {
                     if (mtConfirmation[i].eType) {
                         createConfirmationPopup(i);
                     } else {
@@ -2066,7 +2066,7 @@ void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                     break;
                 }
             }
-            if (!handled && widget == mpTextBoxPair) {
+            if (!handled && pWidget == mpTextBoxPair) {
                 mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(getEngine(), this, false, 15);
                 mpKeyboard->setMaxCharacters(miMaxCharacters);
                 mpScreen->getEngine()->getStateStack()->pushPopup(mpKeyboard);
@@ -2093,7 +2093,7 @@ void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     default:
-        mpParentState->onWidgetEvent(widget, event);
+        mpParentState->onWidgetEvent(pWidget, Event);
         break;
     }
 }
@@ -2101,22 +2101,22 @@ void cScreenPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_ASM("fe/fepopup", hideWidgetSafe__12cScreenPopupP8cUIThing);
 #ifdef SKIP_ASM
-void cScreenPopup::hideWidgetSafe(cUIThing* thing)
+void cScreenPopup::hideWidgetSafe(cUIThing* pWidget)
 {
-    if (thing)
+    if (pWidget)
     {
-        thing->setVisible(false);
+        pWidget->setVisible(false);
     }
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", showWidgetSafe__12cScreenPopupP8cUIThing);
 #ifdef SKIP_ASM
-void cScreenPopup::showWidgetSafe(cUIThing* thing)
+void cScreenPopup::showWidgetSafe(cUIThing* pWidget)
 {
-    if (thing)
+    if (pWidget)
     {
-        thing->setVisible(true);
+        pWidget->setVisible(true);
     }
 }
 #endif
@@ -2152,12 +2152,12 @@ void cScreenPopup::onRender2D()
 INCLUDE_ASM("fe/fepopup", onPopupEvent__12cScreenPopupP8cUIStateUi);
 #ifdef SKIP_ASM
 // The event numbers have no PSP names.
-void cScreenPopup::onPopupEvent(cUIState* popup, unsigned int event)
+void cScreenPopup::onPopupEvent(cUIState* pPopup, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case 0x15:
-        if (popup == mpKeyboard) {
-            static_cast<cKeyboardPopup*>(popup)->setInputText(mszInputText);
+        if (pPopup == mpKeyboard) {
+            static_cast<cKeyboardPopup*>(pPopup)->setInputText(mszInputText);
             mpKeyboard->setStatic(mszStaticText);
         }
         break;
@@ -2176,10 +2176,10 @@ void cScreenPopup::onPopupEvent(cUIState* popup, unsigned int event)
         getEngine()->getStateStack()->pop(1);
         break;
     case 0x16:
-        if (popup == mpKeyboard) {
+        if (pPopup == mpKeyboard) {
             mpKeyboard = 0;
         }
-        if (popup == mpConfirmPopup) {
+        if (pPopup == mpConfirmPopup) {
             mpConfirmPopup = 0;
             if (miConfimationReturnCode != -1) {
                 mpParentState->onPopupEvent(this, miConfimationReturnCode);
@@ -2193,33 +2193,33 @@ void cScreenPopup::onPopupEvent(cUIState* popup, unsigned int event)
 INCLUDE_ASM("fe/fepopup", checkAndFixTextEntry__12cScreenPopupP7cUITextPCc);
 #ifdef SKIP_ASM
 // Shows the typed string, cut short with "..." if it doesn't fit the widget.
-void cScreenPopup::checkAndFixTextEntry(cUIText* text, const char* string)
+void cScreenPopup::checkAndFixTextEntry(cUIText* pText, const char* szNewString)
 {
     t3Vector scale;
     t3Vector textSize;
-    text->getScale(scale);
-    text->getSize(textSize);
-    text->getFont()->setScale(scale.x, scale.y);
+    pText->getScale(scale);
+    pText->getSize(textSize);
+    pText->getFont()->setScale(scale.x, scale.y);
     bool trimmed = false;
     char* buffer = new ("checkAndFixTextEntry", 0x100, 0) char[miMaxCharacters + 4];
-    int last = strlen(string) - 1;
-    strcpy(buffer, string);
+    int last = strlen(szNewString) - 1;
+    strcpy(buffer, szNewString);
     tRect rect;
     tRect ellipsisRect;
     const char* ellipsis = D_004A1BD0;
-    text->getFont()->textExtent(ellipsis, &ellipsisRect, false);
-    text->getFont()->textExtent(buffer, &rect, false);
+    pText->getFont()->textExtent(ellipsis, &ellipsisRect, false);
+    pText->getFont()->textExtent(buffer, &rect, false);
     while (textSize.x - ellipsisRect.W - 1.0f < rect.W) {
         trimmed = true;
         buffer[last] = 0;
         last--;
-        text->getFont()->textExtent(buffer, &rect, false);
+        pText->getFont()->textExtent(buffer, &rect, false);
     }
     if (trimmed) {
         strcat(buffer, ellipsis);
-        text->setAsciiString(buffer);
+        pText->setAsciiString(buffer);
     } else {
-        text->setAsciiString(string);
+        pText->setAsciiString(szNewString);
     }
     if (buffer) {
         delete[] buffer;
@@ -2244,25 +2244,25 @@ INCLUDE_RODATA("fe/fepopup", D_004661A0);
 
 INCLUDE_ASM("fe/fepopup", initBuySongByCredit__13cBuyPopupInfoPCci);
 #ifdef SKIP_ASM
-void cBuyPopupInfo::initBuySongByCredit(const char* name, int credits)
+void cBuyPopupInfo::initBuySongByCredit(const char* songName, int creditsLeft)
 {
     setItemType(GetHashValue32("kT_OVRSong"));
-    setItemName(name);
+    setItemName(songName);
     setQuestion(GetHashValue32("kT_OVRCMNBuySongCredit"));
-    setCreditsLeft(credits);
+    setCreditsLeft(creditsLeft);
 }
 #endif
 
 INCLUDE_ASM("fe/fepopup", initBuySong__13cBuyPopupInfoPCcii);
 #ifdef SKIP_ASM
-void cBuyPopupInfo::initBuySong(const char* name, int cost, int cash)
+void cBuyPopupInfo::initBuySong(const char* songName, int cost, int money)
 {
     setItemType(GetHashValue32("kT_OVRSong"));
-    setItemName(name);
+    setItemName(songName);
     setQuestion(GetHashValue32("kT_16BuyMusicTrack"));
     setCreditsLeft(-1);
     setCost(cost);
-    setCash(cash);
+    setCash(money);
 }
 #endif
 
@@ -2334,8 +2334,8 @@ void cBuyPopupInfo::initBuyBolt(const char* name, int cost, int cash)
 
 INCLUDE_ASM("fe/fepopup", __16cUIStateBuyPopupP9cUIEngineP8cUIStatec);
 #ifdef SKIP_ASM
-cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum)
-    : cFEState(engine, parentState)
+cUIStateBuyPopup::cUIStateBuyPopup(cUIEngine* pEngine, cUIState* pParentState, char userNum)
+    : cFEState(pEngine, pParentState)
 {
     mHashName = 7;
     mUserNum = userNum;
@@ -2361,10 +2361,10 @@ void cUIStateBuyPopup::onCreateScreen()
 INCLUDE_ASM("fe/fepopup", onWidgetCreate__16cUIStateBuyPopupP8cUIThing);
 #ifdef SKIP_ASM
 // Fills the popup's texts from mInfo and hides the cost or cash group, depending on the credits.
-void cUIStateBuyPopup::onWidgetCreate(cUIThing* widget)
+void cUIStateBuyPopup::onWidgetCreate(cUIThing* pWidget)
 {
-    cUIText* text = static_cast<cUIText*>(widget);
-    unsigned int hashName = widget->getHashName();
+    cUIText* text = static_cast<cUIText*>(pWidget);
+    unsigned int hashName = pWidget->getHashName();
     if (hashName == GetHashValue32("item type")) {
         if (mInfo.mItemType.eType == ePopupStringType_Ascii) {
             text->setAsciiString(reinterpret_cast<const char*>(mInfo.mItemType.Data));
@@ -2405,11 +2405,11 @@ void cUIStateBuyPopup::onWidgetCreate(cUIThing* widget)
         }
     } else if (hashName == GetHashValue32("group credit")) {
         if (mInfo.mCreditsLeft <= 0) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
     } else if (hashName == GetHashValue32("group cash")) {
         if (mInfo.mCreditsLeft > 0) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
     }
 }
@@ -2418,11 +2418,11 @@ void cUIStateBuyPopup::onWidgetCreate(cUIThing* widget)
 INCLUDE_ASM("fe/fepopup", onWidgetMenu__16cUIStateBuyPopupP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Menu events 7 to 9 are handled (0x100); everything else is passed on (0x101).
-int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cUIStateBuyPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
     int result = 0x101;
-    if (event < 10) {
-        if (event < 7) {
+    if (Event < 10) {
+        if (Event < 7) {
             result = 0x101;
         } else {
             return cUIThing::kDEFAULTFRAMEJUMP;
@@ -2435,10 +2435,10 @@ int cUIStateBuyPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned i
 INCLUDE_ASM("fe/fepopup", onWidgetEvent__16cUIStateBuyPopupP8cUIThingUi);
 #ifdef SKIP_ASM
 // Event 5 records whether the chosen widget is the "yes" button.
-void cUIStateBuyPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cUIStateBuyPopup::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget && event == cUIState::kONNEXT) {
-        if (widget->getHashName() == GetHashValue32("yes")) {
+    if (pWidget && Event == cUIState::kONNEXT) {
+        if (pWidget->getHashName() == GetHashValue32("yes")) {
             mAccept = true;
         } else {
             mAccept = false;

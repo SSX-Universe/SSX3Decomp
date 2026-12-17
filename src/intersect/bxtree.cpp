@@ -10,13 +10,13 @@ INCLUDE_ASM("intersect/bxtree", __as__12bxSphereTreeRC12bxSphereTree);
 #ifdef SKIP_ASM
 // Copies the transform and the info block, which treeInfo is pointed at; the scale, worst case and sort
 // axes aren't copied.
-bxSphereTree& bxSphereTree::operator=(const bxSphereTree& other)
+bxSphereTree& bxSphereTree::operator=(const bxSphereTree& aTree)
 {
     for (int i = 0; i < 8; i++) {
-        axis[i] = other.axis[i];
+        axis[i] = aTree.axis[i];
     }
-    transCenter = other.transCenter;
-    staticInfo = other.staticInfo;
+    transCenter = aTree.transCenter;
+    staticInfo = aTree.staticInfo;
     treeInfo = &staticInfo;
     return *this;
 }
@@ -25,27 +25,27 @@ bxSphereTree& bxSphereTree::operator=(const bxSphereTree& other)
 INCLUDE_ASM("intersect/bxtree", Load__12bxSphereTreePUci);
 #ifdef SKIP_ASM
 // Points the tree at its packed data: two sizes, the header fields, then the levels and the compressed tree.
-int bxSphereTree::Load(unsigned char* data, int treeID)
+int bxSphereTree::Load(unsigned char* staticBuf, int aTreeID)
 {
-    if (data == 0) {
+    if (staticBuf == 0) {
         return 0;
     }
-    staticInfo.treeID = treeID;
+    staticInfo.treeID = aTreeID;
     staticInfo.lastBufID = 0;
     treeInfo = &staticInfo;
     staticInfo.refCount = 1;
     int compressedSize;
     int bitSize;
-    MEM_copy(&compressedSize, data, 4);
-    MEM_copy(&bitSize, data + 4, 4);
-    MEM_copy(&treeInfo->isCompressed, data + 8, 4);
-    MEM_copy(&treeInfo->depth, data + 0xC, 4);
-    MEM_copy(&treeInfo->rootCenter, data + 0x10, sizeof(t3Vector));
-    MEM_copy(&treeInfo->centerOfMass, data + 0x1C, sizeof(t3Vector));
-    MEM_copy(treeInfo->momentOfInertia, data + 0x28, sizeof(treeInfo->momentOfInertia));
-    MEM_copy(treeInfo->invMomentOfInertia, data + 0x4C, sizeof(treeInfo->invMomentOfInertia));
+    MEM_copy(&compressedSize, staticBuf, 4);
+    MEM_copy(&bitSize, staticBuf + 4, 4);
+    MEM_copy(&treeInfo->isCompressed, staticBuf + 8, 4);
+    MEM_copy(&treeInfo->depth, staticBuf + 0xC, 4);
+    MEM_copy(&treeInfo->rootCenter, staticBuf + 0x10, sizeof(t3Vector));
+    MEM_copy(&treeInfo->centerOfMass, staticBuf + 0x1C, sizeof(t3Vector));
+    MEM_copy(treeInfo->momentOfInertia, staticBuf + 0x28, sizeof(treeInfo->momentOfInertia));
+    MEM_copy(treeInfo->invMomentOfInertia, staticBuf + 0x4C, sizeof(treeInfo->invMomentOfInertia));
     // One cursor walks the variable part: the levels, the compressed tree, then to the end of the data.
-    unsigned char* cursor = data + 0x70;
+    unsigned char* cursor = staticBuf + 0x70;
     treeInfo->levels = reinterpret_cast<tLevel*>(cursor);
     cursor += (treeInfo->depth + 1) * sizeof(tLevel);
     treeInfo->cmpTree = cursor;
@@ -62,23 +62,23 @@ int bxSphereTree::Load(unsigned char* data, int treeID)
     center.z = treeInfo->rootCenter.z;
     center.w = 1.0f;
     transCenter = center;
-    return cursor - data;
+    return cursor - staticBuf;
 }
 #endif
 
 INCLUDE_ASM("intersect/bxtree", IsRiderTreeCollision__12bxSphereTreePC16cRiderSphereTreeR8t4VectorT2);
 #ifdef SKIP_ASM
-bool bxSphereTree::IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm)
+bool bxSphereTree::IsRiderTreeCollision(const cRiderSphereTree* aTree, t4Vector& overlap, t4Vector& loc)
 {
     decompressTree();
-    if (!isSphereCollision(rider->boundCen, rider->boundRad, transCenter, 0, 0, hitPos, hitNorm)) {
+    if (!isSphereCollision(aTree->boundCen, aTree->boundRad, transCenter, 0, 0, overlap, loc)) {
         return false;
     }
-    if (rider->listLen == 0) {
+    if (aTree->listLen == 0) {
         return true;
     }
-    for (int i = 0; i < rider->listLen; i++) {
-        if (isSphereCollision(rider->sphList[i].cen, rider->sphList[i].rad, transCenter, 0, 0, hitPos, hitNorm)) {
+    for (int i = 0; i < aTree->listLen; i++) {
+        if (isSphereCollision(aTree->sphList[i].cen, aTree->sphList[i].rad, transCenter, 0, 0, overlap, loc)) {
             return true;
         }
     }
@@ -89,17 +89,17 @@ bool bxSphereTree::IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector&
 INCLUDE_ASM("intersect/bxtree", Is2SidedTriCollision__12bxSphereTreeRC8t4VectorN31R8t4VectorT5);
 #ifdef SKIP_ASM
 // IsTriCollision against the side of the triangle the tree's centre is on.
-bool bxSphereTree::Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c,
-                                        const t4Vector& normal, t4Vector& hitPos, t4Vector& hitNorm)
+bool bxSphereTree::Is2SidedTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3,
+                                        const t4Vector& normal, t4Vector& overlap, t4Vector& loc)
 {
-    float dist = normal * (transCenter - a);
+    float dist = normal * (transCenter - p1);
     if (EA::Math::fAbs(dist) > GetRadius()) {
         return false;
     }
     if (dist < 0.0f) {
-        return IsTriCollision(a, b, c, normal * -1.0f, hitPos, hitNorm);
+        return IsTriCollision(p1, p2, p3, normal * -1.0f, overlap, loc);
     }
-    return IsTriCollision(a, b, c, normal, hitPos, hitNorm);
+    return IsTriCollision(p1, p2, p3, normal, overlap, loc);
 }
 #endif
 
@@ -116,14 +116,14 @@ void bxSphereTree::Draw()
 INCLUDE_ASM("intersect/bxtree", drawLeaves__12bxSphereTreeiRC8t4Vectorii);
 #ifdef SKIP_ASM
 // Debug drawing: walks the tree down to the given depth and draws each leaf's sphere (green) at its centre.
-void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int node)
+void bxSphereTree::drawLeaves(int desLevel, const t4Vector& center, int level, int index)
 {
-    if (level < depth) {
+    if (level < desLevel) {
         float offset = treeInfo->levels[level + 1].cenOffset;
         for (int i = 0; i < 8; i++) {
-            if ((treeInfo->bitTree[node] >> i) & 1) {
+            if ((treeInfo->bitTree[index] >> i) & 1) {
                 t4Vector childCenter = center + axis[i] * offset;
-                drawLeaves(depth, childCenter, level + 1, node + (i + 1) * treeInfo->levels[level].indexOffset);
+                drawLeaves(desLevel, childCenter, level + 1, index + (i + 1) * treeInfo->levels[level].indexOffset);
             }
         }
     } else {

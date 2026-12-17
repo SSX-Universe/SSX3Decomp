@@ -13,9 +13,9 @@ int kScriptMemHeaderSize = 4;
 
 INCLUDE_ASM("inseq/inseq", __11cScriptHeapPci);
 #ifdef SKIP_ASM
-cScriptHeap::cScriptHeap(char* heap, int heapSize)
+cScriptHeap::cScriptHeap(char* pHeap, int heapSize)
 {
-    mpHeap = heap;
+    mpHeap = pHeap;
     mHeapSize = heapSize;
     mpTopFreeBlock = (tFreeBlock*)mpHeap;
     mpTopFreeBlock->pNext = 0;
@@ -63,12 +63,12 @@ char* cScriptHeap::AllocMem(unsigned int size)
 INCLUDE_ASM("inseq/inseq", FreeMem__11cScriptHeapPc);
 #ifdef SKIP_ASM
 // Puts a block back in the address-ordered free list, joining it with the free blocks next to it.
-void cScriptHeap::FreeMem(char* memory)
+void cScriptHeap::FreeMem(char* pMem)
 {
-    if (memory == 0) {
+    if (pMem == 0) {
         return;
     }
-    tFreeBlock* freed = reinterpret_cast<tFreeBlock*>(memory - 8);
+    tFreeBlock* freed = reinterpret_cast<tFreeBlock*>(pMem - 8);
     if (mpTopFreeBlock == 0) {
         mpTopFreeBlock = freed;
         return;
@@ -175,18 +175,18 @@ void func_00272550(void* memory)
 INCLUDE_ASM("inseq/inseq", GetCubicSplineValue__FfPf);
 #ifdef SKIP_ASM
 // Evaluates the cubic coeffs[0]*t^3 + coeffs[1]*t^2 + coeffs[2]*t + coeffs[3].
-float GetCubicSplineValue(float t, float* coeffs)
+float GetCubicSplineValue(float paramValue, float* pCoefficientArray)
 {
-    float result;
-    if (t != 0.0f) {
-        result = coeffs[0];
-        result = result * t + coeffs[1];
-        result = result * t + coeffs[2];
-        result = result * t + coeffs[3];
+    float splineValue;
+    if (paramValue != 0.0f) {
+        splineValue = pCoefficientArray[0];
+        splineValue = splineValue * paramValue + pCoefficientArray[1];
+        splineValue = splineValue * paramValue + pCoefficientArray[2];
+        splineValue = splineValue * paramValue + pCoefficientArray[3];
     } else {
-        result = coeffs[3];
+        splineValue = pCoefficientArray[3];
     }
-    return result;
+    return splineValue;
 }
 #endif
 
@@ -249,12 +249,12 @@ void cScriptPlayerChannelSpline::Stop()
 INCLUDE_ASM("inseq/inseq", Update__26cScriptPlayerChannelSplineffRi);
 #ifdef SKIP_ASM
 // Moves on to the next key once its frame is reached, then samples the current spline segment.
-bool cScriptPlayerChannelSpline::Update(float currFrame, float frameDelta, int& eventBits)
+bool cScriptPlayerChannelSpline::Update(float currFrameNum, float frameDelta, int& events)
 {
     if (mpNextKey == 0) {
         return false;
     }
-    if (mpNextKey->frameNum <= currFrame) {
+    if (mpNextKey->frameNum <= currFrameNum) {
         mpCurrKey = mpNextKey;
         mCurrKeyIndex++;
         mpCurrKeyCustom = 0;
@@ -269,16 +269,16 @@ bool cScriptPlayerChannelSpline::Update(float currFrame, float frameDelta, int& 
         mpNextKey = reinterpret_cast<tInSeqSplineChannelKey*>(reinterpret_cast<char*>(mpCurrKey)
                                                               + mpCurrKey->keySize);
     }
-    mCurrKeyValue = GetCubicSplineValue(currFrame - mpCurrKey->frameNum, mpCurrKey->splineCoef);
+    mCurrKeyValue = GetCubicSplineValue(currFrameNum - mpCurrKey->frameNum, mpCurrKey->splineCoef);
     return true;
 }
 #endif
 
 INCLUDE_ASM("inseq/inseq", __6cInSeqPcUiiP10cInSeqComm);
 #ifdef SKIP_ASM
-cInSeq::cInSeq(char* heap, unsigned int heapSize, int maxScripts, cInSeqComm* comm) : mHeap(heap, heapSize)
+cInSeq::cInSeq(char* pHeap, unsigned int heapSize, int maxScripts, cInSeqComm* pCommInterface) : mHeap(pHeap, heapSize)
 {
-    mpCommInterface = comm;
+    mpCommInterface = pCommInterface;
     mMaxScripts = maxScripts;
     mpScriptHeap = 0;
     mpScriptUnused = 0;
@@ -318,7 +318,7 @@ void cInSeq::UpdateFrame()
 INCLUDE_ASM("inseq/inseq", ReadyPlayer__6cInSeqPCc);
 #ifdef SKIP_ASM
 // Moves a free script slot to the used list and loads the script into it; returns the slot's ID.
-int cInSeq::ReadyPlayer(const char* script)
+int cInSeq::ReadyPlayer(const char* pScriptData)
 {
     tScriptMainNode* node = mpScriptUnused;
     mpScriptUnused = node->pNext;
@@ -327,7 +327,7 @@ int cInSeq::ReadyPlayer(const char* script)
         mpScriptUnused->pPrev = 0;
     }
 
-    node->script.Init(script, this, node->index);
+    node->script.Init(pScriptData, this, node->index);
 
     node->pNext = mpScriptUsed;
     if (mpScriptUsed != 0) {
@@ -469,8 +469,8 @@ INCLUDE_ASM("inseq/inseq", GetPlayer__6cInSeqi);
 // A slot with no script data has no player.
 cScriptPlayerMain* cInSeq::GetPlayer(int playerID)
 {
-    tScriptMainNode* node = &mpScriptHeap[playerID];
-    return node->script.mpData != 0 ? &node->script : 0;
+    tScriptMainNode* pPlayerNodeForPlay = &mpScriptHeap[playerID];
+    return pPlayerNodeForPlay->script.mpData != 0 ? &pPlayerNodeForPlay->script : 0;
 }
 #endif
 
@@ -575,12 +575,12 @@ void cScriptPlayerChannelBlock::Stop()
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelBlockffRi);
 #ifdef SKIP_ASM
 // Drops the blocks that have ended and activates the keys that have started. False when nothing is left.
-bool cScriptPlayerChannelBlock::Update(float frame, float prevFrame, int& events)
+bool cScriptPlayerChannelBlock::Update(float currFrameNum, float frameDelta, int& events)
 {
     tBlockEntry* prev = 0;
     tBlockEntry* entry = mpActiveBlockList;
     while (entry != 0) {
-        if (entry->data.scriptEndFrame <= frame) {
+        if (entry->data.scriptEndFrame <= currFrameNum) {
             events |= 8;
             if (prev == 0) {
                 mpActiveBlockList = entry->pNext;
@@ -596,7 +596,7 @@ bool cScriptPlayerChannelBlock::Update(float frame, float prevFrame, int& events
         }
     }
     do {
-        if (mpNextKey == 0 || !(frame - mpNextKey->frameStart >= 0.0f)) {
+        if (mpNextKey == 0 || !(currFrameNum - mpNextKey->frameStart >= 0.0f)) {
             break;
         }
         events |= 4;
@@ -636,17 +636,17 @@ int cScriptPlayerChannelBlock::GetNextKeyFrame()
 
 INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelBlockP21tInSeqBlockChannelKey);
 #ifdef SKIP_ASM
-tBlockEntry* cScriptPlayerChannelBlock::AddActiveKey(tInSeqBlockChannelKey* key)
+tBlockEntry* cScriptPlayerChannelBlock::AddActiveKey(tInSeqBlockChannelKey* pKey)
 {
-    tBlockEntry* entry = &mpBlockArray[key->track];
-    entry->data.value = key->enumVal;
-    entry->data.track = key->track;
-    entry->data.overlapInFrames = key->numOverlapFrames;
-    entry->data.scriptStartFrame = key->frameStart;
-    entry->data.scriptEndFrame = key->frameEnd;
+    tBlockEntry* entry = &mpBlockArray[pKey->track];
+    entry->data.value = pKey->enumVal;
+    entry->data.track = pKey->track;
+    entry->data.overlapInFrames = pKey->numOverlapFrames;
+    entry->data.scriptStartFrame = pKey->frameStart;
+    entry->data.scriptEndFrame = pKey->frameEnd;
     entry->pCustom = 0;
-    if (key->keySize > 16) {
-        entry->pCustom = &key->customDataStart;
+    if (pKey->keySize > 16) {
+        entry->pCustom = &pKey->customDataStart;
     }
     entry->pNext = mpActiveBlockList;
     mpActiveBlockList = entry;
@@ -695,18 +695,18 @@ cScriptPlayerChannelEvent::~cScriptPlayerChannelEvent()
 INCLUDE_ASM("inseq/inseq", Play__25cScriptPlayerChannelEventPCcP19cScriptPlayerEntityRi);
 #ifdef SKIP_ASM
 // Starts the channel on its data, firing the keys at frame 0; returns whether keys are left.
-bool cScriptPlayerChannelEvent::Play(const char* data, cScriptPlayerEntity* owner, int& eventBits)
+bool cScriptPlayerChannelEvent::Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events)
 {
-    mpData = data;
-    mpOwner = owner;
-    mpHeader = reinterpret_cast<tInSeqEventChannelHeader*>(const_cast<char*>(data));
+    mpData = pScriptData;
+    mpOwner = pOwner;
+    mpHeader = reinterpret_cast<tInSeqEventChannelHeader*>(const_cast<char*>(pScriptData));
     if (mpHeader->numKeys != 0) {
-        mpEventArray = reinterpret_cast<tEventEntry*>(owner->mpOwner->mpManager->mHeap.AllocMem(
+        mpEventArray = reinterpret_cast<tEventEntry*>(pOwner->mpOwner->mpManager->mHeap.AllocMem(
             mpHeader->maxSimultaneousEvents * sizeof(tEventEntry)));
         mNextKeyIndex = 0;
         mpNextKey = reinterpret_cast<tInSeqEventChannelKey*>(&mpHeader->keyStart);
         while (mpNextKey && mpNextKey->frameNum == 0) {
-            eventBits |= 0x10;
+            events |= 0x10;
             AddActiveKey(mpNextKey);
             LoadNextScriptKey();
             mEventFrame = 0.0f;
@@ -738,17 +738,17 @@ void cScriptPlayerChannelEvent::Stop()
 
 INCLUDE_ASM("inseq/inseq", Update__25cScriptPlayerChannelEventffRi);
 #ifdef SKIP_ASM
-bool cScriptPlayerChannelEvent::Update(float currFrame, float frameDelta, int& eventBits)
+bool cScriptPlayerChannelEvent::Update(float currFrameNum, float frameDelta, int& events)
 {
-    if (mEventFrame != currFrame) {
+    if (mEventFrame != currFrameNum) {
         mNumActiveEvents = 0;
     }
     while (mpNextKey) {
         float keyFrame = mpNextKey->frameNum;
-        if (currFrame < keyFrame) {
+        if (currFrameNum < keyFrame) {
             break;
         }
-        eventBits |= 0x10;
+        events |= 0x10;
         AddActiveKey(mpNextKey);
         mEventFrame = keyFrame;
         LoadNextScriptKey();
@@ -777,16 +777,16 @@ int cScriptPlayerChannelEvent::GetNextKeyFrame()
 
 INCLUDE_ASM("inseq/inseq", AddActiveKey__25cScriptPlayerChannelEventP21tInSeqEventChannelKey);
 #ifdef SKIP_ASM
-tEventEntry* cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey* key)
+tEventEntry* cScriptPlayerChannelEvent::AddActiveKey(tInSeqEventChannelKey* pKey)
 {
-    tEventEntry* entry = &mpEventArray[mNumActiveEvents];
-    entry->eventID = key->enumVal;
-    entry->pCustom = 0;
-    if (key->keySize > 8) {
-        entry->pCustom = &key->customDataStart;
+    tEventEntry* pNewKey = &mpEventArray[mNumActiveEvents];
+    pNewKey->eventID = pKey->enumVal;
+    pNewKey->pCustom = 0;
+    if (pKey->keySize > 8) {
+        pNewKey->pCustom = &pKey->customDataStart;
     }
     mNumActiveEvents++;
-    return entry;
+    return pNewKey;
 }
 #endif
 
@@ -876,13 +876,13 @@ INCLUDE_ASM("inseq/inseq", Update__26cScriptPlayerChannelObjectffRi);
 #ifdef SKIP_ASM
 // Drops the objects that have ended, advances the rest and activates the keys that have started. False when
 // nothing is left.
-bool cScriptPlayerChannelObject::Update(float currFrame, float frameDelta, int& eventBits)
+bool cScriptPlayerChannelObject::Update(float currFrameNum, float frameDelta, int& events)
 {
     tObjectEntry* prev = 0;
     tObjectEntry* entry = mpActiveObjectList;
     while (entry != 0) {
-        if (entry->frameEnd <= currFrame) {
-            eventBits |= 2;
+        if (entry->frameEnd <= currFrameNum) {
+            events |= 2;
             if (prev == 0) {
                 mpActiveObjectList = entry->pNext;
                 entry = mpActiveObjectList;
@@ -899,8 +899,8 @@ bool cScriptPlayerChannelObject::Update(float currFrame, float frameDelta, int& 
     }
     for (;;) {
         float framesPast;
-        if (mpNextKey != 0 && (framesPast = currFrame - mpNextKey->frameStart) >= 0.0f) {
-            eventBits |= 1;
+        if (mpNextKey != 0 && (framesPast = currFrameNum - mpNextKey->frameStart) >= 0.0f) {
+            events |= 1;
         tObjectEntry* added = AddActiveKey(mpNextKey);
         added->objectFrameStart += framesPast * added->playRate;
         LoadNextScriptKey();
@@ -942,19 +942,19 @@ int cScriptPlayerChannelObject::GetNextKeyFrame()
 
 INCLUDE_ASM("inseq/inseq", AddActiveKey__26cScriptPlayerChannelObjectP22tInSeqObjectChannelKey);
 #ifdef SKIP_ASM
-tObjectEntry* cScriptPlayerChannelObject::AddActiveKey(tInSeqObjectChannelKey* key)
+tObjectEntry* cScriptPlayerChannelObject::AddActiveKey(tInSeqObjectChannelKey* pKey)
 {
-    tObjectEntry* entry = &mpObjectArray[key->track];
-    entry->objectID = key->objectID;
-    entry->blendInFrames = key->blendInFrames;
-    entry->objectFrameStart = key->objectFrameStart;
-    entry->playRate = key->playRate;
-    entry->track = key->track;
-    entry->frameStart = key->frameStart;
-    entry->frameEnd = key->frameEnd;
+    tObjectEntry* entry = &mpObjectArray[pKey->track];
+    entry->objectID = pKey->objectID;
+    entry->blendInFrames = pKey->blendInFrames;
+    entry->objectFrameStart = pKey->objectFrameStart;
+    entry->playRate = pKey->playRate;
+    entry->track = pKey->track;
+    entry->frameStart = pKey->frameStart;
+    entry->frameEnd = pKey->frameEnd;
     entry->pCustom = 0;
-    if (key->keySize > 0x18) {
-        entry->pCustom = &key->customDataStart;
+    if (pKey->keySize > 0x18) {
+        entry->pCustom = &pKey->customDataStart;
     }
     entry->pNext = mpActiveObjectList;
     mpActiveObjectList = entry;
@@ -1004,11 +1004,11 @@ cScriptPlayerEntity::~cScriptPlayerEntity()
 
 INCLUDE_ASM("inseq/inseq", Init__19cScriptPlayerEntityPCcP17cScriptPlayerMain);
 #ifdef SKIP_ASM
-unsigned int cScriptPlayerEntity::Init(const char* pData, cScriptPlayerMain* owner)
+unsigned int cScriptPlayerEntity::Init(const char* pScriptData, cScriptPlayerMain* pOwner)
 {
-    mpOwner = owner;
-    mpData = pData;
-    mpBlockHeader = reinterpret_cast<tInSeqScriptEntityBlockHeader*>(const_cast<char*>(pData));
+    mpOwner = pOwner;
+    mpData = pScriptData;
+    mpBlockHeader = reinterpret_cast<tInSeqScriptEntityBlockHeader*>(const_cast<char*>(pScriptData));
     mpVariationTable = &mpBlockHeader->varOffsetTableStart;
     mCurrVariation = 0;
     mpSystemHeader = reinterpret_cast<tInSeqEntityHeader*>(const_cast<char*>(mpData) + mpVariationTable[mCurrVariation]);
@@ -1045,10 +1045,10 @@ void cScriptPlayerEntity::DeInit()
 INCLUDE_ASM("inseq/inseq", SetEntityVariation__19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
 // Selects a variation; its header data follows the system header when the header is bigger than 8 bytes.
-void cScriptPlayerEntity::SetEntityVariation(int variation)
+void cScriptPlayerEntity::SetEntityVariation(int varIndex)
 {
-    mCurrVariation = variation;
-    mpSystemHeader = reinterpret_cast<tInSeqEntityHeader*>(const_cast<char*>(mpData) + mpVariationTable[variation]);
+    mCurrVariation = varIndex;
+    mpSystemHeader = reinterpret_cast<tInSeqEntityHeader*>(const_cast<char*>(mpData) + mpVariationTable[varIndex]);
     if (mpSystemHeader->headerSize > 8) {
         mpHeader = &mpSystemHeader->nextSectionStart;
     } else {
@@ -1171,16 +1171,16 @@ bool cScriptPlayerEntity::Restart()
         return false;
     }
     int eventBits = 0;
-    bool hasKeysLeft = false;
-    const char* data = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
+    bool scriptHasKeysLeft = false;
+    const char* pChannelDataStart = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
     for (int i = 0; i < mpSystemHeader->numChannels; i++) {
-        const tInSeqChannelBlock* block = reinterpret_cast<const tInSeqChannelBlock*>(data);
-        data += sizeof(tInSeqChannelBlock);
+        const tInSeqChannelBlock* block = reinterpret_cast<const tInSeqChannelBlock*>(pChannelDataStart);
+        pChannelDataStart += sizeof(tInSeqChannelBlock);
         mpChannelPlayers[i]->Stop();
         int channelEvents = 0;
-        hasKeysLeft = mpChannelPlayers[i]->Play(data, this, channelEvents) || hasKeysLeft;
+        scriptHasKeysLeft = mpChannelPlayers[i]->Play(pChannelDataStart, this, channelEvents) || scriptHasKeysLeft;
         eventBits |= channelEvents;
-        data += block->size;
+        pChannelDataStart += block->size;
     }
     if (mpEntityComm != 0) {
         if (eventBits != 0) {
@@ -1188,38 +1188,38 @@ bool cScriptPlayerEntity::Restart()
         }
         mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, 0.0f, 0.0f, eventBits);
     }
-    return hasKeysLeft;
+    return scriptHasKeysLeft;
 }
 #endif
 
 INCLUDE_ASM("inseq/inseq", Update__19cScriptPlayerEntityfffb);
 #ifdef SKIP_ASM
-bool cScriptPlayerEntity::Update(float lastFrame, float currFrame, float frameDelta, bool stepKeys)
+bool cScriptPlayerEntity::Update(float prevFrameNum, float currFrameNum, float frameDelta, bool checkForKeyFrameBreaks)
 {
     if (!mIsPlaying) {
         return true;
     }
 
-    if (stepKeys) {
+    if (checkForKeyFrameBreaks) {
         while (true) {
-            float nextFrame = currFrame;
+            float nextFrame = currFrameNum;
             for (int i = 0; i < mpSystemHeader->numChannels; i++) {
                 float keyFrame = mpChannelPlayers[i]->GetNextKeyFrame();
                 if (keyFrame >= 0.0f && keyFrame < nextFrame) {
                     nextFrame = keyFrame;
                 }
             }
-            if (nextFrame == currFrame) {
-                return DoFrameUpdate(currFrame, currFrame - lastFrame);
+            if (nextFrame == currFrameNum) {
+                return DoFrameUpdate(currFrameNum, currFrameNum - prevFrameNum);
             }
-            float step = nextFrame - lastFrame;
-            lastFrame = nextFrame;
-            if (!DoFrameUpdate(lastFrame, step)) {
+            float step = nextFrame - prevFrameNum;
+            prevFrameNum = nextFrame;
+            if (!DoFrameUpdate(prevFrameNum, step)) {
                 return false;
             }
         }
     }
-    return DoFrameUpdate(currFrame, frameDelta);
+    return DoFrameUpdate(currFrameNum, frameDelta);
 }
 #endif
 
@@ -1236,15 +1236,15 @@ void* cScriptPlayerEntity::SetUserData(void* userData)
 INCLUDE_ASM("inseq/inseq", SetEntityComm__19cScriptPlayerEntityP16cInSeqCommEntity);
 #ifdef SKIP_ASM
 // Hands the entity to a new comm object: the old one is released, the new one locked. Returns the old one.
-cInSeqCommEntity* cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity* comm)
+cInSeqCommEntity* cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity* pEntityComm)
 {
     cInSeqCommEntity* old = mpEntityComm;
     if (old) {
         old->OnInSeqRelease(this, mpSystemHeader->type);
     }
-    mpEntityComm = comm;
-    if (comm) {
-        comm->OnInSeqLock(this, mpSystemHeader->type);
+    mpEntityComm = pEntityComm;
+    if (pEntityComm) {
+        pEntityComm->OnInSeqLock(this, mpSystemHeader->type);
     }
     return old;
 }
@@ -1252,9 +1252,9 @@ cInSeqCommEntity* cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity* comm)
 
 INCLUDE_ASM("inseq/inseq", GetChannel__19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-cScriptPlayerChannel* cScriptPlayerEntity::GetChannel(int index)
+cScriptPlayerChannel* cScriptPlayerEntity::GetChannel(int channelIndex)
 {
-    return mpChannelPlayers[index];
+    return mpChannelPlayers[channelIndex];
 }
 #endif
 
@@ -1373,24 +1373,24 @@ int cScriptPlayerEntity::GetType(const char* pData)
 
 INCLUDE_ASM("inseq/inseq", DoFrameUpdate__19cScriptPlayerEntityff);
 #ifdef SKIP_ASM
-bool cScriptPlayerEntity::DoFrameUpdate(float currFrame, float frameDelta)
+bool cScriptPlayerEntity::DoFrameUpdate(float currFrameNum, float frameDelta)
 {
-    bool playing = false;
+    bool scriptHasKeysLeft = false;
     int eventBits = 0;
 
     for (int i = 0; i < mpSystemHeader->numChannels; i++) {
         int channelEventBits = 0;
-        playing = mpChannelPlayers[i]->Update(currFrame, frameDelta, channelEventBits) | playing;
+        scriptHasKeysLeft = mpChannelPlayers[i]->Update(currFrameNum, frameDelta, channelEventBits) | scriptHasKeysLeft;
         eventBits |= channelEventBits;
     }
 
     if (mpEntityComm) {
         if (eventBits) {
-            mpEntityComm->OnInSeqKeyEvent(this, mpSystemHeader->type, currFrame, eventBits);
+            mpEntityComm->OnInSeqKeyEvent(this, mpSystemHeader->type, currFrameNum, eventBits);
         }
-        mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, currFrame, frameDelta, eventBits);
+        mpEntityComm->OnInSeqUpdate(this, mpSystemHeader->type, currFrameNum, frameDelta, eventBits);
     }
-    return playing;
+    return scriptHasKeysLeft;
 }
 #endif
 
@@ -1429,21 +1429,21 @@ cScriptPlayerMain::~cScriptPlayerMain()
 
 INCLUDE_ASM("inseq/inseq", Init__17cScriptPlayerMainPCcP6cInSeqi);
 #ifdef SKIP_ASM
-unsigned int cScriptPlayerMain::Init(const char* script, cInSeq* inSeq, int index)
+unsigned int cScriptPlayerMain::Init(const char* pScriptData, cInSeq* pManager, int ID)
 {
-    mID = index;
-    mpManager = inSeq;
-    mpData = script;
-    mpSystemHeader = reinterpret_cast<tInSeqScriptHeader*>(const_cast<char*>(script));
+    mID = ID;
+    mpManager = pManager;
+    mpData = pScriptData;
+    mpSystemHeader = reinterpret_cast<tInSeqScriptHeader*>(const_cast<char*>(pScriptData));
     mJumpFrame = -1;
     mNumSteps = 0;
     mLoopScript = false;
     if (mpSystemHeader->headerSize >= 13) {
         mpDataHeader = &mpSystemHeader->nextSectionStart;
     }
-    const char* data = script + mpSystemHeader->headerSize;
+    const char* data = pScriptData + mpSystemHeader->headerSize;
     if (mpSystemHeader->numEntities != 0) {
-        mpEntityPlayers = new (inSeq->mHeap) cScriptPlayerEntity[mpSystemHeader->numEntities];
+        mpEntityPlayers = new (pManager->mHeap) cScriptPlayerEntity[mpSystemHeader->numEntities];
         for (int i = 0; i < mpSystemHeader->numEntities; i++) {
             data += mpEntityPlayers[i].Init(data, this);
         }
@@ -1483,9 +1483,9 @@ void cScriptPlayerMain::DeInit()
 
 INCLUDE_ASM("inseq/inseq", SetPlaySpeed__17cScriptPlayerMainf);
 #ifdef SKIP_ASM
-void cScriptPlayerMain::SetPlaySpeed(float speed)
+void cScriptPlayerMain::SetPlaySpeed(float playSpeed)
 {
-    mPlaySpeed = speed;
+    mPlaySpeed = playSpeed;
 }
 #endif
 
@@ -1613,7 +1613,7 @@ INCLUDE_ASM("inseq/inseq", UpdateFrame__17cScriptPlayerMain);
 // Advances one frame, or carries out a pending jump to a frame or a pending number of single steps.
 void cScriptPlayerMain::UpdateFrame()
 {
-    bool update = true;
+    bool doNormalUpdate = true;
     if (mJumpFrame >= 0) {
         int target = mJumpFrame;
         mJumpFrame = -1;
@@ -1650,7 +1650,7 @@ void cScriptPlayerMain::UpdateFrame()
         if (IsPlaying()) {
             mNumPaused = numPaused;
         }
-        update = false;
+        doNormalUpdate = false;
     }
     if (mNumSteps != 0) {
         int steps = mNumSteps;
@@ -1671,9 +1671,9 @@ void cScriptPlayerMain::UpdateFrame()
         if (!IsPaused()) {
             Pause();
         }
-        update = false;
+        doNormalUpdate = false;
     }
-    if (update) {
+    if (doNormalUpdate) {
         DoUpdateFrame();
     }
 }
@@ -1681,19 +1681,19 @@ void cScriptPlayerMain::UpdateFrame()
 
 INCLUDE_ASM("inseq/inseq", SetUserData__17cScriptPlayerMainPv);
 #ifdef SKIP_ASM
-void* cScriptPlayerMain::SetUserData(void* userData)
+void* cScriptPlayerMain::SetUserData(void* pUserData)
 {
     void* previous = mpUserData;
-    mpUserData = userData;
+    mpUserData = pUserData;
     return previous;
 }
 #endif
 
 INCLUDE_ASM("inseq/inseq", GetEntity__17cScriptPlayerMaini);
 #ifdef SKIP_ASM
-cScriptPlayerEntity* cScriptPlayerMain::GetEntity(int index)
+cScriptPlayerEntity* cScriptPlayerMain::GetEntity(int entityIndex)
 {
-    return &mpEntityPlayers[index];
+    return &mpEntityPlayers[entityIndex];
 }
 #endif
 
@@ -1741,17 +1741,17 @@ int cScriptPlayerMain::GetScriptLength()
     if (mScriptLength >= 0) {
         return mScriptLength;
     }
-    int length = 0;
+    int scriptLength = 0;
     for (int i = 0; i < mpSystemHeader->numEntities; i++) {
         int entityLength = mpEntityPlayers[i].GetScriptLength();
-        if (length < entityLength) {
-            length = entityLength;
+        if (scriptLength < entityLength) {
+            scriptLength = entityLength;
         }
     }
     if (IsPlaying()) {
-        mScriptLength = length;
+        mScriptLength = scriptLength;
     }
-    return length;
+    return scriptLength;
 }
 #endif
 

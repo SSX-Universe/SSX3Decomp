@@ -70,13 +70,13 @@ public:
 // Scrolls an instance's texture coordinates. Size 0x50.
 class cUVScrollModifier : public cUVScrollModifierState {
 public:
-    cUVScrollModifier(const tAddUVScrollData& data);
-    cUVScrollModifier(class cBxReplayFrame* frame);
+    cUVScrollModifier(const tAddUVScrollData& udata);
+    cUVScrollModifier(class cBxReplayFrame* data);
     // Builds the texture matrix in mat and returns it.
     const t4Matrix* getTextureMat(t4Matrix& mat) const;
     void update();
-    void signal(int signal, float value);
-    void writeToReplayFrame(class cBxReplayFrame* frame);
+    void signal(int signal, float arg);
+    void writeToReplayFrame(class cBxReplayFrame* data);
 };
 
 // What a script asks for to flip an object's textures (PSP layout).
@@ -117,14 +117,14 @@ public:
 // Flips through an instance's textures. Size 0xE8; only the members used by decompiled code are declared.
 class cTexFlipModifier : public cTexFlipModifierState {
 public:
-    cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance);
-    cTexFlipModifier(class cBxReplayFrame* frame);
+    cTexFlipModifier(const tAddTexFlipData& tdata, tInstanceRecord* inst);
+    cTexFlipModifier(class cBxReplayFrame* data);
     void update();
-    void signal(int signal, float value);
+    void signal(int signal, float arg);
     void setupTexFlip();
-    void setTexIndex(int index);
+    void setTexIndex(int texindex);
     void setupMaterialRecords();
-    void writeToReplayFrame(class cBxReplayFrame* frame);
+    void writeToReplayFrame(class cBxReplayFrame* data);
     int getNumTextures() { return NumTexFlipMaterials; }
     const tMaterialBlockRecord* getMaterialBlock() const
     {
@@ -166,15 +166,15 @@ struct tModifierBlock {
         }
         return 0;
     }
-    void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
     void postUpdate();
     void updateRootTransform();
     void writeToReplayFrame(class cBxReplayFrame* data);
     void readFromReplayFrame(class cBxReplayFrame* data);
     bool isComplete();
-    void signal(int signal, float value);
+    void signal(int signal, float arg);
     void clearComplete();
-    void updateIntersectInfo(tIntersectInfo& info);
+    void updateIntersectInfo(tIntersectInfo& intInfo);
     void setBoundBox(const tBoundBox& boundbox);
     void setRadius(float radius);
     float getRadius() const;

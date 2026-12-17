@@ -36,12 +36,12 @@ INCLUDE_ASM("animation/animsequencer", updateSubAnim__13cAnimSequenceif);
 #ifdef SKIP_ASM
 // Advances one sub-animation, holding at its ends or wrapping round them. The first one drives the sequence's
 // triggers. Always returns false.
-bool cAnimSequence::updateSubAnim(int index, float timeStep)
+bool cAnimSequence::updateSubAnim(int idx, float dt)
 {
-    float oldTime = SubAnims[index].Time;
-    float totalTime = SubAnims[index].TotalTime;
-    float time = oldTime + SubAnims[index].TimeScale * TimeScale * timeStep;
-    if (index == 0) {
+    float oldTime = SubAnims[idx].Time;
+    float totalTime = SubAnims[idx].TotalTime;
+    float time = oldTime + SubAnims[idx].TimeScale * TimeScale * dt;
+    if (idx == 0) {
         EventFlags.clearJustChanged();
         EndEvent = false;
         if (CheckTriggersAtCurrentFrame) {
@@ -49,25 +49,25 @@ bool cAnimSequence::updateSubAnim(int index, float timeStep)
             CheckTriggersAtCurrentFrame = false;
         }
     }
-    if (SubAnims[index].Type == kSequenceHold) {
+    if (SubAnims[idx].Type == kSequenceHold) {
         if (time <= 0.0f) {
             time = 0.0f;
-            if (index == 0) {
+            if (idx == 0) {
                 setEndTriggers();
             }
         } else if (totalTime <= time) {
             time = totalTime;
-            if (index == 0) {
+            if (idx == 0) {
                 setEndTriggers();
             }
         }
-        if (index == 0) {
+        if (idx == 0) {
             checkTriggers(oldTime, time);
         }
     } else if (time < 0.0f || totalTime <= time) {
         int loops = static_cast<int>(EA::Math::fFloor(time / totalTime));
         time -= totalTime * loops;
-        if (index == 0) {
+        if (idx == 0) {
             setEndTriggers();
             if (loops > 1) {
                 checkTriggers(0.0f, totalTime);
@@ -90,11 +90,11 @@ bool cAnimSequence::updateSubAnim(int index, float timeStep)
             }
         }
     } else {
-        if (index == 0) {
+        if (idx == 0) {
             checkTriggers(oldTime, time);
         }
     }
-    SubAnims[index].Time = time;
+    SubAnims[idx].Time = time;
     return false;
 }
 #endif
@@ -102,18 +102,18 @@ bool cAnimSequence::updateSubAnim(int index, float timeStep)
 INCLUDE_ASM("animation/animsequencer", updateWeight__13cAnimSequencef);
 #ifdef SKIP_ASM
 // Moves the sequence's weight towards its target. True once a fade-out that expires the sequence ends.
-bool cAnimSequence::updateWeight(float timeStep)
+bool cAnimSequence::updateWeight(float dt)
 {
     if (WeightTimer != 0.0f) {
-        if (WeightTimer <= timeStep) {
+        if (WeightTimer <= dt) {
             CurrentWeight = TargetWeight;
             WeightTimer = 0.0f;
             if (IsFadeOutExpire) {
                 return true;
             }
         } else {
-            CurrentWeight += timeStep / WeightTimer * (TargetWeight - CurrentWeight);
-            WeightTimer -= timeStep;
+            CurrentWeight += dt / WeightTimer * (TargetWeight - CurrentWeight);
+            WeightTimer -= dt;
         }
     }
     return false;
@@ -124,16 +124,16 @@ INCLUDE_ASM("animation/animsequencer", checkTriggers__13cAnimSequenceff);
 #ifdef SKIP_ASM
 // Fires the non-end triggers passed going from one time to the other: (from, to], or [to, from) when playing
 // backwards.
-void cAnimSequence::checkTriggers(float from, float to)
+void cAnimSequence::checkTriggers(float start, float end)
 {
-    if (from == to) {
+    if (start == end) {
         return;
     }
-    bool forward = from <= to;
+    bool isForward = start <= end;
     for (tTrigger* t = Triggers; t != 0; t = t->Next) {
         if (!t->IsEndTrigger) {
             float time = t->TriggerTime;
-            if (forward ? (from < time && time <= to) : (to <= time && time < from)) {
+            if (isForward ? (start < time && time <= end) : (end <= time && time < start)) {
                 unsigned long bit = static_cast<unsigned long>(1) << t->ID;
                 EventFlags.IsJustChanged |= bit & ~EventFlags.IsSet;
                 EventFlags.IsSet |= bit;
@@ -146,10 +146,10 @@ void cAnimSequence::checkTriggers(float from, float to)
 INCLUDE_ASM("animation/animsequencer", checkTriggersAtTime__13cAnimSequencef);
 #ifdef SKIP_ASM
 // Fires the non-end triggers set at exactly this time.
-void cAnimSequence::checkTriggersAtTime(float time)
+void cAnimSequence::checkTriggersAtTime(float curTime)
 {
     for (tTrigger* t = Triggers; t != 0; t = t->Next) {
-        if (!t->IsEndTrigger && t->TriggerTime == time) {
+        if (!t->IsEndTrigger && t->TriggerTime == curTime) {
             unsigned long bit = static_cast<unsigned long>(1) << t->ID;
             EventFlags.IsJustChanged |= bit & ~EventFlags.IsSet;
             EventFlags.IsSet |= bit;
@@ -176,9 +176,9 @@ void cAnimSequence::setEndTriggers()
 
 INCLUDE_ASM("animation/animsequencer", fadeWeight__13cAnimSequenceff);
 #ifdef SKIP_ASM
-void cAnimSequence::fadeWeight(float target, float time)
+void cAnimSequence::fadeWeight(float targetWeight, float time)
 {
-    TargetWeight = target;
+    TargetWeight = targetWeight;
     WeightTimer = time;
     IsFadeOutExpire = false;
 }
@@ -200,10 +200,10 @@ void cAnimSequence::fadeOutAndExpire(float time)
 
 INCLUDE_ASM("animation/animsequencer", addTrigger__13cAnimSequencefi);
 #ifdef SKIP_ASM
-void cAnimSequence::addTrigger(float time, int trigger)
+void cAnimSequence::addTrigger(float time, int id)
 {
     tTrigger* t = new ("AnimTrigger", 0x20000000, 0) tTrigger;
-    t->ID = trigger;
+    t->ID = id;
     t->IsEndTrigger = false;
     t->TriggerTime = time;
     t->Next = Triggers;
@@ -213,10 +213,10 @@ void cAnimSequence::addTrigger(float time, int trigger)
 
 INCLUDE_ASM("animation/animsequencer", addEndTrigger__13cAnimSequencei);
 #ifdef SKIP_ASM
-void cAnimSequence::addEndTrigger(int trigger)
+void cAnimSequence::addEndTrigger(int id)
 {
     tTrigger* t = new ("AnimTrigger", 0x20000000, 0) tTrigger;
-    t->ID = trigger;
+    t->ID = id;
     t->IsEndTrigger = true;
     t->TriggerTime = 0.0f;
     t->Next = Triggers;
@@ -243,10 +243,10 @@ void cAnimSequence::removeTrigger(float time, int trigger)
 INCLUDE_ASM("animation/animsequencer", removeEndTrigger__13cAnimSequencei);
 #ifdef SKIP_ASM
 // Removes the first end trigger with this ID.
-void cAnimSequence::removeEndTrigger(int trigger)
+void cAnimSequence::removeEndTrigger(int id)
 {
     for (tTrigger** link = &Triggers; *link != 0; link = &(*link)->Next) {
-        if ((*link)->ID == trigger) {
+        if ((*link)->ID == id) {
             tTrigger* t = *link;
             if (t->IsEndTrigger) {
                 *link = t->Next;
@@ -368,14 +368,14 @@ void cAnimSequence::writeToReplayFrame(cBxReplayFrame* data)
     data->write(reinterpret_cast<const char*>(&EventFlags), sizeof(EventFlags));
     data->write(reinterpret_cast<const char*>(&EndEvent), sizeof(EndEvent));
     data->write(reinterpret_cast<const char*>(&CheckTriggersAtCurrentFrame), sizeof(CheckTriggersAtCurrentFrame));
-    int numTriggers = 0;
-    tTrigger* trigger;
-    for (trigger = Triggers; trigger; trigger = trigger->Next) {
-        numTriggers++;
+    int num = 0;
+    tTrigger* trig;
+    for (trig = Triggers; trig; trig = trig->Next) {
+        num++;
     }
-    data->write(reinterpret_cast<const char*>(&numTriggers), sizeof(numTriggers));
-    for (trigger = Triggers; trigger; trigger = trigger->Next) {
-        data->write(reinterpret_cast<const char*>(trigger), sizeof(tTrigger));
+    data->write(reinterpret_cast<const char*>(&num), sizeof(num));
+    for (trig = Triggers; trig; trig = trig->Next) {
+        data->write(reinterpret_cast<const char*>(trig), sizeof(tTrigger));
     }
 }
 #endif
@@ -401,10 +401,10 @@ void cAnimSequence::readFromReplayFrame(cBxReplayFrame* data)
     data->read(reinterpret_cast<char*>(&EventFlags), sizeof(EventFlags));
     data->read(reinterpret_cast<char*>(&EndEvent), sizeof(EndEvent));
     data->read(reinterpret_cast<char*>(&CheckTriggersAtCurrentFrame), sizeof(CheckTriggersAtCurrentFrame));
-    int numTriggers;
-    data->read(reinterpret_cast<char*>(&numTriggers), sizeof(numTriggers));
+    int num;
+    data->read(reinterpret_cast<char*>(&num), sizeof(num));
     tTrigger* last = Triggers;
-    for (int i = 0; i < numTriggers; i++) {
+    for (int i = 0; i < num; i++) {
         tTrigger* trigger = new ("AnimTrigger", 0x20000000, 0) tTrigger;
         data->read(reinterpret_cast<char*>(trigger), sizeof(tTrigger));
         if (Triggers) {
@@ -440,18 +440,18 @@ cAnimSequence* cAnimSequencer::newSequence(int sequenceID)
 
 INCLUDE_ASM("animation/animsequencer", appendSequence__14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cAnimSequencer::appendSequence(cAnimSequence* sequence)
+void cAnimSequencer::appendSequence(cAnimSequence* seq)
 {
     if (PlayList) {
         cAnimSequence* last = PlayList;
         while (last->Next) {
             last = last->Next;
         }
-        last->Next = sequence;
+        last->Next = seq;
     } else {
-        PlayList = sequence;
+        PlayList = seq;
     }
-    sequence->Next = 0;
+    seq->Next = 0;
     NumPlaying++;
 }
 #endif
@@ -502,37 +502,37 @@ int cAnimSequencer::getAnimBlendFrames(tAnimBlendFrame* frames, int maxFrames)
 
 INCLUDE_ASM("animation/animsequencer", playAndHold__14cAnimSequenceriG7tAnimIDf);
 #ifdef SKIP_ASM
-cAnimSequence* cAnimSequencer::playAndHold(int priority, tAnimID anim, float time)
+cAnimSequence* cAnimSequencer::playAndHold(int sequenceID, tAnimID anim, float starttime)
 {
-    cAnimSequence* sequence = newSequence(priority);
-    sequence->setSubAnim(0, anim);
-    sequence->setSubAnimTime(0, time);
-    sequence->setSubAnimType(0, cAnimSequence::kSequenceHold);
-    return sequence;
+    cAnimSequence* seq = newSequence(sequenceID);
+    seq->setSubAnim(0, anim);
+    seq->setSubAnimTime(0, starttime);
+    seq->setSubAnimType(0, cAnimSequence::kSequenceHold);
+    return seq;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", playAndLoop__14cAnimSequenceriG7tAnimIDf);
 #ifdef SKIP_ASM
 // Starts a new sequence that loops an animation from the given time.
-cAnimSequence* cAnimSequencer::playAndLoop(int priority, tAnimID anim, float time)
+cAnimSequence* cAnimSequencer::playAndLoop(int sequenceID, tAnimID anim, float starttime)
 {
-    cAnimSequence* sequence = newSequence(priority);
-    sequence->setSubAnim(0, anim);
-    sequence->setSubAnimTime(0, time);
-    sequence->setSubAnimType(0, cAnimSequence::kSequenceLoop);
-    return sequence;
+    cAnimSequence* seq = newSequence(sequenceID);
+    seq->setSubAnim(0, anim);
+    seq->setSubAnimTime(0, starttime);
+    seq->setSubAnimType(0, cAnimSequence::kSequenceLoop);
+    return seq;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", expire__14cAnimSequencerP13cAnimSequence);
 #ifdef SKIP_ASM
-void cAnimSequencer::expire(cAnimSequence* sequence)
+void cAnimSequencer::expire(cAnimSequence* seq)
 {
     for (cAnimSequence** link = &PlayList; *link; link = &(*link)->Next)
     {
         cAnimSequence* current = *link;
-        if (current == sequence)
+        if (current == seq)
         {
             *link = current->Next;
             delete current;
@@ -569,10 +569,10 @@ void cAnimSequencer::fadeOutAndExpireAll(float time)
 
 INCLUDE_ASM("animation/animsequencer", removeAllEndTriggers__14cAnimSequenceri);
 #ifdef SKIP_ASM
-void cAnimSequencer::removeAllEndTriggers(int trigger)
+void cAnimSequencer::removeAllEndTriggers(int trig)
 {
     for (cAnimSequence* sequence = PlayList; sequence != 0; sequence = sequence->Next) {
-        sequence->removeEndTrigger(trigger);
+        sequence->removeEndTrigger(trig);
     }
 }
 #endif
@@ -580,13 +580,13 @@ void cAnimSequencer::removeAllEndTriggers(int trigger)
 INCLUDE_ASM("animation/animsequencer", getSequence__14cAnimSequenceri);
 #ifdef SKIP_ASM
 // Returns the sequence at a position in the play list, or 0 if the list is shorter.
-cAnimSequence* cAnimSequencer::getSequence(int index)
+cAnimSequence* cAnimSequencer::getSequence(int position)
 {
-    cAnimSequence* sequence = PlayList;
-    while (sequence != 0 && index-- > 0) {
-        sequence = sequence->Next;
+    cAnimSequence* seq = PlayList;
+    while (seq != 0 && position-- > 0) {
+        seq = seq->Next;
     }
-    return sequence;
+    return seq;
 }
 #endif
 
@@ -624,10 +624,10 @@ INCLUDE_ASM("animation/animsequencer", writeToReplayFrame__14cAnimSequencerP14cB
 void cAnimSequencer::writeToReplayFrame(cBxReplayFrame* data)
 {
     data->write(reinterpret_cast<const char*>(this), sizeof(int));
-    cAnimSequence* sequence = PlayList;
+    cAnimSequence* seq = PlayList;
     for (int i = 0; i < NumPlaying; i++) {
-        sequence->writeToReplayFrame(data);
-        sequence = sequence->Next;
+        seq->writeToReplayFrame(data);
+        seq = seq->Next;
     }
 }
 #endif

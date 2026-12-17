@@ -24,9 +24,9 @@ struct tSpinCmd {
     /* 0x4 */ int BoardPress : 2;
 
     // The stick values, -1 to 1 (PSP inlines).
-    void setSpinAdjust(float value) { SpinAdjust = static_cast<int>(value * 31.0f); }
-    void setFlipAdjust(float value) { FlipAdjust = static_cast<int>(value * 31.0f); }
-    void setAirAdjRotLR(float value) { AirAdjRotLR = static_cast<int>(value * 31.0f); }
+    void setSpinAdjust(float v) { SpinAdjust = static_cast<int>(v * 31.0f); }
+    void setFlipAdjust(float v) { FlipAdjust = static_cast<int>(v * 31.0f); }
+    void setAirAdjRotLR(float v) { AirAdjRotLR = static_cast<int>(v * 31.0f); }
 };
 
 // The spin control tuning (PSP names; the PS2 sets them in a static initialiser).
@@ -100,22 +100,22 @@ public:
     void update(const tSpinCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void applyFlipSpinAngle(tPose& pose);
+    void applyFlipSpinAngle(tPose& root);
     float calcFlipAxisWeight() const;
-    bool isGrabPlaying(int grab, bool unknown);
-    void predictSpinSec(float& unknown1, float& unknown2); // two times, through references
-    void predictFlipSec(float& unknown1, float& unknown2);
-    void initDesSpin(float flipInput, float spinInput);
+    bool isGrabPlaying(int grabHeld, bool isTweaked);
+    void predictSpinSec(float& cur, float& next); // two times, through references
+    void predictFlipSec(float& cur, float& next);
+    void initDesSpin(float flip, float spin);
     bool checkChangeFakieAir();
     bool isGrabHeld() const;
     bool isTweakHeld() const;
     bool isUberHeld() const;
-    float getFlipSpinAng(bool& noInput) const;
-    float getFlipSpinInputAng(bool& noInput) const;
+    float getFlipSpinAng(bool& isNull) const;
+    float getFlipSpinInputAng(bool& isNull) const;
     float getInvertScale() const;
     float getOffAxisScale() const;
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_SPINCONTROL_H */

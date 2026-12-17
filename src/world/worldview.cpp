@@ -187,16 +187,16 @@ void cWorldView::update()
 
 INCLUDE_ASM("world/worldview", recursiveFlushPages__10cWorldViewP10tBxBSPNode);
 #ifdef SKIP_ASM
-void cWorldView::recursiveFlushPages(tBxBSPNode* node)
+void cWorldView::recursiveFlushPages(tBxBSPNode* pNode)
 {
-    if (node->m_pHull) {
-        mp_WorldCache->flushPage(node->m_pHull->m_uiHullIndex);
+    if (pNode->m_pHull) {
+        mp_WorldCache->flushPage(pNode->m_pHull->m_uiHullIndex);
     }
-    if (node->m_pFront) {
-        recursiveFlushPages(node->m_pFront);
+    if (pNode->m_pFront) {
+        recursiveFlushPages(pNode->m_pFront);
     }
-    if (node->m_pBack) {
-        recursiveFlushPages(node->m_pBack);
+    if (pNode->m_pBack) {
+        recursiveFlushPages(pNode->m_pBack);
     }
 }
 #endif
@@ -204,34 +204,34 @@ void cWorldView::recursiveFlushPages(tBxBSPNode* node)
 INCLUDE_ASM("world/worldview", recursiveIsEmptyPages__10cWorldViewP10tBxBSPNodeRb);
 #ifdef SKIP_ASM
 // Clears isEmpty if any page under node still holds data.
-void cWorldView::recursiveIsEmptyPages(tBxBSPNode* node, bool& isEmpty)
+void cWorldView::recursiveIsEmptyPages(tBxBSPNode* pNode, bool& bEmpty)
 {
-    if (!isEmpty) {
+    if (!bEmpty) {
         return;
     }
-    if (node->m_pHull) {
-        if (!mp_WorldCache->isPageEmpty(node->m_pHull->m_uiHullIndex)) {
-            isEmpty = false;
+    if (pNode->m_pHull) {
+        if (!mp_WorldCache->isPageEmpty(pNode->m_pHull->m_uiHullIndex)) {
+            bEmpty = false;
             return;
         }
     }
-    if (node->m_pFront) {
-        recursiveIsEmptyPages(node->m_pFront, isEmpty);
+    if (pNode->m_pFront) {
+        recursiveIsEmptyPages(pNode->m_pFront, bEmpty);
     }
-    if (node->m_pBack && isEmpty) {
-        recursiveIsEmptyPages(node->m_pBack, isEmpty);
+    if (pNode->m_pBack && bEmpty) {
+        recursiveIsEmptyPages(pNode->m_pBack, bEmpty);
     }
 }
 #endif
 
 INCLUDE_ASM("world/worldview", setFocus__10cWorldView14eStreamFocusIDRC8t4Vectorf);
 #ifdef SKIP_ASM
-void cWorldView::setFocus(eStreamFocusID id, const t4Vector& pos, float radius)
+void cWorldView::setFocus(eStreamFocusID id, const t4Vector& pos, float fRadius)
 {
     m_StreamFocus[id].m_v4LoadPos = pos;
-    m_StreamFocus[id].m_fLoadRadius = radius >? 0.0f;
+    m_StreamFocus[id].m_fLoadRadius = fRadius >? 0.0f;
     m_StreamFocus[id].m_FocusBox = tBoundBox(pos);
-    m_StreamFocus[id].m_FocusBox.expand(radius);
+    m_StreamFocus[id].m_FocusBox.expand(fRadius);
     m_StreamFocus[id].m_bFocusUpdate = true;
     m_StreamFocus[id].m_fSafeRadius = 0.0f;
     m_StreamFocus[id].m_fSafeTestRadius = 0.0f;
@@ -241,7 +241,7 @@ void cWorldView::setFocus(eStreamFocusID id, const t4Vector& pos, float radius)
 
 INCLUDE_ASM("world/worldview", getFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
 #ifdef SKIP_ASM
-bool cWorldView::getFocus(eStreamFocusID id, t4Vector& pos, float& radius)
+bool cWorldView::getFocus(eStreamFocusID id, t4Vector& pos, float& fsafeRadius)
 {
     if (!m_StreamFocus[id].m_bActive)
     {
@@ -249,14 +249,14 @@ bool cWorldView::getFocus(eStreamFocusID id, t4Vector& pos, float& radius)
     }
     refreshStreamFocus(id);
     pos = m_StreamFocus[id].m_v4LoadPos;
-    radius = m_StreamFocus[id].m_fSafeRadius - 0.5f;
-    return radius > 0.0f;
+    fsafeRadius = m_StreamFocus[id].m_fSafeRadius - 0.5f;
+    return fsafeRadius > 0.0f;
 }
 #endif
 
 INCLUDE_ASM("world/worldview", getTestFocus__10cWorldView14eStreamFocusIDR8t4VectorRf);
 #ifdef SKIP_ASM
-bool cWorldView::getTestFocus(eStreamFocusID id, t4Vector& pos, float& radius)
+bool cWorldView::getTestFocus(eStreamFocusID id, t4Vector& pos, float& fsafeRadius)
 {
     if (!m_StreamFocus[id].m_bActive)
     {
@@ -264,8 +264,8 @@ bool cWorldView::getTestFocus(eStreamFocusID id, t4Vector& pos, float& radius)
     }
     refreshStreamFocus(id);
     pos = m_StreamFocus[id].m_v4LoadPos;
-    radius = m_StreamFocus[id].m_fSafeTestRadius - 0.5f;
-    return radius > 0.0f;
+    fsafeRadius = m_StreamFocus[id].m_fSafeTestRadius - 0.5f;
+    return fsafeRadius > 0.0f;
 }
 #endif
 
@@ -295,43 +295,43 @@ const char* cWorldView::getSectionName(unsigned int id)
 INCLUDE_ASM("world/worldview", isSectionLoaded__10cWorldViewUi);
 #ifdef SKIP_ASM
 // Loaded or active.
-bool cWorldView::isSectionLoaded(unsigned int section)
+bool cWorldView::isSectionLoaded(unsigned int id)
 {
-    if (mp_Hdr == 0 || section >= mp_Hdr->m_uiNumSections) {
+    if (mp_Hdr == 0 || id >= mp_Hdr->m_uiNumSections) {
         return false;
     }
-    int state = mp_SectionState[section].state;
+    int state = mp_SectionState[id].state;
     return state == kSection_Loaded || state == kSection_Active;
 }
 #endif
 
 INCLUDE_ASM("world/worldview", isSectionUnLoaded__10cWorldViewUi);
 #ifdef SKIP_ASM
-bool cWorldView::isSectionUnLoaded(unsigned int section)
+bool cWorldView::isSectionUnLoaded(unsigned int id)
 {
-    if (!mp_Hdr || section >= mp_Hdr->m_uiNumSections)
+    if (!mp_Hdr || id >= mp_Hdr->m_uiNumSections)
     {
         return false;
     }
-    return mp_SectionState[section].state == kSection_Empty;
+    return mp_SectionState[id].state == kSection_Empty;
 }
 #endif
 
 INCLUDE_ASM("world/worldview", loadSection__10cWorldViewUif);
 #ifdef SKIP_ASM
 // Queues a section for loading (or cancels a queued unload). Fails only while it's unloading.
-bool cWorldView::loadSection(unsigned int section, float priority)
+bool cWorldView::loadSection(unsigned int id, float fPriority)
 {
-    if (mp_Hdr && section < mp_Hdr->m_uiNumSections)
+    if (mp_Hdr && id < mp_Hdr->m_uiNumSections)
     {
-        mp_SectionState[section].priority = priority;
-        switch (mp_SectionState[section].state)
+        mp_SectionState[id].priority = fPriority;
+        switch (mp_SectionState[id].state)
         {
         case kSection_Empty:
-            mp_SectionState[section].state = kSection_LoadQueue;
+            mp_SectionState[id].state = kSection_LoadQueue;
             break;
         case kSection_UnLoadQueue:
-            mp_SectionState[section].state = kSection_Loaded;
+            mp_SectionState[id].state = kSection_Loaded;
             break;
         case kSection_UnLoading:
             return false;
@@ -349,20 +349,20 @@ bool cWorldView::loadSection(unsigned int section, float priority)
 INCLUDE_ASM("world/worldview", unloadSection__10cWorldViewUi);
 #ifdef SKIP_ASM
 // Queues a section for unloading (or cancels a queued load). Fails only while it's loading.
-bool cWorldView::unloadSection(unsigned int section)
+bool cWorldView::unloadSection(unsigned int id)
 {
-    if (mp_Hdr && section < mp_Hdr->m_uiNumSections) {
-        switch (mp_SectionState[section].state) {
+    if (mp_Hdr && id < mp_Hdr->m_uiNumSections) {
+        switch (mp_SectionState[id].state) {
         case kSection_Empty:
             break;
         case kSection_Loading:
             return false;
         case kSection_Loaded:
         case kSection_Active:
-            mp_SectionState[section].state = kSection_UnLoadQueue;
+            mp_SectionState[id].state = kSection_UnLoadQueue;
             break;
         case kSection_LoadQueue:
-            mp_SectionState[section].state = kSection_Empty;
+            mp_SectionState[id].state = kSection_Empty;
             break;
         case kSection_UnLoadQueue:
         case kSection_UnLoading:
@@ -376,14 +376,14 @@ bool cWorldView::unloadSection(unsigned int section)
 INCLUDE_ASM("world/worldview", activateSection__10cWorldViewUi);
 #ifdef SKIP_ASM
 // Makes a loaded section active. Returns true if it is active afterwards.
-bool cWorldView::activateSection(unsigned int section)
+bool cWorldView::activateSection(unsigned int id)
 {
-    if (mp_Hdr != 0 && section < mp_Hdr->m_uiNumSections) {
-        if (mp_SectionState[section].state == kSection_Loaded) {
-            mp_SectionState[section].state = kSection_Active;
-            mp_WorldCache->activateSectionPatches(section);
+    if (mp_Hdr != 0 && id < mp_Hdr->m_uiNumSections) {
+        if (mp_SectionState[id].state == kSection_Loaded) {
+            mp_SectionState[id].state = kSection_Active;
+            mp_WorldCache->activateSectionPatches(id);
             return true;
-        } else if (mp_SectionState[section].state == kSection_Active) {
+        } else if (mp_SectionState[id].state == kSection_Active) {
             return true;
         }
     }
@@ -416,9 +416,9 @@ const tBoundBox* cWorldView::getWorldBoundBox()
 
 INCLUDE_ASM("world/worldview", getHull__C10cWorldViewUi);
 #ifdef SKIP_ASM
-const tBxBSPHull* cWorldView::getHull(unsigned int index) const
+const tBxBSPHull* cWorldView::getHull(unsigned int uiIdx) const
 {
-    return &mp_Hulls[index];
+    return &mp_Hulls[uiIdx];
 }
 #endif
 
@@ -508,11 +508,11 @@ INCLUDE_ASM("world/worldview", getDistanceToBox__10cWorldViewRC8t4VectorN21);
 #ifdef SKIP_ASM
 // The distance from a point to a box, or -1 when the point is inside it. Outside along one axis only, it is
 // that axis's difference; otherwise the length over the axes that are outside.
-float cWorldView::getDistanceToBox(const t4Vector& point, const t4Vector& min, const t4Vector& max)
+float cWorldView::getDistanceToBox(const t4Vector& pos, const t4Vector& boxMin, const t4Vector& boxMax)
 {
-    bool insideX = min.x <= point.x && point.x <= max.x;
-    bool insideY = min.y <= point.y && point.y <= max.y;
-    bool insideZ = min.z <= point.z && point.z <= max.z;
+    bool insideX = boxMin.x <= pos.x && pos.x <= boxMax.x;
+    bool insideY = boxMin.y <= pos.y && pos.y <= boxMax.y;
+    bool insideZ = boxMin.z <= pos.z && pos.z <= boxMax.z;
     if (insideX && insideY && insideZ) {
         return -1.0f;
     }
@@ -550,23 +550,23 @@ float cWorldView::getDistanceToBox(const t4Vector& point, const t4Vector& min, c
         square = true;
     }
     if (useX) {
-        float delta = point.x - max.x;
+        float delta = pos.x - boxMax.x;
         if (delta < 0.0f) {
-            delta = min.x - point.x;
+            delta = boxMin.x - pos.x;
         }
         distance += square ? delta * delta : delta;
     }
     if (useY) {
-        float delta = point.y - max.y;
+        float delta = pos.y - boxMax.y;
         if (delta < 0.0f) {
-            delta = min.y - point.y;
+            delta = boxMin.y - pos.y;
         }
         distance += square ? delta * delta : delta;
     }
     if (useZ) {
-        float delta = point.z - max.z;
+        float delta = pos.z - boxMax.z;
         if (delta < 0.0f) {
-            delta = min.z - point.z;
+            delta = boxMin.z - pos.z;
         }
         distance += square ? delta * delta : delta;
     }
@@ -581,16 +581,16 @@ INCLUDE_ASM("world/worldview", recursiveTreeFocus__10cWorldViewP10tBxBSPNode14eS
 #ifdef SKIP_ASM
 // Touches the pages near a stream focus (the nearer, the higher the priority) and shrinks the focus's safe
 // radii to the nearest page that isn't loaded yet.
-void cWorldView::recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const bool active)
+void cWorldView::recursiveTreeFocus(tBxBSPNode* pNode, eStreamFocusID id, const bool bSetSafeRadius)
 {
-    if (isOverlaping(m_StreamFocus[id].m_FocusBox, node->m_v4BoxMin, node->m_v4BoxMax)) {
-        if (node->m_pHull) {
-            float distance = getDistanceToBox(m_StreamFocus[id].m_v4LoadPos, node->m_v4BoxMin, node->m_v4BoxMax);
+    if (isOverlaping(m_StreamFocus[id].m_FocusBox, pNode->m_v4BoxMin, pNode->m_v4BoxMax)) {
+        if (pNode->m_pHull) {
+            float distance = getDistanceToBox(m_StreamFocus[id].m_v4LoadPos, pNode->m_v4BoxMin, pNode->m_v4BoxMax);
             float safeRadius = m_StreamFocus[id].m_fSafeRadius;
             float priority;
             if (distance < 0.0f) {
                 priority = 0.8f;
-                if (!mp_WorldCache->isPageLoaded(node->m_pHull->m_uiHullIndex)) {
+                if (!mp_WorldCache->isPageLoaded(pNode->m_pHull->m_uiHullIndex)) {
                     safeRadius = 0.0f;
                 }
             } else {
@@ -599,24 +599,24 @@ void cWorldView::recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const b
                 }
                 priority = (1.0f - distance / m_StreamFocus[id].m_fLoadRadius) * 0.8f;
                 if (distance < safeRadius) {
-                    if (!mp_WorldCache->isPageLoaded(node->m_pHull->m_uiHullIndex)) {
+                    if (!mp_WorldCache->isPageLoaded(pNode->m_pHull->m_uiHullIndex)) {
                         safeRadius = distance;
                     }
                 }
             }
-            if (active) {
+            if (bSetSafeRadius) {
                 m_StreamFocus[id].m_fSafeRadius = safeRadius;
             }
             if (safeRadius < m_StreamFocus[id].m_fSafeTestRadius) {
                 m_StreamFocus[id].m_fSafeTestRadius = safeRadius;
             }
-            mp_WorldCache->touchPage(node->m_pHull->m_uiHullIndex, priority);
+            mp_WorldCache->touchPage(pNode->m_pHull->m_uiHullIndex, priority);
         }
-        if (node->m_pFront && node->m_v4SplitPlaneIn * m_StreamFocus[id].m_FocusBox.MinPoint < 0.0f) {
-            recursiveTreeFocus(node->m_pFront, id, active);
+        if (pNode->m_pFront && pNode->m_v4SplitPlaneIn * m_StreamFocus[id].m_FocusBox.MinPoint < 0.0f) {
+            recursiveTreeFocus(pNode->m_pFront, id, bSetSafeRadius);
         }
-        if (node->m_pBack && node->m_v4SplitPlaneOut * m_StreamFocus[id].m_FocusBox.MaxPoint < 0.0f) {
-            recursiveTreeFocus(node->m_pBack, id, active);
+        if (pNode->m_pBack && pNode->m_v4SplitPlaneOut * m_StreamFocus[id].m_FocusBox.MaxPoint < 0.0f) {
+            recursiveTreeFocus(pNode->m_pBack, id, bSetSafeRadius);
         }
     }
 }

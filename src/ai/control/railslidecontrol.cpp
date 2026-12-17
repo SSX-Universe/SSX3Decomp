@@ -105,9 +105,9 @@ INCLUDE_ASM("ai/control/railslidecontrol", chooseRailSpin__17cRailslideControlb)
 #ifdef SKIP_ASM
 // A quarter turn on the rail: each stance moves to the next one around (riding, front side, fakie, back side),
 // facing the board's new heading. Turning into or out of fakie flips the animation and the balance.
-void cRailslideControl::chooseRailSpin(bool unknown)
+void cRailslideControl::chooseRailSpin(bool isCCW)
 {
-    if (unknown) {
+    if (isCCW) {
         RSpinAngle -= deg2rad(90.0f);
         switch (RailslideMode) {
         case kRSM_Riding:
@@ -179,41 +179,41 @@ void cRailslideControl::chooseRailSpin(bool unknown)
 
 INCLUDE_ASM("ai/control/railslidecontrol", checkForUberGrind__17cRailslideControli);
 #ifdef SKIP_ASM
-bool cRailslideControl::checkForUberGrind(int grind)
+bool cRailslideControl::checkForUberGrind(int grindHeld)
 {
-    if (grind != -1) {
+    if (grindHeld != -1) {
         if (UberStateSec > 0.0f && isUberRailAllowed()) {
-            RiderHandler->setCurrentGrind(grind);
+            RiderHandler->setCurrentGrind(grindHeld);
             setControlState(CS_UberGrind);
             return true;
         }
-        if (grind != PrevGrindHeld) {
+        if (grindHeld != PrevGrindHeld) {
             cAudioInterface::bxAudio()->UberRailDeny(this);
         }
     }
-    PrevGrindHeld = grind;
+    PrevGrindHeld = grindHeld;
     return false;
 }
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", playGainFocusAnim__17cRailslideControlb);
 #ifdef SKIP_ASM
-void cRailslideControl::playGainFocusAnim(bool isFirst)
+void cRailslideControl::playGainFocusAnim(bool isLanding)
 {
     if (RailslideMode == kRSM_BS) {
-        if (isFirst) {
+        if (isLanding) {
             RiderAnim->play(kAID_RSBSLandNormal, false, -1.0f);
         } else {
             RiderAnim->play(kAID_RSBSBalance, false, -1.0f);
         }
     } else if (RailslideMode == kRSM_FS) {
-        if (isFirst) {
+        if (isLanding) {
             RiderAnim->play(kAID_RSFSLandNormal, false, -1.0f);
         } else {
             RiderAnim->play(kAID_RSFSBalance, false, -1.0f);
         }
     } else {
-        if (isFirst) {
+        if (isLanding) {
             RiderAnim->play(kAID_RSLandNormal, false, -1.0f);
         } else {
             RiderAnim->play(kAID_RSBalance, false, -1.0f);
@@ -245,16 +245,16 @@ bool cRailslideControl::checkAirMotion(const tRailslideCmd& cmd)
 
 INCLUDE_ASM("ai/control/railslidecontrol", writeToReplayFrame__17cRailslideControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRailslideControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cRailslideControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/railslidecontrol", readFromReplayFrame__17cRailslideControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRailslideControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cRailslideControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cRailslideControlState*>(this)), sizeof(cRailslideControlState));
 }
 #endif

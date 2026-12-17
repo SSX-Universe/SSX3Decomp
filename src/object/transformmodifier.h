@@ -28,21 +28,21 @@ public:
     virtual void collide(const tCollideInfo *, const tIntersectInfo *);
     virtual void render();
     virtual const tBoundBox* getBoundBox() const;
-    virtual void setBoundBox(const tBoundBox& box);
+    virtual void setBoundBox(const tBoundBox& boundbox);
     virtual float getRadius() const;
     virtual void setRadius(float radius);
     virtual int getMesh() const;
     virtual bool isRootTransformDirty() const;
     virtual const t4Matrix* getRootTransform();
-    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* inst);
     virtual bool hasIntersect() const;
-    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
+    virtual int intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags);
     virtual void updateIntersectInfo(tIntersectInfo &);
-    virtual const t4Matrix* getAnimMats(tInstanceRecord* instance);
+    virtual const t4Matrix* getAnimMats(tInstanceRecord* inst);
     virtual void updateOverlapSystem();
     virtual cMoveNode* getParent() const;
     virtual int getTransformType() const;
-    virtual void writeToReplayFrame(cBxReplayFrame* frame); // slot 27
+    virtual void writeToReplayFrame(cBxReplayFrame* data); // slot 27
 };
 
 // Inline bodies (their out-of-line copies are in inline/transformmodifier_360B00).
@@ -84,7 +84,7 @@ inline const tBoundBox* cTransformModifier::getBoundBox() const
     return 0;
 }
 
-inline void cTransformModifier::setBoundBox(const tBoundBox& box)
+inline void cTransformModifier::setBoundBox(const tBoundBox& boundbox)
 {
 }
 
@@ -112,7 +112,7 @@ inline const t4Matrix* cTransformModifier::getRootTransform()
     return 0;
 }
 
-inline const t4Matrix* cTransformModifier::getRootTransform(tInstanceRecord* instance)
+inline const t4Matrix* cTransformModifier::getRootTransform(tInstanceRecord* inst)
 {
     return 0;
 }
@@ -122,14 +122,14 @@ inline bool cTransformModifier::hasIntersect() const
     return false;
 }
 
-inline int cTransformModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+inline int cTransformModifier::intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags)
 {
     return 0;
 }
 
 inline void cTransformModifier::updateIntersectInfo(tIntersectInfo &) {}
 
-inline const t4Matrix* cTransformModifier::getAnimMats(tInstanceRecord* instance)
+inline const t4Matrix* cTransformModifier::getAnimMats(tInstanceRecord* inst)
 {
     return 0;
 }
@@ -146,7 +146,7 @@ inline int cTransformModifier::getTransformType() const
     return 0;
 }
 
-inline void cTransformModifier::writeToReplayFrame(cBxReplayFrame* frame)
+inline void cTransformModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
 }
 

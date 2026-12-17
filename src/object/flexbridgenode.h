@@ -51,8 +51,8 @@ public:
 class cFlexBridgeNode : public cInstanceNode, public cFlexBridgeNodeState {
 public:
     void updateGrid(); // PSP name
-    cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeFlexBridgeData* data);
-    cFlexBridgeNode(const int id, cBxReplayFrame* data);
+    cFlexBridgeNode(const int bucket, tInstanceRecord* pInst, tMakeFlexBridgeData* tdata);
+    cFlexBridgeNode(const int bucket, cBxReplayFrame* data);
     virtual ~cFlexBridgeNode();
     virtual void update();
     virtual void render();
@@ -64,9 +64,9 @@ public:
 
     void setupGrid();
     void initSpringNodes();
-    virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
-    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int max, int flags);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
+    virtual int intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags);
 
     /* 0x50 */ cSpring Mesh;
     /* 0x78 */ cGridMesh* GridMesh;

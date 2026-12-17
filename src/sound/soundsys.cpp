@@ -35,11 +35,11 @@ cSpeechSys* gpSpeechSys = 0;
 
 INCLUDE_ASM("sound/soundsys", __9cSoundSys14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-cSoundSys::cSoundSys(eSOUNDDEF_MODE mode)
+cSoundSys::cSoundSys(eSOUNDDEF_MODE audioMode)
 {
     SoundSys = this;
     pManager = cSoundManager::Construct();
-    pManager->Init(mode);
+    pManager->Init(audioMode);
 }
 #endif
 

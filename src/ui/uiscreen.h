@@ -97,40 +97,40 @@ public:
     cUIScreen() {} // PSP
     virtual ~cUIScreen();
     void setFocus(bool focus) { mAttrScreen.mFocused = focus != 0; }
-    void setData(tUIScreenHeader* pHeader);
+    void setData(tUIScreenHeader* pScreenHeader);
     void createAllObjects();
-    cUIThing* createObjectByStruct(tUIBaseObject* data);
+    cUIThing* createObjectByStruct(tUIBaseObject* pObject);
     void rootGroupPushBack(cUIThing* thing) { mRootGroup.mList.addToEnd(thing); }
     unsigned short getFrameByLabel(unsigned int hashname);
-    tUIFrameHeader* getFrameByIndex(unsigned short frameNumber);
+    tUIFrameHeader* getFrameByIndex(unsigned short index);
     bool isVisible() const { return mRootGroup.isVisible(); }
     void setVisible(bool visible) { mRootGroup.mAttr.mVisible = visible != 0; }
     cUIEngine* getEngine() { return mpState->getEngine(); }
     cUIState* getParentState() { return mpState; }
     cUIGroup* getRootGroup() { return &mRootGroup; } // PSP name
-    void parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseObjectAnim(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseEventTrigger(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
     cUIThread* getPrimaryThread();
-    void playFrameByThread(cUIThread* thread);
+    void playFrameByThread(cUIThread* pThread);
     void update();
-    virtual bool onInput(const cUIInput* input); // slot 4 (retail vtable 0x494670)
+    virtual bool onInput(const cUIInput* pInput); // slot 4 (retail vtable 0x494670)
     bool hasFocus() const { return mAttrScreen.mFocused; }
     unsigned int getHashName() const { return mpScreenHeader->mHashID; } // PSP inline (not in its map)
     cUIThing* getObjectByHashName(unsigned int hashname);
     // Creates the object with this hash name from the object block, or returns 0.
     cUIThing* createObjectByHashName(unsigned int hashname);
-    cUIThread* playFrame(unsigned short frame, cUIThread::tType type);
-    void parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    cUIThread* playFrame(unsigned short frame, cUIThread::tType ThreadType);
+    void parseKeyframeSpawn(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
     void jumpToFrame(unsigned short frame);
-    void parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseObjectVisible(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseEventAudio(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
-    void parseScreenStart(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseKeyframeJump(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseKeyframePause(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenFocusGain(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenFocusLose(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseObjectSetPos(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenEnd(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseObjectVisible(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseEventAudio(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
+    void parseScreenStart(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread);
 
     /* 0x0C */ char* mpBuffer;
     /* 0x10 */ tUIScreenHeader* mpScreenHeader;
@@ -147,7 +147,7 @@ public:
 class cUIScrollBar : public cUIThing {
 public:
     cUIScrollBar();
-    cUIScrollBar(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    cUIScrollBar(cUIScreen* pScreen, cUIThing* pParent) : cUIThing(pScreen, pParent) // PSP name
     {
         mpObjBackground = 0;
         mpObjKnob = 0;
@@ -161,8 +161,8 @@ public:
         mszUpHighlight[0] = 0;
         mszDownHighlight[0] = 0;
     }
-    void setBackgroundObject(cUIThing* object) { mpObjBackground = object; } // PSP name
-    void setKnobObject(cUIThing* object) { mpObjKnob = object; }             // PSP name
+    void setBackgroundObject(cUIThing* pObject) { mpObjBackground = pObject; } // PSP name
+    void setKnobObject(cUIThing* pObject) { mpObjKnob = pObject; }             // PSP name
     // Descriptive names (no PSP or prototype counterpart).
     void setUpArrow(cUIThing* object);
     void setDownArrow(cUIThing* object);
@@ -171,7 +171,7 @@ public:
     int getValue();
     virtual ~cUIScrollBar();
     virtual char getType();
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setUIData(tUIBaseObject* pUIBase);
     virtual void render2D(float x, float y);
 
     /* 0x74 */ cUIThing* mpObjBackground;
@@ -203,8 +203,8 @@ public:
             strcpy(mszDownHighlight, name);
         }
     }
-    void setValues(int offset, int numVisible, int num);
-    void setScrollVisibile(bool visible);
+    void setValues(int pos, int page, int range);
+    void setScrollVisibile(bool bVisible);
 };
 
 

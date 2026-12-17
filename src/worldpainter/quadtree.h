@@ -18,7 +18,7 @@ struct tQuadTreeLeafNode {
 // A branch node: the four children, each a node index shifted up by one (bit 0 is the flags' sub-node bit).
 struct tQuadTreeSubNode {
     unsigned short getSubNode(unsigned short x, unsigned short y) const { return m_children[(x << 1) | y] >> 1; }
-    unsigned short getSubNode(int index) const { return m_children[index] >> 1; } // PSP name
+    unsigned short getSubNode(int i) const { return m_children[i] >> 1; } // PSP name
 
     /* 0x0 */ unsigned short m_children[4];
 };
@@ -33,7 +33,7 @@ struct tQuadTreeNodeFlags {
 union tQuadTreeNode {
     bool isSubNode() const { return m_flags.isSubNode(); }
     unsigned short getSubNode(unsigned short x, unsigned short y) const { return m_subNode.getSubNode(x, y); }
-    unsigned short getSubNode(int index) const { return m_subNode.getSubNode(index); } // PSP name
+    unsigned short getSubNode(int i) const { return m_subNode.getSubNode(i); } // PSP name
     // Makes this a leaf (unnamed; see docs/unnamed_symbols.md).
     void setLeafNode(unsigned int key, void* data);
     // Makes this a branch over four nodes (unnamed).

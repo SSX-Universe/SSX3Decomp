@@ -21,10 +21,10 @@ INCLUDE_ASM("snd/mix/supxapf", SFILTER_unpackxapf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Decodes up to framestoup frames, fetching the next packet when the current one runs out (older codec versions
 // start each packet with the decoder history), and returns how many were decoded.
-int SFILTER_unpackxapf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackxapf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKXAPFSTATE* pups = (UNPACKXAPFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     int setstate = 0;
     int retVal = 0;
     int continuation;

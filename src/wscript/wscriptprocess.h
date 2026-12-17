@@ -76,20 +76,20 @@ public:
     unsigned int getRunningTaskId() const;
     void gotoTask(unsigned int taskId);
     void advanceToTask(unsigned int taskId);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     cWScriptProcess* getNext() const { return Next; }
-    void setNext(cWScriptProcess* next) { Next = next; } // demo linkonce names
+    void setNext(cWScriptProcess* process) { Next = process; } // demo linkonce names
     unsigned int getSectionId() { return SectionId; }
-    void setTrickDef(const tTrickNameDef* trickDef) { Manager->setTrickDef(trickDef); }
+    void setTrickDef(const tTrickNameDef* trickdef) { Manager->setTrickDef(trickdef); }
     bool isProcessEvent(int event) { return (unsigned int)event < 10; }
     void clearState() { State = 0; } // July 17 .gnu.linkonce.t name
     luno::cLunoTable* getLocalTable() const { return Local; }
     unsigned int getProcessId() const { return ProcessId; }
     // July 17 .gnu.linkonce.t names (the PSP build keeps only the task one).
     void runScriptCode(cWScriptProcess* process, const char* code) { Manager->runScriptCode(process, code); }
-    void runScriptCode(cWScriptTask* task, const char* code) { Manager->runScriptCode(task, code); }
+    void runScriptCode(cWScriptTask* task, const char* data) { Manager->runScriptCode(task, data); }
 
     /* 0x10 */ cWScriptMan* Manager;
     /* 0x14 */ cWScriptTask* Tasks;

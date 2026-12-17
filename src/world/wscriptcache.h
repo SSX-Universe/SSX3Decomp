@@ -59,17 +59,17 @@ public:
     // Starts loading a script file by name.
     void load(const cBXString& name);
     // Takes script data that is already in memory (streamed with its section) and resolves it.
-    void load(unsigned int section, tScriptFileHeader* header);
-    const char* getWScriptScript(unsigned int index) const;
+    void load(unsigned int sectionId, tScriptFileHeader* pData);
+    const char* getWScriptScript(unsigned int scriptIndex) const;
     int getNumProcessScripts() const;
     int getNumGlobalScripts() const;
     int getNumMissionScripts() const;
     const tWScriptGlobalData* getGlobalScripts() const;
-    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
+    tResourceID getWScriptHeaderId(const tInstanceRecord* inst, int entry) const;
     const tWScriptProcessData* getProcessScripts() const;
     const tWScriptMissionData* getMissionScripts() const;
     void unload();
-    void resolve(cWorld* world, unsigned int section);
+    void resolve(cWorld* world, unsigned int sectionId);
     bool hasScriptData() const { return mState > 1 && mpScriptHeader != 0; }
     const tScriptFileHeader* getScriptHeader() const { return mpScriptHeader; }
 

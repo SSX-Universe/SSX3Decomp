@@ -29,13 +29,13 @@ public:
 class cCTBoundObjEllipse : public cCTBoundObj {
 public:
     cCTBoundObjEllipse() { Type = eCTBoundObjEllipse; }
-    virtual void limitPoint(t4Vector& point);
+    virtual void limitPoint(t4Vector& pt);
 };
 
 class cCTBoundObjBox : public cCTBoundObj {
 public:
     cCTBoundObjBox() { Type = eCTBoundObjBox; }
-    virtual void limitPoint(t4Vector& point);
+    virtual void limitPoint(t4Vector& pt);
 };
 
 // A line segment bound (PSP layout).
@@ -51,7 +51,7 @@ public:
     t3Vector& point2();
     t4Vector worldPoint1(); // PSP names
     t4Vector worldPoint2();
-    virtual void limitPoint(t4Vector& point);
+    virtual void limitPoint(t4Vector& pt);
 
     /* 0x2C */ t3Vector Point[2];
 };
@@ -59,15 +59,15 @@ public:
 class cCTBoundObjPoint : public cCTBoundObj {
 public:
     cCTBoundObjPoint() { Type = eCTBoundObjPoint; }
-    virtual void limitPoint(t4Vector& point); // slot 6
+    virtual void limitPoint(t4Vector& worldP); // slot 6
 };
-int get_cCTBoundObjEllipse(char** buffer, cCTBoundObjEllipse& boundObj);
+int get_cCTBoundObjEllipse(char** src, cCTBoundObjEllipse& ellipse);
 
 // Reads a point bounding object from a trigger file buffer and returns the bytes read.
-int get_cCTBoundObjPoint(char** buffer, cCTBoundObjPoint& boundObj);
-int get_cCTBoundObjLine(char** buffer, cCTBoundObjLine& boundObj);
+int get_cCTBoundObjPoint(char** src, cCTBoundObjPoint& point);
+int get_cCTBoundObjLine(char** src, cCTBoundObjLine& line);
 
 // Reads a box bounding shape from a trigger file buffer and returns the bytes read.
-int get_cCTBoundObjBox(char** buffer, cCTBoundObjBox& bound);
+int get_cCTBoundObjBox(char** src, cCTBoundObjBox& box);
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERACTIONS_H */

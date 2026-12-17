@@ -5,18 +5,18 @@
 
 INCLUDE_ASM("object/counternode", __12cCounterNodeiP15tInstanceRecordP16tMakeCounterData);
 #ifdef SKIP_ASM
-cCounterNode::cCounterNode(const int id, tInstanceRecord* instance, tMakeCounterData* data)
-    : cInstanceNode(id, ATYPE_COUNTER, instance)
+cCounterNode::cCounterNode(const int bucket, tInstanceRecord* pInst, tMakeCounterData* cdata)
+    : cInstanceNode(bucket, ATYPE_COUNTER, pInst)
 {
     // Retail reads only the low half of the start count.
-    Count = static_cast<short>(data->StartCount);
+    Count = static_cast<short>(cdata->StartCount);
     Counted = 0;
 }
 #endif
 
 INCLUDE_ASM("object/counternode", __12cCounterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cCounterNode::cCounterNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cCounterNode::cCounterNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cCounterNodeState*>(this)), sizeof(cCounterNodeState));
 }
@@ -38,50 +38,50 @@ INCLUDE_ASM("object/counternode", signal__12cCounterNodeif);
 #ifdef SKIP_ASM
 // Signals 500-502 count the instance down. Values 1-10 pick a bit: 500 counts each bit once, 501 also needs the
 // bit before it (except bit 1), and 502 always counts.
-void cCounterNode::signal(int signal, float value)
+void cCounterNode::signal(int signal, float arg)
 {
     int bit = 0;
-    bool count = false;
-    if (value == 1.0f) {
+    bool decrement = false;
+    if (arg == 1.0f) {
         bit = 0x1;
-    } else if (value == 2.0f) {
+    } else if (arg == 2.0f) {
         bit = 0x2;
-    } else if (value == 3.0f) {
+    } else if (arg == 3.0f) {
         bit = 0x4;
-    } else if (value == 4.0f) {
+    } else if (arg == 4.0f) {
         bit = 0x8;
-    } else if (value == 5.0f) {
+    } else if (arg == 5.0f) {
         bit = 0x10;
-    } else if (value == 6.0f) {
+    } else if (arg == 6.0f) {
         bit = 0x20;
-    } else if (value == 7.0f) {
+    } else if (arg == 7.0f) {
         bit = 0x40;
-    } else if (value == 8.0f) {
+    } else if (arg == 8.0f) {
         bit = 0x80;
-    } else if (value == 9.0f) {
+    } else if (arg == 9.0f) {
         bit = 0x100;
-    } else if (value == 10.0f) {
+    } else if (arg == 10.0f) {
         bit = 0x200;
     }
     if (signal == 500) {
         if (!(Counted & bit)) {
             Counted |= bit;
-            count = true;
+            decrement = true;
         }
     } else if (signal == 501) {
         if (!(Counted & bit)) {
-            if (value == 1.0f) {
+            if (arg == 1.0f) {
                 Counted |= 1;
-                count = true;
+                decrement = true;
             } else if (Counted & (bit >> 1)) {
                 Counted |= bit;
-                count = true;
+                decrement = true;
             }
         }
     } else {
-        count = signal == 502;
+        decrement = signal == 502;
     }
-    if (count && Count > 0) {
+    if (decrement && Count > 0) {
         Count--;
     }
 }

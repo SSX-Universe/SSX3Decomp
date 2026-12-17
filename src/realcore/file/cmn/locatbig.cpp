@@ -46,11 +46,11 @@ static inline int lower(const unsigned char* table, int c)
 
 // Compares two strings ignoring case; the difference at the first mismatch, or 0. PSP name and signature (C++
 // linkage there, BIG_stricmp__FPCcT0), at the same place: just before BIG_typeofheader.
-int BIG_stricmp(const char* s1, const char* s2)
+int BIG_stricmp(const char* d, const char* s)
 {
     const unsigned char* table = reinterpret_cast<const unsigned char*>(_ctype_ + 1);
-    const signed char* a = reinterpret_cast<const signed char*>(s1);
-    const signed char* b = reinterpret_cast<const signed char*>(s2);
+    const signed char* a = reinterpret_cast<const signed char*>(d);
+    const signed char* b = reinterpret_cast<const signed char*>(s);
     signed char ca = *a;
     signed char cb = *b;
     int diff;
@@ -108,20 +108,20 @@ INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_debuginfo__FPCvPiPUi);
 #ifdef SKIP_ASM
 // Reads the debug trailer at the end of a BIG header: a letter, a three-digit version and a 32-bit stamp.
 // Returns the trailer's size (8), or 0 when there is none.
-int BIG_debuginfo(const void* data, int* version, unsigned int* stamp)
+int BIG_debuginfo(const void* bigfileptr, int* infovenom, unsigned int* infoflags)
 {
     int size = 0;
-    const unsigned char* end = (const unsigned char*)data + BIG_sizeofheader(data);
+    const unsigned char* end = (const unsigned char*)bigfileptr + BIG_sizeofheader(bigfileptr);
     const unsigned char* p = end - 8;
 
     if ((unsigned int)(p[0] - 'A') < 26 || (unsigned int)(p[0] - 'a') < 26) {
         if ((unsigned int)(p[1] - '0') < 10 && (unsigned int)(p[2] - '0') < 10 && (unsigned int)(p[3] - '0') < 10) {
             size = 8;
-            if (version != 0) {
-                *version = ((char)p[1] - '0') * 100 + ((char)p[2] - '0') * 10 + ((char)p[3] - '0');
+            if (infovenom != 0) {
+                *infovenom = ((char)p[1] - '0') * 100 + ((char)p[2] - '0') * 10 + ((char)p[3] - '0');
             }
-            if (stamp != 0) {
-                *stamp = getm(end - 4, 4);
+            if (infoflags != 0) {
+                *infoflags = getm(end - 4, 4);
             }
         }
     }

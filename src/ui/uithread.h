@@ -25,12 +25,12 @@ public:
         mIsPrimary = false;
     }
     void deleteThread();
-    void setFrameIncrement(signed char increment) { mFrameIncrement = increment; }
+    void setFrameIncrement(signed char v) { mFrameIncrement = v; }
     void setCurrentFrameNumber(unsigned short frame) { mCurrentFrameNumber = frame; }
     void setLastFrameNumber(unsigned short frame) { mLastFrameNumber = frame; }
-    void setStopFrameNumber(unsigned short frame) { mStopFrameNumber = frame; }
-    void setActive(bool active) { mIsActive = active; }
-    void setPrimary(bool primary) { mIsPrimary = primary; }
+    void setStopFrameNumber(unsigned short v) { mStopFrameNumber = v; }
+    void setActive(bool b) { mIsActive = b; }
+    void setPrimary(bool b) { mIsPrimary = b; }
     bool isPrimary() const { return mIsPrimary; }
     bool isActive() const { return mIsActive; }
     unsigned short getCurrentFrameNumber() const { return mCurrentFrameNumber; }

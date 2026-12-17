@@ -22,9 +22,9 @@ cScriptObjRider::cScriptObjRider()
 INCLUDE_ASM("scripter/scriptobjrider", OnStartObjectUse__15cScriptObjRideri);
 #ifdef SKIP_ASM
 // Places the rider's base transform: the actor's own offset and rotation, then the anchor it is attached to.
-void cScriptObjRider::OnStartObjectUse(int playerId)
+void cScriptObjRider::OnStartObjectUse(int playerID)
 {
-    cScriptObject::OnStartObjectUse(playerId);
+    cScriptObject::OnStartObjectUse(playerID);
     cScriptPlayerEntity* entity = mpEntity;
     mBaseTransform.setIdentity();
     mBaseRotX = 0.0f;
@@ -64,9 +64,9 @@ void cScriptObjRider::OnStartObjectUse(int playerId)
 
 INCLUDE_ASM("scripter/scriptobjrider", OnEndObjectUse__15cScriptObjRideri);
 #ifdef SKIP_ASM
-void cScriptObjRider::OnEndObjectUse(int playerId)
+void cScriptObjRider::OnEndObjectUse(int playerID)
 {
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
     mBaseTransform.setIdentity();
     mBaseRotX = 0.0f;
     mBaseRotY = 0.0f;
@@ -97,29 +97,29 @@ bool cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 
 INCLUDE_ASM("scripter/scriptobjrider", ScriptAnimIDToGameAnimInfo__15cScriptObjRideriRiT2);
 #ifdef SKIP_ASM
-void cScriptObjRider::ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& bankNum)
+void cScriptObjRider::ScriptAnimIDToGameAnimInfo(int scriptAnimID, int& gameAnimIndex, int& gameAnimBankID)
 {
-    bankNum = mpAnimBankInfo->bankNum;
-    anim = mpAnimBankInfo->pTableAnimID[scriptAnim];
+    gameAnimBankID = mpAnimBankInfo->bankNum;
+    gameAnimIndex = mpAnimBankInfo->pTableAnimID[scriptAnimID];
 }
 #endif
 
 INCLUDE_ASM("scripter/scriptobjrider", ScriptSoundIDToGameSoundInfo__15cScriptObjRideriRiT2);
 #ifdef SKIP_ASM
-void cScriptObjRider::ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum)
+void cScriptObjRider::ScriptSoundIDToGameSoundInfo(int scriptSoundID, int& gameSoundIndex, int& gameSoundBankID)
 {
-    bankNum = mpSoundBankInfo->bankNum;
-    sound = scriptSound;
+    gameSoundBankID = mpSoundBankInfo->bankNum;
+    gameSoundIndex = scriptSoundID;
 }
 #endif
 
 INCLUDE_ASM("scripter/scriptobjrider", IsSuitableRole__15cScriptObjRiderP6cRideriP17cScriptPlayerMain);
 #ifdef SKIP_ASM
-bool cScriptObjRider::IsSuitableRole(cRider* rider, int role, cScriptPlayerMain* player)
+bool cScriptObjRider::IsSuitableRole(cRider* pRider, int role, cScriptPlayerMain* pPlayerMain)
 {
     switch (role) {
     case 1 ... 21:
-        return ScriptEngine->GetSubjectRider(role - 1, player) == rider;
+        return ScriptEngine->GetSubjectRider(role - 1, pPlayerMain) == pRider;
     case 0:
         return true;
     default:

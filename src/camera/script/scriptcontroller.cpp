@@ -42,10 +42,10 @@ cScriptCameraController::~cScriptCameraController()
 INCLUDE_ASM("camera/script/scriptcontroller", addCamera__23cScriptCameraControllerP16cScriptObjCamera);
 #ifdef SKIP_ASM
 // Makes the algorithm for the script camera's type of entity and adds it to the list.
-void cScriptCameraController::addCamera(cScriptObjCamera* scriptCamera)
+void cScriptCameraController::addCamera(cScriptObjCamera* scriptObj)
 {
     cScriptAlgorithm* algorithm;
-    switch (scriptCamera->GetCameraEntity()->GetPlayer()->GetType()) {
+    switch (scriptObj->GetCameraEntity()->GetPlayer()->GetType()) {
     case 0:
         algorithm = new ("Manual Script Camera Algo", 0x20000000, 0) cScriptManualAlgorithm;
         break;
@@ -61,8 +61,8 @@ void cScriptCameraController::addCamera(cScriptObjCamera* scriptCamera)
     default:
         return;
     }
-    algorithm->setScriptObj(scriptCamera);
-    scriptCamera->SetCameraAlgorithm(algorithm);
+    algorithm->setScriptObj(scriptObj);
+    scriptObj->SetCameraAlgorithm(algorithm);
     addAlgorithm(algorithm, true);
     IsActive = true;
 }
@@ -71,12 +71,12 @@ void cScriptCameraController::addCamera(cScriptObjCamera* scriptCamera)
 INCLUDE_ASM("camera/script/scriptcontroller", removeCamera__23cScriptCameraControllerP16cScriptObjCamera);
 #ifdef SKIP_ASM
 // Takes the script camera's algorithm out of the list; the controller goes inactive when none are left.
-void cScriptCameraController::removeCamera(cScriptObjCamera* scriptCamera)
+void cScriptCameraController::removeCamera(cScriptObjCamera* scriptObj)
 {
     if (IsActive) {
         cCameraAlgoList* list = getAlgorithmList();
         for (cCameraAlgoListNode* node = list->begin(); node; node = node->getNext()) {
-            cCameraAlgorithm* algorithm = scriptCamera->GetCameraAlgorithm();
+            cCameraAlgorithm* algorithm = scriptObj->GetCameraAlgorithm();
             if (node->getAlgorithm() == algorithm) {
                 list->remove(node);
                 break;
@@ -91,18 +91,18 @@ void cScriptCameraController::removeCamera(cScriptObjCamera* scriptCamera)
 
 INCLUDE_ASM("camera/script/scriptcontroller", addAlgorithm__23cScriptCameraControllerP16cCameraAlgorithmb);
 #ifdef SKIP_ASM
-void cScriptCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool replace)
+void cScriptCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool deleteAlgorithmOnDestruction)
 {
-    getAlgorithmList()->insert(algorithm, 1.0f, replace);
+    getAlgorithmList()->insert(algorithm, 1.0f, deleteAlgorithmOnDestruction);
 }
 #endif
 
 INCLUDE_ASM("camera/script/scriptcontroller", update__23cScriptCameraController);
 #ifdef SKIP_ASM
 // 3t^2 - 2t^3, held at 1.
-static inline float smoothStep_0_to_1(const float t)
+static inline float smoothStep_0_to_1(const float x)
 {
-    float s = 3.0f * (t * t) - 2.0f * (t * t) * t;
+    float s = 3.0f * (x * x) - 2.0f * (x * x) * x;
     if (s > 1.0f) {
         s = 1.0f;
     }

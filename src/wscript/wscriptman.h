@@ -28,16 +28,16 @@ struct _tResourceID {
 // The instance reference with the PSP build's constructors.
 struct tResourceID : _tResourceID {
     tResourceID() {}
-    tResourceID(unsigned int id) { m_uiRID = id; }
-    tResourceID(unsigned int section, unsigned int index) { m_bfRID.m_uiSectionID = section; m_bfRID.m_uiUID = index; }
-    tResourceID(const _tResourceID& id) { m_uiRID = id.m_uiRID; }
+    tResourceID(unsigned int rid) { m_uiRID = rid; }
+    tResourceID(unsigned int sid, unsigned int uid) { m_bfRID.m_uiSectionID = sid; m_bfRID.m_uiUID = uid; }
+    tResourceID(const _tResourceID& rid) { m_uiRID = rid.m_uiRID; }
     static tResourceID Invalid()
     {
         tResourceID id(0xFFFFFFFF);
         return id;
     }
-    bool operator==(const tResourceID& other) const { return m_uiRID == other.m_uiRID; }
-    bool operator!=(const tResourceID& other) const { return m_uiRID != other.m_uiRID; }
+    bool operator==(const tResourceID& a) const { return m_uiRID == a.m_uiRID; }
+    bool operator!=(const tResourceID& a) const { return m_uiRID != a.m_uiRID; }
 };
 
 // A resource ID that starts out invalid (the PSP's tResourceID does this itself; the PS2 one doesn't).
@@ -59,10 +59,10 @@ public:
     ~cCollectPool() {} // empty: retail keeps the array destructor loop
     void init();
     int collectCount();
-    void collectInst(tResourceID* instIds, int count);
+    void collectInst(tResourceID* instIds, int size);
     void collect(tResourceID instId);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x000 */ unsigned int PoolId;
     /* 0x004 */ int Size;
@@ -83,7 +83,7 @@ public:
     void unloadSection(unsigned int sectionId);
     void addProcess(cWScriptProcess* process);
     void appendProcess(cWScriptProcess* process);
-    void addProcess(cWScriptMission* mission);
+    void addProcess(cWScriptMission* process);
     bool removeProcess(cWScriptProcess* process);
     cWScriptProcess* removeHead();
     int getCount() const;
@@ -175,15 +175,15 @@ class cWScriptMan : public cWScriptManState {
 public:
     cWScriptMan();
     virtual ~cWScriptMan();
-    void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* frame);
-    void readReplayProcessList(cProcessList& list, cReplayFramePtr* frame);
-    void eventTrick(const tTrickNameDef* trick);
+    void writeReplayProcessList(const cProcessList& list, cReplayFramePtr* data);
+    void readReplayProcessList(cProcessList& list, cReplayFramePtr* data);
+    void eventTrick(const tTrickNameDef* td);
     void render(); // PSP name (empty; cGame::render calls it)
     void eventCollide(tResourceID instId);
     void eventJump();
-    void doOnCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void doOnCollideScript(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     static cWScriptMan* TheWScriptMan;
 
@@ -207,9 +207,9 @@ public:
     void allocateGlobalTable(unsigned int sectionId);
     bool isProcessActive(cWScriptProcess* process) const;
     int collectCount(unsigned int poolId);
-    void collectInst(unsigned int poolId, tResourceID* instIds, int count);
+    void collectInst(unsigned int poolId, tResourceID* instIds, int size);
     void collectPool(unsigned int poolId, int size);
-    void collect(int riderIndex, unsigned int poolId, tResourceID instId);
+    void collect(int being, unsigned int poolId, tResourceID instId);
     void processStart(cWScriptProcess* process);
     void processEnd(cWScriptProcess* process);
     void updateWorld();
@@ -227,7 +227,7 @@ public:
     void cancelLocalMission();
     void setLocalMissionId(unsigned int id) { LocalMissionId = id; }
     // Inlines named from the PS2 demo's linkonce sections.
-    void setTrickDef(const tTrickNameDef* trickDef) { TrickDef = trickDef; }
+    void setTrickDef(const tTrickNameDef* trickdef) { TrickDef = trickdef; }
     // July 17 names, except getNumPointsGoal and getClockDir (descriptive: fields July 17 doesn't have).
     bool isPointsEnabled() { return MissionPointsEnable; }
     int getNumPointsCurr() { return MissionPoints; }
@@ -270,7 +270,7 @@ public:
     void runScriptAs(const tResourceID& scriptId, tInstanceRecord* instance);
     void processLocalMissionCmd();
     void update();
-    int checkGate(tResourceID from, tResourceID gate, tResourceID to);
+    int checkGate(tResourceID instId1, tResourceID instId2, tResourceID instId3);
     void updateMissionPoints(int points, int goal);
     bool isFunc(unsigned int sectionId, unsigned int funcId) const;
     void runFunc(unsigned int sectionId, unsigned int funcId);
@@ -279,17 +279,17 @@ public:
     void unloadSection(unsigned int sectionId);
     void activeSection(unsigned int sectionId);
     void purgeMissions();
-    void runScriptCode(cWScriptProcess* process, const char* code);
-    void runScriptCode(cWScriptTask* task, const char* code);
-    int getCurrentTrick(int, int field) const;
+    void runScriptCode(cWScriptProcess* process, const char* data);
+    void runScriptCode(cWScriptTask* task, const char* data);
+    int getCurrentTrick(int, int cmd) const;
     void updateMissionCount(int count, int max);
-    void updateMissionTicks(int ticks, int direction);
-    void updateMissionHeight(int height, tInstanceRecord* instance);
-    void updateMissionTrick(const tTrickNameDef& trick);
+    void updateMissionTicks(int ticks, int dir);
+    void updateMissionHeight(int being, tInstanceRecord* inst);
+    void updateMissionTrick(const tTrickNameDef& trickdef);
     // How far the mission's rider is above the mission instance, or 0.
     float getHeightCurr();
     cWScriptProcess* addProcess(unsigned int sectionId, const tWScriptProcessData* data, bool start);
-    cWScriptMission* addProcess(unsigned int sectionId, const tWScriptMissionData* data, int sortKey, bool start);
+    cWScriptMission* addProcess(unsigned int sectionId, const tWScriptMissionData* data, int key, bool start);
     const char* getScriptCode(tResourceID scriptId) const;
     void purgeSection(unsigned int sectionId);
 

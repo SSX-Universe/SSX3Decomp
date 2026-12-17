@@ -40,12 +40,12 @@ public:
     void update(const tRailslideCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void chooseRailSpin(bool unknown);
-    bool checkForUberGrind(int grind);
+    void chooseRailSpin(bool isCCW);
+    bool checkForUberGrind(int grindHeld);
     bool checkAirMotion(const tRailslideCmd& cmd);
-    void playGainFocusAnim(bool isFirst);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void playGainFocusAnim(bool isLanding);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_RAILSLIDECONTROL_H */

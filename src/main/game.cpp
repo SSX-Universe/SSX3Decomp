@@ -648,7 +648,7 @@ void cGame::restart()
 
 INCLUDE_ASM("main/game", sectionLoaded__5cGameUi);
 #ifdef SKIP_ASM
-void cGame::sectionLoaded(unsigned int section)
+void cGame::sectionLoaded(unsigned int sectionId)
 {
     if (AI != 0 && AI->getFocusMan() != 0) {
         AI->getFocusMan()->forceupdate();
@@ -659,31 +659,31 @@ void cGame::sectionLoaded(unsigned int section)
 INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 #ifdef SKIP_ASM
 // Drops everything that belongs to a world section that is being unloaded.
-void cGame::sectionUnloading(unsigned int section)
+void cGame::sectionUnloading(unsigned int sectionId)
 {
-    cRailManNode::unloadSection(section);
+    cRailManNode::unloadSection(sectionId);
     cBucketMan& buckets = gBucketMan; // retail takes the address before the other calls
-    TheCrowdMan2d->removeSection(section);
-    TheCrowdMan3d->removeSection(section);
-    cMultiParticleMan::TheMultiParticleMan->unloadSection(section);
+    TheCrowdMan2d->removeSection(sectionId);
+    TheCrowdMan3d->removeSection(sectionId);
+    cMultiParticleMan::TheMultiParticleMan->unloadSection(sectionId);
     buckets.mergeBucket(1);
-    buckets.purgeBucket(1, section);
-    buckets.purgeBucket(8, section);
+    buckets.purgeBucket(1, sectionId);
+    buckets.purgeBucket(8, sectionId);
     if (AI != 0 && AI->getFocusMan() != 0) {
-        AI->getFocusMan()->purgesection(section);
+        AI->getFocusMan()->purgesection(sectionId);
         AI->getFocusMan()->purgesection(0x80);
     }
-    WScriptMan->unloadSection(section);
+    WScriptMan->unloadSection(sectionId);
 }
 #endif
 
 INCLUDE_ASM("main/game", loadWScriptManSection__5cGameUi);
 #ifdef SKIP_ASM
 // Starts the section's world scripts once their data is in the cache.
-void cGame::loadWScriptManSection(unsigned int section)
+void cGame::loadWScriptManSection(unsigned int sectionId)
 {
-    if (cWorld::getTheWorld()->getWScriptCache()->hasScriptData(section)) {
-        cWScriptMan::TheWScriptMan->loadSection(section);
+    if (cWorld::getTheWorld()->getWScriptCache()->hasScriptData(sectionId)) {
+        cWScriptMan::TheWScriptMan->loadSection(sectionId);
     }
 }
 #endif
@@ -691,7 +691,7 @@ void cGame::loadWScriptManSection(unsigned int section)
 INCLUDE_ASM("main/game", exit__5cGameb);
 #ifdef SKIP_ASM
 // Leaves the race, loading either the race again or the front end.
-void cGame::exit(bool restart)
+void cGame::exit(bool reEntry)
 {
     getReplay()->stopAutoReplay();
     setState(6, 0, false);
@@ -701,7 +701,7 @@ void cGame::exit(bool restart)
     if (VoipMan) {
         voipStop(VoipMan);
     }
-    if (restart) {
+    if (reEntry) {
         SSXApp->setNextModule(new ("PreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
     } else {
         SSXApp->setNextModule(new ("PreFELoad", 0x100, 0) cPreFELoadScreen);
@@ -752,9 +752,9 @@ cTransitionMan* cGame::getTransitionMan(int viewIndex)
 
 INCLUDE_ASM("main/game", getSplashManager__5cGamei);
 #ifdef SKIP_ASM
-cSplashManager* cGame::getSplashManager(int player)
+cSplashManager* cGame::getSplashManager(int viewIndex)
 {
-    return SplashManager[player];
+    return SplashManager[viewIndex];
 }
 #endif
 
@@ -881,16 +881,16 @@ inline void cGame::updateAI()
             ScriptEngine->Update();
         }
     }
-    bool frozen = false;
+    bool paused = false;
     if (cPauseState::isPaused(1) || Replay->isPauseAI()) {
-        frozen = true;
+        paused = true;
     }
-    if (!frozen) {
+    if (!paused) {
         if ((InputSync && !InputSync->aiupdate()) || PlaybackMan->isPauseAI()) {
-            frozen = true;
+            paused = true;
         }
     }
-    if (!frozen) {
+    if (!paused) {
         if (!cPauseState::isPaused(2)) {
             gBucketMan.updateBucket(1);
         }
@@ -1238,11 +1238,11 @@ void cGame::updateState()
 
 INCLUDE_ASM("main/game", setState__5cGameiib);
 #ifdef SKIP_ASM
-void cGame::setState(int state, int startupFlag, bool update)
+void cGame::setState(int iNextState, int startupFlag, bool bForce)
 {
-    mPendingStateID = state;
+    mPendingStateID = iNextState;
     mPendingStateStartupFlag = startupFlag;
-    if (update)
+    if (bForce)
     {
         updateState();
     }
@@ -1299,57 +1299,57 @@ void cGame::doNextState()
 
 INCLUDE_ASM("main/game", writeToReplayFrame__5cGameP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGame::writeToReplayFrame(cReplayFramePtr* frame)
+void cGame::writeToReplayFrame(cReplayFramePtr* data)
 {
-    FlagManager->writeToReplayFrame(frame);
-    SnowFall->writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&mCurrentStateID), sizeof(mCurrentStateID));
-    frame->write(reinterpret_cast<const char*>(&mPrevStateID), sizeof(mPrevStateID));
-    frame->write(reinterpret_cast<const char*>(&mPendingStateID), sizeof(mPendingStateID));
-    frame->write(reinterpret_cast<const char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
-    mEventStartState.writeToReplayFrame(frame);
-    mPreEventState.writeToReplayFrame(frame);
-    mGateState.writeToReplayFrame(frame);
-    mRidingState.writeToReplayFrame(frame);
-    mFinishlineState.writeToReplayFrame(frame);
-    mEndState.writeToReplayFrame(frame);
-    mPostEventState.writeToReplayFrame(frame);
-    mEndWaitState.writeToReplayFrame(frame);
-    mTransportWaitState.writeToReplayFrame(frame);
-    mTrackStartState.writeToReplayFrame(frame);
-    mSectionLoadState.writeToReplayFrame(frame);
-    mPodiumState.writeToReplayFrame(frame);
-    mNextHeatState.writeToReplayFrame(frame);
-    mUserSelectState.writeToReplayFrame(frame);
-    mSessionTeleportState.writeToReplayFrame(frame);
+    FlagManager->writeToReplayFrame(data);
+    SnowFall->writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&mCurrentStateID), sizeof(mCurrentStateID));
+    data->write(reinterpret_cast<const char*>(&mPrevStateID), sizeof(mPrevStateID));
+    data->write(reinterpret_cast<const char*>(&mPendingStateID), sizeof(mPendingStateID));
+    data->write(reinterpret_cast<const char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
+    mEventStartState.writeToReplayFrame(data);
+    mPreEventState.writeToReplayFrame(data);
+    mGateState.writeToReplayFrame(data);
+    mRidingState.writeToReplayFrame(data);
+    mFinishlineState.writeToReplayFrame(data);
+    mEndState.writeToReplayFrame(data);
+    mPostEventState.writeToReplayFrame(data);
+    mEndWaitState.writeToReplayFrame(data);
+    mTransportWaitState.writeToReplayFrame(data);
+    mTrackStartState.writeToReplayFrame(data);
+    mSectionLoadState.writeToReplayFrame(data);
+    mPodiumState.writeToReplayFrame(data);
+    mNextHeatState.writeToReplayFrame(data);
+    mUserSelectState.writeToReplayFrame(data);
+    mSessionTeleportState.writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/game", readFromReplayFrame__5cGameP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGame::readFromReplayFrame(cReplayFramePtr* frame)
+void cGame::readFromReplayFrame(cReplayFramePtr* data)
 {
-    FlagManager->readFromReplayFrame(frame);
-    SnowFall->readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&mCurrentStateID), sizeof(mCurrentStateID));
-    frame->read(reinterpret_cast<char*>(&mPrevStateID), sizeof(mPrevStateID));
-    frame->read(reinterpret_cast<char*>(&mPendingStateID), sizeof(mPendingStateID));
-    frame->read(reinterpret_cast<char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
-    mEventStartState.readFromReplayFrame(frame);
-    mPreEventState.readFromReplayFrame(frame);
-    mGateState.readFromReplayFrame(frame);
-    mRidingState.readFromReplayFrame(frame);
-    mFinishlineState.readFromReplayFrame(frame);
-    mEndState.readFromReplayFrame(frame);
-    mPostEventState.readFromReplayFrame(frame);
-    mEndWaitState.readFromReplayFrame(frame);
-    mTransportWaitState.readFromReplayFrame(frame);
-    mTrackStartState.readFromReplayFrame(frame);
-    mSectionLoadState.readFromReplayFrame(frame);
-    mPodiumState.readFromReplayFrame(frame);
-    mNextHeatState.readFromReplayFrame(frame);
-    mUserSelectState.readFromReplayFrame(frame);
-    mSessionTeleportState.readFromReplayFrame(frame);
+    FlagManager->readFromReplayFrame(data);
+    SnowFall->readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&mCurrentStateID), sizeof(mCurrentStateID));
+    data->read(reinterpret_cast<char*>(&mPrevStateID), sizeof(mPrevStateID));
+    data->read(reinterpret_cast<char*>(&mPendingStateID), sizeof(mPendingStateID));
+    data->read(reinterpret_cast<char*>(&mPendingStateStartupFlag), sizeof(mPendingStateStartupFlag));
+    mEventStartState.readFromReplayFrame(data);
+    mPreEventState.readFromReplayFrame(data);
+    mGateState.readFromReplayFrame(data);
+    mRidingState.readFromReplayFrame(data);
+    mFinishlineState.readFromReplayFrame(data);
+    mEndState.readFromReplayFrame(data);
+    mPostEventState.readFromReplayFrame(data);
+    mEndWaitState.readFromReplayFrame(data);
+    mTransportWaitState.readFromReplayFrame(data);
+    mTrackStartState.readFromReplayFrame(data);
+    mSectionLoadState.readFromReplayFrame(data);
+    mPodiumState.readFromReplayFrame(data);
+    mNextHeatState.readFromReplayFrame(data);
+    mUserSelectState.readFromReplayFrame(data);
+    mSessionTeleportState.readFromReplayFrame(data);
     switch (mCurrentStateID) {
     case 0:
         mCurrentState = 0;
@@ -1472,7 +1472,7 @@ INCLUDE_ASM("main/game", activatePauseMenu__5cGameb);
 // Works out who may pause: an unplugged controller of a local player pauses at once (and its player owns the
 // pause menu); otherwise the first local player holding the menu button does, if pausing is allowed now.
 // Never during an online race. Returns whether the pause menu should open.
-bool cGame::activatePauseMenu(bool activate)
+bool cGame::activatePauseMenu(bool inOverlay)
 {
     if (cGameComm::mGameComm && cGameComm::mGameComm->mDisplayError > 0) {
         return false;

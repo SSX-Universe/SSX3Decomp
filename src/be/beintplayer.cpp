@@ -83,41 +83,41 @@ void cBENewPlayerInterface::defaultCtrl()
 
 INCLUDE_ASM("be/beintplayer", isFirstTimeWC__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-bool cBENewPlayerInterface::isFirstTimeWC(int rider) const
+bool cBENewPlayerInterface::isFirstTimeWC(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
     return cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setIsFirstTimeWC__21cBENewPlayerInterfaceib);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setIsFirstTimeWC(int rider, bool value)
+void cBENewPlayerInterface::setIsFirstTimeWC(int iRider, bool var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", isFirstTimeOnTrack__C21cBENewPlayerInterfacei13eBELocationID);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::isFirstTimeOnTrack(int rider, eBELocationID location) const
+int cBENewPlayerInterface::isFirstTimeOnTrack(int iRider, eBELocationID locTrack) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
-    return !cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].hasVisitedLocation(location);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
+    return !cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].hasVisitedLocation(locTrack);
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setFirstTimeOnTrack__C21cBENewPlayerInterfacebi13eBELocationID);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setFirstTimeOnTrack(bool firstTime, int rider, eBELocationID location) const
+void cBENewPlayerInterface::setFirstTimeOnTrack(bool value, int iRider, eBELocationID locTrack) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].setLocationVisited(location, !firstTime);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].setLocationVisited(locTrack, !value);
 }
 #endif
 
@@ -146,13 +146,13 @@ bool cBENewPlayerInterface::hasPlayedEvent(int rider, eBELocationID location, eB
 // Peak 1 is never locked.
 INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei13eBECharacters9eBEPeakID);
 #ifdef SKIP_ASM
-bool cBENewPlayerInterface::isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const
+bool cBENewPlayerInterface::isPeakLocked(int iProfileIndex, eBECharacters iCharacterID, eBEPeakID peak) const
 {
     if (peak != kPEAK_1) {
         if (peak == kPEAK_2) {
-            return cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked;
+            return cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak2Locked;
         }
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked;
+        return cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak3Locked;
     }
     return false;
 }
@@ -160,10 +160,10 @@ bool cBENewPlayerInterface::isPeakLocked(int profile, eBECharacters character, e
 
 INCLUDE_ASM("be/beintplayer", isPeakLocked__C21cBENewPlayerInterfacei9eBEPeakID);
 #ifdef SKIP_ASM
-bool cBENewPlayerInterface::isPeakLocked(int rider, eBEPeakID peak) const
+bool cBENewPlayerInterface::isPeakLocked(int iRider, eBEPeakID peak) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    return isPeakLocked(profile, (eBECharacters)cBELibrary::getCharacterID(rider), peak);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    return isPeakLocked(profile, (eBECharacters)cBELibrary::getCharacterID(iRider), peak);
 }
 #endif
 
@@ -184,25 +184,25 @@ void cBENewPlayerInterface::setPeakLocked(int rider, eBEPeakID peak, bool locked
 
 INCLUDE_ASM("be/beintplayer", isRivalChallengePlayed__C21cBENewPlayerInterfacei9eBEPeakIDb);
 #ifdef SKIP_ASM
-bool cBENewPlayerInterface::isRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime) const
+bool cBENewPlayerInterface::isRivalChallengePlayed(int iRider, eBEPeakID peakID, bool isTime) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
     char character = tempPlayers[player].cCharacterID;
     if (isTime) {
-        if (peak == kPEAK_1) {
+        if (peakID == kPEAK_1) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalTimeChallengePlayed;
-        } else if (peak == kPEAK_2) {
+        } else if (peakID == kPEAK_2) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalTimeChallengePlayed;
-        } else if (peak == kPEAK_3) {
+        } else if (peakID == kPEAK_3) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalTimeChallengePlayed;
         }
     } else {
-        if (peak == kPEAK_1) {
+        if (peakID == kPEAK_1) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalPtsChallengePlayed;
-        } else if (peak == kPEAK_2) {
+        } else if (peakID == kPEAK_2) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalPtsChallengePlayed;
-        } else if (peak == kPEAK_3) {
+        } else if (peakID == kPEAK_3) {
             return cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalPtsChallengePlayed;
         }
     }
@@ -212,26 +212,26 @@ bool cBENewPlayerInterface::isRivalChallengePlayed(int rider, eBEPeakID peak, bo
 
 INCLUDE_ASM("be/beintplayer", setRivalChallengePlayed__21cBENewPlayerInterfacei9eBEPeakIDbT3);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime, bool played)
+void cBENewPlayerInterface::setRivalChallengePlayed(int iRider, eBEPeakID peakID, bool isTime, bool bLocked)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
     char character = tempPlayers[player].cCharacterID;
     if (isTime) {
-        if (peak == kPEAK_1) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalTimeChallengePlayed = played;
-        } else if (peak == kPEAK_2) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalTimeChallengePlayed = played;
-        } else if (peak == kPEAK_3) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalTimeChallengePlayed = played;
+        if (peakID == kPEAK_1) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalTimeChallengePlayed = bLocked;
+        } else if (peakID == kPEAK_2) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalTimeChallengePlayed = bLocked;
+        } else if (peakID == kPEAK_3) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalTimeChallengePlayed = bLocked;
         }
     } else {
-        if (peak == kPEAK_1) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalPtsChallengePlayed = played;
-        } else if (peak == kPEAK_2) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalPtsChallengePlayed = played;
-        } else if (peak == kPEAK_3) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalPtsChallengePlayed = played;
+        if (peakID == kPEAK_1) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalPtsChallengePlayed = bLocked;
+        } else if (peakID == kPEAK_2) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalPtsChallengePlayed = bLocked;
+        } else if (peakID == kPEAK_3) {
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalPtsChallengePlayed = bLocked;
         }
     }
 }
@@ -342,22 +342,22 @@ INCLUDE_RODATA("be/beintplayer", D_0045A1D8);
 INCLUDE_ASM("be/beintplayer", isEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEvent);
 #ifdef SKIP_ASM
 // Events 6-11 are the peak challenges: one less than the PSP's eBEGameEvent values.
-bool cBENewPlayerInterface::isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent)
+bool cBENewPlayerInterface::isEventLocked(int iRider, eBECharacters character, eBEGameEvent event)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    switch (gameEvent) {
+    int p = cBELibrary::getProfileIndex(iRider);
+    switch (event) {
     case kGAMEEVENT_TIME_PEAK1: // time challenge, peak 1
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak1TCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak1TCLocked;
     case kGAMEEVENT_TIME_PEAK2: // time challenge, peak 2
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak2TCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak2TCLocked;
     case kGAMEEVENT_TIME_PEAK3: // time challenge, peak 3
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak3TCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak3TCLocked;
     case kGAMEEVENT_POINTS_PEAK1: // freestyle challenge, peak 1
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak1FCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak1FCLocked;
     case kGAMEEVENT_POINTS_PEAK2: // freestyle challenge, peak 2
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak2FCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak2FCLocked;
     case kGAMEEVENT_POINTS_PEAK3: // freestyle challenge, peak 3
-        return cBELibrary::profileLib[profile].charProfile[character].bPeak3FCLocked;
+        return cBELibrary::profileLib[p].charProfile[character].bPeak3FCLocked;
     default:
         return false;
     }
@@ -397,10 +397,10 @@ void cBENewPlayerInterface::setEventLocked(int rider, eBECharacters character, e
 INCLUDE_ASM("be/beintplayer", getLastHub__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // The hub the rider's character was last at, from their profile.
-eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
+eBELocationID cBENewPlayerInterface::getLastHub(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
     return cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].locLastHub;
 }
 #endif
@@ -408,29 +408,29 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 INCLUDE_ASM("be/beintplayer", setLastHub__21cBENewPlayerInterfacei13eBELocationID);
 #ifdef SKIP_ASM
 // Remembers the hub the rider's character was last at, in their profile.
-void cBENewPlayerInterface::setLastHub(int rider, eBELocationID hub)
+void cBENewPlayerInterface::setLastHub(int iRider, eBELocationID locHub)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].locLastHub = hub;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int player = getPlayerID(iRider);
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].locLastHub = locHub;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getHumanRider__21cBENewPlayerInterfaceb);
 #ifdef SKIP_ASM
 // The first human-controlled rider, or the second one when second is set; -1 if there isn't one.
-int cBENewPlayerInterface::getHumanRider(bool second)
+int cBENewPlayerInterface::getHumanRider(bool bSecond)
 {
-    int found = 0;
+    int iCnt = 0;
     for (int rider = 0; rider < 6; rider++)
     {
         if (tempPlayers[getPlayerID(rider)].iControllerID >= 0)
         {
-            if (!second || found == 1)
+            if (!bSecond || iCnt == 1)
             {
                 return rider;
             }
-            found++;
+            iCnt++;
         }
     }
     return -1;
@@ -481,22 +481,22 @@ const char* cBENewPlayerInterface::getUserName(int rider)
 
 INCLUDE_ASM("be/beintplayer", setPlayerName__21cBENewPlayerInterfaceiPCc);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setPlayerName(int player, const char* name)
+void cBENewPlayerInterface::setPlayerName(int iPlayer, const char* var)
 {
-    strncpy(tempPlayers[player].strUserName, name, 12);
+    strncpy(tempPlayers[iPlayer].strUserName, var, 12);
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerName__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // The player's name; an empty one is replaced with the localised default ("Player N").
-const char* cBENewPlayerInterface::getPlayerName(int player) const
+const char* cBENewPlayerInterface::getPlayerName(int iPlayer) const
 {
-    char* name = tempPlayers[player].strUserName;
+    char* name = tempPlayers[iPlayer].strUserName;
     if (strlen(name) == 0)
     {
         unsigned short text[104];
-        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMPlayerName")), player + 1);
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMPlayerName")), iPlayer + 1);
         strcpy(name, text);
     }
     return name;
@@ -505,11 +505,11 @@ const char* cBENewPlayerInterface::getPlayerName(int player) const
 
 INCLUDE_ASM("be/beintplayer", setRiderCtrlID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
+void cBENewPlayerInterface::setRiderCtrlID(int iRider, int var)
 {
-    int player = getPlayerID(rider);
-    tempPlayers[player].iControllerID = ctrlID;
-    if (ctrlID >= 0)
+    int player = getPlayerID(iRider);
+    tempPlayers[player].iControllerID = var;
+    if (var >= 0)
     {
         tempPlayers[player].iHumanID = player;
         tempPlayers[player].iIsMissionMan = false;
@@ -519,97 +519,97 @@ void cBENewPlayerInterface::setRiderCtrlID(int rider, int ctrlID)
 
 INCLUDE_ASM("be/beintplayer", getRiderCtrlID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getRiderCtrlID(int rider) const
+int cBENewPlayerInterface::getRiderCtrlID(int iRider) const
 {
-    int player = getPlayerID(rider);
-    return tempPlayers[player].iControllerID;
+    int iPlayer = getPlayerID(iRider);
+    return tempPlayers[iPlayer].iControllerID;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setPlayerCtrlID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setPlayerCtrlID(int player, int ctrlID)
+void cBENewPlayerInterface::setPlayerCtrlID(int iPlayer, int var)
 {
-    tempPlayers[player].iControllerID = ctrlID;
-    if (ctrlID >= 0)
+    tempPlayers[iPlayer].iControllerID = var;
+    if (var >= 0)
     {
-        tempPlayers[player].iHumanID = player;
-        tempPlayers[player].iIsMissionMan = false;
+        tempPlayers[iPlayer].iHumanID = iPlayer;
+        tempPlayers[iPlayer].iIsMissionMan = false;
     }
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerCtrlID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getPlayerCtrlID(int player) const
+int cBENewPlayerInterface::getPlayerCtrlID(int iPlayer) const
 {
-    return tempPlayers[player].iControllerID;
+    return tempPlayers[iPlayer].iControllerID;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setRiderCharID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setRiderCharID(int rider, int charID)
+void cBENewPlayerInterface::setRiderCharID(int iRider, int var)
 {
-    int player = getPlayerID(rider);
-    if (tempPlayers[player].iIsMissionMan == 1)
+    int iPlayer = getPlayerID(iRider);
+    if (tempPlayers[iPlayer].iIsMissionMan == 1)
     {
-        tempPlayers[player].cCharacterID = tempPlayers[0].cCharacterID;
+        tempPlayers[iPlayer].cCharacterID = tempPlayers[0].cCharacterID;
     }
     else
     {
-        tempPlayers[player].cCharacterID = charID;
+        tempPlayers[iPlayer].cCharacterID = var;
     }
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getRiderCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getRiderCharID(int rider) const
+int cBENewPlayerInterface::getRiderCharID(int iRider) const
 {
-    int player = getPlayerID(rider);
-    return tempPlayers[player].cCharacterID;
+    int iPlayer = getPlayerID(iRider);
+    return tempPlayers[iPlayer].cCharacterID;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setRiderCheatCharID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setRiderCheatCharID(int rider, int cheatCharID)
+void cBENewPlayerInterface::setRiderCheatCharID(int iRider, int var)
 {
-    tempPlayers[getPlayerID(rider)].cCheatCharacterID = cheatCharID;
+    tempPlayers[getPlayerID(iRider)].cCheatCharacterID = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getRiderCheatCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getRiderCheatCharID(int rider) const
+int cBENewPlayerInterface::getRiderCheatCharID(int iRider) const
 {
-    int player = getPlayerID(rider);
-    return tempPlayers[player].cCheatCharacterID;
+    int iPlayer = getPlayerID(iRider);
+    return tempPlayers[iPlayer].cCheatCharacterID;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setPlayerCharID__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
 // A mission man always uses the first player's character.
-void cBENewPlayerInterface::setPlayerCharID(int player, int charID)
+void cBENewPlayerInterface::setPlayerCharID(int iPlayer, int var)
 {
-    if (tempPlayers[player].iIsMissionMan == 1)
+    if (tempPlayers[iPlayer].iIsMissionMan == 1)
     {
-        tempPlayers[player].cCharacterID = tempPlayers[0].cCharacterID;
+        tempPlayers[iPlayer].cCharacterID = tempPlayers[0].cCharacterID;
     }
     else
     {
-        tempPlayers[player].cCharacterID = charID;
+        tempPlayers[iPlayer].cCharacterID = var;
     }
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", getPlayerCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getPlayerCharID(int player) const
+int cBENewPlayerInterface::getPlayerCharID(int iPlayer) const
 {
-    return tempPlayers[player].cCharacterID;
+    return tempPlayers[iPlayer].cCharacterID;
 }
 #endif
 
@@ -623,9 +623,9 @@ void cBENewPlayerInterface::setPlayerCheatCharID(int player, int charID)
 
 INCLUDE_ASM("be/beintplayer", getPlayerCheatCharID__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getPlayerCheatCharID(int player) const
+int cBENewPlayerInterface::getPlayerCheatCharID(int iPlayer) const
 {
-    return tempPlayers[player].cCheatCharacterID;
+    return tempPlayers[iPlayer].cCheatCharacterID;
 }
 #endif
 
@@ -665,17 +665,17 @@ void cBENewPlayerInterface::setHelpDone(int rider, bool value)
 
 INCLUDE_ASM("be/beintplayer", getControllerMapping__C21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-int cBENewPlayerInterface::getControllerMapping(int rider) const
+int cBENewPlayerInterface::getControllerMapping(int iRider) const
 {
-    return tempPlayers[getPlayerID(rider)].cControlMap;
+    return tempPlayers[getPlayerID(iRider)].cControlMap;
 }
 #endif
 
 INCLUDE_ASM("be/beintplayer", setControllerMapping__21cBENewPlayerInterfaceii);
 #ifdef SKIP_ASM
-void cBENewPlayerInterface::setControllerMapping(int rider, int controlMap)
+void cBENewPlayerInterface::setControllerMapping(int iRider, int map)
 {
-    tempPlayers[getPlayerID(rider)].cControlMap = controlMap;
+    tempPlayers[getPlayerID(iRider)].cControlMap = map;
 }
 #endif
 
@@ -752,10 +752,10 @@ void cBENewPlayerInterface::setToMissionMan(int rider)
 INCLUDE_ASM("be/beintplayer", resetFromMissionMan__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 // Turns a mission rider back into a normal player.
-void cBENewPlayerInterface::resetFromMissionMan(int rider)
+void cBENewPlayerInterface::resetFromMissionMan(int iRider)
 {
-    tempPlayers[getPlayerID(rider)].cCharacterID = 0;
-    tempPlayers[getPlayerID(rider)].iIsMissionMan = 0;
+    tempPlayers[getPlayerID(iRider)].cCharacterID = 0;
+    tempPlayers[getPlayerID(iRider)].iIsMissionMan = 0;
 }
 #endif
 

@@ -197,9 +197,9 @@ float cCommSystem::getLatency(int channel) const
 
 INCLUDE_ASM("network/commsystem", readPacket__11cCommSystemiPvi);
 #ifdef SKIP_ASM
-int cCommSystem::readPacket(int channel, void* data, int size)
+int cCommSystem::readPacket(int channel, void* data, int maxsize)
 {
-    return mChannels[channel]->readPacket(data, size);
+    return mChannels[channel]->readPacket(data, maxsize);
 }
 #endif
 
@@ -289,7 +289,7 @@ void cCommSystem::netConnDisconnect()
 INCLUDE_ASM("network/commsystem", netConnFailed__11cCommSystemi);
 #ifdef SKIP_ASM
 // Drops the connection and records why.
-void cCommSystem::netConnFailed(int error)
+void cCommSystem::netConnFailed(int ErrorCode)
 {
     if (mActiveNetConn >= 0) {
         mActiveNetConn = -1;
@@ -297,18 +297,18 @@ void cCommSystem::netConnFailed(int error)
     }
     mNetConnState = 6;
     mNetConnTimeOut = 0;
-    mNetConnError = error;
+    mNetConnError = ErrorCode;
 }
 #endif
 
 INCLUDE_ASM("network/commsystem", netConnLocalAddr__11cCommSystemPUi);
 #ifdef SKIP_ASM
-void cCommSystem::netConnLocalAddr(unsigned int* address)
+void cCommSystem::netConnLocalAddr(unsigned int* addr)
 {
-    *address = 0;
-    unsigned int status = NetConnStatus(0x61646472, 0, 0); // 'addr'
-    if (status & 0xFFFFFF00) { // the last byte alone is not a real address yet
-        *address = status;
+    *addr = 0;
+    unsigned int localAddr = NetConnStatus(0x61646472, 0, 0); // 'addr'
+    if (localAddr & 0xFFFFFF00) { // the last byte alone is not a real address yet
+        *addr = localAddr;
     }
 }
 #endif

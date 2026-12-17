@@ -32,7 +32,7 @@ struct CellKey;
 // Gathers the focus instances in a cell and (optionally) the cells below it (PSP name and layout). Size 0x804.
 class FocusQuery {
 public:
-    void addcell(const nash::Cell* cell, bool recurse);
+    void addcell(const nash::Cell* cell, bool isleaf);
 
     /* 0x000 */ int numinstances;
     /* 0x004 */ tInstanceRecord* instances[512];
@@ -40,8 +40,8 @@ public:
 
 // Adds the cells near any of the boxes to a focus query (PSP name and layout). Size 0xC.
 struct FocusCallback {
-    FocusCallback(FocusQuery& query, const tBoundBox* boxes, int numboxes)
-        : query(query), boxes(boxes), numboxes(numboxes)
+    FocusCallback(FocusQuery& q, const tBoundBox* b, int nb)
+        : query(q), boxes(b), numboxes(nb)
     {
     }
     void operator()(const nash::Cell& cell, const nash::CellKey& key) const;
@@ -65,13 +65,13 @@ public:
     }
     void update(); // PSP name
     void reset();
-    void addbox(cFocusBox* box);
-    void removebox(cFocusBox* box);
-    void purgesection(unsigned int section);
-    void addfocusinstance(tInstanceRecord* instance);
+    void addbox(cFocusBox* fb);
+    void removebox(cFocusBox* fb);
+    void purgesection(unsigned int sectionid);
+    void addfocusinstance(tInstanceRecord* inst);
     void forceupdate() { LastUpdateTick = -1; }
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x000 */ int NumBoxes;
     /* 0x010 */ FocusRecord Boxes[6];

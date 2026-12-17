@@ -29,10 +29,10 @@ void cDirectionChaseAlgorithm::update()
 INCLUDE_ASM("camera/race/directionchasealgo", __24cDirectionChaseAlgorithmQ224cDirectionChaseAlgorithm13eCamDirection);
 #ifdef SKIP_ASM
 // One of eight fixed compass views: the type runs from CAMERA_ALGORITHM_CHASE_DIRECTION_N, the angle in eighths of a turn.
-cDirectionChaseAlgorithm::cDirectionChaseAlgorithm(eCamDirection direction)
+cDirectionChaseAlgorithm::cDirectionChaseAlgorithm(eCamDirection dir)
 {
-    AlgorithmType = static_cast<eCamAlgoType>(direction + CAMERA_ALGORITHM_CHASE_DIRECTION_N);
-    Angle = direction * 0.7853982f;
+    AlgorithmType = static_cast<eCamAlgoType>(dir + CAMERA_ALGORITHM_CHASE_DIRECTION_N);
+    Angle = dir * 0.7853982f;
 }
 #endif
 
@@ -53,22 +53,22 @@ float cDirectionChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/directionchasealgo", getRaceCamFinalPhaseData__24cDirectionChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cDirectionChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cDirectionChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
-    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data->PitchBlendingSmoothnessDown = 0.84256876f;
-    data->PitchBlendingSmoothnessUp = 0.9264263f;
-    data->DoPitchBlending = true;
+    data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
+    data_outArg->PitchBlendingSmoothnessDown = 0.84256876f;
+    data_outArg->PitchBlendingSmoothnessUp = 0.9264263f;
+    data_outArg->DoPitchBlending = true;
 }
 #endif
 
 INCLUDE_ASM("camera/race/directionchasealgo", snap__24cDirectionChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cDirectionChaseAlgorithm::snap(int viewIndex)
+void cDirectionChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(559.744f, 300.0f);
         update();
     }

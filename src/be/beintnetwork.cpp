@@ -117,10 +117,10 @@ void cBENetworkInterface::setSyncData(int player, void* data)
 
 INCLUDE_ASM("be/beintnetwork", copyProfile__19cBENetworkInterfaceii);
 #ifdef SKIP_ASM
-void cBENetworkInterface::copyProfile(int source, int destination)
+void cBENetworkInterface::copyProfile(int srcProfile, int destProfile)
 {
-    cBEProfileLib* from = &cBELibrary::profileLib[source].charProfile[0];
-    cBEProfileLib* to = &cBELibrary::profileLib[destination].charProfile[0];
+    cBEProfileLib* from = &cBELibrary::profileLib[srcProfile].charProfile[0];
+    cBEProfileLib* to = &cBELibrary::profileLib[destProfile].charProfile[0];
     to->copy(from);
 }
 #endif

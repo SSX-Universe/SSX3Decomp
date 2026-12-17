@@ -28,9 +28,9 @@ public:
     void update();
     void render();
     void updateState();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
-    void setCheatInput(int input);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
+    void setCheatInput(int flag);
     void clearInput();
     int getInput();
     void resetStates();

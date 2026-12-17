@@ -101,10 +101,10 @@ INCLUDE_ASM("scripter/scriptdbobject", MarkObjectAsReserved__21cScriptDatabaseOb
 #ifdef SKIP_ASM
 void cScriptDatabaseObject::MarkObjectAsReserved(int objID, int playerID)
 {
-    cScriptObject* object = mpObjectDatabase[objID];
-    int numEntities = object->GetNumScriptEntities();
+    cScriptObject* pObject = mpObjectDatabase[objID];
+    int numEntities = pObject->GetNumScriptEntities();
     for (int i = 0; i < numEntities; i++) {
-        MarkEntityAsReserved(object->GetScriptEntity(i), playerID);
+        MarkEntityAsReserved(pObject->GetScriptEntity(i), playerID);
     }
 }
 #endif
@@ -113,10 +113,10 @@ INCLUDE_ASM("scripter/scriptdbobject", MarkObjectAsUnreserved__21cScriptDatabase
 #ifdef SKIP_ASM
 void cScriptDatabaseObject::MarkObjectAsUnreserved(int objID)
 {
-    cScriptObject* object = mpObjectDatabase[objID];
-    int numEntities = object->GetNumScriptEntities();
+    cScriptObject* pObject = mpObjectDatabase[objID];
+    int numEntities = pObject->GetNumScriptEntities();
     for (int i = 0; i < numEntities; i++) {
-        MarkEntityAsUnreserved(object->GetScriptEntity(i));
+        MarkEntityAsUnreserved(pObject->GetScriptEntity(i));
     }
 }
 #endif
@@ -126,10 +126,10 @@ INCLUDE_ASM("scripter/scriptdbobject", IsObjInUseByPlayer__21cScriptDatabaseObje
 // Whether any of the object's entities is in use by the player.
 bool cScriptDatabaseObject::IsObjInUseByPlayer(int objID, int playerID)
 {
-    cScriptObject* object = mpObjectDatabase[objID];
-    int numEntities = object->GetNumScriptEntities();
+    cScriptObject* pObject = mpObjectDatabase[objID];
+    int numEntities = pObject->GetNumScriptEntities();
     for (int i = 0; i < numEntities; i++) {
-        if (IsEntityInUseByPlayer(object->GetScriptEntity(i)->mDBID, playerID)) {
+        if (IsEntityInUseByPlayer(pObject->GetScriptEntity(i)->mDBID, playerID)) {
             return true;
         }
     }
@@ -177,30 +177,30 @@ cScriptObject* cScriptDatabaseObject::GetObject(int objID)
 INCLUDE_ASM("scripter/scriptdbobject", AddEntity__21cScriptDatabaseObjectiP13cScriptEntity);
 #ifdef SKIP_ASM
 // Files the entity under the object in the first free record and returns its database ID (30 when full).
-int cScriptDatabaseObject::AddEntity(int objID, cScriptEntity* pEntity)
+int cScriptDatabaseObject::AddEntity(int objID, cScriptEntity* pScriptEntity)
 {
-    int i;
-    for (i = 0; i < 30; i++) {
-        tScriptEntityRecord* record = &mEntityDatabase[i];
+    int entityID;
+    for (entityID = 0; entityID < 30; entityID++) {
+        tScriptEntityRecord* record = &mEntityDatabase[entityID];
         if (record->pEntity == 0) {
             record->objID = objID;
-            record->pEntity = pEntity;
-            pEntity->mDBID = i;
+            record->pEntity = pScriptEntity;
+            pScriptEntity->mDBID = entityID;
             break;
         }
     }
-    return i;
+    return entityID;
 }
 #endif
 
 INCLUDE_ASM("scripter/scriptdbobject", RemoveEntity__21cScriptDatabaseObjectP13cScriptEntity);
 #ifdef SKIP_ASM
 // Detaches the entity if it's in use and clears its record.
-bool cScriptDatabaseObject::RemoveEntity(cScriptEntity* pEntity)
+bool cScriptDatabaseObject::RemoveEntity(cScriptEntity* pScriptEntity)
 {
-    tScriptEntityRecord* record = &mEntityDatabase[pEntity->mDBID];
+    tScriptEntityRecord* record = &mEntityDatabase[pScriptEntity->mDBID];
     if (record->relation == keScriptEntityRelation_InUse) {
-        pEntity->DetachEntity();
+        pScriptEntity->DetachEntity();
     }
     record->pEntity->mDBID = -1;
     record->objID = -1;
@@ -264,10 +264,10 @@ INCLUDE_ASM("scripter/scriptdbobject", GetAvailableEntities__21cScriptDatabaseOb
 // continues.
 int cScriptDatabaseObject::GetAvailableEntities(int playerID, cScriptEntity** ppEntityList, int maxAvailableEntities)
 {
-    int count = 0;
+    int numAvailableEntities = 0;
     for (int i = 0; i < 30; i++) {
         tScriptEntityRecord* record = &mEntityDatabase[i];
-        if (count == maxAvailableEntities) {
+        if (numAvailableEntities == maxAvailableEntities) {
             break;
         }
         if (record->pEntity == 0) {
@@ -279,9 +279,9 @@ int cScriptDatabaseObject::GetAvailableEntities(int playerID, cScriptEntity** pp
         if (record->reservedPlayerID >= 0 && record->reservedPlayerID != playerID) {
             continue;
         }
-        ppEntityList[count] = record->pEntity;
-        count++;
+        ppEntityList[numAvailableEntities] = record->pEntity;
+        numAvailableEntities++;
     }
-    return count;
+    return numAvailableEntities;
 }
 #endif

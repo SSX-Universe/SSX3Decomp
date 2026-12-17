@@ -146,9 +146,9 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepreevent", onGainFocus__22cOVState_HEAT_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* previous)
+void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* pPrevState)
 {
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
     cBENewPlayerInterface* player =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race =
@@ -170,7 +170,7 @@ void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* previous)
 
 INCLUDE_ASM("fe/ovstatepreevent", onLoseFocus__22cOVState_HEAT_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cOVState_HEAT_PREEVENT::onLoseFocus(cUIState* next)
+void cOVState_HEAT_PREEVENT::onLoseFocus(cUIState* pPrevState)
 {
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->mOverlayTimeout = -1;

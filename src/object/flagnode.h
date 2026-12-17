@@ -127,7 +127,7 @@ struct tFlagState {
     /* 0x54 */ float mVScrollRate;
 
     tFlagState() {}
-    tFlagState(tMakeFlagData* data);
+    tFlagState(tMakeFlagData* flagData);
 };
 
 // What identifies a set's kind of flag and how many flags it holds. Size 0x60.
@@ -146,15 +146,15 @@ public:
     void update();
     void updateGrid(t3Vector* verts);
     void render();
-    void writeToReplayFrame(cBxReplayFrame* frame);
-    void readFromReplayFrame(cBxReplayFrame* frame);
-    void CreateMesh(tInstanceRecord* instance);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
+    void CreateMesh(tInstanceRecord* pInst);
     bool Empty() { return mCurrentNumInstances == 0; }
-    bool RemoveFlag(tInstanceRecord* instance);
+    bool RemoveFlag(tInstanceRecord* pInst);
     void PurgeMesh();
 
-    bool SameKind(tFlagState* state, tInstanceRecord* instance);
-    void AddFlag(tFlagState* state, tInstanceRecord* instance);
+    bool SameKind(tFlagState* tData, tInstanceRecord* pInst);
+    void AddFlag(tFlagState* tData, tInstanceRecord* pInst);
 
     // The sets take turns updating their grids, over two frames.
     static int mgFrameToUpdateGridCounter;
@@ -177,8 +177,8 @@ public:
 // The node of a flag instance. Retail vtable 0x48FC10.
 class cFlagNode : public cInstanceNode {
 public:
-    cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data);
-    cFlagNode(const int id, cBxReplayFrame* data);
+    cFlagNode(const int bucket, tInstanceRecord* pInst, tMakeFlagData* tData);
+    cFlagNode(const int bucket, cBxReplayFrame* data);
     virtual ~cFlagNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual void render();
@@ -187,13 +187,13 @@ public:
 // Keeps all the flags of the world. Only the members used by decompiled code are declared.
 class cFlagManager : public cObjNode {
 public:
-    cFlagManager(int id);
+    cFlagManager(int bucket);
     ~cFlagManager();
     virtual void render();
-    virtual void writeToReplayFrame(cBxReplayFrame* frame);
-    virtual void readFromReplayFrame(cBxReplayFrame* frame);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void readFromReplayFrame(cBxReplayFrame* data);
     void update();
-    void AddFlag(tInstanceRecord* instance, tFlagState* state);
+    void AddFlag(tInstanceRecord* instance, tFlagState* flagData);
     void RemoveFlag(tInstanceRecord* instance);
     float GetWindFactor() { return mCurrentWindFactor; } // July 17 .gnu.linkonce.t name
 

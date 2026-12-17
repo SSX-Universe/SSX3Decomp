@@ -48,23 +48,23 @@ public:
     static void processRiderStats(int iRider, const tRiderStats* riderStat);
     // iScore and iTime are -1 when the event doesn't have one.
     static void processRiderBest(int iRider, const tRiderStats* riderStat, int iScore, int iTime);
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
-    int getCurrentHighlightLevel(int highlight);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
+    int getCurrentHighlightLevel(int Highlight);
     // PSP names, in the PSP declaration order (the constness of the first two is a guess).
     bool isNewPersonalHighScore();
     bool isNewTrackHighScore(); // a rider's mNewTrackHighScoreIndex is -1 when there is none
-    int GetRiderNewTrackHighScoreIndex(int rider) const; // PSP name
-    void processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore);
-    void processRiderRanking(int iRider, int iRank, unsigned int uiScore);
-    int convertRankToMedal(int rank);
+    int GetRiderNewTrackHighScoreIndex(int iProfileIndex) const; // PSP name
+    void processEventRiderStats(int iRider, const tRiderStats* pRiderStats, unsigned int uiPoints);
+    void processRiderRanking(int iRider, int iRanking, unsigned int uiPoints);
+    int convertRankToMedal(int Rank);
     tLastEventRiderStats* getPlayerLastCompletedEventStats(int rider);
     // The career bests of a character in a profile (the PSP getPlayerBestStats, by its call from setupRidersBest;
     // kept unnamed, see docs/unnamed_symbols.md). Ignores this.
     tRiderBest* getPlayerBestStats(int profile, int character);
     int isBetterMedal(int first, int second); // -1 is "none" for either
     // The best medal the player has on a track (0-2 medals, 3 none).
-    int getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent);
+    int getBestMedalOnTrack(int iRider, eBELocationID iLocation, eBEGameEvent iEvent);
     static void processHighlight(cBECharProfileDB* profile, eBEChallengeType type, int value);
     bool isEligibleForHighScore(int rider);
     // How many golds or platinums the player's character has in an event.
@@ -112,9 +112,9 @@ inline bool cBEScoreInterface::isNewTrackHighScore()
     return mNewTrackHighScoreIndex[0] >= 0 || mNewTrackHighScoreIndex[1] >= 0;
 }
 
-inline int cBEScoreInterface::GetRiderNewTrackHighScoreIndex(int rider) const
+inline int cBEScoreInterface::GetRiderNewTrackHighScoreIndex(int iProfileIndex) const
 {
-    return mNewTrackHighScoreIndex[rider];
+    return mNewTrackHighScoreIndex[iProfileIndex];
 }
 
 #endif /* BE_BEINTSCORE_H */

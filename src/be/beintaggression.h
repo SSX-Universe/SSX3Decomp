@@ -22,12 +22,12 @@ public:
     cBEAggressionInterface() : cBEInterface(kNoInit) {}
     virtual void submit();
     virtual void discard();
-    void writeToReplayFrame(cReplayFramePtr* frame); // PSP name
-    void readFromReplayFrame(cReplayFramePtr* frame); // PSP name
+    void writeToReplayFrame(cReplayFramePtr* data); // PSP name
+    void readFromReplayFrame(cReplayFramePtr* data); // PSP name
     static cBEAggressionInterface* getThis();
-    int getAggression(int attacker, int victim);
+    int getAggression(int iRider1, int iRider2);
     int getState(int attacker, int victim); // unnamed (see docs/unnamed_symbols.md)
-    void applyAggression(int attacker, int victim, eBEAggBehaviors behavior);
+    void applyAggression(int iRider1, int iRider2, eBEAggBehaviors behavior);
 
     static cBEAggressionInterface* instance;
     static void purgeInterface();

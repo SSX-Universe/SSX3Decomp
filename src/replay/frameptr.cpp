@@ -65,9 +65,9 @@ void cReplayFramePtr::initBlock(int size)
 
 INCLUDE_ASM("replay/frameptr", setBlock__15cReplayFramePtrPci);
 #ifdef SKIP_ASM
-void cReplayFramePtr::setBlock(char* block, int size)
+void cReplayFramePtr::setBlock(char* data, int size)
 {
-    Block = block;
+    Block = data;
     WriteData = Block + size;
     ReadData = Block;
     Size = size;
@@ -110,20 +110,20 @@ void cReplayFramePtr::writeRewind()
 
 INCLUDE_ASM("replay/frameptr", write__15cReplayFramePtrPCci);
 #ifdef SKIP_ASM
-void cReplayFramePtr::write(const char* data, int size)
+void cReplayFramePtr::write(const char* data, int len)
 {
-    MEM_copy(WriteData, data, size);
-    WriteData += size;
-    Size += size;
+    MEM_copy(WriteData, data, len);
+    WriteData += len;
+    Size += len;
 }
 #endif
 
 INCLUDE_ASM("replay/frameptr", read__15cReplayFramePtrPci);
 #ifdef SKIP_ASM
-void cReplayFramePtr::read(char* data, int size)
+void cReplayFramePtr::read(char* data, int len)
 {
-    MEM_copy(data, ReadData, size);
-    ReadData += size;
+    MEM_copy(data, ReadData, len);
+    ReadData += len;
 }
 #endif
 
@@ -144,15 +144,15 @@ INCLUDE_ASM("replay/frameptr", loadBlock__15cReplayFramePtrPPcP13tFramePtrSave);
 #ifdef SKIP_ASM
 // Unpacks a saved block into this one and moves *data past it. The save's first word is only checked by an
 // assert (compiled out).
-bool cReplayFramePtr::loadBlock(char** data, tFramePtrSave* save)
+bool cReplayFramePtr::loadBlock(char** d, tFramePtrSave* ptrsave)
 {
     int type;
-    MEM_copy(&type, save, sizeof(type));
+    MEM_copy(&type, ptrsave, sizeof(type));
     int packedSize;
-    MEM_copy(&packedSize, *data, sizeof(packedSize));
-    *data += sizeof(packedSize);
-    int size = HUFF_decode(*data, 0, Block);
-    *data += packedSize;
+    MEM_copy(&packedSize, *d, sizeof(packedSize));
+    *d += sizeof(packedSize);
+    int size = HUFF_decode(*d, 0, Block);
+    *d += packedSize;
     WriteData = Block + size;
     readRewind();
     return true;
@@ -199,13 +199,13 @@ tInstanceRecord* cReplayFramePtr::readReplayInstance(cInstanceNode* node)
 
 INCLUDE_ASM("replay/frameptr", writeReplayInstance__15cReplayFramePtrPC15tInstanceRecord);
 #ifdef SKIP_ASM
-void cReplayFramePtr::writeReplayInstance(const tInstanceRecord* record)
+void cReplayFramePtr::writeReplayInstance(const tInstanceRecord* pInst)
 {
     tResourceID id;
     unsigned int invalid = 0xFFFFFFFF;
     id.m_uiRID = invalid;
-    if (record) {
-        id = record->m_RID;
+    if (pInst) {
+        id = pInst->m_RID;
     }
     write(reinterpret_cast<const char*>(&id), sizeof(id));
 }

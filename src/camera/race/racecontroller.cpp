@@ -161,16 +161,16 @@ void cChaseCameraController::update()
 INCLUDE_ASM("camera/race/racecontroller", addAlgorithm__22cChaseCameraControllerP16cCameraAlgorithmf);
 #ifdef SKIP_ASM
 // Blends the algorithm in; a full blend time first drops the others, and the only algorithm is cut to.
-void cChaseCameraController::addAlgorithm(cCameraAlgorithm* algorithm, float blendTime)
+void cChaseCameraController::addAlgorithm(cCameraAlgorithm* algorithm, float blendRate)
 {
     LatestAlgoType = algorithm->getType();
     if (getAlgorithmList()->length() == 0) {
         getAlgorithmList()->insert(algorithm, 1.0f, true);
     } else {
-        if (blendTime == 1.0f) {
+        if (blendRate == 1.0f) {
             getAlgorithmList()->removeAll();
         }
-        getAlgorithmList()->insert(algorithm, blendTime, true);
+        getAlgorithmList()->insert(algorithm, blendRate, true);
     }
 }
 #endif
@@ -226,7 +226,7 @@ INCLUDE_ASM("camera/race/racecontroller", switchCamera_Volume__22cChaseCameraCon
 #ifdef SKIP_ASM
 // A camera trigger volume picks an algorithm, or hands back to the player's choice. Replays other than the
 // webcam keep their own camera.
-void cChaseCameraController::switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendTime)
+void cChaseCameraController::switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendRate)
 {
     if (type == CAMERA_ALGORITHM_CHASE_PREFERRED) {
         type = CamSwitchRecord.PlayerChoiceType;
@@ -236,9 +236,9 @@ void cChaseCameraController::switchCamera_Volume(eCamAlgoType type, cCTAction* a
         CamSwitchRecord.VolumeType = type;
         CamSwitchRecord.TriggerAction = action;
     }
-    bool allowed = CamSwitchRecord.IsInReplay ? CamSwitchRecord.LatestReplayType == CAMERA_ALGORITHM_WEBCAM : true;
-    if (allowed) {
-        createChaseAlgorithmBlend(type, action, blendTime);
+    bool doSwitch = CamSwitchRecord.IsInReplay ? CamSwitchRecord.LatestReplayType == CAMERA_ALGORITHM_WEBCAM : true;
+    if (doSwitch) {
+        createChaseAlgorithmBlend(type, action, blendRate);
     }
 }
 #endif

@@ -45,10 +45,10 @@ public:
     void update(const tHandplantCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void init(float enterSec, const tIntersectInfo& info, bool isToeside);
+    void init(float enterSec, const tIntersectInfo& ti, bool isToeside);
     void playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_HANDPLANTCONTROL_H */

@@ -92,9 +92,9 @@ INCLUDE_ASM("scripter/scriptobjcammgr", RemoveCameraObject__23cScriptObjCameraMa
 // Gives up the camera with this object ID: lets its entity go and clears the track attached to it.
 bool cScriptObjCameraManager::RemoveCameraObject(cScriptObjCamera* pCameraObject)
 {
-    int objectID = pCameraObject->GetObjectID();
+    int searchObjID = pCameraObject->GetObjectID();
     for (int i = 0; i < 2; i++) {
-        if (mpCameraObjects[i] != 0 && mpCameraObjects[i]->GetObjectID() == objectID) {
+        if (mpCameraObjects[i] != 0 && mpCameraObjects[i]->GetObjectID() == searchObjID) {
             if (IsInUse() && mpCameraObjects[i]->GetCameraEntity() != 0) {
                 mpCameraObjects[i]->SetCameraEntity(0);
                 for (int j = 0; j < 2; j++) {
@@ -358,11 +358,11 @@ INCLUDE_ASM("scripter/scriptobjcammgr", SetupCameraObject__23cScriptObjCameraMan
 #ifdef SKIP_ASM
 // Gives the track's camera object the playing camera entity of the given sub type; sub type 9 lets it go.
 // A track without a camera object takes the first one that isn't in use.
-void cScriptObjCameraManager::SetupCameraObject(int trackIndex, int subType)
+void cScriptObjCameraManager::SetupCameraObject(int trackIndex, int cameraSubType)
 {
     int cameraIndex = mAttachedCameraObject[trackIndex];
     if (cameraIndex < 0) {
-        if (subType == 9) {
+        if (cameraSubType == 9) {
             return;
         }
         for (int i = 0; i < 2; i++) {
@@ -375,17 +375,17 @@ void cScriptObjCameraManager::SetupCameraObject(int trackIndex, int subType)
             return;
         }
     }
-    if (subType == 9) {
+    if (cameraSubType == 9) {
         mpCameraObjects[cameraIndex]->SetCameraEntity(0);
         mAttachedCameraObject[trackIndex] = -1;
     } else {
         cScriptEntityCamera* current = mpCameraObjects[cameraIndex]->GetCameraEntity();
-        if (!current || current->mSubType != subType) {
+        if (!current || current->mSubType != cameraSubType) {
             for (int j = 0; ; j++) {
                 if (j >= 9) {
                     return;
                 }
-                if (mEntityCameras[j].IsPlaying() && mEntityCameras[j].mSubType == subType) {
+                if (mEntityCameras[j].IsPlaying() && mEntityCameras[j].mSubType == cameraSubType) {
                     mpCameraObjects[cameraIndex]->SetCameraEntity(&mEntityCameras[j]);
                     break;
                 }
@@ -400,11 +400,11 @@ INCLUDE_ASM("scripter/scriptobjcammgr", GetCameraObjectByTrack__23cScriptObjCame
 #ifdef SKIP_ASM
 cScriptObjCamera* cScriptObjCameraManager::GetCameraObjectByTrack(int track)
 {
-    int attached = mAttachedCameraObject[track];
-    if (attached < 0) {
+    int cameraObjectIndex = mAttachedCameraObject[track];
+    if (cameraObjectIndex < 0) {
         return 0;
     }
-    return mpCameraObjects[attached];
+    return mpCameraObjects[cameraObjectIndex];
 }
 #endif
 

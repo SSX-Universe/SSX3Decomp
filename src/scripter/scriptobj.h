@@ -13,8 +13,8 @@ public:
     virtual ~cScriptObject();
     virtual void PauseObjScript();
     virtual void ResumeObjScript();
-    virtual void OnStartObjectUse(int playerId);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
+    virtual void OnEndObjectUse(int playerID);
     virtual int GetNumScriptEntities() = 0;
     virtual cScriptEntity* GetScriptEntity(int index) = 0;
     void InitScriptObject();

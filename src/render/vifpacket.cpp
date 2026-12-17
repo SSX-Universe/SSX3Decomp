@@ -130,30 +130,30 @@ const char* func_00393008(const char* format, ...)
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
 // globals filled in at start-up). The PS2 has no fog field.
-static inline int DS_CULL_MASK(int value) { return value & 0x3; }
-static inline int DS_CLAMP_MASK(int value) { return (value << 2) & 0xC; }
-static inline int DS_STENCILENABLE_MASK(int value) { return value & 0; }
-static inline int DS_STENCILTEST_MASK(int value) { return value & 0; }
-static inline int DS_STENCILOP_MASK(int value) { return value & 0; }
-static inline int DS_STENCILREF_MASK(int value) { return value & 0; }
-static inline int DS_STENCILMASK_MASK(int value) { return value & 0; }
-static inline int DS_ZTEST_MASK(int value) { return (value << 23) & 0x1800000; }
-static inline int DS_ZWRITE_MASK(int value) { return (value << 22) & 0x400000; }
-static inline int DS_ATEST_MASK(int value) { return (value << 20) & 0x300000; }
-static inline int DS_ABLEND_MASK(int value) { return (value << 2) & 0x7C; }
-static inline int DS_CONSTCOLOUR_MASK(int value) { return value & 0; }
-static inline int DS_ASORT_MASK(int value) { return value & 0x3; }
-static inline int DS_ALPHASORTKEY_MASK(int value) { return (value << 10) & 0x1FFFFC00; }
-static inline int DS_LAYER_MASK(int value) { return (value << 5) & 0x3E0; }
-static inline int DS_VIFCODESTATE_MASK(int value) { return (value << 6) & 0x3C0; }
-static inline int DS_VIFCODEINIT_MASK(int value) { return (value << 10) & 0xC00; }
-static inline int DS_ALPHAFIX_MASK(int value) { return (value << 12) & 0xFF000; }
-static inline int DS_VIEWPORT_MASK(int value) { return value & 0x1F; }
-static inline int DS_COLOURWRITEENABLE_MASK(int value) { return value & 0; }
-static inline int DS_BLENDOP_MASK(int value) { return value & 0; }
-static inline int DS_DMADATAPTR_MASK(int value) { return value & 0x3FFFFFFF; }
-static inline int DS_SHADER_MASK(int value) { return value & 0; }
-static inline int DS_YUVENABLE_MASK(int value) { return value & 0; }
+static inline int DS_CULL_MASK(int elementid) { return elementid & 0x3; }
+static inline int DS_CLAMP_MASK(int elementid) { return (elementid << 2) & 0xC; }
+static inline int DS_STENCILENABLE_MASK(int elementid) { return elementid & 0; }
+static inline int DS_STENCILTEST_MASK(int elementid) { return elementid & 0; }
+static inline int DS_STENCILOP_MASK(int elementid) { return elementid & 0; }
+static inline int DS_STENCILREF_MASK(int elementid) { return elementid & 0; }
+static inline int DS_STENCILMASK_MASK(int elementid) { return elementid & 0; }
+static inline int DS_ZTEST_MASK(int elementid) { return (elementid << 23) & 0x1800000; }
+static inline int DS_ZWRITE_MASK(int elementid) { return (elementid << 22) & 0x400000; }
+static inline int DS_ATEST_MASK(int elementid) { return (elementid << 20) & 0x300000; }
+static inline int DS_ABLEND_MASK(int elementid) { return (elementid << 2) & 0x7C; }
+static inline int DS_CONSTCOLOUR_MASK(int elementid) { return elementid & 0; }
+static inline int DS_ASORT_MASK(int elementid) { return elementid & 0x3; }
+static inline int DS_ALPHASORTKEY_MASK(int elementid) { return (elementid << 10) & 0x1FFFFC00; }
+static inline int DS_LAYER_MASK(int elementid) { return (elementid << 5) & 0x3E0; }
+static inline int DS_VIFCODESTATE_MASK(int elementid) { return (elementid << 6) & 0x3C0; }
+static inline int DS_VIFCODEINIT_MASK(int elementid) { return (elementid << 10) & 0xC00; }
+static inline int DS_ALPHAFIX_MASK(int elementid) { return (elementid << 12) & 0xFF000; }
+static inline int DS_VIEWPORT_MASK(int elementid) { return elementid & 0x1F; }
+static inline int DS_COLOURWRITEENABLE_MASK(int elementid) { return elementid & 0; }
+static inline int DS_BLENDOP_MASK(int elementid) { return elementid & 0; }
+static inline int DS_DMADATAPTR_MASK(int elementid) { return elementid & 0x3FFFFFFF; }
+static inline int DS_SHADER_MASK(int elementid) { return elementid & 0; }
+static inline int DS_YUVENABLE_MASK(int elementid) { return elementid & 0; }
 
 int DS_CULL_MASKf = DS_CULL_MASK(-1);
 int DS_CLAMP_MASKf = DS_CLAMP_MASK(-1);

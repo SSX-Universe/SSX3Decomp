@@ -3,22 +3,22 @@
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_constrain__FPUiPi);
 #ifdef SKIP_ASM
-void SNDMEMI_constrain(unsigned int* addr, int* size)
+void SNDMEMI_constrain(unsigned int* pfreeaddr, int* pfreespace)
 {
-    if (sndgs.mm->endaddr < *addr + *size) {
-        *size = sndgs.mm->endaddr - *addr;
+    if (sndgs.mm->endaddr < *pfreeaddr + *pfreespace) {
+        *pfreespace = sndgs.mm->endaddr - *pfreeaddr;
     }
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_init__FPvi);
 #ifdef SKIP_ASM
-void SNDMEMI_init(void* heap, int size)
+void SNDMEMI_init(void* pheap, int size)
 {
-    sndgs.mm = static_cast<SNDMEMSTATE*>(heap);
+    sndgs.mm = static_cast<SNDMEMSTATE*>(pheap);
     sndgs.mm->heapsize = size;
-    sndgs.mm->r = reinterpret_cast<SNDMEMREC*>(static_cast<char*>(heap) + size - sizeof(SNDMEMREC));
-    sndgs.mm->pheap = static_cast<char*>(heap) + sizeof(SNDMEMSTATE);
+    sndgs.mm->r = reinterpret_cast<SNDMEMREC*>(static_cast<char*>(pheap) + size - sizeof(SNDMEMREC));
+    sndgs.mm->pheap = static_cast<char*>(pheap) + sizeof(SNDMEMSTATE);
     sndgs.mm->pheap += 15;
     sndgs.mm->pheap = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(sndgs.mm->pheap) & ~15);
     size -= 15;
@@ -107,9 +107,9 @@ fail:
 
 INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_free__FPv);
 #ifdef SKIP_ASM
-void SNDMEMI_free(void* handle)
+void SNDMEMI_free(void* paddr)
 {
-    unsigned int addr = static_cast<char*>(handle) - sndgs.mm->pheap;
+    unsigned int addr = static_cast<char*>(paddr) - sndgs.mm->pheap;
 
     for (int i = 0; i > sndgs.mm->nummallocs; i--) {
         SNDMEMREC* rec = sndgs.mm->r + i;

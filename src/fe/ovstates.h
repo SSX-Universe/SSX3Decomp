@@ -12,7 +12,7 @@ class cUIThing;
 // The PDA overlay's template. Only what decompiled code uses is declared.
 class cPDATemplate : public cUIState {
 public:
-    cPDATemplate(cUIEngine* engine) : cUIState(engine) {}
+    cPDATemplate(cUIEngine* pEngine) : cUIState(pEngine) {}
     virtual void onCreateScreen();
 };
 
@@ -115,7 +115,7 @@ public:
     // emit its own copy into .sdata. The real build links every function from asm, so it only needs the
     // declaration; the objdiff build keeps the body (docs/data_sections.md).
 #ifdef SKIP_ASM
-    cOVState(cUIEngine* engine, tOVStateEnum id) : cUIState(engine)
+    cOVState(cUIEngine* pEngine, tOVStateEnum id) : cUIState(pEngine)
     {
         mOVID = id;
         mDoneTransition = false;
@@ -124,12 +124,12 @@ public:
         strcpy(mszChatBuff, " ");
     }
 #else
-    cOVState(cUIEngine* engine, tOVStateEnum id);
+    cOVState(cUIEngine* pEngine, tOVStateEnum id);
 #endif
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     void onCreateScreen();
     void onDestroyScreen();
-    void triggerTextFade(char* pTextName, char* pAnimName);
+    void triggerTextFade(char* objName, char* animName);
     // Adds a chat line from the other console to the chat window; true when one arrived (unnamed).
     bool onUpdate_HandleIncomingChat();
     virtual void onRender2D();
@@ -147,13 +147,13 @@ public:
 // The yes/no dialog overlay (retail vtable 0x00474C58). Only what decompiled code uses is declared.
 class cOVTemplate_Dialog : public cOVState {
 public:
-    cOVTemplate_Dialog(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVTemplate_Dialog(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVTemplate_Dialog() {}
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* widget);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     virtual void onUpdate() { cOVState::onUpdate(); }
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 
     /* 0x9C */ int mDialogType; // PSP 0x90
 };
@@ -164,13 +164,13 @@ public:
 // QUITCOMPETITION 0x00474670, GIVEUP 0x00474598, SAVEPROMPT 0x004744C0.
 class cOVState_RESTART : public cOVTemplate_Dialog {
 public:
-    cOVState_RESTART(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 0; }
+    cOVState_RESTART(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id) { mDialogType = 0; }
     virtual ~cOVState_RESTART() {}
 };
 
 class cOVState_QUIT : public cOVTemplate_Dialog {
 public:
-    cOVState_QUIT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 1; }
+    cOVState_QUIT(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id) { mDialogType = 1; }
     virtual ~cOVState_QUIT() {}
     // Closes the dialog when the online game's pause timer runs out (the other dialogs keep the default).
     virtual void onUpdate();
@@ -178,7 +178,7 @@ public:
 
 class cOVState_RESTARTCHALLENGE : public cOVTemplate_Dialog {
 public:
-    cOVState_RESTARTCHALLENGE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    cOVState_RESTARTCHALLENGE(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id)
     {
         mDialogType = 2;
     }
@@ -187,7 +187,7 @@ public:
 
 class cOVState_QUITCHALLENGE : public cOVTemplate_Dialog {
 public:
-    cOVState_QUITCHALLENGE(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    cOVState_QUITCHALLENGE(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id)
     {
         mDialogType = 3;
     }
@@ -196,7 +196,7 @@ public:
 
 class cOVState_QUITCOMPETITION : public cOVTemplate_Dialog {
 public:
-    cOVState_QUITCOMPETITION(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id)
+    cOVState_QUITCOMPETITION(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id)
     {
         mDialogType = 4;
     }
@@ -205,13 +205,13 @@ public:
 
 class cOVState_GIVEUP : public cOVTemplate_Dialog {
 public:
-    cOVState_GIVEUP(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 5; }
+    cOVState_GIVEUP(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id) { mDialogType = 5; }
     virtual ~cOVState_GIVEUP() {}
 };
 
 class cOVState_SAVEPROMPT : public cOVTemplate_Dialog {
 public:
-    cOVState_SAVEPROMPT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Dialog(engine, id) { mDialogType = 6; }
+    cOVState_SAVEPROMPT(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Dialog(pEngine, id) { mDialogType = 6; }
     virtual ~cOVState_SAVEPROMPT() {}
 };
 
@@ -261,12 +261,12 @@ public:
 // The replay overlay. Only what decompiled code uses is declared.
 class cOVState_REPLAY : public cOVState {
 public:
-    cOVState_REPLAY(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_REPLAY(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_REPLAY() {}
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* thing);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
-    virtual bool onInputBegin(cUIInput* input);
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual bool onInputBegin(cUIInput* pInput);
     virtual void onUpdate();
     void setupTicker();
     void setupCameraName();
@@ -283,14 +283,14 @@ public:
 // The top times overlay. Only what decompiled code uses is declared.
 class cOVState_TOPTIMES : public cOVState {
 public:
-    cOVState_TOPTIMES(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_TOPTIMES(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_TOPTIMES();
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* thing);
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
-    virtual void handleNext(cUIThing* thing); // slot 26 (+0xD0)
-    virtual void onGainFocus(cUIState* previous);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual void handleNext(cUIThing* pWidget); // slot 26 (+0xD0)
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 
     /* 0x9C */ int mTopTimesFlow;          // PSP 0x90
     /* 0xA0 */ bool mIsNextScreenPending;  // PSP 0x94

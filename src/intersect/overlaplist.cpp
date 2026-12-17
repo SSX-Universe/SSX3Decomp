@@ -85,12 +85,12 @@ void cOverlapList::geteverything(const tBoundBox& box)
 
 INCLUDE_ASM("intersect/overlaplist", terrainIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoiP8tIntHint);
 #ifdef SKIP_ASM
-int cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, tIntHint* hint)
+int cOverlapList::terrainIntersect(cWorldIntersectType& inttype, tIntersectInfo* intersectinfo, int maxintersectinfo, tIntHint* hint)
 {
-    int count = 0;
+    int numintersectinfo = 0;
     for (unsigned int i = 0; i < numpatches; i++) {
         tPatchRecord* patch = patches[i];
-        if ((patch->m_sSurfaceFlags & 0x41) != 0x41 || !test.IsInBox(patch->m_fvMin, patch->m_fvMax)) {
+        if ((patch->m_sSurfaceFlags & 0x41) != 0x41 || !inttype.IsInBox(patch->m_fvMin, patch->m_fvMax)) {
             continue;
         }
 
@@ -100,18 +100,18 @@ int cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo* in
         tAIFwdDiff* diff;
         float dist;
         nash->TheAIFwdDiffCache->GetFwdDiff(*patch, &diff);
-        if (!test.IsPatchInt(patch, diff, point, normal, dist, uv, hint)) {
+        if (!inttype.IsPatchInt(patch, diff, point, normal, dist, uv, hint)) {
             continue;
         }
-        info[count].Init();
-        info[count].Ipos = point;
-        info[count].Inorm = normal;
-        info[count].Stype = patch->m_sSurfaceType;
-        info[count].Patch = patch;
-        info[count].Iparam = dist;
-        info[count].u = uv.x;
-        info[count].v = uv.y;
-        count++;
+        intersectinfo[numintersectinfo].Init();
+        intersectinfo[numintersectinfo].Ipos = point;
+        intersectinfo[numintersectinfo].Inorm = normal;
+        intersectinfo[numintersectinfo].Stype = patch->m_sSurfaceType;
+        intersectinfo[numintersectinfo].Patch = patch;
+        intersectinfo[numintersectinfo].Iparam = dist;
+        intersectinfo[numintersectinfo].u = uv.x;
+        intersectinfo[numintersectinfo].v = uv.y;
+        numintersectinfo++;
     }
     for (unsigned int j = 0; j < numinstances; j++) {
         tInstanceRecord* inst = instances[j];
@@ -119,34 +119,34 @@ int cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo* in
             continue;
         }
         if (inst->m_iFlags & 0x20) {
-            if (test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
-                count += intersect::instanceIntersect(test, inst, &info[count], max - count, 2);
+            if (inttype.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
+                numintersectinfo += intersect::instanceIntersect(inttype, inst, &intersectinfo[numintersectinfo], maxintersectinfo - numintersectinfo, 2);
             }
         } else if (inst->m_iFlags & 0x40) {
             if (inst->m_pActiveNode != 0 && inst->m_pActiveNode->hasBoundBox()) {
                 const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
-                if (test.IsInBox(box->MinPoint, box->MaxPoint)) {
-                    count += intersect::instanceIntersect(test, inst, &info[count], max - count, 2);
+                if (inttype.IsInBox(box->MinPoint, box->MaxPoint)) {
+                    numintersectinfo += intersect::instanceIntersect(inttype, inst, &intersectinfo[numintersectinfo], maxintersectinfo - numintersectinfo, 2);
                 }
             }
         }
     }
-    return count;
+    return numintersectinfo;
 }
 #endif
 
 INCLUDE_ASM("intersect/overlaplist", terrainIntersect__12cOverlapListR19cWorldIntersectTypeR14tIntersectInfoP8tIntHint);
 #ifdef SKIP_ASM
-float cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint)
+float cOverlapList::terrainIntersect(cWorldIntersectType& w, tIntersectInfo& ti, tIntHint* hint)
 {
     tIntersectInfo hits[64];
-    int count = terrainIntersect(test, hits, 64, hint);
+    int count = terrainIntersect(w, hits, 64, hint);
     if (count == 0) {
         return -1.0f;
     }
 
     int best = 0;
-    float ideal = test.GetIdealParam();
+    float ideal = w.GetIdealParam();
     float bestDist = EA::Math::fAbs(hits[0].Iparam - ideal);
     for (int i = 1; i < count; i++) {
         float dist = EA::Math::fAbs(hits[i].Iparam - ideal);
@@ -159,31 +159,31 @@ float cOverlapList::terrainIntersect(cWorldIntersectType& test, tIntersectInfo& 
             }
         }
     }
-    info = hits[best];
-    return info.Iparam;
+    ti = hits[best];
+    return ti.Iparam;
 }
 #endif
 
 INCLUDE_ASM("intersect/overlaplist", staticObjectIntersect__12cOverlapListR19cWorldIntersectTypeP14tIntersectInfoib);
 #ifdef SKIP_ASM
-int cOverlapList::staticObjectIntersect(cWorldIntersectType& test, tIntersectInfo* info, int max, bool unknown)
+int cOverlapList::staticObjectIntersect(cWorldIntersectType& intersecttype, tIntersectInfo* intersectinfo, int maxintersectinfo, bool includeridable)
 {
     int count = 0;
     int flags = 1;
-    if (unknown) {
+    if (includeridable) {
         flags = 2;
     }
     for (unsigned int i = 0; i < numinstances; i++) {
         tInstanceRecord* inst = instances[i];
         if (inst->m_iFlags & 0x20) {
-            if (test.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
-                count += intersect::instanceIntersect(test, inst, &info[count], max - count, flags);
+            if (intersecttype.IsInBox(inst->m_fvMin, inst->m_fvMax)) {
+                count += intersect::instanceIntersect(intersecttype, inst, &intersectinfo[count], maxintersectinfo - count, flags);
             }
         } else if (inst->m_iFlags & 0x40) {
             if (inst->m_pActiveNode->hasBoundBox()) {
                 const tBoundBox* box = inst->m_pActiveNode->getBoundBox();
-                if (test.IsInBox(box->MinPoint, box->MaxPoint)) {
-                    count += intersect::instanceIntersect(test, inst, &info[count], max - count, flags);
+                if (intersecttype.IsInBox(box->MinPoint, box->MaxPoint)) {
+                    count += intersect::instanceIntersect(intersecttype, inst, &intersectinfo[count], maxintersectinfo - count, flags);
                 }
             }
         }
@@ -194,26 +194,26 @@ int cOverlapList::staticObjectIntersect(cWorldIntersectType& test, tIntersectInf
 
 INCLUDE_ASM("intersect/overlaplist", splineIntersect__12cOverlapListRC8t4VectorP14tIntersectInfoUif);
 #ifdef SKIP_ASM
-int cOverlapList::splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius)
+int cOverlapList::splineIntersect(const t4Vector& bpos, tIntersectInfo* intInfo, unsigned int splinefiltermask, float testRadius)
 {
     bool hit = false;
-    float dist = 0.0f;
-    tBoundBox box(point);
-    box.expand(radius);
+    float intersectdist = 0.0f;
+    tBoundBox box(bpos);
+    box.expand(testRadius);
     for (unsigned int i = 0; i < numtyped; i++) {
         cTypedSpaceNode* node = typed[i];
         if (node->type == kSNT_Rail) {
             // Retail passes the box's minimum twice.
-            static_cast<cRailSpaceNode*>(node)->Rail->splineIntersect(box.MinPoint, box.MinPoint, point, flags, hit,
-                                                                      dist, info);
+            static_cast<cRailSpaceNode*>(node)->Rail->splineIntersect(box.MinPoint, box.MinPoint, bpos, splinefiltermask, hit,
+                                                                      intersectdist, intInfo);
         } else if (node->type == kSNT_FlexRail) {
-            static_cast<cFlexRailSpaceNode*>(node)->FlexNode->splineIntersect(box.MinPoint, box.MinPoint, point,
-                                                                              flags, hit, dist, info);
+            static_cast<cFlexRailSpaceNode*>(node)->FlexNode->splineIntersect(box.MinPoint, box.MinPoint, bpos,
+                                                                              splinefiltermask, hit, intersectdist, intInfo);
         } else if (node->type == kSNT_SplineSegment) {
             // The world data's segment records are their own octree nodes.
             tSplineSegmentRecord* segment = reinterpret_cast<tSplineSegmentRecord*>(node);
-            if (segment->m_Parent->m_iFlags & flags) {
-                intersect::staticSplineSegmentIntersect(segment, box, point, hit, dist, info);
+            if (segment->m_Parent->m_iFlags & splinefiltermask) {
+                intersect::staticSplineSegmentIntersect(segment, box, bpos, hit, intersectdist, intInfo);
             }
         }
     }

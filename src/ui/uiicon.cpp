@@ -9,10 +9,10 @@
 
 INCLUDE_ASM("ui/uiicon", setUIData__7cUIIconP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIIcon::setUIData(tUIBaseObject* data)
+void cUIIcon::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
-    tUIIcon* icon = static_cast<tUIIcon*>(data);
+    cUIThing::setUIData(pUIBase);
+    tUIIcon* icon = static_cast<tUIIcon*>(pUIBase);
     mAttrIcon.mIconFlip = (icon->mIconFlags >> 2) & 1;
     mAttrIcon.mIconRotate = static_cast<unsigned char>(icon->mIconFlags) & 3;
     mpTextureElem = mpScreen->mpState->mpEngine->mTextureBank.getElementByHashname(icon->mTextureID);
@@ -152,8 +152,8 @@ void cUIIcon::render2D(float x, float y)
 INCLUDE_ASM("ui/uiicon", setTextureByHashValue__7cUIIconi);
 #ifdef SKIP_ASM
 // Points the icon at the texture with the given name hash in the engine's texture bank.
-void cUIIcon::setTextureByHashValue(int hashValue)
+void cUIIcon::setTextureByHashValue(int hashVal)
 {
-    mpTextureElem = mpScreen->mpState->mpEngine->mTextureBank.getElementByHashname(hashValue);
+    mpTextureElem = mpScreen->mpState->mpEngine->mTextureBank.getElementByHashname(hashVal);
 }
 #endif

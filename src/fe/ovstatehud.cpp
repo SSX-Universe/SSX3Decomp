@@ -48,19 +48,19 @@
 INCLUDE_ASM("fe/ovstatehud", splitTextPictLine__FP13tTextPictLine);
 #ifdef SKIP_ASM
 // Cuts the line at each "@name" into runs of text and pictures, measures them and sets the line's size.
-void splitTextPictLine(tTextPictLine* line)
+void splitTextPictLine(tTextPictLine* pTextPictLine)
 {
-    cFont* font = line->pFont;
-    font->setScale(line->fontScaleBase);
+    cFont* font = pTextPictLine->pFont;
+    font->setScale(pTextPictLine->fontScaleBase);
     int count = 0;
-    tTextPictElemSpec* elems = line->elems;
+    tTextPictElemSpec* elems = pTextPictLine->elems;
     elems[0].width = 0.0f;
-    line->numElems = 0;
-    elems[0].text = line->text;
+    pTextPictLine->numElems = 0;
+    elems[0].text = pTextPictLine->text;
     float maxHeight = elems[0].width;
     float width = maxHeight;
     tRect rect;
-    unsigned short* p = line->text;
+    unsigned short* p = pTextPictLine->text;
     while (*p) {
         if (*p == '@') {
             *p = 0;
@@ -109,33 +109,33 @@ void splitTextPictLine(tTextPictLine* line)
         width += elems[count].width;
         count++;
     }
-    line->numElems = count;
-    float textHeight = font->getMaxCharHeight() * line->fontScaleBase.y;
-    line->width = width;
-    line->height = textHeight >? maxHeight; // g++ max operator
-    line->fontOffsetY = (line->height - textHeight) * 0.5f;
+    pTextPictLine->numElems = count;
+    float textHeight = font->getMaxCharHeight() * pTextPictLine->fontScaleBase.y;
+    pTextPictLine->width = width;
+    pTextPictLine->height = textHeight >? maxHeight; // g++ max operator
+    pTextPictLine->fontOffsetY = (pTextPictLine->height - textHeight) * 0.5f;
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", makeTextPictLine__FP13tTextPictLinePCcP5cFontRC8t2Vector);
 #ifdef SKIP_ASM
 // The narrow-string overload: the text is widened as it is copied.
-void makeTextPictLine(tTextPictLine* line, const char* text, cFont* font, const t2Vector& fontScale)
+void makeTextPictLine(tTextPictLine* pTextPictLine, const char* pMessage, cFont* pFont, const t2Vector& fontScaleBase)
 {
-    strcpy(line->text, text);
-    line->pFont = font;
-    line->fontScaleBase = fontScale;
-    splitTextPictLine(line);
+    strcpy(pTextPictLine->text, pMessage);
+    pTextPictLine->pFont = pFont;
+    pTextPictLine->fontScaleBase = fontScaleBase;
+    splitTextPictLine(pTextPictLine);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", makeTextPictLine__FP13tTextPictLinePCUsP5cFontRC8t2Vector);
 #ifdef SKIP_ASM
-void makeTextPictLine(tTextPictLine* line, const unsigned short* text, cFont* font, const t2Vector& fontScale) {
-    strcpy(line->text, text);
-    line->pFont = font;
-    line->fontScaleBase = fontScale;
-    splitTextPictLine(line);
+void makeTextPictLine(tTextPictLine* pTextPictLine, const unsigned short* pMessage, cFont* pFont, const t2Vector& fontScaleBase) {
+    strcpy(pTextPictLine->text, pMessage);
+    pTextPictLine->pFont = pFont;
+    pTextPictLine->fontScaleBase = fontScaleBase;
+    splitTextPictLine(pTextPictLine);
 }
 #endif
 
@@ -147,37 +147,37 @@ static inline int pictTexture(const tHUDPictureDB* pict)
     return pict->texID;
 }
 
-void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, const tARGB& colour, int alignX,
-                      int alignY)
+void drawTextPictLine(tTextPictLine* pTextPictLine, t2Vector pos, const t2Vector& scale, const tARGB& colour, int justificationX,
+                      int justificationY)
 {
-    if (line->numElems) {
+    if (pTextPictLine->numElems) {
         float alpha = colour.A;
-        tARGB saved = line->pFont->ShadowColor;
+        tARGB saved = pTextPictLine->pFont->ShadowColor;
         tARGB shadow = saved;
         t2Vector fontScale;
         float scaleX = scale.x;
-        fontScale.x = line->fontScaleBase.x * scaleX;
-        fontScale.y = line->fontScaleBase.y * scale.y;
+        fontScale.x = pTextPictLine->fontScaleBase.x * scaleX;
+        fontScale.y = pTextPictLine->fontScaleBase.y * scale.y;
         shadow.A *= alpha;
-        line->pFont->setScale(fontScale);
-        line->pFont->Color = colour;
-        line->pFont->ShadowColor = shadow;
-        if (alignX == 0) {
+        pTextPictLine->pFont->setScale(fontScale);
+        pTextPictLine->pFont->Color = colour;
+        pTextPictLine->pFont->ShadowColor = shadow;
+        if (justificationX == 0) {
             float axisScale = scale.x;
-            pos.x -= line->width * axisScale * 0.5f;
-        } else if (alignX > 0) {
+            pos.x -= pTextPictLine->width * axisScale * 0.5f;
+        } else if (justificationX > 0) {
             float axisScale = scale.x;
-            pos.x -= line->width * axisScale;
+            pos.x -= pTextPictLine->width * axisScale;
         }
-        if (alignY == 0) {
+        if (justificationY == 0) {
             float axisScale = scale.y;
-            pos.y -= line->height * axisScale * 0.5f;
-        } else if (alignY > 0) {
+            pos.y -= pTextPictLine->height * axisScale * 0.5f;
+        } else if (justificationY > 0) {
             float axisScale = scale.y;
-            pos.y -= line->height * axisScale;
+            pos.y -= pTextPictLine->height * axisScale;
         }
-        float fontY = line->fontOffsetY * scale.y;
-        float midY = pos.y + line->height * scale.y * 0.5f;
+        float fontY = pTextPictLine->fontOffsetY * scale.y;
+        float midY = pos.y + pTextPictLine->height * scale.y * 0.5f;
         tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
             verts[i].a = static_cast<int>(colour.A * 128.0f);
@@ -186,11 +186,11 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
             verts[i].b = static_cast<int>(colour.B * 128.0f);
             verts[i].one = 1.0f;
         }
-        tTextPictElemSpec* elem = line->elems;
-        for (int i = 0; i < line->numElems; i++, elem++) {
+        tTextPictElemSpec* elem = pTextPictLine->elems;
+        for (int i = 0; i < pTextPictLine->numElems; i++, elem++) {
             if ((i ^ 1) & 1) {
                 if (*elem->text) {
-                    line->pFont->text(pos.x, pos.y + fontY, elem->text);
+                    pTextPictLine->pFont->text(pos.x, pos.y + fontY, elem->text);
                     float advanceScale = scale.x;
                     pos.x += elem->width * advanceScale;
                 }
@@ -216,8 +216,8 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                 pos.x += size.x;
             }
         }
-        line->pFont->ShadowColor = saved;
-        line->pFont->setScale(t2Vector(1.0f, 1.0f));
+        pTextPictLine->pFont->ShadowColor = saved;
+        pTextPictLine->pFont->setScale(t2Vector(1.0f, 1.0f));
     }
 }
 #endif
@@ -484,24 +484,24 @@ void cOVStateHUD1P::onCreateScreen()
 
 
 // Advances a looping animation frame (PSP inline).
-static inline void updateAnimPlayCycle(float& frame, float rate, float max)
+static inline void updateAnimPlayCycle(float& frameVar, float step, float maxFrame)
 {
-    frame += rate;
-    while (frame > max) {
-        frame -= max;
+    frameVar += step;
+    while (frameVar > maxFrame) {
+        frameVar -= maxFrame;
     }
 }
 
 // Advances a one-shot animation frame; false (and -1) once it has finished (PSP inline).
-static inline bool updateAnimPlayOnce(float& frame, float rate, float max)
+static inline bool updateAnimPlayOnce(float& frameVar, float step, float maxFrame)
 {
-    if (frame >= max) {
-        frame = -1.0f;
+    if (frameVar >= maxFrame) {
+        frameVar = -1.0f;
         return false;
     }
-    frame += rate;
-    if (frame > max) {
-        frame = max;
+    frameVar += step;
+    if (frameVar > maxFrame) {
+        frameVar = maxFrame;
     }
     return true;
 }
@@ -1015,9 +1015,9 @@ INCLUDE_ASM("fe/ovstatehud", handleEvent__13cOVStateHUD1PiPv);
 #ifdef SKIP_ASM
 // The HUD's events (numbers have no names): hiding the HUD, the current song title, the event state, the on-screen
 // message and the network status line.
-int cOVStateHUD1P::handleEvent(int event, void* data)
+int cOVStateHUD1P::handleEvent(int msg, void* pParam)
 {
-    switch (event) {
+    switch (msg) {
     case 0:
         mbHideHUD = 1;
         break;
@@ -1038,7 +1038,7 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
     case 12:
         mRenderFlags |= 0x20000;
         mMessageFrame = 0.0f;
-        strcpy(mMessage, (const unsigned short*)data);
+        strcpy(mMessage, (const unsigned short*)pParam);
         break;
     case 13:
         mMessage[0] = 0;
@@ -1047,7 +1047,7 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         break;
     case 14:
         mRenderFlags |= 0x40000;
-        strcpy(mNetStatusMessage, (const unsigned short*)data);
+        strcpy(mNetStatusMessage, (const unsigned short*)pParam);
         break;
     case 15:
         mNetStatusMessage[0] = 0;
@@ -2403,42 +2403,42 @@ void cOVStateHUD1P::onRender2D()
 INCLUDE_ASM("fe/ovstatehud", calcElemPos__13cOVStateHUD1PR8t2VectorRC8t2VectorN22iii);
 #ifdef SKIP_ASM
 // Places an element: works out its left edge and top edge from its position, size, scale and alignment.
-void cOVStateHUD1P::calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
-                                int alignX, int alignY, int flags)
+void cOVStateHUD1P::calcElemPos(t2Vector& result, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
+                                int pivotX, int pivotY, int reflect)
 {
-    out.x = calcElemPosX(pos.x, size.x, scale.x, alignX, flags);
-    out.y = calcElemPosY(pos.y, size.y, scale.y, alignY);
+    result.x = calcElemPosX(pos.x, size.x, scale.x, pivotX, reflect);
+    result.y = calcElemPosY(pos.y, size.y, scale.y, pivotY);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", renderBitmap__13cOVStateHUD1PP15cTextureElementRC8t2VectorN22RC5tARGB);
 #ifdef SKIP_ASM
 // Draws the texture's rectangle of the bank texture as a quad of size times scale at pos, in colour.
-void cOVStateHUD1P::renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size,
-                                 const t2Vector& scale, const tARGB& colour)
+void cOVStateHUD1P::renderBitmap(cTextureElement* pElement, const t2Vector& pos, const t2Vector& size,
+                                 const t2Vector& scale, const tARGB& clr)
 {
-    if (texture == 0) {
+    if (pElement == 0) {
         return;
     }
-    cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
+    cGraphicsMan::TheGraphicsMan->SetTexture(pElement->mSourceShape, 0);
     tBxVertex verts[4];
     for (int i = 0; i < 4; i++) {
-        verts[i].a = static_cast<int>(colour.A * 128.0f);
-        verts[i].r = static_cast<int>(colour.R * 128.0f);
-        verts[i].g = static_cast<int>(colour.G * 128.0f);
-        verts[i].b = static_cast<int>(colour.B * 128.0f);
+        verts[i].a = static_cast<int>(clr.A * 128.0f);
+        verts[i].r = static_cast<int>(clr.R * 128.0f);
+        verts[i].g = static_cast<int>(clr.G * 128.0f);
+        verts[i].b = static_cast<int>(clr.B * 128.0f);
         verts[i].one = 1.0f;
     }
     float x1 = pos.x + size.x * scale.x;
     float y1 = pos.y + size.y * scale.y;
-    verts[0].u = texture->mLeft;
-    verts[0].v = texture->mTop;
-    verts[1].u = texture->mRight;
-    verts[1].v = texture->mTop;
-    verts[2].u = texture->mLeft;
-    verts[2].v = texture->mBottom;
-    verts[3].u = texture->mRight;
-    verts[3].v = texture->mBottom;
+    verts[0].u = pElement->mLeft;
+    verts[0].v = pElement->mTop;
+    verts[1].u = pElement->mRight;
+    verts[1].v = pElement->mTop;
+    verts[2].u = pElement->mLeft;
+    verts[2].v = pElement->mBottom;
+    verts[3].u = pElement->mRight;
+    verts[3].v = pElement->mBottom;
     verts[0].p = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
     verts[1].p = t4Vector(x1, pos.y, 0.0f, 1.0f);
     verts[2].p = t4Vector(pos.x, y1, 0.0f, 1.0f);
@@ -2450,14 +2450,14 @@ void cOVStateHUD1P::renderBitmap(cTextureElement* texture, const t2Vector& pos, 
 INCLUDE_ASM("fe/ovstatehud", renderQuad__13cOVStateHUD1PRC8t2VectorN21RC5tARGB);
 #ifdef SKIP_ASM
 // Untextured: clears texture stage 0, then draws the four corners of size times scale from pos.
-void cOVStateHUD1P::renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& colour)
+void cOVStateHUD1P::renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& clr)
 {
     tBxVertex verts[4];
     for (int i = 0; i < 4; i++) {
-        verts[i].a = static_cast<int>(colour.A * 128.0f);
-        verts[i].r = static_cast<int>(colour.R * 255.0f);
-        verts[i].g = static_cast<int>(colour.G * 255.0f);
-        verts[i].b = static_cast<int>(colour.B * 255.0f);
+        verts[i].a = static_cast<int>(clr.A * 128.0f);
+        verts[i].r = static_cast<int>(clr.R * 255.0f);
+        verts[i].g = static_cast<int>(clr.G * 255.0f);
+        verts[i].b = static_cast<int>(clr.B * 255.0f);
         verts[i].one = 1.0f;
     }
     float x1 = pos.x + size.x * scale.x;
@@ -2475,14 +2475,14 @@ INCLUDE_ASM("fe/ovstatehud", renderExplodeText__13cOVStateHUD1PPCcfP5cFontff);
 #ifdef SKIP_ASM
 // Draws text one character at a time, each pushed away from the middle of the string by t times an offset made
 // from its position and character code, so the text flies apart as t grows.
-void cOVStateHUD1P::renderExplodeText(const char* text, float t, cFont* font, float x, float y)
+void cOVStateHUD1P::renderExplodeText(const char* pText, float animFrame, cFont* pFont, float leftPosX, float topPosY)
 {
-    t2Vector scale = font->getScale();
-    int len = strlen(text);
+    t2Vector scale = pFont->getScale();
+    int len = strlen(pText);
     char ch[2];
     ch[1] = 0;
     for (int i = 0; i < len; i++) {
-        ch[0] = text[i];
+        ch[0] = pText[i];
         bool left = false;
         int dist = i - (len >> 1);
         if (dist == 0) {
@@ -2496,9 +2496,9 @@ void cOVStateHUD1P::renderExplodeText(const char* text, float t, cFont* font, fl
         if (left) {
             dx = -dx;
         }
-        font->text(x + t * dx, y + t * dy, ch);
-        const tGlyph* glyph = font->findChar(ch[0]);
-        x += (glyph->xoffset + glyph->width) * scale.x;
+        pFont->text(leftPosX + animFrame * dx, topPosY + animFrame * dy, ch);
+        const tGlyph* glyph = pFont->findChar(ch[0]);
+        leftPosX += (glyph->xoffset + glyph->width) * scale.x;
     }
 }
 #endif
@@ -2598,50 +2598,50 @@ void cOVStateHUD1P::renderTime(int hour, int min, int sec, int frac, int flags, 
 
 INCLUDE_ASM("fe/ovstatehud", renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCciPC8t2VectorT6PC5tARGBP5tRectii);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect,
-                               const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
-                               int alignX, int alignY)
+void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const char* pText, int reflect,
+                               const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour, tRect* pDrawDim,
+                               int overridePivotX, int overridePivotY)
 {
     t2Vector one(1.0f, 1.0f);
     t2Vector pos;
     t2Vector scale;
     tRect extent;
     t2Vector at;
-    const tHUDDef* def = &defs[idx];
+    const tHUDDef* def = &pHUDDef[hudElem];
     def->getPos(pos);
     def->getScale(scale);
-    if (scaleMul != 0) {
-        scale.x *= scaleMul->x;
-        scale.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        scale.x *= pScaleMult->x;
+        scale.y *= pScaleMult->y;
     }
-    font->setScale(scale);
-    font->textExtent(str, &extent, false);
-    int ax = (alignX == 127) ? def->pivotX : alignX;
-    int ay = (alignY == 127) ? defs[idx].pivotY : alignY;
+    pFont->setScale(scale);
+    pFont->textExtent(pText, &extent, false);
+    int ax = (overridePivotX == 127) ? def->pivotX : overridePivotX;
+    int ay = (overridePivotY == 127) ? pHUDDef[hudElem].pivotY : overridePivotY;
     calcElemPos(at, pos, t2Vector(extent.W, extent.H), one, ax, ay, reflect);
-    if (posOff != 0) {
-        at.x += posOff->x;
-        at.y += posOff->y;
+    if (pPosOffset != 0) {
+        at.x += pPosOffset->x;
+        at.y += pPosOffset->y;
     }
-    if (rect != 0) {
-        rect->X = at.x;
-        rect->Y = at.y;
-        rect->W = extent.W;
-        rect->H = extent.H;
+    if (pDrawDim != 0) {
+        pDrawDim->X = at.x;
+        pDrawDim->Y = at.y;
+        pDrawDim->W = extent.W;
+        pDrawDim->H = extent.H;
     }
     tARGB colour;
-    if (color == 0) {
-        defs[idx].getColour(colour);
+    if (pOverrideColour == 0) {
+        pHUDDef[hudElem].getColour(colour);
     } else {
-        colour = *color;
+        colour = *pOverrideColour;
     }
     tARGB shadow(colour.A, 0.0f, 0.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[idx].layer);
-    font->setColor(colour);
-    font->ShadowColor = shadow;
-    font->text(at.x, at.y, str);
-    font->ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
-    font->setScale(one);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    pFont->setColor(colour);
+    pFont->ShadowColor = shadow;
+    pFont->text(at.x, at.y, pText);
+    pFont->ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    pFont->setScale(one);
 }
 #endif
 
@@ -2650,9 +2650,9 @@ INCLUDE_ASM("fe/ovstatehud", renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD
 // Draws text between two HUD elements (PSP name and signature): blend 0 is element idx1 and 1 element idx2, with
 // the position, the scale and (without a colour) the colour interpolated; the end colour fades out. 127 for alignX
 // or alignY takes the element pivots. The layer is element 26s.
-void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const char* str,
-                               int reflect, const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color,
-                               tRect* rect, int alignX, int alignY)
+void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElemStart, int hudElemEnd, float pct, const char* pText,
+                               int reflect, const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour,
+                               tRect* pDrawDim, int overridePivotX, int overridePivotY)
 {
     t2Vector scale;
     tRect extent;
@@ -2669,31 +2669,31 @@ void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int i
     t2Vector dEsc;
     scale.x = 1.0f;
     scale.y = 1.0f;
-    font->Scale.x = font->BaseScale.x;
-    font->Scale.y = font->BaseScale.y;
-    font->textExtent(font->Scale.x, font->Scale.y, str, &extent, false);
-    const tHUDDef* startDef = &defs[idx1];
+    pFont->Scale.x = pFont->BaseScale.x;
+    pFont->Scale.y = pFont->BaseScale.y;
+    pFont->textExtent(pFont->Scale.x, pFont->Scale.y, pText, &extent, false);
+    const tHUDDef* startDef = &pHUDDef[hudElemStart];
     startDef->getPos(pos1);
     startDef->getScale(esc1);
-    if (scaleMul != 0) {
-        esc1.x *= scaleMul->x;
-        esc1.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        esc1.x *= pScaleMult->x;
+        esc1.y *= pScaleMult->y;
     }
-    const tHUDDef* endDef = &defs[idx2];
+    const tHUDDef* endDef = &pHUDDef[hudElemEnd];
     endDef->getPos(pos2);
     endDef->getScale(esc2);
-    if (scaleMul != 0) {
-        esc2.x *= scaleMul->x;
-        esc2.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        esc2.x *= pScaleMult->x;
+        esc2.y *= pScaleMult->y;
     }
     size1.x = extent.W * esc1.x;
     size1.y = extent.H * esc1.y;
     size2.x = extent.W * esc2.x;
     size2.y = extent.H * esc2.y;
-    int ax1 = (alignX == 127) ? startDef->pivotX : (signed char)alignX;
-    int ay1 = (alignY == 127) ? defs[idx1].pivotY : (signed char)alignY;
-    int ax2 = (alignX == 127) ? defs[idx2].pivotX : (signed char)alignX;
-    int ay2 = (alignY == 127) ? defs[idx2].pivotY : (signed char)alignY;
+    int ax1 = (overridePivotX == 127) ? startDef->pivotX : (signed char)overridePivotX;
+    int ay1 = (overridePivotY == 127) ? pHUDDef[hudElemStart].pivotY : (signed char)overridePivotY;
+    int ax2 = (overridePivotX == 127) ? pHUDDef[hudElemEnd].pivotX : (signed char)overridePivotX;
+    int ay2 = (overridePivotY == 127) ? pHUDDef[hudElemEnd].pivotY : (signed char)overridePivotY;
     calcElemPos(out1, pos1, size1, scale, ax1, ay1, reflect);
     calcElemPos(out2, pos2, size2, scale, ax2, ay2, reflect);
     dEsc.x = esc2.x - esc1.x;
@@ -2703,96 +2703,96 @@ void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int i
         t2Vector dOut;
         dOut.x = out2.x - out1.x;
         dOut.y = out2.y - out1.y;
-        dOutT.x = dOut.x * blend;
-        dOutT.y = dOut.y * blend;
+        dOutT.x = dOut.x * pct;
+        dOutT.y = dOut.y * pct;
         resPos.x = dOutT.x + out1.x;
         resPos.y = dOutT.y + out1.y;
-        resEsc.x = dEsc.x * blend + esc1.x;
-        resEsc.y = dEsc.y * blend + esc1.y;
+        resEsc.x = dEsc.x * pct + esc1.x;
+        resEsc.y = dEsc.y * pct + esc1.y;
     }
-    if (posOff != 0) {
-        resPos.x = resPos.x + posOff->x;
-        resPos.y = resPos.y + posOff->y;
+    if (pPosOffset != 0) {
+        resPos.x = resPos.x + pPosOffset->x;
+        resPos.y = resPos.y + pPosOffset->y;
     }
-    if (rect != 0) {
-        rect->X = resPos.x;
-        rect->Y = resPos.y;
-        rect->W = extent.W * resEsc.x;
-        rect->H = extent.H * resEsc.y;
+    if (pDrawDim != 0) {
+        pDrawDim->X = resPos.x;
+        pDrawDim->Y = resPos.y;
+        pDrawDim->W = extent.W * resEsc.x;
+        pDrawDim->H = extent.H * resEsc.y;
     }
     tARGB col;
-    if (color == 0) {
+    if (pOverrideColour == 0) {
         t4Vector startColour;
         t4Vector endColour;
-        defs[idx1].getColour(startColour);
-        defs[idx2].getColour(endColour);
+        pHUDDef[hudElemStart].getColour(startColour);
+        pHUDDef[hudElemEnd].getColour(endColour);
         endColour.w = 0.0f;
-        t4Vector blended = (endColour - startColour) * blend + startColour;
+        t4Vector blended = (endColour - startColour) * pct + startColour;
         col = tARGB(blended.w, blended.x, blended.y, blended.z);
     } else {
-        col = *color;
-        col.A = col.A * (1.0f - blend);
+        col = *pOverrideColour;
+        col.A = col.A * (1.0f - pct);
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[26].layer);
-    font->Color = col;
-    float baseScaleX = font->BaseScale.x;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[26].layer);
+    pFont->Color = col;
+    float baseScaleX = pFont->BaseScale.x;
     float blendScaleX = resEsc.x;
     float blendScaleY = resEsc.y;
-    float baseScaleY = font->BaseScale.y;
-    font->Scale.y = baseScaleY * blendScaleY;
-    font->Scale.x = baseScaleX * blendScaleX;
-    font->text(resPos.x, resPos.y, str);
-    font->Scale.x = font->BaseScale.x * scale.x;
-    font->Scale.y = font->BaseScale.y * scale.y;
+    float baseScaleY = pFont->BaseScale.y;
+    pFont->Scale.y = baseScaleY * blendScaleY;
+    pFont->Scale.x = baseScaleX * blendScaleX;
+    pFont->text(resPos.x, resPos.y, pText);
+    pFont->Scale.x = pFont->BaseScale.x * scale.x;
+    pFont->Scale.y = pFont->BaseScale.y * scale.y;
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiPCUsiPC8t2VectorT6PC5tARGBP5tRectii);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
-                               const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
-                               int alignX, int alignY)
+void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const unsigned short* pText, int reflect,
+                               const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour, tRect* pDrawDim,
+                               int overridePivotX, int overridePivotY)
 {
     t2Vector one(1.0f, 1.0f);
     t2Vector pos;
     t2Vector scale;
     tRect extent;
     t2Vector at;
-    const tHUDDef* def = &defs[idx];
+    const tHUDDef* def = &pHUDDef[hudElem];
     def->getPos(pos);
     def->getScale(scale);
-    if (scaleMul != 0) {
-        scale.x *= scaleMul->x;
-        scale.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        scale.x *= pScaleMult->x;
+        scale.y *= pScaleMult->y;
     }
-    font->setScale(scale);
-    font->textExtent(str, &extent, false);
-    int ax = (alignX == 127) ? def->pivotX : alignX;
-    int ay = (alignY == 127) ? defs[idx].pivotY : alignY;
+    pFont->setScale(scale);
+    pFont->textExtent(pText, &extent, false);
+    int ax = (overridePivotX == 127) ? def->pivotX : overridePivotX;
+    int ay = (overridePivotY == 127) ? pHUDDef[hudElem].pivotY : overridePivotY;
     calcElemPos(at, pos, t2Vector(extent.W, extent.H), one, ax, ay, reflect);
-    if (posOff != 0) {
-        at.x += posOff->x;
-        at.y += posOff->y;
+    if (pPosOffset != 0) {
+        at.x += pPosOffset->x;
+        at.y += pPosOffset->y;
     }
-    if (rect != 0) {
-        rect->X = at.x;
-        rect->Y = at.y;
-        rect->W = extent.W;
-        rect->H = extent.H;
+    if (pDrawDim != 0) {
+        pDrawDim->X = at.x;
+        pDrawDim->Y = at.y;
+        pDrawDim->W = extent.W;
+        pDrawDim->H = extent.H;
     }
     tARGB colour;
-    if (color == 0) {
-        defs[idx].getColour(colour);
+    if (pOverrideColour == 0) {
+        pHUDDef[hudElem].getColour(colour);
     } else {
-        colour = *color;
+        colour = *pOverrideColour;
     }
     tARGB shadow(colour.A, 0.0f, 0.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[idx].layer);
-    font->setColor(colour);
-    font->ShadowColor = shadow;
-    font->text(at.x, at.y, str);
-    font->ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
-    font->setScale(one);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    pFont->setColor(colour);
+    pFont->ShadowColor = shadow;
+    pFont->text(at.x, at.y, pText);
+    pFont->ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    pFont->setScale(one);
 }
 #endif
 
@@ -2801,9 +2801,9 @@ INCLUDE_ASM("fe/ovstatehud", renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD
 // The 16-bit string form of renderText above (the PSP has the wide overload of the one-element
 // renderText only): the same blend between elements idx1 and idx2, measured and drawn with the wide cFont calls.
 // Nothing in retail calls it.
-void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend,
-                               const unsigned short* str, int reflect, const t2Vector* scaleMul,
-                               const t2Vector* posOff, const tARGB* color, tRect* rect, int alignX, int alignY)
+void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElemStart, int hudElemEnd, float pct,
+                               const unsigned short* pText, int reflect, const t2Vector* pScaleMult,
+                               const t2Vector* pPosOffset, const tARGB* pOverrideColour, tRect* pDrawDim, int overridePivotX, int overridePivotY)
 {
     t2Vector scale;
     tRect extent;
@@ -2820,31 +2820,31 @@ void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int i
     t2Vector dEsc;
     scale.x = 1.0f;
     scale.y = 1.0f;
-    font->Scale.x = font->BaseScale.x;
-    font->Scale.y = font->BaseScale.y;
-    font->textExtent(font->Scale.x, font->Scale.y, str, &extent, false);
-    const tHUDDef* startDef = &defs[idx1];
+    pFont->Scale.x = pFont->BaseScale.x;
+    pFont->Scale.y = pFont->BaseScale.y;
+    pFont->textExtent(pFont->Scale.x, pFont->Scale.y, pText, &extent, false);
+    const tHUDDef* startDef = &pHUDDef[hudElemStart];
     startDef->getPos(pos1);
     startDef->getScale(esc1);
-    if (scaleMul != 0) {
-        esc1.x *= scaleMul->x;
-        esc1.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        esc1.x *= pScaleMult->x;
+        esc1.y *= pScaleMult->y;
     }
-    const tHUDDef* endDef = &defs[idx2];
+    const tHUDDef* endDef = &pHUDDef[hudElemEnd];
     endDef->getPos(pos2);
     endDef->getScale(esc2);
-    if (scaleMul != 0) {
-        esc2.x *= scaleMul->x;
-        esc2.y *= scaleMul->y;
+    if (pScaleMult != 0) {
+        esc2.x *= pScaleMult->x;
+        esc2.y *= pScaleMult->y;
     }
     size1.x = extent.W * esc1.x;
     size1.y = extent.H * esc1.y;
     size2.x = extent.W * esc2.x;
     size2.y = extent.H * esc2.y;
-    int ax1 = (alignX == 127) ? startDef->pivotX : (signed char)alignX;
-    int ay1 = (alignY == 127) ? defs[idx1].pivotY : (signed char)alignY;
-    int ax2 = (alignX == 127) ? defs[idx2].pivotX : (signed char)alignX;
-    int ay2 = (alignY == 127) ? defs[idx2].pivotY : (signed char)alignY;
+    int ax1 = (overridePivotX == 127) ? startDef->pivotX : (signed char)overridePivotX;
+    int ay1 = (overridePivotY == 127) ? pHUDDef[hudElemStart].pivotY : (signed char)overridePivotY;
+    int ax2 = (overridePivotX == 127) ? pHUDDef[hudElemEnd].pivotX : (signed char)overridePivotX;
+    int ay2 = (overridePivotY == 127) ? pHUDDef[hudElemEnd].pivotY : (signed char)overridePivotY;
     calcElemPos(out1, pos1, size1, scale, ax1, ay1, reflect);
     calcElemPos(out2, pos2, size2, scale, ax2, ay2, reflect);
     dEsc.x = esc2.x - esc1.x;
@@ -2854,47 +2854,47 @@ void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int i
         t2Vector dOut;
         dOut.x = out2.x - out1.x;
         dOut.y = out2.y - out1.y;
-        dOutT.x = dOut.x * blend;
-        dOutT.y = dOut.y * blend;
+        dOutT.x = dOut.x * pct;
+        dOutT.y = dOut.y * pct;
         resPos.x = dOutT.x + out1.x;
         resPos.y = dOutT.y + out1.y;
-        resEsc.x = dEsc.x * blend + esc1.x;
-        resEsc.y = dEsc.y * blend + esc1.y;
+        resEsc.x = dEsc.x * pct + esc1.x;
+        resEsc.y = dEsc.y * pct + esc1.y;
     }
-    if (posOff != 0) {
-        resPos.x = resPos.x + posOff->x;
-        resPos.y = resPos.y + posOff->y;
+    if (pPosOffset != 0) {
+        resPos.x = resPos.x + pPosOffset->x;
+        resPos.y = resPos.y + pPosOffset->y;
     }
-    if (rect != 0) {
-        rect->X = resPos.x;
-        rect->Y = resPos.y;
-        rect->W = extent.W * resEsc.x;
-        rect->H = extent.H * resEsc.y;
+    if (pDrawDim != 0) {
+        pDrawDim->X = resPos.x;
+        pDrawDim->Y = resPos.y;
+        pDrawDim->W = extent.W * resEsc.x;
+        pDrawDim->H = extent.H * resEsc.y;
     }
     tARGB col;
-    if (color == 0) {
+    if (pOverrideColour == 0) {
         t4Vector startColour;
         t4Vector endColour;
-        defs[idx1].getColour(startColour);
-        defs[idx2].getColour(endColour);
+        pHUDDef[hudElemStart].getColour(startColour);
+        pHUDDef[hudElemEnd].getColour(endColour);
         endColour.w = 0.0f;
-        t4Vector blended = (endColour - startColour) * blend + startColour;
+        t4Vector blended = (endColour - startColour) * pct + startColour;
         col = tARGB(blended.w, blended.x, blended.y, blended.z);
     } else {
-        col = *color;
-        col.A = col.A * (1.0f - blend);
+        col = *pOverrideColour;
+        col.A = col.A * (1.0f - pct);
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[26].layer);
-    font->Color = col;
-    float baseScaleX = font->BaseScale.x;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[26].layer);
+    pFont->Color = col;
+    float baseScaleX = pFont->BaseScale.x;
     float blendScaleX = resEsc.x;
     float blendScaleY = resEsc.y;
-    float baseScaleY = font->BaseScale.y;
-    font->Scale.y = baseScaleY * blendScaleY;
-    font->Scale.x = baseScaleX * blendScaleX;
-    font->text(resPos.x, resPos.y, str);
-    font->Scale.x = font->BaseScale.x * scale.x;
-    font->Scale.y = font->BaseScale.y * scale.y;
+    float baseScaleY = pFont->BaseScale.y;
+    pFont->Scale.y = baseScaleY * blendScaleY;
+    pFont->Scale.x = baseScaleX * blendScaleX;
+    pFont->text(resPos.x, resPos.y, pText);
+    pFont->Scale.x = pFont->BaseScale.x * scale.x;
+    pFont->Scale.y = pFont->BaseScale.y * scale.y;
 }
 #endif
 
@@ -2915,8 +2915,8 @@ static inline float alignPos(float v, int pivot, float size)
 // element's scale), stacked from the element's place by its pivots; bit 0 of reflect mirrors x about 640 and,
 // without bit 1, flips the x pivot. rect, when given, gets the leftmost x, the top, the widest line and the
 // height. PSP name and signature.
-void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect,
-                                    tRect* rect)
+void cOVStateHUD1P::renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const char* pText, int reflect,
+                                    tRect* pDrawDim)
 {
     t2Vector size;
     t2Vector pos;
@@ -2925,36 +2925,36 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     tARGB colour;
     t2Vector one;
     int count = 0;
-    const tHUDDef* def = &defs[idx];
+    const tHUDDef* def = &pHUDDef[hudElem];
     def->getSize(size, 0);
     def->getPos(pos);
     def->getScale(scale);
     mpFEFont->setScale(scale);
-    const char* rest = str;
+    const char* rest = pText;
     while (rest != 0) {
         rest = mpFEFont->textSmartLimit(mpFEFont->Scale.x, rest, size.x, lines[count], 50);
         count++;
     }
-    defs[idx].getColour(colour);
-    font->setColor(colour);
+    pHUDDef[hudElem].getColour(colour);
+    pFont->setColor(colour);
     float lines_f = count;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[idx].layer);
-    float lineHeight = font->MaxCharHeight * font->BaseScale.y * scale.y;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    float lineHeight = pFont->MaxCharHeight * pFont->BaseScale.y * scale.y;
     float height = lineHeight * lines_f;
-    float y = alignPos(pos.y, defs[idx].pivotY, height);
-    if (rect != 0) {
-        rect->X = 65536.0f;
-        rect->Y = y;
-        rect->W = 0.0f;
-        rect->H = height;
+    float y = alignPos(pos.y, pHUDDef[hudElem].pivotY, height);
+    if (pDrawDim != 0) {
+        pDrawDim->X = 65536.0f;
+        pDrawDim->Y = y;
+        pDrawDim->W = 0.0f;
+        pDrawDim->H = height;
     }
     int i = 0;
     if (count > 0) {
         do {
             char* line = lines[i];
-            float width = font->textExtent(font->Scale.x, font->Scale.y, line, 0, false);
+            float width = pFont->textExtent(pFont->Scale.x, pFont->Scale.y, line, 0, false);
             float x = pos.x;
-            int alignX = defs[idx].pivotX;
+            int alignX = pHUDDef[hudElem].pivotX;
             if (reflect & 1) {
                 x = 640.0f - x;
                 if (!(reflect & 2)) {
@@ -2966,13 +2966,13 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
             } else if (alignX > 0) {
                 x -= width;
             }
-            font->text(x, y, line);
-            if (rect != 0) {
-                if (x < rect->X) {
-                    rect->X = x;
+            pFont->text(x, y, line);
+            if (pDrawDim != 0) {
+                if (x < pDrawDim->X) {
+                    pDrawDim->X = x;
                 }
-                if (rect->W < width) {
-                    rect->W = width;
+                if (pDrawDim->W < width) {
+                    pDrawDim->W = width;
                 }
             }
             y += lineHeight;
@@ -2980,7 +2980,7 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     }
     one.x = 1.0f;
     one.y = 1.0f;
-    font->setScale(one);
+    pFont->setScale(one);
 }
 #endif
 
@@ -2991,8 +2991,8 @@ INCLUDE_ASM("fe/ovstatehud", renderMultiText__13cOVStateHUD1PP5cFontPCQ213cOVSta
 // element's scale), stacked from the element's place by its pivots; bit 0 of reflect mirrors x about 640 and,
 // without bit 1, flips the x pivot. rect, when given, gets the leftmost x, the top, the widest line and the
 // height. PSP name and signature.
-void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
-                                    tRect* rect)
+void cOVStateHUD1P::renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const unsigned short* pText, int reflect,
+                                    tRect* pDrawDim)
 {
     t2Vector size;
     t2Vector pos;
@@ -3001,36 +3001,36 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     tARGB colour;
     t2Vector one;
     int count = 0;
-    defs[29].getSize(size, 0);
-    const tHUDDef* def = &defs[idx];
+    pHUDDef[29].getSize(size, 0);
+    const tHUDDef* def = &pHUDDef[hudElem];
     def->getPos(pos);
     def->getScale(scale);
     mpFEFont->setScale(scale);
-    const unsigned short* rest = str;
+    const unsigned short* rest = pText;
     while (rest != 0) {
         rest = mpFEFont->textSmartLimit(mpFEFont->Scale.x, rest, size.x, lines[count], 50);
         count++;
     }
-    defs[idx].getColour(colour);
-    font->setColor(colour);
+    pHUDDef[hudElem].getColour(colour);
+    pFont->setColor(colour);
     float lines_f = count;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[idx].layer);
-    float lineHeight = font->MaxCharHeight * font->BaseScale.y * scale.y;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    float lineHeight = pFont->MaxCharHeight * pFont->BaseScale.y * scale.y;
     float height = lineHeight * lines_f;
-    float y = alignPos(pos.y, defs[idx].pivotY, height);
-    if (rect != 0) {
-        rect->X = 65536.0f;
-        rect->Y = y;
-        rect->W = 0.0f;
-        rect->H = height;
+    float y = alignPos(pos.y, pHUDDef[hudElem].pivotY, height);
+    if (pDrawDim != 0) {
+        pDrawDim->X = 65536.0f;
+        pDrawDim->Y = y;
+        pDrawDim->W = 0.0f;
+        pDrawDim->H = height;
     }
     int i = 0;
     if (count > 0) {
         do {
             unsigned short* line = lines[i];
-            float width = font->textExtent(font->Scale.x, font->Scale.y, line, 0, false);
+            float width = pFont->textExtent(pFont->Scale.x, pFont->Scale.y, line, 0, false);
             float x = pos.x;
-            int alignX = defs[idx].pivotX;
+            int alignX = pHUDDef[hudElem].pivotX;
             if (reflect & 1) {
                 x = 640.0f - x;
                 if (!(reflect & 2)) {
@@ -3042,13 +3042,13 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
             } else if (alignX > 0) {
                 x -= width;
             }
-            font->text(x, y, line);
-            if (rect != 0) {
-                if (x < rect->X) {
-                    rect->X = x;
+            pFont->text(x, y, line);
+            if (pDrawDim != 0) {
+                if (x < pDrawDim->X) {
+                    pDrawDim->X = x;
                 }
-                if (rect->W < width) {
-                    rect->W = width;
+                if (pDrawDim->W < width) {
+                    pDrawDim->W = width;
                 }
             }
             y += lineHeight;
@@ -3056,7 +3056,7 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     }
     one.x = 1.0f;
     one.y = 1.0f;
-    font->setScale(one);
+    pFont->setScale(one);
 }
 #endif
 

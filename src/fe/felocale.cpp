@@ -54,22 +54,22 @@ extern const char* gLocaleFilenames[];
 extern char kLocaleFileLanguages[];
 
 // Loads a string table if it isn't loaded yet.
-void cFELocale::addFile(char file)
+void cFELocale::addFile(char FileEntry)
 {
-    if (file >= 0 && !mpLocaleFile[file]) {
-        mpLocaleFile[file] = new ("LocaleFile", 0, 0) cLocaleFile;
-        mpLocaleFile[file]->InitLocale(gLocaleFilenames[file], kLocaleFileLanguages[file]);
+    if (FileEntry >= 0 && !mpLocaleFile[FileEntry]) {
+        mpLocaleFile[FileEntry] = new ("LocaleFile", 0, 0) cLocaleFile;
+        mpLocaleFile[FileEntry]->InitLocale(gLocaleFilenames[FileEntry], kLocaleFileLanguages[FileEntry]);
     }
 }
 #endif
 
 INCLUDE_ASM("fe/felocale", deleteFile__9cFELocalec);
 #ifdef SKIP_ASM
-void cFELocale::deleteFile(char file)
+void cFELocale::deleteFile(char FileEntry)
 {
-    if (mpLocaleFile[file]) {
-        delete mpLocaleFile[file];
-        mpLocaleFile[file] = 0;
+    if (mpLocaleFile[FileEntry]) {
+        delete mpLocaleFile[FileEntry];
+        mpLocaleFile[FileEntry] = 0;
     }
 }
 #endif
@@ -83,19 +83,19 @@ void cFELocale::loadAllLanguages(bool load) {}
 INCLUDE_ASM("fe/felocale", setLanguage__9cFELocalec);
 #ifdef SKIP_ASM
 // Swaps the common string table to the new language's. The second flag bit of the display options stops that.
-void cFELocale::setLanguage(char language)
+void cFELocale::setLanguage(char l)
 {
-    if (mLanguage == language) {
+    if (mLanguage == l) {
         return;
     }
-    mLanguage = language;
+    mLanguage = l;
     char flags = mAttrLocale.mFlags;
     if (flags & 1) {
         return;
     }
     deleteAllFiles();
     char file = -1;
-    switch (language) {
+    switch (l) {
     case 0:
         file = 0;
         break;
@@ -265,12 +265,12 @@ INCLUDE_ASM("fe/felocale", getStringByHash__9cFELocaleUi);
 #ifdef SKIP_ASM
 // The string with this hash from the current language's loaded files; failing that (or in a display mode other
 // than 0) a single space.
-unsigned short* cFELocale::getStringByHash(unsigned int hash)
+unsigned short* cFELocale::getStringByHash(unsigned int StringID)
 {
     if (mDisplayMode == 0) {
         for (char i = 0; i < 20; i++) {
             if (mpLocaleFile[i] != 0 && mpLocaleFile[i]->mLanguage == mLanguage) {
-                unsigned short* string = mpLocaleFile[i]->getStringByHash(hash);
+                unsigned short* string = mpLocaleFile[i]->getStringByHash(StringID);
                 if (string != 0) {
                     return string;
                 }

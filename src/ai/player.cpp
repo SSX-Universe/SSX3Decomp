@@ -237,12 +237,12 @@ INCLUDE_ASM("ai/player", getControlCmd__7cPlayerR11tControlCmd);
 #ifdef SKIP_ASM
 // Reads the pad into this frame's command, packed for the rider's control state (buttons 1 bit, sticks 6 bits
 // scaled by 31), and passes it to the replay recorder when there is one.
-void cPlayer::getControlCmd(tControlCmd& cmd)
+void cPlayer::getControlCmd(tControlCmd& _cmd)
 {
-    MEM_fill(&cmd, 0, 8);
+    MEM_fill(&_cmd, 0, 8);
     switch (getControlState()) {
     case CS_Cruise: {
-        tCruiseCmd& cruise = cmd.CruiseCmd;
+        tCruiseCmd& cruise = _cmd.CruiseCmd;
         float k = 31.0f;
         cruise.Reset = Input->getState(kIS_ResetPath);
         cruise.Handplant = Input->getState(kIS_Handplant);
@@ -259,14 +259,14 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Handplant: {
-        tHandplantCmd& handplant = reinterpret_cast<tHandplantCmd&>(cmd);
+        tHandplantCmd& handplant = reinterpret_cast<tHandplantCmd&>(_cmd);
         handplant.Reset = Input->getState(kIS_ResetPath);
         handplant.Handplant = Input->getState(kIS_Handplant);
         handplant.HandplantBalance = static_cast<int>(Input->getValue(kIS_HandplantBalance) * 31.0f);
         break;
     }
     case CS_BoardPress: {
-        tBoardPressCmd& boardPress = reinterpret_cast<tBoardPressCmd&>(cmd);
+        tBoardPressCmd& boardPress = reinterpret_cast<tBoardPressCmd&>(_cmd);
         float k = 31.0f;
         boardPress.Reset = Input->getState(kIS_ResetPath);
         boardPress.BoostPressed = Input->getState(kIS_BoostPressed);
@@ -281,12 +281,12 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Gate: {
-        tGateCmd& gate = reinterpret_cast<tGateCmd&>(cmd);
+        tGateCmd& gate = reinterpret_cast<tGateCmd&>(_cmd);
         gate.Anticipate = static_cast<int>(Input->getValue(kIS_GateAnticipate) * 31.0f);
         break;
     }
     case CS_Railslide: {
-        tRailslideCmd& railslide = reinterpret_cast<tRailslideCmd&>(cmd);
+        tRailslideCmd& railslide = reinterpret_cast<tRailslideCmd&>(_cmd);
         float k = 31.0f;
         railslide.Reset = Input->getState(kIS_ResetPath);
         railslide.JumpPressed = Input->getState(kIS_JumpPressed);
@@ -300,7 +300,7 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_UberGrind: {
-        tUberGrindCmd& uberGrind = reinterpret_cast<tUberGrindCmd&>(cmd);
+        tUberGrindCmd& uberGrind = reinterpret_cast<tUberGrindCmd&>(_cmd);
         uberGrind.Reset = Input->getState(kIS_ResetPath);
         uberGrind.BoostPressed = Input->getState(kIS_BoostPressed);
         uberGrind.BoostHeld = Input->getState(kIS_BoostHeld);
@@ -309,7 +309,7 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Prewind: {
-        tPrewindCmd& prewind = reinterpret_cast<tPrewindCmd&>(cmd);
+        tPrewindCmd& prewind = reinterpret_cast<tPrewindCmd&>(_cmd);
         float k = 31.0f;
         prewind.Reset = Input->getState(kIS_ResetPath);
         prewind.JumpHeld = Input->getState(kIS_JumpHeld);
@@ -321,7 +321,7 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Bump: {
-        tBumpCmd& bump = reinterpret_cast<tBumpCmd&>(cmd);
+        tBumpCmd& bump = reinterpret_cast<tBumpCmd&>(_cmd);
         float k = 31.0f;
         bump.Reset = Input->getState(kIS_ResetPath);
         bump.BoostPressed = Input->getState(kIS_BoostPressed);
@@ -331,7 +331,7 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_NaturalAir: {
-        tNaturalAirCmd& naturalAir = reinterpret_cast<tNaturalAirCmd&>(cmd);
+        tNaturalAirCmd& naturalAir = reinterpret_cast<tNaturalAirCmd&>(_cmd);
         float k = 31.0f;
         naturalAir.Reset = Input->getState(kIS_ResetPath);
         naturalAir.Handplant = Input->getState(kIS_Handplant);
@@ -343,7 +343,7 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Spin: {
-        tSpinCmd& spin = reinterpret_cast<tSpinCmd&>(cmd);
+        tSpinCmd& spin = reinterpret_cast<tSpinCmd&>(_cmd);
         float k = 31.0f;
         spin.Reset = Input->getState(kIS_ResetPath);
         spin.Handplant = Input->getState(kIS_Handplant);
@@ -365,13 +365,13 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     case CS_Wipeout: {
-        tWipeoutCmd& wipeout = reinterpret_cast<tWipeoutCmd&>(cmd);
+        tWipeoutCmd& wipeout = reinterpret_cast<tWipeoutCmd&>(_cmd);
         wipeout.Reset = Input->getState(kIS_ResetPath);
         wipeout.Recover = Input->getState(kIS_WipeoutRecover);
         break;
     }
     case CS_FinishLine: {
-        tFinishLineCmd& finishLine = reinterpret_cast<tFinishLineCmd&>(cmd);
+        tFinishLineCmd& finishLine = reinterpret_cast<tFinishLineCmd&>(_cmd);
         finishLine.CruiseTurn = static_cast<int>(Input->getValue(kIS_CruiseTurn) * 31.0f);
         break;
     }
@@ -379,23 +379,23 @@ void cPlayer::getControlCmd(tControlCmd& cmd)
         break;
     }
     if (ReplayCache) {
-        ReplayCache->updateControlCmd(cmd);
+        ReplayCache->updateControlCmd(_cmd);
     }
 }
 #endif
 
 INCLUDE_ASM("ai/player", writeToReplayFrame__7cPlayerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cPlayer::writeToReplayFrame(cReplayFramePtr* frame)
+void cPlayer::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cRiderHandler::writeToReplayFrame(frame);
+    cRiderHandler::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("ai/player", readFromReplayFrame__7cPlayerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cPlayer::readFromReplayFrame(cReplayFramePtr* frame)
+void cPlayer::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cRiderHandler::readFromReplayFrame(frame);
+    cRiderHandler::readFromReplayFrame(data);
 }
 #endif

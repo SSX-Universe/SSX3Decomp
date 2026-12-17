@@ -165,7 +165,7 @@ INCLUDE_ASM("fe/ovstatepause", onGainTransition__21cOVTemplate_PauseMenub);
 #ifdef SKIP_ASM
 
 // Once per screen, shows only the icons of the menu's options and stacks them 40 units apart.
-bool cOVTemplate_PauseMenu::onGainTransition(bool gained)
+bool cOVTemplate_PauseMenu::onGainTransition(bool bFirstTime)
 {
     if (mMoveIcons) {
         mMoveIcons = false;
@@ -205,25 +205,25 @@ extern const tARGB kTEXTCOLOR_REGULAR_LOCKED;
 extern const tARGB kTEXTCOLOR_REGULAR;
 
 // PSP free functions, inline on the PS2.
-static inline void setWidgetHiliteColor(cUIText* text, bool second)
+static inline void setWidgetHiliteColor(cUIText* pText, bool unlocked)
 {
-    if (second) {
-        text->setColour(kTEXTCOLOR_HIGHLIGHTED);
+    if (unlocked) {
+        pText->setColour(kTEXTCOLOR_HIGHLIGHTED);
     } else {
-        text->setColour(kTEXTCOLOR_HIGHLIGHTED_LOCKED);
+        pText->setColour(kTEXTCOLOR_HIGHLIGHTED_LOCKED);
     }
 }
 
-static inline void setWidgetUnHiliteColor(cUIText* text, bool second)
+static inline void setWidgetUnHiliteColor(cUIText* pText, bool unlocked)
 {
-    if (second) {
-        text->setColour(kTEXTCOLOR_REGULAR);
+    if (unlocked) {
+        pText->setColour(kTEXTCOLOR_REGULAR);
     } else {
-        text->setColour(kTEXTCOLOR_REGULAR_LOCKED);
+        pText->setColour(kTEXTCOLOR_REGULAR_LOCKED);
     }
 }
 
-void cOVTemplate_PauseMenu::onGainFocus(cUIState* previous)
+void cOVTemplate_PauseMenu::onGainFocus(cUIState* pPrevState)
 {
     for (int i = 0; i < 8; i++) {
         char name[32];
@@ -240,7 +240,7 @@ void cOVTemplate_PauseMenu::onGainFocus(cUIState* previous)
             }
         }
     }
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
 }
 #endif
 
@@ -296,9 +296,9 @@ void cOVTemplate_PauseMenu::onDestroyScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__21cOVTemplate_PauseMenuP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cOVTemplate_PauseMenu::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONOPTION:
     case cUIMenu::kONMISC:
         return cUIThing::kDEFAULTFRAMEJUMP;
@@ -322,12 +322,12 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__21cOVTemplate_PauseMenuP8cUIThingU
 // The pause menu's help text names by option (unnamed).
 
 // Runs the chosen option, resumes on back, and updates the colours, icon and help text on highlight changes.
-void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case 5: {
         cUISoundInterface* sound = &gUISoundNull;
         cUISoundInterface* engineSound = getEngine()->mpSound;
@@ -335,7 +335,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             sound = engineSound;
         }
         cUIMenu* menu = static_cast<cUIMenu*>(UnknownC0->getObjectByHashName(GetHashValue32("Menu")));
-        if (!UnknownD8[widget->mMiscData]) {
+        if (!UnknownD8[pWidget->mMiscData]) {
             sound->playSound(4);
             return;
         }
@@ -344,7 +344,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         int frame = UnknownC0->getFrameByLabel(GetHashValue32("trans_out"));
         UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         mScreenExiting = true;
-        switch (widget->mMiscData) {
+        switch (pWidget->mMiscData) {
         case 1:
             if (cGameComm::mGameComm) {
                 cGameComm::mGameComm->sendPauseCmd(false);
@@ -410,15 +410,15 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case 1:
         if (!mScreenExiting) {
-            setWidgetHiliteColor(static_cast<cUIText*>(widget), UnknownD8[widget->mMiscData]);
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), UnknownD8[pWidget->mMiscData]);
             if (!mScreenExiting) {
-                setPDAIconColor(widget->mMiscData, true);
+                setPDAIconColor(pWidget->mMiscData, true);
             }
         }
         {
             cUIText* help = static_cast<cUIText*>(UnknownC0->getObjectByHashName(GetHashValue32("help0")));
             if (help) {
-                help->setUnicodeStringByID(GetHashValue32(gPauseHelpStrings[widget->mMiscData]));
+                help->setUnicodeStringByID(GetHashValue32(gPauseHelpStrings[pWidget->mMiscData]));
             }
         }
         break;
@@ -426,9 +426,9 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (mScreenExiting) {
             return;
         }
-        setWidgetUnHiliteColor(static_cast<cUIText*>(widget), UnknownD8[widget->mMiscData]);
+        setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), UnknownD8[pWidget->mMiscData]);
         if (!mScreenExiting) {
-            setPDAIconColor(widget->mMiscData, false);
+            setPDAIconColor(pWidget->mMiscData, false);
         }
         break;    case 3:
     case 4:
@@ -452,18 +452,18 @@ INCLUDE_ASM("fe/ovstatepause", setPDAIconColor__21cOVTemplate_PauseMenuib);
 // The pause menu icons' names (see docs/unnamed_symbols.md).
 
 // Plays an icon's selected frame, or puts the playing thread back on its resting frame.
-void cOVTemplate_PauseMenu::setPDAIconColor(int icon, bool selected)
+void cOVTemplate_PauseMenu::setPDAIconColor(int type, bool focus)
 {
-    if (selected) {
+    if (focus) {
         char label[64];
-        sprintf(label, "%s_S", gMenuItemIcons[icon]);
+        sprintf(label, "%s_S", gMenuItemIcons[type]);
         unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
         if (frame != 0xFFFF && mpThread == 0) {
             mpThread = UnknownC0->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
     } else {
         char label[64];
-        sprintf(label, "%s_R", gMenuItemIcons[icon]);
+        sprintf(label, "%s_R", gMenuItemIcons[type]);
         unsigned short frame = UnknownC0->getFrameByLabel(GetHashValue32(label));
         if (frame != 0xFFFF) {
             mpThread->setCurrentFrameNumber(frame);
@@ -750,15 +750,15 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__22cOVState_PAUSE_OPTIONSP8cUIThing
 // options and applies it at once: HUD detail, either player's camera, the music, effects and character volumes,
 // DJ speech and arcade sounds. In a network game the voice slider sets the VoIP level (ten per step), which turns
 // VoIP off below 10. The options are then submitted.
-void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
-    switch (event) {
+    cBEOptionInterface* pBEOption = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (Event) {
     case 5:
-        if (widget->getHashName() == GetHashValue32("save")) {
+        if (pWidget->getHashName() == GetHashValue32("save")) {
             cUIEngine* ui = SSXApp->getGame()->getUI();
             cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
                 cOVState_PROFILE(getEngine(), mCurrentCtrl, static_cast<tOVStateEnum>(0x2A));
@@ -771,40 +771,40 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case 9:
         // The option stores are the PSP's cBEOptionInterface setters (setHUDDetail, setRadioBigVolume...), inline here.
-        if (widget->getHashName() == GetHashValue32("0lb")) {
-            cBEOptionInterface::mOption.iHUDDetail = static_cast<cUIListBox*>(widget)->mCurrentEntry;
-        } else if (widget->getHashName() == GetHashValue32("1lb")) {
+        if (pWidget->getHashName() == GetHashValue32("0lb")) {
+            cBEOptionInterface::mOption.iHUDDetail = static_cast<cUIListBox*>(pWidget)->mCurrentEntry;
+        } else if (pWidget->getHashName() == GetHashValue32("1lb")) {
             eCamAlgoType type =
-                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()));
+                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(pWidget)->getCurrentEntryData()));
             SSXApp->getGame()->ViewMan->getView(0)->getChaseController()->switchCamera_UserChange(type);
-        } else if (widget->getHashName() == GetHashValue32("2lb")) {
+        } else if (pWidget->getHashName() == GetHashValue32("2lb")) {
             eCamAlgoType type =
-                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()));
+                static_cast<eCamAlgoType>(reinterpret_cast<int>(static_cast<cUIListBox*>(pWidget)->getCurrentEntryData()));
             SSXApp->getGame()->ViewMan->getView(1)->getChaseController()->switchCamera_UserChange(type);
-        } else if (widget->getHashName() == GetHashValue32("4sl")) {
-            cBEOptionInterface::mOption.iRadioBigVolume = static_cast<unsigned char>(static_cast<cUISlider*>(widget)->getValue());
-            cAudioInterface::bxAudio()->SetMusicVolume(options->getOptions().iRadioBigVolume);
-        } else if (widget->getHashName() == GetHashValue32("5sl")) {
-            unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
+        } else if (pWidget->getHashName() == GetHashValue32("4sl")) {
+            cBEOptionInterface::mOption.iRadioBigVolume = static_cast<unsigned char>(static_cast<cUISlider*>(pWidget)->getValue());
+            cAudioInterface::bxAudio()->SetMusicVolume(pBEOption->getOptions().iRadioBigVolume);
+        } else if (pWidget->getHashName() == GetHashValue32("5sl")) {
+            unsigned char volume = static_cast<cUISlider*>(pWidget)->getValue();
             cBEOptionInterface::mOption.iSFXVolume = volume;
-            cAudioInterface::bxAudio()->SetSFXVolume(options->getOptions().iSFXVolume);
-        } else if (widget->getHashName() == GetHashValue32("6sl")) {
-            unsigned char volume = static_cast<cUISlider*>(widget)->getValue();
+            cAudioInterface::bxAudio()->SetSFXVolume(pBEOption->getOptions().iSFXVolume);
+        } else if (pWidget->getHashName() == GetHashValue32("6sl")) {
+            unsigned char volume = static_cast<cUISlider*>(pWidget)->getValue();
             cBEOptionInterface::mOption.iCharVolume = volume;
-            cAudioInterface::bxAudio()->SetCharacterVolume(options->getOptions().iCharVolume);
-        } else if (widget->getHashName() == GetHashValue32("7lb")) {
-            cBEOptionInterface::mOption.iUseDJSpeech = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
-            cAudioInterface::bxAudio()->SetUseDJSpeech(options->getOptions().iUseDJSpeech);
-        } else if (widget->getHashName() == GetHashValue32("8lb")) {
-            cBEOptionInterface::mOption.iUseArcadeSFX = static_cast<cUIListBox*>(widget)->getCurrentEntryData() != 0;
-            cAudioInterface::bxAudio()->SetArcadeSFX(options->getOptions().iUseArcadeSFX);
+            cAudioInterface::bxAudio()->SetCharacterVolume(pBEOption->getOptions().iCharVolume);
+        } else if (pWidget->getHashName() == GetHashValue32("7lb")) {
+            cBEOptionInterface::mOption.iUseDJSpeech = static_cast<cUIListBox*>(pWidget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->SetUseDJSpeech(pBEOption->getOptions().iUseDJSpeech);
+        } else if (pWidget->getHashName() == GetHashValue32("8lb")) {
+            cBEOptionInterface::mOption.iUseArcadeSFX = static_cast<cUIListBox*>(pWidget)->getCurrentEntryData() != 0;
+            cAudioInterface::bxAudio()->SetArcadeSFX(pBEOption->getOptions().iUseArcadeSFX);
         }
         SSXApp->getBE()->getInterface(kInt_Network);
-        if (cBENetworkInterface::networkOpt.bIsNetworkGame && widget->getHashName() == GetHashValue32("EATalksl")) {
+        if (cBENetworkInterface::networkOpt.bIsNetworkGame && pWidget->getHashName() == GetHashValue32("EATalksl")) {
             int level;
             int unknown;
             voipGetLevel(VoipMan, &level, &unknown);
-            level = static_cast<cUISlider*>(widget)->getValue() * 10;
+            level = static_cast<cUISlider*>(pWidget)->getValue() * 10;
             voipSetLevel(VoipMan, level, unknown);
             if (level < 10) {
                 voipStopSession(VoipMan);
@@ -812,7 +812,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
                 voipStartSession(VoipMan);
             }
         }
-        options->submit();
+        pBEOption->submit();
         break;
     }
 }
@@ -837,11 +837,11 @@ void cOVState_PAUSE_OPTIONS::onUpdate()
 INCLUDE_ASM("fe/ovstatepause", onWidgetMenu__22cOVState_PAUSE_OPTIONSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Events 8 and 9, and event 6 on any item but "save", give 0x100.
-int cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONNEXT:
-        if (static_cast<cUIThing*>(menu->mList.getByIndex(item))->getHashName() == GetHashValue32("save")) {
+        if (static_cast<cUIThing*>(pMenu->mList.getByIndex(index))->getHashName() == GetHashValue32("save")) {
             break;
         }
     case cUIMenu::kONOPTION:
@@ -854,17 +854,17 @@ int cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetListBox__22cOVState_PAUSE_OPTIONSP10cUIListBoxUi);
 #ifdef SKIP_ASM
-int cOVState_PAUSE_OPTIONS::onWidgetListBox(cUIListBox* listBox, unsigned int event)
+int cOVState_PAUSE_OPTIONS::onWidgetListBox(cUIListBox* pListBox, unsigned int Event)
 {
-    return event != 4 ? 0x101 : 0x100;
+    return Event != 4 ? 0x101 : 0x100;
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", onWidgetPair__22cOVState_PAUSE_OPTIONSP7cUIPairUi);
 #ifdef SKIP_ASM
-int cOVState_PAUSE_OPTIONS::onWidgetPair(cUIPair* pair, unsigned int event)
+int cOVState_PAUSE_OPTIONS::onWidgetPair(cUIPair* pPair, unsigned int Event)
 {
-    return event ? 0x101 : 0x100;
+    return Event ? 0x101 : 0x100;
 }
 #endif
 
@@ -1004,12 +1004,12 @@ void cOVState_PAUSE_ONLINE_ERROR::onUpdate()
 INCLUDE_ASM("fe/ovstatepause", enableCancelButton__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM
 // Shows or hides the cancel option; when shown, the menu takes the focus with it selected.
-void cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool enable)
+void cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool bSetEnabled)
 {
     cUIThing* cancel = mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame"));
-    cancel->setVisible(enable);
-    cancel->setStatic(!enable);
-    if (enable) {
+    cancel->setVisible(bSetEnabled);
+    cancel->setStatic(!bSetEnabled);
+    if (bSetEnabled) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu")));
         menu->setFocus(true);
         menu->setSelectedByIndex(1);
@@ -1020,18 +1020,18 @@ void cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool enable)
 INCLUDE_ASM("fe/ovstatepause", onWidgetEvent__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
 #ifdef SKIP_ASM
 // Focus highlights the Cancel or Continue text; event 5 acts on the choice.
-void cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget) {
-        switch (event) {
+    if (pWidget) {
+        switch (Event) {
         case cUIState::kONNEXT:
-            doContinueCancel(widget, event);
+            doContinueCancel(pWidget, Event);
             break;
         case cUIState::kONGAINFOCUS:
-            if (widget->getHashName() == GetHashValue32("Text_CancelGame")) {
+            if (pWidget->getHashName() == GetHashValue32("Text_CancelGame")) {
                 setCancelHighLight(true);
                 setContinueHighLight(false);
-            } else if (widget->getHashName() == GetHashValue32("Text_ContinueGame")) {
+            } else if (pWidget->getHashName() == GetHashValue32("Text_ContinueGame")) {
                 setContinueHighLight(true);
                 setCancelHighLight(false);
             }
@@ -1075,12 +1075,12 @@ void cOVState_PAUSE_ONLINE_ERROR::displayPingReceived()
 INCLUDE_ASM("fe/ovstatepause", doContinueCancel__27cOVState_PAUSE_ONLINE_ERRORP8cUIThingUi);
 #ifdef SKIP_ASM
 // Closes the error popup; choice 4 finishes the remote player and carries on, otherwise the game exits.
-void cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing* widget, unsigned int event)
+void cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing* pWidget, unsigned int Event)
 {
     getEngine()->getStateStack()->pop(1);
     setMode(cUIState::kLOSEFOCUS);
     setPendingDelete(true);
-    switch (widget->getMiscData()) {
+    switch (pWidget->getMiscData()) {
     case 4:
         SSXApp->getGame()->getAI()->finishRemotePlayer();
         cPauseState::pop();
@@ -1096,20 +1096,20 @@ void cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing* widget, unsigned in
 INCLUDE_ASM("fe/ovstatepause", setContinueOptionVisible__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM
 // Shows or hides the "continue racing" option (choice 4); the menu goes back to its first item when shown.
-void cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool visible)
+void cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool bVisible)
 {
     cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("Text_ContinueGame"));
     if (thing) {
         cUIText* text = static_cast<cUIText*>(thing);
         text->setUnicodeStringByID(GetHashValue32("kT_OVRContinueRacing"));
-        text->setStatic(!visible);
-        text->setVisible(visible);
+        text->setStatic(!bVisible);
+        text->setVisible(bVisible);
         text->setMiscData(4);
     }
 
     thing = mpScreen->getObjectByHashName(GetHashValue32("Menu"));
     if (thing) {
-        if (visible) {
+        if (bVisible) {
             static_cast<cUIMenu*>(thing)->setSelectedByIndex(0);
         }
     }
@@ -1119,41 +1119,41 @@ void cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool visible)
 INCLUDE_ASM("fe/ovstatepause", setContinueHighLight__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM
 // White text and its button prompt when highlighted, otherwise black with the prompt hidden.
-void cOVState_PAUSE_ONLINE_ERROR::setContinueHighLight(bool highlight)
+void cOVState_PAUSE_ONLINE_ERROR::setContinueHighLight(bool bHiLite)
 {
     cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Text_ContinueGame"));
     cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("Continueps2X"));
     cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("ContinueButtonBack"));
 
     // The black goes through set() inside the call: only this fetches the virtual before the stores.
-    if (highlight) {
+    if (bHiLite) {
         text->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     } else {
         tARGB colour;
         text->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
     }
-    button->setVisible(highlight);
-    back->setVisible(highlight);
+    button->setVisible(bHiLite);
+    back->setVisible(bHiLite);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatepause", setCancelHighLight__27cOVState_PAUSE_ONLINE_ERRORb);
 #ifdef SKIP_ASM
 // The highlighted "Cancel Game" row: white text with its button prompt and backing, otherwise black.
-void cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool highlight)
+void cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool bHiLite)
 {
     cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("Text_CancelGame"));
     cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("Cancelps2X"));
     cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("CancelButtonBack"));
     // The black goes through set() inside the call, as in setContinueHighLight.
-    if (highlight) {
+    if (bHiLite) {
         text->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     } else {
         tARGB colour;
         text->setColour((colour.set(1.0f, 0.0f, 0.0f, 0.0f), colour));
     }
-    button->setVisible(highlight);
-    back->setVisible(highlight);
+    button->setVisible(bHiLite);
+    back->setVisible(bHiLite);
 }
 #endif
 

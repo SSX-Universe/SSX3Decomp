@@ -24,37 +24,37 @@ struct tUIListBox : public tUIBaseObject {
 class cUIListBox : public cUIThing {
 public:
     cUIListBox() : cUIThing(0, 0) {}
-    cUIListBox(cUIScreen* screen, cUIThing* parent);
+    cUIListBox(cUIScreen* pState, cUIThing* pParent);
     virtual ~cUIListBox() { deleteAllEntries(); }
     virtual char getType() { return 0x12; }
-    virtual void setUIData(tUIBaseObject* data);
-    void setFontIndex(unsigned char font) { mAttrListBox.mFont = font; }
+    virtual void setUIData(tUIBaseObject* pUIBase);
+    void setFontIndex(unsigned char f) { mAttrListBox.mFont = f; }
     bool hasShadow() const { return mAttrListBox.mShadow; }
-    virtual void setShadow(bool shadow) { mAttrListBox.mShadow = shadow != 0; }
+    virtual void setShadow(bool a) { mAttrListBox.mShadow = a != 0; }
     bool getUseStaticColour() const { return mAttrListBox.mStaticColour; }
-    virtual void setUseStaticColour(bool use) { mAttrListBox.mStaticColour = use ? 1 : 0; }
+    virtual void setUseStaticColour(bool a) { mAttrListBox.mStaticColour = a ? 1 : 0; }
     bool isWrapping() const { return isWrap(); }
     void setWrapping(bool wrap) { setWrap(wrap != 0); }
-    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
+    void setShadowColour(tARGB* pSColour) { mShadowColour = *pSColour; }
     void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
-    virtual bool onInput(const cUIInput* input);
+    virtual bool onInput(const cUIInput* pInput);
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     unsigned char getCurrentEntryIndex() const { return mCurrentEntry; } // PSP name
     unsigned char getNumEntries() const { return mNumEntries; }          // PSP name
     cFont* getFont();
-    unsigned char addEntryByAsciiString(const char* ascii, void* data);
+    unsigned char addEntryByAsciiString(const char* pAscii, void* pData);
     void setEntryByAsciiString(unsigned char index, const char* ascii, void* data);
-    unsigned char addEntryByStringID(unsigned int stringID, void* data);
-    void setCurrentEntryByIndex(unsigned char index);
+    unsigned char addEntryByStringID(unsigned int id, void* pData);
+    void setCurrentEntryByIndex(unsigned char Index);
     void* getCurrentEntryData() const;
     const char* getCurrentAsciiText() const;
     void setEntryDataByIndex(unsigned char index, void* data);
     unsigned char addEntryByUnicodeString(const unsigned short* string, void* data);
     void deleteAllEntries();
     void setCallbackListBox(unsigned char numEntries); // PSP name, placed by method order
-    void setUnicodePrivate(unsigned char index, const unsigned short* string);
-    bool getEntryByData(void* data, unsigned char* index);
+    void setUnicodePrivate(unsigned char Index, const unsigned short* pUnicode);
+    bool getEntryByData(void* pData, unsigned char* pIndex);
 
     struct tAttrListBox {
         tAttrListBox()

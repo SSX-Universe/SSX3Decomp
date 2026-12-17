@@ -125,7 +125,7 @@ public:
     void swaploadPathFile(const char* filename); // reloads the paths
     bool isPathFileLoaded();                     // whether a path file is loaded
     void reloadPathFile();                     // restarts the riders on the paths
-    void teleportRiderToEnd(int index);             // PSP name
+    void teleportRiderToEnd(int rider);             // PSP name
     void teleportRiderToEndInPosition(int position); // PSP name
     void prepareToPurgeExpiredRiders(); // hides the computer riders that isRiderStillNeeded picks
     bool isReadyToPurgeExpiredRiders(); // whether those are safe to delete
@@ -144,29 +144,29 @@ public:
     virtual void render();
     virtual void restart(tAIState mode);
     virtual void InitPlayers();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
     void shutdown();
     bool isRaceFinished();
     unsigned int syncCheckSum();
     int getNumPlayers() { return NumberOfPlayersAllocated; }
-    void applyComputerRulesCustom(cComputer* computer);
-    void applyPlayerRulesCustom(cPlayer* player, int playerIndex);
+    void applyComputerRulesCustom(cComputer* pComputer);
+    void applyPlayerRulesCustom(cPlayer* pPlayer, int playerIndex);
     cPlayer* getPlayer(int index) { return Players[index]; }
     int getAITick() { return AITick; }
     void setAITick(int tick) { AITick = tick; }
     void setEventTimerTick(int tick) { EventTimerTick = tick; }
-    void setCountdownTicksLeft(int ticks) { CountdownTicksLeft = ticks; }
+    void setCountdownTicksLeft(int Ticks) { CountdownTicksLeft = Ticks; }
     int getNumComputers() { return NumberOfComputersAllocated; }
     int getNumActors() { return NumberOfActorsAllocated; }
     int getNumMissionRiders() { return NumberOfMissionRidersLoaded; }
     cComputer* getComputer(int index) { return Computers[index]; }
-    cComputer* getActor(int index) { return Actors[index]; } // descriptive
+    cComputer* getActor(int idx) { return Actors[idx]; } // descriptive
     void setComputerRidersActive(bool active) { ComputerRidersActive = active; }
-    void setComputerActorsActive(bool active) { ComputerActorsActive = active; }
+    void setComputerActorsActive(bool value) { ComputerActorsActive = value; }
     bool getComputerActorsActive() { return ComputerActorsActive; } // descriptive
     void setPodiumActor(int index, eBECharacters character) { PodiumActorList[index] = character; } // descriptive
-    eBECharacters getPodiumActor(int index) { return PodiumActorList[index]; } // descriptive
+    eBECharacters getPodiumActor(int Index) { return PodiumActorList[Index]; } // descriptive
     cDangerMan* getDangerMan() const { return DangerMan; }
     cRider* getRider(int index) { return Riders[index]; }
     int getNumRiders() const { return NumberOfRidersAllocated; }
@@ -176,9 +176,9 @@ public:
     void setAIState(tAIState state);
     void forceAIState(tAIState state);
     void commonInit(bool shouldInitHuman);
-    void removeInjectedFile(unsigned int worldSectionID);
+    void removeInjectedFile(unsigned int uiSectionID);
     // Replaces the paths with a section's injected path file, if it is the right one for the race.
-    bool swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fileType, char* data);
+    bool swaploadInjectedPathFile(unsigned int uiSectionID, unsigned int uiUID, char* data);
     void initFreeride();
     void setRaceRankType(tRaceRankType type);
     void initAIRiders();
@@ -192,7 +192,7 @@ public:
     void initComputerRiders();
     void initMissionRiders();
     void reinitMissionRiders();
-    cMissionRider* getMissionRider(int index) { return MissionRiders[index]; }
+    cMissionRider* getMissionRider(int idx) { return MissionRiders[idx]; }
     void purgeMissionRiders();
     void loadRiders();
     void loadAnims();

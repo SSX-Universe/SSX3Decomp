@@ -7,8 +7,8 @@
 
 INCLUDE_ASM("ui/uistate", __8cUIStateP9cUIEngine);
 #ifdef SKIP_ASM
-cUIState::cUIState(cUIEngine* engine)
-    : mHashName(0), mpEngine(engine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(0)
+cUIState::cUIState(cUIEngine* pEngine)
+    : mHashName(0), mpEngine(pEngine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(0)
 {
     mpScreen = 0;
     mUserNum = -1;
@@ -17,8 +17,8 @@ cUIState::cUIState(cUIEngine* engine)
 
 INCLUDE_ASM("ui/uistate", __8cUIStateP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-cUIState::cUIState(cUIEngine* engine, cUIState* parentState)
-    : mHashName(0), mpEngine(engine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(parentState)
+cUIState::cUIState(cUIEngine* pEngine, cUIState* pParentState)
+    : mHashName(0), mpEngine(pEngine), mCurrentCtrl(-1), mCtrlBits(0xF), mpParentState(pParentState)
 {
     mpScreen = 0;
     mUserNum = -1;
@@ -112,9 +112,9 @@ void cUIState::onUpdate()
 
 INCLUDE_ASM("ui/uistate", onMenuGainFocus__8cUIStateP8cUIGroup);
 #ifdef SKIP_ASM
-void cUIState::onMenuGainFocus(cUIGroup* group)
+void cUIState::onMenuGainFocus(cUIGroup* pRootGroup)
 {
-    group->setFocus(true);
+    pRootGroup->setFocus(true);
 }
 #endif
 
@@ -138,9 +138,9 @@ void cUIState::onRender2D()
 
 INCLUDE_ASM("ui/uistate", addScreen__8cUIStateP9cUIScreen);
 #ifdef SKIP_ASM
-void cUIState::addScreen(cUIScreen* screen)
+void cUIState::addScreen(cUIScreen* pScreen)
 {
-    mScreens.addToEnd(screen);
+    mScreens.addToEnd(pScreen);
 }
 #endif
 
@@ -194,12 +194,12 @@ void cUIState::updateScreens()
 
 INCLUDE_ASM("ui/uistate", hideObjSafe__8cUIStatePc);
 #ifdef SKIP_ASM
-void cUIState::hideObjSafe(char* name)
+void cUIState::hideObjSafe(char* objName)
 {
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     if (screen != 0) {
         do {
-            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(name));
+            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(objName));
             if (thing != 0) {
                 thing->setVisible(false);
                 return;
@@ -212,12 +212,12 @@ void cUIState::hideObjSafe(char* name)
 
 INCLUDE_ASM("ui/uistate", showObjSafe__8cUIStatePc);
 #ifdef SKIP_ASM
-void cUIState::showObjSafe(char* name)
+void cUIState::showObjSafe(char* objName)
 {
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     if (screen != 0) {
         do {
-            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(name));
+            cUIThing* thing = screen->getObjectByHashName(GetHashValue32(objName));
             if (thing != 0) {
                 thing->setVisible(true);
                 return;

@@ -53,7 +53,7 @@ public:
     void update(); // 0x00353FC0: steps the strip (PSP name, first method after the dtor)
     // Allocates the nodes and zeroes them.
     void setupNodes();
-    void setupSpring(tSpringData* data, float length);
+    void setupSpring(tSpringData* sdata, float length);
     void writeToReplayFrame(cBxReplayFrame* data); // PSP name; writes the spring into a replay frame
 
     /* 0x24 */ tSpringNode* Nodes;

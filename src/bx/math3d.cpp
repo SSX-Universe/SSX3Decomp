@@ -26,16 +26,16 @@ float det2x2(float a, float b, float c, float d)
 INCLUDE_ASM("bx/math3d", det3x3__Ffffffffff);
 #ifdef SKIP_ASM
 // The 3x3 determinant, row by row, expanded along the first column.
-float det3x3(float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22)
+float det3x3(float a1, float a2, float a3, float b1, float b2, float b3, float c1, float c2, float c3)
 {
-    return m00 * det2x2(m11, m12, m21, m22) - m10 * det2x2(m01, m02, m21, m22) + m20 * det2x2(m01, m02, m11, m12);
+    return a1 * det2x2(b2, b3, c2, c3) - b1 * det2x2(a2, a3, c2, c3) + c1 * det2x2(a2, a3, b2, b3);
 }
 #endif
 
 INCLUDE_ASM("bx/math3d", det4x4__FP5t4mat);
 #ifdef SKIP_ASM
 // The 4x4 determinant, expanded along the first row. The minors are passed to det3x3 column by column.
-float det4x4(t4mat* mat)
+float det4x4(t4mat* m)
 {
     // Declared column by column, loaded row by row.
     float m00, m10, m20, m30;
@@ -43,22 +43,22 @@ float det4x4(t4mat* mat)
     float m02, m12, m22, m32;
     float m03, m13, m23, m33;
 
-    m00 = mat->Rows[0][0];
-    m01 = mat->Rows[0][1];
-    m02 = mat->Rows[0][2];
-    m03 = mat->Rows[0][3];
-    m10 = mat->Rows[1][0];
-    m11 = mat->Rows[1][1];
-    m12 = mat->Rows[1][2];
-    m13 = mat->Rows[1][3];
-    m20 = mat->Rows[2][0];
-    m21 = mat->Rows[2][1];
-    m22 = mat->Rows[2][2];
-    m23 = mat->Rows[2][3];
-    m30 = mat->Rows[3][0];
-    m31 = mat->Rows[3][1];
-    m32 = mat->Rows[3][2];
-    m33 = mat->Rows[3][3];
+    m00 = m->Rows[0][0];
+    m01 = m->Rows[0][1];
+    m02 = m->Rows[0][2];
+    m03 = m->Rows[0][3];
+    m10 = m->Rows[1][0];
+    m11 = m->Rows[1][1];
+    m12 = m->Rows[1][2];
+    m13 = m->Rows[1][3];
+    m20 = m->Rows[2][0];
+    m21 = m->Rows[2][1];
+    m22 = m->Rows[2][2];
+    m23 = m->Rows[2][3];
+    m30 = m->Rows[3][0];
+    m31 = m->Rows[3][1];
+    m32 = m->Rows[3][2];
+    m33 = m->Rows[3][3];
 
     return m00 * det3x3(m11, m21, m31, m12, m22, m32, m13, m23, m33)
         - m01 * det3x3(m10, m20, m30, m12, m22, m32, m13, m23, m33)
@@ -202,9 +202,9 @@ void tquat::rotateto(const t4Vector& from, const t4Vector& to)
 INCLUDE_ASM("bx/math3d", prerotateto__5tquatRC8t4VectorT1);
 #ifdef SKIP_ASM
 // The same turn applied on the left (PSP tquat::prerotateto, prerotate inlined).
-void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
+void tquat::prerotateto(const t4Vector& r, const t4Vector& t)
 {
-    t4Vector axis = from % to;
+    t4Vector axis = r % t;
     float len = ~axis;
     if (len != 0.0f) {
         float limit = 0.99999f;
@@ -213,7 +213,7 @@ void tquat::prerotateto(const t4Vector& from, const t4Vector& to)
             len = limit;
         }
         float angle;
-        if (from * to < 0.0f) {
+        if (r * t < 0.0f) {
             angle = EA::Math::kPi - EA::Math::fASin(len);
         } else {
             angle = EA::Math::fASin(len);
@@ -267,10 +267,10 @@ INCLUDE_ASM("bx/math3d", fSinCos__Q22EA4MathfRfT2);
 #ifdef SKIP_ASM
 // The quarter-turn reduction of fSin, then the sine polynomial once; the cosine is sqrt(1 - sine^2), and the
 // quadrant picks which is which and their signs.
-void EA::Math::fSinCos(float angle, float& sine, float& cosine)
+void EA::Math::fSinCos(float a, float& s_out, float& c_out)
 {
-    float turns = angle * (2.0f / kPi);
-    if (angle < 0.0f) {
+    float turns = a * (2.0f / kPi);
+    if (a < 0.0f) {
         turns -= 0.5f;
     } else {
         turns += 0.5f;
@@ -280,30 +280,30 @@ void EA::Math::fSinCos(float angle, float& sine, float& cosine)
         "mfc1 %1, %0\n\t"
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
-    angle -= turns * (kPi / 2.0f);
-    float x2 = angle * angle;
+    a -= turns * (kPi / 2.0f);
+    float x2 = a * a;
     float s = x2 * 2.7557323e-06f;
     s = (s + -0.00019841273f) * x2;
     s = (s + 1.0f / 120.0f) * x2;
     s = (s + -1.0f / 6.0f) * x2;
-    s = (s + 1.0f) * angle;
+    s = (s + 1.0f) * a;
     float c = fSqrt(1.0f - s * s);
     switch (quadrant & 3) {
     case 0:
-        sine = s;
-        cosine = c;
+        s_out = s;
+        c_out = c;
         break;
     case 1:
-        sine = c;
-        cosine = -s;
+        s_out = c;
+        c_out = -s;
         break;
     case 2:
-        sine = -s;
-        cosine = -c;
+        s_out = -s;
+        c_out = -c;
         break;
     case 3:
-        sine = -c;
-        cosine = s;
+        s_out = -c;
+        c_out = s;
         break;
     }
 }
@@ -313,10 +313,10 @@ INCLUDE_ASM("bx/math3d", fSin__Q22EA4Mathf);
 #ifdef SKIP_ASM
 // Reduces to the nearest quarter turn, then uses a Taylor polynomial: cosine for odd quadrants, sine for
 // even ones.
-float EA::Math::fSin(float x)
+float EA::Math::fSin(float a)
 {
-    float turns = x * (2.0f / kPi);
-    if (x < 0.0f) {
+    float turns = a * (2.0f / kPi);
+    if (a < 0.0f) {
         turns -= 0.5f;
     } else {
         turns += 0.5f;
@@ -328,8 +328,8 @@ float EA::Math::fSin(float x)
         "mfc1 %1, %0\n\t"
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
-    x -= turns * (kPi / 2.0f);
-    float x2 = x * x;
+    a -= turns * (kPi / 2.0f);
+    float x2 = a * a;
     float result;
     if (quadrant & 1) {
         result = x2 * 2.4801591e-05f;
@@ -342,7 +342,7 @@ float EA::Math::fSin(float x)
         result = (result + -0.00019841273f) * x2;
         result = (result + 1.0f / 120.0f) * x2;
         result = (result + -1.0f / 6.0f) * x2;
-        result = result * x + x;
+        result = result * a + a;
     }
     if (quadrant & 2) {
         result = -result;
@@ -355,10 +355,10 @@ INCLUDE_ASM("bx/math3d", fCos__Q22EA4Mathf);
 #ifdef SKIP_ASM
 // The same quarter-turn reduction as fSin, one quadrant on: sine polynomial for odd quadrants, cosine for
 // even ones.
-float EA::Math::fCos(float x)
+float EA::Math::fCos(float a)
 {
-    float turns = x * (2.0f / kPi);
-    if (x < 0.0f) {
+    float turns = a * (2.0f / kPi);
+    if (a < 0.0f) {
         turns -= 0.5f;
     } else {
         turns += 0.5f;
@@ -368,15 +368,15 @@ float EA::Math::fCos(float x)
         "mfc1 %1, %0\n\t"
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
-    x -= turns * (kPi / 2.0f);
-    float x2 = x * x;
+    a -= turns * (kPi / 2.0f);
+    float x2 = a * a;
     float result;
     if (quadrant & 1) {
         result = x2 * 2.7557323e-06f;
         result = (result + -0.00019841273f) * x2;
         result = (result + 1.0f / 120.0f) * x2;
         result = (result + -1.0f / 6.0f) * x2;
-        result = result * x + x;
+        result = result * a + a;
     } else {
         result = x2 * 2.4801591e-05f;
         result = (result + -0.001388889f) * x2;
@@ -395,32 +395,32 @@ INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
 #ifdef SKIP_ASM
 // The arcsine by polynomial (the same coefficients as fATan). Beyond 1/sqrt(2) in magnitude it works from
 // sqrt(1 - x*x) and measures from a quarter turn.
-float EA::Math::fASin(float x)
+float EA::Math::fASin(float a)
 {
-    if (x < -0.70710677f) {
+    if (a < -0.70710677f) {
         float c0 = kASinCoeff[0];
         float c1 = kASinCoeff[1];
         float c2 = kASinCoeff[2];
         float c3 = kASinCoeff[3];
-        float t = 1.0f - x * x;
-        x = fSqrt(t);
-        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+        float t = 1.0f - a * a;
+        a = fSqrt(t);
+        return a * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
-    if (x > 0.70710677f) {
+    if (a > 0.70710677f) {
         float c0 = kASinCoeff[0];
         float c1 = kASinCoeff[1];
         float c2 = kASinCoeff[2];
         float c3 = kASinCoeff[3];
-        float t = 1.0f - x * x;
-        x = fSqrt(t);
-        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+        float t = 1.0f - a * a;
+        a = fSqrt(t);
+        return kPi / 2.0f - a * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
     float c0 = kASinCoeff[0];
     float c1 = kASinCoeff[1];
     float c2 = kASinCoeff[2];
     float c3 = kASinCoeff[3];
-    float t = x * x;
-    return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
+    float t = a * a;
+    return t * (c0 + t * (c1 + t * (c2 + t * c3))) * a + a;
 }
 #endif
 
@@ -430,35 +430,35 @@ INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 // The arctangent as the arcsine of x / sqrt(1 + x*x), by polynomial. Beyond 1 in magnitude it works from the
 // complement, 1 / sqrt(1 + x*x), and measures from a quarter turn.
 // The coefficients are loaded into locals first, as retail does.
-float EA::Math::fATan(float x)
+float EA::Math::fATan(float a)
 {
-    if (x < -1.0f) {
+    if (a < -1.0f) {
         float c0 = kASinCoeff[0];
         float c1 = kASinCoeff[1];
         float c2 = kASinCoeff[2];
         float c3 = kASinCoeff[3];
-        float t = 1.0f / (x * x + 1.0f);
-        x = fSqrt(t);
-        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+        float t = 1.0f / (a * a + 1.0f);
+        a = fSqrt(t);
+        return a * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
-    if (x > 1.0f) {
+    if (a > 1.0f) {
         float c0 = kASinCoeff[0];
         float c1 = kASinCoeff[1];
         float c2 = kASinCoeff[2];
         float c3 = kASinCoeff[3];
-        float t = 1.0f / (x * x + 1.0f);
-        x = fSqrt(t);
-        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+        float t = 1.0f / (a * a + 1.0f);
+        a = fSqrt(t);
+        return kPi / 2.0f - a * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
     float c0 = kASinCoeff[0];
     float c1 = kASinCoeff[1];
     float c2 = kASinCoeff[2];
     float c3 = kASinCoeff[3];
-    float x2 = x * x;
+    float x2 = a * a;
     float t = x2 / (x2 + 1.0f);
     float root = fSqrt(t);
     float result = root * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
-    if (x < 0.0f) {
+    if (a < 0.0f) {
         result = -result;
     }
     return result;

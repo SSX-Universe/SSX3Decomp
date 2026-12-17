@@ -25,16 +25,16 @@ void staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox
 // Caches forward-difference data for the AI's terrain tests. Only what decompiled code uses is declared.
 class cAIFwdDiffCache {
 public:
-    void GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** diff); // PSP name
+    void GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** ppFwdDiff); // PSP name
     // PSP names.
-    void MoveToAgeQueueTail(tAIFwdDiff* diff);
-    void RemoveFromHash(tAIFwdDiff* diff);
-    void AddToHash(tAIFwdDiff* diff);
-    void InitializeCache(tAIFwdDiff* diff);
-    void TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff);
+    void MoveToAgeQueueTail(tAIFwdDiff* node);
+    void RemoveFromHash(tAIFwdDiff* node);
+    void AddToHash(tAIFwdDiff* anode);
+    void InitializeCache(tAIFwdDiff* node);
+    void TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* node);
     cAIFwdDiffCache();
     ~cAIFwdDiffCache();
-    void Init(int size);
+    void Init(int num);
 
     /* 0x0 */ tAIFwdDiff* mCache;
     /* 0x4 */ tAIFwdDiff* mAgeQueue;
@@ -56,7 +56,7 @@ public:
     // Returns the parameter of the terrain hit nearest the test's ideal one and copies that hit to info, or -1 (PSP name).
     float terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info, tIntHint* hint);
     // Finds the ground below a point (PSP name and signature); false when there is none.
-    bool getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal);
+    bool getGroundHeight(const t4Vector& pos, t4Vector& ipos, t4Vector& inorm);
     // The nearest spline hit within radius of point (unnamed form of cOverlapList::splineIntersect over the tree).
     int splineIntersect(const t4Vector& point, tIntersectInfo* info, unsigned int flags, float radius);
 

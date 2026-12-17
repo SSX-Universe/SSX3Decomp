@@ -21,9 +21,9 @@ class cAIFwdDiffCache;
 // Collects the instances in a cell that overlap the box (PSP names and layout). Size 0x10.
 struct OverlapInstancesCallback {
     // Starts the list empty (PSP name and signature).
-    OverlapInstancesCallback(const tBoundBox& box_, tInstanceRecord** instances_, unsigned int& number_,
-                             unsigned int maximum_)
-        : instances(instances_), number(number_), maximum(maximum_), box(box_)
+    OverlapInstancesCallback(const tBoundBox& b, tInstanceRecord** i, unsigned int& n,
+                             unsigned int m)
+        : instances(i), number(n), maximum(m), box(b)
     {
         number = 0;
     }
@@ -38,9 +38,9 @@ struct OverlapInstancesCallback {
 // Collects the patches in a cell whose bounds overlap the box (PSP names and layout). Size 0x10.
 struct OverlapPatchesCallback {
     // Starts the list empty (PSP name and signature).
-    OverlapPatchesCallback(const tBoundBox& box_, tPatchRecord** patches_, unsigned int& number_,
-                           unsigned int maximum_)
-        : patches(patches_), number(number_), maximum(maximum_), box(box_)
+    OverlapPatchesCallback(const tBoundBox& b, tPatchRecord** p, unsigned int& n,
+                           unsigned int m)
+        : patches(p), number(n), maximum(m), box(b)
     {
         number = 0;
     }
@@ -64,9 +64,9 @@ struct OverlapPatchesCallback {
 // Collects every typed space node in a cell (PSP names and layout). Size 0x10.
 struct OverlapTypedCallback {
     // Starts the list empty (PSP name and signature).
-    OverlapTypedCallback(const tBoundBox& box_, cTypedSpaceNode** typed_, unsigned int& number_,
-                         unsigned int maximum_)
-        : typed(typed_), number(number_), maximum(maximum_), box(box_)
+    OverlapTypedCallback(const tBoundBox& b, cTypedSpaceNode** t, unsigned int& n,
+                         unsigned int m)
+        : typed(t), number(n), maximum(m), box(b)
     {
         number = 0;
     }
@@ -87,12 +87,12 @@ struct OverlapTypedCallback {
 // Collects the instances, patches and typed space nodes in a cell (PSP names and layout). Size 0x30.
 struct OverlapEverythingCallback {
     // PSP name and signature.
-    OverlapEverythingCallback(const tBoundBox& box, tInstanceRecord** instances, unsigned int& numinstances,
-                              unsigned int maxinstances, tPatchRecord** patches, unsigned int& numpatches,
-                              unsigned int maxpatches, cTypedSpaceNode** typed, unsigned int& numtyped,
-                              unsigned int maxtyped)
-        : instancecallback(box, instances, numinstances, maxinstances),
-          patchescallback(box, patches, numpatches, maxpatches), typedcallback(box, typed, numtyped, maxtyped)
+    OverlapEverythingCallback(const tBoundBox& b, tInstanceRecord** i, unsigned int& ni,
+                              unsigned int mi, tPatchRecord** p, unsigned int& np,
+                              unsigned int mp, cTypedSpaceNode** t, unsigned int& nt,
+                              unsigned int mt)
+        : instancecallback(b, i, ni, mi),
+          patchescallback(b, p, np, mp), typedcallback(b, t, nt, mt)
     {
     }
     void operator()(const nash::Cell& cell) const
@@ -128,10 +128,10 @@ struct OverlapPatchesAndInstancesCallback {
 
 // The nash query callback for terrain tests: collects patch and instance hits (PSP names and layout). Size 0x18.
 struct TerrainCallback {
-    TerrainCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, tIntHint* hintIn,
-                    cAIFwdDiffCache* cache)
-        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num), hint(hintIn),
-          fwddiffcache(cache)
+    TerrainCallback(cWorldIntersectType& it, tIntersectInfo* ii, int m, int& n, tIntHint* h,
+                    cAIFwdDiffCache* f)
+        : intersecttype(it), intersectinfo(ii), maxintersectinfo(m), numintersectinfo(n), hint(h),
+          fwddiffcache(f)
     {
     }
     // Tests every patch, then every instance, in the cell (PSP name). Each record starts with its nash::Node.
@@ -177,9 +177,9 @@ struct SplineCallback {
 
 // The nash query callback for static object tests: collects instance hits (PSP names and layout). Size 0x14.
 struct StaticObjectCallback {
-    StaticObjectCallback(cWorldIntersectType& test, tIntersectInfo* info, int max, int& num, bool ridable)
-        : intersecttype(test), intersectinfo(info), maxintersectinfo(max), numintersectinfo(num),
-          includeridable(ridable)
+    StaticObjectCallback(cWorldIntersectType& it, tIntersectInfo* ii, int m, int& n, bool r)
+        : intersecttype(it), intersectinfo(ii), maxintersectinfo(m), numintersectinfo(n),
+          includeridable(r)
     {
     }
     // Tests every instance in the cell (PSP name). Each record starts with its nash::Node.
@@ -200,7 +200,7 @@ struct StaticObjectCallback {
 
 // The nash test for cells near the vertical line through a point (PSP name and layout). Size 0x4.
 struct VerticalLineProximityTest {
-    VerticalLineProximityTest(const t4Vector& pos) : position(pos)
+    VerticalLineProximityTest(const t4Vector& p) : position(p)
     {
     }
 

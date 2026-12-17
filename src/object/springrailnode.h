@@ -32,15 +32,15 @@ public:
 // A sprung rail. Only what decompiled code uses is declared. Vtable 0x0048FD90.
 class cSpringRailNode : public cFlexRailNode, public cSpringRailNodeState {
 public:
-    cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRailData* data);
-    cSpringRailNode(const int id, cBxReplayFrame* data);
+    cSpringRailNode(tInstanceRecord* pInst, const tMakeSpringRailData* data);
+    cSpringRailNode(const int bucket, cBxReplayFrame* data);
     virtual ~cSpringRailNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
     virtual void updateNodes();
     virtual void updateMats();
-    virtual int getMesh(int index);
+    virtual int getMesh(int seg);
     virtual void updateBoundBox();
     void getPosition(tSpringRailNode& node) const;
 
@@ -48,9 +48,9 @@ public:
 };
 
 // Inline bodies (their out-of-line copies are in inline/springrailnode_3615C0).
-inline int cSpringRailNode::getMesh(int index)
+inline int cSpringRailNode::getMesh(int seg)
 {
-    return Nodes[index].Mesh;
+    return Nodes[seg].Mesh;
 }
 
 #endif /* OBJECT_SPRINGRAILNODE_H */

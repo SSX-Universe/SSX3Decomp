@@ -24,9 +24,9 @@ struct FILELISTREQUEST {
 };
 
 int sync_priority = 100;
-int loadfileatom(int priority, void* data);
-int loadfileatatom(int priority, void* data);
-int loadfilesizeatom(int priority, void* data);
+int loadfileatom(int priority, void* userdata);
+int loadfileatatom(int priority, void* userdata);
+int loadfilesizeatom(int priority, void* userdata);
 // The hook the loads allocate their buffers with: alloc(name, size, flags).
 
 INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_exists);
@@ -83,13 +83,13 @@ int FILE_sizez(const char* name)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatom__FiPv);
 #ifdef SKIP_ASM
 // Loads a whole file into a buffer from the allocation hook; runs on the file system's thread.
-int loadfileatom(int priority, void* data)
+int loadfileatom(int priority, void* userdata)
 {
     int handle;
     int size;
     char* buffer;
     int pri;
-    FILEREQUEST* req = (FILEREQUEST*)data;
+    FILEREQUEST* req = (FILEREQUEST*)userdata;
 
     if (!FILESYS_opensync(req->name, 1, priority, &handle)) {
         return 0;
@@ -134,9 +134,9 @@ void* FILE_loadz(const char* name, int memFlags)
 INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfilesizeatom__FiPv);
 #ifdef SKIP_ASM
 // loadfileatom, also storing the file's size in the request's parm.
-int loadfilesizeatom(int priority, void* data)
+int loadfilesizeatom(int priority, void* userdata)
 {
-    FILEREQUEST* req = (FILEREQUEST*)data;
+    FILEREQUEST* req = (FILEREQUEST*)userdata;
     int handle;
     int size;
     char* buffer;
@@ -197,9 +197,9 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", loadfileatatom__FiPv);
 #ifdef SKIP_ASM
 // Reads a file into the request's location, at most parm bytes (no limit when parm isn't positive); returns the
 // number of bytes read.
-int loadfileatatom(int priority, void* data)
+int loadfileatatom(int priority, void* userdata)
 {
-    FILEREQUEST* req = (FILEREQUEST*)data;
+    FILEREQUEST* req = (FILEREQUEST*)userdata;
     int handle;
     int size = req->parm;
 

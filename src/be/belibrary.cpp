@@ -432,16 +432,16 @@ cBELibrary::~cBELibrary()
 INCLUDE_ASM("be/belibrary", newProfile__10cBELibraryc);
 #ifdef SKIP_ASM
 // Clears the player, gives it the localised default name and resets its careers and the interface copies.
-void cBELibrary::newProfile(char profile)
+void cBELibrary::newProfile(char index)
 {
-    cBEPlayerDB* player = &playerDB[profile];
+    cBEPlayerDB* player = &playerDB[index];
     memset(player, 0, sizeof(cBEPlayerDB));
     player->iUseDualShock = 1;
     player->cCharacterID = 4;
     char format[64];
     strcpy(format, SSXApp->FELocale->getString("kT_MEMPlayerName"));
-    sprintf(player->strUserName, format, profile + 1);
-    profileLib[profile].charProfile[0].initAll(1);
+    sprintf(player->strUserName, format, index + 1);
+    profileLib[index].charProfile[0].initAll(1);
     cBENewPlayerInterface::getThis()->discard();
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();

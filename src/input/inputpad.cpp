@@ -6,13 +6,13 @@ INCLUDE_ASM("input/inputpad", update__9cInputPadiPCf);
 #ifdef SKIP_ASM
 // Takes a new set of axis values. A button only changes state after three updates, and repeats after 24
 // updates held, then every 12.
-void cInputPad::update(int numButtons, const float* values)
+void cInputPad::update(int numbuttons, const float* values)
 {
-    if (NumButtons < numButtons) {
-        MEM_fill(&Buttons[NumButtons], 0, (numButtons - NumButtons) * sizeof(tButton));
+    if (NumButtons < numbuttons) {
+        MEM_fill(&Buttons[NumButtons], 0, (numbuttons - NumButtons) * sizeof(tButton));
     }
-    NumButtons = numButtons;
-    for (int i = 0; i < numButtons; i++) {
+    NumButtons = numbuttons;
+    for (int i = 0; i < numbuttons; i++) {
         Buttons[i].Value = values[i];
         if (Buttons[i].DebounceCount < 3) {
             Buttons[i].IsPressed = false;

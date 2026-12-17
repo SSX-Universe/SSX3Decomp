@@ -77,16 +77,16 @@ INCLUDE_ASM("be/beintscore", processEventRiderStats__17cBEScoreInterfaceiPC11tRi
 #ifdef SKIP_ASM
 // Records a rider's result in an event: keeps a copy of the stats, enters a high score into the event's
 // table and updates the bests. In a race or time trial the score is a time in ticks (lower is better).
-void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* riderStat, unsigned int uiScore)
+void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* pRiderStats, unsigned int uiPoints)
 {
     int profile = cBELibrary::getProfileIndex(iRider);
     if (profile < 2) {
-        LastEventStats[profile].ridingStats = *riderStat;
+        LastEventStats[profile].ridingStats = *pRiderStats;
         LastEventStats[profile].rank = -1;
         int gameEvent;
         cBECharProfileDB* career;
         bool bTimed = false;
-        processRiderStats(iRider, riderStat);
+        processRiderStats(iRider, pRiderStats);
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         int character = cBELibrary::getCharacterID(iRider);
@@ -100,20 +100,20 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
         }
         if (cBELibrary::raceDB.cGameMode == kGAMEMODE_RACE || cBELibrary::raceDB.cGameMode == kGAMEMODE_TIMECHALLENGE) {
             bTimed = true;
-            uiScore = static_cast<int>(uiScore * (1.0f / 60.0f));
+            uiPoints = static_cast<int>(uiPoints * (1.0f / 60.0f));
         }
         if (isEligibleForHighScore(profile)) {
             tBEHighScore* table = cBELibrary::getHighScoreTable(location, gameEvent);
             if (table) {
                 for (int i = 0; i < 5; i++) {
-                    if (bTimed ? table[i].uiHighScore < uiScore : uiScore < table[i].uiHighScore) {
+                    if (bTimed ? table[i].uiHighScore < uiPoints : uiPoints < table[i].uiHighScore) {
                         continue;
                     }
                     for (int j = 4; j > i; j--) {
                         table[j] = table[j - 1];
                     }
                     table[i].cCharacter = character;
-                    table[i].uiHighScore = uiScore;
+                    table[i].uiHighScore = uiPoints;
                     strcpy(table[i].strUserName,
                            static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
                                ->getPlayerName(iRider));
@@ -132,13 +132,13 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
             }
         }
         if (bTimed) {
-            processRiderBest(iRider, riderStat, -1, uiScore);
+            processRiderBest(iRider, pRiderStats, -1, uiPoints);
         } else {
-            processRiderBest(iRider, riderStat, uiScore, -1);
+            processRiderBest(iRider, pRiderStats, uiPoints, -1);
         }
         if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
             bNewHighScore[profile] = career->updateScoreStats(static_cast<eBELocationID>(location),
-                                                           static_cast<eBEGameEvent>(gameEvent), uiScore);
+                                                           static_cast<eBEGameEvent>(gameEvent), uiPoints);
         }
     }
 }
@@ -147,11 +147,11 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
 INCLUDE_ASM("be/beintscore", processRiderRanking__17cBEScoreInterfaceiiUi);
 #ifdef SKIP_ASM
 // A rider's finishing rank: posts the career messages and awards the event's medal.
-void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int uiScore)
+void cBEScoreInterface::processRiderRanking(int iRider, int iRanking, unsigned int uiPoints)
 {
     int profile = cBELibrary::getProfileIndex(iRider);
     if (profile < 2) {
-        LastEventStats[profile].rank = iRank;
+        LastEventStats[profile].rank = iRanking;
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         int character = cBELibrary::getCharacterID(iRider);
@@ -160,12 +160,12 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
         if (location == kLOCATION_DEBUG) {
             location = 0;
         }
-        int medal = convertRankToMedal(iRank);
+        int medal = convertRankToMedal(iRanking);
         if (gameEvent == kGAMEEVENT_RIVALTIME || gameEvent == kGAMEEVENT_RIVALPOINTS) {
-            medal = iRank == 0 ? 1 : -1;
+            medal = iRanking == 0 ? 1 : -1;
         }
         if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
-            postRankMessage(gameEvent, location, iRank);
+            postRankMessage(gameEvent, location, iRanking);
         }
         if (medal != kMEDAL_NONE) {
             if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
@@ -182,10 +182,10 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
                 if (platinum != -1) {
                     // Timed events have their goal in seconds and the score in ticks.
                     if (gameEvent == kGAMEEVENT_RACE || gameEvent == kGAMEEVENT_RIVALTIME) {
-                        if (platinum * 60 >= static_cast<int>(uiScore)) {
+                        if (platinum * 60 >= static_cast<int>(uiPoints)) {
                             medal = kMEDAL_PLATINUM;
                         }
-                    } else if (static_cast<int>(uiScore) >= platinum) {
+                    } else if (static_cast<int>(uiPoints) >= platinum) {
                         medal = kMEDAL_PLATINUM;
                     }
                 }
@@ -268,10 +268,10 @@ tRiderBest* cBEScoreInterface::getPlayerBestStats(int profile, int character)
 INCLUDE_ASM("be/beintscore", getCurrentHighlightLevel__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
 // The level reached in one career highlight (0-7) by the character of rider 0.
-int cBEScoreInterface::getCurrentHighlightLevel(int highlight)
+int cBEScoreInterface::getCurrentHighlightLevel(int Highlight)
 {
     int characterID = cBELibrary::getCharacterID(0);
-    return cBELibrary::profileLib[0].charProfile[characterID].mCareerHighlights[highlight];
+    return cBELibrary::profileLib[0].charProfile[characterID].mCareerHighlights[Highlight];
 }
 #endif
 
@@ -293,9 +293,9 @@ int cBEScoreInterface::isBetterMedal(int first, int second)
 INCLUDE_ASM("be/beintscore", convertRankToMedal__17cBEScoreInterfacei);
 #ifdef SKIP_ASM
 // The medal for a finishing rank (0 is first place). The PS2 values are one above the PSP build's.
-int cBEScoreInterface::convertRankToMedal(int rank)
+int cBEScoreInterface::convertRankToMedal(int Rank)
 {
-    switch (rank) {
+    switch (Rank) {
     case 0:
         return 1;
     case 1:
@@ -498,14 +498,14 @@ int cBEScoreInterface::getNumberOfWinsOnTrack(int player, eBELocationID location
 
 INCLUDE_ASM("be/beintscore", getBestMedalOnTrack__17cBEScoreInterfacei13eBELocationID12eBEGameEvent);
 #ifdef SKIP_ASM
-int cBEScoreInterface::getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent)
+int cBEScoreInterface::getBestMedalOnTrack(int iRider, eBELocationID iLocation, eBEGameEvent iEvent)
 {
     if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
-        int profileIndex = cBELibrary::getProfileIndex(player);
+        int profileIndex = cBELibrary::getProfileIndex(iRider);
         if (static_cast<unsigned int>(profileIndex) < 3) {
             cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(
-                &cBELibrary::getCareer(profileIndex, cBELibrary::getCharacterID(player)));
-            tBETrackScore* stats = profile->getScoreStats(location, gameEvent);
+                &cBELibrary::getCareer(profileIndex, cBELibrary::getCharacterID(iRider)));
+            tBETrackScore* stats = profile->getScoreStats(iLocation, iEvent);
             if (stats) {
                 return stats->BestMedal;
             }

@@ -42,9 +42,9 @@ public:
     cRailLink() {}
     virtual ~cRailLink() { unlink(); }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    void add(cRailLink* link);
+    void add(cRailLink* effect);
     void unlink();
-    void append(cRailLink* link);
+    void append(cRailLink* rail);
 
     /* 0x0 */ cRailLink* Next;
     /* 0x4 */ cRailLink* Prev;
@@ -64,12 +64,12 @@ struct tIntersectInfo;
 // A rail attached to a moving object. Only the members used by decompiled code are declared.
 class cRailModifier : public cRailLink, public cRailModifierState {
 public:
-    cRailModifier(const tAddRailData& data, tInstanceRecord* instance);
+    cRailModifier(const tAddRailData& rdata, tInstanceRecord* inst);
     cRailModifier(cBxReplayFrame* data);
     virtual ~cRailModifier();
     // PSP name and signature (the same arguments as cFlexRailNode::splineIntersect).
-    void splineIntersect(const t4Vector& minPos, const t4Vector& maxPos, const t4Vector& point, unsigned int flags,
-                         bool& hit, float& dist, tIntersectInfo* info);
+    void splineIntersect(const t4Vector& minBpos, const t4Vector& maxBpos, const t4Vector& bpos, unsigned int splineFilterMask,
+                         bool& hit, float& dist, tIntersectInfo* intInfo);
     virtual void update(); // slot 3: new in this class (cRailLink has only the destructor and writeToReplayFrame)
     void updateBoundBox();
     void buildXform();

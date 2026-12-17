@@ -15,11 +15,11 @@
 
 INCLUDE_ASM("wscript/wscriptmission", __15cWScriptMissionP11cWScriptManUiPC19tWScriptMissionDatai);
 #ifdef SKIP_ASM
-cWScriptMission::cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int sortKey)
-    : cWScriptProcess(manager, processId, data)
+cWScriptMission::cWScriptMission(cWScriptMan* manager, unsigned int sectionId, const tWScriptMissionData* data, int key)
+    : cWScriptProcess(manager, sectionId, data)
 {
     Scope = data->MissionScope;
-    SortKey = sortKey;
+    SortKey = key;
     for (int i = 0; i < 4; i++) {
         MissionScriptCode[i] = Manager->getScriptCode(data->MissionScriptId[i]);
     }
@@ -107,9 +107,9 @@ INCLUDE_ASM("wscript/wscriptmission", missionFail__15cWScriptMission);
 // Makes the mission available again and runs its fail script (or the world update), then ends it.
 void cWScriptMission::missionFail()
 {
-    cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    if (!missions->isMissionAvailable(ProcessId)) {
-        missions->setIsAvailable(ProcessId, true);
+    cBEMissionInterface* missionInt = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    if (!missionInt->isMissionAvailable(ProcessId)) {
+        missionInt->setIsAvailable(ProcessId, true);
     }
     if (MissionScriptCode[2] != 0) {
         Manager->runScriptCode(this, MissionScriptCode[2]);

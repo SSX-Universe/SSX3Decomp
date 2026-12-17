@@ -42,9 +42,9 @@ public:
     // PSP DWARF inlines (On Tour's cBankInstance::GetStatus / Handle).
     int GetStatus() { return mBankStatus; }
     int Handle() { return mBankHandle; }
-    void SyncLoad(char* pFilename, int memflags);
+    void SyncLoad(char* Filename, int mainMemFlag);
     int OnAsyncMainMemSize();
-    void OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int size);
+    void OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int dataSize);
 
     /* 0x00 */ int mBankStatus; // eBankStatus
     /* 0x04 */ int mBankHandle;
@@ -62,7 +62,7 @@ public:
 // declared.
 class cBankManager : public cAsyncSys, public cBankMonitor, virtual public cSoundSys {
 public:
-    cBankManager(int maxBanks, eSOUNDDEF_MODE mode);
+    cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cBankManager();
     void BANK_ShareBank(int Bank, int otherBank);
     void BANK_UnshareBank(int Bank);
@@ -70,17 +70,17 @@ public:
     void ASYNCSYS_OnBeginAsyncLoad(int userHandle);
     void* ASYNCSYS_OnAsyncMainMemAlloc(int userHandle, int size, int memflags);
     int ASYNCSYS_OnAsyncMainMemSize(int userHandle);
-    void ASYNCSYS_OnEndAsyncLoad(int userHandle, int handle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
-                                 int size);
+    void ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
+                                 int dataSize);
     void BANK_AllocMem(int Bank, int mainMemSize, int soundMemSize, int memflags);
     void BANK_UnAttach(int Bank);
     void BANK_UnLoad(int Bank);
-    void BANK_SyncLoad(int Bank, char* pFilename, int memflags);
+    void BANK_SyncLoad(int Bank, char* Filename, int mainMemFlag);
     void BANK_DeallocMem(int Bank);
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
     // PSP names; inline in July 17 too.
     eBankStatus BANK_Status(int Bank) { return (eBankStatus)mBank[Bank].mBankStatus; }
-    int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; }
+    int BANK_Used(int BankID) { return mBank[BankID].GetStatus() == USED; }
     int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; }
     // Whether a sound from the loaded bank is still playing.
     int BANK_InUse(int Bank)
@@ -94,10 +94,10 @@ public:
         return inUse;
     }
     // The bank's handle, or -1 while it isn't loaded.
-    int BANK_Handle(int Bank)
+    int BANK_Handle(int BankID)
     {
-        if (BANK_Used(Bank)) {
-            return mBank[Bank].Handle();
+        if (BANK_Used(BankID)) {
+            return mBank[BankID].Handle();
         }
         return -1;
     }

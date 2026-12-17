@@ -150,19 +150,19 @@ INCLUDE_ASM("fe/ovstatenewrecord", onWidgetCreate__17cOVState_TOPTIMESP8cUIThing
 #ifdef SKIP_ASM
 // The continue button reads "Continue" or "Return" by the overlay manager's misc data; the save-records
 // button gets misc data 1.
-void cOVState_TOPTIMES::onWidgetCreate(cUIThing* thing)
+void cOVState_TOPTIMES::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int name = thing->getHashName();
+    unsigned int name = pWidget->getHashName();
     if (name == GetHashValue32("continue")) {
-        cUIText* text = static_cast<cUIText*>(thing);
+        cUIText* text = static_cast<cUIText*>(pWidget);
         if (cOVStateManager::mMiscData == 0) {
             text->setUnicodeStringByID(GetHashValue32("kT_CMNContinue"));
         } else {
             text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNReturn"));
         }
-        thing->setMiscData(0);
+        pWidget->setMiscData(0);
     } else if (name == GetHashValue32("saverecords")) {
-        thing->setMiscData(1);
+        pWidget->setMiscData(1);
     }
 }
 #endif
@@ -170,9 +170,9 @@ void cOVState_TOPTIMES::onWidgetCreate(cUIThing* thing)
 INCLUDE_ASM("fe/ovstatenewrecord", onGainFocus__17cOVState_TOPTIMESP8cUIState);
 #ifdef SKIP_ASM
 // Pulses the rows of the new high scores (the second player's too in a multiplayer game).
-void cOVState_TOPTIMES::onGainFocus(cUIState* previous)
+void cOVState_TOPTIMES::onGainFocus(cUIState* pPrevState)
 {
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -208,9 +208,9 @@ void cOVState_TOPTIMES::onGainFocus(cUIState* previous)
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetMenu__17cOVState_TOPTIMESP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVState_TOPTIMES::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVState_TOPTIMES::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (event == cUIMenu::kONNEXT) {
+    if (Event == cUIMenu::kONNEXT) {
         return defaultWidgetMenuResult();
     }
     return cUIThing::kDONOTHING;
@@ -219,10 +219,10 @@ int cOVState_TOPTIMES::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 
 INCLUDE_ASM("fe/ovstatenewrecord", onWidgetEvent__17cOVState_TOPTIMESP8cUIThingUi);
 #ifdef SKIP_ASM
-void cOVState_TOPTIMES::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_TOPTIMES::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (thing && event == cUIState::kONNEXT) {
-        handleNext(thing);
+    if (pWidget && Event == cUIState::kONNEXT) {
+        handleNext(pWidget);
     }
 }
 #endif
@@ -230,10 +230,10 @@ void cOVState_TOPTIMES::onWidgetEvent(cUIThing* thing, unsigned int event)
 INCLUDE_ASM("fe/ovstatenewrecord", handleNext__17cOVState_TOPTIMESP8cUIThing);
 #ifdef SKIP_ASM
 // Acts on the chosen button's misc data, once.
-void cOVState_TOPTIMES::handleNext(cUIThing* thing)
+void cOVState_TOPTIMES::handleNext(cUIThing* pWidget)
 {
     if (!mIsNextScreenPending) {
-        switch (thing->getMiscData()) {
+        switch (pWidget->getMiscData()) {
         case 0:
             mIsNextScreenPending = true;
             cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);

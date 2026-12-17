@@ -18,10 +18,10 @@ public:
     virtual bool isConnected() const;
     virtual float getLatency() const;
     virtual int getChannelType() const;
-    virtual int readPacket(void* data, int size);
+    virtual int readPacket(void* data, int maxsize);
     virtual int writePacket(const void* data, int size);
-    void listen(char* host, unsigned short port);
-    void connect(char* host, unsigned short port);
+    void listen(char* addr, unsigned short port);
+    void connect(char* addr, unsigned short port);
     virtual void update();
     void updateConnecting(); // PSP names
     void updateConnected();

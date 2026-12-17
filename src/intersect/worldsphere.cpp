@@ -11,44 +11,44 @@ bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vec
 
 INCLUDE_ASM("intersect/worldsphere", __12cWorldSphereRC8t4Vectorfb);
 #ifdef SKIP_ASM
-cWorldSphere::cWorldSphere(const t4Vector& center, float radius, bool isLow)
+cWorldSphere::cWorldSphere(const t4Vector& acen, float arad, bool isLow)
 {
     if (isLow) {
         mPrecision = kIntPrecision_Low;
     } else {
         mPrecision = kIntPrecision_Med;
     }
-    cen = origCen = center;
-    origRad = rad = radius;
+    cen = origCen = acen;
+    origRad = rad = arad;
     t4Vector corner;
-    corner.x = center.x + radius;
-    corner.y = center.y + radius;
-    corner.z = center.z + radius;
+    corner.x = acen.x + arad;
+    corner.y = acen.y + arad;
+    corner.z = acen.z + arad;
     corner.w = 1.0f;
     boxMax = corner;
-    corner.x = center.x - radius;
-    corner.y = center.y - radius;
-    corner.z = center.z - radius;
+    corner.x = acen.x - arad;
+    corner.y = acen.y - arad;
+    corner.z = acen.z - arad;
     corner.w = 1.0f;
     boxMin = corner;
-    boxCenter = center;
+    boxCenter = acen;
 }
 #endif
 
 INCLUDE_ASM("intersect/worldsphere", IsInBoxTransformed__C12cWorldSphereRC8t3VectorT1);
 #ifdef SKIP_ASM
-bool cWorldSphere::IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) const
+bool cWorldSphere::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
 {
     t4Vector extent(rad, rad, rad, 0.0f);
     t4Vector max = cen + extent;
     t4Vector min = cen - extent;
-    if ((lo.x > max.x && min.x < lo.x) || (hi.x < max.x && hi.x < min.x)) {
+    if ((bMin.x > max.x && min.x < bMin.x) || (bMax.x < max.x && bMax.x < min.x)) {
         return false;
     }
-    if ((lo.y > max.y && min.y < lo.y) || (hi.y < max.y && hi.y < min.y)) {
+    if ((bMin.y > max.y && min.y < bMin.y) || (bMax.y < max.y && bMax.y < min.y)) {
         return false;
     }
-    if ((lo.z > max.z && min.z < lo.z) || (hi.z < max.z && hi.z < min.z)) {
+    if ((bMin.z > max.z && min.z < bMin.z) || (bMax.z < max.z && bMax.z < min.z)) {
         return false;
     }
     return true;
@@ -57,9 +57,9 @@ bool cWorldSphere::IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) co
 
 INCLUDE_ASM("intersect/worldsphere", Transform__12cWorldSphereRC8t4Matrixf);
 #ifdef SKIP_ASM
-void cWorldSphere::Transform(const t4Matrix& matrix, float scale)
+void cWorldSphere::Transform(const t4Matrix& mat, float scale)
 {
-    cen = matrix * origCen;
+    cen = mat * origCen;
     rad = scale * origRad;
     isTransformed = true;
 }
@@ -77,12 +77,12 @@ void cWorldSphere::UnTransform()
 
 INCLUDE_ASM("intersect/worldsphere", IsSphTreeInt__C12cWorldSphereP12bxSphereTreeP14tIntersectInfoi);
 #ifdef SKIP_ASM
-int cWorldSphere::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const
+int cWorldSphere::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* ti, int num) const
 {
-    if (tree->IsSphereCollision(cen, rad, info->Inorm, info->Ipos)) {
-        float length = ~info->Inorm;
-        info->Iparam = length;
-        info->Inorm /= length;
+    if (tree->IsSphereCollision(cen, rad, ti->Inorm, ti->Ipos)) {
+        float length = ~ti->Inorm;
+        ti->Iparam = length;
+        ti->Inorm /= length;
         return 1;
     }
     return 0;
@@ -91,28 +91,28 @@ int cWorldSphere::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max
 
 INCLUDE_ASM("intersect/worldsphere", IsBoxInt__C12cWorldSphereRC8t3VectorT1P14tIntersectInfoi);
 #ifdef SKIP_ASM
-int cWorldSphere::IsBoxInt(const t3Vector& min, const t3Vector& max, tIntersectInfo* info, int maxHits) const
+int cWorldSphere::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const
 {
-    return gIsBoxSphereInt(min, max, cen, rad, info->Ipos, info->Inorm, info->Iparam) != 0;
+    return gIsBoxSphereInt(bMin, bMax, cen, rad, ti->Ipos, ti->Inorm, ti->Iparam) != 0;
 }
 #endif
 
 INCLUDE_ASM("intersect/worldsphere", IsTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldSphere::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
-                            t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldSphere::IsTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                            t4Vector& ipos, t4Vector& inorm, float& param) const
 {
     float dist;
-    if (isIntersectingPlane(normal, p0, dist)) {
-        point = cen - normal * dist;
-        if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f)) {
-            hitNormal = normal;
-            t = rad - dist;
+    if (isIntersectingPlane(n, a, dist)) {
+        ipos = cen - n * dist;
+        if (gIsPointInsideTri(a, b, c, ipos, 0.0001f)) {
+            inorm = n;
+            param = rad - dist;
             return true;
         }
-        if (edgeSphereCollision(p0, p1, p2)) {
-            hitNormal = normal;
-            t = rad - dist;
+        if (edgeSphereCollision(a, b, c)) {
+            inorm = n;
+            param = rad - dist;
             return true;
         }
     }
@@ -122,20 +122,20 @@ bool cWorldSphere::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vect
 
 INCLUDE_ASM("intersect/worldsphere", Is2SidedTriInt__C12cWorldSphereRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldSphere::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
-                                  const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldSphere::Is2SidedTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c,
+                                  const t4Vector& normal, t4Vector& ipos, t4Vector& inorm, float& param) const
 {
-    t4Vector n = normal;
+    t4Vector newNorm = normal;
     float dist;
-    if (isIntersectingPlane(normal, p0, dist)) {
+    if (isIntersectingPlane(normal, a, dist)) {
         if (dist < 0.0f) {
             dist = -dist;
-            n *= -1.0f;
+            newNorm *= -1.0f;
         }
-        point = cen - n * dist;
-        if (gIsPointInsideTri(p0, p1, p2, point, 0.0001f) || edgeSphereCollision(p0, p1, p2)) {
-            hitNormal = n;
-            t = rad - dist;
+        ipos = cen - newNorm * dist;
+        if (gIsPointInsideTri(a, b, c, ipos, 0.0001f) || edgeSphereCollision(a, b, c)) {
+            inorm = newNorm;
+            param = rad - dist;
             return true;
         }
     }
@@ -145,38 +145,38 @@ bool cWorldSphere::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const 
 
 INCLUDE_ASM("intersect/worldsphere", planeDistance__FRC8t4VectorT0);
 #ifdef SKIP_ASM
-float planeDistance(const t4Vector& a, const t4Vector& b)
+float planeDistance(const t4Vector& norm, const t4Vector& point)
 {
-    return -(a * b);
+    return -(norm * point);
 }
 #endif
 
 INCLUDE_ASM("intersect/worldsphere", closestPointOnLine__FRC8t4VectorN20);
 #ifdef SKIP_ASM
-t4Vector closestPointOnLine(const t4Vector& a, const t4Vector& b, const t4Vector& p)
+t4Vector closestPointOnLine(const t4Vector& lPoint1, const t4Vector& lPoint2, const t4Vector& testPoint)
 {
-    t4Vector toPoint = p - a;
-    t4Vector edge = b - a;
+    t4Vector toPoint = testPoint - lPoint1;
+    t4Vector edge = lPoint2 - lPoint1;
     t4Vector dir = !edge;
     float t = dir * toPoint;
     float length = ~edge;
     if (t <= 0.0f) {
-        return a;
+        return lPoint1;
     }
     if (length <= t) {
-        return b;
+        return lPoint2;
     }
-    t4Vector point = a + dir * t;
+    t4Vector point = lPoint1 + dir * t;
     return point;
 }
 #endif
 
 INCLUDE_ASM("intersect/worldsphere", edgeSphereCollision__C12cWorldSphereRC8t4VectorN21);
 #ifdef SKIP_ASM
-bool cWorldSphere::edgeSphereCollision(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2) const
+bool cWorldSphere::edgeSphereCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c) const
 {
     t4Vector closest;
-    t4Vector tri[3] = { p0, p1, p2 };
+    t4Vector tri[3] = { a, b, c };
     for (int i = 0; i < 3; i++) {
         closest = closestPointOnLine(tri[i], tri[(i + 1) % 3], cen);
         t4Vector offset = cen - closest;
@@ -190,10 +190,10 @@ bool cWorldSphere::edgeSphereCollision(const t4Vector& p0, const t4Vector& p1, c
 
 INCLUDE_ASM("intersect/worldsphere", isIntersectingPlane__C12cWorldSphereRC8t4VectorT1Rf);
 #ifdef SKIP_ASM
-bool cWorldSphere::isIntersectingPlane(const t4Vector& normal, const t4Vector& point, float& dist) const
+bool cWorldSphere::isIntersectingPlane(const t4Vector& pNorm, const t4Vector& pPoint, float& dist) const
 {
-    float offset = planeDistance(normal, point);
-    dist = normal * cen + offset;
+    float offset = planeDistance(pNorm, pPoint);
+    dist = pNorm * cen + offset;
     return EA::Math::fAbs(dist) < rad;
 }
 #endif

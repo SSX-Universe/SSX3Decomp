@@ -19,14 +19,14 @@ void cUIAnimationBank::setData(char* pData)
 INCLUDE_ASM("ui/uianimation", getAnimationByHashName__16cUIAnimationBankUi);
 #ifdef SKIP_ASM
 // A new cUIAnimation for the animation with this name hash, or 0 if the bank has none.
-cUIAnimation* cUIAnimationBank::getAnimationByHashName(unsigned int hashName)
+cUIAnimation* cUIAnimationBank::getAnimationByHashName(unsigned int index)
 {
-    tUIAnimation* anim = reinterpret_cast<tUIAnimation*>(mpAnimationBlock + 1);
+    tUIAnimation* pAnim = reinterpret_cast<tUIAnimation*>(mpAnimationBlock + 1);
     for (unsigned int i = 0; i < mpAnimationBlock->mNumAnims; i++) {
-        if (anim->mHashID == hashName) {
-            return new ("UIAnim", 0x100, 0) cUIAnimation(anim);
+        if (pAnim->mHashID == index) {
+            return new ("UIAnim", 0x100, 0) cUIAnimation(pAnim);
         }
-        anim = reinterpret_cast<tUIAnimation*>(reinterpret_cast<char*>(anim) + anim->mByteSize);
+        pAnim = reinterpret_cast<tUIAnimation*>(reinterpret_cast<char*>(pAnim) + pAnim->mByteSize);
     }
     return 0;
 }
@@ -35,7 +35,7 @@ cUIAnimation* cUIAnimationBank::getAnimationByHashName(unsigned int hashName)
 INCLUDE_ASM("ui/uianimation", evalAtFrameFloat__C19cUIAnimationChanneli);
 #ifdef SKIP_ASM
 // The channel's value at a frame, linear between keys and held after the last one.
-float cUIAnimationChannel::evalAtFrameFloat(int frame) const
+float cUIAnimationChannel::evalAtFrameFloat(int FrameNum) const
 {
     if (!mpAnimChan) {
         return 0.0f;
@@ -49,8 +49,8 @@ float cUIAnimationChannel::evalAtFrameFloat(int frame) const
     for (unsigned int i = 1; i < mpAnimChan->mNumKeys; i++) {
         value = key->mValue;
         keyFrame += key->mFrames;
-        if (keyFrame >= frame) {
-            return (float)(frame - previousFrame) / (float)key->mFrames * (value - previousValue) + previousValue;
+        if (keyFrame >= FrameNum) {
+            return (float)(FrameNum - previousFrame) / (float)key->mFrames * (value - previousValue) + previousValue;
         }
         previousFrame = keyFrame;
         previousValue = value;
@@ -83,14 +83,14 @@ void cUIAnimationChannel::setAnimChanData(tUIAnimChannel* pAnimChan)
 INCLUDE_ASM("ui/uianimation", __12cUIAnimationP12tUIAnimation);
 #ifdef SKIP_ASM
 // Makes one channel object for each channel record that follows the header.
-cUIAnimation::cUIAnimation(tUIAnimation* header)
+cUIAnimation::cUIAnimation(tUIAnimation* pAnimHeader)
 {
-    mpAnimHeader = header;
+    mpAnimHeader = pAnimHeader;
     mpAnimChannels = 0;
     mLastFrameEval = -1;
     mFrameNum = 0;
     mScreenStartFrame = 0xFFFF;
-    unsigned int numChannels = header->mNumChannels;
+    unsigned int numChannels = pAnimHeader->mNumChannels;
     cUIAnimationChannel*& channels = mpAnimChannels;
     if (numChannels != 0) {
         channels = new ("UIAnimChan", 0x100, 0) cUIAnimationChannel[numChannels];
@@ -131,13 +131,13 @@ short cUIAnimation::getNumFrames() const
 INCLUDE_ASM("ui/uianimation", start__12cUIAnimationUcUs);
 #ifdef SKIP_ASM
 // Mode 0 also sets the screen's start frame; mode 2 plays backwards from the last frame.
-void cUIAnimation::start(unsigned char mode, unsigned short FrameNum)
+void cUIAnimation::start(unsigned char playback, unsigned short FrameNum)
 {
-    mode &= 7;
-    if (mode == 0) {
+    playback &= 7;
+    if (playback == 0) {
         mScreenStartFrame = FrameNum;
     }
-    if (mode == 2) {
+    if (playback == 2) {
         mFrameDirection = 1;
         mFrameNum = mpAnimHeader->mNumFrames - 1;
     } else {
@@ -203,25 +203,25 @@ INCLUDE_ASM("ui/uianimation", updateThing__12cUIAnimationP8cUIThingUcUs);
 // number from the start frame on.
 void cUIAnimation::updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum)
 {
-    unsigned short frame = mFrameNum;
+    unsigned short EvalFrame = mFrameNum;
     if ((playback & 7) == 0 && mScreenStartFrame != 0xFFFF) {
         if (FrameNum < mScreenStartFrame) {
             return;
         }
-        frame = FrameNum - mScreenStartFrame;
-        if (mFrameNum == frame) {
+        EvalFrame = FrameNum - mScreenStartFrame;
+        if (mFrameNum == EvalFrame) {
             return;
         }
-        mFrameNum = frame;
+        mFrameNum = EvalFrame;
     }
-    if (mLastFrameEval != frame) {
-        if (frame < mpAnimHeader->mNumFrames) {
+    if (mLastFrameEval != EvalFrame) {
+        if (EvalFrame < mpAnimHeader->mNumFrames) {
             for (unsigned int i = 0; i < mpAnimHeader->mNumChannels; i++) {
-                float value = mpAnimChannels[i].evalAtFrameFloat(frame);
+                float value = mpAnimChannels[i].evalAtFrameFloat(EvalFrame);
                 pThing->setChannelData(mpAnimChannels[i].getAnimChanType(), value);
             }
         }
-        mLastFrameEval = frame;
+        mLastFrameEval = EvalFrame;
     }
 }
 #endif

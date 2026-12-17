@@ -52,8 +52,8 @@ public:
     void doSit(const tGateCmd& cmd);
     void setGateRock() { GateState = kGS_GateRock; }
     void setIsSitting() { GateState = kGS_Sit; } // PSP name
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_GATECONTROL_H */

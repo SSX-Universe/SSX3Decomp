@@ -12,13 +12,13 @@ class cUIEngine;
 class cFEStateLodge : public cFEState {
 public:
     cFEStateLodge() {} // never called; only #pragma implementation emits it
-    cFEStateLodge(cUIEngine* engine);
+    cFEStateLodge(cUIEngine* pEngine);
     virtual ~cFEStateLodge();
     virtual void onCreateScreen();
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void onWidgetCreate(cUIThing* widget);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual void onWidgetCreate(cUIThing* pWidget);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 
     // PSP names; the PS2 bools are 4 bytes.
     /* 0x48 */ int mCheatCharID;

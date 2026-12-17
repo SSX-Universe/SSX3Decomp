@@ -23,14 +23,14 @@ cOVState_AUTOSAVE::~cOVState_AUTOSAVE()
 
 INCLUDE_ASM("inline/ovstateautosave_222218", onWidgetEvent__17cOVState_AUTOSAVEP8cUIThingUi);
 #ifdef SKIP_ASM
-void cOVState_AUTOSAVE::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_AUTOSAVE::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
 }
 #endif
 
 INCLUDE_ASM("inline/ovstateautosave_222218", hideActionButtons__17cOVState_AUTOSAVEb);
 #ifdef SKIP_ASM
-void cOVState_AUTOSAVE::hideActionButtons(bool hide)
+void cOVState_AUTOSAVE::hideActionButtons(bool bHide)
 {
 }
 #endif

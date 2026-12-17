@@ -27,13 +27,13 @@ char D_004A2770[] = "exclam";
 
 INCLUDE_ASM("fe/ovstateautosave", __17cOVState_AUTOSAVEP9cUIEnginei);
 #ifdef SKIP_ASM
-cOVState_AUTOSAVE::cOVState_AUTOSAVE(cUIEngine* engine, int parentScreen) : cFEMemCard(engine, 0)
+cOVState_AUTOSAVE::cOVState_AUTOSAVE(cUIEngine* pEngine, int iParent) : cFEMemCard(pEngine, 0)
 {
     setHashName(0x25); // retail stores the number, not a hash
     mAutoSaveOn = true;
     mSlot = 0;
     mLastProcessState = false;
-    mParentScreen = parentScreen;
+    mParentScreen = iParent;
 }
 #endif
 
@@ -76,7 +76,7 @@ void cOVState_AUTOSAVE::onUpdate()
 
 INCLUDE_ASM("fe/ovstateautosave", onInputBegin__17cOVState_AUTOSAVEP8cUIInput);
 #ifdef SKIP_ASM
-bool cOVState_AUTOSAVE::onInputBegin(cUIInput* input)
+bool cOVState_AUTOSAVE::onInputBegin(cUIInput* pInput)
 {
     return false;
 }

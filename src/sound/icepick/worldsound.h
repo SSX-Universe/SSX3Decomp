@@ -94,8 +94,8 @@ class cAudioOverlapList {
 public:
     void update(const t4Vector& position);
     int getnumoverlaps() const { return numoverlaps; }
-    tInstanceAudio* getoverlap(int index) { return overlaps[index]; }
-    void resetoverlap(int index) { overlaps[index] = 0; }
+    tInstanceAudio* getoverlap(int i) { return overlaps[i]; }
+    void resetoverlap(int i) { overlaps[i] = 0; }
 
     cAudioOverlapList()
     {
@@ -111,7 +111,7 @@ public:
 
 // Adds the audio instances a point is inside to an overlap list (PSP name; the octree's query callback).
 struct AudioOverlapCallback {
-    AudioOverlapCallback(cAudioOverlapList* list_) : list(list_) {}
+    AudioOverlapCallback(cAudioOverlapList* ao) : list(ao) {}
     void operator()(const nash::Cell& cell) const;
 
     /* 0x0 */ cAudioOverlapList* list;
@@ -119,7 +119,7 @@ struct AudioOverlapCallback {
 
 // The octree test for a point (PSP name).
 struct PointProximityTest {
-    PointProximityTest(const t4Vector& point_) : point(&point_) {}
+    PointProximityTest(const t4Vector& p) : point(&p) {}
     // Outside the key's cell grown by 0.2 of its size, or crossing it (never entirely inside).
     nash::ProximityResult operator()(const nash::CellKey& key) const;
 
@@ -130,22 +130,22 @@ struct PointProximityTest {
 // file names first). Only the members used by decompiled code are declared.
 class cWorldSound {
 public:
-    cWorldSound(bool dynamicMode);
+    cWorldSound(bool dynamic);
     ~cWorldSound();
-    bool InitWorldAudioFile(char* file, tResourceID id);
-    void PurgeWorldAudioFile(char* file, tResourceID id);
-    bool ResolveAudioFile(char* file, tResourceID id);
-    bool DesolveAudioFile(char* file);
-    bool CreateAudioGrid(char* file, tInstanceAudio* instances, int numInstances);
-    void CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min, t3Vector& max);
-    void CalcAudioVolumeBox(tAudioVolume* volume, t3Vector& min, t3Vector& max);
-    void AddInstanceToGrid(tInstanceAudio* audio);
-    void RemoveInstanceFromGrid(tInstanceAudio* audio);
-    void RemoveInstanceFromOverlapList(tInstanceAudio* audio);
-    void TriggerWorldAudio(const t4Vector& position, int view);
-    void TriggerGridAudioNode(const t4Vector& position, int view, tInstanceAudio* audio);
-    float CalculateVolume(float type, float distance);
-    void GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger0, int& trigger1, int& trigger2, int& trigger3);
+    bool InitWorldAudioFile(char* pIcePickData, tResourceID RID);
+    void PurgeWorldAudioFile(char* pIcePickData, tResourceID RID);
+    bool ResolveAudioFile(char* pIcePickData, tResourceID RID);
+    bool DesolveAudioFile(char* pIcePickData);
+    bool CreateAudioGrid(char* pIcePickData, tInstanceAudio* pInstAudioList, int iNumInstAudio);
+    void CalcInstAudioBoundingBox(tInstanceAudio* pInst, t3Vector& t3min, t3Vector& t3max);
+    void CalcAudioVolumeBox(tAudioVolume* pAVol, t3Vector& t3min, t3Vector& t3max);
+    void AddInstanceToGrid(tInstanceAudio* pInst);
+    void RemoveInstanceFromGrid(tInstanceAudio* pInst);
+    void RemoveInstanceFromOverlapList(tInstanceAudio* pInst);
+    void TriggerWorldAudio(const t4Vector& wpos, int ViewPort);
+    void TriggerGridAudioNode(const t4Vector& wpos, int ViewPort, tInstanceAudio* pInstA);
+    float CalculateVolume(float DecayRateType, float dist);
+    void GetAudioVolumeTriggers(tInstanceRecord* pInst, int& t1, int& t2, int& t3, int& t4);
 
     /* 0x000 */ cAudioOverlapList m_OverlapLists[2];
     /* 0x240 */ char Unknown240[0x10]; // size 0x250 (cGame::loadTrack allocates it); the PSP has its cLinkMemory links here

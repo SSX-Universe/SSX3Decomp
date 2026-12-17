@@ -214,22 +214,22 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
 INCLUDE_ASM("render/2drender", drawRect__9c2DRenderRC8t2VectorT1RC5tARGBf);
 #ifdef SKIP_ASM
 // A quad of four copies of one vertex: the colour scaled to 0-255 (alpha to 0-128), the corners and UVs per copy.
-void c2DRender::drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z)
+void c2DRender::drawRect(const t2Vector& topleft, const t2Vector& bottomright, const tARGB& clr, float depth)
 {
     tBxVertex vertices[4];
     vertices[0].one = 1.0f;
-    vertices[0].r = (int)(colour.R * 255.0f);
-    vertices[0].g = (int)(colour.G * 255.0f);
-    vertices[0].b = (int)(colour.B * 255.0f);
-    vertices[0].a = (int)(colour.A * 128.0f);
-    vertices[0].p = t4Vector(min, z, 1.0f);
+    vertices[0].r = (int)(clr.R * 255.0f);
+    vertices[0].g = (int)(clr.G * 255.0f);
+    vertices[0].b = (int)(clr.B * 255.0f);
+    vertices[0].a = (int)(clr.A * 128.0f);
+    vertices[0].p = t4Vector(topleft, depth, 1.0f);
     vertices[3] = vertices[0];
     vertices[2] = vertices[0];
     vertices[1] = vertices[0];
-    vertices[3].p.x = max.x;
-    vertices[1].p.x = max.x;
-    vertices[3].p.y = max.y;
-    vertices[2].p.y = max.y;
+    vertices[3].p.x = bottomright.x;
+    vertices[1].p.x = bottomright.x;
+    vertices[3].p.y = bottomright.y;
+    vertices[2].p.y = bottomright.y;
     float u0 = 0.0f;
     float u1 = 1.0f;
     vertices[0].v = u0;

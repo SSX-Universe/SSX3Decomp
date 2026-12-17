@@ -8,29 +8,29 @@
 
 INCLUDE_ASM("object/uvscrollmodifier", __17cUVScrollModifierRC16tAddUVScrollData);
 #ifdef SKIP_ASM
-cUVScrollModifier::cUVScrollModifier(const tAddUVScrollData& data)
+cUVScrollModifier::cUVScrollModifier(const tAddUVScrollData& udata)
 {
     On = true;
-    Type = data.Type;
-    UV.x = data.UStart;
-    UV.y = data.VStart;
-    TimeOn = data.TimeOn;
-    TimeOff = data.TimeOff;
+    Type = udata.Type;
+    UV.x = udata.UStart;
+    UV.y = udata.VStart;
+    TimeOn = udata.TimeOn;
+    TimeOff = udata.TimeOff;
     Time = 0.0f;
     Angle = 0.0f;
-    AngVel = data.AngVel * (1.0f / cAppMan::getAppMan()->getTimerHz());
-    Axis = t4Vector(data.AxisX, data.AxisY, data.AxisZ, 0.0f);
-    UVScroll.x = data.UScroll;
-    UVScroll.y = data.VScroll;
+    AngVel = udata.AngVel * (1.0f / cAppMan::getAppMan()->getTimerHz());
+    Axis = t4Vector(udata.AxisX, udata.AxisY, udata.AxisZ, 0.0f);
+    UVScroll.x = udata.UScroll;
+    UVScroll.y = udata.VScroll;
 }
 #endif
 
 INCLUDE_ASM("object/uvscrollmodifier", __17cUVScrollModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // The whole object is saved in the replay.
-cUVScrollModifier::cUVScrollModifier(cBxReplayFrame* frame)
+cUVScrollModifier::cUVScrollModifier(cBxReplayFrame* data)
 {
-    frame->read(reinterpret_cast<char*>(this), sizeof(*this));
+    data->read(reinterpret_cast<char*>(this), sizeof(*this));
 }
 #endif
 
@@ -104,30 +104,30 @@ INCLUDE_ASM("object/uvscrollmodifier", signal__17cUVScrollModifierif);
 #ifdef SKIP_ASM
 // The signals set the scroll speed (200, 201), the on and off times (202, 203) and the offset (204, 205);
 // values out of range are ignored.
-void cUVScrollModifier::signal(int signal, float value)
+void cUVScrollModifier::signal(int signal, float arg)
 {
     if (signal == 200 || signal == 201) {
-        if (value >= -1.0f && value <= 1.0f) {
+        if (arg >= -1.0f && arg <= 1.0f) {
             if (signal == 201) {
-                UVScroll.x = value;
+                UVScroll.x = arg;
             } else {
-                UVScroll.y = value;
+                UVScroll.y = arg;
             }
         }
     } else if (signal == 202 || signal == 203) {
-        if (value >= 0.0f && value <= 60.0f) {
+        if (arg >= 0.0f && arg <= 60.0f) {
             if (signal == 202) {
-                TimeOn = value;
+                TimeOn = arg;
             } else {
-                TimeOff = value;
+                TimeOff = arg;
             }
         }
     } else if (signal == 204 || signal == 205) {
-        if (value >= -4.0f && value <= 4.0f) {
+        if (arg >= -4.0f && arg <= 4.0f) {
             if (signal == 204) {
-                UV.x = value;
+                UV.x = arg;
             } else {
-                UV.y = value;
+                UV.y = arg;
             }
         }
     }
@@ -177,9 +177,9 @@ const t4Matrix* cUVScrollModifier::getTextureMat(t4Matrix& mat) const
 
 INCLUDE_ASM("object/uvscrollmodifier", writeToReplayFrame__17cUVScrollModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cUVScrollModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cUVScrollModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(this), sizeof(cUVScrollModifier));
+    data->write(reinterpret_cast<const char*>(this), sizeof(cUVScrollModifier));
 }
 #endif
 

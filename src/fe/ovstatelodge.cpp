@@ -97,8 +97,8 @@ char D_004A23D8[] = "airtime";
 INCLUDE_ASM("fe/ovstatelodge", __13cFEStateLodgeP9cUIEngine);
 #ifdef SKIP_ASM
 // The lodge belongs to player 0: their controller becomes the state's (and the front end's) control mask.
-cFEStateLodge::cFEStateLodge(cUIEngine* engine)
-    : cFEState(engine)
+cFEStateLodge::cFEStateLodge(cUIEngine* pEngine)
+    : cFEState(pEngine)
 {
     mHashName = 0x27;
     cBENewPlayerInterface* players =
@@ -138,33 +138,33 @@ void cFEStateLodge::onCreateScreen()
 INCLUDE_ASM("fe/ovstatelodge", onWidgetCreate__13cFEStateLodgeP8cUIThing);
 #ifdef SKIP_ASM
 // Numbers the lodge menu's options and titles the screen after the last hub's peak.
-void cFEStateLodge::onWidgetCreate(cUIThing* widget)
+void cFEStateLodge::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int hash = widget->getHashName();
+    unsigned int hash = pWidget->getHashName();
     if (hash == GetHashValue32("option_0")) {
-        widget->setMiscData(0);
+        pWidget->setMiscData(0);
     } else if (hash == GetHashValue32("option_1")) {
-        widget->setMiscData(1);
+        pWidget->setMiscData(1);
     } else if (hash == GetHashValue32("option_2")) {
-        widget->setMiscData(2);
+        pWidget->setMiscData(2);
     } else if (hash == GetHashValue32("option_3")) {
-        widget->setMiscData(3);
+        pWidget->setMiscData(3);
     } else if (hash == GetHashValue32("option_4")) {
-        widget->setMiscData(4);
+        pWidget->setMiscData(4);
     } else if (hash == GetHashValue32("option_5")) {
-        widget->setMiscData(5);
+        pWidget->setMiscData(5);
     } else if (hash == GetHashValue32("option_5b")) {
-        widget->setMiscData(8);
+        pWidget->setMiscData(8);
     } else if (hash == GetHashValue32("option_6")) {
-        widget->setMiscData(6);
+        pWidget->setMiscData(6);
     } else if (hash == GetHashValue32("option_7")) {
-        widget->setMiscData(7);
-        widget->setStatic(true);
-        widget->setVisible(false);
+        pWidget->setMiscData(7);
+        pWidget->setStatic(true);
+        pWidget->setVisible(false);
     } else if (hash == GetHashValue32("title_lodge")) {
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-        cUIText* text = static_cast<cUIText*>(widget);
+        cUIText* text = static_cast<cUIText*>(pWidget);
         switch (players->getLastHub(0)) {
         case kLOCATION_HUB_A:
         case kLOCATION_HUB_B:
@@ -188,18 +188,18 @@ INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__13cFEStateLodgeP8cUIThingUi);
 
 // Saving and quitting ask for confirmation, the profile entry loads one, and the rest move to the state the
 // front end gives.
-void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cFEStateLodge::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT: {
-        if (gLodgeOptionUnlocked[widget->getMiscData()] == 0) {
+        if (gLodgeOptionUnlocked[pWidget->getMiscData()] == 0) {
             break;
         }
         cBE::getBE()->getInterface(kInt_Option);
-        if (widget->getMiscData() == 0 && !bToNextState) {
+        if (pWidget->getMiscData() == 0 && !bToNextState) {
             unsigned short* message = SSXApp->getFELocale()->getString("kT_CMNSaveProgress");
             cFEPopupConfirm* popup = new ("cFEPopupConfirm", 0x100, 0)
                 cFEPopupConfirm(getEngine(), this, message, false, false, 0, false, false);
@@ -207,7 +207,7 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
             getEngine()->getStateStack()->pushPopup(popup);
             break;
         }
-        unsigned int action = widget->getMiscData();
+        unsigned int action = pWidget->getMiscData();
         if (action == 6 && !bToNextState) {
             unsigned short* message = SSXApp->getFELocale()->getString("kT_OVRCMNQuitTitlePrompt");
             cFEPopupConfirm* popup = new ("cFEPopupConfirm", 0x100, 0)
@@ -222,7 +222,7 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
-            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+            cUIState* next = getEngine()->getCustomInterface()->getNextState(this, pWidget->getMiscData());
             if (next != 0) {
                 getEngine()->getStateStack()->push(next);
             }
@@ -236,9 +236,9 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
 INCLUDE_ASM("fe/ovstatelodge", onWidgetMenu__13cFEStateLodgeP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Events 7-9 give 0x100.
-int cFEStateLodge::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cFEStateLodge::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONPREVIOUS:
     case cUIMenu::kONOPTION:
     case cUIMenu::kONMISC:
@@ -1605,15 +1605,15 @@ int cOVState_ENTERLODGE::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsign
 
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__19cOVState_ENTERLODGEP8cUIThingUi);
 #ifdef SKIP_ASM
-void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case 5:
         SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
-        switch (widget->getMiscData()) {
+        switch (pWidget->getMiscData()) {
         case 0:
             cRealFE::setStartState(0x27);
             SSXApp->getGame()->exit(false);

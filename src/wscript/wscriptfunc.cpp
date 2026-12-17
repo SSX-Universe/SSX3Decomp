@@ -104,27 +104,27 @@ int checkActiveNode(cInstanceNode* node, int type, void* data)
         return 1;
     }
 
-    tInstanceRecord* instance = node->Instance;
+    tInstanceRecord* Inst = node->Instance;
     switch (type) {
     case ATYPE_PARTICLE:
-        instance->m_pActiveNode = 0;
+        Inst->m_pActiveNode = 0;
         new ("cParticleNode", 0x20000000, 0)
-            cParticleNode(1, instance, static_cast<tMakeParticleData*>(data), node);
+            cParticleNode(1, Inst, static_cast<tMakeParticleData*>(data), node);
         return -1;
     case ATYPE_MESHANIM:
-        instance->m_pActiveNode = 0;
-        new ("cMeshAnim", 0x20000000, 0) cMeshAnimNode(1, instance, static_cast<tMakeMeshAnimData*>(data),
+        Inst->m_pActiveNode = 0;
+        new ("cMeshAnim", 0x20000000, 0) cMeshAnimNode(1, Inst, static_cast<tMakeMeshAnimData*>(data),
                                                        cWScriptMan::TheWScriptMan->CollideInfo, node);
         return -1;
     case ATYPE_DEBOUNCE:
-        instance->m_pActiveNode = 0;
+        Inst->m_pActiveNode = 0;
         new ("cDebounce", 0x20000000, 0)
-            cDebounceNode(1, instance, static_cast<tMakeDebounceData*>(data), node);
+            cDebounceNode(1, Inst, static_cast<tMakeDebounceData*>(data), node);
         return -1;
     case ATYPE_DEADFADE:
-        instance->m_pActiveNode = 0;
+        Inst->m_pActiveNode = 0;
         new ("cDeadFade", 0x20000000, 0)
-            cDeadFadeNode(1, instance, static_cast<tMakeDeadFadeData*>(data), node);
+            cDeadFadeNode(1, Inst, static_cast<tMakeDeadFadeData*>(data), node);
         return -1;
     default:
         delete node;
@@ -371,38 +371,38 @@ luno::cLunoVar MakeObjectFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", makeDead__FP15tInstanceRecordPC13tMakeDeadData);
 #ifdef SKIP_ASM
-void makeDead(tInstanceRecord* instance, const tMakeDeadData* data)
+void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
 {
     switch (data->Type) {
     case 1:
-        if (instance->m_pActiveNode) {
-            if (instance->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
+        if (inst->m_pActiveNode) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 return;
             }
-            delete instance->m_pActiveNode;
+            delete inst->m_pActiveNode;
         }
-        instance->m_iFlags &= 0xFFFF0300;
-        instance->m_iFlags |= instance->m_iFlags >> 16;
-        instance->m_iFlags |= 2;
+        inst->m_iFlags &= 0xFFFF0300;
+        inst->m_iFlags |= inst->m_iFlags >> 16;
+        inst->m_iFlags |= 2;
         break;
     case 0:
-        if (instance->m_pActiveNode) {
-            if (instance->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
+        if (inst->m_pActiveNode) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD) {
                 return;
             }
-            delete instance->m_pActiveNode;
+            delete inst->m_pActiveNode;
         }
-        new ("DeadNode", 0x20000000, 0) cDeadNode(instance);
+        new ("DeadNode", 0x20000000, 0) cDeadNode(inst);
         break;
     case 3:
-        if (instance->m_pActiveNode) {
-            if (instance->m_pActiveNode->ObjNodeType == ATYPE_DEAD ||
-                instance->m_pActiveNode->ObjNodeType == ATYPE_RESTORE) {
+        if (inst->m_pActiveNode) {
+            if (inst->m_pActiveNode->ObjNodeType == ATYPE_DEAD ||
+                inst->m_pActiveNode->ObjNodeType == ATYPE_RESTORE) {
                 return;
             }
-            delete instance->m_pActiveNode;
+            delete inst->m_pActiveNode;
         }
-        new ("RestoreNode", 0x20000000, 0) cRestoreNode(instance);
+        new ("RestoreNode", 0x20000000, 0) cRestoreNode(inst);
         break;
     }
 }
@@ -984,7 +984,7 @@ INCLUDE_RODATA("wscript/wscriptfunc", D_00489740);
 void setGamePath(int path);
 bool isGamePath(unsigned int path);
 bool isGameMode(unsigned int mode);
-bool isGameEvent(unsigned int gameEvent);
+bool isGameEvent(unsigned int event);
 
 // The rider that the running script is for.
 static inline cRider* GetRider(int being)
@@ -1007,19 +1007,19 @@ static inline bool IsRiderHumanPlayer(int being)
 static inline bool IsScriptRiderHuman() { return IsRiderHumanPlayer(cWScriptMan::TheWScriptMan->Being); }
 
 // The instance sound calls of the audio system (PSP names).
-static inline void worldSound(tInstanceRecord* inst, int soundId)
+static inline void worldSound(tInstanceRecord* pInst, int audiopatch)
 {
-    cAudioInterface::bxAudio()->WorldSound(inst, soundId);
+    cAudioInterface::bxAudio()->WorldSound(pInst, audiopatch);
 }
 
-static inline void attachSound(tInstanceRecord* inst, int soundId, int mesh)
+static inline void attachSound(tInstanceRecord* pInst, int audiopatch, int mesh)
 {
-    cAudioInterface::bxAudio()->AttachSound(inst, soundId, mesh);
+    cAudioInterface::bxAudio()->AttachSound(pInst, audiopatch, mesh);
 }
 
-static inline void detachSound(tInstanceRecord* inst, int soundId, int mesh)
+static inline void detachSound(tInstanceRecord* pInst, int audiopatch, int mesh)
 {
-    cAudioInterface::bxAudio()->DetachSound(inst, soundId, mesh);
+    cAudioInterface::bxAudio()->DetachSound(pInst, audiopatch, mesh);
 }
 
 // The section mode a script's mode number stands for.
@@ -1530,7 +1530,7 @@ luno::cLunoVar MissionFunc(int numArgs, luno::cLunoCArg* args)
 INCLUDE_ASM("wscript/wscriptfunc", MovieFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // Plays a movie on an instance (PSP name); empty on PS2.
-static inline void movie(tInstanceRecord* inst, int cmd) {}
+static inline void movie(tInstanceRecord* pInst, int cmd) {}
 
 // Movies are not played from scripts on PS2.
 luno::cLunoVar MovieFunc(int numArgs, luno::cLunoCArg* args)
@@ -1734,18 +1734,18 @@ INCLUDE_ASM("wscript/wscriptfunc", SectionFunc__FiPQ24luno9cLunoCArg);
 // Loads, activates or switches a world section for the script's human rider (the PSP's inline sectionCommand).
 static inline void sectionCommand(int location, int cmd, int modeNum)
 {
-    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
-    eSectionManMode mode = GetScriptSectionMode(modeNum);
-    eBELocationID locationID = race->getLocationIDFromScript(location);
+    cBENewRaceInterface* intRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    cSectionMan* pSectionMan = SSXApp->getGame()->getSectionMan();
+    eSectionManMode smmode = GetScriptSectionMode(modeNum);
+    eBELocationID locationID = intRace->getLocationIDFromScript(location);
     switch (cmd) {
     case 0:
-        sectionMan->load(locationID, mode);
+        pSectionMan->load(locationID, smmode);
         break;
     case 1:
         break;
     case 2:
-        sectionMan->activate(locationID, mode);
+        pSectionMan->activate(locationID, smmode);
         break;
     case 3:
         SSXApp->getGame()->setState(0xE, 2, false);
@@ -1755,7 +1755,7 @@ static inline void sectionCommand(int location, int cmd, int modeNum)
         SSXApp->getGame()->setState(0xE, 0, false);
         break;
     case 5:
-        sectionMan->tiggerskyswap();
+        pSectionMan->tiggerskyswap();
         break;
     }
 }
@@ -2038,7 +2038,7 @@ luno::cLunoVar HasActiveObjectFunc(int numArgs, luno::cLunoCArg* args)
 INCLUDE_ASM("wscript/wscriptfunc", RiderDistanceFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // The distance the script's rider covers in one timer tick.
-luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* params)
 {
     cRider* rider = GetScriptRider();
     return luno::cLunoVar(~rider->getVelocity() * SSXApp->TimerPeriod);
@@ -2047,7 +2047,7 @@ luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", RiderSpeedFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
-luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* params)
 {
     cRider* rider = GetScriptRider();
     return luno::cLunoVar(~rider->getVelocity());
@@ -2056,7 +2056,7 @@ luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", CurrentInstanceFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
-luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* params)
 {
     tResourceID instId;
     if (cWScriptMan::TheWScriptMan->Inst != 0) {
@@ -2070,7 +2070,7 @@ luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", CurrentTaskFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
-luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* params)
 {
     unsigned int taskId;
     if (cWScriptMan::TheWScriptMan->CurrentProcess != 0) {
@@ -2085,7 +2085,7 @@ luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args)
 INCLUDE_ASM("wscript/wscriptfunc", CurrentRailFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // The spline of the rail the script rider is sliding on, or invalid.
-luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* params)
 {
     cRider* rider = GetScriptRider();
     tResourceID splineId;
@@ -2296,11 +2296,11 @@ bool isGameMode(unsigned int mode)
 INCLUDE_ASM("wscript/wscriptfunc", isGameEvent__FUi);
 #ifdef SKIP_ASM
 // Whether the current race's game event is the one the script's number stands for.
-bool isGameEvent(unsigned int gameEvent)
+bool isGameEvent(unsigned int event)
 {
-    if (gameEvent < 15) {
+    if (event < 15) {
         static const int sEvents[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1};
-        return sEvents[gameEvent] == static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent();
+        return sEvents[event] == static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent();
     }
     return false;
 }
@@ -2308,7 +2308,7 @@ bool isGameEvent(unsigned int gameEvent)
 
 INCLUDE_ASM("wscript/wscriptfunc", RiderIsHumanFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
-luno::cLunoVar RiderIsHumanFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar RiderIsHumanFunc(int numArgs, luno::cLunoCArg* params)
 {
     if (IsScriptRiderHuman()) {
         return luno::cLunoVar(1);
@@ -2320,7 +2320,7 @@ luno::cLunoVar RiderIsHumanFunc(int numArgs, luno::cLunoCArg* args)
 INCLUDE_ASM("wscript/wscriptfunc", RiderInTunnelFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
 // Marks the script's rider as in a tunnel.
-luno::cLunoVar RiderInTunnelFunc(int numArgs, luno::cLunoCArg* args)
+luno::cLunoVar RiderInTunnelFunc(int numArgs, luno::cLunoCArg* params)
 {
     int being = cWScriptMan::TheWScriptMan->Being;
     if (being != -1) {

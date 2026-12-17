@@ -43,13 +43,13 @@ inline void tquat::prerotate(const t4Vector& axis, float angle)
 }
 
 // Turns the pose by angle about axis (PSP tPose::rotate). The two quaternion locals give retail copies.
-inline void tPose::rotate(const t4Vector& axis, float angle)
+inline void tPose::rotate(const t4Vector& r, float a)
 {
     float s;
     float c;
-    EA::Math::fSinCos(angle * 0.5f, s, c);
+    EA::Math::fSinCos(a * 0.5f, s, c);
     tquat q;
-    tQuaternion turn(c, s * axis.x, s * axis.y, s * axis.z);
+    tQuaternion turn(c, s * r.x, s * r.y, s * r.z);
     q = turn;
     static_cast<tquat&>(Q) = static_cast<tquat&>(Q) * q;
 }
@@ -130,13 +130,13 @@ public:
     void init(int maxModels, int maxModelVariants);
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
-    void addTextureFile(const void* pFile);
+    void addTextureFile(const void* data);
     void addModelPartLOD(int lod, tMdfModelHeader* modelPart, int variant);
     void addAnimMinPart(int partID);
     // Turns off one level of detail of a part, or all of them when lod is negative (unnamed; see
     // docs/unnamed_symbols.md).
     void disablePart(int partID, int lod); // descriptive name
-    int getBoneSkelIndex(int partID, const char* boneName);
+    int getBoneSkelIndex(int partID, const char* name);
     // Turns on one level of detail of a part, or all of them when lod is negative (unnamed).
     void enablePart(int partID, int lod); // descriptive name
     void disableAllParts(); // turns off every level of detail of every part (unnamed)
@@ -151,23 +151,23 @@ public:
                         BoneOffset[bone].z * ScaleVect.z, BoneOffset[bone].w * ScaleVect.w);
     }
     // A bone's rest rotation (PSP name; out of line there).
-    const t4Vector& getBoneQuaternion(int bone) const { return reinterpret_cast<const t4Vector*>(BoneQuaternion)[bone]; }
+    const t4Vector& getBoneQuaternion(int boneidx) const { return reinterpret_cast<const t4Vector*>(BoneQuaternion)[boneidx]; }
     // The root pose of one part in a blend frame (PSP name).
-    tPose getFrameRoot(const tAnimBlendFrame& frame, int part);
+    tPose getFrameRoot(const tAnimBlendFrame& frame, int wantPartID);
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
-    unsigned long getGraftMask(int partID, const char* names);
+    unsigned long getGraftMask(int partID, const char* name);
     void buildSkelMatrices();
-    void render(int lod, bool unknown2, bool unknown3);
+    void render(int lod, bool additiveBoard, bool additivePlayer);
     void rendershadow(int lod, const tARGB& shade12, const tARGB& shade);
     void compile(bool allowVariance);
     // Places the rider and board parts at the two poses.
     void transform(const tPose* poses);
     // Moves every bone's pose and matrices.
     void applyOffset(const t4Vector& offset);
-    void blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly);
+    void blend(int numFrames, const tAnimBlendFrame* frames, bool animMinParts);
     // Builds one bone's skeleton matrices from its pose. Real name unknown (inline in the PSP build).
-    void transform(int bone, const tPose* pose); // PSP name: one bone's matrices from its pose
+    void transform(int numRoots, const tPose* roots); // PSP name: one bone's matrices from its pose
 
     /* 0x000 */ int MaxModelParts;
     /* 0x004 */ int MaxModelVariants;

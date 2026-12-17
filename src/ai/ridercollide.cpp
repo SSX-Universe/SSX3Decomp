@@ -34,23 +34,23 @@ extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (u
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 #ifdef SKIP_ASM
 // True when the hit's mesh is solid: a collision flag of 1 and a nonzero mass (PSP name; inlined on the PS2).
-static inline bool isSolidMesh(const tIntersectInfo& info)
+static inline bool isSolidMesh(const tIntersectInfo& ii)
 {
-    const tMeshCollideRecord& mesh = info.Inst->m_pCollideRecord->meshCollide(info.Mesh);
+    const tMeshCollideRecord& mesh = ii.Inst->m_pCollideRecord->meshCollide(ii.Mesh);
     return (mesh.Flags & 1) && mesh.Mass != 0.0f;
 }
 
 // True when the hit's normal faces back towards center (PSP name; inlined on the PS2).
-static inline bool isRigidMesh(const tIntersectInfo& info, const t4Vector& center)
+static inline bool isRigidMesh(const tIntersectInfo& ii, const t4Vector& cen)
 {
-    return (info.Ipos - center) * info.Inorm < 0.0f;
+    return (ii.Ipos - cen) * ii.Inorm < 0.0f;
 }
 
-float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
+float cRider::objectIntersect(cWorldIntersectType& w, tIntersectInfo& ti)
 {
     int numIDs = 0;
     tIntersectInfo hits[64];
-    int count = OverlapList->staticObjectIntersect(test, hits, 64, false);
+    int count = OverlapList->staticObjectIntersect(w, hits, 64, false);
     if (count == 0) {
         return -1.0f;
     }
@@ -58,7 +58,7 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
         *(IntersectRIDList + numIDs++) = hits[0].Inst->m_RID;
     }
     int best = 0;
-    float ideal = test.GetIdealParam();
+    float ideal = w.GetIdealParam();
     float bestDist = EA::Math::fAbs(hits[0].Iparam - ideal);
     bool bestSolid = isSolidMesh(hits[0]);
     bool bestRigid = isRigidMesh(hits[0], SphereTree->boundCen);
@@ -104,7 +104,7 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
             }
         }
     }
-    info = hits[best];
+    ti = hits[best];
     if (count >= 2) {
         t4Vector sum = t4Vector::Zero;
         for (int i = 0; i < count; i++) {
@@ -114,20 +114,20 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
         }
         float length = ~sum;
         if (length > 0.001f) {
-            info.Inorm = sum / length;
+            ti.Inorm = sum / length;
         }
     }
     (IntersectRIDList + numIDs)->m_uiRID = 0xFFFFFFFF;
-    if (info.Inst && info.Inst->m_pActiveNode) {
-        info.Inst->m_pActiveNode->updateIntersectInfo(info);
+    if (ti.Inst && ti.Inst->m_pActiveNode) {
+        ti.Inst->m_pActiveNode->updateIntersectInfo(ti);
     }
-    return info.Iparam;
+    return ti.Iparam;
 }
 #endif
 
 INCLUDE_ASM("ai/ridercollide", checkObjectCollisions__6cRiderPC8t4Vector);
 #ifdef SKIP_ASM
-void cRider::checkObjectCollisions(const t4Vector* oldPos)
+void cRider::checkObjectCollisions(const t4Vector* grndNorm)
 {
     tIntersectInfo info;
     tCollideInfo collide;
@@ -139,14 +139,14 @@ void cRider::checkObjectCollisions(const t4Vector* oldPos)
     float depth = objectIntersect(test, info);
     if (depth >= 0.0f) {
         if (isGroundNormalValid()) {
-            oldPos = &GroundNormal;
+            grndNorm = &GroundNormal;
         }
-        if (oldPos) {
+        if (grndNorm) {
             // Flatten the contact normal against the ground normal.
-            t4Vector flat = info.Inorm - *oldPos * (info.Inorm * *oldPos);
+            t4Vector flat = info.Inorm - *grndNorm * (info.Inorm * *grndNorm);
             float length = ~flat;
             if (length < 0.001f) {
-                info.Inorm = *oldPos;
+                info.Inorm = *grndNorm;
             } else {
                 info.Inorm = flat / length;
             }
@@ -183,29 +183,29 @@ INCLUDE_ASM("ai/ridercollide", doObjectCollision__6cRiderP15tInstanceRecordRC12t
 // Reacts to hitting a collision mesh of an instance: pushes the rider out, works out how much of its speed the hit
 // absorbs (from the mesh's mass and elasticity) and either bounces off, lands into the air or reports a plain
 // collision.
-void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& collide, const tIntersectInfo& info,
-                               float depth)
+void cRider::doObjectCollision(tInstanceRecord* pMRef, const tCollideInfo& ci, const tIntersectInfo& ii,
+                               float overlap)
 {
     if (getControlState() == CS_Reset) {
         return;
     }
-    const tMeshCollideRecord& meshRecord = instance->m_pCollideRecord->meshCollide(info.Mesh);
+    const tMeshCollideRecord& meshRecord = pMRef->m_pCollideRecord->meshCollide(ii.Mesh);
     float elasticity = bracket(0.0f, meshRecord.Elasticity, 1.0f);
     float impulse = meshRecord.Mass;
     if (impulse == 0.0f) {
-        doBump(collide, true);
+        doBump(ci, true);
         return;
     }
-    float closing = info.Inorm * (info.Ivel - Velocity) >= 0.0f ? info.Inorm * (info.Ivel - Velocity) : 0.0f;
-    cInstanceNode* node = instance->m_pActiveNode;
+    float closing = ii.Inorm * (ii.Ivel - Velocity) >= 0.0f ? ii.Inorm * (ii.Ivel - Velocity) : 0.0f;
+    cInstanceNode* node = pMRef->m_pActiveNode;
     if (!node || node->shouldRebound()) {
-        moveFromCollision(info.Inorm * (depth * 1.1f));
+        moveFromCollision(ii.Inorm * (overlap * 1.1f));
         if (closing < 0.0f) {
             closing = 0.0f;
         }
         impulse = closing + bracket(kph2cps(2.0f), elasticity * closing, kph2cps(50.0f));
         if (getMotionState() == MS_Ground) {
-            turnFromCollision(info);
+            turnFromCollision(ii);
         }
         updateOrientationImplicit();
     } else {
@@ -214,17 +214,17 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         float scaledLoss = (1.0f - elasticity) * inverse;
         impulse = EA::Math::fSqrt(EA::Math::fMax(scaledClosing * scaledClosing - scaledLoss, 0.0f)) - scaledClosing;
     }
-    float upDot = RiderRoot.getZAxis() * info.Inorm;
+    float upDot = RiderRoot.getZAxis() * ii.Inorm;
     if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air)) {
         if (~Velocity < kph2cps(30.0f)) {
-            AirBounceyFactor += (2.5f - upDot) * (info.Inorm.z >= 0.2f ? info.Inorm.z : 0.2f);
+            AirBounceyFactor += (2.5f - upDot) * (ii.Inorm.z >= 0.2f ? ii.Inorm.z : 0.2f);
         }
     }
     int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
     if (getMotionState() == MS_Air && (category == kANCAT_IntoAir || category == kANCAT_AirCycle ||
                                        category == kANCAT_OutOfAir || category == kANCAT_AirAdj) &&
         upDot > 0.3f) {
-        t4Vector away = (Velocity - info.Ivel) + info.Inorm * closing;
+        t4Vector away = (Velocity - ii.Ivel) + ii.Inorm * closing;
         float awaySpeed = ~away;
         float kept = impulse - closing > kph2cps(10.0f) ? impulse - closing : kph2cps(10.0f);
         float scale = (awaySpeed + kph2cps(20.0f)) * 0.5f;
@@ -234,12 +234,12 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
             scale = scale / awaySpeed;
         }
         away *= scale;
-        Velocity = away + info.Inorm * kept;
+        Velocity = away + ii.Inorm * kept;
         vibrationBump(closing);
         if (RiderAnim->getCurrentAnimID(kSEQR_Body) != kAID_IntoAir ||
             RiderAnim->getCurrentAnimFramePercent(kSEQR_Body) > 0.2f) {
             SurfaceType = eST_Default;
-            flagEventLand(false, kRSM_None, kPM_None, info, awaySpeed);
+            flagEventLand(false, kRSM_None, kPM_None, ii, awaySpeed);
             RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
             setControlState(CS_Void);
             setControlState(CS_Spin);
@@ -248,8 +248,8 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
         return;
     }
-    Velocity += info.Inorm * impulse;
-    reactToCollision(collide, static_cast<eSurfaceType>(info.Stype));
+    Velocity += ii.Inorm * impulse;
+    reactToCollision(ci, static_cast<eSurfaceType>(ii.Stype));
 }
 #endif
 
@@ -257,18 +257,18 @@ INCLUDE_ASM("ai/ridercollide", reactToCollision__6cRiderRC12tCollideInfo12eSurfa
 #ifdef SKIP_ASM
 // Picks the wipeout animation for a hit: from which side of the rider the surface is on (the rider's axes against
 // the collision normal), how hard it hit and the speed; a hit too soft for any animation bumps instead.
-void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
+void cRider::reactToCollision(const tCollideInfo& ci, eSurfaceType surf)
 {
     if (getControlState() == CS_Reset) {
         return;
     }
-    NormalDivergence += 1.0f - (collide.Reflect * LastImpactNormal >? 0.0f);
-    LastImpactNormal = collide.Reflect;
-    if (surface != eST_Undefined && SSXApp->getGame()->getSurfPropCache()->getSurfData(surface)->IsResetSurface) {
+    NormalDivergence += 1.0f - (ci.Reflect * LastImpactNormal >? 0.0f);
+    LastImpactNormal = ci.Reflect;
+    if (surf != eST_Undefined && SSXApp->getGame()->getSurfPropCache()->getSurfData(surf)->IsResetSurface) {
         checkForReset(false, eAR_ResetSurface);
         return;
     }
-    vibrationBump(collide.Vel);
+    vibrationBump(ci.Vel);
     if (getMotionState() == MS_Wipeout) {
         if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
             AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
@@ -281,16 +281,16 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
     if (getMotionState() == MS_Air) {
         AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
     }
-    float side = RiderRoot.getXAxis() * collide.Reflect;
-    float front = RiderRoot.getYAxis() * collide.Reflect;
-    float up = RiderRoot.getZAxis() * collide.Reflect;
+    float side = RiderRoot.getXAxis() * ci.Reflect;
+    float front = RiderRoot.getYAxis() * ci.Reflect;
+    float up = RiderRoot.getZAxis() * ci.Reflect;
     t4Vector origin = RiderRoot.getOffset();
-    t4Vector rel = collide.Pos - origin;
+    t4Vector rel = ci.Pos - origin;
     float height = rel * RiderRoot.getZAxis();
     int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
     int anim = 0x1B6;
     if (getControlState() != CS_Handplant) {
-        if (getMotionState() == MS_Air && collide.Reflect.z > 0.8f) {
+        if (getMotionState() == MS_Air && ci.Reflect.z > 0.8f) {
             if (static_cast<unsigned int>(category - 0x14) < 2) {
                 anim = 0x169;
             } else if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
@@ -307,7 +307,7 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
         } else if (getMotionState() == MS_Air) {
             if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
                 float minSpeed = 416.532f;
-                if (minSpeed < collide.Vel) {
+                if (minSpeed < ci.Vel) {
                     if (front < 0.0f) {
                         float speed = ~Velocity;
                         if (height < 60.0f && speed > kHighSpeedCollideThresh) {
@@ -343,7 +343,7 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                 }
             } else {
                 float minSpeed = 833.33765f;
-                if (minSpeed < collide.Vel) {
+                if (minSpeed < ci.Vel) {
                     anim = side < 0.0f ? 0x153 : 0x152;
                 }
             }
@@ -351,9 +351,9 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                 anim = 0x169;
             }
         } else {
-            float scale = bracket(0.2f, getUp().z + 1.0f - EA::Math::fAbs(collide.Reflect.z), 1.4f);
+            float scale = bracket(0.2f, getUp().z + 1.0f - EA::Math::fAbs(ci.Reflect.z), 1.4f);
             if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
-                if (scale * 1388.8809f < collide.Vel) {
+                if (scale * 1388.8809f < ci.Vel) {
                     if (front < 0.0f) {
                         float speed = ~Velocity;
                         if (height < 60.0f && speed > kHighSpeedCollideThresh) {
@@ -382,37 +382,37 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
                     }
                 }
             } else if (!(EA::Math::fAbs(up) > EA::Math::fAbs(side) && EA::Math::fAbs(up) > EA::Math::fAbs(front))) {
-                if (scale * 2083.2273f < collide.Vel) {
+                if (scale * 2083.2273f < ci.Vel) {
                     anim = side < 0.0f ? 0x149 : 0x148;
                 }
             }
         }
     }
     if (anim != 0x1B6) {
-        flagEventWipeout(static_cast<tAIAnimID>(anim), false, surface, collide);
+        flagEventWipeout(static_cast<tAIAnimID>(anim), false, surf, ci);
     } else {
-        doBump(collide, true);
+        doBump(ci, true);
     }
 }
 #endif
 
 INCLUDE_ASM("ai/ridercollide", moveFromCollision__6cRiderRC8t4Vector);
 #ifdef SKIP_ASM
-void cRider::moveFromCollision(const t4Vector& offset)
+void cRider::moveFromCollision(const t4Vector& off)
 {
-    Orientation.P += offset;
-    ResolveOffset += offset;
-    SphereTree->ApplyOffset(offset);
-    BoundBox.MinPoint += offset;
-    BoundBox.MaxPoint += offset;
+    Orientation.P += off;
+    ResolveOffset += off;
+    SphereTree->ApplyOffset(off);
+    BoundBox.MinPoint += off;
+    BoundBox.MaxPoint += off;
 }
 #endif
 
 INCLUDE_ASM("ai/ridercollide", turnFromCollision__6cRiderRC14tIntersectInfo);
 #ifdef SKIP_ASM
-void cRider::turnFromCollision(const tIntersectInfo& info)
+void cRider::turnFromCollision(const tIntersectInfo& ii)
 {
-    t4Vector side = !(getUp() % info.Inorm);
+    t4Vector side = !(getUp() % ii.Inorm);
     t4Vector forward = getUp() % side;
     float x = getFront() * forward;
     float y = getFront() * side;
@@ -624,7 +624,7 @@ bool cRider::checkRailBodyCollisions()
 
 INCLUDE_ASM("ai/ridercollide", checkHandplantCollisions__6cRiderb);
 #ifdef SKIP_ASM
-bool cRider::checkHandplantCollisions(bool unknown)
+bool cRider::checkHandplantCollisions(bool isTransThrough)
 {
     RiderHandler->setCheatInput(2);
     if (getMotionState() == MS_Air) {
@@ -763,14 +763,14 @@ void cRider::checkOpponentCollisions()
 INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb);
 #ifdef SKIP_ASM
 
-void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& direction, bool isPunch)
+void cRider::doOpponentCollision(cRider* opp, float impulse, t4Vector& uDir, bool isPunch)
 {
     if (getControlState() == 10) {
         return;
     }
     float absImpulse = EA::Math::fAbs(impulse);
     float clamped = bracket(-kph2cps(20.0f), impulse, kph2cps(20.0f));
-    t4Vector push = direction * clamped;
+    t4Vector push = uDir * clamped;
     if (isGroundNormalValid()) {
         t4Vector slide = push - GroundNormal * (push * GroundNormal);
         Velocity += slide;
@@ -778,7 +778,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         Velocity += push;
         if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->WipeoutMotionState == cWipeoutMotionState::kWMS_Air)) {
             AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
-            if (direction * getUp() * clamped > 0.0f) {
+            if (uDir * getUp() * clamped > 0.0f) {
                 absImpulse = 0.0f;
             }
         }
@@ -793,17 +793,17 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         return;
     }
     tCollideInfo collide;
-    collide.Pos = Orientation.P + direction * Opponents[opponent->AIIndex].XYDist;
+    collide.Pos = Orientation.P + uDir * Opponents[opp->AIIndex].XYDist;
     collide.Direct = !Velocity;
-    collide.Reflect = direction;
+    collide.Reflect = uDir;
     collide.Vel = clamped;
     if ((reinterpret_cast<int&>(cBERules::mRules.MyRules) >> 5) & 1) { // NoKnockdowns (bit 5); retail tests the rule word with sra/andi
         absImpulse = cfm_sav::Physics_Collision_kColFallThresh;
     }
     if (absImpulse > cfm_sav::Physics_Collision_kColFallThresh) {
-        float dx = RiderRoot.getXAxis() * direction;
-        float dy = RiderRoot.getYAxis() * direction;
-        float dz = RiderRoot.getZAxis() * direction;
+        float dx = RiderRoot.getXAxis() * uDir;
+        float dy = RiderRoot.getYAxis() * uDir;
+        float dz = RiderRoot.getZAxis() * uDir;
         tAIAnimID anim;
         if (EA::Math::fAbs(dx) < EA::Math::fAbs(dy) && EA::Math::fAbs(dz) < EA::Math::fAbs(dy)) {
             if (dy < 0.0f) {
@@ -836,16 +836,16 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         }
         flagEventWipeout(anim, isPunch, eST_Default, collide);
         if (isPunch) {
-            flagEventPunchKnockdown(opponent);
+            flagEventPunchKnockdown(opp);
         } else {
-            flagEventBumpKnockdown(opponent);
+            flagEventBumpKnockdown(opp);
         }
     } else {
         doBump(collide, false);
         if (isPunch) {
-            flagEventPunch(opponent);
+            flagEventPunch(opp);
         } else {
-            flagEventBump(opponent);
+            flagEventBump(opp);
         }
     }
 }
@@ -853,7 +853,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
 
 INCLUDE_ASM("ai/ridercollide", doBump__6cRiderRC12tCollideInfob);
 #ifdef SKIP_ASM
-void cRider::doBump(const tCollideInfo& collide, bool playSound)
+void cRider::doBump(const tCollideInfo& ci, bool isObject)
 {
     if (getMotionState() != MS_Ground && getMotionState() != MS_Railslide) {
         return;
@@ -866,17 +866,17 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
     }
 
     bool spun = false;
-    float ahead = getFront() * collide.Reflect;
+    float ahead = getFront() * ci.Reflect;
     if (ahead > 0.70710677f) {
         RiderAnim->play(kAID_BumpFromBehind, false, -1.0f);
     } else if (ahead < -0.70710677f) {
         RiderAnim->play(kAID_BumpFromFront, false, -1.0f);
     } else {
-        float side = Transform.getXAxis() * collide.Reflect;
+        float side = Transform.getXAxis() * ci.Reflect;
         if (IsRidingFakie) {
             side = -side;
         }
-        if (collide.Vel < 1111.1111f && ~Velocity > 1388.8889f && getMotionState() != MS_Railslide) {
+        if (ci.Vel < 1111.1111f && ~Velocity > 1388.8889f && getMotionState() != MS_Railslide) {
             if (EA::Math::fAbs(SpinAngVel) < 6.2831855f) {
                 if (SpinAngVel < 0.0f) {
                     SpinAngVel += static_cast<int>(_AIrand() % 3) * -3.1415927f;
@@ -893,7 +893,7 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
         }
     }
 
-    if (playSound) {
+    if (isObject) {
         cAudioInterface::bxAudio()->PlayBumpGrunt(this, spun);
     }
     setControlState(CS_Bump);
@@ -902,7 +902,7 @@ void cRider::doBump(const tCollideInfo& collide, bool playSound)
 
 INCLUDE_ASM("ai/ridercollide", isRailBoardIntersect__6cRiderRC8t4VectorT1);
 #ifdef SKIP_ASM
-bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
+bool cRider::isRailBoardIntersect(const t4Vector& railPos, const t4Vector& railDir)
 {
     tPose& pose = AnimModel->getSkelPose()[BoardRootSkelIndex];
     const t4Vector& axis = static_cast<tquat&>(pose.Q).getXAxis();
@@ -916,21 +916,21 @@ bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
         reach = tolScale * 170.0f + (1.0f - tolScale) * 50.0f;
     }
 
-    float along = bracket(tolerance - reach, axis * (start - center), reach - tolerance);
-    t4Vector delta = center + along * axis - start;
+    float along = bracket(tolerance - reach, axis * (railPos - center), reach - tolerance);
+    t4Vector delta = center + along * axis - railPos;
     float distance = ~delta;
     if (distance <= tolerance) {
         return true;
     }
 
-    float dot = end * axis;
+    float dot = railDir * axis;
     float denom = 1.0f - dot * dot;
     if (denom < 0.001f) {
         return false;
     }
 
-    t4Vector offset = (center - start) / denom;
-    along = bracket(tolerance - reach, offset * (end * dot - axis), reach - tolerance);
+    t4Vector offset = (center - railPos) / denom;
+    along = bracket(tolerance - reach, offset * (railDir * dot - axis), reach - tolerance);
     t4Vector point = center + along * axis;
     tIntersectInfo hit;
     if (!OverlapList->splineIntersect(point, &hit, 1, 300.0f)) {
@@ -944,7 +944,7 @@ bool cRider::isRailBoardIntersect(const t4Vector& start, const t4Vector& end)
 
 INCLUDE_ASM("ai/ridercollide", isRailLandSuccess__6cRiderR14tIntersectInfo);
 #ifdef SKIP_ASM
-bool cRider::isRailLandSuccess(tIntersectInfo& info)
+bool cRider::isRailLandSuccess(tIntersectInfo& ti)
 {
     if (getMotionState() != 0 && getMotionState() != 1) {
         return false;
@@ -952,13 +952,13 @@ bool cRider::isRailLandSuccess(tIntersectInfo& info)
 
     tPose& pose = AnimModel->getSkelPose()[BoardRootSkelIndex];
     t4Vector center = pose.P + ResolveOffset;
-    if (!OverlapList->splineIntersect(center, &info, 1, 300.0f)) {
+    if (!OverlapList->splineIntersect(center, &ti, 1, 300.0f)) {
         return false;
     }
 
     float speed = ~Velocity;
     if (speed > 0.001f) {
-        t4Vector delta = info.Ipos - center;
+        t4Vector delta = ti.Ipos - center;
         if (delta * Velocity < speed * -0.2f) {
             return false;
         }
@@ -975,19 +975,19 @@ bool cRider::isRailLandSuccess(tIntersectInfo& info)
             return false;
         }
     }
-    return isRailBoardIntersect(info.Ipos, info.Inorm);
+    return isRailBoardIntersect(ti.Ipos, ti.Inorm);
 }
 #endif
 
 INCLUDE_ASM("ai/ridercollide", isIntersecting__C6cRiderP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cRider::isIntersecting(tInstanceRecord* instance) const
+bool cRider::isIntersecting(tInstanceRecord* inst) const
 {
     // Retail tests the first entry against Invalid() and the later ones against an unsigned literal.
     int i = 0;
     if (IntersectRIDList[0] != tResourceID::Invalid()) {
         do {
-            if (IntersectRIDList[i] == instance->m_RID) {
+            if (IntersectRIDList[i] == inst->m_RID) {
                 return true;
             }
             i++;

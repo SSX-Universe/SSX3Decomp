@@ -64,10 +64,10 @@ bool cMoviePlayer::init(const char* videoFile)
 
 INCLUDE_ASM("movie/movieplayer", init__12cMoviePlayerR17tMoviePlayOptions);
 #ifdef SKIP_ASM
-bool cMoviePlayer::init(tMoviePlayOptions& options)
+bool cMoviePlayer::init(tMoviePlayOptions& playOp)
 {
     purge();
-    m_PlayOp = options;
+    m_PlayOp = playOp;
     bool preload = false;
     bool noSound = true;
     if (m_PlayOp.bPreLoad) {
@@ -183,10 +183,10 @@ bool cMoviePlayer::asyncPlay()
 INCLUDE_ASM("movie/movieplayer", asyncRender__12cMoviePlayerb);
 #ifdef SKIP_ASM
 // Draws the current frame if there is a new one to show; otherwise redraws.
-void cMoviePlayer::asyncRender(bool skip)
+void cMoviePlayer::asyncRender(bool redraw)
 {
     if (m_pPlayer != 0 && m_pVd != 0) {
-        if (skip || mbPaused || (!mbNewFrame && mbReDraw) || mbMovieFinished) {
+        if (redraw || mbPaused || (!mbNewFrame && mbReDraw) || mbMovieFinished) {
             m_pVd->ReDraw();
         } else {
             m_pVd->Draw(mpCurrFrame);

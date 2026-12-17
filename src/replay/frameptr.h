@@ -57,19 +57,19 @@ public:
 class cReplayFramePtr : public cBxReplayFrame {
 public:
     cReplayFramePtr();
-    virtual void write(const char* data, int size);
-    virtual void read(char* data, int size);
+    virtual void write(const char* data, int len);
+    virtual void read(char* data, int len);
     virtual tInstanceRecord* readReplayInstance();
     virtual tInstanceRecord* readReplayInstance(cInstanceNode* node);
-    virtual void writeReplayInstance(const tInstanceRecord* record);
+    virtual void writeReplayInstance(const tInstanceRecord* pInst);
     virtual void writeReplayInstance(cInstanceNode* node);
     virtual ~cReplayFramePtr() {} // slot 7, after the six cBxReplayFrame slots
 
     void initBlock(int size);
     void purgeBlock();
     void clearBlock() { WriteData = 0; ReadData = 0; Size = 0; }
-    bool loadBlock(char** data, tFramePtrSave* save);
-    void setBlock(char* block, int size);
+    bool loadBlock(char** d, tFramePtrSave* ptrsave);
+    void setBlock(char* data, int size);
     void putFrameBlock(bool);
     void getFrameBlock(bool);
     void readRewind();

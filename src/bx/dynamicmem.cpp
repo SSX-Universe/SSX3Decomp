@@ -435,7 +435,7 @@ INCLUDE_ASM("bx/dynamicmem", dlfree__14cDynamicMemManPv);
 #ifdef SKIP_ASM
 // dlmalloc 2.7's free: a small chunk goes to its fast bin; otherwise the chunk is merged with its free
 // neighbours, and a large result consolidates the fast bins and trims the top of the heap.
-void cDynamicMemMan::dlfree(void* ptr)
+void cDynamicMemMan::dlfree(void* mem)
 {
     malloc_state* av = static_cast<malloc_state*>(MallocState);
     malloc_chunk* p;
@@ -448,15 +448,15 @@ void cDynamicMemMan::dlfree(void* ptr)
     unsigned int prevSize;
     int nextInUse;
 
-    if (ptr != 0) {
-        size = static_cast<unsigned int*>(ptr)[-1] & ~SIZE_BITS;
-        p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(ptr) - 2 * sizeof(unsigned int));
+    if (mem != 0) {
+        size = static_cast<unsigned int*>(mem)[-1] & ~SIZE_BITS;
+        p = reinterpret_cast<malloc_chunk*>(static_cast<char*>(mem) - 2 * sizeof(unsigned int));
         if (size <= av->max_fast) {
             av->max_fast |= FASTCHUNKS_BIT | 0x1; // 0x1: dlmalloc's ANYCHUNKS_BIT
             fb = &av->fastbins[(size >> 3) - 2];
-            *static_cast<malloc_chunk**>(ptr) = *fb;
+            *static_cast<malloc_chunk**>(mem) = *fb;
             *fb = p;
-        } else if (!(static_cast<unsigned int*>(ptr)[-1] & IS_MMAPPED)) {
+        } else if (!(static_cast<unsigned int*>(mem)[-1] & IS_MMAPPED)) {
             av->max_fast |= 0x1;
             nextChunk = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(p) + size);
             nextSize = nextChunk->size & ~SIZE_BITS;
@@ -768,7 +768,7 @@ void* cDynamicMemMan::dlmemalign(unsigned int alignment, unsigned int bytes)
 INCLUDE_ASM("bx/dynamicmem", dlmemalignhdr__14cDynamicMemManUiUiUi);
 #ifdef SKIP_ASM
 // dlmemalign that aligns the memory after a header of headerSize bytes rather than its start.
-void* cDynamicMemMan::dlmemalignhdr(unsigned int alignment, unsigned int bytes, unsigned int headerSize)
+void* cDynamicMemMan::dlmemalignhdr(unsigned int alignment, unsigned int bytes, unsigned int headersize)
 {
     if (alignment <= 16) { // MALLOC_ALIGNMENT
         return dlmalloc(bytes);
@@ -784,7 +784,7 @@ void* cDynamicMemMan::dlmemalignhdr(unsigned int alignment, unsigned int bytes, 
         alignment = a;
     }
 
-    bytes += headerSize;
+    bytes += headersize;
 
     // checked_request2size(bytes, nb)
     if (bytes >= static_cast<unsigned int>(-32)) {
@@ -799,10 +799,10 @@ void* cDynamicMemMan::dlmemalignhdr(unsigned int alignment, unsigned int bytes, 
     }
     malloc_chunk* p = reinterpret_cast<malloc_chunk*>(m - 8);
 
-    if (reinterpret_cast<unsigned int>(m + headerSize) % alignment != 0) {
+    if (reinterpret_cast<unsigned int>(m + headersize) % alignment != 0) {
         // The first aligned spot that leaves room for a free chunk in front.
         char* brk = reinterpret_cast<char*>(
-            ((reinterpret_cast<unsigned int>(m + headerSize) + alignment - 1) & -static_cast<int>(alignment)) - headerSize -
+            ((reinterpret_cast<unsigned int>(m + headersize) + alignment - 1) & -static_cast<int>(alignment)) - headersize -
             8);
         if (static_cast<unsigned int>(brk - reinterpret_cast<char*>(p)) < 16) {
             brk += alignment;
@@ -1022,11 +1022,11 @@ int cDynamicMemMan::dlmalloc_trim(unsigned int pad)
 
 INCLUDE_ASM("bx/dynamicmem", dlmalloc_usable_size__14cDynamicMemManPv);
 #ifdef SKIP_ASM
-unsigned int cDynamicMemMan::dlmalloc_usable_size(void* ptr)
+unsigned int cDynamicMemMan::dlmalloc_usable_size(void* mem)
 {
-    if (ptr != 0) {
-        unsigned int size = static_cast<unsigned int*>(ptr)[-1]; // the chunk header is just before the memory
-        char* chunk = static_cast<char*>(ptr) - 2 * sizeof(unsigned int); // prev_size and size
+    if (mem != 0) {
+        unsigned int size = static_cast<unsigned int*>(mem)[-1]; // the chunk header is just before the memory
+        char* chunk = static_cast<char*>(mem) - 2 * sizeof(unsigned int); // prev_size and size
         if (size & IS_MMAPPED) {
             return (size & ~(PREV_INUSE | IS_MMAPPED)) - 8;
         }
@@ -1182,17 +1182,17 @@ void cDynamicMemMan::init(void* heap, unsigned int size)
 INCLUDE_ASM("bx/dynamicmem", dlmorecore__14cDynamicMemManl);
 #ifdef SKIP_ASM
 // Growing returns the old top, or -1 if the heap is full; shrinking returns the new top.
-void* cDynamicMemMan::dlmorecore(long increment)
+void* cDynamicMemMan::dlmorecore(long size)
 {
-    if (increment >= 0) {
+    if (size >= 0) {
         char* oldTop = CoreTop;
-        char* newTop = oldTop + increment;
+        char* newTop = oldTop + size;
         if (newTop <= Heap + HeapSize) {
             CoreTop = newTop;
             return oldTop;
         }
     } else {
-        return CoreTop += increment;
+        return CoreTop += size;
     }
     return reinterpret_cast<void*>(0xFFFFFFFF);
 }
@@ -1208,17 +1208,17 @@ void* cDynamicMemMan::alloc(unsigned int size)
 
 INCLUDE_ASM("bx/dynamicmem", allocAlign__14cDynamicMemManUiUi);
 #ifdef SKIP_ASM
-void* cDynamicMemMan::allocAlign(unsigned int alignment, unsigned int size)
+void* cDynamicMemMan::allocAlign(unsigned int align, unsigned int size)
 {
-    return dlmemalign(alignment, size);
+    return dlmemalign(align, size);
 }
 #endif
 
 INCLUDE_ASM("bx/dynamicmem", allocAlignHdr__14cDynamicMemManUiUiUi);
 #ifdef SKIP_ASM
-void* cDynamicMemMan::allocAlignHdr(unsigned int alignment, unsigned int size, unsigned int headerSize)
+void* cDynamicMemMan::allocAlignHdr(unsigned int align, unsigned int size, unsigned int headersize)
 {
-    return dlmemalignhdr(alignment, size, headerSize);
+    return dlmemalignhdr(align, size, headersize);
 }
 #endif
 
@@ -1233,9 +1233,9 @@ bool cDynamicMemMan::isBlock(void* ptr)
 
 INCLUDE_ASM("bx/dynamicmem", free__14cDynamicMemManPv);
 #ifdef SKIP_ASM
-void cDynamicMemMan::free(void* ptr)
+void cDynamicMemMan::free(void* buf)
 {
-    dlfree(ptr);
+    dlfree(buf);
 }
 #endif
 

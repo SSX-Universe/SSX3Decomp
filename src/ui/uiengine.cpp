@@ -24,12 +24,12 @@ char D_004A4780[] = "UI Font";
 INCLUDE_ASM("ui/uiengine", UIAsciiToUnicode__FPUsPCc);
 #ifdef SKIP_ASM
 // Widens a NUL-terminated byte string to 16-bit characters (bytes are sign-extended).
-void UIAsciiToUnicode(unsigned short* dest, const char* src)
+void UIAsciiToUnicode(unsigned short* pUnicode, const char* pAscii)
 {
-    for (; *src != 0; src++, dest++) {
-        *dest = *src;
+    for (; *pAscii != 0; pAscii++, pUnicode++) {
+        *pUnicode = *pAscii;
     }
-    *dest = 0;
+    *pUnicode = 0;
 }
 #endif
 
@@ -63,13 +63,13 @@ cUIEngine::~cUIEngine()
 INCLUDE_ASM("ui/uiengine", loadFile__9cUIEnginePCc);
 #ifdef SKIP_ASM
 // Loads name.lui and hands its blocks to the animation and texture banks.
-bool cUIEngine::loadFile(const char* pName)
+bool cUIEngine::loadFile(const char* pszFilename)
 {
     char path[100];
-    sprintf(path, "%s.lui", pName);
+    sprintf(path, "%s.lui", pszFilename);
     mpData = FILE_load(path, 0);
     mAnimBank.setData(getAnimBlock());
-    mTextureBank.setData(pName, getTextureBlock());
+    mTextureBank.setData(pszFilename, getTextureBlock());
     return true;
 }
 #endif
@@ -77,25 +77,25 @@ bool cUIEngine::loadFile(const char* pName)
 INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScreen);
 #ifdef SKIP_ASM
 // Adds the named screen to the state: a new one unless one is passed in.
-cUIScreen* cUIEngine::addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen)
+cUIScreen* cUIEngine::addScreenByHashName(cUIState* pState, unsigned int hashname, cUIScreen* pScreen)
 {
     tUIScreenBlock* block = getScreenBlock();
     tUIScreenTableEntry* entry = 0;
     tUIScreenTableEntry* next = reinterpret_cast<tUIScreenTableEntry*>(block + 1);
     for (unsigned int i = 0; i < block->mNumScreens; i++, next++) {
-        if (next->mHashName == hashName) {
+        if (next->mHashName == hashname) {
             entry = next;
             break;
         }
     }
     tUIScreenHeader* header = reinterpret_cast<tUIScreenHeader*>(reinterpret_cast<char*>(block) + entry->mOffset);
-    if (!screen) {
-        screen = new ("UIScreen", 0x100, 0) cUIScreen(state);
+    if (!pScreen) {
+        pScreen = new ("UIScreen", 0x100, 0) cUIScreen(pState);
     }
-    screen->setData(header);
-    state->addScreen(screen);
-    screen->createAllObjects();
-    return screen;
+    pScreen->setData(header);
+    pState->addScreen(pScreen);
+    pScreen->createAllObjects();
+    return pScreen;
 }
 #endif
 
@@ -155,10 +155,10 @@ cUITextureBank::~cUITextureBank()
 INCLUDE_ASM("ui/uiengine", setData__14cUITextureBankPCcPc);
 #ifdef SKIP_ASM
 // Loads the images of <name>_1.ssh as textures, then makes one element per entry of the texture table.
-void cUITextureBank::setData(const char* pFileName, char* pData)
+void cUITextureBank::setData(const char* pShapeName, char* pData)
 {
     char fileName[100];
-    sprintf(fileName, "%s_1.ssh", pFileName);
+    sprintf(fileName, "%s_1.ssh", pShapeName);
     char* file = FILE_loadpack(fileName, 0x3000100);
     mNumTextureIDs = INLINESHAPE_count(file);
     mpTexturesIDs = new ("UITextureIDs", 0, 0) int[mNumTextureIDs];
@@ -189,11 +189,11 @@ void cUITextureBank::setData(const char* pFileName, char* pData)
 
 INCLUDE_ASM("ui/uiengine", getElementByHashname__14cUITextureBankUi);
 #ifdef SKIP_ASM
-cTextureElement* cUITextureBank::getElementByHashname(unsigned int hash)
+cTextureElement* cUITextureBank::getElementByHashname(unsigned int hashname)
 {
     for (int i = 0; i < mNumElements; i++)
     {
-        if (mpElements[i].mHashID == hash)
+        if (mpElements[i].mHashID == hashname)
         {
             return &mpElements[i];
         }
@@ -217,10 +217,10 @@ unsigned int cUITextureBank::getTextureByHashname(unsigned int hash)
 
 INCLUDE_ASM("ui/uiengine", getFontByHashName__16cUIFontInterfaceUi);
 #ifdef SKIP_ASM
-cFont* cUIFontInterface::getFontByHashName(unsigned int hashName)
+cFont* cUIFontInterface::getFontByHashName(unsigned int hashname)
 {
     for (char i = 0; i < mFontCount; i++) {
-        if (mFontEntry[i].getHashName() == hashName) {
+        if (mFontEntry[i].getHashName() == hashname) {
             return mFontEntry[i].getFont();
         }
     }
@@ -243,11 +243,11 @@ void cUIFontInterface::purgeFonts()
 
 INCLUDE_ASM("ui/uiengine", addFontEntry__16cUIFontInterfaceiPcUi);
 #ifdef SKIP_ASM
-void cUIFontInterface::addFontEntry(int index, char* pFileName, unsigned int hashName)
+void cUIFontInterface::addFontEntry(int index, char* pszFontName, unsigned int hashID)
 {
     if (mFontCount < 4) {
-        mFontEntry[index].setFileName(pFileName);
-        mFontEntry[index].setHashName(hashName);
+        mFontEntry[index].setFileName(pszFontName);
+        mFontEntry[index].setHashName(hashID);
         mFontCount++;
     }
 }

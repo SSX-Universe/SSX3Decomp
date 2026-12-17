@@ -30,9 +30,9 @@ char D_004A3878[] = ".swp";
 
 INCLUDE_ASM("worldpainter/worldpainterman", __ne__FRC12tWPNameFieldT0);
 #ifdef SKIP_ASM
-bool operator!=(const tWPNameField& a, const tWPNameField& b)
+bool operator!=(const tWPNameField& lhs, const tWPNameField& rhs)
 {
-    return a.m_nameId.m_id[0] != b.m_nameId.m_id[0] || a.m_nameId.m_id[1] != b.m_nameId.m_id[1];
+    return lhs.m_nameId.m_id[0] != rhs.m_nameId.m_id[0] || lhs.m_nameId.m_id[1] != rhs.m_nameId.m_id[1];
 }
 #endif
 
@@ -54,12 +54,12 @@ cWorldPainterMan::~cWorldPainterMan()
 
 INCLUDE_ASM("worldpainter/worldpainterman", init__16cWorldPainterMani);
 #ifdef SKIP_ASM
-void cWorldPainterMan::init(int numSections)
+void cWorldPainterMan::init(int iNumSections)
 {
     delete[] m_pCache;
-    m_uiNumSections = numSections;
+    m_uiNumSections = iNumSections;
     cWorldPainterSection*& cache = m_pCache;
-    cache = new ("cWorldPainterMan", 0x20000000, 0) cWorldPainterSection[numSections];
+    cache = new ("cWorldPainterMan", 0x20000000, 0) cWorldPainterSection[iNumSections];
 }
 #endif
 
@@ -83,9 +83,9 @@ void cWorldPainterMan::loadSection(unsigned int section, const cBXString& name)
 
 INCLUDE_ASM("worldpainter/worldpainterman", load__16cWorldPainterManUiP9tWPHeader);
 #ifdef SKIP_ASM
-void cWorldPainterMan::load(unsigned int section, tWPHeader* header)
+void cWorldPainterMan::load(unsigned int uiSectionID, tWPHeader* pData)
 {
-    m_pCache[section].load(section, header);
+    m_pCache[uiSectionID].load(uiSectionID, pData);
 }
 #endif
 
@@ -153,11 +153,11 @@ void cWorldPainterSection::load(const cBXString& name)
 INCLUDE_ASM("worldpainter/worldpainterman", load__20cWorldPainterSectionUiP9tWPHeader);
 #ifdef SKIP_ASM
 // Takes data that is already in memory; the section does not own it.
-void cWorldPainterSection::load(unsigned int section, tWPHeader* header)
+void cWorldPainterSection::load(unsigned int uiSectionID, tWPHeader* pData)
 {
     m_iStreamed = 1;
     m_iState = 2;
-    m_pWPHeader = header;
+    m_pWPHeader = pData;
     resolve();
 }
 #endif
@@ -267,27 +267,27 @@ void cWorldPainterMan::render()
 
 INCLUDE_ASM("worldpainter/worldpainterman", render__16cWorldPainterManP9cQuadTreePC13tQuadTreeNodeP9tBxVertexR8t4VectorT4);
 #ifdef SKIP_ASM
-void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVertex* verts, t4Vector& lo, t4Vector& hi)
+void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVertex* vertlist, t4Vector& mincorner, t4Vector& maxcorner)
 {
     if (node->isSubNode()) {
-        t4Vector mid = (lo + hi) / 2.0f;
-        t4Vector left(lo.x, mid.y, 0.0f, 1.0f);
-        t4Vector right(hi.x, mid.y, 0.0f, 1.0f);
-        t4Vector bottom(mid.x, lo.y, 0.0f, 1.0f);
-        t4Vector top(mid.x, hi.y, 0.0f, 1.0f);
-        render(tree, &tree->m_nodes[node->getSubNode(0)], verts, lo, mid);
-        render(tree, &tree->m_nodes[node->getSubNode(1)], verts, left, top);
-        render(tree, &tree->m_nodes[node->getSubNode(2)], verts, bottom, right);
-        render(tree, &tree->m_nodes[node->getSubNode(3)], verts, mid, hi);
+        t4Vector mid = (mincorner + maxcorner) / 2.0f;
+        t4Vector left(mincorner.x, mid.y, 0.0f, 1.0f);
+        t4Vector right(maxcorner.x, mid.y, 0.0f, 1.0f);
+        t4Vector bottom(mid.x, mincorner.y, 0.0f, 1.0f);
+        t4Vector top(mid.x, maxcorner.y, 0.0f, 1.0f);
+        render(tree, &tree->m_nodes[node->getSubNode(0)], vertlist, mincorner, mid);
+        render(tree, &tree->m_nodes[node->getSubNode(1)], vertlist, left, top);
+        render(tree, &tree->m_nodes[node->getSubNode(2)], vertlist, bottom, right);
+        render(tree, &tree->m_nodes[node->getSubNode(3)], vertlist, mid, maxcorner);
     } else {
         cGraphicsMan* graphics = GrMan;
         t4Vector pos = SSXApp->getGame()->getAI()->getPlayer(0)->getPosition();
-        verts[0].p = t4Vector(lo.x, lo.y, pos.z, 1.0f);
-        verts[1].p = t4Vector(hi.x, lo.y, pos.z, 1.0f);
-        verts[2].p = t4Vector(hi.x, hi.y, pos.z, 1.0f);
-        verts[3].p = t4Vector(lo.x, hi.y, pos.z, 1.0f);
-        verts[4].p = t4Vector(lo.x, lo.y, pos.z, 1.0f);
-        graphics->RenderLineStrip(5, reinterpret_cast<const tBxVertex*>(verts), 0);
+        vertlist[0].p = t4Vector(mincorner.x, mincorner.y, pos.z, 1.0f);
+        vertlist[1].p = t4Vector(maxcorner.x, mincorner.y, pos.z, 1.0f);
+        vertlist[2].p = t4Vector(maxcorner.x, maxcorner.y, pos.z, 1.0f);
+        vertlist[3].p = t4Vector(mincorner.x, maxcorner.y, pos.z, 1.0f);
+        vertlist[4].p = t4Vector(mincorner.x, mincorner.y, pos.z, 1.0f);
+        graphics->RenderLineStrip(5, reinterpret_cast<const tBxVertex*>(vertlist), 0);
     }
 }
 #endif

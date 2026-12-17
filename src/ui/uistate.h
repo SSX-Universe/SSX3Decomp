@@ -91,32 +91,32 @@ public:
         /* 0x0 */ unsigned short mPopFloor : 1;
     };
 
-    cUIState(cUIEngine* engine);
-    cUIState(cUIEngine* engine, cUIState* parentState);
+    cUIState(cUIEngine* pEngine);
+    cUIState(cUIEngine* pEngine, cUIState* pParentState);
     cUIEngine* getEngine() { return mpEngine; }
     void setParentState(cUIState* parentState) { mpParentState = parentState; } // PSP name
     cUIState* getParentState() { return mpParentState; }
     unsigned int getHashName() const { return mHashName; }
-    void setHashName(unsigned int hashName) { mHashName = hashName; }
+    void setHashName(unsigned int hashname) { mHashName = hashname; }
     void setCurrentCtrl(char ctrl) { mCurrentCtrl = ctrl; }
     char getCurrentCtrl() { return mCurrentCtrl; }
-    void setAllCtrlBits(char bits) { mCtrlBits = bits; }
+    void setAllCtrlBits(char ctrlBits) { mCtrlBits = ctrlBits; }
     unsigned int getMiscData() const { return miMiscData; }
-    void setEnabled(bool enabled) { mAttrState.mEnabled = enabled; }
-    void setFirstTime(bool firstTime) { mAttrState.mFirstTime = firstTime; }
+    void setEnabled(bool b) { mAttrState.mEnabled = b; }
+    void setFirstTime(bool b) { mAttrState.mFirstTime = b; }
     void setVisible(bool visible) { mAttrState.mVisible = visible; }
     // PSP names; retail emits their copies in inline/uistate_3A5800.
     unsigned char getCtrlBitMask() const { return mCtrlBits; }
-    void setMiscData(unsigned int data) { miMiscData = data; }
+    void setMiscData(unsigned int iMiscData) { miMiscData = iMiscData; }
     bool hasPopup() const { return mAttrState.mHasPopup != 0; }
     bool isVisible() const { return mAttrState.mVisible; }
-    void setExplicit(bool isExplicit) { mAttrState.mExplicit = isExplicit; }
+    void setExplicit(bool b) { mAttrState.mExplicit = b; }
     void setMode(unsigned char mode) { mAttrState.mMode = mode; }
-    void setUserNum(char userNum) { mUserNum = userNum; }
+    void setUserNum(char u) { mUserNum = u; }
     char getUserNum() const { return mUserNum; } // PSP name
     unsigned char getMode() const { return mAttrState.mMode; }
     bool isPopup() const { return mAttrState.mIsPopup; }
-    void setPopup(bool isPopup) { mAttrState.mIsPopup = isPopup; }
+    void setPopup(bool b) { mAttrState.mIsPopup = b; }
     void incrementPopup() { mAttrState.mHasPopup++; }
     // Descriptive names (no PSP or July 17 name): the popup count and the pop-floor bit's setter.
     void decrementPopup()
@@ -130,7 +130,7 @@ public:
     void setPopFloor(bool popFloor) { mAttrState.mPopFloor = popFloor; }
     bool isEnabled() const { return mAttrState.mEnabled; }
     bool isExplicit() const { return mAttrState.mExplicit; }
-    void setPushCheck(bool pushCheck) { mAttrState.mPushCheck = pushCheck; }
+    void setPushCheck(bool b) { mAttrState.mPushCheck = b; }
     bool isPopFloor() const { return mAttrState.mPopFloor; }
     void setPendingDelete(bool pendingDelete) { mAttrState.mPendingDelete = pendingDelete; }
     bool isPendingDelete() const { return mAttrState.mPendingDelete; }
@@ -142,9 +142,9 @@ public:
     // Set the visibility of every screen whose root group is visible (PSP names; inlined there).
     void hideScreens();
     void showScreens();
-    void showObjSafe(char* name);
-    void hideObjSafe(char* name);
-    void addScreen(cUIScreen* screen);
+    void showObjSafe(char* objName);
+    void hideObjSafe(char* objName);
+    void addScreen(cUIScreen* pScreen);
     cUIScreen* getScreen() { return mpScreen; } // PSP name
     virtual ~cUIState();
     virtual void onCreateScreen() {}

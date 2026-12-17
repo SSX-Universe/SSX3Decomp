@@ -19,15 +19,15 @@ public:
 // The rewards list screen. Only what decompiled code uses is declared.
 class cOVState_REWARDS : public cOVState {
 public:
-    cOVState_REWARDS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_REWARDS(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_REWARDS();
     virtual void onCreateScreen();
-    virtual void onGainFocus(cUIState* previous);
-    virtual bool onGainTransition(bool gained);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
-    void checkRewardList(unsigned short* rewards, int index);
-    void updateMenu(int selection);
+    virtual void onGainFocus(cUIState* pPre);
+    virtual bool onGainTransition(bool bFirstTime);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    void checkRewardList(unsigned short* pText, int index);
+    void updateMenu(int offset);
 
     /* 0x9C */ int mItemSize; // PSP 0x90
 };

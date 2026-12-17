@@ -22,21 +22,21 @@ cBEEconInterface* cBEEconInterface::getThis()
 INCLUDE_ASM("be/beintecon", getMoney__C16cBEEconInterfacei13eBECharacters);
 #ifdef SKIP_ASM
 // Only the two human profiles save a career.
-int cBEEconInterface::getMoney(int profile, eBECharacters character) const
+int cBEEconInterface::getMoney(int iHuman, eBECharacters charType) const
 {
-    if (profile >= 2) {
+    if (iHuman >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile].charProfile[character].mMoney;
+    return cBELibrary::profileLib[iHuman].charProfile[charType].mMoney;
 }
 #endif
 
 INCLUDE_ASM("be/beintecon", getMoney__C16cBEEconInterfacei);
 #ifdef SKIP_ASM
-int cBEEconInterface::getMoney(int aiIndex) const
+int cBEEconInterface::getMoney(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(aiIndex);
-    int character = cBELibrary::getCharacterID(aiIndex);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return cBELibrary::profileLib[profile].charProfile[character].mMoney;
 }
 #endif
@@ -44,22 +44,22 @@ int cBEEconInterface::getMoney(int aiIndex) const
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei13eBECharacters);
 #ifdef SKIP_ASM
 // Only the two human profiles save a career.
-unsigned int cBEEconInterface::getTotalMoneyEarned(int profile, eBECharacters character) const
+unsigned int cBEEconInterface::getTotalMoneyEarned(int iHuman, eBECharacters charType) const
 {
-    if (profile >= 2) {
+    if (iHuman >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile].charProfile[character].mTotalMoneyEarned;
+    return cBELibrary::profileLib[iHuman].charProfile[charType].mTotalMoneyEarned;
 }
 #endif
 
 INCLUDE_ASM("be/beintecon", getTotalMoneyEarned__C16cBEEconInterfacei);
 #ifdef SKIP_ASM
 // Money is kept per character within each profile.
-unsigned int cBEEconInterface::getTotalMoneyEarned(int rider) const
+unsigned int cBEEconInterface::getTotalMoneyEarned(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return cBELibrary::profileLib[profile].charProfile[character].mTotalMoneyEarned;
 }
 #endif
@@ -101,12 +101,12 @@ int cBEEconInterface::addMoney(int rider, int amount)
 INCLUDE_ASM("be/beintecon", reduceMoney__16cBEEconInterfacei13eBECharactersUi);
 #ifdef SKIP_ASM
 // Only the two human profiles have money.
-int cBEEconInterface::reduceMoney(int profile, eBECharacters character, unsigned int amount)
+int cBEEconInterface::reduceMoney(int iHuman, eBECharacters charType, unsigned int uiMoney)
 {
-    if (profile >= 2) {
+    if (iHuman >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile].charProfile[character].mMoney -= amount;
+    return cBELibrary::profileLib[iHuman].charProfile[charType].mMoney -= uiMoney;
 }
 #endif
 

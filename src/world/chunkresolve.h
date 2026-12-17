@@ -160,7 +160,7 @@ struct tPolyModelList {
         MeshPolyModel = 0;
     }
 
-    tPolyModelMesh* getMeshPolyModel(int mesh); // PSP name
+    tPolyModelMesh* getMeshPolyModel(int meshNum); // PSP name
 
     /* 0x0 */ tPolyModelMesh** MeshPolyModel;
     /* 0x4 */ int NumMesh;
@@ -174,7 +174,7 @@ struct tSphTreeList {
         MeshTree = 0;
     }
 
-    bxSphereTree* getMeshTree(int mesh); // PSP name
+    bxSphereTree* getMeshTree(int meshNum); // PSP name
 
     /* 0x0 */ bxSphereTree* MeshTree;
     /* 0x4 */ int NumMesh;
@@ -365,25 +365,25 @@ public:
     // Resolves one loaded resource's data in place; returns the data to cache.
     virtual char* resolve(eBxStreamDataType type, tResourceID RID, char* data) = 0;
     virtual char* unresolve(eBxStreamDataType type, tResourceID RID, char* data) = 0;
-    virtual bool resolveModel(tModelRecord* model);
-    virtual bool resolveModelHeirarchy(tModelRecord* model);
-    virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);
-    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model) { return true; }
-    virtual bool resolveMaterial(tMaterialRecord* material);
-    virtual bool resolveMaterialBlocks(int count, tMaterialBlockRecord* blocks);
-    virtual bool resolveAnimation(tAnimRecord* anim, void* base);
-    virtual bool resolveChannel(tChannelRecord* channel, void* base);
-    virtual bool resolveInstance(tInstanceRecord* instance);
-    virtual bool resolveParticleModel(tParticleModelRecord* model);
-    virtual bool resolveParticleModelHeirarchy(tParticleModelRecord* model);
-    virtual bool resolveParticleMesh(tParticleMeshRecord* mesh);
-    virtual bool resolveParticleInstance(tParticleInstanceRecord* instance);
-    virtual bool resolveSpline(tSplineRecord* spline);
+    virtual bool resolveModel(tModelRecord* pModel);
+    virtual bool resolveModelHeirarchy(tModelRecord* pModel);
+    virtual bool resolveMesh(tMeshRecord* pMesh, tModelRecord* pModel);
+    virtual bool resolveMeshContext(tMeshContextRecord* pContext, tModelRecord* pModel) { return true; }
+    virtual bool resolveMaterial(tMaterialRecord* pMaterial);
+    virtual bool resolveMaterialBlocks(int iNumBlocks, tMaterialBlockRecord* pMaterialBlocks);
+    virtual bool resolveAnimation(tAnimRecord* pAnimation, void* pBase);
+    virtual bool resolveChannel(tChannelRecord* pChannel, void* pBase);
+    virtual bool resolveInstance(tInstanceRecord* pInstance);
+    virtual bool resolveParticleModel(tParticleModelRecord* pModel);
+    virtual bool resolveParticleModelHeirarchy(tParticleModelRecord* pModel);
+    virtual bool resolveParticleMesh(tParticleMeshRecord* pMesh);
+    virtual bool resolveParticleInstance(tParticleInstanceRecord* pInstance);
+    virtual bool resolveSpline(tSplineRecord* pSpline);
     virtual bool resolveCollideModel(tResourceID RID, tCollideModelRecord* pCollideModel);
 
-    virtual bool resolveHalo(tHaloRecord* halo);
-    virtual bool resolveLight(tLightRecord* light);
-    virtual bool unresolveLight(tLightRecord* light);
+    virtual bool resolveHalo(tHaloRecord* pLightHalo);
+    virtual bool resolveLight(tLightRecord* pRTLight);
+    virtual bool unresolveLight(tLightRecord* pRTLight);
 
     /* 0x0 */ cWorld* mp_World;
     /* 0x4 */ tCollideRecord* m_pDummyCollideRecord;

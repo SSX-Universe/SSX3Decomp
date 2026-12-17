@@ -21,8 +21,8 @@ char D_004A3670[] = "mPath";
 INCLUDE_ASM("sound/banksys", __8cBankSysii14eSOUNDDEF_MODE);
 
 #ifdef SKIP_ASM
-cBankSys::cBankSys(int maxBanks, eSOUNDDEF_MODE mode)
-    : cSoundSys(mode), cBankManager(maxBanks, mode)
+cBankSys::cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
+    : cSoundSys(audioMode), cBankManager(MaxBanks, audioMode)
 {
     gBankSys = this;
     mBank = new ("mBank", 0, 0) int[4];
@@ -47,11 +47,11 @@ INCLUDE_ASM("sound/banksys", Play2DCallback__8cBankSysP16cMonitorInstance);
 #ifdef SKIP_ASM
 // The monitor callback of a delayed 2D sound: plays patch mData2 of bank mData1 at volume mData3 under the volume
 // control in mPtr (PSP name). The last call is the PSP's cBankSys::SFX_End.
-int cBankSys::Play2DCallback(cMonitorInstance* instance)
+int cBankSys::Play2DCallback(cMonitorInstance* Inst)
 {
-    gBankSys->SFX_Begin(instance->mData1, instance->mData2);
-    gBankSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
-    gBankSys->OPTS_Vol(instance->mData3);
+    gBankSys->SFX_Begin(Inst->mData1, Inst->mData2);
+    gBankSys->OPTS_VolControl(static_cast<float*>(Inst->mPtr));
+    gBankSys->OPTS_Vol(Inst->mData3);
     gBankSys->SFX_End();
     return 1;
 }
@@ -61,12 +61,12 @@ INCLUDE_ASM("sound/banksys", Play2DCallbackWithPitchMult__8cBankSysP16cMonitorIn
 #ifdef SKIP_ASM
 // The monitor callback of a delayed 2D sound with a pitch: like Play2DCallback (patch mData2 of bank mData1 at volume
 // mData3 under the volume control in mPtr), with mData4 as the pitch multiplier (PSP name).
-int cBankSys::Play2DCallbackWithPitchMult(cMonitorInstance* instance)
+int cBankSys::Play2DCallbackWithPitchMult(cMonitorInstance* Inst)
 {
-    gBankSys->SFX_Begin(instance->mData1, instance->mData2);
-    gBankSys->OPTS_VolControl(static_cast<float*>(instance->mPtr));
-    gBankSys->OPTS_Vol(instance->mData3);
-    gBankSys->OPTS_PitchMult(instance->mData4);
+    gBankSys->SFX_Begin(Inst->mData1, Inst->mData2);
+    gBankSys->OPTS_VolControl(static_cast<float*>(Inst->mPtr));
+    gBankSys->OPTS_Vol(Inst->mData3);
+    gBankSys->OPTS_PitchMult(Inst->mData4);
     gBankSys->SFX_End();
     return 1;
 }

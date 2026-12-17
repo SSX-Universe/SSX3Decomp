@@ -19,15 +19,15 @@ class cPlayer : public cRiderHandler {
 public:
     cPlayer();
     ~cPlayer();
-    virtual void getControlCmd(tControlCmd& cmd);
+    virtual void getControlCmd(tControlCmd& _cmd);
     // cRider slots 16 to 19 (PS2 only; empty on cRider): the pad rumble.
     virtual void vibrationReset(); // stops the rumble
     virtual void vibrationBump(float speed); // a wipeout hit the ground at this speed
     virtual void vibrationRumble(float amount); // called while getting up, from 2 down to 0
     virtual void vibrationUpdate(); // passes the rumble to the pad
-    virtual float scorePath(cAIPath* path); // cRider slot 20 (PSP name)
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual float scorePath(cAIPath* CurrentPath); // cRider slot 20 (PSP name)
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
     // Unnamed (see docs/unnamed_symbols.md): which Trick1-15 or UberGrind1-4 input is on, counted from 0, or -1.
     int getGrabHeld();
     int getUberGrindHeld();
@@ -56,7 +56,7 @@ public:
 // Out-of-line copies in inline/player_1446D0 (#pragma implementation).
 
 // Slot 20 of cPlayer's cRider vtable (0x4583A8): a human rider doesn't score AI paths.
-inline float cPlayer::scorePath(cAIPath* path)
+inline float cPlayer::scorePath(cAIPath* CurrentPath)
 {
     return 0.0f;
 }

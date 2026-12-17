@@ -22,15 +22,15 @@ struct cBoostNodeState {
 // A boost pad (PSP name). cInstanceNode is followed by the state at 0x20.
 class cBoostNode : public cInstanceNode, public cBoostNodeState {
 public:
-    cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* instance, tMakeBoostData* data);
-    cBoostNode(const int id, cBxReplayFrame* data);
+    cBoostNode(const int bucket, const tObjNodeType type, tInstanceRecord* pInstance, tMakeBoostData* cdata);
+    cBoostNode(const int bucket, cBxReplayFrame* data);
     virtual ~cBoostNode();
     virtual void update();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     // New virtuals, in the PSP declaration order (retail vtable 0x004914E0, slots 47 to 50).
-    virtual void applyBoost(cBeing* being);
-    virtual void applyDrag(cBeing* being);
+    virtual void applyBoost(cBeing* pBeing);
+    virtual void applyDrag(cBeing* pBeing);
     virtual void boostStart();
     virtual void boostEnd();
 };

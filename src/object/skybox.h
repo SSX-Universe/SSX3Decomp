@@ -11,7 +11,7 @@ class cSkyBox : public cObjNode {
 public:
     cSkyBox();
     virtual ~cSkyBox();
-    void setSection(int sectionId);
+    void setSection(int sectionid);
     void reset();
     void render();
     int getSection() const { return m_iSectionID; }

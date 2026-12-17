@@ -21,8 +21,8 @@ public:
     // updateRiderFX, renderRiderFX). The PSP versions take the rider; the PS2 uses its cRider base.
     void reset();
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
-    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
+    void writeToReplayFrame(cReplayFramePtr* data) {}
+    void readFromReplayFrame(cReplayFramePtr* data) { reset(); }
     void update();
     void render();
     /* 0x04 */ float PulseAng;

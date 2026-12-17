@@ -94,7 +94,7 @@ struct tChatMessage {
     /* 0x0C */ cBXString Text;
 };
 
-void usprintf(unsigned short* dest, const char* format, ...);
+void usprintf(unsigned short* s, const char* fmt, ...);
 
 // What event 0xE3 passes: one player's lobby record (no source name).
 struct tPlayerReply {

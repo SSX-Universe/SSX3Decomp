@@ -11,17 +11,17 @@
 class cOVState_SAVEREPLAY : public cFEMemCard {
 public:
     cOVState_SAVEREPLAY(); // the default constructor (never called)
-    cOVState_SAVEREPLAY(cUIEngine* engine, tOVStateEnum state);
+    cOVState_SAVEREPLAY(cUIEngine* pEngine, tOVStateEnum eOVState);
     virtual ~cOVState_SAVEREPLAY();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void onPopupEvent(cUIState* pPopup, unsigned int Event);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     virtual void displayStatus(); // slot 26
     virtual void updateDone(); // slot 33
-    virtual void hideActionButtons(bool hide); // slot 37
-    virtual void hideDeleteButton(bool hide); // slot 38
-    virtual void hideMainButton(bool hide, bool other); // slot 39
+    virtual void hideActionButtons(bool bHide); // slot 37
+    virtual void hideDeleteButton(bool bHide); // slot 38
+    virtual void hideMainButton(bool bLoadHide, bool bSaveHide); // slot 39
 
     /* 0x22C */ bool mIsHidden; // the action button prompts are hidden
     /* 0x230 */ unsigned short mTitle[32]; // scratch for each slot's title
@@ -31,16 +31,16 @@ public:
 class cOVState_SAVEOPTIONS : public cFEMemCard {
 public:
     cOVState_SAVEOPTIONS(); // the default constructor (never called)
-    cOVState_SAVEOPTIONS(cUIEngine* engine, tOVStateEnum state);
+    cOVState_SAVEOPTIONS(cUIEngine* pEngine, tOVStateEnum eOVState);
     virtual ~cOVState_SAVEOPTIONS();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     virtual void displayStatus(); // slot 26
     virtual void updateDone(); // slot 33
-    virtual void hideActionButtons(bool hide); // slot 37
-    virtual void hideDeleteButton(bool hide); // slot 38
-    virtual void hideMainButton(bool hide, bool other); // slot 39
+    virtual void hideActionButtons(bool bHide); // slot 37
+    virtual void hideDeleteButton(bool bHide); // slot 38
+    virtual void hideMainButton(bool bLoadHide, bool bSaveHide); // slot 39
 
     /* 0x22C */ bool mIsHidden;
     /* 0x230 */ unsigned short mTitle[32]; // the save slot's title

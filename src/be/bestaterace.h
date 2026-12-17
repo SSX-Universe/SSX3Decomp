@@ -10,7 +10,7 @@ class cBERaceState : public cBEState {
 public:
     cBERaceState() {}
     static cBEState* getState(eBE_State state);
-    virtual cBEInterface* getInterface(eBE_Interface kind);
+    virtual cBEInterface* getInterface(eBE_Interface interfaceType);
     virtual void onExit();
     virtual void onEnter();
     // Deletes the state object (PSP name; emitted by #pragma implementation).

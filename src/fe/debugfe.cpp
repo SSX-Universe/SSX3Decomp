@@ -45,15 +45,15 @@ void runDnasAuth();
 
 #ifdef SKIP_ASM
 // PSP free functions, inlined on the PS2.
-static inline bool isSpace(char c)
+static inline bool isSpace(char p)
 {
-    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+    return p == ' ' || p == '\t' || p == '\n' || p == '\r';
 }
 
-static inline bool isFileChar(char c)
+static inline bool isFileChar(char p)
 {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '.' ||
-           c == '-' || c == '/';
+    return (p >= 'a' && p <= 'z') || (p >= 'A' && p <= 'Z') || (p >= '0' && p <= '9') || p == '_' || p == '.' ||
+           p == '-' || p == '/';
 }
 #endif
 
@@ -91,13 +91,13 @@ char D_004A1348[] = "menu";
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 #ifdef SKIP_ASM
-bool cTrackFileMan::testWCBAMStartLocation(eBELocationID location)
+bool cTrackFileMan::testWCBAMStartLocation(eBELocationID loc)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (newRace->getLocationType(location) == kLOCATIONTYPE_HUB) {
+    if (newRace->getLocationType(loc) == kLOCATIONTYPE_HUB) {
         return true;
     }
-    if (location == kLOCATION_ABC1 || location == kLOCATION_DBC2 || location == kLOCATION_EBC3) {
+    if (loc == kLOCATION_ABC1 || loc == kLOCATION_DBC2 || loc == kLOCATION_EBC3) {
         return true;
     }
     return false;
@@ -107,32 +107,32 @@ bool cTrackFileMan::testWCBAMStartLocation(eBELocationID location)
 INCLUDE_ASM("fe/debugfe", getNextWCBAMStartLocation__13cTrackFileMani);
 #ifdef SKIP_ASM
 // The next location (wrapping) that can start a world circuit or big mountain run, or -1.
-int cTrackFileMan::getNextWCBAMStartLocation(int location)
+int cTrackFileMan::getNextWCBAMStartLocation(int i)
 {
     if (NumWCBAMStartLocations == 0) {
         return -1;
     }
-    location = (location + 1) % NumLocations;
-    while (!LocationInfo[location].bIsWCBAMStart) {
-        location = (location + 1) % NumLocations;
+    i = (i + 1) % NumLocations;
+    while (!LocationInfo[i].bIsWCBAMStart) {
+        i = (i + 1) % NumLocations;
     }
-    return location;
+    return i;
 }
 #endif
 
 INCLUDE_ASM("fe/debugfe", getPrevWCBAMStartLocation__13cTrackFileMani);
 #ifdef SKIP_ASM
 // The previous location (wrapping) that can start a world circuit or big mountain run, or -1.
-int cTrackFileMan::getPrevWCBAMStartLocation(int location)
+int cTrackFileMan::getPrevWCBAMStartLocation(int i)
 {
     if (NumWCBAMStartLocations == 0) {
         return -1;
     }
-    location = (location + NumLocations - 1) % NumLocations;
-    while (!LocationInfo[location].bIsWCBAMStart) {
-        location = (location + NumLocations - 1) % NumLocations;
+    i = (i + NumLocations - 1) % NumLocations;
+    while (!LocationInfo[i].bIsWCBAMStart) {
+        i = (i + NumLocations - 1) % NumLocations;
     }
-    return location;
+    return i;
 }
 #endif
 
@@ -140,10 +140,10 @@ INCLUDE_ASM("fe/debugfe", legalTrackMode__13cTrackFileMani11eBEGameMode);
 #ifdef SKIP_ASM
 // Whether the location's track can be played in the game mode. Mode 3 takes the halfpipes and mode 4 any
 // course, so they are written as raw values (the header's TIMETRIAL = 3 and HALFPIPE = 4 are the PSP values).
-bool cTrackFileMan::legalTrackMode(int location, eBEGameMode mode)
+bool cTrackFileMan::legalTrackMode(int i, eBEGameMode mode)
 {
-    if (location >= 0 && location < NumLocations) {
-        eBELocationID id = LocationInfo[location].locationID;
+    if (i >= 0 && i < NumLocations) {
+        eBELocationID id = LocationInfo[i].locationID;
         switch (mode) {
         case kGAMEMODE_RACE:
             if (id >= kLOCATION_ARA1 && id <= kLOCATION_ERA5) {
@@ -190,12 +190,12 @@ INCLUDE_ASM("fe/debugfe", getNextLocation__13cTrackFileMani11eBEGameMode);
 // The next location (wrapping around) that's legal for the game mode, or -1.
 int cTrackFileMan::getNextLocation(int location, eBEGameMode mode)
 {
-    int next = (location + 1) % NumLocations;
+    int iCnt = (location + 1) % NumLocations;
     for (int i = 0; i < NumLocations; i++) {
-        if (legalTrackMode(next, mode)) {
-            return next;
+        if (legalTrackMode(iCnt, mode)) {
+            return iCnt;
         }
-        next = (next + 1) % NumLocations;
+        iCnt = (iCnt + 1) % NumLocations;
     }
     return -1;
 }
@@ -206,12 +206,12 @@ INCLUDE_ASM("fe/debugfe", getPrevLocation__13cTrackFileMani11eBEGameMode);
 // The previous location (wrapping around) legal for the game mode, or -1.
 int cTrackFileMan::getPrevLocation(int location, eBEGameMode mode)
 {
-    int prev = (location + NumLocations - 1) % NumLocations;
+    int iCnt = (location + NumLocations - 1) % NumLocations;
     for (int i = 0; i < NumLocations; i++) {
-        if (legalTrackMode(prev, mode)) {
-            return prev;
+        if (legalTrackMode(iCnt, mode)) {
+            return iCnt;
         }
-        prev = (prev + NumLocations - 1) % NumLocations;
+        iCnt = (iCnt + NumLocations - 1) % NumLocations;
     }
     return -1;
 }
@@ -220,10 +220,10 @@ int cTrackFileMan::getPrevLocation(int location, eBEGameMode mode)
 INCLUDE_ASM("fe/debugfe", scanTrackIndex__13cTrackFileManPCc);
 #ifdef SKIP_ASM
 // Reads a list of track file names and adds each one the big file has.
-void cTrackFileMan::scanTrackIndex(const char* indexFile)
+void cTrackFileMan::scanTrackIndex(const char* indexname)
 {
     int size;
-    char* buf = FILE_loadsizez(indexFile, &size, 0x100);
+    char* buf = FILE_loadsizez(indexname, &size, 0x100);
     if (buf == 0) {
         return;
     }
@@ -316,36 +316,36 @@ void cTrackFileMan::scanLocations()
 INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManPCcT1);
 #ifdef SKIP_ASM
 // Whether the big file has this section and the list doesn't have it yet.
-bool cTrackFileMan::checkLocation(const char* file, const char* bigFile)
+bool cTrackFileMan::checkLocation(const char* sLocationFile, const char* sBigFile)
 {
     for (int i = 0; i < NumLocations; i++) {
-        if (strcasecmp(file, LocationInfo[i].File) == 0 && strcasecmp(bigFile, LocationInfo[i].BigFile) == 0) {
+        if (strcasecmp(sLocationFile, LocationInfo[i].File) == 0 && strcasecmp(sBigFile, LocationInfo[i].BigFile) == 0) {
             return false;
         }
     }
-    cBXString path = D_0045CE20 + cBXString(bigFile);
-    cBigFile big(path + D_004A1298, 0x100);
-    cWorld::tWorldSectionScan scan;
-    scan.sectionName = file;
-    bool found = false;
-    if (cWorld::isValidMap(path, 1, &scan)) {
-        found = scan.bFound;
+    cBXString path = D_0045CE20 + cBXString(sBigFile);
+    cBigFile bigfile(path + D_004A1298, 0x100);
+    cWorld::tWorldSectionScan sectionScan;
+    sectionScan.sectionName = sLocationFile;
+    bool bOK = false;
+    if (cWorld::isValidMap(path, 1, &sectionScan)) {
+        bOK = sectionScan.bFound;
     }
-    return found;
+    return bOK;
 }
 #endif
 
 INCLUDE_ASM("fe/debugfe", checkLocation__13cTrackFileManiPQ26cWorld17tWorldSectionScanPCc);
 #ifdef SKIP_ASM
-bool cTrackFileMan::checkLocation(int count, cWorld::tWorldSectionScan* sections, const char* bigFile)
+bool cTrackFileMan::checkLocation(int iNumSectionScan, cWorld::tWorldSectionScan* pSectionScan, const char* sBigFile)
 {
     bool unlisted = false;
     int i = 0;
-    for (; i < count; i++) {
+    for (; i < iNumSectionScan; i++) {
         bool found = false;
         for (int j = 0; j < NumLocations; j++) {
-            if (strcasecmp(sections[i].sectionName, LocationInfo[j].File) == 0 &&
-                strcasecmp(bigFile, LocationInfo[j].BigFile) == 0) {
+            if (strcasecmp(pSectionScan[i].sectionName, LocationInfo[j].File) == 0 &&
+                strcasecmp(sBigFile, LocationInfo[j].BigFile) == 0) {
                 found = true;
                 break;
             }
@@ -359,19 +359,19 @@ bool cTrackFileMan::checkLocation(int count, cWorld::tWorldSectionScan* sections
         return false;
     }
 
-    cBXString path = D_0045CE20 + cBXString(bigFile);
+    cBXString path = D_0045CE20 + cBXString(sBigFile);
     cBigFile big(path + D_004A1298, 0x100);
-    bool valid = cWorld::isValidMap(path, count, sections);
+    bool valid = cWorld::isValidMap(path, iNumSectionScan, pSectionScan);
     if (!valid) {
         return false;
     }
     // Clear the sections the list already has.
-    for (int k = 0; k < count; k++) {
-        if (sections[k].bFound) {
+    for (int k = 0; k < iNumSectionScan; k++) {
+        if (pSectionScan[k].bFound) {
             for (int j = 0; j < NumLocations; j++) {
-                if (strcasecmp(sections[k].sectionName, LocationInfo[j].File) == 0 &&
-                    strcasecmp(bigFile, LocationInfo[j].BigFile) == 0) {
-                    sections[k].bFound = false;
+                if (strcasecmp(pSectionScan[k].sectionName, LocationInfo[j].File) == 0 &&
+                    strcasecmp(sBigFile, LocationInfo[j].BigFile) == 0) {
+                    pSectionScan[k].bFound = false;
                     break;
                 }
             }
@@ -598,8 +598,8 @@ void cDebugMenuScreen::update()
             SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
         }
     }
-    int key = static_cast<int>(SSXApp->getInput(0)->getValue(kIS_MenuKey));
-    if (key == 0 && CurrentBack == -1) {
+    int menukey = static_cast<int>(SSXApp->getInput(0)->getValue(kIS_MenuKey));
+    if (menukey == 0 && CurrentBack == -1) {
         SelectedItem = (SelectedItem - 1 + 15) % 15;
         if (SelectedItem == 13) {
             // Skip the lobby without a connection, and the network line too without the comm system.
@@ -611,7 +611,7 @@ void cDebugMenuScreen::update()
         }
         return;
     }
-    if (key == 1 && CurrentBack == -1) {
+    if (menukey == 1 && CurrentBack == -1) {
         SelectedItem = (SelectedItem + 1) % 15;
         if (SelectedItem == 12 && !cCommSystem::mCommSystem) {
             SelectedItem = (SelectedItem + 2 + 15) % 15;
@@ -627,7 +627,7 @@ void cDebugMenuScreen::update()
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             int path = newRace->getGamePath();
-            if (key == 3) {
+            if (menukey == 3) {
                 path = (path + 1) % 3;
                 if (path == kGAMEPATH_WORLDCIRCUIT) {
                     if (TrackFileMan.getNumWCBAMStartLocation()) {
@@ -640,7 +640,7 @@ void cDebugMenuScreen::update()
                     }
                 }
                 setGamePath(path);
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 path = (path + 2) % 3;
                 if (path == kGAMEPATH_WORLDCIRCUIT) {
                     if (TrackFileMan.getNumWCBAMStartLocation()) {
@@ -700,13 +700,13 @@ void cDebugMenuScreen::update()
                 newRace->submit();
             } else {
                 eBEGameMode mode = newRace->getGameMode();
-                if (key == 3 || key == 2) {
+                if (menukey == 3 || menukey == 2) {
                     bool moved = false;
                     do {
                         do {
-                            if (key == 3) {
+                            if (menukey == 3) {
                                 mode = static_cast<eBEGameMode>((mode + 1) % 7);
-                            } else if (key == 2) {
+                            } else if (menukey == 2) {
                                 mode = static_cast<eBEGameMode>((mode + 6) % 7);
                             }
                         } while (!newRace->setGameMode(mode));
@@ -750,11 +750,11 @@ void cDebugMenuScreen::update()
             if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
                 newRace->setGameMode(kGAMEMODE_FREERIDE);
                 newRace->setNumberAI(0);
-            } else if (key == 3 || key == 2) {
+            } else if (menukey == 3 || menukey == 2) {
                 do {
-                    if (key == 3) {
+                    if (menukey == 3) {
                         event = (event + 1) % 14;
-                    } else if (key == 2) {
+                    } else if (menukey == 2) {
                         event = (event + 13) % 14;
                     }
                 } while (!newRace->setGameEvent(static_cast<eBEGameEvent>(event)));
@@ -775,10 +775,10 @@ void cDebugMenuScreen::update()
             cBENewPlayerInterface* newPlayer =
                 static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
             bool firstTime = newPlayer->isFirstTimeWC(0);
-            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && (key == 3 || key == 2)) {
-                if (key == 3) {
+            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && (menukey == 3 || menukey == 2)) {
+                if (menukey == 3) {
                     firstTime = true;
-                } else if (key == 2) {
+                } else if (menukey == 2) {
                     firstTime = false;
                 }
                 newPlayer->setIsFirstTimeWC(0, firstTime);
@@ -790,17 +790,17 @@ void cDebugMenuScreen::update()
         case 4: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
-            if (key == 3 || key == 2) {
+            if (menukey == 3 || menukey == 2) {
                 if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-                    if (key == 3) {
+                    if (menukey == 3) {
                         currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
-                    } else if (key == 2) {
+                    } else if (menukey == 2) {
                         currentLocation = TrackFileMan.getPrevWCBAMStartLocation(currentLocation);
                     }
                 } else {
                     eBEGameMode mode = newRace->getGameMode();
                     do {
-                        if (key == 3) {
+                        if (menukey == 3) {
                             currentLocation = TrackFileMan.getNextLocation(currentLocation, newRace->getGameMode());
                         } else {
                             currentLocation = TrackFileMan.getPrevLocation(currentLocation, newRace->getGameMode());
@@ -827,9 +827,9 @@ void cDebugMenuScreen::update()
         }
         case 7:
             // The PS2 has one board (homo) type, so both directions wrap to it.
-            if (key == 3) {
+            if (menukey == 3) {
                 CurrentHomo = (CurrentHomo + 1) % 1;
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 CurrentHomo = (CurrentHomo + 1 - 1) % 1;
             }
             SSXApp->getBE()->setHomoType(CurrentHomo);
@@ -837,9 +837,9 @@ void cDebugMenuScreen::update()
         case 5: {
             cBENewPlayerInterface* newPlayer =
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-            if (key == 3) {
+            if (menukey == 3) {
                 CurrentChar = (CurrentChar + 1) % 10;
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 CurrentChar = (CurrentChar + 9) % 10;
             }
             newPlayer->setPlayerCharID(0, CurrentChar);
@@ -847,7 +847,7 @@ void cDebugMenuScreen::update()
             break;
         }
         case 6: {
-            if (key == 3 || key == 2) {
+            if (menukey == 3 || menukey == 2) {
                 CurrentMap = !CurrentMap;
             }
             cBENewPlayerInterface* newPlayer =
@@ -866,40 +866,40 @@ void cDebugMenuScreen::update()
                 number = maxAI;
             }
             do {
-                if (key == 3) {
+                if (menukey == 3) {
                     number = (newRace->getAIRiders_Num() + 1) % (maxAI + 1);
-                } else if (key == 2) {
+                } else if (menukey == 2) {
                     number = (newRace->getAIRiders_Num() + maxAI) % (maxAI + 1);
                 }
-            } while (!newRace->setNumberAI(number) && (key == 3 || key == 2));
+            } while (!newRace->setNumberAI(number) && (menukey == 3 || menukey == 2));
             newRace->submit();
             break;
         }
         case 9:
-            if (key == 3) {
+            if (menukey == 3) {
                 CurrentBack = (CurrentBack + 2) % (BackgroundMan.getNumImages() + 1) - 1;
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 CurrentBack = (CurrentBack + BackgroundMan.getNumImages() + 1) % (BackgroundMan.getNumImages() + 1) - 1;
             }
             BackgroundMan.setActiveImage(CurrentBack);
             break;
         case 10:
-            if (key == 3 || key == 2) {
+            if (menukey == 3 || menukey == 2) {
                 cGraphicsMan::TheGraphicsMan->SetDTV(!cGraphicsMan::TheGraphicsMan->GetDTV());
             }
             break;
         case 11:
-            if (key == 3) {
+            if (menukey == 3) {
                 CurrentPlayList = (CurrentPlayList + 1) % cAudioInterface::bxAudio()->mNumPlayLists;
                 cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 int count = cAudioInterface::bxAudio()->mNumPlayLists;
                 CurrentPlayList = (CurrentPlayList + count - 1) % cAudioInterface::bxAudio()->mNumPlayLists;
                 cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
             }
             break;
         case 12: {
-            if (key == 6) {
+            if (menukey == 6) {
                 if (CurrentNetMode == 3) {
                     launchNetGui();
                 }
@@ -910,12 +910,12 @@ void cDebugMenuScreen::update()
             if (!cCommSystem::mCommSystem) {
                 return;
             }
-            if (key == 3) {
+            if (menukey == 3) {
                 CurrentNetMode++;
                 if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
                     CurrentNetMode = 3;
                 }
-            } else if (key == 2) {
+            } else if (menukey == 2) {
                 CurrentNetMode--;
                 if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
                     CurrentNetMode = 0;
@@ -954,7 +954,7 @@ void cDebugMenuScreen::update()
             if (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0) {
                 return;
             }
-            if (key == 6) {
+            if (menukey == 6) {
                 SSXApp->DebugFE->ActiveScreen = SSXApp->DebugFE->Screens[1];
             }
             break;
@@ -962,7 +962,7 @@ void cDebugMenuScreen::update()
             break;
         }
     }
-    if (key == 3 || key == 2) {
+    if (menukey == 3 || menukey == 2) {
         cBENewPlayerInterface* newPlayer =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         CurrentHomo = SSXApp->getBE()->HomoType;
@@ -1094,12 +1094,12 @@ void cDebugMenuScreen::draw()
 INCLUDE_ASM("fe/debugfe", setGamePath__16cDebugMenuScreeni);
 #ifdef SKIP_ASM
 // Switches the new race to a game path, remembering the game mode last used on each path.
-void cDebugMenuScreen::setGamePath(int path)
+void cDebugMenuScreen::setGamePath(int newPath)
 {
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
     LastGamePathGameMode[newRace->getGamePath()] = newRace->getGameMode();
-    newRace->setGamePath(static_cast<eBEGamePath>(path));
-    newRace->setGameMode(static_cast<eBEGameMode>(LastGamePathGameMode[path]));
+    newRace->setGamePath(static_cast<eBEGamePath>(newPath));
+    newRace->setGameMode(static_cast<eBEGameMode>(LastGamePathGameMode[newPath]));
     newRace->submit();
 }
 #endif
@@ -1182,24 +1182,24 @@ INCLUDE_ASM("fe/debugfe", getMaxAIRiders__16cDebugMenuScreen11eBEGamePath11eBEGa
 #ifdef SKIP_ASM
 int cDebugMenuScreen::getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event)
 {
-    int maxRiders = 5;
+    int iMaxAIRiders = 5;
     if (path == kGAMEPATH_MULTIPLAYER) {
-        maxRiders = 4;
+        iMaxAIRiders = 4;
     }
     switch (mode) {
     case kGAMEMODE_RACE:
     case kGAMEMODE_FREERIDE:
     case kGAMEMODE_TIMECHALLENGE:
     case kGAMEMODE_PNTSCHALLENGE:
-        maxRiders = 0;
+        iMaxAIRiders = 0;
         break;
     case kGAMEMODE_SLOPESTYLE:
     case kGAMEMODE_BIGAIR:
     case kGAMEMODE_HALFPIPE:
-        maxRiders = 1;
+        iMaxAIRiders = 1;
         break;
     }
-    return maxRiders;
+    return iMaxAIRiders;
 }
 #endif
 
@@ -2000,13 +2000,13 @@ void cHeartBeat::update()
 INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
 #ifdef SKIP_ASM
 // Draws the trail oldest first, fading in as it gets newer, then the current point.
-void cHeartBeat::draw(int textureId)
+void cHeartBeat::draw(int tid)
 {
     cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 13);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
     t2Vector size(6.0f, 6.0f);
-    cGraphicsMan::TheGraphicsMan->SetTexture(textureId, 0);
+    cGraphicsMan::TheGraphicsMan->SetTexture(tid, 0);
     for (int i = 1; i < 64; i++) {
         const t2Vector& point = History[(HistoryIdx + i) % 64];
         float t = i / 64.0f;

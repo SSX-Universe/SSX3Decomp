@@ -26,16 +26,16 @@ public:
 // An animated node that rocks about a pivot when pushed.
 class cAnimTeeterNode : public cAnimTeeterNodeState, public cAnimNode {
 public:
-    cAnimTeeterNode(const int id, tInstanceRecord* instance, const struct tMakeAnimTeeterData* data);
+    cAnimTeeterNode(const int bucket, tInstanceRecord* pInstance, const struct tMakeAnimTeeterData* adata);
     cAnimTeeterNode(const int id, tObjNodeType type, tInstanceRecord* instance);
-    cAnimTeeterNode(const int id, cBxReplayFrame* data);
+    cAnimTeeterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cAnimTeeterNode();
     virtual void* getNodeState();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual bool updateNode();
     int getAnimDir() const;
     virtual float getAnimSpeed();
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
 };
 
 // Inline bodies (their out-of-line copies are in inline/animteeter_361400).

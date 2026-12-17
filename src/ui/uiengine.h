@@ -28,9 +28,9 @@ struct cUIFontEntry {
     cFont* getFont() { return mpFont; }
     unsigned int getHashName() const { return mHashID; }
     const char* getFileName() const { return mpFileName; }
-    void setFont(cFont* font) { mpFont = font; }
-    void setHashName(unsigned int hashName) { mHashID = hashName; }
-    void setFileName(const char* pFileName) { mpFileName = pFileName; }
+    void setFont(cFont* pFont) { mpFont = pFont; }
+    void setHashName(unsigned int id) { mHashID = id; }
+    void setFileName(const char* pName) { mpFileName = pName; }
 
     /* 0x0 */ unsigned int mHashID;
     /* 0x4 */ const char* mpFileName;
@@ -42,12 +42,12 @@ public:
     cUIFontInterface() : mpFontTableHeader(0), mFontCount(0), mpEngine(0), mpFontPath(0), mpFontExt(0) {}
     ~cUIFontInterface() { purgeFonts(); }
     void setData(tUIFontTableHeader* header); // PSP name
-    cFont* getFont(unsigned char index) { return mFontEntry[index].getFont(); }
-    void addFontEntry(int index, char* pFileName, unsigned int hashName);
-    cFont* getFontByHashName(unsigned int hashName);
+    cFont* getFont(unsigned char id) { return mFontEntry[id].getFont(); }
+    void addFontEntry(int index, char* pszFontName, unsigned int hashID);
+    cFont* getFontByHashName(unsigned int hashname);
     void purgeFonts();
     void loadFonts();
-    void setFont(char index, cFont* font) { mFontEntry[index].setFont(font); }
+    void setFont(char id, cFont* pFont) { mFontEntry[id].setFont(pFont); }
 
     /* 0x00 */ tUIFontTableHeader* mpFontTableHeader;
     /* 0x04 */ cUIFontEntry mFontEntry[4];
@@ -73,11 +73,11 @@ public:
 
     cUILocaleInterface() : mDisplayMode(0), mLanguage(0), mNumLanguages(0) {}
     virtual ~cUILocaleInterface() {}
-    virtual void setDisplayMode(char mode);
-    virtual void setLanguage(char language);
-    virtual unsigned short* getStringByHash(unsigned int hash);
+    virtual void setDisplayMode(char m);
+    virtual void setLanguage(char l);
+    virtual unsigned short* getStringByHash(unsigned int StringID);
     // getStringByIndex is cFELocale's own virtual: retail's vtable here ends with getStringByHash.
-    void setTextNumCharFlag(bool flag); // PSP name
+    void setTextNumCharFlag(bool b); // PSP name
 
     /* 0x0 */ char mDisplayMode;
     /* 0x1 */ char mLanguage;
@@ -159,9 +159,9 @@ class cUISoundInterface;
 class cUITextureBank {
 public:
     ~cUITextureBank();
-    cTextureElement* getElementByHashname(unsigned int hash);
+    cTextureElement* getElementByHashname(unsigned int hashname);
     unsigned int getTextureByHashname(unsigned int hash); // PSP name
-    void setData(const char* pFileName, char* pData);
+    void setData(const char* pShapeName, char* pData);
 
     /* 0x00 */ tUITextureTableHeader* mpTextureTableHeader;
     /* 0x04 */ int* mpTexturesIDs;
@@ -194,7 +194,7 @@ public:
     void render2D();
     void render3D(); // PSP name
     void update();
-    bool loadFile(const char* pName);
+    bool loadFile(const char* pszFilename);
     const tUIHeaderBlock* getHeaderBlock() const { return reinterpret_cast<const tUIHeaderBlock*>(mpData); }
     tUIScreenBlock* getScreenBlock() const
     {
@@ -208,7 +208,7 @@ public:
     void setLocaleInterface(cUILocaleInterface* locale) { mpLocaleInterface = locale; } // PSP name
     void setSoundInterface(cUISoundInterface* sound) { mpSound = sound; } // PSP name
     cUILocaleInterface* getLocaleInterface() { return mpLocaleInterface; }
-    cUIScreen* addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen);
+    cUIScreen* addScreenByHashName(cUIState* pState, unsigned int hashname, cUIScreen* pScreen);
     cUICustomInterface* getCustomInterface() { return mpCustomInterface; }
     cUIAnimationBank* getAnimBank() { return &mAnimBank; }
     cUIStateStack* getStateStack() { return &mStateStack; }
@@ -229,15 +229,15 @@ public:
 // Out-of-line copies in inline/uiengine_1DCBD8 (#pragma implementation).
 
 // Mode 2 turns on the text character-count option.
-inline void cUILocaleInterface::setDisplayMode(char mode)
+inline void cUILocaleInterface::setDisplayMode(char m)
 {
-    mDisplayMode = mode;
-    setTextNumCharFlag(mode == 2);
+    mDisplayMode = m;
+    setTextNumCharFlag(m == 2);
 }
 
-inline void cUILocaleInterface::setLanguage(char language)
+inline void cUILocaleInterface::setLanguage(char l)
 {
-    mLanguage = language;
+    mLanguage = l;
 }
 
 inline cUILocaleInterface::tAttrLocale::tAttrLocale()
@@ -246,16 +246,16 @@ inline cUILocaleInterface::tAttrLocale::tAttrLocale()
 }
 
 // Bit 3 of mAttrLocale (the PSP's mTextNumChar): retail writes it through the word that starts the object.
-inline void cUILocaleInterface::setTextNumCharFlag(bool flag)
+inline void cUILocaleInterface::setTextNumCharFlag(bool b)
 {
     struct tLocaleWord {
         unsigned int mOther : 27;
         unsigned int mTextNumChar : 1;
     };
-    reinterpret_cast<tLocaleWord*>(this)->mTextNumChar = flag != 0;
+    reinterpret_cast<tLocaleWord*>(this)->mTextNumChar = b != 0;
 }
 
-inline unsigned short* cUILocaleInterface::getStringByHash(unsigned int hash)
+inline unsigned short* cUILocaleInterface::getStringByHash(unsigned int StringID)
 {
     return 0;
 }

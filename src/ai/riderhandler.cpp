@@ -27,37 +27,37 @@ cRiderHandler::cRiderHandler()
 INCLUDE_ASM("ai/riderhandler", _setMotionState__13cRiderHandler12eMotionState);
 #ifdef SKIP_ASM
 // Leaving the old state is told the new one, entering the new state is told the old one.
-void cRiderHandler::_setMotionState(eMotionState state)
+void cRiderHandler::_setMotionState(eMotionState mstate)
 {
-    loseMotionState(state);
+    loseMotionState(mstate);
     eMotionState previous = MotionState;
-    MotionState = state;
+    MotionState = mstate;
     gainMotionState(previous);
 }
 #endif
 
 INCLUDE_ASM("ai/riderhandler", loseMotionState__13cRiderHandler12eMotionState);
 #ifdef SKIP_ASM
-void cRiderHandler::loseMotionState(eMotionState state)
+void cRiderHandler::loseMotionState(eMotionState next)
 {
     switch (MotionState) {
     case MS_Ground:
-        cGroundMotion::loseFocus(state);
+        cGroundMotion::loseFocus(next);
         break;
     case MS_Air:
-        cAirMotion::loseFocus(state);
+        cAirMotion::loseFocus(next);
         break;
     case MS_Wipeout:
-        cWipeoutMotion::loseFocus(state);
+        cWipeoutMotion::loseFocus(next);
         break;
     case MS_Static:
-        cStaticMotion::loseFocus(state);
+        cStaticMotion::loseFocus(next);
         break;
     case MS_Railslide:
-        cRailslideMotion::loseFocus(state);
+        cRailslideMotion::loseFocus(next);
         break;
     case MS_Handplant:
-        cHandplantMotion::loseFocus(state);
+        cHandplantMotion::loseFocus(next);
         break;
     }
 }
@@ -65,26 +65,26 @@ void cRiderHandler::loseMotionState(eMotionState state)
 
 INCLUDE_ASM("ai/riderhandler", gainMotionState__13cRiderHandler12eMotionState);
 #ifdef SKIP_ASM
-void cRiderHandler::gainMotionState(eMotionState state)
+void cRiderHandler::gainMotionState(eMotionState prev)
 {
     switch (MotionState) {
     case MS_Ground:
-        cGroundMotion::gainFocus(state);
+        cGroundMotion::gainFocus(prev);
         break;
     case MS_Air:
-        cAirMotion::gainFocus(state);
+        cAirMotion::gainFocus(prev);
         break;
     case MS_Wipeout:
-        cWipeoutMotion::gainFocus(state);
+        cWipeoutMotion::gainFocus(prev);
         break;
     case MS_Static:
-        cStaticMotion::gainFocus(state);
+        cStaticMotion::gainFocus(prev);
         break;
     case MS_Railslide:
-        cRailslideMotion::gainFocus(state);
+        cRailslideMotion::gainFocus(prev);
         break;
     case MS_Handplant:
-        cHandplantMotion::gainFocus(state);
+        cHandplantMotion::gainFocus(prev);
         break;
     }
 }
@@ -146,61 +146,61 @@ void cRiderHandler::resolveMotion()
 
 INCLUDE_ASM("ai/riderhandler", _setControlState__13cRiderHandler13eControlState);
 #ifdef SKIP_ASM
-void cRiderHandler::_setControlState(eControlState state)
+void cRiderHandler::_setControlState(eControlState cstate)
 {
-    loseControlState(state);
+    loseControlState(cstate);
     eControlState previous = ControlState;
-    ControlState = state;
+    ControlState = cstate;
     gainControlState(previous);
 }
 #endif
 
 INCLUDE_ASM("ai/riderhandler", loseControlState__13cRiderHandler13eControlState);
 #ifdef SKIP_ASM
-void cRiderHandler::loseControlState(eControlState state)
+void cRiderHandler::loseControlState(eControlState next)
 {
     switch (ControlState) {
     case CS_Cruise:
-        cCruiseControl::loseFocus(state);
+        cCruiseControl::loseFocus(next);
         break;
     case CS_BoardPress:
-        cBoardPressControl::loseFocus(state);
+        cBoardPressControl::loseFocus(next);
         break;
     case CS_Prewind:
-        cPrewindControl::loseFocus(state);
+        cPrewindControl::loseFocus(next);
         break;
     case CS_Bump:
-        cBumpControl::loseFocus(state);
+        cBumpControl::loseFocus(next);
         break;
     case CS_NaturalAir:
-        cNaturalAirControl::loseFocus(state);
+        cNaturalAirControl::loseFocus(next);
         break;
     case CS_Spin:
-        cSpinControl::loseFocus(state);
+        cSpinControl::loseFocus(next);
         break;
     case CS_Gate:
-        cGateControl::loseFocus(state);
+        cGateControl::loseFocus(next);
         break;
     case CS_Railslide:
-        cRailslideControl::loseFocus(state);
+        cRailslideControl::loseFocus(next);
         break;
     case CS_Wipeout:
-        cWipeoutControl::loseFocus(state);
+        cWipeoutControl::loseFocus(next);
         break;
     case CS_Reset:
-        cResetControl::loseFocus(state);
+        cResetControl::loseFocus(next);
         break;
     case CS_FinishLine:
-        cFinishLineControl::loseFocus(state);
+        cFinishLineControl::loseFocus(next);
         break;
     case CS_Handplant:
-        cHandplantControl::loseFocus(state);
+        cHandplantControl::loseFocus(next);
         break;
     case CS_UberGrind:
-        cUberGrindControl::loseFocus(state);
+        cUberGrindControl::loseFocus(next);
         break;
     case CS_Void:
-        cVoidControl::loseFocus(state);
+        cVoidControl::loseFocus(next);
         break;
     }
 }
@@ -208,50 +208,50 @@ void cRiderHandler::loseControlState(eControlState state)
 
 INCLUDE_ASM("ai/riderhandler", gainControlState__13cRiderHandler13eControlState);
 #ifdef SKIP_ASM
-void cRiderHandler::gainControlState(eControlState state)
+void cRiderHandler::gainControlState(eControlState prev)
 {
     switch (ControlState) {
     case CS_Cruise:
-        cCruiseControl::gainFocus(state);
+        cCruiseControl::gainFocus(prev);
         break;
     case CS_BoardPress:
-        cBoardPressControl::gainFocus(state);
+        cBoardPressControl::gainFocus(prev);
         break;
     case CS_Prewind:
-        cPrewindControl::gainFocus(state);
+        cPrewindControl::gainFocus(prev);
         break;
     case CS_Bump:
-        cBumpControl::gainFocus(state);
+        cBumpControl::gainFocus(prev);
         break;
     case CS_NaturalAir:
-        cNaturalAirControl::gainFocus(state);
+        cNaturalAirControl::gainFocus(prev);
         break;
     case CS_Spin:
-        cSpinControl::gainFocus(state);
+        cSpinControl::gainFocus(prev);
         break;
     case CS_Gate:
-        cGateControl::gainFocus(state);
+        cGateControl::gainFocus(prev);
         break;
     case CS_Railslide:
-        cRailslideControl::gainFocus(state);
+        cRailslideControl::gainFocus(prev);
         break;
     case CS_Wipeout:
-        cWipeoutControl::gainFocus(state);
+        cWipeoutControl::gainFocus(prev);
         break;
     case CS_Reset:
-        cResetControl::gainFocus(state);
+        cResetControl::gainFocus(prev);
         break;
     case CS_FinishLine:
-        cFinishLineControl::gainFocus(state);
+        cFinishLineControl::gainFocus(prev);
         break;
     case CS_Handplant:
-        cHandplantControl::gainFocus(state);
+        cHandplantControl::gainFocus(prev);
         break;
     case CS_UberGrind:
-        cUberGrindControl::gainFocus(state);
+        cUberGrindControl::gainFocus(prev);
         break;
     case CS_Void:
-        cVoidControl::gainFocus(state);
+        cVoidControl::gainFocus(prev);
         break;
     }
 }
@@ -355,7 +355,7 @@ void cRiderHandler::resetRiderFX()
 
 INCLUDE_ASM("ai/riderhandler", updateRiderFX__13cRiderHandlerb);
 #ifdef SKIP_ASM
-void cRiderHandler::updateRiderFX(bool unknown)
+void cRiderHandler::updateRiderFX(bool a_bIsLocalHuman)
 {
     if (cRenderToggles::m_DisableAIVisualFX && isComputer()) {
         return;
@@ -406,90 +406,90 @@ void cRiderHandler::addLandingSpray(const t4Vector& pos, const t4Vector& normal,
 
 INCLUDE_ASM("ai/riderhandler", writeToReplayFrame__13cRiderHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRiderHandler::writeToReplayFrame(cReplayFramePtr* frame)
+void cRiderHandler::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
-    RiderAnim->writeToReplayFrame(frame);
-    AnimModel->writeToReplayFrame(frame);
-    AirPredictor->writeToReplayFrame(frame);
-    RiderMetrix->writeToReplayFrame(frame);
+    data->write(reinterpret_cast<const char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
+    RiderAnim->writeToReplayFrame(data);
+    AnimModel->writeToReplayFrame(data);
+    AirPredictor->writeToReplayFrame(data);
+    RiderMetrix->writeToReplayFrame(data);
     tResourceID lineRID = tResourceID::Invalid();
     if (LineHint->mPatch) {
         lineRID = LineHint->mPatch->m_RID;
     }
-    frame->write(reinterpret_cast<const char*>(&lineRID), sizeof(lineRID));
-    frame->write(reinterpret_cast<const char*>(LineHint), sizeof(tIntHint));
+    data->write(reinterpret_cast<const char*>(&lineRID), sizeof(lineRID));
+    data->write(reinterpret_cast<const char*>(LineHint), sizeof(tIntHint));
     tResourceID wallRID = tResourceID::Invalid();
     if (WallHint->mPatch) {
         wallRID = WallHint->mPatch->m_RID;
     }
-    frame->write(reinterpret_cast<const char*>(&wallRID), sizeof(wallRID));
-    frame->write(reinterpret_cast<const char*>(WallHint), sizeof(tIntHint));
-    frame->write(reinterpret_cast<const char*>(&MotionState), sizeof(MotionState));
-    frame->write(reinterpret_cast<const char*>(&ControlState), sizeof(ControlState));
-    cGroundMotion::writeToReplayFrame(frame);
-    cAirMotion::writeToReplayFrame(frame);
-    cWipeoutMotion::writeToReplayFrame(frame);
-    cRailslideMotion::writeToReplayFrame(frame);
-    cHandplantMotion::writeToReplayFrame(frame);
-    cBoardPressControl::writeToReplayFrame(frame);
-    cNaturalAirControl::writeToReplayFrame(frame);
-    cSpinControl::writeToReplayFrame(frame);
-    cGateControl::writeToReplayFrame(frame);
-    cRailslideControl::writeToReplayFrame(frame);
-    cWipeoutControl::writeToReplayFrame(frame);
-    cResetControl::writeToReplayFrame(frame);
-    cFinishLineControl::writeToReplayFrame(frame);
-    cHandplantControl::writeToReplayFrame(frame);
-    cUberGrindControl::writeToReplayFrame(frame);
-    cCheatFX::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(AIPathIntersect), 0x20);
-    frame->write(reinterpret_cast<const char*>(TrackPathIntersect), 0x20);
+    data->write(reinterpret_cast<const char*>(&wallRID), sizeof(wallRID));
+    data->write(reinterpret_cast<const char*>(WallHint), sizeof(tIntHint));
+    data->write(reinterpret_cast<const char*>(&MotionState), sizeof(MotionState));
+    data->write(reinterpret_cast<const char*>(&ControlState), sizeof(ControlState));
+    cGroundMotion::writeToReplayFrame(data);
+    cAirMotion::writeToReplayFrame(data);
+    cWipeoutMotion::writeToReplayFrame(data);
+    cRailslideMotion::writeToReplayFrame(data);
+    cHandplantMotion::writeToReplayFrame(data);
+    cBoardPressControl::writeToReplayFrame(data);
+    cNaturalAirControl::writeToReplayFrame(data);
+    cSpinControl::writeToReplayFrame(data);
+    cGateControl::writeToReplayFrame(data);
+    cRailslideControl::writeToReplayFrame(data);
+    cWipeoutControl::writeToReplayFrame(data);
+    cResetControl::writeToReplayFrame(data);
+    cFinishLineControl::writeToReplayFrame(data);
+    cHandplantControl::writeToReplayFrame(data);
+    cUberGrindControl::writeToReplayFrame(data);
+    cCheatFX::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(AIPathIntersect), 0x20);
+    data->write(reinterpret_cast<const char*>(TrackPathIntersect), 0x20);
     int paths[2];
     paths[0] = gPaths.getTrackPathIndex(TrackPath);
     paths[1] = gPaths.getAIPathIndex(AIPath);
-    frame->write(reinterpret_cast<const char*>(paths), sizeof(paths));
+    data->write(reinterpret_cast<const char*>(paths), sizeof(paths));
 }
 #endif
 
 INCLUDE_ASM("ai/riderhandler", readFromReplayFrame__13cRiderHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
+void cRiderHandler::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
-    RiderAnim->readFromReplayFrame(frame);
-    AnimModel->readFromReplayFrame(frame);
-    AirPredictor->readFromReplayFrame(frame);
-    RiderMetrix->readFromReplayFrame(frame);
+    data->read(reinterpret_cast<char*>(static_cast<cRiderState*>(this)), sizeof(cRiderState));
+    RiderAnim->readFromReplayFrame(data);
+    AnimModel->readFromReplayFrame(data);
+    AirPredictor->readFromReplayFrame(data);
+    RiderMetrix->readFromReplayFrame(data);
     tResourceID lineRID = tResourceID::Invalid();
-    frame->read(reinterpret_cast<char*>(&lineRID), sizeof(lineRID));
-    frame->read(reinterpret_cast<char*>(LineHint), sizeof(tIntHint));
+    data->read(reinterpret_cast<char*>(&lineRID), sizeof(lineRID));
+    data->read(reinterpret_cast<char*>(LineHint), sizeof(tIntHint));
     if (lineRID != tResourceID::Invalid()) {
         LineHint->mPatch = cWorld::getTheWorld()->getPatchResource(lineRID);
     }
     tResourceID wallRID = tResourceID::Invalid();
-    frame->read(reinterpret_cast<char*>(&wallRID), sizeof(wallRID));
-    frame->read(reinterpret_cast<char*>(WallHint), sizeof(tIntHint));
+    data->read(reinterpret_cast<char*>(&wallRID), sizeof(wallRID));
+    data->read(reinterpret_cast<char*>(WallHint), sizeof(tIntHint));
     if (wallRID != tResourceID::Invalid()) {
         WallHint->mPatch = cWorld::getTheWorld()->getPatchResource(wallRID);
     }
-    frame->read(reinterpret_cast<char*>(&MotionState), sizeof(MotionState));
-    frame->read(reinterpret_cast<char*>(&ControlState), sizeof(ControlState));
-    cGroundMotion::readFromReplayFrame(frame);
-    cAirMotion::readFromReplayFrame(frame);
-    cWipeoutMotion::readFromReplayFrame(frame);
-    cRailslideMotion::readFromReplayFrame(frame);
-    cHandplantMotion::readFromReplayFrame(frame);
-    cBoardPressControl::readFromReplayFrame(frame);
-    cNaturalAirControl::readFromReplayFrame(frame);
-    cSpinControl::readFromReplayFrame(frame);
-    cGateControl::readFromReplayFrame(frame);
-    cRailslideControl::readFromReplayFrame(frame);
-    cWipeoutControl::readFromReplayFrame(frame);
-    cResetControl::readFromReplayFrame(frame);
-    cFinishLineControl::readFromReplayFrame(frame);
-    cHandplantControl::readFromReplayFrame(frame);
-    cUberGrindControl::readFromReplayFrame(frame);
+    data->read(reinterpret_cast<char*>(&MotionState), sizeof(MotionState));
+    data->read(reinterpret_cast<char*>(&ControlState), sizeof(ControlState));
+    cGroundMotion::readFromReplayFrame(data);
+    cAirMotion::readFromReplayFrame(data);
+    cWipeoutMotion::readFromReplayFrame(data);
+    cRailslideMotion::readFromReplayFrame(data);
+    cHandplantMotion::readFromReplayFrame(data);
+    cBoardPressControl::readFromReplayFrame(data);
+    cNaturalAirControl::readFromReplayFrame(data);
+    cSpinControl::readFromReplayFrame(data);
+    cGateControl::readFromReplayFrame(data);
+    cRailslideControl::readFromReplayFrame(data);
+    cWipeoutControl::readFromReplayFrame(data);
+    cResetControl::readFromReplayFrame(data);
+    cFinishLineControl::readFromReplayFrame(data);
+    cHandplantControl::readFromReplayFrame(data);
+    cUberGrindControl::readFromReplayFrame(data);
     cBoardWakeFX::reset();
     cBoardSparkFX::reset();
     cBoardTrailFX::reset();
@@ -499,11 +499,11 @@ void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
     cAngerFX::reset();
     cPlayerIndicatorFX::reset();
     cPunchFX::reset();
-    cCheatFX::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(AIPathIntersect), 0x20);
-    frame->read(reinterpret_cast<char*>(TrackPathIntersect), 0x20);
+    cCheatFX::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(AIPathIntersect), 0x20);
+    data->read(reinterpret_cast<char*>(TrackPathIntersect), 0x20);
     int paths[2];
-    frame->read(reinterpret_cast<char*>(paths), sizeof(paths));
+    data->read(reinterpret_cast<char*>(paths), sizeof(paths));
     TrackPath = gPaths.getTrackPath(paths[0]);
     AIPath = gPaths.getAIPath(paths[1]);
     if (FocusBox) {

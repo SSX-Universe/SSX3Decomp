@@ -19,7 +19,7 @@ tDrop::tDrop()
 INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 #ifdef SKIP_ASM
 // A new drop at position with a random size (no larger than maxSize), life, rotation and tint.
-void tDrop::init(t2Vector position, const t2Vector& maxSize)
+void tDrop::init(t2Vector basePosition, const t2Vector& maxSize)
 {
     float sizeX = FXRand(cSplashToggles::DropMinSize(), maxSize.x);
     float sizeY = bracket(cSplashToggles::DropMinSize(),
@@ -30,7 +30,7 @@ void tDrop::init(t2Vector position, const t2Vector& maxSize)
     mDeath = FXRand(cSplashToggles::DropMinLifeSpan(), cSplashToggles::DropMaxLifeSpan());
     mActive = true;
     mSize = t2Vector(sizeX, sizeY);
-    mPosition = position;
+    mPosition = basePosition;
     mVelocity = t2Vector::Zero;
     mRotation = FXRand(360.0f);
     mRotationChangeOverLifetime =
@@ -50,7 +50,7 @@ INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 #ifdef SKIP_ASM
 // Ages the drop, jiggles and grows it, pushes it from the screen point when the camera moves fast enough (speed
 // in km/h), moves it, and kills it once it is old or off the screen.
-void tDrop::update(float speed)
+void tDrop::update(float cameraSpeed)
 {
     mAge += 1.0f / 60.0f;
     component(mVelocity.x) += FXRand(cSplashToggles::DropMinVelocityJiggleX(), cSplashToggles::DropMaxVelocityJiggleX());
@@ -58,7 +58,7 @@ void tDrop::update(float speed)
 
     t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
-                         (speed - cSplashToggles::MinVelocityForPushoff()) /
+                         (cameraSpeed - cSplashToggles::MinVelocityForPushoff()) /
                              (120.0f - cSplashToggles::MinVelocityForPushoff()),
                          1.0f);
     mVelocity += direction * push * FXRand(cSplashToggles::DropMinPushOffSpeed(), cSplashToggles::DropMaxPushOffSpeed());
@@ -114,14 +114,14 @@ INCLUDE_ASM("visualfx/splashfx", init__8tCrystalG8t2Vectori);
 #ifdef SKIP_ASM
 // Starts an ice crystal at the position with a random size (smaller for each crystal already in its group), life,
 // tint and spin.
-void tCrystal::init(t2Vector position, int index)
+void tCrystal::init(t2Vector basePosition, int crystalNum)
 {
     float sizeX = FXRand(cSplashToggles::CrystalMinSize(), cSplashToggles::CrystalMaxSize());
     float sizeY = bracket(cSplashToggles::CrystalMinSize(),
                           sizeX + FXRand(-cSplashToggles::CrystalMaxWidthHeightDifference(),
                                          cSplashToggles::CrystalMaxWidthHeightDifference()),
                           cSplashToggles::CrystalMaxSize());
-    for (int i = 0; i < index; i++) {
+    for (int i = 0; i < crystalNum; i++) {
         sizeX *= 0.7f;
         sizeY *= 0.7f;
     }
@@ -129,7 +129,7 @@ void tCrystal::init(t2Vector position, int index)
     mDeath = FXRand(cSplashToggles::CrystalMinLifeSpan(), cSplashToggles::CrystalMaxLifeSpan());
     mActive = true;
     mSize = t2Vector(sizeX, sizeY);
-    mPosition = position;
+    mPosition = basePosition;
     mVelocity = t2Vector::Zero;
     float blend = FXRand(1.0f);
     mColour = cSplashToggles::CrystalTintMin() * (1.0f - blend) + cSplashToggles::CrystalTintMax() * blend;
@@ -146,7 +146,7 @@ void tCrystal::init(t2Vector position, int index)
 INCLUDE_ASM("visualfx/splashfx", update__8tCrystalf);
 #ifdef SKIP_ASM
 // Like tDrop::update, but a crystal drifts by a small movement that is picked again now and then.
-void tCrystal::update(float speed)
+void tCrystal::update(float cameraSpeed)
 {
     mAge += 1.0f / 60.0f;
     mSmallMovementTimeLeft -= 1.0f / 60.0f;
@@ -163,7 +163,7 @@ void tCrystal::update(float speed)
 
     t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
-                         (speed - cSplashToggles::MinVelocityForPushoff()) /
+                         (cameraSpeed - cSplashToggles::MinVelocityForPushoff()) /
                              (120.0f - cSplashToggles::MinVelocityForPushoff()),
                          1.0f);
     mVelocity += direction * push *
@@ -210,8 +210,8 @@ void tCrystal::render(t2Vector& offset)
 
 INCLUDE_ASM("visualfx/splashfx", __14cSplashManagerii);
 #ifdef SKIP_ASM
-cSplashManager::cSplashManager(const int id, int viewIndex)
-    : cObjNode(id)
+cSplashManager::cSplashManager(const int bucket, int viewIndex)
+    : cObjNode(bucket)
     , mViewIndex(viewIndex)
     , mNumActiveDrops(0)
     , mNumActiveCrystals(0)
@@ -237,13 +237,13 @@ cSplashManager::~cSplashManager()
 INCLUDE_ASM("visualfx/splashfx", AddCrystal__14cSplashManagerRC8t2Vectori);
 #ifdef SKIP_ASM
 // Adds up to count crystals scattered around the position, while there is room.
-void cSplashManager::AddCrystal(const t2Vector& position, int count)
+void cSplashManager::AddCrystal(const t2Vector& basePosition, int numCrystalsInGroup)
 {
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < numCrystalsInGroup; i++) {
         if (mNumActiveCrystals < cSplashToggles::NumIceCrystals()) {
             t2Vector offset(FXRand(-cSplashToggles::CrystalGroupSpacingX(), cSplashToggles::CrystalGroupSpacingX()),
                             FXRand(-cSplashToggles::CrystalGroupSpacingY(), cSplashToggles::CrystalGroupSpacingY()));
-            mCrystalList[mNumActiveCrystals].init(position + offset, i);
+            mCrystalList[mNumActiveCrystals].init(basePosition + offset, i);
             mNumActiveCrystals++;
         }
     }
@@ -252,10 +252,10 @@ void cSplashManager::AddCrystal(const t2Vector& position, int count)
 
 INCLUDE_ASM("visualfx/splashfx", AddDrop__14cSplashManagerRC8t2VectorT1);
 #ifdef SKIP_ASM
-void cSplashManager::AddDrop(const t2Vector& position, const t2Vector& velocity)
+void cSplashManager::AddDrop(const t2Vector& basePosition, const t2Vector& maxSize)
 {
     if (mNumActiveDrops < cSplashToggles::NumDrops()) {
-        mDropList[mNumActiveDrops].init(position, velocity);
+        mDropList[mNumActiveDrops].init(basePosition, maxSize);
         mNumActiveDrops++;
     }
 }
@@ -265,9 +265,9 @@ INCLUDE_ASM("visualfx/splashfx", AddSplashes__14cSplashManager);
 #ifdef SKIP_ASM
 void cSplashManager::AddSplashes()
 {
-    int count = static_cast<int>(mNumSplashesToAdd);
-    mNumSplashesToAdd -= count;
-    while (count > 0) {
+    int numLeftToAdd = static_cast<int>(mNumSplashesToAdd);
+    mNumSplashesToAdd -= numLeftToAdd;
+    while (numLeftToAdd > 0) {
         t2Vector position(FXRand(640.0f), FXRand(480.0f));
         if (FXRand(1.0f) < cSplashToggles::PercentageIceCrystal()) {
             int grouping = cSplashToggles::IceCrystalMinGrouping() +
@@ -276,11 +276,11 @@ void cSplashManager::AddSplashes()
                 grouping = 1;
             }
             AddCrystal(position, grouping);
-            count -= grouping;
+            numLeftToAdd -= grouping;
         } else {
             t2Vector size(cSplashToggles::DropMaxSize(), cSplashToggles::DropMaxSize());
             AddDrop(position, size);
-            count--;
+            numLeftToAdd--;
         }
     }
 }

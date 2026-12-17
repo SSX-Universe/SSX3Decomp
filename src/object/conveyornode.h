@@ -21,13 +21,13 @@ struct cConveyorNodeState {
 class cConveyorNode : public cInstanceNode, public cConveyorNodeState {
 public:
     virtual ~cConveyorNode();
-    cConveyorNode(const int id, tInstanceRecord* instance, tMakeConveyorData* data);
-    cConveyorNode(const int id, cBxReplayFrame* data);
+    cConveyorNode(const int bucket, tInstanceRecord* pInst, tMakeConveyorData* tdata);
+    cConveyorNode(const int bucket, cBxReplayFrame* data);
 
     void update();
     virtual void render();
     virtual void* getNodeState();
-    virtual void updateIntersectInfo(tIntersectInfo& info);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 

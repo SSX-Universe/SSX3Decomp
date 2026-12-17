@@ -17,13 +17,13 @@ public:
     cListNode* first();
     cListNode* last(); // the last node, or 0 when empty (PSP name, by method order)
     cListNode* getByID(int id); // always 0, no callers. PSP name by method order; the PSP emits no body, so the int parameter is inferred from getByIndex
-    void* traverseFlat(cListOperator* op);
-    void* traverseRecurse(cListOperator* op);
+    void* traverseFlat(cListOperator* pOperator);
+    void* traverseRecurse(cListOperator* pOperator);
     void clear();
     void destroyList();
     cListNode* getByIndex(int index);
-    void addToFront(cListNode* node);
-    void addToEnd(cListNode* node);
+    void addToFront(cListNode* pNode);
+    void addToEnd(cListNode* pNode);
 
     /* 0x00 */ cListNode mStart;
     /* 0x0C */ cListNode mEnd;
@@ -37,22 +37,22 @@ public:
     cUIGroup() : cUIThing(0, 0) {}
     cUIGroup(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) {} // PSP name
     virtual ~cUIGroup() {}
-    virtual cUIThing* getObjectByHashName(unsigned int hashName);
-    virtual void* traverseFlat(cListOperator* op) { return op->onListNode(this); }
-    virtual void* traverseRecurse(cListOperator* op)
+    virtual cUIThing* getObjectByHashName(unsigned int hashname);
+    virtual void* traverseFlat(cListOperator* pOperator) { return pOperator->onListNode(this); }
+    virtual void* traverseRecurse(cListOperator* pOperator)
     {
-        if (op->onListNode(this)) {
+        if (pOperator->onListNode(this)) {
             return this;
         }
-        return mList.traverseRecurse(op);
+        return mList.traverseRecurse(pOperator);
     }
     virtual void updateLocale();
     virtual void render2D(float x, float y);
-    virtual void update(unsigned short frame);
-    virtual void render3D(cUIRenderContext* context);
-    virtual bool onInput(const cUIInput* input);
+    virtual void update(unsigned short FrameNum);
+    virtual void render3D(cUIRenderContext* pRenCon);
+    virtual bool onInput(const cUIInput* pInput);
     virtual void setFocus(bool focus);
-    virtual void setUIData(tUIBaseObject* data); // PSP name
+    virtual void setUIData(tUIBaseObject* pUIBase); // PSP name
     virtual char getType() { return 0x10; } // PSP name
 
     // Forwarders to mList. getByIndex and addToEnd are PSP names; first, last and addToFront are descriptive
@@ -96,7 +96,7 @@ public:
     };
 
     // PSP name.
-    cUIMenu(cUIScreen* screen, cUIThing* parent) : cUIGroup(screen, parent)
+    cUIMenu(cUIScreen* pScreen, cUIThing* parent) : cUIGroup(pScreen, parent)
     {
         new (reinterpret_cast<char*>(this) + 0x90) tAttrMenu;
         mScrollItemCurrent = 0;
@@ -114,7 +114,7 @@ public:
     bool isFlipInput() const { return mFlipInput; }
     void setFlipInput(bool flip) { mFlipInput = flip != 0; }
     bool isDisableDirSound() const { return mDisableDirSound; }
-    void setDisableDirSound(bool disable) { mDisableDirSound = disable != 0; }
+    void setDisableDirSound(bool a) { mDisableDirSound = a != 0; }
     bool isCreateThead() const { return mCreateThread; }
     void setCreateThread(bool create) { mCreateThread = create != 0; }
     unsigned char getScrollIndex() const { return mScrollItemCurrent; }
@@ -123,18 +123,18 @@ public:
     void setScrollIndex(unsigned char index) { mScrollItemCurrent = index; }
     void setScrollNum(unsigned char num) { mScrollItemNum = num; }
     void setScrollOffset(unsigned char offset) { mScrollItemOffset = offset; }
-    void setUIData(tUIBaseObject* data);
+    void setUIData(tUIBaseObject* pUIBase);
     virtual void render2D(float x, float y);
     virtual bool onInput(const cUIInput* input);
-    void setInputMap(char map);
-    void setScrollableMenu(unsigned char numItems);
-    void setSelectedByIndex(unsigned char index);
+    void setInputMap(char value);
+    void setScrollableMenu(unsigned char NumItems);
+    void setSelectedByIndex(unsigned char Index);
     // Moves the selection to thing; playAnim plays its gain-focus animation instead of jumping to it.
-    void setSelected(cUIThing* thing, bool playAnim);
-    bool onInputChangeItem(unsigned char index);
+    void setSelected(cUIThing* pWidget, bool createContext);
+    bool onInputChangeItem(unsigned char OldScrollItemCurrent);
     char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
-    unsigned char findFirstHighlightable(unsigned char start);
+    unsigned char findFirstHighlightable(unsigned char startIndex);
     unsigned char reverseFindFirstHighlightable(unsigned char start);
     void setScrollBar(cUIScrollBar* scrollBar);
     unsigned char getNext();

@@ -32,8 +32,8 @@ class cWorldPainterLayer {
 public:
     // The region index at a position, or -1 for none.
     void resolve();
-    int getQuadTreeContents(float x, float y) const;
-    tWPRegion* getRegion(int index) { return &m_pRegions[index]; }
+    int getQuadTreeContents(float iGridX, float iGridY) const;
+    tWPRegion* getRegion(int iRegionIndex) { return &m_pRegions[iRegionIndex]; }
 
     // The saved offsets (July 17 names, from resolve's asserts) become pointers in resolve (the PSP's tWPLayer
     // has unnamed unions here).

@@ -709,15 +709,15 @@ tWPInGameData_Danger::tWPInGameData_Danger()
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__26tWPInGameData_MusicTriggerPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_MusicTrigger::blend(const tWPData* data, float t)
+void tWPInGameData_MusicTrigger::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_MusicTrigger* other = static_cast<const tWPData_MusicTrigger*>(data);
-    m_Type = t * other->m_Type + inverse * m_Type;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_MusicTrigger* other = static_cast<const tWPData_MusicTrigger*>(rhs);
+    m_Type = blend * other->m_Type + inverse * m_Type;
     m_lastType = other->m_Type;
-    m_Value = t * other->m_Value + inverse * m_Value;
+    m_Value = blend * other->m_Value + inverse * m_Value;
     m_lastValue = other->m_Value;
     debugBlend();
 }
@@ -725,13 +725,13 @@ void tWPInGameData_MusicTrigger::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_MixPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Mix::blend(const tWPData* data, float t)
+void tWPInGameData_Mix::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Mix* other = static_cast<const tWPData_Mix*>(data);
-    m_MixPreset = t * other->m_MixPreset + inverse * m_MixPreset;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Mix* other = static_cast<const tWPData_Mix*>(rhs);
+    m_MixPreset = blend * other->m_MixPreset + inverse * m_MixPreset;
     m_lastMixPreset = other->m_MixPreset;
     debugBlend();
 }
@@ -739,13 +739,13 @@ void tWPInGameData_Mix::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__22tWPInGameData_AmbiencePC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Ambience::blend(const tWPData* data, float t)
+void tWPInGameData_Ambience::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Ambience* other = static_cast<const tWPData_Ambience*>(data);
-    m_BankID = t * other->m_BankID + inverse * m_BankID;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Ambience* other = static_cast<const tWPData_Ambience*>(rhs);
+    m_BankID = blend * other->m_BankID + inverse * m_BankID;
     m_lastBankID = other->m_BankID;
     debugBlend();
 }
@@ -753,13 +753,13 @@ void tWPInGameData_Ambience::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_SpeechPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Speech::blend(const tWPData* data, float t)
+void tWPInGameData_Speech::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Speech* other = static_cast<const tWPData_Speech*>(data);
-    m_SpeechID = t * other->m_SpeechID + inverse * m_SpeechID;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Speech* other = static_cast<const tWPData_Speech*>(rhs);
+    m_SpeechID = blend * other->m_SpeechID + inverse * m_SpeechID;
     m_lastSpeechID = other->m_SpeechID;
     debugBlend();
 }
@@ -767,13 +767,13 @@ void tWPInGameData_Speech::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_CameraPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Camera::blend(const tWPData* data, float t)
+void tWPInGameData_Camera::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Camera* other = static_cast<const tWPData_Camera*>(data);
-    m_DrawDistance = t * other->m_DrawDistance + inverse * m_DrawDistance;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Camera* other = static_cast<const tWPData_Camera*>(rhs);
+    m_DrawDistance = blend * other->m_DrawDistance + inverse * m_DrawDistance;
     m_lastDrawDistance = other->m_DrawDistance;
     debugBlend();
 }
@@ -781,23 +781,23 @@ void tWPInGameData_Camera::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_FogPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Fog::blend(const tWPData* data, float t)
+void tWPInGameData_Fog::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Fog* other = static_cast<const tWPData_Fog*>(data);
-    m_FogDensity = t * other->m_FogDensity + inverse * m_FogDensity;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Fog* other = static_cast<const tWPData_Fog*>(rhs);
+    m_FogDensity = blend * other->m_FogDensity + inverse * m_FogDensity;
     m_lastFogDensity = other->m_FogDensity;
-    m_FogNear = t * other->m_FogNear + inverse * m_FogNear;
+    m_FogNear = blend * other->m_FogNear + inverse * m_FogNear;
     m_lastFogNear = other->m_FogNear;
-    m_FogFar = t * other->m_FogFar + inverse * m_FogFar;
+    m_FogFar = blend * other->m_FogFar + inverse * m_FogFar;
     m_lastFogFar = other->m_FogFar;
-    m_FogColourR = t * other->m_FogColourR + inverse * m_FogColourR;
+    m_FogColourR = blend * other->m_FogColourR + inverse * m_FogColourR;
     m_lastFogColourR = other->m_FogColourR;
-    m_FogColourG = t * other->m_FogColourG + inverse * m_FogColourG;
+    m_FogColourG = blend * other->m_FogColourG + inverse * m_FogColourG;
     m_lastFogColourG = other->m_FogColourG;
-    m_FogColourB = t * other->m_FogColourB + inverse * m_FogColourB;
+    m_FogColourB = blend * other->m_FogColourB + inverse * m_FogColourB;
     m_lastFogColourB = other->m_FogColourB;
     debugBlend();
 }
@@ -805,25 +805,25 @@ void tWPInGameData_Fog::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__23tWPInGameData_LightGlowPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_LightGlow::blend(const tWPData* data, float t)
+void tWPInGameData_LightGlow::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_LightGlow* other = static_cast<const tWPData_LightGlow*>(data);
-    m_LightGlowCutoff = t * other->m_LightGlowCutoff + inverse * m_LightGlowCutoff;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_LightGlow* other = static_cast<const tWPData_LightGlow*>(rhs);
+    m_LightGlowCutoff = blend * other->m_LightGlowCutoff + inverse * m_LightGlowCutoff;
     m_lastLightGlowCutoff = other->m_LightGlowCutoff;
-    m_LightGlowCutoffScale = t * other->m_LightGlowCutoffScale + inverse * m_LightGlowCutoffScale;
+    m_LightGlowCutoffScale = blend * other->m_LightGlowCutoffScale + inverse * m_LightGlowCutoffScale;
     m_lastLightGlowCutoffScale = other->m_LightGlowCutoffScale;
-    m_LightGlowCopyIntensity = t * other->m_LightGlowCopyIntensity + inverse * m_LightGlowCopyIntensity;
+    m_LightGlowCopyIntensity = blend * other->m_LightGlowCopyIntensity + inverse * m_LightGlowCopyIntensity;
     m_lastLightGlowCopyIntensity = other->m_LightGlowCopyIntensity;
-    m_LightGlowSourceIntensity = t * other->m_LightGlowSourceIntensity + inverse * m_LightGlowSourceIntensity;
+    m_LightGlowSourceIntensity = blend * other->m_LightGlowSourceIntensity + inverse * m_LightGlowSourceIntensity;
     m_lastLightGlowSourceIntensity = other->m_LightGlowSourceIntensity;
-    m_LightGlowFrameIntensity = t * other->m_LightGlowFrameIntensity + inverse * m_LightGlowFrameIntensity;
+    m_LightGlowFrameIntensity = blend * other->m_LightGlowFrameIntensity + inverse * m_LightGlowFrameIntensity;
     m_lastLightGlowFrameIntensity = other->m_LightGlowFrameIntensity;
-    m_LightGlowBlend2 = t * other->m_LightGlowBlend2 + inverse * m_LightGlowBlend2;
+    m_LightGlowBlend2 = blend * other->m_LightGlowBlend2 + inverse * m_LightGlowBlend2;
     m_lastLightGlowBlend2 = other->m_LightGlowBlend2;
-    m_LightGlowBlend3 = t * other->m_LightGlowBlend3 + inverse * m_LightGlowBlend3;
+    m_LightGlowBlend3 = blend * other->m_LightGlowBlend3 + inverse * m_LightGlowBlend3;
     m_lastLightGlowBlend3 = other->m_LightGlowBlend3;
     debugBlend();
 }
@@ -831,23 +831,23 @@ void tWPInGameData_LightGlow::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__24tWPInGameData_ScreenTintPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_ScreenTint::blend(const tWPData* data, float t)
+void tWPInGameData_ScreenTint::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_ScreenTint* other = static_cast<const tWPData_ScreenTint*>(data);
-    m_ScreenTintScaleR = t * other->m_ScreenTintScaleR + inverse * m_ScreenTintScaleR;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_ScreenTint* other = static_cast<const tWPData_ScreenTint*>(rhs);
+    m_ScreenTintScaleR = blend * other->m_ScreenTintScaleR + inverse * m_ScreenTintScaleR;
     m_lastScreenTintScaleR = other->m_ScreenTintScaleR;
-    m_ScreenTintScaleG = t * other->m_ScreenTintScaleG + inverse * m_ScreenTintScaleG;
+    m_ScreenTintScaleG = blend * other->m_ScreenTintScaleG + inverse * m_ScreenTintScaleG;
     m_lastScreenTintScaleG = other->m_ScreenTintScaleG;
-    m_ScreenTintScaleB = t * other->m_ScreenTintScaleB + inverse * m_ScreenTintScaleB;
+    m_ScreenTintScaleB = blend * other->m_ScreenTintScaleB + inverse * m_ScreenTintScaleB;
     m_lastScreenTintScaleB = other->m_ScreenTintScaleB;
-    m_ScreenTintOffsetR = t * other->m_ScreenTintOffsetR + inverse * m_ScreenTintOffsetR;
+    m_ScreenTintOffsetR = blend * other->m_ScreenTintOffsetR + inverse * m_ScreenTintOffsetR;
     m_lastScreenTintOffsetR = other->m_ScreenTintOffsetR;
-    m_ScreenTintOffsetG = t * other->m_ScreenTintOffsetG + inverse * m_ScreenTintOffsetG;
+    m_ScreenTintOffsetG = blend * other->m_ScreenTintOffsetG + inverse * m_ScreenTintOffsetG;
     m_lastScreenTintOffsetG = other->m_ScreenTintOffsetG;
-    m_ScreenTintOffsetB = t * other->m_ScreenTintOffsetB + inverse * m_ScreenTintOffsetB;
+    m_ScreenTintOffsetB = blend * other->m_ScreenTintOffsetB + inverse * m_ScreenTintOffsetB;
     m_lastScreenTintOffsetB = other->m_ScreenTintOffsetB;
     debugBlend();
 }
@@ -855,13 +855,13 @@ void tWPInGameData_ScreenTint::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_SkyBoxPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_SkyBox::blend(const tWPData* data, float t)
+void tWPInGameData_SkyBox::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_SkyBox* other = static_cast<const tWPData_SkyBox*>(data);
-    m_SkyBoxRotation = t * other->m_SkyBoxRotation + inverse * m_SkyBoxRotation;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_SkyBox* other = static_cast<const tWPData_SkyBox*>(rhs);
+    m_SkyBoxRotation = blend * other->m_SkyBoxRotation + inverse * m_SkyBoxRotation;
     m_lastSkyBoxRotation = other->m_SkyBoxRotation;
     debugBlend();
 }
@@ -869,29 +869,29 @@ void tWPInGameData_SkyBox::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__17tWPInGameData_SunPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Sun::blend(const tWPData* data, float t)
+void tWPInGameData_Sun::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Sun* other = static_cast<const tWPData_Sun*>(data);
-    m_SunPitchOffset = t * other->m_SunPitchOffset + inverse * m_SunPitchOffset;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Sun* other = static_cast<const tWPData_Sun*>(rhs);
+    m_SunPitchOffset = blend * other->m_SunPitchOffset + inverse * m_SunPitchOffset;
     m_lastSunPitchOffset = other->m_SunPitchOffset;
-    m_SunYawOffset = t * other->m_SunYawOffset + inverse * m_SunYawOffset;
+    m_SunYawOffset = blend * other->m_SunYawOffset + inverse * m_SunYawOffset;
     m_lastSunYawOffset = other->m_SunYawOffset;
-    m_SunColorR = t * other->m_SunColorR + inverse * m_SunColorR;
+    m_SunColorR = blend * other->m_SunColorR + inverse * m_SunColorR;
     m_lastSunColorR = other->m_SunColorR;
-    m_SunColorG = t * other->m_SunColorG + inverse * m_SunColorG;
+    m_SunColorG = blend * other->m_SunColorG + inverse * m_SunColorG;
     m_lastSunColorG = other->m_SunColorG;
-    m_SunColorB = t * other->m_SunColorB + inverse * m_SunColorB;
+    m_SunColorB = blend * other->m_SunColorB + inverse * m_SunColorB;
     m_lastSunColorB = other->m_SunColorB;
-    m_SunIntensity = t * other->m_SunIntensity + inverse * m_SunIntensity;
+    m_SunIntensity = blend * other->m_SunIntensity + inverse * m_SunIntensity;
     m_lastSunIntensity = other->m_SunIntensity;
-    m_SunType = t * other->m_SunType + inverse * m_SunType;
+    m_SunType = blend * other->m_SunType + inverse * m_SunType;
     m_lastSunType = other->m_SunType;
-    m_LensIntensity = t * other->m_LensIntensity + inverse * m_LensIntensity;
+    m_LensIntensity = blend * other->m_LensIntensity + inverse * m_LensIntensity;
     m_lastLensIntensity = other->m_LensIntensity;
-    m_SunRadius = t * other->m_SunRadius + inverse * m_SunRadius;
+    m_SunRadius = blend * other->m_SunRadius + inverse * m_SunRadius;
     m_lastSunRadius = other->m_SunRadius;
     debugBlend();
 }
@@ -899,13 +899,13 @@ void tWPInGameData_Sun::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__21tWPInGameData_SurfacePC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Surface::blend(const tWPData* data, float t)
+void tWPInGameData_Surface::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Surface* other = static_cast<const tWPData_Surface*>(data);
-    m_SnowSparkleDensity = t * other->m_SnowSparkleDensity + inverse * m_SnowSparkleDensity;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Surface* other = static_cast<const tWPData_Surface*>(rhs);
+    m_SnowSparkleDensity = blend * other->m_SnowSparkleDensity + inverse * m_SnowSparkleDensity;
     m_lastSnowSparkleDensity = other->m_SnowSparkleDensity;
     debugBlend();
 }
@@ -913,19 +913,19 @@ void tWPInGameData_Surface::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__22tWPInGameData_LightingPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Lighting::blend(const tWPData* data, float t)
+void tWPInGameData_Lighting::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Lighting* other = static_cast<const tWPData_Lighting*>(data);
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Lighting* other = static_cast<const tWPData_Lighting*>(rhs);
     m_LightIrradianceName = other->m_LightIrradianceName;
     m_ShadowIrradianceName = other->m_ShadowIrradianceName;
     m_TunnelIrradianceName = other->m_TunnelIrradianceName;
     m_ObjectIrradianceName = other->m_ObjectIrradianceName;
-    m_AmbientLightIntensityOffset = t * other->m_AmbientLightIntensityOffset + inverse * m_AmbientLightIntensityOffset;
+    m_AmbientLightIntensityOffset = blend * other->m_AmbientLightIntensityOffset + inverse * m_AmbientLightIntensityOffset;
     m_lastAmbientLightIntensityOffset = other->m_AmbientLightIntensityOffset;
-    m_RimLightIntensityOffset = t * other->m_RimLightIntensityOffset + inverse * m_RimLightIntensityOffset;
+    m_RimLightIntensityOffset = blend * other->m_RimLightIntensityOffset + inverse * m_RimLightIntensityOffset;
     m_lastRimLightIntensityOffset = other->m_RimLightIntensityOffset;
     debugBlend();
 }
@@ -933,49 +933,49 @@ void tWPInGameData_Lighting::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__21tWPInGameData_WeatherPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Weather::blend(const tWPData* data, float t)
+void tWPInGameData_Weather::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Weather* other = static_cast<const tWPData_Weather*>(data);
-    m_SnowIntensity = t * other->m_SnowIntensity + inverse * m_SnowIntensity;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Weather* other = static_cast<const tWPData_Weather*>(rhs);
+    m_SnowIntensity = blend * other->m_SnowIntensity + inverse * m_SnowIntensity;
     m_lastSnowIntensity = other->m_SnowIntensity;
-    m_FlakeSize = t * other->m_FlakeSize + inverse * m_FlakeSize;
+    m_FlakeSize = blend * other->m_FlakeSize + inverse * m_FlakeSize;
     m_lastFlakeSize = other->m_FlakeSize;
-    m_WindIntensity = t * other->m_WindIntensity + inverse * m_WindIntensity;
+    m_WindIntensity = blend * other->m_WindIntensity + inverse * m_WindIntensity;
     m_lastWindIntensity = other->m_WindIntensity;
-    m_WindRotation = t * other->m_WindRotation + inverse * m_WindRotation;
+    m_WindRotation = blend * other->m_WindRotation + inverse * m_WindRotation;
     m_lastWindRotation = other->m_WindRotation;
-    m_PlayerWindIntensity = t * other->m_PlayerWindIntensity + inverse * m_PlayerWindIntensity;
+    m_PlayerWindIntensity = blend * other->m_PlayerWindIntensity + inverse * m_PlayerWindIntensity;
     m_lastPlayerWindIntensity = other->m_PlayerWindIntensity;
-    m_Temperature = t * other->m_Temperature + inverse * m_Temperature;
+    m_Temperature = blend * other->m_Temperature + inverse * m_Temperature;
     m_lastTemperature = other->m_Temperature;
-    m_SnowFlurries = t * other->m_SnowFlurries + inverse * m_SnowFlurries;
+    m_SnowFlurries = blend * other->m_SnowFlurries + inverse * m_SnowFlurries;
     m_lastSnowFlurries = other->m_SnowFlurries;
-    m_SnowGravityMultiplier = t * other->m_SnowGravityMultiplier + inverse * m_SnowGravityMultiplier;
+    m_SnowGravityMultiplier = blend * other->m_SnowGravityMultiplier + inverse * m_SnowGravityMultiplier;
     m_lastSnowGravityMultiplier = other->m_SnowGravityMultiplier;
-    m_SnowFluffItensity = t * other->m_SnowFluffItensity + inverse * m_SnowFluffItensity;
+    m_SnowFluffItensity = blend * other->m_SnowFluffItensity + inverse * m_SnowFluffItensity;
     m_lastSnowFluffItensity = other->m_SnowFluffItensity;
-    m_SnowFluffWindIntensity = t * other->m_SnowFluffWindIntensity + inverse * m_SnowFluffWindIntensity;
+    m_SnowFluffWindIntensity = blend * other->m_SnowFluffWindIntensity + inverse * m_SnowFluffWindIntensity;
     m_lastSnowFluffWindIntensity = other->m_SnowFluffWindIntensity;
-    m_LightningChance = t * other->m_LightningChance + inverse * m_LightningChance;
+    m_LightningChance = blend * other->m_LightningChance + inverse * m_LightningChance;
     m_lastLightningChance = other->m_LightningChance;
-    m_SnowFlakeColourA = t * other->m_SnowFlakeColourA + inverse * m_SnowFlakeColourA;
+    m_SnowFlakeColourA = blend * other->m_SnowFlakeColourA + inverse * m_SnowFlakeColourA;
     m_lastSnowFlakeColourA = other->m_SnowFlakeColourA;
-    m_SnowFlakeColourR = t * other->m_SnowFlakeColourR + inverse * m_SnowFlakeColourR;
+    m_SnowFlakeColourR = blend * other->m_SnowFlakeColourR + inverse * m_SnowFlakeColourR;
     m_lastSnowFlakeColourR = other->m_SnowFlakeColourR;
-    m_SnowFlakeColourG = t * other->m_SnowFlakeColourG + inverse * m_SnowFlakeColourG;
+    m_SnowFlakeColourG = blend * other->m_SnowFlakeColourG + inverse * m_SnowFlakeColourG;
     m_lastSnowFlakeColourG = other->m_SnowFlakeColourG;
-    m_SnowFlakeColourB = t * other->m_SnowFlakeColourB + inverse * m_SnowFlakeColourB;
+    m_SnowFlakeColourB = blend * other->m_SnowFlakeColourB + inverse * m_SnowFlakeColourB;
     m_lastSnowFlakeColourB = other->m_SnowFlakeColourB;
-    m_SnowFluffColourA = t * other->m_SnowFluffColourA + inverse * m_SnowFluffColourA;
+    m_SnowFluffColourA = blend * other->m_SnowFluffColourA + inverse * m_SnowFluffColourA;
     m_lastSnowFluffColourA = other->m_SnowFluffColourA;
-    m_SnowFluffColourR = t * other->m_SnowFluffColourR + inverse * m_SnowFluffColourR;
+    m_SnowFluffColourR = blend * other->m_SnowFluffColourR + inverse * m_SnowFluffColourR;
     m_lastSnowFluffColourR = other->m_SnowFluffColourR;
-    m_SnowFluffColourG = t * other->m_SnowFluffColourG + inverse * m_SnowFluffColourG;
+    m_SnowFluffColourG = blend * other->m_SnowFluffColourG + inverse * m_SnowFluffColourG;
     m_lastSnowFluffColourG = other->m_SnowFluffColourG;
-    m_SnowFluffColourB = t * other->m_SnowFluffColourB + inverse * m_SnowFluffColourB;
+    m_SnowFluffColourB = blend * other->m_SnowFluffColourB + inverse * m_SnowFluffColourB;
     m_lastSnowFluffColourB = other->m_SnowFluffColourB;
     debugBlend();
 }
@@ -983,15 +983,15 @@ void tWPInGameData_Weather::blend(const tWPData* data, float t)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", blend__20tWPInGameData_DangerPC7tWPDataf);
 #ifdef SKIP_ASM
-void tWPInGameData_Danger::blend(const tWPData* data, float t)
+void tWPInGameData_Danger::blend(const tWPData* rhs, float blend)
 {
     debugBlend();
-    t *= t;
-    float inverse = 1.0f - t;
-    const tWPData_Danger* other = static_cast<const tWPData_Danger*>(data);
-    m_Level = t * other->m_Level + inverse * m_Level;
+    blend *= blend;
+    float inverse = 1.0f - blend;
+    const tWPData_Danger* other = static_cast<const tWPData_Danger*>(rhs);
+    m_Level = blend * other->m_Level + inverse * m_Level;
     m_lastLevel = other->m_Level;
-    m_PointRate = t * other->m_PointRate + inverse * m_PointRate;
+    m_PointRate = blend * other->m_PointRate + inverse * m_PointRate;
     m_lastPointRate = other->m_PointRate;
     debugBlend();
 }
@@ -1097,9 +1097,9 @@ void tWPInGameData_Weather::debugBlend()
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__26tWPInGameData_MusicTriggerPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_MusicTrigger::isEqual(const tWPData* data)
+bool tWPInGameData_MusicTrigger::isEqual(const tWPData* rhs)
 {
-    const tWPData_MusicTrigger* other = static_cast<const tWPData_MusicTrigger*>(data);
+    const tWPData_MusicTrigger* other = static_cast<const tWPData_MusicTrigger*>(rhs);
     if (m_Type != other->m_Type) {
         return false;
     }
@@ -1109,36 +1109,36 @@ bool tWPInGameData_MusicTrigger::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__17tWPInGameData_MixPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Mix::isEqual(const tWPData* data)
+bool tWPInGameData_Mix::isEqual(const tWPData* rhs)
 {
-    const tWPData_Mix* other = static_cast<const tWPData_Mix*>(data);
+    const tWPData_Mix* other = static_cast<const tWPData_Mix*>(rhs);
     return m_MixPreset == other->m_MixPreset;
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__22tWPInGameData_AmbiencePC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Ambience::isEqual(const tWPData* data)
+bool tWPInGameData_Ambience::isEqual(const tWPData* rhs)
 {
-    const tWPData_Ambience* other = static_cast<const tWPData_Ambience*>(data);
+    const tWPData_Ambience* other = static_cast<const tWPData_Ambience*>(rhs);
     return m_BankID == other->m_BankID;
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__20tWPInGameData_SpeechPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Speech::isEqual(const tWPData* data)
+bool tWPInGameData_Speech::isEqual(const tWPData* rhs)
 {
-    const tWPData_Speech* other = static_cast<const tWPData_Speech*>(data);
+    const tWPData_Speech* other = static_cast<const tWPData_Speech*>(rhs);
     return m_SpeechID == other->m_SpeechID;
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__20tWPInGameData_CameraPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Camera::isEqual(const tWPData* data)
+bool tWPInGameData_Camera::isEqual(const tWPData* rhs)
 {
-    const tWPData_Camera* other = static_cast<const tWPData_Camera*>(data);
+    const tWPData_Camera* other = static_cast<const tWPData_Camera*>(rhs);
     if (m_DrawDistance != other->m_DrawDistance) {
         return false;
     }
@@ -1148,9 +1148,9 @@ bool tWPInGameData_Camera::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__17tWPInGameData_FogPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Fog::isEqual(const tWPData* data)
+bool tWPInGameData_Fog::isEqual(const tWPData* rhs)
 {
-    const tWPData_Fog* other = static_cast<const tWPData_Fog*>(data);
+    const tWPData_Fog* other = static_cast<const tWPData_Fog*>(rhs);
     if (m_FogDensity != other->m_FogDensity) {
         return false;
     }
@@ -1175,9 +1175,9 @@ bool tWPInGameData_Fog::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__23tWPInGameData_LightGlowPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_LightGlow::isEqual(const tWPData* data)
+bool tWPInGameData_LightGlow::isEqual(const tWPData* rhs)
 {
-    const tWPData_LightGlow* other = static_cast<const tWPData_LightGlow*>(data);
+    const tWPData_LightGlow* other = static_cast<const tWPData_LightGlow*>(rhs);
     if (m_LightGlowCutoff != other->m_LightGlowCutoff) {
         return false;
     }
@@ -1205,9 +1205,9 @@ bool tWPInGameData_LightGlow::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__24tWPInGameData_ScreenTintPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_ScreenTint::isEqual(const tWPData* data)
+bool tWPInGameData_ScreenTint::isEqual(const tWPData* rhs)
 {
-    const tWPData_ScreenTint* other = static_cast<const tWPData_ScreenTint*>(data);
+    const tWPData_ScreenTint* other = static_cast<const tWPData_ScreenTint*>(rhs);
     if (m_ScreenTintScaleR != other->m_ScreenTintScaleR) {
         return false;
     }
@@ -1232,9 +1232,9 @@ bool tWPInGameData_ScreenTint::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__20tWPInGameData_SkyBoxPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_SkyBox::isEqual(const tWPData* data)
+bool tWPInGameData_SkyBox::isEqual(const tWPData* rhs)
 {
-    const tWPData_SkyBox* other = static_cast<const tWPData_SkyBox*>(data);
+    const tWPData_SkyBox* other = static_cast<const tWPData_SkyBox*>(rhs);
     if (m_SkyBoxRotation != other->m_SkyBoxRotation) {
         return false;
     }
@@ -1244,9 +1244,9 @@ bool tWPInGameData_SkyBox::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__17tWPInGameData_SunPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Sun::isEqual(const tWPData* data)
+bool tWPInGameData_Sun::isEqual(const tWPData* rhs)
 {
-    const tWPData_Sun* other = static_cast<const tWPData_Sun*>(data);
+    const tWPData_Sun* other = static_cast<const tWPData_Sun*>(rhs);
     if (m_SunPitchOffset != other->m_SunPitchOffset) {
         return false;
     }
@@ -1280,9 +1280,9 @@ bool tWPInGameData_Sun::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__21tWPInGameData_SurfacePC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Surface::isEqual(const tWPData* data)
+bool tWPInGameData_Surface::isEqual(const tWPData* rhs)
 {
-    const tWPData_Surface* other = static_cast<const tWPData_Surface*>(data);
+    const tWPData_Surface* other = static_cast<const tWPData_Surface*>(rhs);
     if (m_SnowSparkleDensity != other->m_SnowSparkleDensity) {
         return false;
     }
@@ -1292,9 +1292,9 @@ bool tWPInGameData_Surface::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__22tWPInGameData_LightingPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Lighting::isEqual(const tWPData* data)
+bool tWPInGameData_Lighting::isEqual(const tWPData* rhs)
 {
-    const tWPData_Lighting* other = static_cast<const tWPData_Lighting*>(data);
+    const tWPData_Lighting* other = static_cast<const tWPData_Lighting*>(rhs);
     if (m_LightIrradianceName != other->m_LightIrradianceName) {
         return false;
     }
@@ -1319,9 +1319,9 @@ bool tWPInGameData_Lighting::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__21tWPInGameData_WeatherPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Weather::isEqual(const tWPData* data)
+bool tWPInGameData_Weather::isEqual(const tWPData* rhs)
 {
-    const tWPData_Weather* other = static_cast<const tWPData_Weather*>(data);
+    const tWPData_Weather* other = static_cast<const tWPData_Weather*>(rhs);
     if (m_SnowIntensity != other->m_SnowIntensity) {
         return false;
     }
@@ -1385,9 +1385,9 @@ bool tWPInGameData_Weather::isEqual(const tWPData* data)
 
 INCLUDE_ASM("worldpainter/worldpainterquery", isEqual__20tWPInGameData_DangerPC7tWPData);
 #ifdef SKIP_ASM
-bool tWPInGameData_Danger::isEqual(const tWPData* data)
+bool tWPInGameData_Danger::isEqual(const tWPData* rhs)
 {
-    const tWPData_Danger* other = static_cast<const tWPData_Danger*>(data);
+    const tWPData_Danger* other = static_cast<const tWPData_Danger*>(rhs);
     if (m_Level != other->m_Level) {
         return false;
     }
@@ -1575,449 +1575,449 @@ void tWPInGameData_Danger::setDefaults()
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__26tWPInGameData_MusicTriggerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_MusicTrigger::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_MusicTrigger::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_Type), sizeof(m_Type));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_Value), sizeof(m_Value));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_Type), sizeof(m_Type));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_Value), sizeof(m_Value));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__17tWPInGameData_MixP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Mix::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Mix::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_MixPreset), sizeof(m_MixPreset));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_MixPreset), sizeof(m_MixPreset));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__22tWPInGameData_AmbienceP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Ambience::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Ambience::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_BankID), sizeof(m_BankID));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_BankID), sizeof(m_BankID));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__20tWPInGameData_SpeechP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Speech::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Speech::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_SpeechID), sizeof(m_SpeechID));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SpeechID), sizeof(m_SpeechID));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__20tWPInGameData_CameraP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Camera::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Camera::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_DrawDistance), sizeof(m_DrawDistance));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_DrawDistance), sizeof(m_DrawDistance));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__17tWPInGameData_FogP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Fog::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Fog::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_FogDensity), sizeof(m_FogDensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FogNear), sizeof(m_FogNear));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FogFar), sizeof(m_FogFar));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FogColourR), sizeof(m_FogColourR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FogColourG), sizeof(m_FogColourG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FogColourB), sizeof(m_FogColourB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogDensity), sizeof(m_FogDensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogNear), sizeof(m_FogNear));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogFar), sizeof(m_FogFar));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogColourR), sizeof(m_FogColourR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogColourG), sizeof(m_FogColourG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FogColourB), sizeof(m_FogColourB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__23tWPInGameData_LightGlowP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_LightGlow::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_LightGlow::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_LightGlowCutoff), sizeof(m_LightGlowCutoff));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowCutoffScale), sizeof(m_LightGlowCutoffScale));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowCopyIntensity), sizeof(m_LightGlowCopyIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowSourceIntensity), sizeof(m_LightGlowSourceIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowFrameIntensity), sizeof(m_LightGlowFrameIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowBlend2), sizeof(m_LightGlowBlend2));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightGlowBlend3), sizeof(m_LightGlowBlend3));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowCutoff), sizeof(m_LightGlowCutoff));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowCutoffScale), sizeof(m_LightGlowCutoffScale));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowCopyIntensity), sizeof(m_LightGlowCopyIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowSourceIntensity), sizeof(m_LightGlowSourceIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowFrameIntensity), sizeof(m_LightGlowFrameIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowBlend2), sizeof(m_LightGlowBlend2));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightGlowBlend3), sizeof(m_LightGlowBlend3));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__24tWPInGameData_ScreenTintP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_ScreenTint::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_ScreenTint::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintScaleR), sizeof(m_ScreenTintScaleR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintScaleG), sizeof(m_ScreenTintScaleG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintScaleB), sizeof(m_ScreenTintScaleB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintOffsetR), sizeof(m_ScreenTintOffsetR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintOffsetG), sizeof(m_ScreenTintOffsetG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ScreenTintOffsetB), sizeof(m_ScreenTintOffsetB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintScaleR), sizeof(m_ScreenTintScaleR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintScaleG), sizeof(m_ScreenTintScaleG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintScaleB), sizeof(m_ScreenTintScaleB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintOffsetR), sizeof(m_ScreenTintOffsetR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintOffsetG), sizeof(m_ScreenTintOffsetG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ScreenTintOffsetB), sizeof(m_ScreenTintOffsetB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__20tWPInGameData_SkyBoxP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_SkyBox::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_SkyBox::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_SkyBoxRotation), sizeof(m_SkyBoxRotation));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SkyBoxRotation), sizeof(m_SkyBoxRotation));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__17tWPInGameData_SunP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Sun::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Sun::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_SunPitchOffset), sizeof(m_SunPitchOffset));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunYawOffset), sizeof(m_SunYawOffset));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunColorR), sizeof(m_SunColorR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunColorG), sizeof(m_SunColorG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunColorB), sizeof(m_SunColorB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunIntensity), sizeof(m_SunIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunType), sizeof(m_SunType));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LensIntensity), sizeof(m_LensIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SunRadius), sizeof(m_SunRadius));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunPitchOffset), sizeof(m_SunPitchOffset));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunYawOffset), sizeof(m_SunYawOffset));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunColorR), sizeof(m_SunColorR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunColorG), sizeof(m_SunColorG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunColorB), sizeof(m_SunColorB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunIntensity), sizeof(m_SunIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunType), sizeof(m_SunType));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LensIntensity), sizeof(m_LensIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SunRadius), sizeof(m_SunRadius));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__21tWPInGameData_SurfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Surface::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Surface::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_SnowSparkleDensity), sizeof(m_SnowSparkleDensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowSparkleDensity), sizeof(m_SnowSparkleDensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__22tWPInGameData_LightingP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Lighting::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Lighting::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_LightIrradianceName), sizeof(m_LightIrradianceName));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ShadowIrradianceName), sizeof(m_ShadowIrradianceName));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_TunnelIrradianceName), sizeof(m_TunnelIrradianceName));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_ObjectIrradianceName), sizeof(m_ObjectIrradianceName));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_AmbientLightIntensityOffset), sizeof(m_AmbientLightIntensityOffset));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_RimLightIntensityOffset), sizeof(m_RimLightIntensityOffset));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightIrradianceName), sizeof(m_LightIrradianceName));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ShadowIrradianceName), sizeof(m_ShadowIrradianceName));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_TunnelIrradianceName), sizeof(m_TunnelIrradianceName));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_ObjectIrradianceName), sizeof(m_ObjectIrradianceName));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_AmbientLightIntensityOffset), sizeof(m_AmbientLightIntensityOffset));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_RimLightIntensityOffset), sizeof(m_RimLightIntensityOffset));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__21tWPInGameData_WeatherP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Weather::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Weather::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_SnowIntensity), sizeof(m_SnowIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_FlakeSize), sizeof(m_FlakeSize));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_WindIntensity), sizeof(m_WindIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_WindRotation), sizeof(m_WindRotation));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_PlayerWindIntensity), sizeof(m_PlayerWindIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_Temperature), sizeof(m_Temperature));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFlurries), sizeof(m_SnowFlurries));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowGravityMultiplier), sizeof(m_SnowGravityMultiplier));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffItensity), sizeof(m_SnowFluffItensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffWindIntensity), sizeof(m_SnowFluffWindIntensity));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_LightningChance), sizeof(m_LightningChance));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFlakeColourA), sizeof(m_SnowFlakeColourA));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFlakeColourR), sizeof(m_SnowFlakeColourR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFlakeColourG), sizeof(m_SnowFlakeColourG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFlakeColourB), sizeof(m_SnowFlakeColourB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffColourA), sizeof(m_SnowFluffColourA));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffColourR), sizeof(m_SnowFluffColourR));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffColourG), sizeof(m_SnowFluffColourG));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_SnowFluffColourB), sizeof(m_SnowFluffColourB));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowIntensity), sizeof(m_SnowIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_FlakeSize), sizeof(m_FlakeSize));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_WindIntensity), sizeof(m_WindIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_WindRotation), sizeof(m_WindRotation));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_PlayerWindIntensity), sizeof(m_PlayerWindIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_Temperature), sizeof(m_Temperature));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFlurries), sizeof(m_SnowFlurries));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowGravityMultiplier), sizeof(m_SnowGravityMultiplier));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffItensity), sizeof(m_SnowFluffItensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffWindIntensity), sizeof(m_SnowFluffWindIntensity));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_LightningChance), sizeof(m_LightningChance));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFlakeColourA), sizeof(m_SnowFlakeColourA));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFlakeColourR), sizeof(m_SnowFlakeColourR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFlakeColourG), sizeof(m_SnowFlakeColourG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFlakeColourB), sizeof(m_SnowFlakeColourB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffColourA), sizeof(m_SnowFluffColourA));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffColourR), sizeof(m_SnowFluffColourR));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffColourG), sizeof(m_SnowFluffColourG));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_SnowFluffColourB), sizeof(m_SnowFluffColourB));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", readFromReplayFrame__20tWPInGameData_DangerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Danger::readFromReplayFrame(cReplayFramePtr* frame)
+void tWPInGameData_Danger::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_Level), sizeof(m_Level));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->read(reinterpret_cast<char*>(&m_PointRate), sizeof(m_PointRate));
-    frame->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_Level), sizeof(m_Level));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->read(reinterpret_cast<char*>(&m_PointRate), sizeof(m_PointRate));
+    data->read(reinterpret_cast<char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C26tWPInGameData_MusicTriggerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_MusicTrigger::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_MusicTrigger::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_Type), sizeof(m_Type));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_Value), sizeof(m_Value));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_Type), sizeof(m_Type));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_Value), sizeof(m_Value));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C17tWPInGameData_MixP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Mix::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Mix::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_MixPreset), sizeof(m_MixPreset));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_MixPreset), sizeof(m_MixPreset));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C22tWPInGameData_AmbienceP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Ambience::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Ambience::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_BankID), sizeof(m_BankID));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_BankID), sizeof(m_BankID));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C20tWPInGameData_SpeechP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Speech::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Speech::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_SpeechID), sizeof(m_SpeechID));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SpeechID), sizeof(m_SpeechID));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C20tWPInGameData_CameraP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Camera::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Camera::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_DrawDistance), sizeof(m_DrawDistance));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_DrawDistance), sizeof(m_DrawDistance));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C17tWPInGameData_FogP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Fog::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Fog::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_FogDensity), sizeof(m_FogDensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FogNear), sizeof(m_FogNear));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FogFar), sizeof(m_FogFar));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FogColourR), sizeof(m_FogColourR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FogColourG), sizeof(m_FogColourG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FogColourB), sizeof(m_FogColourB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogDensity), sizeof(m_FogDensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogNear), sizeof(m_FogNear));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogFar), sizeof(m_FogFar));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogColourR), sizeof(m_FogColourR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogColourG), sizeof(m_FogColourG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FogColourB), sizeof(m_FogColourB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C23tWPInGameData_LightGlowP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_LightGlow::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_LightGlow::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowCutoff), sizeof(m_LightGlowCutoff));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowCutoffScale), sizeof(m_LightGlowCutoffScale));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowCopyIntensity), sizeof(m_LightGlowCopyIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowSourceIntensity), sizeof(m_LightGlowSourceIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowFrameIntensity), sizeof(m_LightGlowFrameIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowBlend2), sizeof(m_LightGlowBlend2));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightGlowBlend3), sizeof(m_LightGlowBlend3));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowCutoff), sizeof(m_LightGlowCutoff));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowCutoffScale), sizeof(m_LightGlowCutoffScale));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowCopyIntensity), sizeof(m_LightGlowCopyIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowSourceIntensity), sizeof(m_LightGlowSourceIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowFrameIntensity), sizeof(m_LightGlowFrameIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowBlend2), sizeof(m_LightGlowBlend2));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightGlowBlend3), sizeof(m_LightGlowBlend3));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C24tWPInGameData_ScreenTintP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_ScreenTint::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_ScreenTint::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintScaleR), sizeof(m_ScreenTintScaleR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintScaleG), sizeof(m_ScreenTintScaleG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintScaleB), sizeof(m_ScreenTintScaleB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetR), sizeof(m_ScreenTintOffsetR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetG), sizeof(m_ScreenTintOffsetG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetB), sizeof(m_ScreenTintOffsetB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintScaleR), sizeof(m_ScreenTintScaleR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintScaleG), sizeof(m_ScreenTintScaleG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintScaleB), sizeof(m_ScreenTintScaleB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetR), sizeof(m_ScreenTintOffsetR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetG), sizeof(m_ScreenTintOffsetG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ScreenTintOffsetB), sizeof(m_ScreenTintOffsetB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C20tWPInGameData_SkyBoxP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_SkyBox::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_SkyBox::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_SkyBoxRotation), sizeof(m_SkyBoxRotation));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SkyBoxRotation), sizeof(m_SkyBoxRotation));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C17tWPInGameData_SunP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Sun::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Sun::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_SunPitchOffset), sizeof(m_SunPitchOffset));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunYawOffset), sizeof(m_SunYawOffset));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunColorR), sizeof(m_SunColorR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunColorG), sizeof(m_SunColorG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunColorB), sizeof(m_SunColorB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunIntensity), sizeof(m_SunIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunType), sizeof(m_SunType));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LensIntensity), sizeof(m_LensIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SunRadius), sizeof(m_SunRadius));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunPitchOffset), sizeof(m_SunPitchOffset));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunYawOffset), sizeof(m_SunYawOffset));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunColorR), sizeof(m_SunColorR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunColorG), sizeof(m_SunColorG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunColorB), sizeof(m_SunColorB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunIntensity), sizeof(m_SunIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunType), sizeof(m_SunType));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LensIntensity), sizeof(m_LensIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SunRadius), sizeof(m_SunRadius));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C21tWPInGameData_SurfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Surface::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Surface::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_SnowSparkleDensity), sizeof(m_SnowSparkleDensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowSparkleDensity), sizeof(m_SnowSparkleDensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C22tWPInGameData_LightingP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Lighting::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Lighting::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_LightIrradianceName), sizeof(m_LightIrradianceName));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ShadowIrradianceName), sizeof(m_ShadowIrradianceName));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_TunnelIrradianceName), sizeof(m_TunnelIrradianceName));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_ObjectIrradianceName), sizeof(m_ObjectIrradianceName));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_AmbientLightIntensityOffset), sizeof(m_AmbientLightIntensityOffset));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_RimLightIntensityOffset), sizeof(m_RimLightIntensityOffset));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightIrradianceName), sizeof(m_LightIrradianceName));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ShadowIrradianceName), sizeof(m_ShadowIrradianceName));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_TunnelIrradianceName), sizeof(m_TunnelIrradianceName));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_ObjectIrradianceName), sizeof(m_ObjectIrradianceName));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_AmbientLightIntensityOffset), sizeof(m_AmbientLightIntensityOffset));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_RimLightIntensityOffset), sizeof(m_RimLightIntensityOffset));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C21tWPInGameData_WeatherP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Weather::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Weather::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_SnowIntensity), sizeof(m_SnowIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_FlakeSize), sizeof(m_FlakeSize));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_WindIntensity), sizeof(m_WindIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_WindRotation), sizeof(m_WindRotation));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_PlayerWindIntensity), sizeof(m_PlayerWindIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_Temperature), sizeof(m_Temperature));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFlurries), sizeof(m_SnowFlurries));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowGravityMultiplier), sizeof(m_SnowGravityMultiplier));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffItensity), sizeof(m_SnowFluffItensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffWindIntensity), sizeof(m_SnowFluffWindIntensity));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_LightningChance), sizeof(m_LightningChance));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFlakeColourA), sizeof(m_SnowFlakeColourA));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFlakeColourR), sizeof(m_SnowFlakeColourR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFlakeColourG), sizeof(m_SnowFlakeColourG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFlakeColourB), sizeof(m_SnowFlakeColourB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffColourA), sizeof(m_SnowFluffColourA));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffColourR), sizeof(m_SnowFluffColourR));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffColourG), sizeof(m_SnowFluffColourG));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_SnowFluffColourB), sizeof(m_SnowFluffColourB));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowIntensity), sizeof(m_SnowIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_FlakeSize), sizeof(m_FlakeSize));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_WindIntensity), sizeof(m_WindIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_WindRotation), sizeof(m_WindRotation));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_PlayerWindIntensity), sizeof(m_PlayerWindIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_Temperature), sizeof(m_Temperature));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFlurries), sizeof(m_SnowFlurries));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowGravityMultiplier), sizeof(m_SnowGravityMultiplier));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffItensity), sizeof(m_SnowFluffItensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffWindIntensity), sizeof(m_SnowFluffWindIntensity));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_LightningChance), sizeof(m_LightningChance));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFlakeColourA), sizeof(m_SnowFlakeColourA));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFlakeColourR), sizeof(m_SnowFlakeColourR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFlakeColourG), sizeof(m_SnowFlakeColourG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFlakeColourB), sizeof(m_SnowFlakeColourB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffColourA), sizeof(m_SnowFluffColourA));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffColourR), sizeof(m_SnowFluffColourR));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffColourG), sizeof(m_SnowFluffColourG));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_SnowFluffColourB), sizeof(m_SnowFluffColourB));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", writeToReplayFrame__C20tWPInGameData_DangerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tWPInGameData_Danger::writeToReplayFrame(cReplayFramePtr* frame) const
+void tWPInGameData_Danger::writeToReplayFrame(cReplayFramePtr* data) const
 {
-    frame->write(reinterpret_cast<const char*>(&m_Level), sizeof(m_Level));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
-    frame->write(reinterpret_cast<const char*>(&m_PointRate), sizeof(m_PointRate));
-    frame->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_Level), sizeof(m_Level));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
+    data->write(reinterpret_cast<const char*>(&m_PointRate), sizeof(m_PointRate));
+    data->write(reinterpret_cast<const char*>(&m_wpTravelDistance), sizeof(m_wpTravelDistance));
 }
 #endif
 
@@ -2071,10 +2071,10 @@ INCLUDE_RODATA("worldpainter/worldpainterquery", D_00483DA0);
 INCLUDE_ASM("worldpainter/worldpainterquery", __18cWorldPainterQueryG23tWorldPainterRegionType);
 #ifdef SKIP_ASM
 // Creates the result block for the queried layer and puts the query on the list.
-cWorldPainterQuery::cWorldPainterQuery(tWorldPainterRegionType regionType)
+cWorldPainterQuery::cWorldPainterQuery(tWorldPainterRegionType regiontype)
 {
-    m_regionType.m_layer = regionType.m_layer;
-    m_regionType.m_id = regionType.m_id;
+    m_regionType.m_layer = regiontype.m_layer;
+    m_regionType.m_id = regiontype.m_id;
     // 0xFF800000 (the bit pattern of -infinity) converted as an integer value: 4286578688.0f.
     m_x = 0xFF800000u;
     m_y = 0xFF800000u;
@@ -2151,18 +2151,18 @@ INCLUDE_ASM("worldpainter/worldpainterquery", queryPosition__18cWorldPainterQuer
 #ifdef SKIP_ASM
 // Moves the query to a position and returns its values there: they are blended towards the painted region's data
 // by the distance travelled since the last query, and set to the defaults where nothing is painted.
-tWPInGameData* cWorldPainterQuery::queryPosition(float x, float y, float travelDistance)
+tWPInGameData* cWorldPainterQuery::queryPosition(float fx, float fy, float blend)
 {
     cWorldPainterMan* man = SSXApp->getGame()->getWorld()->m_pWorldPainterMan;
     bool first = m_data->m_wpTravelDistance == -99999.0f;
     if (!first) {
-        float dx = m_x - x;
-        float dy = m_y - y;
+        float dx = m_x - fx;
+        float dy = m_y - fy;
         m_data->m_wpTravelDistance += EA::Math::fSqrt(dx * dx + dy * dy);
     }
     unsigned int section = cWorldPainterMan::getCurrSection();
-    m_x = x;
-    m_y = y;
+    m_x = fx;
+    m_y = fy;
     while (man->hasLayerData(section)) {
         cWorldPainterLayer* layer = man->getWPSection(section)->getWPLayer(m_regionType.m_layer);
         if (!layer) {
@@ -2182,16 +2182,16 @@ tWPInGameData* cWorldPainterQuery::queryPosition(float x, float y, float travelD
             if (first) {
                 m_data->blend(region->getData(), -1.0f);
                 m_data->m_wpTravelDistance = 0.0f;
-            } else if (travelDistance == -99999.0f) {
-                travelDistance = 0.0f;
-                if (travelDistance <= region->getData()->m_blendData && region->getData()->m_blendData <= m_data->m_wpTravelDistance) {
+            } else if (blend == -99999.0f) {
+                blend = 0.0f;
+                if (blend <= region->getData()->m_blendData && region->getData()->m_blendData <= m_data->m_wpTravelDistance) {
                     m_data->blend(region->getData(), 1.0f);
-                    m_data->m_wpTravelDistance = travelDistance;
+                    m_data->m_wpTravelDistance = blend;
                 } else {
                     m_data->blend(region->getData(), -region->getData()->m_blendData);
                 }
             } else {
-                m_data->blend(region->getData(), travelDistance);
+                m_data->blend(region->getData(), blend);
             }
         }
         return m_data;
@@ -2203,21 +2203,21 @@ tWPInGameData* cWorldPainterQuery::queryPosition(float x, float y, float travelD
 
 INCLUDE_ASM("worldpainter/worldpainterquery", lookupRegion__18cWorldPainterQueryP18cWorldPainterLayerff);
 #ifdef SKIP_ASM
-tWPRegion* cWorldPainterQuery::lookupRegion(cWorldPainterLayer* layer, float x, float y)
+tWPRegion* cWorldPainterQuery::lookupRegion(cWorldPainterLayer* pWPLayer, float fx, float fy)
 {
-    int index = layer->getQuadTreeContents(x, y);
+    int index = pWPLayer->getQuadTreeContents(fx, fy);
     if (index == -1) {
         return 0;
     }
-    return layer->getRegion(index);
+    return pWPLayer->getRegion(index);
 }
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", getQuery__16cWorldPainterManRC23tWorldPainterRegionType);
 #ifdef SKIP_ASM
-cWorldPainterQuery* cWorldPainterMan::getQuery(const tWorldPainterRegionType& regionType)
+cWorldPainterQuery* cWorldPainterMan::getQuery(const tWorldPainterRegionType& type)
 {
-    return new ("WorldPainterQuery", 0, 0) cWorldPainterQuery(regionType);
+    return new ("WorldPainterQuery", 0, 0) cWorldPainterQuery(type);
 }
 #endif
 

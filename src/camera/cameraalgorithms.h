@@ -136,14 +136,14 @@ public:
     eCamAlgoType getType() const { return AlgorithmType; }
     virtual ~cCameraAlgorithm() {}
     virtual tPose getPose() = 0;
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void snapCurrent();
     virtual void update(); // empty; cChaseAlgorithm makes it pure again
     virtual t4Vector getTargetPos(); // slot 6
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data); // slot 7
-    virtual void doRaceCamFinalPhase(bool finalPhase);                   // slot 8
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg); // slot 7
+    virtual void doRaceCamFinalPhase(bool ignoreCollisions);                   // slot 8
     virtual void updateAlgorithm(bool ignoreCollisions);                 // slot 9
-    virtual void notifyMoveZ(bool moveZ);                                // slot 10
+    virtual void notifyMoveZ(bool didMoveZ);                                // slot 10
     virtual bool shouldSnapOnUpdate();                                   // slot 11
     void setAlgorithmType(eCamAlgoType type);
     eCamAlgoType getAlgorithmType();
@@ -162,7 +162,7 @@ class cScriptCameraController;
 class cCameraJitterer {
 public:
     cCameraJitterer();
-    void updatePositionalJitter(float focusJitter);
+    void updatePositionalJitter(float posJitter);
     void updateRollJitter(float rollJitter);
     t4Vector getPositionalJitter(float heading, float pitch); // the positional shake (see docs/unnamed_symbols.md)
     float getRollJitter();                              // the roll shake
@@ -196,7 +196,7 @@ struct tSSXFrameCameraManual {
 };
 
 class cScriptPlayerEntity;
-void GetSSXCameraManualFrame(cScriptPlayerEntity* entity, tSSXFrameCameraManual* frame);
+void GetSSXCameraManualFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraManual* pFrame);
 
 // A target camera script's current frame (PSP layout).
 struct tSSXFrameCameraTarget {
@@ -211,7 +211,7 @@ struct tSSXFrameCameraTarget {
     /* 0x20 */ float jitterFocus;
     /* 0x24 */ float jitterRoll;
 };
-void GetSSXCameraTargetFrame(cScriptPlayerEntity* entity, tSSXFrameCameraTarget* frame);
+void GetSSXCameraTargetFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraTarget* pFrame);
 
 // A subject camera script's current frame (PSP layout).
 struct tSSXFrameCameraSubject {
@@ -225,7 +225,7 @@ struct tSSXFrameCameraSubject {
     /* 0x1C */ float jitterFocus;
     /* 0x20 */ float jitterRoll;
 };
-void GetSSXCameraSubjectFrame(cScriptPlayerEntity* entity, tSSXFrameCameraSubject* frame);
+void GetSSXCameraSubjectFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraSubject* pFrame);
 
 // A algorithmic camera script's current frame (PSP layout).
 struct tSSXFrameCameraAlgorithmic {
@@ -239,7 +239,7 @@ struct tSSXFrameCameraAlgorithmic {
     /* 0x1C */ float jitterFocus;
     /* 0x20 */ float jitterRoll;
 };
-void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* entity, tSSXFrameCameraAlgorithmic* frame);
+void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraAlgorithmic* pFrame);
 
 // An algorithm driven by a script camera. Only the methods used by decompiled code are declared.
 class cScriptAlgorithm : public cCameraAlgorithm {
@@ -248,7 +248,7 @@ public:
     t4Vector getTargetPos();
     virtual ~cScriptAlgorithm() {} // inline: derived destructors expand it
     cScriptObjCamera* getScriptObj();
-    void setScriptObj(cScriptObjCamera* scriptCamera);
+    void setScriptObj(cScriptObjCamera* scriptObj);
 
     /* 0x14 */ cScriptObjCamera* ScriptObj;
     /* 0x18 */ cScriptCameraController* Controller;
@@ -367,7 +367,7 @@ public:
     cChaseAlgorithm();
     virtual void update() = 0; // pure again here (retail's cLookAtChaseAlgorithm vtable)
     virtual t4Vector getTargetPos();
-    virtual void setTarget(cRiderCameraTarget* target); // slot 12
+    virtual void setTarget(cRiderCameraTarget* camTarget); // slot 12
     /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector CamTargetPos;
     /* 0x30 */ cRiderCameraTarget* Target;
@@ -383,7 +383,7 @@ public:
     cTriggerAlgorithm();
     virtual ~cTriggerAlgorithm();
     virtual tPose getPose();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void snapCurrent();
     virtual void update();
 
@@ -407,10 +407,10 @@ class cBoundedAlgorithm : public cTriggerAlgorithm {
 public:
     cBoundedAlgorithm();
     virtual ~cBoundedAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void snapCurrent();
     virtual void update();
-    void setBoundAction(cCTActionBoundedCam* action) { BoundAction = action; }
+    void setBoundAction(cCTActionBoundedCam* boundAction) { BoundAction = boundAction; }
     cCTActionBoundedCam* getBoundAction() { return BoundAction; }
 
     /* 0x80 */ cCTActionBoundedCam* BoundAction;
@@ -457,35 +457,35 @@ public:
     virtual ~cLookAtChaseAlgorithm();
     void verify();
     void updateDebugCam();
-    void calcPitchHeading(bool snap);
-    void calcLookVectorFromPitchAndHeading(t4Vector* look);
+    void calcPitchHeading(bool skipHeadingTest);
+    void calcLookVectorFromPitchAndHeading(t4Vector* look_outArg);
     void updatePitchBlending(float maxAngleUp, float maxAngleDown, float smoothnessUp, float smoothnessDown);
     void calcPose();
     void updateCamTarget(const cChaseSetup& setup);
-    void setupChaseData(cChaseSetup& setup, float a, float b, float c, float d, float e, float f, float g, float h);
-    void setupCamDirection(cChaseSetup& setup);
-    void updateCamTargetLate(const cChaseSetup& setup, float a, float b, float c, float d, float e);
+    void setupChaseData(cChaseSetup& chaseSetup_outArg, float normalVelMinSmoothness, float normalVelMaxSmoothness, float normalVelStartSlope, float normalVelEndSlope, float powderVelMinSmoothness, float powderVelMaxSmoothness, float powderVelStartSlope, float powderVelEndSlope);
+    void setupCamDirection(cChaseSetup& chaseSetup_outArg);
+    void updateCamTargetLate(const cChaseSetup& setup, float defaultHeight, float height, float crouchCorrection, float boostHeight, float smoothness);
     void updateFollowDistance(const cChaseSetup& setup, float a, float b, float c, float d, float e, float f, float g);
-    void updateLateralShift(const cChaseSetup& setup, float a, float b);
-    void updateDropWithSpeed(const cChaseSetup& setup, float a, float b, float c, float d, float e);
-    void updateHandplant(const cChaseSetup& setup, float a, float b, float c, float d, float e, float f, float g, float h);
+    void updateLateralShift(const cChaseSetup& setup, float proportion, float targetProportion);
+    void updateDropWithSpeed(const cChaseSetup& setup, float dropPerSpeed, float defaultRise, float boostDrop, float crouchDrop, float smoothness);
+    void updateHandplant(const cChaseSetup& setup, float distanceAlongTangent, float distanceAboveTangent, float speedToTarget, float exitDelay, float rise, float riseEnterSmoothness, float riseExitSmoothness, float zScalar);
     void updateAirCam(const cChaseSetup& setup, float a, float b, float c, float d);
-    void updateViewCam(const cChaseSetup& setup, float a, float b, float c, float d);
+    void updateViewCam(const cChaseSetup& setup, float side, float back, float up, float smoothness);
     void updateSlowSpeedCam(const cChaseSetup& setup, float a, float b, float c);
-    void updateRailCam(const cChaseSetup& setup, float a, float b);
+    void updateRailCam(const cChaseSetup& setup, float rise, float smoothness);
     void updateHalfPipeCam(const cChaseSetup& setup, float a);
-    void updateFOVWithSpeed(const cChaseSetup& setup, float speedScalar, float defaultViewScalar, float boostScalar,
+    void updateFOVWithSpeed(const cChaseSetup& setup, float fOVSpeedScalar, float defaultViewScalar, float fOVBoostScalar,
                             float smoothness);
-    void setupHandplantBlend(cChaseSetup& setup);
-    void setupHalfPipeCam(cChaseSetup& setup);
+    void setupHandplantBlend(cChaseSetup& chaseSetup_outArg);
+    void setupHalfPipeCam(cChaseSetup& setup_outArg);
     tPose getPose();
     void updateRotation(float angle);
-    void setupCameraShake(float base, float spread, float variance);
+    void setupCameraShake(float minTimeStep, float timeVariance, float spatialVariance);
     void renderDebugInfo(); // PSP name (by position); empty in retail
-    void updateCameraShake(bool shaking, bool useDistance, float base, float spread, float variance);
-    virtual void snap(int viewIndex);
+    void updateCameraShake(bool doShake, bool dependsOnDistance, float minTimeStep, float timeVariance, float spatialVariance);
+    virtual void snap(int subjectID);
     virtual void snapCurrent();
-    void setupInitialCamDir(float pitch, float heading);
+    void setupInitialCamDir(float backDist, float height);
     virtual bool shouldSnapOnUpdate();
     virtual void doRaceCamFinalPhase(bool ignoreCollisions);
     virtual void updateAlgorithm(bool ignoreCollisions);
@@ -607,9 +607,9 @@ public:
 class cLazyChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cLazyChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cLazyChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -617,9 +617,9 @@ public:
 class cLookBackChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cLookBackChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cLookBackChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -627,9 +627,9 @@ public:
 class cMidRightChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cMidRightChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cMidRightChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -637,9 +637,9 @@ public:
 class cMidLeftChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cMidLeftChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cMidLeftChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -660,10 +660,10 @@ public:
         DIR_NE = 7,
         DIR_NUM = 8,
     };
-    cDirectionChaseAlgorithm(eCamDirection direction);
-    virtual void snap(int viewIndex);
+    cDirectionChaseAlgorithm(eCamDirection dir);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cDirectionChaseAlgorithm();
     virtual float getRestDrop();
 
@@ -673,9 +673,9 @@ public:
 class cRelativeChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cRelativeChaseAlgorithm(float distance);
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cRelativeChaseAlgorithm();
     virtual float getRestDrop();
 
@@ -689,9 +689,9 @@ public:
 class cMatrixChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cMatrixChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cMatrixChaseAlgorithm();
     virtual float getRestDrop();
 
@@ -701,9 +701,9 @@ public:
 class cManualChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cManualChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cManualChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -711,9 +711,9 @@ public:
 class cIdleChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cIdleChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cIdleChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -721,9 +721,9 @@ public:
 class cDEFAULT_2ChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cDEFAULT_2ChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cDEFAULT_2ChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -731,9 +731,9 @@ public:
 class cDEFAULT_4ChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cDEFAULT_4ChaseAlgorithm();
-    virtual void snap(int viewIndex); // 0x1772E0: only this class's vtable points at it
+    virtual void snap(int subjectID); // 0x1772E0: only this class's vtable points at it
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cDEFAULT_4ChaseAlgorithm();
     virtual float getRestDrop();
 };
@@ -741,9 +741,9 @@ public:
 class cPOST_RACE_1ChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget* target);
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cPOST_RACE_1ChaseAlgorithm();
     virtual float getRestDrop();
 
@@ -756,11 +756,11 @@ class cSPOKEChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cSPOKEChaseAlgorithm();
     virtual ~cSPOKEChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
     virtual float getRestDrop();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
-    t4Vector getDesiredPosition(const t4Vector& velocity);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
+    t4Vector getDesiredPosition(const t4Vector& vel);
     t4Vector getRiderPosition();
 
     /* 0x390 */ t4Vector LastLookDir; // PSP name (0x380 in the PSP build)
@@ -769,9 +769,9 @@ public:
 class cSUPERPIPEChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cSUPERPIPEChaseAlgorithm(const t4Vector& point1, const t4Vector& point2);
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cSUPERPIPEChaseAlgorithm();
     virtual float getRestDrop();
     t4Vector getIdealPosition(); // PSP names
@@ -784,11 +784,11 @@ public:
 // A camera on a spline (PSP name; derives from cLookAtChaseAlgorithm on the PS2, by its vtable).
 class cSplineCamAlgorithm : public cLookAtChaseAlgorithm {
 public:
-    cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& p3,
-                        const float totalTime, const float leadDistance, const float heightOffset, const float view);
-    virtual void snap(int viewIndex);
+    cSplineCamAlgorithm(const t4Vector& point1, const t4Vector& point2, const t4Vector& point3, const t4Vector& point4,
+                        const float time, const float leadDistance, const float heightOffset, const float fov);
+    virtual void snap(int subjectID);
     virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cSplineCamAlgorithm();
     virtual float getRestDrop();
 

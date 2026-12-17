@@ -366,8 +366,8 @@ extern int gTotalNumBolts;
 struct tBEProfileCollectBits {
     /* 0x0 */ char cTotalCollected;
     /* 0x4 */ unsigned int uiCollectedBits[2];
-    void set(int bit) { uiCollectedBits[bit / 32] |= 1 << bit; }
-    bool isSet(int bit) const { return (uiCollectedBits[bit / 32] & (1 << (bit % 32))) != 0; }
+    void set(int iIndex) { uiCollectedBits[iIndex / 32] |= 1 << iIndex; }
+    bool isSet(int iIndex) const { return (uiCollectedBits[iIndex / 32] & (1 << (iIndex % 32))) != 0; }
     int countSet() const
     {
         int count = 0;
@@ -454,7 +454,7 @@ public:
     // Frees mpBoltsMap (0x151368; the PSP's cBECharProfileDB has no destructor).
     ~cBEProfileLib();
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
-    void copy(const cBEProfileLib* source);
+    void copy(const cBEProfileLib* pSrcProfileLib);
     // Save one character's record of this profile row, and put it back (PSP names; the PS2 passes the
     // character to the backup).
     void backupCharProfile(int character);
@@ -723,7 +723,7 @@ public:
     ~cBELibrary();
     // [profile].charProfile[character] on the PS2 (cBEProfileLib[4] in the PSP).
     static tBEProfileRow profileLib[3];
-    void newProfile(char profile);
+    void newProfile(char index);
     static cBEProfileLib& getCareer(int profile, int character) { return profileLib[profile].charProfile[character]; }
     static int getCharacterID(int rider);
     static int getCheatCharacterID(int rider);

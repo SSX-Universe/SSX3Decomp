@@ -48,11 +48,11 @@ int cBEAggressionInterface::getState(int attacker, int victim)
 INCLUDE_ASM("be/beintaggression", getAggression__22cBEAggressionInterfaceii);
 #ifdef SKIP_ASM
 // How angry victim's character is at attacker's: always 3 for the race rival.
-int cBEAggressionInterface::getAggression(int attacker, int victim)
+int cBEAggressionInterface::getAggression(int iRider1, int iRider2)
 {
-    int profile = cBELibrary::getProfileIndex(victim);
-    int attackerCharacter = cBELibrary::getCharacterID(attacker);
-    int victimCharacter = cBELibrary::getCharacterID(victim);
+    int profile = cBELibrary::getProfileIndex(iRider2);
+    int attackerCharacter = cBELibrary::getCharacterID(iRider1);
+    int victimCharacter = cBELibrary::getCharacterID(iRider2);
     if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
         return kAGG_HARD;
     }
@@ -64,11 +64,11 @@ INCLUDE_ASM("be/beintaggression", applyAggression__22cBEAggressionInterfaceii15e
 #ifdef SKIP_ASM
 // Adds the hit's points to how the attacker's career feels about the victim: five points make a level,
 // which the state limits.
-void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBehaviors behavior)
+void cBEAggressionInterface::applyAggression(int iRider1, int iRider2, eBEAggBehaviors behavior)
 {
-    int profile = cBELibrary::getProfileIndex(attacker);
-    int character = cBELibrary::getCharacterID(attacker);
-    int other = cBELibrary::getCharacterID(victim);
+    int profile = cBELibrary::getProfileIndex(iRider1);
+    int character = cBELibrary::getCharacterID(iRider1);
+    int other = cBELibrary::getCharacterID(iRider2);
     int level = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggLevel;
     int tick = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].tick;
     int points = 0;
@@ -91,7 +91,7 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
     int newLevel = tick / 5;
     int result = newLevel;
     if (level < result) {
-        if (attacker == 0 && cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
+        if (iRider1 == 0 && cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
             postAggressionMessage(other, tick);
         }
         switch (state) {
@@ -197,15 +197,15 @@ void cBEAggressionInterface::regressAggression()
 INCLUDE_ASM("be/beintaggression", writeToReplayFrame__22cBEAggressionInterfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Saves the rider count, then every rider's feelings toward each character.
-void cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr* frame)
+void cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr* data)
 {
-    int numRiders = cBELibrary::raceDB.iNumberRiders;
-    frame->write(reinterpret_cast<const char*>(&numRiders), sizeof(numRiders));
-    for (int rider = 0; rider < numRiders; rider++) {
+    int num = cBELibrary::raceDB.iNumberRiders;
+    data->write(reinterpret_cast<const char*>(&num), sizeof(num));
+    for (int rider = 0; rider < num; rider++) {
         int profile = cBELibrary::getProfileIndex(rider);
         for (int other = 0; other < 10; other++) {
             int character = cBELibrary::getCharacterID(rider);
-            frame->write(reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
+            data->write(reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
                          sizeof(tBERelationDB));
         }
     }
@@ -215,15 +215,15 @@ void cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr* frame)
 INCLUDE_ASM("be/beintaggression", readFromReplayFrame__22cBEAggressionInterfaceP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Loads what writeToReplayFrame saved.
-void cBEAggressionInterface::readFromReplayFrame(cReplayFramePtr* frame)
+void cBEAggressionInterface::readFromReplayFrame(cReplayFramePtr* data)
 {
-    int numRiders;
-    frame->read(reinterpret_cast<char*>(&numRiders), sizeof(numRiders));
-    for (int rider = 0; rider < numRiders; rider++) {
+    int num;
+    data->read(reinterpret_cast<char*>(&num), sizeof(num));
+    for (int rider = 0; rider < num; rider++) {
         int profile = cBELibrary::getProfileIndex(rider);
         for (int other = 0; other < 10; other++) {
             int character = cBELibrary::getCharacterID(rider);
-            frame->read(reinterpret_cast<char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
+            data->read(reinterpret_cast<char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
                         sizeof(tBERelationDB));
         }
     }

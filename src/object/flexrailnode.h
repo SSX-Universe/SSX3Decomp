@@ -169,8 +169,8 @@ struct tMakeSpringRailData : tMakeFlexRailData {
 // first two virtuals (vtable 0x004900D0, slots 47 and 48).
 class cFlexRailNode : public cInstanceNode, public cFlexRailNodeState {
 public:
-    cFlexRailNode(tObjNodeType type, tInstanceRecord* instance, const tMakeFlexRailData* data);
-    cFlexRailNode(const int id, cBxReplayFrame* data);
+    cFlexRailNode(tObjNodeType type, tInstanceRecord* pInst, const tMakeFlexRailData* data);
+    cFlexRailNode(const int bucket, cBxReplayFrame* data);
     virtual ~cFlexRailNode();
     virtual void update();
     virtual void render();
@@ -178,10 +178,10 @@ public:
     virtual bool isFlexRail() const;
     virtual void updateNodes();
     virtual void updateMats();
-    virtual int getMesh(int index);
+    virtual int getMesh(int seg);
     virtual void updateBoundBox() = 0;
-    void applyForce(const tIntersectInfo& info, const t4Vector& force); // PSP vtable slot (empty on the PS2)
-    void updateIntersectInfo(tIntersectInfo& info); // PSP vtable slot (empty on the PS2)
+    void applyForce(const tIntersectInfo& intInfo, const t4Vector& force); // PSP vtable slot (empty on the PS2)
+    void updateIntersectInfo(tIntersectInfo& intInfo); // PSP vtable slot (empty on the PS2)
     // PSP name and signature (the same arguments as cRailModifier::splineIntersect).
     void splineIntersect(const t4Vector& pos, const t4Vector& min, const t4Vector& max, unsigned int flags, bool& hit,
                          float& dist, tIntersectInfo* info);
@@ -202,12 +202,12 @@ inline void cFlexRailNode::updateNodes() {}
 
 inline void cFlexRailNode::updateMats() {}
 
-inline void cFlexRailNode::applyForce(const tIntersectInfo& info, const t4Vector& force) {}
+inline void cFlexRailNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force) {}
 
-inline void cFlexRailNode::updateIntersectInfo(tIntersectInfo& info) {}
+inline void cFlexRailNode::updateIntersectInfo(tIntersectInfo& intInfo) {}
 
 // A flex rail node has no mesh of its own.
-inline int cFlexRailNode::getMesh(int index)
+inline int cFlexRailNode::getMesh(int seg)
 {
     return 0;
 }

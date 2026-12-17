@@ -24,10 +24,10 @@ int SFILTER_unpacklfgetframe(void* pstate)
 INCLUDE_ASM("snd/mix/suplf", SFILTER_unpacklf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Converts framestoup frames of the sample to floats, jumping back to the sustain start after the sustain end.
-int SFILTER_unpacklf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpacklf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKLFSTATE* pups = (UNPACKLFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     while (framestoup > 0) {
         int maxframes = pups->sustainend - pups->curframe + 1;
         if (framestoup < maxframes) {

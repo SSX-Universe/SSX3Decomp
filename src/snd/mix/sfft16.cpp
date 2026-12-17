@@ -6,13 +6,13 @@ INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16__FPviT0T0i);
 // Converts a mixer output from floats to 16-bit samples (SFILTER_ft16 in DevvyDont's decomp; name kept func_): pulls the
 // frames from the input node first (passing on a result of 0 or less), then one hand-written VU0 + MMI block clamps the
 // floats to -32768..32767 and packs them, 16 per pass (ppach and the trapping addi have no gcc pattern). Returns n.
-int SFILTER_ft16(void* pstate, int n, void* psrc, void* pdst, int requester)
+int SFILTER_ft16(void* pstate, int frames, void* psrcp, void* pdstp, int requester)
 {
     FT16STATE* ps = (FT16STATE*)pstate;
-    float* src = (float*)psrc;
-    short* dst = (short*)pdst;
+    float* src = (float*)psrcp;
+    short* dst = (short*)pdstp;
     if (ps->sfn.pfnnext) {
-        int framesIn = ps->sfn.pfnnext->filterfn(ps->sfn.pfnnext, n, (float*)dst, src, ps->sfn.requester);
+        int framesIn = ps->sfn.pfnnext->filterfn(ps->sfn.pfnnext, frames, (float*)dst, src, ps->sfn.requester);
         if (framesIn <= 0) {
             return framesIn;
         }
@@ -100,9 +100,9 @@ int SFILTER_ft16(void* pstate, int n, void* psrc, void* pdst, int requester)
                      ".set reorder
 "
                      :
-                     : "r"(n), "r"(src), "r"(dst)
+                     : "r"(frames), "r"(src), "r"(dst)
                      : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory");
-    return n;
+    return frames;
 }
 #endif
 

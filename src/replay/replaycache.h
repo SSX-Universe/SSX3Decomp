@@ -27,10 +27,10 @@ struct tCruiseCmd { // size 0x8
     float getCruiseCrouch() const { return CruiseCrouch * (1.0f / 31.0f); }
     float getCruiseBrake() const { return CruiseBrake * (1.0f / 31.0f); }
     float getBoardPress() const { return BoardPress * (1.0f / 31.0f); }
-    void setCruiseTurn(float turn) { CruiseTurn = static_cast<int>(turn * 31.0f); } // PSP name
-    void setCruiseCrouch(float crouch) { CruiseCrouch = static_cast<int>(crouch * 31.0f); }
-    void setCruiseBrake(float brake) { CruiseBrake = static_cast<int>(brake * 31.0f); } // PSP name
-    void setBoardPress(float press) { BoardPress = static_cast<int>(press * 31.0f); } // PSP name
+    void setCruiseTurn(float v) { CruiseTurn = static_cast<int>(v * 31.0f); } // PSP name
+    void setCruiseCrouch(float v) { CruiseCrouch = static_cast<int>(v * 31.0f); }
+    void setCruiseBrake(float v) { CruiseBrake = static_cast<int>(v * 31.0f); } // PSP name
+    void setBoardPress(float v) { BoardPress = static_cast<int>(v * 31.0f); } // PSP name
 };
 
 // One recorded control command. Size 0x8; only the variants decompiled code uses are declared.
@@ -45,8 +45,8 @@ public:
     cReplayCache();
     ~cReplayCache();
     void reset();
-    bool moveTo(unsigned int frame);
-    bool load(char** data);
+    bool moveTo(unsigned int ticks);
+    bool load(char** d);
     void purge();
     void addCmdFrame(const tControlCmd& cmd);
     bool getControlCmd(tControlCmd& cmd);

@@ -42,10 +42,10 @@ void cBENewRaceInterface::discard()
 
 INCLUDE_ASM("be/beintnewrace", setNumberHumans__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-void cBENewRaceInterface::setNumberHumans(int number)
+void cBENewRaceInterface::setNumberHumans(int var)
 {
-    newRace.iNumberHumans = number;
-    newRace.iNumberRiders = number + newRace.iNumberAI + newRace.iNumberMissionRiders;
+    newRace.iNumberHumans = var;
+    newRace.iNumberRiders = var + newRace.iNumberAI + newRace.iNumberMissionRiders;
     for (int i = 0; i < 6; i++)
     {
         newRace.playerID[i] = i;
@@ -56,22 +56,22 @@ void cBENewRaceInterface::setNumberHumans(int number)
 
 INCLUDE_ASM("be/beintnewrace", setNumberMission__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-void cBENewRaceInterface::setNumberMission(int number)
+void cBENewRaceInterface::setNumberMission(int var)
 {
-    newRace.iNumberMissionRiders = number;
-    newRace.iNumberRiders = newRace.iNumberHumans + newRace.iNumberAI + number;
+    newRace.iNumberMissionRiders = var;
+    newRace.iNumberRiders = newRace.iNumberHumans + newRace.iNumberAI + var;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setDebugLocationFile__19cBENewRaceInterfacePCc);
 #ifdef SKIP_ASM
 // Points the current location (and the last section) at a debug course file.
-void cBENewRaceInterface::setDebugLocationFile(const char* file)
+void cBENewRaceInterface::setDebugLocationFile(const char* fileName)
 {
-    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].fileName, file);
-    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].bigfileName, file);
-    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].locationName, file);
-    strcpy(cBELibrary::sectionDB[49].fileName, file);
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].fileName, fileName);
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].bigfileName, fileName);
+    strcpy(cBELibrary::locationDB[newRace.iLocationIdx].locationName, fileName);
+    strcpy(cBELibrary::sectionDB[49].fileName, fileName);
 }
 #endif
 
@@ -117,25 +117,25 @@ const char* cBENewRaceInterface::getLocationBigFile(int location) const
 
 INCLUDE_ASM("be/beintnewrace", getLocationFile__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-const char* cBENewRaceInterface::getLocationFile(int location) const
+const char* cBENewRaceInterface::getLocationFile(int iLocation) const
 {
-    return cBELibrary::locationDB[location].fileName;
+    return cBELibrary::locationDB[iLocation].fileName;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationName__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-const char* cBENewRaceInterface::getLocationName(int location) const
+const char* cBENewRaceInterface::getLocationName(int iLocation) const
 {
-    return cBELibrary::locationDB[location].locationName;
+    return cBELibrary::locationDB[iLocation].locationName;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationPeak__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-eBEPeakID cBENewRaceInterface::getLocationPeak(int location) const
+eBEPeakID cBENewRaceInterface::getLocationPeak(int iLocation) const
 {
-    return cBELibrary::locationDB[location].segmentID;
+    return cBELibrary::locationDB[iLocation].segmentID;
 }
 #endif
 
@@ -149,19 +149,19 @@ eBEPeakID cBENewRaceInterface::getLocationPeak() const
 
 INCLUDE_ASM("be/beintnewrace", getLocationType__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-eBELocationType cBENewRaceInterface::getLocationType(int location) const
+eBELocationType cBENewRaceInterface::getLocationType(int iLocation) const
 {
-    return cBELibrary::locationDB[location].type;
+    return cBELibrary::locationDB[iLocation].type;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getLocationIDFromScript__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-eBELocationID cBENewRaceInterface::getLocationIDFromScript(int script) const
+eBELocationID cBENewRaceInterface::getLocationIDFromScript(int iScriptID) const
 {
     for (int i = 0; i < kMAX_LOCATIONS; i++)
     {
-        if (cBELibrary::locationDB[i].scriptID == script)
+        if (cBELibrary::locationDB[i].scriptID == iScriptID)
         {
             return cBELibrary::locationDB[i].locationID;
         }
@@ -180,44 +180,44 @@ int cBENewRaceInterface::getLocationDifficulty(int location) const
 
 INCLUDE_ASM("be/beintnewrace", getSectionFile__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-const char* cBENewRaceInterface::getSectionFile(int section) const
+const char* cBENewRaceInterface::getSectionFile(int iSection) const
 {
-    return cBELibrary::sectionDB[section].fileName;
+    return cBELibrary::sectionDB[iSection].fileName;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getSectionType__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
-eBESectionType cBENewRaceInterface::getSectionType(int section) const
+eBESectionType cBENewRaceInterface::getSectionType(int iSection) const
 {
-    return cBELibrary::sectionDB[section].type;
+    return cBELibrary::sectionDB[iSection].type;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", assignPlayer__19cBENewRaceInterfaceii);
 #ifdef SKIP_ASM
-void cBENewRaceInterface::assignPlayer(int player, int rider)
+void cBENewRaceInterface::assignPlayer(int iGate, int iPlayer)
 {
-    newRace.playerID[player] = rider;
-    newRace.riderID[rider] = player;
+    newRace.playerID[iGate] = iPlayer;
+    newRace.riderID[iPlayer] = iGate;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setNumberAI__19cBENewRaceInterfaceUi);
 #ifdef SKIP_ASM
 // Sets the AI rider count and reports whether it's within the limit for the race type.
-bool cBENewRaceInterface::setNumberAI(unsigned int number)
+bool cBENewRaceInterface::setNumberAI(unsigned int var)
 {
-    newRace.iNumberAI = number;
-    newRace.iNumberRiders = newRace.iNumberHumans + number + newRace.iNumberMissionRiders;
-    return number <= uiAI[newRace.cGamePath][newRace.cGameMode];
+    newRace.iNumberAI = var;
+    newRace.iNumberRiders = newRace.iNumberHumans + var + newRace.iNumberMissionRiders;
+    return var <= uiAI[newRace.cGamePath][newRace.cGameMode];
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", setGameMode__19cBENewRaceInterface11eBEGameMode);
 #ifdef SKIP_ASM
 // Switches the race to a game mode the path allows, and sets up its riders.
-bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
+bool cBENewRaceInterface::setGameMode(eBEGameMode var)
 {
     tBEPathDB path = cBELibrary::gamePathDB[newRace.cGamePath];
     int humans = 1;
@@ -226,11 +226,11 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
         humans = 2;
         ai = 4;
     }
-    if (path.cModes[mode] != 1) {
+    if (path.cModes[var] != 1) {
         return false;
     }
-    if (mode == 4) {
-        newRace.cGameMode = mode;
+    if (var == 4) {
+        newRace.cGameMode = var;
         setNumberHumans(1);
         setNumberAI(0);
         setNumberMission(1);
@@ -247,8 +247,8 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
             player->submit();
         }
     }
-    newRace.cGameMode = mode;
-    if (mode == 3 || mode == 5 || mode == 6) {
+    newRace.cGameMode = var;
+    if (var == 3 || var == 5 || var == 6) {
         setNumberHumans(humans);
         if ((newRace.cGameEvent == 4 || newRace.cGameEvent == 5) && newRace.cGamePath != 2) {
             setNumberAI(1);
@@ -257,17 +257,17 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
         }
         setNumberMission(0);
     }
-    if (mode == 0) {
+    if (var == 0) {
         setNumberHumans(humans);
         setNumberAI(ai);
         setNumberMission(0);
     }
-    if (mode == 1) {
+    if (var == 1) {
         setNumberHumans(humans);
         setNumberAI(1);
         setNumberMission(0);
     }
-    if (mode == 5) {
+    if (var == 5) {
         setGameEvent(kGAMEEVENT_RIVALTIME);
     }
     return true;
@@ -277,10 +277,10 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode mode)
 INCLUDE_ASM("be/beintnewrace", setGamePath__19cBENewRaceInterface11eBEGamePath);
 #ifdef SKIP_ASM
 // Sets the game path and the rider counts it allows.
-void cBENewRaceInterface::setGamePath(eBEGamePath path)
+void cBENewRaceInterface::setGamePath(eBEGamePath var)
 {
-    newRace.cGamePath = path;
-    switch (path) {
+    newRace.cGamePath = var;
+    switch (var) {
     case kGAMEPATH_WORLDCIRCUIT:
         setNumberHumans(1);
         setNumberAI(0);
@@ -306,12 +306,12 @@ INCLUDE_ASM("be/beintnewrace", setGameEvent__19cBENewRaceInterface12eBEGameEvent
 #ifdef SKIP_ASM
 // The game event table (see docs/unnamed_symbols.md).
 
-bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
+bool cBENewRaceInterface::setGameEvent(eBEGameEvent var)
 {
-    tBEEventDB event = cBELibrary::gameEventDB[gameEvent];
-    newRace.cGameEvent = gameEvent;
+    tBEEventDB eventRec = cBELibrary::gameEventDB[var];
+    newRace.cGameEvent = var;
     // 4 and 5 are rival time and rival points on the PS2 (the PSP's enum has one more value before them).
-    switch (static_cast<int>(gameEvent)) {
+    switch (static_cast<int>(var)) {
     case 4:
     case 5:
         if (newRace.cGamePath == 2) {
@@ -321,7 +321,7 @@ bool cBENewRaceInterface::setGameEvent(eBEGameEvent gameEvent)
         }
         break;
     }
-    return event.iValidMode == newRace.cGameMode;
+    return eventRec.iValidMode == newRace.cGameMode;
 }
 #endif
 
@@ -369,20 +369,20 @@ INCLUDE_RODATA("be/beintnewrace", D_0045A0F0);
 
 INCLUDE_ASM("be/beintnewrace", getSimThreshold__19cBENewRaceInterfaceiii);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::getSimThreshold(int heat, int column, int level)
+int cBENewRaceInterface::getSimThreshold(int round, int iRider, int difficulty)
 {
-    float scale = 1.0f;
-    if (heat == 0) {
-        heat = 1;
+    float DifficultyMultiplier = 1.0f;
+    if (round == 0) {
+        round = 1;
     }
-    if (level == 0 && column != 0) {
-        scale = 0.9f;
-    } else if (level == 2 && column != 0) {
-        scale = 1.2f;
+    if (difficulty == 0 && iRider != 0) {
+        DifficultyMultiplier = 0.9f;
+    } else if (difficulty == 2 && iRider != 0) {
+        DifficultyMultiplier = 1.2f;
     }
     for (int i = 0; i < 30; i++) {
-        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == heat) {
-            int score = static_cast<int>(static_cast<float>(cBELibrary::simDB[i].Score[column] * 100) * scale);
+        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == round) {
+            int score = static_cast<int>(static_cast<float>(cBELibrary::simDB[i].Score[iRider] * 100) * DifficultyMultiplier);
             int jitter = static_cast<int>(GMrand() % 200) - 100;
             score += static_cast<int>(static_cast<float>(score * jitter) * 0.0005f);
             return score - score % 20;
@@ -396,21 +396,21 @@ INCLUDE_ASM("be/beintnewrace", getTimeLimit__C19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 // The peak events keep their limits in a table of their own. Otherwise the limit is looked up by location and
 // heat, first for the current location and then for the next one.
-int cBENewRaceInterface::getTimeLimit(int heat) const
+int cBENewRaceInterface::getTimeLimit(int round) const
 {
     if (newRace.cGameEvent >= 6 && newRace.cGameEvent <= 11) {
-        return getPeakTimeLimit(static_cast<eBEGameEvent>(newRace.cGameEvent), heat);
+        return getPeakTimeLimit(static_cast<eBEGameEvent>(newRace.cGameEvent), round);
     }
-    if (heat == 0) {
-        heat = 1;
+    if (round == 0) {
+        round = 1;
     }
     for (int i = 0; i < 30; i++) {
-        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == heat) {
+        if (cBELibrary::simDB[i].Location == newRace.iLocationIdx && cBELibrary::simDB[i].Heat == round) {
             return cBELibrary::simDB[i].TimeLimit;
         }
     }
     for (int i = 0; i < 30; i++) {
-        if (cBELibrary::simDB[i].Location == mNextLocation && cBELibrary::simDB[i].Heat == heat) {
+        if (cBELibrary::simDB[i].Location == mNextLocation && cBELibrary::simDB[i].Heat == round) {
             return cBELibrary::simDB[i].TimeLimit;
         }
     }
@@ -420,19 +420,19 @@ int cBENewRaceInterface::getTimeLimit(int heat) const
 
 INCLUDE_ASM("be/beintnewrace", getPeakGoal__C19cBENewRaceInterface12eBEGameEventi);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::getPeakGoal(eBEGameEvent gameEvent, int difficulty) const
+int cBENewRaceInterface::getPeakGoal(eBEGameEvent eventMode, int round) const
 {
-    difficulty += (gameEvent - 6) * 3;
-    return cBELibrary::peakDB[difficulty].goal;
+    round += (eventMode - 6) * 3;
+    return cBELibrary::peakDB[round].goal;
 }
 #endif
 
 INCLUDE_ASM("be/beintnewrace", getPeakTimeLimit__C19cBENewRaceInterface12eBEGameEventi);
 #ifdef SKIP_ASM
-int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const
+int cBENewRaceInterface::getPeakTimeLimit(eBEGameEvent eventMode, int round) const
 {
-    difficulty += (gameEvent - 6) * 3;
-    return cBELibrary::peakDB[difficulty].timeLimit;
+    round += (eventMode - 6) * 3;
+    return cBELibrary::peakDB[round].timeLimit;
 }
 #endif
 
@@ -448,10 +448,10 @@ int cBENewRaceInterface::getPeakRewardAmount(int gameEvent, int difficulty)
 INCLUDE_ASM("be/beintnewrace", getPeakSplitTimePoints__C19cBENewRaceInterface12eBEGameEventii);
 #ifdef SKIP_ASM
 // Peak race game events start at 6; there are three difficulties each.
-int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const
+int cBENewRaceInterface::getPeakSplitTimePoints(eBEGameEvent eventMode, int round, int checkpointID) const
 {
-    difficulty += (gameEvent - 6) * 3;
-    return cBELibrary::peakDB[difficulty].splitGoals[split];
+    round += (eventMode - 6) * 3;
+    return cBELibrary::peakDB[round].splitGoals[checkpointID];
 }
 #endif
 
@@ -504,9 +504,9 @@ int cBENewRaceInterface::getRival() const
 INCLUDE_ASM("be/beintnewrace", getLocationPeak__19cBENewRaceInterfacei);
 #ifdef SKIP_ASM
 // Maps the value to one of 0-4 in blocks (0-4 -> 0, 5-7 -> 1, 8-10 -> 2, 11-13 -> 3, 14-16 -> 4), else 4.
-int cBENewRaceInterface::getLocationPeak(int gameEvent)
+int cBENewRaceInterface::getLocationPeak(int iLocation)
 {
-    switch (gameEvent) {
+    switch (iLocation) {
     case 14:
     case 15:
     case 16:

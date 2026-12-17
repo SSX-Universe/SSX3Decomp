@@ -195,7 +195,7 @@ public:
 // later and the device fields 0xFC later. Only the members used by decompiled code are declared.
 class cMCOverlayManager {
 public:
-    void GetMessage(unsigned short* message, int length);
+    void GetMessage(unsigned short* pString, int iNumberOfChars);
     typedef void (*tCallback)();
     typedef bool (*tQueryCallback)();
 
@@ -210,15 +210,15 @@ public:
     bool isManagerDone();
     tMCOverlayManagerState GetState() { return mState; }
     bool isInSaveOperation() { return mSave; }
-    void PollForFullCard(bool poll) { mPollForFullCard = poll; }
+    void PollForFullCard(bool doPoll) { mPollForFullCard = doPoll; }
     bool isInDeleteOperation() { return mDelete; }
     bool isInLoadOperation() { return callbackIsLoadPressed(); }
     cMemCard* getMemCard() const { return mpMemCard; }
     void forceCardStatusAck() { mCurrDeviceStateAck = true; }
     // Inline in the PSP build; defined in main/gamerender, because including util/bxustr.h here changes how
     // cFEMemCard's constructor compiles.
-    void setNewFileName(const unsigned short* name);
-    void setNewFileName(const char* name);
+    void setNewFileName(const unsigned short* newfilename);
+    void setNewFileName(const char* newfilename);
     unsigned short* getNewFileName() { return mNewFileName; }
     // Inline copies with no PSP name (main/gamerender).
     void PollForUnformatted(bool poll) { mPollForUnformatted = poll; }
@@ -240,18 +240,18 @@ public:
     void OnHighlightPrevDevice();
     cMCOverlayManager();
     void GatherDeviceInfo();
-    void GatherDeviceInfo(int device);
+    void GatherDeviceInfo(int iDevice);
     void update();
     void ManagerLoadSaveUpdate();
     void managerDeviceSelectUpdate();
     void SetAction(tMCOverlayManagerAction action);
     void ManagerStart();
     void ManagerGainState();
-    void checkDevice(int device);
-    void CancelCardOp(bool cancel);
+    void checkDevice(int iSlot);
+    void CancelCardOp(bool showFailMessage);
     void ReturnToDevSelectScreen();
     void WriteData(char* data, int size);
-    void WriteFailed(bool cancel);
+    void WriteFailed(bool showWriteFailPopup);
     void RecheckCard();
     void RetryCardOp();
     void InitiateFileCheck();
@@ -267,7 +267,7 @@ public:
     void writeClose();
     void SettingsWriteStart();
     void WriteFile(const unsigned short* name, char* data, int size);
-    void readFile(int slot, char* data, int size);
+    void readFile(int file, char* data, int size);
     void readClose();
     void ReadData(char* data, int size);
     void readSetSize(int size);
@@ -278,16 +278,16 @@ public:
     void UpdateInitDeleteProgress();
     void UpdateSaveProgress();
     void UpdateSaveCorrupt();
-    void selectDevice(int device);
+    void selectDevice(int Device);
     void setSelectedDevice();
-    void getDeviceNumberString(unsigned short* string, int device);
-    void getFileName(tMCFileType type, unsigned short* name, int size);
-    void writeSetFileType(tMCFileType type, int player);
-    void readSetFileType(tMCFileType type);
-    void GetTitleString(int slot, unsigned short* title);
-    void GetDeviceDisplayString(int device, unsigned short* string, int length);
+    void getDeviceNumberString(unsigned short* pBuffer, int iDevice);
+    void getFileName(tMCFileType fileType, unsigned short* pBuffer, int iNumChars);
+    void writeSetFileType(tMCFileType filetype, int prof);
+    void readSetFileType(tMCFileType filetype);
+    void GetTitleString(int file, unsigned short* titlestring);
+    void GetDeviceDisplayString(int iDevice, unsigned short* pString, int iNumberOfChars);
     void GetDeviceFreeString(int device, unsigned short* string);
-    void setTitleString(int slot);
+    void setTitleString(int file);
     void GetDeviceTotalString(int device, unsigned short* string);
     void CheckForCard(bool proceed);
     int GetFreeSpace(int device);
@@ -458,14 +458,14 @@ public:
 // These need util/bxustr.h's UTF-16 strcpy overloads, which turn off the builtin strcpy in every file that sees
 // them, so only the files that already include bxustr.h get the bodies.
 #ifdef UTIL_BXUSTR_H
-inline void cMCOverlayManager::setNewFileName(const unsigned short* name)
+inline void cMCOverlayManager::setNewFileName(const unsigned short* newfilename)
 {
-    strcpy(mNewFileName, name);
+    strcpy(mNewFileName, newfilename);
 }
 
-inline void cMCOverlayManager::setNewFileName(const char* name)
+inline void cMCOverlayManager::setNewFileName(const char* newfilename)
 {
-    strcpy(mNewFileName, name);
+    strcpy(mNewFileName, newfilename);
 }
 #endif
 

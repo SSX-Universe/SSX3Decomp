@@ -29,14 +29,14 @@ enum eRadioModeID {
 class cFEStateAudioOptions : public cFEState {
 public:
     cFEStateAudioOptions() {} // never called; only #pragma implementation emits it
-    cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateAudioOptions(cUIEngine* pEngine, char userNum, bool inStore);
     virtual ~cFEStateAudioOptions();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
-    void onWidgetCreate(cUIThing* widget);
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
-    void onGainFocus(cUIState* state);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    void onWidgetCreate(cUIThing* pWidget);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    void onGainFocus(cUIState* pPrevState);
     bool onGainTransition(bool bFirstTime);
     bool isInStore() const { return mInStore; }
 
@@ -57,37 +57,37 @@ public:
 class cFEStateRequestLine : public cFEState {
 public:
     cFEStateRequestLine() {} // never called; only #pragma implementation emits it
-    cFEStateRequestLine(cUIEngine* engine, char userNum, bool inStore);
+    cFEStateRequestLine(cUIEngine* pEngine, char userNum, bool inStore);
     virtual ~cFEStateRequestLine();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
-    void onGainFocus(cUIState* state);
+    void onGainFocus(cUIState* pPrevState);
     void updatePlayList();
     void updateCurrentlyPlaying();
     int getSongCost(int songIndex);
     bool onGainTransition(bool bFirstTime);
-    void onWidgetCreate(cUIThing* widget);
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void onWidgetCreate(cUIThing* pWidget);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     void updatePlayListSongTitles();
-    const char* getSongTitle(int song);
-    const char* getSongArtist(int song);
+    const char* getSongTitle(int songIndex);
+    const char* getSongArtist(int songIndex);
     cUIIcon* getCheckMark(int row) const { return mpCheckMarks[row]; } // descriptive name
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
-    void updateHilightedSongInfo(int song);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onPopupEvent(cUIState* pPopup, unsigned int Event);
+    void updateHilightedSongInfo(int songIndex);
     void updateButtonsText(int);
     void updateHelpText(int);
     void updateCash();
-    void unselectSong(int song);
+    void unselectSong(int index);
     bool isEmptyPlaylist() { return mPlaylist == 0; }
     bool isInStore() { return mInStore; } // PSP name
     void updateFreeSongMarkers();
-    void buySong(int song);
+    void buySong(int songIndex);
     // Asks the player to buy the song: with a free credit while fewer than six songs are owned.
-    void showBuyPopup(int song);
+    void showBuyPopup(int songIndex);
     int getNumSongsInPlaylist()
     {
         int num = 0;
@@ -96,13 +96,13 @@ public:
         }
         return num;
     }
-    int countBits(unsigned long bits);
+    int countBits(unsigned long flag);
     void generatePlayList();
-    int isOnlySongInPlaylist(int song) { return (mPlaylist & ~(1UL << song)) == 0; }
-    bool isSongSelected(int song) { return (mPlaylist & (1UL << song)) != 0; }
-    bool isSongOwned(int song) { return (mOwnedSong & (1UL << song)) != 0; }
-    void ownSong(int song) { mOwnedSong |= 1UL << song; }
-    void selectSong(int song) { mPlaylist |= 1UL << song; }
+    int isOnlySongInPlaylist(int index) { return (mPlaylist & ~(1UL << index)) == 0; }
+    bool isSongSelected(int index) { return (mPlaylist & (1UL << index)) != 0; }
+    bool isSongOwned(int index) { return (mOwnedSong & (1UL << index)) != 0; }
+    void ownSong(int index) { mOwnedSong |= 1UL << index; }
+    void selectSong(int index) { mPlaylist |= 1UL << index; }
     int getNumOwnedSongs()
     {
         // The PSP build calls countBits(mOwnedSong); the copy stands for its by-value argument.
@@ -157,19 +157,19 @@ inline cFEStateRequestLine::~cFEStateRequestLine()
 {
 }
 
-inline int cFEStateRequestLine::countBits(unsigned long bits)
+inline int cFEStateRequestLine::countBits(unsigned long flag)
 {
-    int num = 0;
+    int count = 0;
 
     for (int i = 0; i < 64; i++) {
-        num += (bits >> i) & 1;
+        count += (flag >> i) & 1;
     }
-    return num;
+    return count;
 }
 
-inline void cFEStateRequestLine::unselectSong(int song)
+inline void cFEStateRequestLine::unselectSong(int index)
 {
-    mPlaylist &= ~(1UL << song);
+    mPlaylist &= ~(1UL << index);
 }
 
 #endif

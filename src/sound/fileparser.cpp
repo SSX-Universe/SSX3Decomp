@@ -16,14 +16,14 @@ char D_004A3740[] = "=";
 
 INCLUDE_ASM("sound/fileparser", __10FileParserPCci);
 #ifdef SKIP_ASM
-FileParser::FileParser(const char* name, int memFlags)
+FileParser::FileParser(const char* Filename, int MemType)
 {
     mStart = 0;
     mCursor = 0;
-    mSize = BXFILE_size(name);
+    mSize = BXFILE_size(Filename);
     if (mSize) {
-        mStart = new (name, memFlags, 0) char[mSize + 1];
-        FILE_loadat(name, mStart, mSize + 1);
+        mStart = new (Filename, MemType, 0) char[mSize + 1];
+        FILE_loadat(Filename, mStart, mSize + 1);
         mCursor = mStart;
         mStart[mSize] = 0;
     }
@@ -143,11 +143,11 @@ char* FileParser::FindNextSection()
 
 INCLUDE_ASM("sound/fileparser", FindSection__10FileParserPCc);
 #ifdef SKIP_ASM
-bool FileParser::FindSection(const char* name)
+bool FileParser::FindSection(const char* Section)
 {
     char* section;
     while (*mCursor && (section = FindNextSection()) != 0) {
-        if (strcasecmp(section, name) == 0) {
+        if (strcasecmp(section, Section) == 0) {
             return true;
         }
     }
@@ -226,17 +226,17 @@ int FileParser::GetInt()
 
 INCLUDE_ASM("sound/fileparser", ExpectToken__10FileParserPCc);
 #ifdef SKIP_ASM
-int FileParser::ExpectToken(const char* token)
+int FileParser::ExpectToken(const char* Token)
 {
     int i = 0;
     SkipSpace();
-    while (*mCursor && token[i]) {
-        if (GetChar() != token[i]) {
+    while (*mCursor && Token[i]) {
+        if (GetChar() != Token[i]) {
             return 1;
         }
         i++;
     }
-    return token[i];
+    return Token[i];
 }
 #endif
 
@@ -256,9 +256,9 @@ bool FileParser::IsEOF()
 
 INCLUDE_ASM("sound/fileparser", AssignString__10FileParserPCcPc);
 #ifdef SKIP_ASM
-bool FileParser::AssignString(const char* key, char* out)
+bool FileParser::AssignString(const char* ID, char* Dest)
 {
-    if (strcasecmp(mKey, key) != 0) {
+    if (strcasecmp(mKey, ID) != 0) {
         return false;
     }
     if (ExpectToken("=")) {
@@ -268,7 +268,7 @@ bool FileParser::AssignString(const char* key, char* out)
     if (value == 0) {
         return false;
     }
-    strcpy(out, value);
+    strcpy(Dest, value);
     return true;
 }
 #endif
@@ -290,15 +290,15 @@ bool FileParser::AssignFloat(const char* key, float* out)
 
 INCLUDE_ASM("sound/fileparser", AssignInt__10FileParserPCcPi);
 #ifdef SKIP_ASM
-bool FileParser::AssignInt(const char* key, int* out)
+bool FileParser::AssignInt(const char* ID, int* Dest)
 {
-    if (strcasecmp(mKey, key) != 0) {
+    if (strcasecmp(mKey, ID) != 0) {
         return false;
     }
     if (ExpectToken("=")) {
         return false;
     }
-    *out = GetInt();
+    *Dest = GetInt();
     return true;
 }
 #endif

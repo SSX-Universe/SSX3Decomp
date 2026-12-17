@@ -31,14 +31,14 @@ char D_004A17D0[] = "tReal";
 INCLUDE_ASM("fe/festatetitle", DisableTextWidget__FP8cUIThing);
 #ifdef SKIP_ASM
 // Greys out a widget: it stops taking focus and is drawn at no more than half alpha.
-void DisableTextWidget(cUIThing* widget)
+void DisableTextWidget(cUIThing* pThing)
 {
-    widget->setStatic(true);
+    pThing->setStatic(true);
 
-    tARGB colour = widget->mColour; // the PSP calls cUIThing::getColour
+    tARGB colour = pThing->mColour; // the PSP calls cUIThing::getColour
     if (colour.A > 0.5f) {
         colour.A = 0.5f;
-        widget->setColour(colour);
+        pThing->setColour(colour);
     }
 }
 #endif
@@ -104,7 +104,7 @@ int cFEStateTransition::handleEvent(int event, void* data)
 
 INCLUDE_ASM("fe/festatetitle", __13cFEStateTitleP9cUIEngine);
 #ifdef SKIP_ASM
-cFEStateTitle::cFEStateTitle(cUIEngine* engine) : cFEState(engine)
+cFEStateTitle::cFEStateTitle(cUIEngine* pEngine) : cFEState(pEngine)
 {
     mNumTicksIdle = 0;
     mHashName = 0;
@@ -126,7 +126,7 @@ void cFEStateTitle::onCreateScreen()
 
 INCLUDE_ASM("fe/festatetitle", onGainTransition__13cFEStateTitleb);
 #ifdef SKIP_ASM
-bool cFEStateTitle::onGainTransition(bool gained)
+bool cFEStateTitle::onGainTransition(bool bFirstTime)
 {
     if (gTitleScreenDelay != 0) {
         gTitleScreenDelay--;
@@ -185,11 +185,11 @@ void cFEStateTitle::onPopupEvent(cUIState *, unsigned int)
 
 INCLUDE_ASM("fe/festatetitle", onWidgetCreate__13cFEStateTitleP8cUIThing);
 #ifdef SKIP_ASM
-void cFEStateTitle::onWidgetCreate(cUIThing* thing)
+void cFEStateTitle::onWidgetCreate(cUIThing* pWidget)
 {
-    if (thing->getHashName() == GetHashValue32("tReal")) {
-        thing->setMiscData(0);
-        thing->setSound(cUIThing::kSOUNDERROR, 0);
+    if (pWidget->getHashName() == GetHashValue32("tReal")) {
+        pWidget->setMiscData(0);
+        pWidget->setSound(cUIThing::kSOUNDERROR, 0);
     }
 }
 #endif
@@ -197,11 +197,11 @@ void cFEStateTitle::onWidgetCreate(cUIThing* thing)
 INCLUDE_ASM("fe/festatetitle", onWidgetEvent__13cFEStateTitleP8cUIThingUi);
 #ifdef SKIP_ASM
 // On accept, pushes whichever state the front end says follows the chosen item.
-void cFEStateTitle::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cFEStateTitle::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (event == cUIState::kONNEXT)
+    if (Event == cUIState::kONNEXT)
     {
-        cUIState* next = getEngine()->mpCustomInterface->getNextState(this, thing->getMiscData());
+        cUIState* next = getEngine()->mpCustomInterface->getNextState(this, pWidget->getMiscData());
         if (next != 0)
         {
             getEngine()->mStateStack.push(next);

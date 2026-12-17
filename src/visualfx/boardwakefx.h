@@ -24,7 +24,7 @@ struct tBoardWakeVertex {
 };
 
 // Smooth noise over the given number of octaves (PSP name and signature; the unit it belongs to isn't known).
-float perlinNoise(float x, int octaves);
+float perlinNoise(float x, int numOctaves);
 
 // One segment line of a wake (PSP names; five velocities on the PS2, four on the PSP). Size 0x70.
 struct tWakeLine {
@@ -57,10 +57,10 @@ public:
     virtual ~cBoardWakeFX();
     void reset();
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
-    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
-    void createSeg(const tSurfData* surface, const t4Vector& pos);
-    void fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor);
+    void writeToReplayFrame(cReplayFramePtr* data) {}
+    void readFromReplayFrame(cReplayFramePtr* data) { reset(); }
+    void createSeg(const tSurfData* surfaceData, const t4Vector& pos);
+    void fillCurrentSeg(const t4Vector& pos, const t4Vector& front, float extraInitialVelocity);
     bool IsWakeActive() { return mNumWakeLines > 0; }
     // The current wake line's last segment velocity.
     t4Vector GetChunkySprayVelocity() { return mWakeLines[mCurrentWakeLine].mVel[mWakeLineSegs - 1]; }

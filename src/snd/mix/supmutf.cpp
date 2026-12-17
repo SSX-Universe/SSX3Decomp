@@ -23,10 +23,10 @@ int SFILTER_unpackgetframemtf(void* pstate)
 INCLUDE_ASM("snd/mix/supmutf", SFILTER_unpackmtf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Reads framestoup frames, zeroing any the source can't supply.
-int SFILTER_unpackmtf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackmtf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKMTFSTATE* pups = (UNPACKMTFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     int framesdecoded;
     if (pups->curframe >= pups->totalframes) {
         return -1;

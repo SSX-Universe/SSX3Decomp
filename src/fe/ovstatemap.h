@@ -54,7 +54,7 @@ extern const tMapLocation kPeakFreerideLocations[3][8];
 
 // The peak's index-th event of the selectable event type (eMapSelectableEvent); the first race event for any
 // other type (PSP name and signature).
-tMapLocation getMapLocationInfo(int peak, int index, int event);
+tMapLocation getMapLocationInfo(int peak, int index, int mode);
 
 // The localised name of peak event 6-11 (defined in fe/ovstatepreevent; see docs/unnamed_symbols.md).
 unsigned short* getPeakEventName(int event);
@@ -68,42 +68,42 @@ class cUIThing;
 
 class cUITemplate_MAP {
 public:
-    void onCreateScreen(class cUIScreen* screen, class cUIState* state);
+    void onCreateScreen(class cUIScreen* screen, class cUIState* pState);
     void onUpdate();
     void onGainFocus();
     void onDestroyScreen();
     // 1 when the screen should close.
-    int onWidgetEvent(cUIThing* widget, unsigned int event);
+    int onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     // Hides the map as the screen starts to leave (PSP name).
     void setupScreenExit();
     // Takes the peak from the race location unless a peak event is selected (PSP name: the PSP's
     // cOVState_TRANSPORT constructor calls it on its map, as retail's inlined one does).
     void init();
-    void setWidgetHiliteColor(cUIText* text, bool hilite);
-    bool onInputBegin(cUIInput* input);
-    void onInputAlways(cUIInput* input);
-    void onWidgetCreate(cUIThing* widget);
+    void setWidgetHiliteColor(cUIText* pText, bool unlocked);
+    bool onInputBegin(cUIInput* pInput);
+    void onInputAlways(cUIInput* pInput);
+    void onWidgetCreate(cUIThing* pWidget);
     void setupPeakInfo();
     void setupPeakGoals();
     // Colours the map's event paths: the one named by `name` (a path, a group of paths or an object on the
     // screen) with the highlight colour, the rest with the dim one.
-    void showEventPath(char* name);
+    void showEventPath(char* pathName);
     void setupPopup();
     void setupLayout();
-    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
-    bool onGainTransition(bool gained);
+    int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    bool onGainTransition(bool bFirstTime);
     void setupMenus();
-    void setupMenuFocus(eMapState state);
+    void setupMenuFocus(eMapState menu);
     void setupLocationInfo();
-    void setShowInfo(bool show);
+    void setShowInfo(bool showInfo);
     void setupMapPic();
     void setupEventUnlock();
     void setupPeakUnlock();
-    bool isMapEventCompleted(tMapLocation location, eBEPeakID peak);
-    bool isMapEventLocked(eBEGameEvent event, eBEPeakID peak);
+    bool isMapEventCompleted(tMapLocation currentLoc, eBEPeakID peakID);
+    bool isMapEventLocked(eBEGameEvent gameEvent, eBEPeakID peakID);
     // The localised name of a medal (1 gold, 2 silver, 3 bronze, otherwise platinum).
     unsigned short* getMedalStr(int medal);
-    void setWidgetUnHiliteColor(cUIText* text, bool hilite);
+    void setWidgetUnHiliteColor(cUIText* pText, bool unlocked);
     static bool isSelectPeakEvent()
     {
         return mMapStyle == kMAPSTYLE_FE_SELECTPEAKEVENT || mMapStyle == kMAPSTYLE_BE_SELECTPEAKEVENT;
@@ -141,18 +141,18 @@ class cOVState_TRANSPORT : public cOVState {
 public:
     virtual ~cOVState_TRANSPORT();
     cOVState_TRANSPORT() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cOVState_TRANSPORT(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mMap.init(); }
+    cOVState_TRANSPORT(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) { mMap.init(); }
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
-    virtual void onGainFocus(cUIState* state);
-    virtual bool onGainTransition(bool gained);
-    virtual bool onInputBegin(cUIInput* input);
-    virtual void onInputAlways(cUIInput* input);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual bool onGainTransition(bool bFirstTime);
+    virtual bool onInputBegin(cUIInput* pInput);
+    virtual void onInputAlways(cUIInput* pInput);
     virtual void onUpdate();
-    virtual void onWidgetCreate(cUIThing* widget);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
-    virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onMenuGainFocus(cUIGroup* pRootGroup); // empty in retail
 
     /* 0x9C */ cUITemplate_MAP mMap;
 };
@@ -164,7 +164,7 @@ inline cOVState_TRANSPORT::~cOVState_TRANSPORT()
 {
 }
 
-inline void cOVState_TRANSPORT::onMenuGainFocus(cUIGroup* group)
+inline void cOVState_TRANSPORT::onMenuGainFocus(cUIGroup* pRootGroup)
 {
 }
 

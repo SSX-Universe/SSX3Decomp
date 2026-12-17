@@ -76,43 +76,43 @@ public:
         return mBELocationID == kLOCATION_ABC1 || mBELocationID == kLOCATION_DBC2 || mBELocationID == kLOCATION_EBC3;
     }
     void preLoadMode();
-    void eventbegin(eSectionManMode mode);
-    bool isLoaded(eBELocationID location);
-    void load(eBELocationID location, eSectionManMode mode);
-    void activate(eBELocationID location, eSectionManMode mode);
+    void eventbegin(eSectionManMode Mode);
+    bool isLoaded(eBELocationID LocationID);
+    void load(eBELocationID LocationID, eSectionManMode Mode);
+    void activate(eBELocationID LocationID, eSectionManMode Mode);
     void update();
     // Whether the location is loaded and activated (PS2 only; no PSP name).
     bool isActive(eBELocationID location);
     // In the free-ride path (path 0), activates the location for free ride and asks for a mode reset (PS2 only).
     void gotoLocation(eBELocationID location);
     void changeMode();
-    void setSky(eBELocationID location);
+    void setSky(eBELocationID iLocationID);
     static tLocationMap mLocationMap[23];
     static tLocationModeMap mLocationModeMap[];
     static tSectionMap mSectionMap[];
     static int mStreamBandWidthRates[]; // bytes per second for each mStreamRate
 
-    int getWorldSectionIDFromBELocationID(eBELocationID location);
-    int getBESectionIDFromWorldSectionID(int worldSectionID);
-    int getWorldSectionIDFromBESectionID(eBESectionID id);
-    bool isSectionLoaded(eBESectionID id);
-    void loadSection(eBESectionID id);
-    cSectionMan(cGame* game);
+    int getWorldSectionIDFromBELocationID(eBELocationID LocationID);
+    int getBESectionIDFromWorldSectionID(int WorldSectionID);
+    int getWorldSectionIDFromBESectionID(eBESectionID SectionID);
+    bool isSectionLoaded(eBESectionID SectionID);
+    void loadSection(eBESectionID SectionID);
+    cSectionMan(cGame* Game);
     void init();
     void initEventPool();
     tSectionManEvent* allocEvent();
-    void addActiveEvent(eBESectionID id);
-    tSectionManEvent* getNextActiveEvent(tSectionManEvent* event);
-    void freeEvent(tSectionManEvent* event);
-    void removeActiveEvent(tSectionManEvent* previous, tSectionManEvent* event);
+    void addActiveEvent(eBESectionID SectionID);
+    tSectionManEvent* getNextActiveEvent(tSectionManEvent* pPrevEvent);
+    void freeEvent(tSectionManEvent* pEvent);
+    void removeActiveEvent(tSectionManEvent* pPrevEvent, tSectionManEvent* pEvent);
     bool isPreLoadModeDone();
-    void activateSection(eBESectionID id);
-    void skyLoadComplete(eBESectionID id);
-    void unloadSection(eBESectionID id);
+    void activateSection(eBESectionID SectionID);
+    void skyLoadComplete(eBESectionID SectionID);
+    void unloadSection(eBESectionID SectionID);
     void skySwap();
     void tiggerskyswap() { m_bTriggerSkySwap = true; } // PSP spelling
-    void loadMode(eSectionManMode mode);
-    void activateMode(eSectionManMode mode);
+    void loadMode(eSectionManMode Mode);
+    void activateMode(eSectionManMode Mode);
     ~cSectionMan(); // Add destructor declaration
 
     // The event pool comes first, as in the PSP build: 51 events on PS2 (0x198 bytes), 61 on PSP.
@@ -132,7 +132,7 @@ public:
     /* 0x1C8 */ bool mWaitTransport;        // PSP 0x308
     /* 0x1CC */ bool mModeReset;            // PSP 0x309
     /* 0x1D0 */ bool m_bStreamReady;        // PSP 0x30A
-    void setStreamReady(bool ready) { m_bStreamReady = ready; }
+    void setStreamReady(bool bReady) { m_bStreamReady = bReady; }
     bool isStreamReady() { return m_bStreamReady; } // PSP name
 };
 #endif /* MAIN_SECTIONMAN_H */

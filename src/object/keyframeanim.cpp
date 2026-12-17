@@ -18,15 +18,15 @@ cAnimFrame::cAnimFrame(const tAnimRecord* record, float time)
 
 INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecord);
 #ifdef SKIP_ASM
-void cAnimFrame::setAnimRecord(const tAnimRecord* record)
+void cAnimFrame::setAnimRecord(const tAnimRecord* animrecord)
 {
-    AnimRecord = record;
-    Vals[0] = record->m_fvTranslation.x;
-    Vals[1] = record->m_fvTranslation.y;
-    Vals[2] = record->m_fvTranslation.z;
-    Vals[3] = record->m_fvRotation.x;
-    Vals[4] = record->m_fvRotation.y;
-    Vals[5] = record->m_fvRotation.z;
+    AnimRecord = animrecord;
+    Vals[0] = animrecord->m_fvTranslation.x;
+    Vals[1] = animrecord->m_fvTranslation.y;
+    Vals[2] = animrecord->m_fvTranslation.z;
+    Vals[3] = animrecord->m_fvRotation.x;
+    Vals[4] = animrecord->m_fvRotation.y;
+    Vals[5] = animrecord->m_fvRotation.z;
 }
 #endif
 
@@ -110,7 +110,7 @@ void cAnimFrame::update(float time)
 INCLUDE_ASM("object/keyframeanim", getDeriv__10cAnimFramefR8t4VectorT2);
 #ifdef SKIP_ASM
 // The rates of change of the position (channels 0-2) and the angles (3-5, negated) at time.
-void cAnimFrame::getDeriv(float time, t4Vector& pos, t4Vector& rot)
+void cAnimFrame::getDeriv(float time, t4Vector& dTrans, t4Vector& dAng)
 {
     cAnimChannel** channel = reinterpret_cast<cAnimChannel**>(AnimRecord->m_pChannels);
     unsigned int bit = 1;
@@ -132,8 +132,8 @@ void cAnimFrame::getDeriv(float time, t4Vector& pos, t4Vector& rot)
             *val = 0.0f;
         }
     }
-    pos = t4Vector(vals[0], vals[1], vals[2], 0.0f);
-    rot = t4Vector(-vals[3], -vals[4], -vals[5], 0.0f);
+    dTrans = t4Vector(vals[0], vals[1], vals[2], 0.0f);
+    dAng = t4Vector(-vals[3], -vals[4], -vals[5], 0.0f);
 }
 #endif
 
@@ -150,9 +150,9 @@ void cMeshAnimFrame::update(float time)
 INCLUDE_ASM("object/keyframeanim", transform__14cMeshAnimFrameRC8t4Matrix);
 #ifdef SKIP_ASM
 // Applies a matrix to the frame's (PSP name).
-void cMeshAnimFrame::transform(const t4Matrix& matrix)
+void cMeshAnimFrame::transform(const t4Matrix& xform)
 {
-    FrameMatrix = FrameMatrix * matrix;
+    FrameMatrix = FrameMatrix * xform;
 }
 #endif
 

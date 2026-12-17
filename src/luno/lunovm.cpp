@@ -68,11 +68,11 @@ luno::cLunoVar FrameUpdateEventFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar GotoTaskFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AdvanceToTaskFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar ShowInstanceFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar RiderDistanceFunc(int numArgs, luno::cLunoCArg* params);
+luno::cLunoVar RiderSpeedFunc(int numArgs, luno::cLunoCArg* params);
+luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* params);
+luno::cLunoVar CurrentTaskFunc(int numArgs, luno::cLunoCArg* params);
+luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* params);
 luno::cLunoVar SetupMissionRiderFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar RiderInVolumeFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar SetGamePathFunc(int numArgs, luno::cLunoCArg* args);
@@ -81,9 +81,9 @@ luno::cLunoVar SectionFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar RemoveModifierFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar MakeSpringRailFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar MakeDeadFadeFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar RiderIsHumanFunc(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar RiderIsHumanFunc(int numArgs, luno::cLunoCArg* params);
 luno::cLunoVar DetachAudioFunc(int numArgs, luno::cLunoCArg* args);
-luno::cLunoVar RiderInTunnelFunc(int numArgs, luno::cLunoCArg* args);
+luno::cLunoVar RiderInTunnelFunc(int numArgs, luno::cLunoCArg* params);
 luno::cLunoVar UpdateDisplayCountFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar UpdateDisplayTicksFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar AIRandomFunc(int numArgs, luno::cLunoCArg* args);
@@ -263,30 +263,30 @@ void func_002224B0() {}
 INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRQ24luno8cLunoVar);
 #ifdef SKIP_ASM
 // Runs func with the table in register 0 and nil in register 1.
-void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, cLunoVar& result)
+void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& global, cLunoVar& retVar)
 {
     const tChunkHeader* chunk = func.getChunk();
     const tFunctionRecord* functions = reinterpret_cast<const tFunctionRecord*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
-    Registers[0] = table;
+    Registers[0] = global;
     Registers[1] = gLunoNil;
-    execute(func, result);
+    execute(func, retVar);
 }
 #endif
 
 INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLunoTableRCQ24luno8cLunoVarRQ24luno8cLunoVar);
 #ifdef SKIP_ASM
 // Runs func with the table in register 0 and arg in register 1.
-void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, const cLunoVar& arg, cLunoVar& result)
+void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& global, const cLunoVar& args, cLunoVar& retVar)
 {
     const tChunkHeader* chunk = func.getChunk();
     const tFunctionRecord* functions = reinterpret_cast<const tFunctionRecord*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
-    Registers[0] = table;
-    Registers[1] = arg;
-    execute(func, result);
+    Registers[0] = global;
+    Registers[1] = args;
+    execute(func, retVar);
 }
 #endif
 

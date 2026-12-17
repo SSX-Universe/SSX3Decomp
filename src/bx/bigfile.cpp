@@ -16,11 +16,11 @@ cBigFile::cBigFile()
 
 INCLUDE_ASM("bx/bigfile", __8cBigFilePCci);
 #ifdef SKIP_ASM
-cBigFile::cBigFile(const char* name, int memFlags)
+cBigFile::cBigFile(const char* path, int memtype)
 {
     Handle = -1;
     Mounted = false;
-    open(name, memFlags);
+    open(path, memtype);
 }
 #endif
 
@@ -48,14 +48,14 @@ bool cBigFile::close()
 INCLUDE_ASM("bx/bigfile", open__8cBigFilePCci);
 #ifdef SKIP_ASM
 // Mounts a .big file if it exists, with the file system's memory flags set for the call.
-bool cBigFile::open(const char* name, int memFlags)
+bool cBigFile::open(const char* bigname, int memtype)
 {
-    if (!FILESYS_existssync(name, 100)) {
+    if (!FILESYS_existssync(bigname, 100)) {
         return false;
     }
     int oldFlags = mb_default;
-    mb_default = memFlags;
-    if (FILESYS_addbigsync(name, memFlags, 100, &Handle)) {
+    mb_default = memtype;
+    if (FILESYS_addbigsync(bigname, memtype, 100, &Handle)) {
         Mounted = true;
     }
     mb_default = oldFlags;

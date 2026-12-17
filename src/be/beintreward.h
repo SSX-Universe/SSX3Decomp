@@ -34,12 +34,12 @@ public:
     /* 0x170 */ unsigned char bPeakPasses[1];
     /* 0x174 */ unsigned char* mpAwardBits[10]; // by award kind; past what clear() zeroes
     int coutBits(int count, const unsigned char* bits) const;
-    void setBit(int bit, unsigned char* bits) const;
-    bool isBitSet(int bit, const unsigned char* bits) const;
+    void setBit(int bitIndex, unsigned char* pBitsArray) const;
+    bool isBitSet(int bitIndex, const unsigned char* pBitsArray) const;
     int getTotalNumAwards() const;
-    int getNumAwards(int group, int kind) const;
-    void setAward(int award, int kind, int value); // notes one thing an award gave
-    unsigned char* getAwardBits(int index) const; // the bit set of an award kind
+    int getNumAwards(int awardCategory, int rewardType) const;
+    void setAward(int awardCategory, int rewardType, int index); // notes one thing an award gave
+    unsigned char* getAwardBits(int rewardType) const; // the bit set of an award kind
 };
 
 // Popups for new awards, in files not identified yet (see docs/unnamed_symbols.md).
@@ -79,7 +79,7 @@ public:
     const tToyInfo* getToys() const;
     const tVideoInfo* getVideos() const;
     // The reward kinds are listed at getNumOwnedRewards.
-    int getTotalNumRewards(int kind) const;
+    int getTotalNumRewards(int rewardType) const;
     int getTotalNumVideos() const;
     int getTotalNumSongs() const;
     int getTotalNumCheatChars() const;
@@ -96,12 +96,12 @@ public:
     bool isCheatCharOwned(int profile, int character, int cheatChar) const;
     int buyReward(int profile, int character, int kind, int index, bool charge) const;
     int buyVideo(int profile, int character, int video, bool charge) const;
-    unsigned long getOwnedSongList(int profile, int character) const;
-    unsigned long getPlayList(int profile, int character) const;
+    unsigned long getOwnedSongList(int iProfileIndex, int iCharacterID) const;
+    unsigned long getPlayList(int iProfileIndex, int iCharacterID) const;
     int getNumOwnedSongs(int profile, int character) const;
-    int getEarningsTarget(int level);
-    int getChallengesMedalTarget(int location, eBEMedalID medal);
-    int getCollectibleMedalTarget(int location, eBEMedalID medal);
+    int getEarningsTarget(int peakID);
+    int getChallengesMedalTarget(int peakID, eBEMedalID medal);
+    int getCollectibleMedalTarget(int peakID, eBEMedalID medal);
     static cBERewardInterface* getThis();
 
     static cBERewardInterface* instance;
@@ -113,65 +113,65 @@ public:
     int pickUnownedBolt(int profile, int character, int category) const;
     int getNumUnownedBolts(int profile, int character) const; // descriptive name
     // A random reward of one kind that isn't owned yet, or -1.
-    int getRandomLockedRewardIndex(int profile, int character, int kind) const;
+    int getRandomLockedRewardIndex(int iProfileIndex, int iCharacterID, int rewardType) const;
     // Unlocks peak 2 or 3 (3 unlocks both), noting it under the award.
-    void awardUserPeakPass(int profile, int character, int award, eBEPeakID peak) const;
+    void awardUserPeakPass(int iProfileIndex, int iCharacterID, int awardCategory, eBEPeakID peakID) const;
     void calculateUserTrackMedalRewards(int profile, int character, eBEGameEvent gameEvent, eBELocationID location,
                                         eBEMedalID medal) const;
     // Which of a peak's trophies the event counts towards.
     eBETrophyID getTrackTrophyID(eBEGameEvent gameEvent, eBELocationID location) const;
-    void awardUserBigChallenge(int aiIndex, int peak) const;
+    void awardUserBigChallenge(int iRider, int peakID) const;
     // -1 when there is no medal.
-    int getTrackMedal(int rider, int character, int gameEvent, int location) const;
-    int getNumOwnedRewards(int profile, int character, int kind) const;
-    int getNumOwnedPosters(int profile, int character) const;
-    bool isPeakCompleted(int profile, int character, int peak) const;
-    bool isPeakConquered(int profile, int character, int peak) const;
-    int getCollectiblesMedal(int profile, int character, int peak) const;
-    int getBigChallengesMedal(int profile, int character, int peak) const;
-    int getEarningsMedal(int profile, int character, int peak) const;
+    int getTrackMedal(int iProfileIndex, int iCharacterID, int eventID, int location) const;
+    int getNumOwnedRewards(int iProfileIndex, int iCharacterID, int rewardType) const;
+    int getNumOwnedPosters(int iProfileIndex, int iCharacterID) const;
+    bool isPeakCompleted(int iProfileIndex, int iCharacterID, int peakID) const;
+    bool isPeakConquered(int iProfileIndex, int iCharacterID, int peakID) const;
+    int getCollectiblesMedal(int iProfileIndex, int iCharacterID, int peakID) const;
+    int getBigChallengesMedal(int iProfileIndex, int iCharacterID, int peakID) const;
+    int getEarningsMedal(int iProfileIndex, int iCharacterID, int peakID) const;
     // Unnamed (see docs/unnamed_symbols.md): the medal won in one event.
-    bool isBetterMedal(eBEMedalID medal, eBEMedalID other) const;
-    bool isMountainConquered(int profile, int character) const;
-    bool isTrophyOwned(int profile, int character, int peak, int trophy) const;
-    bool isMountainCompleted(int profile, int character) const;
-    int getNumOwnedTradingCards(int profile, int character) const;
-    int getNumOwnedConceptArts(int profile, int character) const;
-    int getNumOwnedToys(int profile, int character) const;
-    int getNumOwnedVideos(int profile, int character) const;
-    void markRewardOwned(int index, char* pOwnedBits) const;
-    int countOwnedRewards(int count, const char* pOwnedBits) const;
-    int getNumOwnedCheatChars(int profile, int character) const;
+    bool isBetterMedal(eBEMedalID oldMedal, eBEMedalID newMedal) const;
+    bool isMountainConquered(int iProfileIndex, int iCharacterID) const;
+    bool isTrophyOwned(int iProfileIndex, int iCharacterID, int peakID, int trophyID) const;
+    bool isMountainCompleted(int iProfileIndex, int iCharacterID) const;
+    int getNumOwnedTradingCards(int iProfileIndex, int iCharacterID) const;
+    int getNumOwnedConceptArts(int iProfileIndex, int iCharacterID) const;
+    int getNumOwnedToys(int iProfileIndex, int iCharacterID) const;
+    int getNumOwnedVideos(int iProfileIndex, int iCharacterID) const;
+    void markRewardOwned(int rewardIndex, char* flags) const;
+    int countOwnedRewards(int nRewards, const char* flags) const;
+    int getNumOwnedCheatChars(int iProfileIndex, int iCharacterID) const;
     void clearUserAwards() const;
     // The first level (0-2) with no medal yet, from that kind's level table.
-    int calculateNextEarningsLevel(int profile, int character) const;
-    int calculateNextCollectiblesLevel(int profile, int character, int peak) const;
-    int calculateNextBigChallengesLevel(int profile, int character, int peak) const;
+    int calculateNextEarningsLevel(int iProfileIndex, int iCharacterID) const;
+    int calculateNextCollectiblesLevel(int iProfileIndex, int iCharacterID, int peakID) const;
+    int calculateNextBigChallengesLevel(int iProfileIndex, int iCharacterID, int peakID) const;
     // Marks the song bought, charging for it if charge is set; returns the money left.
-    int buySong(int profile, int character, int song, bool charge) const;
+    int buySong(int iProfileIndex, int iCharacterID, int songIndex, bool payForIt) const;
     int getTotalNumPosters() const;
     int getTotalNumTradingCards() const;
     int getTotalNumConceptArts() const;
     int getTotalNumToys() const;
     // Marks the toy owned, charging for it if charge is set; returns the money left. Owning every toy also
     // gives cheat character 19.
-    int buyToy(int profile, int character, int toy, bool charge) const;
+    int buyToy(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const;
     // Marks the concept art owned, charging for it if charge is set; returns the money left. Owning all of
     // them also gives cheat character 22.
-    int buyConceptArt(int profile, int character, int art, bool charge) const;
+    int buyConceptArt(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const;
     // Marks the trading card owned, charging for it if charge is set; returns the money left. Owning every
     // card also gives cheat character 17.
-    int buyTradingCard(int profile, int character, int card, bool charge) const;
-    int buyCheatChar(int profile, int character, int cheatChar, bool charge) const;
+    int buyTradingCard(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const;
+    int buyCheatChar(int iProfileIndex, int iCharacterID, int cheatCharID, bool payForIt) const;
     // Marks the poster owned, charging for it if charge is set; returns the money left. Owning every poster
     // also gives cheat character 20.
-    int buyPoster(int profile, int character, int poster, bool charge) const;
-    int getRadioMode(int profile, int character) const;
-    int getNumSongsInPlayList(int profile, int character) const;
-    void awardUserCollectible(int aiIndex, int collectible) const;
-    void setRadioMode(int profile, int character, int mode) const;
-    void setOwnedSongList(int profile, int character, unsigned long songs) const;
-    void setPlayList(int profile, int character, unsigned long songs) const;
+    int buyPoster(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const;
+    int getRadioMode(int iProfileIndex, int iCharacterID) const;
+    int getNumSongsInPlayList(int iProfileIndex, int iCharacterID) const;
+    void awardUserCollectible(int iRider, int peakID) const;
+    void setRadioMode(int iProfileIndex, int iCharacterID, int radioMode) const;
+    void setOwnedSongList(int iProfileIndex, int iCharacterID, unsigned long iOwnedSongList) const;
+    void setPlayList(int iProfileIndex, int iCharacterID, unsigned long iPlayList) const;
     int calculateCollectibleMedal(int peak, int count) const;
     int calculateBigChallengeMedal(int peak, int count) const;
     int calculateEarningMedal(int peak, unsigned int earned) const;
@@ -179,16 +179,16 @@ public:
     const cBEUserAwards* getUserAwards() const;
     int getTotalNumUserAwards() const;
     unsigned int getAwardedCash() const;
-    bool isAwardReceived(int profile, int character, int award) const;
-    bool isBitSet(int bit, const unsigned char* bits) const;
-    void setBit(int bit, unsigned char* bits) const;
+    bool isAwardReceived(int iProfileIndex, int iCharacterID, int awardCategory) const;
+    bool isBitSet(int bitIndex, const unsigned char* pBitsArray) const;
+    void setBit(int bitIndex, unsigned char* pBitsArray) const;
     eBEPeakID getTrackPeakID(int location) const;
-    void awardUserCash(int aiIndex, unsigned int cash) const;
+    void awardUserCash(int iRider, unsigned int cash) const;
     void awardUser(int aiIndex, int award) const;
-    void awardUserCash(int profile, int character, unsigned int cash) const;
-    void awardUser(int profile, int character, int award) const;
-    int getAwardTrophyCategory(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
-    void awardUserTrophy(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const;
+    void awardUserCash(int iProfileIndex, int iCharacterID, unsigned int cash) const;
+    void awardUser(int iProfileIndex, int iCharacterID, int awardCategory) const;
+    int getAwardTrophyCategory(int iProfileIndex, int iCharacterID, eBEPeakID peakID, eBETrophyID trophyID) const;
+    void awardUserTrophy(int iProfileIndex, int iCharacterID, eBEPeakID peakID, eBETrophyID trophyID) const;
 };
 
 #endif /* BE_BEINTREWARD_H */

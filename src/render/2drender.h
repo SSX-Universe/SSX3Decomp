@@ -11,7 +11,7 @@ public:
     // Unnamed (devvy: drawRect1): drawRect(verts, rect) with every corner transformed by the 3x3 matrix.
     void drawRect(struct tBxVertex* verts, const float* rect, const struct t3Matrix* mat);
     // A rectangle between two corners in the current view, filled with colour at depth z (PSP signature).
-    void drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z);
+    void drawRect(const t2Vector& topleft, const t2Vector& bottomright, const tARGB& clr, float depth);
     // Unnamed overloads (the PSP build has more drawRect and drawRotRect overloads): a textured quad from the four
     // vertices' colours, at rect with the texture range uv; drawRotRect turns the texture 90 degrees.
     void drawRect(struct tBxVertex* verts, const struct tRect& rect, const struct tRect& uv);

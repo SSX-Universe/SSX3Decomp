@@ -12,15 +12,15 @@
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cInstanceNode::cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance)
-    : cSortObjNode(id, type)
+cInstanceNode::cInstanceNode(const int bucket, tObjNodeType type, tInstanceRecord* inst)
+    : cSortObjNode(bucket, type)
 {
-    Instance = instance;
-    setActiveNode(instance);
+    Instance = inst;
+    setActiveNode(inst);
     // Instances with flag 0x100, and dead or hidden ones, don't go into a focus box.
-    if (!(instance->m_iFlags & 0x100)) {
+    if (!(inst->m_iFlags & 0x100)) {
         if (type != ATYPE_DEAD && type != ATYPE_HIDE && type != ATYPE_DEADFADE) {
-            cObjectInterface::addToFocusBox(instance);
+            cObjectInterface::addToFocusBox(inst);
         }
     }
 }
@@ -28,8 +28,8 @@ cInstanceNode::cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* i
 
 INCLUDE_ASM("object/instancenode", __13cInstanceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cInstanceNode::cInstanceNode(const int id, cBxReplayFrame* data)
-    : cSortObjNode(id, data)
+cInstanceNode::cInstanceNode(const int bucket, cBxReplayFrame* data)
+    : cSortObjNode(bucket, data)
 {
     Instance = data->readReplayInstance(this);
 }
@@ -49,19 +49,19 @@ cInstanceNode::~cInstanceNode()
 
 INCLUDE_ASM("object/instancenode", setActiveNode__13cInstanceNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cInstanceNode::setActiveNode(tInstanceRecord* instance)
+void cInstanceNode::setActiveNode(tInstanceRecord* inst)
 {
-    instance->m_pActiveNode = this;
+    inst->m_pActiveNode = this;
 }
 #endif
 
 INCLUDE_ASM("object/instancenode", clearActiveNode__13cInstanceNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Detaches the instance from this node if this is the node driving it.
-void cInstanceNode::clearActiveNode(tInstanceRecord* instance)
+void cInstanceNode::clearActiveNode(tInstanceRecord* inst)
 {
-    if (instance != 0 && instance->m_pActiveNode == this) {
-        instance->m_pActiveNode = 0;
+    if (inst != 0 && inst->m_pActiveNode == this) {
+        inst->m_pActiveNode = 0;
     }
 }
 #endif
@@ -94,9 +94,9 @@ INCLUDE_ASM("object/instancenode", expire__13cInstanceNodeb);
 #ifdef SKIP_ASM
 // Unless the expire script takes over, restores the instance flags from their upper half, marks the
 // instance expired and deletes the node.
-void cInstanceNode::expire(const bool runScript)
+void cInstanceNode::expire(const bool runscript)
 {
-    if (runScript && runExpireScript()) {
+    if (runscript && runExpireScript()) {
         return;
     }
     Instance->m_iFlags &= 0xFFFF0300;
@@ -120,9 +120,9 @@ void cInstanceNode::loseFocus()
 
 INCLUDE_ASM("object/instancenode", runCollideScript__13cInstanceNodePC12tCollideInfoPC14tIntersectInfoP6cBeing);
 #ifdef SKIP_ASM
-void cInstanceNode::runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+void cInstanceNode::runCollideScript(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing)
 {
-    cObjectInterface::runCollideScript(collide, intersect, being);
+    cObjectInterface::runCollideScript(tc, ti, pBeing);
 }
 #endif
 
@@ -148,20 +148,20 @@ void cInstanceNode::writeToReplayFrame(cBxReplayFrame* data)
 INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
 #ifdef SKIP_ASM
 // PSP overload of animscalemult: scales parent's translation and multiplies child * scaled.
-static inline t4Matrix animscalemult(const t4Matrix& child, const t4Vector& scale, const t4Matrix& parent)
+static inline t4Matrix animscalemult(const t4Matrix& r, const t4Vector& s, const t4Matrix& l)
 {
     t4Matrix scaled;
-    scaled.setXAxis(parent.getXAxis());
-    scaled.setYAxis(parent.getYAxis());
-    scaled.setZAxis(parent.getZAxis());
+    scaled.setXAxis(l.getXAxis());
+    scaled.setYAxis(l.getYAxis());
+    scaled.setZAxis(l.getZAxis());
     t4Vector scaledOffset;
-    t4Vector offset = parent.getOffset();
-    scaledOffset.x = offset.x * scale.x;
-    scaledOffset.y = offset.y * scale.y;
-    scaledOffset.z = offset.z * scale.z;
-    scaledOffset.w = offset.w * scale.w;
+    t4Vector offset = l.getOffset();
+    scaledOffset.x = offset.x * s.x;
+    scaledOffset.y = offset.y * s.y;
+    scaledOffset.z = offset.z * s.z;
+    scaledOffset.w = offset.w * s.w;
     scaled.setOffset(scaledOffset);
-    return child * scaled;
+    return r * scaled;
 }
 
 // The world matrix of one mesh of an instance (or of the instance itself for mesh -1): an active node's own
@@ -210,7 +210,7 @@ INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4M
 #ifdef SKIP_ASM
 // Builds every mesh's matrix: its parent mesh's (or root, for the top meshes) times its own, with the
 // translation scaled by the instance's scale. Parents come before their children.
-void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
 {
     tModelRecord* model = Instance->m_Model.m_pModel;
     float s = Instance->m_fScale;
@@ -222,9 +222,9 @@ void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
     scale.w = 1.0f;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_iParentID != -1) {
-            mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            animMats[i] = animscalemult(animMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
         } else {
-            mats[i] = animscalemult(*root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+            animMats[i] = animscalemult(*root, *mesh->m_MeshMatrix.m_pMatrix, scale);
         }
     }
 }
@@ -233,7 +233,7 @@ void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
 INCLUDE_ASM("object/instancenode", getBoundBoxInfo__C13cInstanceNodeR9tBoundBoxRf);
 #ifdef SKIP_ASM
 // Gives the instance's bounding box, and the distance from its position to the furthest corner of that box.
-void cInstanceNode::getBoundBoxInfo(tBoundBox& box, float& radius) const
+void cInstanceNode::getBoundBoxInfo(tBoundBox& boundbox, float& radius) const
 {
     {
         t4Vector point;
@@ -241,15 +241,15 @@ void cInstanceNode::getBoundBoxInfo(tBoundBox& box, float& radius) const
         point.y = Instance->m_fvMin.y;
         point.z = Instance->m_fvMin.z;
         point.w = 1.0f;
-        box.MinPoint = point;
+        boundbox.MinPoint = point;
         point.x = Instance->m_fvMax.x;
         point.y = Instance->m_fvMax.y;
         point.z = Instance->m_fvMax.z;
-        box.MaxPoint = point;
+        boundbox.MaxPoint = point;
     }
     float maxDistSq = 0.0f;
-    const t4Vector& min = box.MinPoint;
-    const t4Vector& max = box.MaxPoint;
+    const t4Vector& min = boundbox.MinPoint;
+    const t4Vector& max = boundbox.MaxPoint;
     const t4Vector& position = Instance->m_fmTransform.getOffset();
     for (int i = 0; i < 8; i++) {
         float x = (i & 1) ? min.x : max.x;
@@ -288,7 +288,7 @@ bool cInstanceNode::hasAnimationChannels(const tInstanceRecord* instance)
 
 INCLUDE_ASM("object/instancenode", __9cDeadNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cDeadNode::cDeadNode(tInstanceRecord* instance) : cInstanceNode(8, ATYPE_DEAD, instance)
+cDeadNode::cDeadNode(tInstanceRecord* pInst) : cInstanceNode(8, ATYPE_DEAD, pInst)
 {
     Instance->m_iFlags &= ~0x60u;
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -299,22 +299,22 @@ INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeD
 #ifdef SKIP_ASM
 // Takes over a dying instance: keeps the old node's mesh matrices (or builds them from the instance's model) so
 // the instance can fade and sink from where it was, then deletes the old node.
-cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadFadeData* data, cInstanceNode* oldNode)
-    : cInstanceNode(id, ATYPE_DEADFADE, instance)
+cDeadFadeNode::cDeadFadeNode(const int bucket, tInstanceRecord* pInst, tMakeDeadFadeData* ddata, cInstanceNode* pOldNode)
+    : cInstanceNode(bucket, ATYPE_DEADFADE, pInst)
 {
-    Data = *reinterpret_cast<tMakeDeadData*>(data); // the first 0xC bytes of the fade data
-    FadeRate = cObjectInterface::getUpdateTime() / data->FadeTime;
-    DistRate = data->ZVel * cObjectInterface::getUpdateTime();
+    Data = *reinterpret_cast<tMakeDeadData*>(ddata); // the first 0xC bytes of the fade data
+    FadeRate = cObjectInterface::getUpdateTime() / ddata->FadeTime;
+    DistRate = ddata->ZVel * cObjectInterface::getUpdateTime();
     Fade = 1.0f;
     Dist = 0.0f;
     tModelRecord* model = Instance->m_Model.m_pModel;
     AnimMats = new ("DeadFadeAnimMats", 0x20000000, 0) t4Matrix[model->m_iNumMeshes];
-    if (oldNode && oldNode->hasAnimMats()) {
-        MEM_copy(AnimMats, oldNode->getAnimMats(), model->m_iNumMeshes * sizeof(t4Matrix));
+    if (pOldNode && pOldNode->hasAnimMats()) {
+        MEM_copy(AnimMats, pOldNode->getAnimMats(), model->m_iNumMeshes * sizeof(t4Matrix));
     } else {
         const t4Matrix* root = &Instance->m_fmTransform;
-        if (oldNode) {
-            root = oldNode->getRootTransform();
+        if (pOldNode) {
+            root = pOldNode->getRootTransform();
         }
         float s = Instance->m_fScale;
         tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
@@ -331,8 +331,8 @@ cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadF
             }
         }
     }
-    if (oldNode) {
-        delete oldNode;
+    if (pOldNode) {
+        delete pOldNode;
     }
     Instance->m_iFlags &= ~0x60u;
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -341,7 +341,7 @@ cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadF
 
 INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cDeadFadeNode::cDeadFadeNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cDeadFadeNode::cDeadFadeNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
     Data.InstId.m_uiRID = 0xFFFFFFFF;
     AnimMats = 0;
@@ -388,15 +388,15 @@ void cDeadFadeNode::render()
     if (!cWorld::getTheWorld()->isValid(Instance)) {
         return;
     }
-    cGraphicsMan* graphics = GrMan;
-    if (graphics->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
-                               graphics->GetNetMatrix()) == 1) {
+    cGraphicsMan* grMan = GrMan;
+    if (grMan->ClipBoundBox(t4Vector(Instance->m_fvMin, 1.0f), t4Vector(Instance->m_fvMax, 1.0f),
+                               grMan->GetNetMatrix()) == 1) {
         return;
     }
-    t4Matrix transform;
-    transform.setIdentity();
-    transform.setOffset(t4Vector(0.0f, 0.0f, -Dist, 1.0f));
-    graphics->RenderModel(Instance, reinterpret_cast<tMaterialBlockRecord*>(Instance->m_MaterialBlock), transform,
+    t4Matrix mat;
+    mat.setIdentity();
+    mat.setOffset(t4Vector(0.0f, 0.0f, -Dist, 1.0f));
+    grMan->RenderModel(Instance, reinterpret_cast<tMaterialBlockRecord*>(Instance->m_MaterialBlock), mat,
                           Fade, AnimMats, 0, 0);
 }
 #endif
@@ -411,7 +411,7 @@ void cDeadFadeNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/instancenode", __9cHideNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cHideNode::cHideNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_HIDE, instance)
+cHideNode::cHideNode(tInstanceRecord* pInst) : cInstanceNode(1, ATYPE_HIDE, pInst)
 {
     Instance->m_iFlags &= ~0x60u;
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -420,7 +420,7 @@ cHideNode::cHideNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_HIDE, i
 
 INCLUDE_ASM("object/instancenode", __9cHideNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cHideNode::cHideNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cHideNode::cHideNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
 }
 #endif
@@ -435,7 +435,7 @@ void cHideNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/instancenode", __12cRestoreNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_RESTORE, instance)
+cRestoreNode::cRestoreNode(tInstanceRecord* pInst) : cInstanceNode(1, ATYPE_RESTORE, pInst)
 {
     Instance->m_iFlags &= ~0x60u;
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
@@ -444,7 +444,7 @@ cRestoreNode::cRestoreNode(tInstanceRecord* instance) : cInstanceNode(1, ATYPE_R
 
 INCLUDE_ASM("object/instancenode", __12cRestoreNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cRestoreNode::cRestoreNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
 }
 #endif
@@ -529,9 +529,9 @@ tInstanceRecord* cInstanceMan::allocInstance(tResourceID id)
 INCLUDE_ASM("object/instancenode", freeInstance__12cInstanceManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Puts the record back on the free list.
-void cInstanceMan::freeInstance(tInstanceRecord* instance)
+void cInstanceMan::freeInstance(tInstanceRecord* inst)
 {
-    tInstanceList* node = reinterpret_cast<tInstanceList*>(instance);
+    tInstanceList* node = reinterpret_cast<tInstanceList*>(inst);
     node->Next = FreeInstances;
     FreeInstances = node;
 }
@@ -556,10 +556,10 @@ INCLUDE_RODATA("object/instancenode", D_0048E8C0);
 INCLUDE_ASM("object/instancenode", getInstanceRecord__12cInstanceManG11tResourceID);
 #ifdef SKIP_ASM
 // Takes the record at the ID's index when the ID belongs to this manager's section; no free-list check.
-tInstanceRecord* cInstanceMan::getInstanceRecord(tResourceID id)
+tInstanceRecord* cInstanceMan::getInstanceRecord(tResourceID instId)
 {
-    if (id.m_bfRID.m_uiSectionID == InstanceSectionId) {
-        tInstanceList* node = reinterpret_cast<tInstanceList*>(&Instances[id.m_bfRID.m_uiUID]);
+    if (instId.m_bfRID.m_uiSectionID == InstanceSectionId) {
+        tInstanceList* node = reinterpret_cast<tInstanceList*>(&Instances[instId.m_bfRID.m_uiUID]);
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
         instance->m_RID.m_bfRID.m_uiSectionID = InstanceSectionId;
         int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;

@@ -10,16 +10,16 @@
 class cUIProgress : public cUIThing {
 public:
     cUIProgress();
-    cUIProgress(cUIScreen* screen, cUIThing* parent); // PSP name
-    void setBackgroundObject(cUIThing* object); // PSP name
-    void setKnobObject(cUIThing* object);       // PSP name
+    cUIProgress(cUIScreen* pScreen, cUIThing* pParent); // PSP name
+    void setBackgroundObject(cUIThing* pObject); // PSP name
+    void setKnobObject(cUIThing* pObject);       // PSP name
     int getValue() const { return mValue; }     // July 17 name
     void setNumValues(int numValues);           // descriptive name
     virtual ~cUIProgress();
     virtual char getType();
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setUIData(tUIBaseObject* pUIBase);
     virtual void render2D(float x, float y);
-    virtual void update(unsigned short frame);
+    virtual void update(unsigned short FrameNum);
     // Stretches the knob to value out of mNumValues.
     void setValue(int value);
 
@@ -35,7 +35,7 @@ inline cUIProgress::cUIProgress() : cUIThing(0, 0)
 {
 }
 
-inline cUIProgress::cUIProgress(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+inline cUIProgress::cUIProgress(cUIScreen* pScreen, cUIThing* pParent) : cUIThing(pScreen, pParent)
 {
     mpObjBackground = 0;
     mpObjKnob = 0;
@@ -49,14 +49,14 @@ inline char cUIProgress::getType()
     return 0x19;
 }
 
-inline void cUIProgress::setBackgroundObject(cUIThing* object)
+inline void cUIProgress::setBackgroundObject(cUIThing* pObject)
 {
-    mpObjBackground = object;
+    mpObjBackground = pObject;
 }
 
-inline void cUIProgress::setKnobObject(cUIThing* object)
+inline void cUIProgress::setKnobObject(cUIThing* pObject)
 {
-    mpObjKnob = object;
+    mpObjKnob = pObject;
 }
 
 // Inline bodies (their out-of-line copies are in inline/uiprogress_3A6188).

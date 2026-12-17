@@ -20,36 +20,36 @@ luno::cLunoVar::~cLunoVar()
 INCLUDE_ASM("luno/lunovar", writeToReplayFrame__CQ24luno8cLunoVarP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
 // Saves the type, then the value in the form that type needs.
-void luno::cLunoVar::writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const
+void luno::cLunoVar::writeToReplayFrame(cBxReplayFrame* data, const char* base) const
 {
-    frame->write(reinterpret_cast<const char*>(&Type), sizeof(Type));
+    data->write(reinterpret_cast<const char*>(&Type), sizeof(Type));
     if (Type == kLunoVarFunc) {
-        castFunc()->writeToReplayFrame(frame, scriptBase);
+        castFunc()->writeToReplayFrame(data, base);
     } else if (Type == kLunoVarTable) {
-        reinterpret_cast<const cLunoTable*>(this)->writeToReplayFrame(frame, scriptBase);
+        reinterpret_cast<const cLunoTable*>(this)->writeToReplayFrame(data, base);
     } else {
-        frame->write(reinterpret_cast<const char*>(this), sizeof(Int));
+        data->write(reinterpret_cast<const char*>(this), sizeof(Int));
     }
 }
 #endif
 
 INCLUDE_ASM("luno/lunovar", readFromReplayFrame__Q24luno8cLunoVarP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
-void luno::cLunoVar::readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase)
+void luno::cLunoVar::readFromReplayFrame(cBxReplayFrame* data, const char* base)
 {
     int type;
-    frame->read(reinterpret_cast<char*>(&type), sizeof(type));
+    data->read(reinterpret_cast<char*>(&type), sizeof(type));
     if (type == kLunoVarFunc) {
         cLunoFunc func;
-        func.readFromReplayFrame(frame, scriptBase);
+        func.readFromReplayFrame(data, base);
         *this = func;
     } else if (type == kLunoVarTable) {
         cLunoTable table(0x20);
-        table.readFromReplayFrame(frame, scriptBase);
+        table.readFromReplayFrame(data, base);
         *this = table;
     } else {
         Type = static_cast<eLunoVarType>(type);
-        frame->read(reinterpret_cast<char*>(this), 4);
+        data->read(reinterpret_cast<char*>(this), 4);
     }
 }
 #endif
@@ -68,9 +68,9 @@ INCLUDE_ASM("luno/lunovar", func_00225DE8);
 
 INCLUDE_ASM("luno/lunovar", init__Q24luno9cLunoFuncPCci);
 #ifdef SKIP_ASM
-void luno::cLunoFunc::init(const char* chunk, int funcNum)
+void luno::cLunoFunc::init(const char* data, int funcNum)
 {
-    Chunk = reinterpret_cast<const tChunkHeader*>(chunk);
+    Chunk = reinterpret_cast<const tChunkHeader*>(data);
     FuncNum = funcNum;
 }
 #endif
@@ -102,20 +102,20 @@ unsigned int* luno::cLunoVar::castIndex() const
 INCLUDE_ASM("luno/lunovar", __pl__CQ24luno8cLunoVarRCQ24luno8cLunoVar);
 #ifdef SKIP_ASM
 // Adds two numeric values; the sum takes the left value's type. Other types give nil.
-luno::cLunoVar luno::cLunoVar::operator+(const luno::cLunoVar& other) const
+luno::cLunoVar luno::cLunoVar::operator+(const luno::cLunoVar& a) const
 {
-    if (other.Type == Type) {
+    if (a.Type == Type) {
         if (Type == kLunoVarFloat) {
-            return cLunoVar(Float + other.Float);
+            return cLunoVar(Float + a.Float);
         } else if (Type == kLunoVarInt) {
-            return cLunoVar(Int + other.Int);
+            return cLunoVar(Int + a.Int);
         } else if (Type == kLunoVarIndex) {
-            return cLunoVar(static_cast<unsigned int>(Int + other.Int));
+            return cLunoVar(static_cast<unsigned int>(Int + a.Int));
         }
-    } else if (Type == kLunoVarFloat && other.Type == kLunoVarInt) {
-        return cLunoVar(Float + static_cast<float>(other.Int));
-    } else if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
-        return cLunoVar(Int + static_cast<int>(other.Float));
+    } else if (Type == kLunoVarFloat && a.Type == kLunoVarInt) {
+        return cLunoVar(Float + static_cast<float>(a.Int));
+    } else if (Type == kLunoVarInt && a.Type == kLunoVarFloat) {
+        return cLunoVar(Int + static_cast<int>(a.Float));
     }
     return gLunoNil;
 }

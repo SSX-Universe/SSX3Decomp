@@ -10,11 +10,11 @@
 // decompiled code are declared.
 class cBankSys : virtual public cBankManager {
 public:
-    cBankSys(int maxBanks, eSOUNDDEF_MODE mode);
+    cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode);
     ~cBankSys();
     // PSP name (the PSP body is SFX_Begin then SFX_End, and PlayPauseSound calls it virtually): plays the bank's
     // patch, returning the handle of the sound it starts (SFX_End).
-    virtual int SFX_Play2D(int bank, int patch);
+    virtual int SFX_Play2D(int Bank, int Patch);
     // PSP name (DWARF method list only: it follows SFX_Play2D, as 0x2BA920 follows 0x2BA6B0): SFX_Play2D at volume.
     // No callers.
     int SFX_Play2DVol(int bank, int patch, int volume);
@@ -23,7 +23,7 @@ public:
     int SFX_End();
     void SFX_Bank(int bank);
     void SFX_Patch(int patch);
-    int Play2DCallback(class cMonitorInstance* instance); // PSP name: plays a delayed 2D sound
+    int Play2DCallback(class cMonitorInstance* Inst); // PSP name: plays a delayed 2D sound
     // Unnamed (devvy: SFX_Begin): opens a level of play options for a sound (no bank or patch yet).
     void SFX_Begin();
     // Unnamed (devvy: SFX_Begin1): OPTS_Open, then the bank for the new level.
@@ -36,7 +36,7 @@ public:
         mPatch[mInst] = patch;
     }
     // PSP name (same calls in the same order): Play2DCallback that also sets the pitch multiplier.
-    int Play2DCallbackWithPitchMult(class cMonitorInstance* instance);
+    int Play2DCallbackWithPitchMult(class cMonitorInstance* Inst);
 
     // virtual base pointer (cBankManager) at 0x0
     /* 0x4 */ int* mBank;
@@ -76,9 +76,9 @@ inline void cBankSys::SFX_Begin(int bank)
 }
 
 // Opens a level of play options for the bank and patch and starts the sound, returning its handle (PSP name).
-inline int cBankSys::SFX_Play2D(int bank, int patch)
+inline int cBankSys::SFX_Play2D(int Bank, int Patch)
 {
-    SFX_Begin(bank, patch);
+    SFX_Begin(Bank, Patch);
     return SFX_End();
 }
 

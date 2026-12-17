@@ -55,8 +55,8 @@ public:
     virtual void loseFocus();
     virtual bool isPreloadComplete();
     virtual void onWidgetEvent(cUIThing*, unsigned int);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     static cGame* mpGame;
 
@@ -95,8 +95,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x10 */ bool mPurgeCPURiders;
     /* 0x14 */ bool mHasTransitionNIS;
@@ -112,8 +112,8 @@ public:
     virtual void update();
     virtual void loseFocus();
     void ResetGameState(); // PSP name
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state at the start gate (no members of its own).
@@ -121,13 +121,13 @@ class cGFGateState : public cGameState {
 public:
     cGFGateState() { mNextState = kGFSM_Riding; }
     virtual ~cGFGateState() {}
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     virtual void update();
     // Runs the current location's world script function, if it has one.
     // The mangled name takes an argument the PS2 body doesn't use.
-    virtual void gainFocus(int unused);
-    void runScript(unsigned int funcId);
+    virtual void gainFocus(int startupFlag);
+    void runScript(unsigned int HashID);
 };
 
 // The state while riding.
@@ -136,8 +136,8 @@ public:
     cGFRidingState() { mNextState = kGFSM_Finishline; }
     virtual ~cGFRidingState() {}
     virtual void gainFocus(int startupFlag);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state at the finish line.
@@ -148,8 +148,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x10 */ int mSubState;
     /* 0x14 */ int mShowEventResultsDelay;
@@ -162,8 +162,8 @@ public:
     virtual ~cGFEndState() {}
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state after an event (no members of its own).
@@ -173,8 +173,8 @@ public:
     virtual void gainFocus(int startupFlag);
     void update();
     void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state waiting after the end of an event.
@@ -182,8 +182,8 @@ class cGFEndWaitState : public cGameState {
 public:
     cGFEndWaitState() { mNextState = kGFSM_SectionLoad; }
     virtual ~cGFEndWaitState() {}
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state waiting for a transport.
@@ -192,8 +192,8 @@ public:
     cGFTransportWaitState() { mNextState = kGFSM_TrackStart; }
     virtual ~cGFTransportWaitState() {}
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state at the start of a track.
@@ -201,8 +201,8 @@ class cGFTrackStartState : public cGameState {
 public:
     cGFTrackStartState();
     virtual ~cGFTrackStartState() {}
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
     virtual bool isPreloadComplete();
@@ -225,8 +225,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x10 */ int mSubState;
 };
@@ -238,8 +238,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state between heats.
@@ -255,8 +255,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     // The steps of update (PSP names). The PS2 adds a fourth step, 3, that moves on to the next state.
     enum eNextHeatStatus {
@@ -292,8 +292,8 @@ public:
     virtual void gainFocus(int startupFlag);
     virtual void update();
     void setNextLocation(int location) { mNextLocation = location; } // PSP name
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x10 */ eUserSelectStatus mCurrState;
     /* 0x14 */ eUserSelectMode mMode;
@@ -308,8 +308,8 @@ public:
     cGFSessionTeleportState() { mNextState = kGFSM_TrackStart; }
     virtual void gainFocus(int startupFlag);
     void update();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // The state starting a replay (no members of its own).

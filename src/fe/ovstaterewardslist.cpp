@@ -99,18 +99,18 @@ void cOVState_REWARDS::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainFocus__16cOVState_REWARDSP8cUIState);
 #ifdef SKIP_ASM
-void cOVState_REWARDS::onGainFocus(cUIState* previous)
+void cOVState_REWARDS::onGainFocus(cUIState* pPre)
 {
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPre);
     updateMenu(0);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetEvent__16cOVState_REWARDSP8cUIThingUi);
 #ifdef SKIP_ASM
-void cOVState_REWARDS::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_REWARDS::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget != 0 && event == cUIState::kONNEXT) {
+    if (pWidget != 0 && Event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
         static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))->clearUserAwards();
     }
@@ -181,11 +181,11 @@ INCLUDE_RODATA("fe/ovstaterewardslist", D_004703C8);
 
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVState_REWARDS::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kSCROLLUPDATE:
-        updateMenu(value);
+        updateMenu(index);
         return cUIThing::kDEFAULTSOUND;
     case cUIMenu::kONPREVIOUS:
     case cUIMenu::kONOPTION:
@@ -206,7 +206,7 @@ INCLUDE_ASM("fe/ovstaterewardslist", checkRewardList__16cOVState_REWARDSPUsi);
 #ifdef SKIP_ASM
 // Walks the lines of the awards list: the cash earned, then for each award a heading and the things it
 // gave. With an index it writes that line's text to rewards; with -1 it only counts the lines.
-void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
+void cOVState_REWARDS::checkRewardList(unsigned short* pText, int index)
 {
     int target = index + 1;
     cBERewardDB* db;
@@ -226,7 +226,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
             count++;
             if (target == line) {
                 strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNCashEarnedNum")));
-                sprintf(rewards, text, getDollarString(reward->mLastEventCashReward));
+                sprintf(pText, text, getDollarString(reward->mLastEventCashReward));
                 return;
             }
         }
@@ -241,7 +241,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                         if (target == line) {
                             strcpy(text, SSXApp->FELocale->getStringByHash(GetHashValue32(gAwardType[8])));
                             sprintf(value, text, db->getRewardName(8, number - 10));
-                            sprintf(rewards, "      %s", value);
+                            sprintf(pText, "      %s", value);
                             return;
                         }
                     }
@@ -259,7 +259,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                                 strcpy(label, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWAccessory")));
                             }
                             usprintf(text, "      %s", label);
-                            sprintf(rewards, text, bolt->mName);
+                            sprintf(pText, text, bolt->mName);
                             return;
                         }
                     }
@@ -274,10 +274,10 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                                     strcpy(value, SSXApp->FELocale->getStringByHash(
                                                       GetHashValue32(gAwardType[kind])));
                                     usprintf(text, "      %s", value);
-                                    sprintf(rewards, text, db->getRewardName(kind, used[kind]));
+                                    sprintf(pText, text, db->getRewardName(kind, used[kind]));
                                     return;
                                 }
-                                    sprintf(rewards, "      %s",
+                                    sprintf(pText, "      %s",
                                             SSXApp->FELocale->getStringByHash(
                                                 GetHashValue32(db->getRewardName(2, used[2]))));
                                 return;
@@ -297,11 +297,11 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                         medal = result->mLastEventMedal;
                     }
                     if (award >= 17 && award <= 19 && medal == 0) {
-                        sprintf(rewards, format,
+                        sprintf(pText, format,
                                 SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWPlatEarned")));
                         return;
                     }
-                    sprintf(rewards, format,
+                    sprintf(pText, format,
                             SSXApp->FELocale->getStringByHash(GetHashValue32(gAwardCategoryName[award])));
                     return;
                 }
@@ -315,7 +315,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
     if (index == -1) {
         mItemSize = count;
     } else {
-        sprintf(rewards, "");
+        sprintf(pText, "");
     }
 }
 #endif
@@ -328,13 +328,13 @@ extern const char D_004A2570[];
 extern const char D_004A2578[];
 
 // Fills the nine reward lines from the first one shown, and shows the arrows for the rest of the list.
-void cOVState_REWARDS::updateMenu(int selection)
+void cOVState_REWARDS::updateMenu(int offset)
 {
     char name[2] = "0";
     unsigned short text[200];
     for (int i = 0; i < 9; i++) {
         name[0] = '0' + i;
-        checkRewardList(text, i + selection);
+        checkRewardList(text, i + offset);
         cUIText* line = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (line) {
             line->setUnicodeString(text);
@@ -346,7 +346,7 @@ void cOVState_REWARDS::updateMenu(int selection)
         }
     }
     // The PSP's hideObjSafe/showObjSafe, expanded here.
-    if (selection == 0) {
+    if (offset == 0) {
         cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2570));
         if (arrow) {
             arrow->setVisible(false);
@@ -357,7 +357,7 @@ void cOVState_REWARDS::updateMenu(int selection)
             arrow->setVisible(true);
         }
     }
-    if (selection + 9 >= mItemSize) {
+    if (offset + 9 >= mItemSize) {
         cUIThing* arrow = mpScreen->getObjectByHashName(GetHashValue32(D_004A2578));
         if (arrow) {
             arrow->setVisible(false);
@@ -387,7 +387,7 @@ INCLUDE_RODATA("fe/ovstaterewardslist", D_00470480);
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainTransition__16cOVState_REWARDSb);
 #ifdef SKIP_ASM
-bool cOVState_REWARDS::onGainTransition(bool gained)
+bool cOVState_REWARDS::onGainTransition(bool bFirstTime)
 {
     unsigned short line[0x68];
     unsigned short format[0x10];

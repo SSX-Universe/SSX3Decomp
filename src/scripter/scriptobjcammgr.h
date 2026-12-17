@@ -30,7 +30,7 @@ public:
     bool SetTransitionObject(cScriptObjTransition* pTransitionObject);
     bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     void SetViewIndex(int viewIndex);
-    void SetupCameraObject(int trackIndex, int subType);
+    void SetupCameraObject(int cameraIndex, int cameraSubType);
     void ResetScriptManagementVars();
     virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
     virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float currFrame, float frameDelta,

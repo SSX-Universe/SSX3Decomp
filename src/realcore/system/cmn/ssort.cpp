@@ -10,7 +10,7 @@ int inctable[14] = {
     3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF,
 };
 
-int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* text);
+int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* string);
 
 // The device names (strings in realcore/system/cmn/abortmsg's piece of .rodata).
 extern char D_00495F18[];
@@ -62,8 +62,8 @@ INCLUDE_ASM("realcore/system/cmn/ssort", PRINT_debuggerfunc__F12PRINTCHANNELPCc)
 #ifdef SKIP_ASM
 // The console print device's function (GoldenEye/MoH name PRINT_debuggerfunc__F12PRINTCHANNELPCc, printps2.o in
 // the PSP map): prints the string and ignores the channel.
-int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* text)
+int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* string)
 {
-    return printf(text);
+    return printf(string);
 }
 #endif

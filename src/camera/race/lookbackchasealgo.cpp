@@ -38,9 +38,9 @@ float cLookBackChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/lookbackchasealgo", getRaceCamFinalPhaseData__23cLookBackChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cLookBackChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -73,10 +73,10 @@ void cLookBackChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/race/lookbackchasealgo", snap__23cLookBackChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cLookBackChaseAlgorithm::snap(int viewIndex)
+void cLookBackChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(559.744f, 300.0f);
         update();
     }

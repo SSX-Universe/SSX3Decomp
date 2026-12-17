@@ -21,10 +21,10 @@ INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpf__FPviT0T0i);
 // Converts 16-bit PCM from the packet player to floats. First reports the frames played since the last call, then
 // fills the output a packet at a time. Without a packet the rest is zero-filled once anything played. Returns the
 // frames produced since the report.
-int SFILTER_unpackpf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackpf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     int totalframes;
     int continuation;
     int maxframes;

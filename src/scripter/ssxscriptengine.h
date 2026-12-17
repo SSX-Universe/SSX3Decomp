@@ -115,13 +115,13 @@ public:
     virtual bool ForcePlayUpdate(int requestHandle);
     // Slots 7-11 of the script database vtable, in the PSP order.
     virtual bool OnDataUnavailable(int scriptDataIndex);
-    virtual void OnPendingDataCancelled(int dataIdentifier);
-    virtual void OnScriptDataReleased(int dataIdentifier);
+    virtual void OnPendingDataCancelled(int scriptDataIndex);
+    virtual void OnScriptDataReleased(int scriptDataIndex);
     virtual void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     virtual void OnStopScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     virtual void OnReleaseRequest(int requestHandle, void* pUserData); // slot 12
     void StopScriptAll();
-    bool AttachScript(void* scriptData, int index);
+    bool AttachScript(void* pScriptData, int scriptIndex);
     void* DetachScript(int scriptIndex);
     int GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer);
     void* GetRequestUserData(cScriptPlayerMain* pPlayer);
@@ -146,20 +146,20 @@ public:
     void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
     bool OnInSeqLoop(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteDisconnect();
-    void OnInSeqRemoteMessageSend(const char* message, int size);
+    void OnInSeqRemoteMessageSend(const char* pMessage, int messageSize);
     bool IsInSeqReadyForRemotePlayCommands(int&); // PSP name; always true
     void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
     void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
-    tScriptRequestInfo* CreateNewRequest(eScriptRequestType type);
+    tScriptRequestInfo* CreateNewRequest(eScriptRequestType requestType);
     cInSeqCommEntity* OnInSeqRequestEntityCommInterface(cScriptPlayerEntity* pEntity, int type);
-    void ResetRequest(tScriptRequestInfo* request);
+    void ResetRequest(tScriptRequestInfo* pRequest);
     int GetRequestState(int requestHandle); // eScriptRequestState
     tScriptRequestInfo* GetRequest(int requestHandle);
     int PlayScript(int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     bool IsRequestPlaybackEnding(int requestHandle);
     int ReleaseRequest(int requestHandle); // keScriptRequestState_Released
     void ReleaseRequestAll();
-    void UpdatePendingRequestState(tScriptRequestInfo* request);
+    void UpdatePendingRequestState(tScriptRequestInfo* pRequest);
     void PauseScript(int requestHandle);
     void ResumeScript(int requestHandle);
     cScriptPlayerMain* GetRequestPlayerByPlayerID(int playerID);
@@ -179,12 +179,12 @@ class cVidEngine {
 public:
     cVidEngine();
     virtual ~cVidEngine();
-    bool ReadyVideo(const char* fileName);
+    bool ReadyVideo(const char* pVideoFileName);
     void RenderVideo();
     bool PlayVideo();
     void UpdateVideo();
     void ResetVideoEngine();
-    void PauseVideo(bool pause);
+    void PauseVideo(bool doPause);
     bool IsVideoOnLastFrame();
     bool IsVideoEngineBusy();
     int IsVideoEnginePlaying(); // PSP name
@@ -228,8 +228,8 @@ struct tSSXScriptHeader {
 };
 
 class cScriptPlayerMain;
-tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player);
-const tSSXScriptHeader* GetSSXScriptHeader(const char* pData);
+tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* pPlayer);
+const tSSXScriptHeader* GetSSXScriptHeader(const char* pScriptData);
 
 // A video's record: the file and how to leave it (PSP layout). Size 0x1C.
 struct tVideoDB {
@@ -337,13 +337,13 @@ struct tNISList {
 
     tNISList();
     ~tNISList();
-    int AddByScriptCategory(eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
-    int AddByScriptIndex(int scriptIndex, int arg0, int arg1, int arg2, int arg3);
+    int AddByScriptCategory(eSSXScriptCategory scriptCategory, int scriptControlBits, bool selectScriptNow, int aiCharIndexMain, int aiCharIndexSupport0, int aiCharIndexSupport1);
+    int AddByScriptIndex(int scriptIndex, int scriptControlBits, int aiCharIndexMain, int aiCharIndexSupport0, int aiCharIndexSupport1);
     int AddByVideoCategory(int category, int controlBits);
     int TransferFromNISList(tNISList* from);
     int ReadyList(ePlayOnReady playOnReady); // eNISListState
     int Play(bool arg0, bool arg1);
-    int SkipForward(int count, bool skip); // returns the list state
+    int SkipForward(int numScriptsToSkip, bool doTransition); // returns the list state
     bool IsPauseMenuAllowed();
     bool IsListFull();
     void Pause(bool pauseList);
@@ -352,27 +352,27 @@ struct tNISList {
     bool IsInTransition();
     int GetState();
     bool IsSkipAllowed();
-    int GetScriptCategory(int index);
-    int GetVideoCategory(int index);
-    bool IsVideo(tNISListEntry* entry);
-    cScriptPlayerMain* GetScriptPlayer(int index);
-    int GetScriptIndex(int index);
+    int GetScriptCategory(int listIndex);
+    int GetVideoCategory(int listIndex);
+    bool IsVideo(tNISListEntry* pEntry);
+    cScriptPlayerMain* GetScriptPlayer(int listIndex);
+    int GetScriptIndex(int listIndex);
     void CheckOnLoading();
     void WaitOnPendingNextScript();
     void PlayNextScript();
     void PlayNextScriptOnAvailable();
-    int SetupNextScript(int index, bool skip);
+    int SetupNextScript(int startSearchIndex, bool ignoreSkipInheritScripts);
     void DoSkip();
-    void Reset(bool resetList);
-    void RemoveFromHead(int count);
-    void OnScriptStop(int requestHandle, cScriptPlayerMain* player);
-    void OnScriptStopping(int requestHandle, cScriptPlayerMain* player);
-    void OnScriptUpdate(int requestHandle, cScriptPlayerMain* player, float currFrame, float frameDelta);
+    void Reset(bool resetTransition);
+    void RemoveFromHead(int numToRemove);
+    void OnScriptStop(int requestHandle, cScriptPlayerMain* pPlayer);
+    void OnScriptStopping(int requestHandle, cScriptPlayerMain* pPlayer);
+    void OnScriptUpdate(int requestHandle, cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
     bool DoTransitionToNext();
     void Update();
-    const tVideoDB* GetVideoDBRecord(tNISListEntry* entry);
-    bool IsPlayingScriptOwner(cScriptPlayerMain* player);
-    void OnScriptPlay(int requestHandle, cScriptPlayerMain* player);
+    const tVideoDB* GetVideoDBRecord(tNISListEntry* pEntry);
+    bool IsPlayingScriptOwner(cScriptPlayerMain* pPlayer);
+    void OnScriptPlay(int requestHandle, cScriptPlayerMain* pPlayer);
     int GetPlayState();
     bool IsPausedPendingNextScript();
     // Unnamed (see docs/unnamed_symbols.md).
@@ -444,8 +444,8 @@ class cSSXScriptEngine : public cBXScriptEngine, public cVidEngine, public cData
 public:
     static cSSXScriptEngine* mpScriptEngine; // PSP name (set by the constructor, cleared by the destructor)
     // Base position and rotation of a rider's start point or of the rider itself (roll is always 0).
-    void FillOrientationFromStartPointInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch, float& yaw);
-    void FillOrientationFromRiderOrientationInfo(cRider* rider, t4Vector& pos, float& roll, float& pitch, float& yaw);
+    void FillOrientationFromStartPointInfo(cRider* pRider, t4Vector& basePos, float& baseRotX, float& baseRotY, float& baseRotZ);
+    void FillOrientationFromRiderOrientationInfo(cRider* pRider, t4Vector& basePos, float& baseRotX, float& baseRotY, float& baseRotZ);
     cSSXScriptEngine();
     virtual ~cSSXScriptEngine();
     void Init();
@@ -455,39 +455,39 @@ public:
     void ResetNISListAll();
     void ResetIdleListAll();
     bool IsPauseMenuAllowed();
-    void OnScriptDataReleased(int dataIdentifier);
+    void OnScriptDataReleased(int scriptDataIndex);
     int GetBankNumberByDataIdentifier(int dataIdentifier, int startBankNum);
-    void PurgeScriptBank(int bank);
+    void PurgeScriptBank(int bankNum);
     bool IsObjInUseByPlayer(int objID, int playerID);
     bool ForcePlayUpdate(int requestHandle);
-    void OnDetachData(void* pData, int size, void* dataType, void* dataID);
-    const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
-    int SelectScriptFromCategory(eSSXScriptCategory category, int arg0, int arg1, int arg2);
+    void OnDetachData(void* pData, int dataSize, void* pUserData1, void* pUserData2);
+    const tSSXHiveScriptFilter* GetScriptFromCategory(eSSXScriptCategory category, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
+    int SelectScriptFromCategory(eSSXScriptCategory category, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
     int RequestScriptByCategory(eSSXScriptCategory category, int mainCharAIIndex, int supportChar0AIIndex,
                                 int supportChar1AIIndex);
     int RequestScriptByIndex(int scriptIndex, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
     tSSXScriptSetupInfo* AllocScriptSetupInfo();
-    void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info);
+    void ReleaseScriptSetupInfo(tSSXScriptSetupInfo* pSetupInfo);
     tSSXScriptSetupInfo* GetScriptSetupInfo(cScriptPlayerMain* pPlayer);
-    void OnReleaseRequest(int requestHandle, void* pData);
+    void OnReleaseRequest(int requestHandle, void* pUserData);
     int AddObject(cScriptObject* pObject);
     bool RemoveObject(int objID);
     void DeInit();
-    void ResetNISList(eNISList list);
-    void AddToNISListByScriptCategory(eNISList list, eSSXScriptCategory category, int viewIndex, bool flag, int arg0, int arg1, int arg2);
-    void AddToNISListByScriptIndex(eNISList list, int scriptIndex, int arg0, int arg1, int arg2, int arg3);
-    int ReadyNISList(eNISList list); // eNISListState (the PSP return type)
-    void PauseNISList(eNISList list, bool pauseList);
-    void SkipNISListScripts(eNISList list, int count, bool skip);
-    int GetNISListScriptCategory(eNISList list, int index);
-    int GetNISListVideoCategory(eNISList list, int index);
-    int GetNISListScriptIndex(eNISList list, int index);
+    void ResetNISList(eNISList nisList);
+    void AddToNISListByScriptCategory(eNISList nisList, eSSXScriptCategory scriptCategory, int scriptControlBits, bool selectScriptNow, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
+    void AddToNISListByScriptIndex(eNISList nisList, int scriptIndex, int scriptControlBits, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
+    int ReadyNISList(eNISList nisList); // eNISListState (the PSP return type)
+    void PauseNISList(eNISList nisList, bool isPaused);
+    void SkipNISListScripts(eNISList nisList, int numScriptsToSkip, bool doTransition);
+    int GetNISListScriptCategory(eNISList nisList, int listIndex);
+    int GetNISListVideoCategory(eNISList nisList, int listIndex);
+    int GetNISListScriptIndex(eNISList nisList, int listIndex);
     int GetTransportWorldSectionID();
-    int GetNISListState(eNISList list);
+    int GetNISListState(eNISList nisList);
     bool IsActiveNISInTransition();
-    bool IsPlayingNISListPlayer(cScriptPlayerMain* pPlayer);
-    int GetNISListPlayState(eNISList list);
-    int GetNISListLength(eNISList list);
+    bool IsPlayingNISListPlayer(cScriptPlayerMain* pScriptPlayerMain);
+    int GetNISListPlayState(eNISList nisList);
+    int GetNISListLength(eNISList nisList);
     void ClearNISPlayListState();
     int GetNextAvailableAsyncBankID();
     void UpdateLoad();
@@ -497,30 +497,30 @@ public:
     void AttachAnchorDataTable(int worldSectionID, const char* pData);
     void DetachAnchorDataTable(int worldSectionID);
     bool IsLoadTrackComplete();
-    void CancelAsyncLoadScriptBank(int bank, int dataIdentifier);
+    void CancelAsyncLoadScriptBank(int bankNum, int dataIdentifier);
     void OnInSeqPlay(cScriptPlayerMain* pPlayer);
     void OnInSeqUpdate(cScriptPlayerMain* pPlayer, float currFrame, float frameDelta);
     void OnInSeqPlayStopping(cScriptPlayerMain* pPlayer);
     void OnInSeqStop(cScriptPlayerMain* pPlayer);
-    int PlayNISList(eNISList list, bool arg0, bool arg1);
+    int PlayNISList(eNISList nisList, bool startWithTransitionIn, bool forceUpdate);
     bool IsNISActive() { return mPlayingNISList != keNISList_Num; } // PSP name; inline on the PS2
     int GetActiveNIS(); // PSP name; the eNISList playing
-    bool IsBankAvailable(int bank); // PSP name
+    bool IsBankAvailable(int bankNum); // PSP name
     bool IsActiveNISSkippable();
     bool IsInTransportSequence();
     bool EndTransportSequence();
     void DeInitOnce();
-    cRider* GetSubjectRider(int role, cScriptPlayerMain* player);
+    cRider* GetSubjectRider(int subjectType, cScriptPlayerMain* pPlayer);
     void AppendStartSequence(eNISStartSituation situation);
     void AppendEndEventSequence();
     void InitOnce();
     void SyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
-    void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
-    void BuildCharacterBitRoleArray(int* roleBits, int arg0, int arg1, int arg2);
-    void AddToNISListByScriptHashID(eNISList list, unsigned int hashID, int arg0, int arg1, int arg2, int arg3);
+    void OnAttachData(const char* pName, void* pData, int dataSize, void*& pUserData1, void*& pUserData2);
+    void BuildCharacterBitRoleArray(int* pCharBitRoleArray, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
+    void AddToNISListByScriptHashID(eNISList nisList, unsigned int scriptHashID, int scriptControlBits, int mainCharAIIndex, int supportChar0AIIndex, int supportChar1AIIndex);
     bool OnDataUnavailable(int scriptDataIndex);
     void AsyncLoadScriptBank(int bankNum, const char* pFilename, int memFlags, int dataIdentifier, char* pMem, int memSize);
-    void OnPendingDataCancelled(int dataIdentifier);
+    void OnPendingDataCancelled(int scriptDataIndex);
     int PlayRequestScript(int viewIndex, int requestHandle, bool autoRecycle, bool loop); // eScriptRequestState
     void PurgeTrack();
     void AsyncLoadTrack();
@@ -530,16 +530,16 @@ public:
     void OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData);
     void PlayTransportSequence(bool isGondolaSequence, bool doLeave);
     // The position and rotation of a script anchor: a subject rider, a rider's start point or an anchor object.
-    void GetAnchorOrientation(int anchor, cScriptPlayerMain* player, t4Vector& pos, float& roll, float& pitch,
-                              float& yaw);
+    void GetAnchorOrientation(int anchorType, cScriptPlayerMain* pPlayer, t4Vector& basePos, float& baseRotX, float& baseRotY,
+                              float& baseRotZ);
     // The world position and rotation of an anchor object of a section's anchor table (section 50: the race
     // location's own section), optionally moved by an offset in the object's frame.
-    void FillOrientationFromObjectOrientationInfo(int anchorIndex, t4Vector& pos, float& roll, float& pitch,
-                                                  float& yaw, eBESectionID section, t4Vector* offset);
+    void FillOrientationFromObjectOrientationInfo(int objectType, t4Vector& basePos, float& baseRotX, float& baseRotY,
+                                                  float& baseRotZ, eBESectionID overrideSectionID, t4Vector* pBaseOffset);
     void DisallowNISListSkip(int numFrames);
-    cTransitionObj* MakeTransitionObject(int transition, int colour);
-    tScriptAnimBankInfo* GetAnimationBankInfo(int bankID);
-    tScriptSoundBankInfo* GetSoundBankInfo(int userID);
+    cTransitionObj* MakeTransitionObject(int transitionType, int transitionColour);
+    tScriptAnimBankInfo* GetAnimationBankInfo(int scriptBankNum);
+    tScriptSoundBankInfo* GetSoundBankInfo(int scriptBankNum);
     // Unnamed NIS list helpers (see docs/unnamed_symbols.md).
     void SetNISListViewIndex(int viewIndex);
     int AddToNISListByVideoCategory(eNISList list, int category, int controlBits);
@@ -623,7 +623,7 @@ struct tSSXFrameCameraManager {
     /* 0x4 */ tActiveCamera* pActiveCameraList;
 };
 
-void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame);
+void GetSSXCameraManagerFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraManager* pFrame);
 
 // An object playing on a script track (PSP layout). Size 0x1C.
 struct tInSeqObject {
@@ -692,7 +692,7 @@ struct tSSXFrameActor {
     /* 0x2C */ float rotZ;
 };
 
-void GetSSXActorFrame(cScriptPlayerEntity* pEntity, tSSXFrameActor* frame);
+void GetSSXActorFrame(cScriptPlayerEntity* pPlayer, tSSXFrameActor* pFrame);
 
 // A world script event's extra data (PSP layout). Size 0x4.
 struct tTagCustomWorldScriptEvent {
@@ -727,7 +727,7 @@ struct tSSXFrameGameEvent {
     /* 0x24 */ tEnviroState* pEnviroStateList;
 };
 
-void GetSSXGameEventFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameEvent* frame);
+void GetSSXGameEventFrame(cScriptPlayerEntity* pPlayer, tSSXFrameGameEvent* pFrame);
 
 // The game state manager's frame data (PSP debug info).
 struct tSSXFrameGameStateManager {
@@ -752,11 +752,11 @@ struct tSSXHeaderActor {
     /* 0x1C */ float baseRotX;
 };
 // The actor script header at the start of the entity's header data.
-const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity);
+const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pPlayer);
 // The actor header of one variation (cScriptPlayerEntity::GetHeader(int)).
 tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation);
 
-void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame);
+void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pPlayer, tSSXFrameGameStateManager* pFrame);
 
 
 // Out-of-line copies in inline/ssxscriptengine_2847E8 (#pragma implementation).
@@ -772,7 +772,7 @@ inline bool cBXScriptEngine::OnInSeqLoop(cScriptPlayerMain* pPlayer)
 
 inline void cBXScriptEngine::OnInSeqRemoteDisconnect() {}
 
-inline void cBXScriptEngine::OnInSeqRemoteMessageSend(const char* message, int size) {}
+inline void cBXScriptEngine::OnInSeqRemoteMessageSend(const char* pMessage, int messageSize) {}
 
 inline bool cBXScriptEngine::IsInSeqReadyForRemotePlayCommands(int&)
 {
@@ -790,9 +790,9 @@ inline bool cBXScriptEngine::OnDataUnavailable(int scriptDataIndex)
     return false;
 }
 
-inline void cBXScriptEngine::OnPendingDataCancelled(int dataIdentifier) {}
+inline void cBXScriptEngine::OnPendingDataCancelled(int scriptDataIndex) {}
 
-inline void cBXScriptEngine::OnScriptDataReleased(int dataIdentifier) {}
+inline void cBXScriptEngine::OnScriptDataReleased(int scriptDataIndex) {}
 
 inline void cBXScriptEngine::OnStartScript(cScriptPlayerMain* pPlayer, int scriptIndex, void* pUserData) {}
 
@@ -818,9 +818,9 @@ inline int cSSXScriptEngine::GetActiveNIS()
     return mPlayingNISList;
 }
 
-inline bool cSSXScriptEngine::IsBankAvailable(int bank)
+inline bool cSSXScriptEngine::IsBankAvailable(int bankNum)
 {
-    return mScriptDataBanks[bank].asyncHandle == 0 && mScriptDataBanks[bank].dataBankHandle == 0;
+    return mScriptDataBanks[bankNum].asyncHandle == 0 && mScriptDataBanks[bankNum].dataBankHandle == 0;
 }
 
 

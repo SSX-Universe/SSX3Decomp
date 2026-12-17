@@ -25,9 +25,9 @@ cIrradiance* getInstanceLights(tInstanceRecord* instance)
 
 INCLUDE_ASM("visualfx/worldlightman", __14cWorldLightManP7cBXNash);
 #ifdef SKIP_ASM
-cWorldLightMan::cWorldLightMan(cBXNash* nash)
+cWorldLightMan::cWorldLightMan(cBXNash* pNash)
 {
-    m_pNash = nash;
+    m_pNash = pNash;
     initLightCache();
     // The query class is cWorldPainterQuery, whose base is the tWorldPainterQuery seen here.
     m_pWPQuery = reinterpret_cast<tWorldPainterQuery*>(
@@ -328,37 +328,37 @@ void cWorldLightMan::IntersectLights(const t4Vector& position, cOverlapList* ove
 
 INCLUDE_ASM("visualfx/worldlightman", GetIntensity__14cWorldLightManRC8t4VectorRC12tLightRecord);
 #ifdef SKIP_ASM
-float cWorldLightMan::GetIntensity(const t4Vector& position, const tLightRecord& light)
+float cWorldLightMan::GetIntensity(const t4Vector& P, const tLightRecord& Light)
 {
     float distance;
     float invDistance;
     float cosAngle;
     float distanceScale;
     float intensity;
-    switch (light.m_eLightType) {
+    switch (Light.m_eLightType) {
     case eNEWLight_Directional:
-        return light.m_fRGBIntensity;
+        return Light.m_fRGBIntensity;
     case eNEWLight_Spot:
-        if (CalcLightDist(&position, &light, &distance, &invDistance, &cosAngle)) {
-            if (cosAngle >= light.Unknown60) {
-                distanceScale = cGraphicsMan::adjustDistanceIntensity(light.m_fMaxDistance, distance);
-                intensity = cGraphicsMan::getIntensityInv(invDistance, light.m_cDecayRate) * light.m_fIntensity *
+        if (CalcLightDist(&P, &Light, &distance, &invDistance, &cosAngle)) {
+            if (cosAngle >= Light.Unknown60) {
+                distanceScale = cGraphicsMan::adjustDistanceIntensity(Light.m_fMaxDistance, distance);
+                intensity = cGraphicsMan::getIntensityInv(invDistance, Light.m_cDecayRate) * Light.m_fIntensity *
                                   distanceScale;
-                if (cosAngle >= light.Unknown5C) {
-                    intensity *= cGraphicsMan::calcLightPowf(cosAngle, light.m_cDropOff);
+                if (cosAngle >= Light.Unknown5C) {
+                    intensity *= cGraphicsMan::calcLightPowf(cosAngle, Light.m_cDropOff);
                 } else {
-                    intensity *= cGraphicsMan::calcLightPowf(light.Unknown5C, light.m_cDropOff);
-                    intensity *= (cosAngle - light.Unknown60) / (light.Unknown5C - light.Unknown60);
+                    intensity *= cGraphicsMan::calcLightPowf(Light.Unknown5C, Light.m_cDropOff);
+                    intensity *= (cosAngle - Light.Unknown60) / (Light.Unknown5C - Light.Unknown60);
                 }
-                return light.m_fRGBIntensity * intensity;
+                return Light.m_fRGBIntensity * intensity;
             }
         }
         return 0.0f;
     case eNEWLight_Point:
-        if (CalcLightDist(&position, &light, &distance, &invDistance, 0)) {
-            distanceScale = cGraphicsMan::adjustDistanceIntensity(light.m_fMaxDistance, distance);
-            intensity = cGraphicsMan::getIntensityInv(invDistance, light.m_cDecayRate) * light.m_fIntensity * distanceScale;
-            return light.m_fRGBIntensity * intensity;
+        if (CalcLightDist(&P, &Light, &distance, &invDistance, 0)) {
+            distanceScale = cGraphicsMan::adjustDistanceIntensity(Light.m_fMaxDistance, distance);
+            intensity = cGraphicsMan::getIntensityInv(invDistance, Light.m_cDecayRate) * Light.m_fIntensity * distanceScale;
+            return Light.m_fRGBIntensity * intensity;
         }
         return 0.0f;
     case eNEWLight_Ambient:
@@ -370,14 +370,14 @@ float cWorldLightMan::GetIntensity(const t4Vector& position, const tLightRecord&
 
 INCLUDE_ASM("visualfx/worldlightman", CalcLightDist__14cWorldLightManPC8t4VectorPC12tLightRecordPfN23);
 #ifdef SKIP_ASM
-bool cWorldLightMan::CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
-                                   float* invDistance, float* cosAngle)
+bool cWorldLightMan::CalcLightDist(const t4Vector* pPos, const tLightRecord* pLight, float* pfDist,
+                                   float* pfInvDist, float* pfCosAngle)
 {
-    float x = light->m_fvWorldPos.x - position->x;
-    float y = light->m_fvWorldPos.y - position->y;
-    float z = light->m_fvWorldPos.z - position->z;
+    float x = pLight->m_fvWorldPos.x - pPos->x;
+    float y = pLight->m_fvWorldPos.y - pPos->y;
+    float z = pLight->m_fvWorldPos.z - pPos->z;
     float distanceSquared = x * x + y * y + z * z;
-    if (distanceSquared > light->m_fMaxDistance * light->m_fMaxDistance) {
+    if (distanceSquared > pLight->m_fMaxDistance * pLight->m_fMaxDistance) {
         return false;
     }
     float length;
@@ -389,12 +389,12 @@ bool cWorldLightMan::CalcLightDist(const t4Vector* position, const tLightRecord*
         length = 1.0f;
         invLength = 1.0f;
     }
-    if (cosAngle != 0) {
-        *cosAngle = -(x * light->m_fvDirection.x + y * light->m_fvDirection.y + z * light->m_fvDirection.z)
+    if (pfCosAngle != 0) {
+        *pfCosAngle = -(x * pLight->m_fvDirection.x + y * pLight->m_fvDirection.y + z * pLight->m_fvDirection.z)
                     * invLength;
     }
-    *distance = length;
-    *invDistance = invLength;
+    *pfDist = length;
+    *pfInvDist = invLength;
     return true;
 }
 #endif

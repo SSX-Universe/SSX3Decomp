@@ -9,9 +9,9 @@
 
 INCLUDE_ASM("inline/dangerman_1441A0", DeleteTrackedDangerElemRecord__10cDangerManPQ210cDangerMan15tDangerElemInfo);
 #ifdef SKIP_ASM
-void cDangerMan::DeleteTrackedDangerElemRecord(tDangerElemInfo* elem)
+void cDangerMan::DeleteTrackedDangerElemRecord(tDangerElemInfo* pElemInfo)
 {
-    elem->state = keDangerElemState_Dead;
+    pElemInfo->state = keDangerElemState_Dead;
     mTrackedDangerElemNum--;
 }
 #endif
@@ -22,10 +22,10 @@ INCLUDE_ASM("inline/dangerman_1441A0", CalcAppliedDangerLevel__10cDangerMani);
 // The rider's danger level after its surroundings: an active avalanche nearby can raise it (3 within 1200,
 // 2 within 3000, else 1); a level of 2 or more stands only while the rider is inside a live tracked danger
 // element, and drops to 1 otherwise.
-int cDangerMan::CalcAppliedDangerLevel(int riderIndex)
+int cDangerMan::CalcAppliedDangerLevel(int aiIndex)
 {
-    cRider* rider = mpAI->Riders[riderIndex];
-    int baseLevel = mRiderDangerTrack[riderIndex].baseLevel;
+    cRider* rider = mpAI->Riders[aiIndex];
+    int baseLevel = mRiderDangerTrack[aiIndex].baseLevel;
     if (baseLevel == 0) {
         return 0;
     }

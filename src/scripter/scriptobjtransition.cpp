@@ -21,10 +21,10 @@ cScriptObjTransition::cScriptObjTransition()
 INCLUDE_ASM("scripter/scriptobjtransition", Update__20cScriptObjTransitionf);
 #ifdef SKIP_ASM
 // Advances the running transition (dt is in 60ths of a second) and clears it once it has played out.
-void cScriptObjTransition::Update(float dt)
+void cScriptObjTransition::Update(float frameDelta)
 {
     if (mPlayerID >= 0) {
-        mInfo.currTime += dt * (1.0f / 60.0f);
+        mInfo.currTime += frameDelta * (1.0f / 60.0f);
         if (mInfo.currTime >= mInfo.inTime + mInfo.holdTime + mInfo.outTime - 0.01f) {
             SetTransition(mPlayerID, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
         }
@@ -42,10 +42,10 @@ void cScriptObjTransition::SetCameraManager(cScriptObjCameraManager* pManager)
 
 INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitioni17eScriptTransitionffff);
 #ifdef SKIP_ASM
-void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, float currTime, float outTime,
-                                         float inTime, float holdTime)
+void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, float currFrame, float outFrames,
+                                         float inFrames, float holdFrames)
 {
-    SetTransition(playerID, transition, mInfo.transitionColour, currTime, outTime, inTime, holdTime);
+    SetTransition(playerID, transition, mInfo.transitionColour, currFrame, outFrames, inFrames, holdFrames);
 }
 #endif
 
@@ -55,12 +55,12 @@ INCLUDE_ASM("scripter/scriptobjtransition", SetTransition__20cScriptObjTransitio
 #ifdef SKIP_ASM
 // Ends the running transition, then starts the new one unless it has already played out.
 void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transition, int transitionColour,
-                                         float currTime, float outTime, float inTime, float holdTime)
+                                         float currFrame, float outFrames, float inFrames, float holdFrames)
 {
     if (mInfo.transition != keScriptTransition_Num) {
         OnEndObjectUse(mPlayerID);
     }
-    if (transition == keScriptTransition_Num || inTime + holdTime + outTime <= currTime) {
+    if (transition == keScriptTransition_Num || inFrames + holdFrames + outFrames <= currFrame) {
         mInfo.currTime = 0.0f;
         mInfo.inTime = 0.0f;
         mInfo.holdTime = 0.0f;
@@ -69,9 +69,9 @@ void cScriptObjTransition::SetTransition(int playerID, eScriptTransition transit
         mPlayerID = -1;
     } else {
         mInfo.currTime = 0.0f;
-        mInfo.inTime = inTime * (1.0f / 60.0f);
-        mInfo.holdTime = holdTime * (1.0f / 60.0f);
-        mInfo.outTime = outTime * (1.0f / 60.0f);
+        mInfo.inTime = inFrames * (1.0f / 60.0f);
+        mInfo.holdTime = holdFrames * (1.0f / 60.0f);
+        mInfo.outTime = outFrames * (1.0f / 60.0f);
         mInfo.transition = transition;
         mInfo.transitionColour = transitionColour;
         mPlayerID = playerID;

@@ -62,23 +62,23 @@ void cRenderStateMan::init()
 INCLUDE_ASM("visualfx/renderstateman", blendToColour__12tRenderStateRC5tARGBT1b);
 #ifdef SKIP_ASM
 // Moves both colours towards the new ones: all the way when snap is set, otherwise by 0.9.
-void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColour, bool snap)
+void tRenderState::blendToColour(const tARGB& baseColour, const tARGB& lightmapColour, bool resetcolour)
 {
     float t = 0.9f;
-    if (snap) {
+    if (resetcolour) {
         t = 1.0f;
     }
-    m_colour = m_colour * (1.0f - t) + colour * t;
-    m_lightMapColour = m_lightMapColour * (1.0f - t) + lightMapColour * t;
+    m_colour = m_colour * (1.0f - t) + baseColour * t;
+    m_lightMapColour = m_lightMapColour * (1.0f - t) + lightmapColour * t;
 }
 #endif
 
 INCLUDE_ASM("visualfx/renderstateman", blendToColour__12tRenderStateRC5tARGBT1f);
 #ifdef SKIP_ASM
-void tRenderState::blendToColour(const tARGB& colour, const tARGB& lightMapColour, float t)
+void tRenderState::blendToColour(const tARGB& baseColour, const tARGB& lightmapColour, float blendRate)
 {
-    m_colour = m_colour * (1.0f - t) + colour * t;
-    m_lightMapColour = m_lightMapColour * (1.0f - t) + lightMapColour * t;
+    m_colour = m_colour * (1.0f - blendRate) + baseColour * blendRate;
+    m_lightMapColour = m_lightMapColour * (1.0f - blendRate) + lightmapColour * blendRate;
 }
 #endif
 

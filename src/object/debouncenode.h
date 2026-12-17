@@ -36,15 +36,15 @@ struct tMakeDebounceData {
 class cDebounceNode : public cMoveNode {
 public:
     virtual ~cDebounceNode();
-    cDebounceNode(const int id, tInstanceRecord* instance, const tMakeDebounceData* data, cInstanceNode* oldNode);
-    cDebounceNode(const int id, cBxReplayFrame* data);
+    cDebounceNode(const int bucket, tInstanceRecord* pInst, const tMakeDebounceData* ddata, cInstanceNode* pOldNode);
+    cDebounceNode(const int bucket, cBxReplayFrame* data);
 
     virtual bool updateNode();
     virtual void loseFocus();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void expire(const bool runScript);
-    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
+    virtual void expire(const bool runscript);
+    virtual void onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
 
     /* 0x2C */ int Life; // PSP 0x28
     /* 0x30 */ int Type;
@@ -56,7 +56,7 @@ inline cDebounceNode::~cDebounceNode()
 }
 
 // Empty on the PS2 (slot name from the PSP vtable).
-inline void cDebounceNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+inline void cDebounceNode::onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing)
 {
 }
 

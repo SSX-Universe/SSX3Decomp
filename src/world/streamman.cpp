@@ -49,10 +49,10 @@ int cStreamMan::_NULLCHUNK = -1;
 
 INCLUDE_ASM("world/streamman", init__10cStreamManPCcP11cWorldCache);
 #ifdef SKIP_ASM
-bool cStreamMan::init(const char* fileName, cWorldCache* worldCache)
+bool cStreamMan::init(const char* baseFileName, cWorldCache* pWorldCache)
 {
-    mp_WorldCache = worldCache;
-    sprintf(m_filename, "|%s%s", fileName, ".ssb");
+    mp_WorldCache = pWorldCache;
+    sprintf(m_filename, "|%s%s", baseFileName, ".ssb");
     return true;
 }
 #endif
@@ -97,18 +97,18 @@ void cStreamMan::purge()
 INCLUDE_ASM("world/streamman", addStreamRequest__10cStreamManUiUiUi);
 #ifdef SKIP_ASM
 // Queues a hull's chunks to be streamed in, unless a request is already running.
-bool cStreamMan::addStreamRequest(unsigned int hull, unsigned int numHullChunk, unsigned int offset)
+bool cStreamMan::addStreamRequest(unsigned int uiHullID, unsigned int uiNumHullChunk, unsigned int uiFileOffset)
 {
     if (m_bActive) {
         return false;
     }
-    m_streamRequest = STREAM_queuefile(m_streamHandle, m_filename, offset, 'DNEC');
+    m_streamRequest = STREAM_queuefile(m_streamHandle, m_filename, uiFileOffset, 'DNEC');
     if (m_streamRequest == 0) {
         return false;
     }
     m_bActive = true;
-    m_ActiveHull = hull;
-    m_uiNumHullChunk = numHullChunk;
+    m_ActiveHull = uiHullID;
+    m_uiNumHullChunk = uiNumHullChunk;
     m_iCarrySize = 0;
     m_bBxNullChunk = false;
     m_iLastTimerTick = 0;
@@ -119,7 +119,7 @@ bool cStreamMan::addStreamRequest(unsigned int hull, unsigned int numHullChunk, 
 
 INCLUDE_ASM("world/streamman", cancelStreamRequest__10cStreamManUi);
 #ifdef SKIP_ASM
-void cStreamMan::cancelStreamRequest(unsigned int hull)
+void cStreamMan::cancelStreamRequest(unsigned int uiHullID)
 {
     if (m_bActive)
     {
@@ -132,10 +132,10 @@ void cStreamMan::cancelStreamRequest(unsigned int hull)
 
 INCLUDE_ASM("world/streamman", setBandWidthLimit__10cStreamMani);
 #ifdef SKIP_ASM
-void cStreamMan::setBandWidthLimit(int bytesPerSecond)
+void cStreamMan::setBandWidthLimit(int iBytesPerSecond)
 {
     // At least 0x8000 bytes per second.
-    int rate = bytesPerSecond < 0x8000 ? 0x8000 : bytesPerSecond;
+    int rate = iBytesPerSecond < 0x8000 ? 0x8000 : iBytesPerSecond;
     m_iDataRatePerSecond = rate;
     // Timer ticks to spend on each 32 KB chunk.
     m_fTicksPerChunk = (float)cAppMan::TheAppMan->TimerHz / ((float)rate * (1.0f / 32768.0f));
@@ -194,9 +194,9 @@ void cStreamMan::update()
 INCLUDE_ASM("world/streamman", decompressChunk__10cStreamManPciPCc);
 #ifdef SKIP_ASM
 // Unpacks a compressed chunk and returns its unpacked size.
-int cStreamMan::decompressChunk(char* dst, int dstSize, const char* src)
+int cStreamMan::decompressChunk(char* pDst, int iSrcSize, const char* pSrc)
 {
-    return unpack(src, dst);
+    return unpack(pSrc, pDst);
 }
 #endif
 
@@ -205,9 +205,9 @@ INCLUDE_ASM("world/streamman", processChunk__10cStreamManRiRPc);
 // Feeds size bytes of decompressed stream data at data through the chunk parser: each chunk header asks the world
 // cache for memory, then the chunk's data is copied into it and submitted once complete. A header split across
 // calls is carried over. False when the cache is out of memory; the next call retries the same chunk.
-bool cStreamMan::processChunk(int& size, char*& data)
+bool cStreamMan::processChunk(int& iSize, char*& pData)
 {
-    while (size >= 8 || (size > 0 && m_uiBxChunkSizeLeft != 0) || m_bAllocFailed) {
+    while (iSize >= 8 || (iSize > 0 && m_uiBxChunkSizeLeft != 0) || m_bAllocFailed) {
         if (m_bAllocFailed) {
         m_pBxChunkMemHandle = mp_WorldCache->addBxStreamDataTest(m_ActiveHull,
                                                                  static_cast<eBxStreamDataType>(m_BxChunkDataType),
@@ -234,8 +234,8 @@ bool cStreamMan::processChunk(int& size, char*& data)
                     dst[i] = m_sCarryData[i];
                 }
                 for (i = m_iCarrySize; i < 8; i++) {
-                    dst[i] = *data++;
-                    size--;
+                    dst[i] = *pData++;
+                    iSize--;
                 }
                 m_BxChunkDataType = chunk.Unknown00;
                 m_BxChunkResourceID = chunk.m_RID;
@@ -245,8 +245,8 @@ bool cStreamMan::processChunk(int& size, char*& data)
                 tStreamChunk chunk;
                 char* dst = reinterpret_cast<char*>(&chunk);
                 for (int i = 7; i >= 0; i--) {
-                    *dst++ = *data++;
-                    size--;
+                    *dst++ = *pData++;
+                    iSize--;
                 }
                 m_BxChunkDataType = chunk.Unknown00;
                 m_BxChunkResourceID = chunk.m_RID;
@@ -269,14 +269,14 @@ bool cStreamMan::processChunk(int& size, char*& data)
         }
         }
 
-        if (size != 0) {
-            int count = size;
+        if (iSize != 0) {
+            int count = iSize;
             if (static_cast<int>(m_uiBxChunkSizeLeft) < count) {
                 count = m_uiBxChunkSizeLeft;
             }
             m_uiBxChunkSizeLeft -= count;
             if (m_bBxChunkWriteEnable) {
-                MEM_copy(m_pBxChunkMemPtr, data, count);
+                MEM_copy(m_pBxChunkMemPtr, pData, count);
                 m_pBxChunkMemPtr += count;
                 if (m_uiBxChunkSizeLeft == 0) {
                     mp_WorldCache->addBxStreamDataSubmit(m_ActiveHull,
@@ -294,20 +294,20 @@ bool cStreamMan::processChunk(int& size, char*& data)
                     m_bBxNullChunk = false;
                 }
             }
-            data += count;
-            size -= count;
+            pData += count;
+            iSize -= count;
         }
 
         if (m_uiNumHullChunk == 0) {
-            size = 0;
+            iSize = 0;
             break;
         }
     }
 
-    if (size != 0) {
-        m_iCarrySize = size;
-        for (int i = 0; i < size; i++) {
-            m_sCarryData[i] = *data++;
+    if (iSize != 0) {
+        m_iCarrySize = iSize;
+        for (int i = 0; i < iSize; i++) {
+            m_sCarryData[i] = *pData++;
         }
     }
     return true;

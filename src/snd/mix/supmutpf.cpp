@@ -21,10 +21,10 @@ INCLUDE_ASM("snd/mix/supmutpf", SFILTER_unpackmtpf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Decodes up to framestoup frames into pdst, fetching the next packet when the current one runs out, and returns
 // how many were decoded.
-int SFILTER_unpackmtpf(void* pstate, int framestoup, void* psrcpassed, void* pdstv, int requester)
+int SFILTER_unpackmtpf(void* pstate, int framestoup, void* psrcpassed, void* pdstpassed, int requester)
 {
     UNPACKMTPFSTATE* pups = (UNPACKMTPFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstpassed;
     int retVal = 0;
     Snd::MTFSTATE mts;
     int continuation;

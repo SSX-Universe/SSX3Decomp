@@ -167,11 +167,11 @@ INCLUDE_ASM("ai/aistate", OnUpdate__17cCountdownHandlerR3cAI);
 #ifdef SKIP_ASM
 void cCountdownHandler::OnUpdate(cAI& ai)
 {
-    int ticksLeft = ai.CountdownTicksLeft;
-    if (ticksLeft <= 0) {
+    int CurrentTicksLeft = ai.CountdownTicksLeft;
+    if (CurrentTicksLeft <= 0) {
         ai.setAIState(AIS_Race);
     } else {
-        ai.CountdownTicksLeft = ticksLeft - 1;
+        ai.CountdownTicksLeft = CurrentTicksLeft - 1;
     }
 }
 #endif

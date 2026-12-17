@@ -18,9 +18,9 @@ public:
         kTransitionToCutSceneMode = 3,
     };
 
-    cCutSceneTransitionMan(const int id);
+    cCutSceneTransitionMan(const int bucket);
     void FindTVParameters();
-    void Pause(bool pause);
+    void Pause(bool doPause);
     void StartCutScene(float time);
     void EndCutScene(float time);
     void update();

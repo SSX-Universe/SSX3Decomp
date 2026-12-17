@@ -22,18 +22,18 @@ public:
     virtual ~cDataManager();
     void DetachAll(); // PSP name
     // PSP names; the two out-values are the instance's user data.
-    virtual void OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2);
-    virtual void OnDetachData(void* data, int size, void* userData1, void* userData2);
-    virtual void OnAttachDataBigFile(const char* name, void* data, int size, void*& userData1, void*& userData2);
-    virtual void OnDetachDataBigFile(void* data, int size, void* userData1, void* userData2);
-    void* AttachData(const char* name, void* data, int size);
-    tDataInstanceInfo* AttachDataFromBigfile(void* data, tDataInstanceInfo* instance);
+    virtual void OnAttachData(const char* pName, void* pData, int dataSize, void*& pUserData1, void*& pUserData2);
+    virtual void OnDetachData(void* pData, int dataSize, void* pUserData1, void* pUserData2);
+    virtual void OnAttachDataBigFile(const char* pName, void* pData, int dataSize, void*& pUserData1, void*& pUserData2);
+    virtual void OnDetachDataBigFile(void* pData, int dataSize, void* pUserData1, void* pUserData2);
+    void* AttachData(const char* pName, void* pData, int dataSize);
+    tDataInstanceInfo* AttachDataFromBigfile(void* pBigfile, tDataInstanceInfo* pStartInstance);
     tDataInstanceInfo* GetEmptyInstance();
-    void* DetachData(void* data);
+    void* DetachData(void* pDataHandle);
     // PSP names; handle is what AttachData returned.
     const void* GetData(void* handle);
     void GetDataUserData(void* handle, void*& userData1, void*& userData2);
-    void AddToEmptyInstanceList(tDataInstanceInfo* instance);
+    void AddToEmptyInstanceList(tDataInstanceInfo* pInstance);
 
     /* 0x0 */ int mMaxDataInstances;
     /* 0x4 */ tDataInstanceInfo* mpDataInstanceHeap;
@@ -47,12 +47,12 @@ extern int REALabortflag[]; // an int in .data (realcore/system/ps2/inittmr), de
 
 // Out-of-line copies in inline/datamanager_2847A8 (#pragma implementation).
 
-inline void cDataManager::OnAttachData(const char* name, void* data, int size, void*& userData1, void*& userData2) {}
+inline void cDataManager::OnAttachData(const char* pName, void* pData, int dataSize, void*& pUserData1, void*& pUserData2) {}
 
-inline void cDataManager::OnDetachData(void* data, int size, void* userData1, void* userData2) {}
+inline void cDataManager::OnDetachData(void* pData, int dataSize, void* pUserData1, void* pUserData2) {}
 
-inline void cDataManager::OnAttachDataBigFile(const char* name, void* data, int size, void*& userData1, void*& userData2) {}
+inline void cDataManager::OnAttachDataBigFile(const char* pName, void* pData, int dataSize, void*& pUserData1, void*& pUserData2) {}
 
-inline void cDataManager::OnDetachDataBigFile(void* data, int size, void* userData1, void* userData2) {}
+inline void cDataManager::OnDetachDataBigFile(void* pData, int dataSize, void* pUserData1, void* pUserData2) {}
 
 #endif /* SCRIPTER_DATAMANAGER_H */

@@ -29,23 +29,23 @@ char D_004A15F8[] = "time%d";
 
 INCLUDE_ASM("fe/festateprofile", __19cFEStateProfileLoadP9cUIEngineiUc);
 #ifdef SKIP_ASM
-cFEStateProfileLoad::cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits)
-    : cFEMemCard(engine, 0)
+cFEStateProfileLoad::cFEStateProfileLoad(cUIEngine* pEngine, int iType, unsigned char ucActiveControl)
+    : cFEMemCard(pEngine, 0)
 {
     setHashName(0x23);
-    mScreenAction = screenAction;
+    mScreenAction = iType;
     mPlayerIdx = 0;
     mIsOn = false;
     mIsHidden = false;
     mTypeOfQuit = 0;
-    mCtrlBits = ctrlBits;
+    mCtrlBits = ucActiveControl;
 
     miCntrlID = 0;
     for (int i = 0; i < 3; i++) {
-        if (ctrlBits & 1) {
+        if (ucActiveControl & 1) {
             break;
         }
-        ctrlBits >>= 1;
+        ucActiveControl >>= 1;
         miCntrlID++;
     }
 
@@ -99,12 +99,12 @@ void cFEStateProfileLoad::onRender2D()
 
 INCLUDE_ASM("fe/festateprofile", onWidgetMenu__19cFEStateProfileLoadP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cFEStateProfileLoad::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    cMCOverlayManager* manager = SSXApp->getMCManager();
-    switch (event) {
+    cMCOverlayManager* pMC = SSXApp->getMCManager();
+    switch (Event) {
     case cUIMenu::kONNEXT:
-        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
+        if (!pMC->mpMemCard->IsUsable(pMC->mSelectedDevice)) {
             return cUIThing::kDEFAULTFRAMEJUMP;
         }
         break;
@@ -123,10 +123,10 @@ int cFEStateProfileLoad::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigne
 INCLUDE_ASM("fe/festateprofile", hideActionButtons__19cFEStateProfileLoadb);
 #ifdef SKIP_ASM
 // Shows or hides the screen's button prompts; does nothing if that is already the state.
-void cFEStateProfileLoad::hideActionButtons(bool hide)
+void cFEStateProfileLoad::hideActionButtons(bool bHide)
 {
-    if (mIsHidden != hide) {
-        bool show = !hide;
+    if (mIsHidden != bHide) {
+        bool show = !bHide;
         mpScreen->getObjectByHashName(GetHashValue32("ps2x"))->setVisible(show);
         if (mScreenAction != 2) {
             mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
@@ -135,7 +135,7 @@ void cFEStateProfileLoad::hideActionButtons(bool hide)
         } else {
             mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
         }
-        mIsHidden = hide;
+        mIsHidden = bHide;
     }
 }
 #endif
@@ -143,28 +143,28 @@ void cFEStateProfileLoad::hideActionButtons(bool hide)
 INCLUDE_ASM("fe/festateprofile", hideDeleteButton__19cFEStateProfileLoadb);
 #ifdef SKIP_ASM
 // When it's 2, the screen has no delete button to show or hide (see docs/unnamed_symbols.md).
-void cFEStateProfileLoad::hideDeleteButton(bool hide)
+void cFEStateProfileLoad::hideDeleteButton(bool bHide)
 {
     if (mScreenAction != 2) {
-        mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(!hide);
-        mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(!hide);
+        mpScreen->getObjectByHashName(GetHashValue32("btext5"))->setVisible(!bHide);
+        mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(!bHide);
     }
-    mDeleteButtonActive = !hide;
+    mDeleteButtonActive = !bHide;
 }
 #endif
 
 INCLUDE_ASM("fe/festateprofile", hideMainButton__19cFEStateProfileLoadbT1);
 #ifdef SKIP_ASM
-void cFEStateProfileLoad::hideMainButton(bool hideOnLoad, bool hideOtherwise)
+void cFEStateProfileLoad::hideMainButton(bool bLoadHide, bool bSaveHide)
 {
     cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
     if (mScreenAction != 2) {
-        bool show = !hideOtherwise;
+        bool show = !bSaveHide;
         mpScreen->getObjectByHashName(GetHashValue32("btext3"))->setVisible(show);
         mMainButtonActive = show;
         icon->setVisible(show);
     } else {
-        bool show = !hideOnLoad;
+        bool show = !bLoadHide;
         mpScreen->getObjectByHashName(GetHashValue32("btext3a"))->setVisible(show);
         mMainButtonActive = show;
         icon->setVisible(show);
@@ -286,8 +286,8 @@ INCLUDE_ASM("fe/festateprofile", displayOff__19cFEStateProfileLoad);
 // Goes back to the file view when the card still has one; otherwise greys out the six player rows.
 void cFEStateProfileLoad::displayOff()
 {
-    cMCOverlayManager* manager = SSXApp->getMCManager();
-    if (displayFileOK() && manager->mpMemCard->IsAvailable()) {
+    cMCOverlayManager* pMC = SSXApp->getMCManager();
+    if (displayFileOK() && pMC->mpMemCard->IsAvailable()) {
         triggerDisplayState(3);
         displayOn();
     } else {
@@ -390,9 +390,9 @@ INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingU
 // 5 picks a slot: on the create and save screens it asks for the player's name on the keyboard (up to eight
 // characters, no space or punctuation); on the load screen it loads the file. 13 is the keyboard's result:
 // names the player ("Player n" if left empty) and saves. 6 cancels. 7 deletes the picked file.
-void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case 13: {
         const char* name = mpKeyboard->mszEditString;
         cMCOverlayManager* manager = SSXApp->getMCManager();
@@ -413,14 +413,14 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 5: {
-        if (widget == 0 || mIsProcessing) {
+        if (pWidget == 0 || mIsProcessing) {
             break;
         }
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mScreenStatus != 3) {
             break;
         }
-        manager->mFileCursor = mSlot = widget->getMiscData();
+        manager->mFileCursor = mSlot = pWidget->getMiscData();
         switch (mScreenAction) {
         case 1:
         case 3:
@@ -483,7 +483,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
-        manager->mFileCursor = mSlot = widget->getMiscData();
+        manager->mFileCursor = mSlot = pWidget->getMiscData();
         if (mState != 1) {
             break;
         }

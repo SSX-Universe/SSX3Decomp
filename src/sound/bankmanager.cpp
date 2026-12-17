@@ -47,7 +47,7 @@ void cBankInstance::SharedUnload()
 INCLUDE_ASM("sound/bankmanager", SyncLoad__13cBankInstancePci);
 #ifdef SKIP_ASM
 // Loads the bank file into the bank's memory and adds it to the sound library.
-void cBankInstance::SyncLoad(char* pFilename, int memflags)
+void cBankInstance::SyncLoad(char* Filename, int mainMemFlag)
 {
     Unload();
     SharedUnload();
@@ -55,17 +55,17 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     int size = 0;
     switch (mAllocLocation) {
     case keSoundMemLocation_Dynamic:
-        data = FILE_loadsizez(pFilename, &size, memflags);
+        data = FILE_loadsizez(Filename, &size, mainMemFlag);
         if (!data)
             return;
         break;
     case keSoundMemLocation_Sound:
-        data = FILE_loadsizez(pFilename, &size, 0x100);
+        data = FILE_loadsizez(Filename, &size, 0x100);
         if (!data)
             return;
         break;
     case keSoundMemLocation_Main:
-        if (!FILE_loadatz(pFilename, mpMainMemData, mMainMemDataSize))
+        if (!FILE_loadatz(Filename, mpMainMemData, mMainMemDataSize))
             return;
         size = mMainMemDataSize;
         data = mpMainMemData;
@@ -80,7 +80,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         if (mAllocLocation == keSoundMemLocation_Sound) {
             SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {
-            mpMainMemData = static_cast<char*>(MEM_alloc(pFilename, newSize, 0));
+            mpMainMemData = static_cast<char*>(MEM_alloc(Filename, newSize, 0));
             SNDbankheadercopy(mpMainMemData, mBankHandle);
             MEM_free(data);
             mMainMemDataSize = newSize;
@@ -103,7 +103,7 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
         break;
     }
     gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
-    strcpy(mBankFilename, pFilename);
+    strcpy(mBankFilename, Filename);
 }
 #endif
 
@@ -295,11 +295,11 @@ int cBankInstance::OnAsyncMainMemSize()
 INCLUDE_ASM("sound/bankmanager", OnEndAsyncLoad__13cBankInstancei17eAsyncSysEndStatePcPvi);
 #ifdef SKIP_ASM
 // The file name is copied even when the load failed.
-void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
-                                   int size)
+void cBankInstance::OnEndAsyncLoad(int soundHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer,
+                                   int dataSize)
 {
     gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
-    mBankHandle = bankHandle;
+    mBankHandle = soundHandle;
     if (endState == keAsyncSysEndState_Complete) {
         mBankStatus = USED;
     } else {
@@ -311,10 +311,10 @@ void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, c
 
 INCLUDE_ASM("sound/bankmanager", __12cBankManagerii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-cBankManager::cBankManager(int maxBanks, eSOUNDDEF_MODE mode) : cSoundSys(mode), cBankMonitor(mode)
+cBankManager::cBankManager(int MaxBanks, eSOUNDDEF_MODE audioMode) : cSoundSys(audioMode), cBankMonitor(audioMode)
 {
-    mMaxBanks = maxBanks;
-    mBank = new ("BankInstances", 0, 0) cBankInstance[maxBanks];
+    mMaxBanks = MaxBanks;
+    mBank = new ("BankInstances", 0, 0) cBankInstance[MaxBanks];
     gpBankManager = this;
 }
 #endif
@@ -331,11 +331,11 @@ cBankManager::~cBankManager()
 INCLUDE_ASM("sound/bankmanager", BANK_SyncLoad__12cBankManageriPci);
 #ifdef SKIP_ASM
 // Loads the bank now, unless it's already loaded, cancelling any pending async load for it first.
-void cBankManager::BANK_SyncLoad(int Bank, char* pFilename, int memflags)
+void cBankManager::BANK_SyncLoad(int Bank, char* Filename, int mainMemFlag)
 {
-    if (!mBank[Bank].IsBankLoaded(pFilename)) {
+    if (!mBank[Bank].IsBankLoaded(Filename)) {
         ASYNCSYS_Cancel(Bank);
-        mBank[Bank].SyncLoad(pFilename, memflags);
+        mBank[Bank].SyncLoad(Filename, mainMemFlag);
     }
 }
 #endif
@@ -435,10 +435,10 @@ int cBankManager::ASYNCSYS_OnAsyncMainMemSize(int userHandle)
 
 INCLUDE_ASM("sound/bankmanager", ASYNCSYS_OnEndAsyncLoad__12cBankManagerii17eAsyncSysEndStatePcPvi);
 #ifdef SKIP_ASM
-void cBankManager::ASYNCSYS_OnEndAsyncLoad(int userHandle, int handle, eAsyncSysEndState endState, char* pFilename,
-                                           void* pBuffer, int size)
+void cBankManager::ASYNCSYS_OnEndAsyncLoad(int userHandle, int soundHandle, eAsyncSysEndState endState, char* pFilename,
+                                           void* pBuffer, int dataSize)
 {
-    mBank[userHandle].OnEndAsyncLoad(handle, endState, pFilename, pBuffer, size);
+    mBank[userHandle].OnEndAsyncLoad(soundHandle, endState, pFilename, pBuffer, dataSize);
 }
 #endif
 

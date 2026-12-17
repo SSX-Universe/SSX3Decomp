@@ -42,9 +42,9 @@ void cUIMenu::setFocus(bool focus)
 
 INCLUDE_ASM("ui/uimenu", setUIData__7cUIMenuP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIMenu::setUIData(tUIBaseObject* data)
+void cUIMenu::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
     mScrollItemNum = mScrollItemNumVisible = mList.size();
     setInputMap(0);
 }
@@ -53,9 +53,9 @@ void cUIMenu::setUIData(tUIBaseObject* data)
 INCLUDE_ASM("ui/uimenu", setInputMap__7cUIMenuc);
 #ifdef SKIP_ASM
 // Map 0 is up/down, any other map uses the other four directions.
-void cUIMenu::setInputMap(char map)
+void cUIMenu::setInputMap(char value)
 {
-    if (map == 0)
+    if (value == 0)
     {
         mInputMap[0] = 0;
         mInputMap[1] = 1;
@@ -134,7 +134,7 @@ unsigned char cUIMenu::getPrev()
 
 INCLUDE_ASM("ui/uimenu", setSelected__7cUIMenuP8cUIThingb);
 #ifdef SKIP_ASM
-void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
+void cUIMenu::setSelected(cUIThing* pWidget, bool createContext)
 {
     mStoredIndex = 0xFF;
     if (mpSelected != 0 && mpSelected->isFocused()) {
@@ -145,12 +145,12 @@ void cUIMenu::setSelected(cUIThing* thing, bool playAnim)
         mpSelected->setFocus(false);
         getScreen()->getParentState()->onWidgetEvent(mpSelected, cUIState::kONLOSEFOCUS);
     }
-    mpSelected = thing;
-    getScreen()->getParentState()->onWidgetEvent(thing, cUIState::kONGAINFOCUS);
+    mpSelected = pWidget;
+    getScreen()->getParentState()->onWidgetEvent(pWidget, cUIState::kONGAINFOCUS);
     mpSelected->setFocus(true);
     unsigned short frame = mpSelected->getKeyframerEvent(0);
     if (frame != 0xFFFF && mpSelected->getScreen() != 0) {
-        if (playAnim) {
+        if (createContext) {
             mpSelected->getScreen()->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         } else {
             mpSelected->getScreen()->jumpToFrame(frame);
@@ -163,9 +163,9 @@ INCLUDE_ASM("ui/uimenu", onInputChangeItem__7cUIMenuUc);
 #ifdef SKIP_ASM
 // Scrolls so the selected item is visible and highlights it. Returns false if index is already selected.
 // The screen's state hears about scrolling (widget events 2 up, 3 down, then 4) and the new selection (5).
-bool cUIMenu::onInputChangeItem(unsigned char index)
+bool cUIMenu::onInputChangeItem(unsigned char OldScrollItemCurrent)
 {
-    if (index != mScrollItemCurrent) {
+    if (OldScrollItemCurrent != mScrollItemCurrent) {
         short row = mScrollItemCurrent - mScrollItemOffset;
         if (row < 0) {
             mScrollItemOffset = mScrollItemCurrent;
@@ -342,10 +342,10 @@ void cUIMenu::render2D(float x, float y)
 
 INCLUDE_ASM("ui/uimenu", setScrollableMenu__7cUIMenuUc);
 #ifdef SKIP_ASM
-void cUIMenu::setScrollableMenu(unsigned char numItems)
+void cUIMenu::setScrollableMenu(unsigned char NumItems)
 {
     mScrollItemCurrent = 0;
-    mScrollItemNum = numItems;
+    mScrollItemNum = NumItems;
     mScrollMenu = true;
     mScrollItemNumVisible = mList.size();
     mScrollItemOffset = 0;
@@ -364,12 +364,12 @@ INCLUDE_ASM("ui/uimenu", findFirstHighlightable__7cUIMenuUc);
 #ifdef SKIP_ASM
 // The first item from start (0xFF means the top) that can take the highlight, or 0xFF. In a scrolling menu the
 // screen's state is asked about each item (widget event 1); otherwise static items are skipped.
-unsigned char cUIMenu::findFirstHighlightable(unsigned char start)
+unsigned char cUIMenu::findFirstHighlightable(unsigned char startIndex)
 {
-    if (start == 0xFF) {
-        start = 0;
+    if (startIndex == 0xFF) {
+        startIndex = 0;
     }
-    for (unsigned char i = start; i < mScrollItemNum; i++) {
+    for (unsigned char i = startIndex; i < mScrollItemNum; i++) {
         cUIThing* item = static_cast<cUIThing*>(mList.getByIndex(i));
         if (mScrollMenu) {
             if (getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kISHIGHLIGHTABLE, i)) {
@@ -413,23 +413,23 @@ INCLUDE_ASM("ui/uimenu", setSelectedByIndex__7cUIMenuUc);
 #ifdef SKIP_ASM
 // Selects an item, scrolling it into view; the state is told about the new offset (widget events 2 or 3, then
 // 4). Without the focus, or with the state disabled, the index is only remembered.
-void cUIMenu::setSelectedByIndex(unsigned char index)
+void cUIMenu::setSelectedByIndex(unsigned char Index)
 {
     if (!isFocused() || !getScreen()->getParentState()->isEnabled()) {
-        mStoredIndex = index;
+        mStoredIndex = Index;
         return;
     }
-    mScrollItemCurrent = index;
-    if (index >= mScrollItemOffset + mScrollItemNumVisible) {
-        mScrollItemOffset = index - mScrollItemNumVisible + 1;
+    mScrollItemCurrent = Index;
+    if (Index >= mScrollItemOffset + mScrollItemNumVisible) {
+        mScrollItemOffset = Index - mScrollItemNumVisible + 1;
         getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLDOWN, mScrollItemOffset);
         getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
-    } else if (index < mScrollItemOffset) {
-        mScrollItemOffset = index;
+    } else if (Index < mScrollItemOffset) {
+        mScrollItemOffset = Index;
         getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUP, mScrollItemOffset);
         getScreen()->getParentState()->onWidgetMenu(this, cUIMenu::kSCROLLUPDATE, mScrollItemOffset);
     }
-    setSelected(static_cast<cUIThing*>(mList.getByIndex(index - mScrollItemOffset)), true);
+    setSelected(static_cast<cUIThing*>(mList.getByIndex(Index - mScrollItemOffset)), true);
 }
 #endif
 

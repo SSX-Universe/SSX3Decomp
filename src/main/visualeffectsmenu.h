@@ -7,7 +7,7 @@
 class cBoardTrailMenu : public cMenu {
 public:
     cBoardTrailMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -55,7 +55,7 @@ public:
     };
 
     cSnowfallTogglesMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -94,7 +94,7 @@ public:
     };
 
     cPlantsMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -123,7 +123,7 @@ public:
     };
 
     cFlagsMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -143,7 +143,7 @@ public:
     };
 
     cHeightFogMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -167,7 +167,7 @@ public:
     };
 
     cTubeMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -195,7 +195,7 @@ public:
     };
 
     cSnowSurfaceMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -226,7 +226,7 @@ public:
     };
 
     cShadowMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -246,7 +246,7 @@ public:
 class cDetailSystemMenu : public cMenu {
 public:
     cDetailSystemMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -267,7 +267,7 @@ public:
 class cDepthFogMenu : public cMenu {
 public:
     cDepthFogMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -418,7 +418,7 @@ public:
     };
 
     cRenderTogglesMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -496,7 +496,7 @@ public:
     };
 
     cVisualEffectsTestMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -556,7 +556,7 @@ public:
     };
 
     cLightGlowMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -639,7 +639,7 @@ public:
     };
 
     cScreenTintMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -749,7 +749,7 @@ public:
     };
 
     cSplashTogglesMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -834,7 +834,7 @@ public:
     };
 
     cPowerUpFXTogglesMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;
@@ -879,7 +879,7 @@ public:
     };
 
     cPathArrowMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;

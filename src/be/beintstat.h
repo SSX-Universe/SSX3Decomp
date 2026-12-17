@@ -10,42 +10,42 @@
 class cBEStatInterface : public cBEInterface {
 public:
     // PSP names.
-    float getAccelerationAttrib(int rider, int unknown) const;
-    float getStrikingAttrib(int rider, int unknown) const;
-    float getLandingAttrib(int rider, int level) const;
-    float getBalanceAttrib(int rider, int level) const;
+    float getAccelerationAttrib(int iRider, int overrideAttribLevel) const;
+    float getStrikingAttrib(int iRider, int overrideAttribLevel) const;
+    float getLandingAttrib(int iRider, int overrideAttribLevel) const;
+    float getBalanceAttrib(int iRider, int overrideAttribLevel) const;
     float getRecoveryAttrib(int rider, int level) const;
     char getStatFromProfile(int profile, int stat);
-    float getSpeedAttrib(int rider, int unknown) const;
-    bool shouldCelebrateTrick(int rider, int trick) const;
-    int getStatLevel(int rider) const;
-    void setStatLevel(int rider, int level);
-    void setSpeed(int rider, int value);
-    void setAccel(int rider, int value);
-    void setTrick(int rider, int value);
-    void setEdging(int rider, int value);
-    int getSpin(int rider) const;
-    void setSpin(int rider, int value);
-    int getToughness(int rider) const;
-    void setToughness(int rider, int value);
-    int getStability(int rider) const;
-    void setStability(int rider, int value);
-    float getTrickAttrib(int rider, int level) const;
+    float getSpeedAttrib(int iRider, int overrideAttribLevel) const;
+    bool shouldCelebrateTrick(int iRider, int iPoints) const;
+    int getStatLevel(int iRider) const;
+    void setStatLevel(int iRider, int iLevel);
+    void setSpeed(int iRider, int var);
+    void setAccel(int iRider, int var);
+    void setTrick(int iRider, int var);
+    void setEdging(int iRider, int var);
+    int getSpin(int iRider) const;
+    void setSpin(int iRider, int var);
+    int getToughness(int iRider) const;
+    void setToughness(int iRider, int var);
+    int getStability(int iRider) const;
+    void setStability(int iRider, int var);
+    float getTrickAttrib(int iRider, int overrideAttribLevel) const;
     // The Attrib getters return a level (the rider's own when level is 0) as a fraction of the character's best.
-    float getBrakingAttrib(int rider, int level) const;
-    float getEdgingAttrib(int rider, int level) const;
-    float getCollisionAttrib(int rider, int level) const; // from the toughness level
-    float getSpinAttrib(int rider, int level) const;
+    float getBrakingAttrib(int iRider, int overrideAttribLevel) const;
+    float getEdgingAttrib(int iRider, int overrideAttribLevel) const;
+    float getCollisionAttrib(int iRider, int overrideAttribLevel) const; // from the toughness level
+    float getSpinAttrib(int iRider, int overrideAttribLevel) const;
     cBEStatInterface() : cBEInterface(kNoInit) {} // PSP name
     virtual void submit();
     virtual void discard();
 
     static cBEStatInterface* getThis();
 
-    int getSpeed(int rider) const;
-    int getAccel(int rider) const;
-    int getTrick(int rider) const;
-    int getEdging(int rider) const;
+    int getSpeed(int iRider) const;
+    int getAccel(int iRider) const;
+    int getTrick(int iRider) const;
+    int getEdging(int iRider) const;
 
     static cBEStatInterface* instance;
     static tBEStatDB currentStat[3][10]; // [profile][character] on the PS2 (currentStat[4] in the PSP build)

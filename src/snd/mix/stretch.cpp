@@ -7,25 +7,25 @@ INCLUDE_ASM("snd/mix/stretch", crossfade__FPfN20ii);
 // Cross-fades a window of samples with itself shifted by shift frames, the splice of the time-stretcher (crossfade in
 // DevvyDont's decomp; name kept func_): for a positive shift the weight runs from 1 down to 0 over the window, blending
 // a[i] with a[i - shift] and, for the last shift frames, the next window b with a; a negative shift ramps the other way.
-void crossfade(float* a, float* b, float* out, int n, int shift)
+void crossfade(float* src1, float* src2, float* dest, int windowsize, int delta)
 {
     float weight, step;
     int i;
 
-    if (shift > 0) {
-        step = -1.0f / n;
+    if (delta > 0) {
+        step = -1.0f / windowsize;
         weight = 1.0f;
     } else {
-        shift = -shift;
-        step = 1.0f / n;
+        delta = -delta;
+        step = 1.0f / windowsize;
         weight = 0.0f;
     }
-    for (i = shift; i < n; i++) {
-        out[i - shift] = weight * a[i] + (1.0f - weight) * a[i - shift];
+    for (i = delta; i < windowsize; i++) {
+        dest[i - delta] = weight * src1[i] + (1.0f - weight) * src1[i - delta];
         weight += step;
     }
-    for (i = 0; i < shift; i++) {
-        out[n - shift + i] = weight * b[i] + (1.0f - weight) * a[n - shift + i];
+    for (i = 0; i < delta; i++) {
+        dest[windowsize - delta + i] = weight * src2[i] + (1.0f - weight) * src1[windowsize - delta + i];
         weight += step;
     }
 }
@@ -36,41 +36,41 @@ INCLUDE_ASM("snd/mix/stretch", determineaction__FifPPUcPf);
 // Picks between two candidate steps for a position n and a ratio t (name unknown). *data points at a byte stream
 // whose first byte is a step size; *err is the running error. Returns the step chosen (0, +step or -step) and
 // advances the stream.
-int determineaction(int n, float t, unsigned char** data, float* err)
+int determineaction(int windowsize, float stretchratio, unsigned char** ppsideband, float* sampleerror)
 {
-    int step = **data + n / 2;
+    int step = **ppsideband + windowsize / 2;
     float x;
     float y;
     float ax;
-    if (t < 1.0f) {
-        x = ((float)n + *err) - t * (float)n;
-        y = ((float)(2 * n - step) + *err) - (t + t) * (float)n;
+    if (stretchratio < 1.0f) {
+        x = ((float)windowsize + *sampleerror) - stretchratio * (float)windowsize;
+        y = ((float)(2 * windowsize - step) + *sampleerror) - (stretchratio + stretchratio) * (float)windowsize;
         ax = x;
         if (x < 0.0f) {
             ax = -x;
         }
         if (ax < (y < 0.0f ? -y : y)) {
-            *data = *data + 1;
-            *err = x;
+            *ppsideband = *ppsideband + 1;
+            *sampleerror = x;
             return 0;
         }
-        *data = *data + 2;
-        *err = y;
+        *ppsideband = *ppsideband + 2;
+        *sampleerror = y;
         return -step;
     }
-    x = ((float)n + *err) - t * (float)n;
-    y = ((float)(n + step) + *err) - t * (float)n;
+    x = ((float)windowsize + *sampleerror) - stretchratio * (float)windowsize;
+    y = ((float)(windowsize + step) + *sampleerror) - stretchratio * (float)windowsize;
     ax = x;
     if (x < 0.0f) {
         ax = -x;
     }
     if (ax < (y < 0.0f ? -y : y)) {
-        *data = *data + 1;
-        *err = x;
+        *ppsideband = *ppsideband + 1;
+        *sampleerror = x;
         return 0;
     }
-    *data = *data + 1;
-    *err = y;
+    *ppsideband = *ppsideband + 1;
+    *sampleerror = y;
     return step;
 }
 #endif
@@ -142,9 +142,9 @@ int transferframes(TIMESTRETCHSTATE* ts, int* poutputframes, float** ppoutputdat
 INCLUDE_ASM("snd/mix/stretch", stretchframesneeded__FPvi);
 #ifdef SKIP_ASM
 // Works out, without producing anything, how many samples the next `wanted` output samples would take.
-int stretchframesneeded(void* pstate, int wanted)
+int stretchframesneeded(void* ptsstate, int outputframes)
 {
-    TIMESTRETCHSTATE* ts = (TIMESTRETCHSTATE*)pstate;
+    TIMESTRETCHSTATE* ts = (TIMESTRETCHSTATE*)ptsstate;
     unsigned char* data;
     float err;
     int total;
@@ -152,14 +152,14 @@ int stretchframesneeded(void* pstate, int wanted)
     int available;
     int block;
     int used;
-    if (ts->outputsamples < wanted) {
-        wanted -= ts->outputsamples;
+    if (ts->outputsamples < outputframes) {
+        outputframes -= ts->outputsamples;
         data = ts->psideband;
         err = ts->sampleerror;
         total = 0;
         step = 0;
         available = ts->framesleft;
-        while (wanted > 0) {
+        while (outputframes > 0) {
             int limit = ts->windowsize;
             if (available < limit) break;
             step = 0;
@@ -167,11 +167,11 @@ int stretchframesneeded(void* pstate, int wanted)
             if (step >= 0) { block = ts->windowsize; used = block + step; } else { block = ts->windowsize * 2; used = block + step; }
             total += block;
             available -= block;
-            if (used >= wanted) wanted = 0; else wanted -= used;
+            if (used >= outputframes) outputframes = 0; else outputframes -= used;
         }
         if (step > 0) total += ts->windowsize;
-        if (wanted > 0) {
-            if (available < wanted) total += available; else total += wanted;
+        if (outputframes > 0) {
+            if (available < outputframes) total += available; else total += outputframes;
         }
         if (ts->inputsamples < total) return total - ts->inputsamples;
     }
@@ -185,15 +185,15 @@ INCLUDE_ASM("snd/mix/stretch", stretch__FPviPfT2);
 // kept func_): hands out the frames that are ready, then while a window of input remains decides an action (when two
 // windows are there), applies it and hands out again. A positive last shift keeps one window back; whatever is still
 // wanted is copied straight from the input.
-int stretch(void* pstate, int cnt, float* buf, float* dst)
+int stretch(void* ptsstate, int outputframes, float* psampledata, float* poutputdata)
 {
-    TIMESTRETCHSTATE* ts = (TIMESTRETCHSTATE*)pstate;
-    int total = transferframes(ts, &cnt, &dst);
+    TIMESTRETCHSTATE* ts = (TIMESTRETCHSTATE*)ptsstate;
+    int total = transferframes(ts, &outputframes, &poutputdata);
     int shift;
-    if (cnt == 0)
+    if (outputframes == 0)
         return total;
     shift = 0;
-    while (cnt > 0) {
+    while (outputframes > 0) {
         int hi = ts->framesleft;
         int lo = ts->windowsize;
         if (hi < lo)
@@ -201,20 +201,20 @@ int stretch(void* pstate, int cnt, float* buf, float* dst)
         shift = 0;
         if (ts->framesleft >= ts->windowsize * 2)
             shift = determineaction(ts->windowsize, ts->stretchratio, &ts->psideband, &ts->sampleerror);
-        applyaction(ts, &buf, shift);
-        total += transferframes(ts, &cnt, &dst);
+        applyaction(ts, &psampledata, shift);
+        total += transferframes(ts, &outputframes, &poutputdata);
     }
     if (shift > 0) {
-        SNDI_memcpy(&ts->input[0], buf, ts->windowsize * 4);
+        SNDI_memcpy(&ts->input[0], psampledata, ts->windowsize * 4);
         ts->inputsamples = ts->windowsize;
-        buf += ts->windowsize;
+        psampledata += ts->windowsize;
     }
-    if (cnt > 0) {
+    if (outputframes > 0) {
         int n = ts->framesleft;
-        if (n >= cnt)
-            n = cnt;
+        if (n >= outputframes)
+            n = outputframes;
         total += n;
-        SNDI_memcpy(dst, buf, n * 4);
+        SNDI_memcpy(poutputdata, psampledata, n * 4);
         ts->framesleft -= n;
     }
     return total;
@@ -224,9 +224,9 @@ int stretch(void* pstate, int cnt, float* buf, float* dst)
 INCLUDE_ASM("snd/mix/stretch", SFILTER_timestretchsetratio__FP16TIMESTRETCHSTATEi);
 #ifdef SKIP_ASM
 // Sets the ratio from a 20.12 fixed point value (4096 = 1.0), clamped to 0.5 .. 2.0.
-void SFILTER_timestretchsetratio(TIMESTRETCHSTATE* ptss, int fixed)
+void SFILTER_timestretchsetratio(TIMESTRETCHSTATE* ptss, int timemult)
 {
-    ptss->stretchratio = (float)fixed * 0.000244140625f;
+    ptss->stretchratio = (float)timemult * 0.000244140625f;
     if (ptss->stretchratio < 0.5) {
         ptss->stretchratio = 0.5f;
     } else if (ptss->stretchratio > 2.0) {

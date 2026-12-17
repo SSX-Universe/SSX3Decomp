@@ -36,8 +36,8 @@ public:
     // What cRiderHandler::resetRiderFX and renderRiderFX call.
     void reset(); // PSP name
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
-    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
+    void writeToReplayFrame(cReplayFramePtr* data) {}
+    void readFromReplayFrame(cReplayFramePtr* data) { reset(); }
     void render(); // PSP name; placed by the PSP method order (ctor, dtor, reset, update, render)
     /* 0x10 */ t4Vector Unknown10[4];           // sprite positions
     /* 0x50 */ tPunchColor Unknown50[4]; // sprite colours

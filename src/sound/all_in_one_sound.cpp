@@ -54,7 +54,7 @@ INCLUDE_ASM("sound/all_in_one_sound", func_002B8818);
 
 INCLUDE_ASM("sound/all_in_one_sound", bxLogPrint);
 #ifdef SKIP_ASM
-void bxLogPrint(const char* format, ...)
+void bxLogPrint(const char* fmt, ...)
 {
 }
 #endif

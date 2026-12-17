@@ -54,10 +54,10 @@ void cActiveTriggerList::clearFlags()
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", find__18cActiveTriggerListP14tCameraTrigger);
 #ifdef SKIP_ASM
-cActiveTriggerNode* cActiveTriggerList::find(tCameraTrigger* trigger)
+cActiveTriggerNode* cActiveTriggerList::find(tCameraTrigger* trig)
 {
     for (cActiveTriggerNode* node = Head; node != 0; node = node->getNext()) {
-        if (node->getTrigger() == trigger) {
+        if (node->getTrigger() == trig) {
             return node;
         }
     }
@@ -82,10 +82,10 @@ tCameraTrigger* cActiveTriggerList::find(unsigned int triggerID)
 INCLUDE_ASM("camera/trigger/cameratriggerman", add__18cActiveTriggerListP14tCameraTrigger);
 #ifdef SKIP_ASM
 // Pushes a node for the trigger, flagged as new and active, onto the front of the list.
-void cActiveTriggerList::add(tCameraTrigger* trigger)
+void cActiveTriggerList::add(tCameraTrigger* trig)
 {
     cActiveTriggerNode* node = new ("Active Camera Trigger", 0x20000000, 0) cActiveTriggerNode;
-    node->setTrigger(trigger);
+    node->setTrigger(trig);
     node->flagActive(true);
     node->flagNew(true);
     node->setNext(Head);
@@ -180,7 +180,7 @@ void cCameraTriggerMan::mergeCamFiles() {}
 INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggersIfNotStreaming__17cCameraTriggerManPCc);
 #ifdef SKIP_ASM
 // Empty in this build.
-void cCameraTriggerMan::loadTriggersIfNotStreaming(const char* name)
+void cCameraTriggerMan::loadTriggersIfNotStreaming(const char* path)
 {
 }
 #endif
@@ -264,19 +264,19 @@ void cCameraTriggerMan::streamOut()
 INCLUDE_ASM("camera/trigger/cameratriggerman", gCamTriggerMan_resolve__FG11tResourceIDPc);
 #ifdef SKIP_ASM
 // Resolve callback for camera trigger chunks: hands the loaded chunk to the global manager.
-void gCamTriggerMan_resolve(tResourceID resourceId, char* fileBuffer)
+void gCamTriggerMan_resolve(tResourceID rid, char* pFileBuffer)
 {
-    gCamTriggerMan.resolve(resourceId, fileBuffer);
+    gCamTriggerMan.resolve(rid, pFileBuffer);
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", resolve__17cCameraTriggerManG11tResourceIDPc);
 #ifdef SKIP_ASM
-void cCameraTriggerMan::resolve(tResourceID resourceId, char* fileBuffer)
+void cCameraTriggerMan::resolve(tResourceID rid, char* pFileBuffer)
 {
-    if (fileBuffer)
+    if (pFileBuffer)
     {
-        streamIn(fileBuffer);
+        streamIn(pFileBuffer);
     }
 }
 #endif
@@ -284,25 +284,25 @@ void cCameraTriggerMan::resolve(tResourceID resourceId, char* fileBuffer)
 INCLUDE_ASM("camera/trigger/cameratriggerman", gCamTriggerMan_unresolve__FG11tResourceID);
 #ifdef SKIP_ASM
 // Unresolve callback for camera trigger chunks.
-void gCamTriggerMan_unresolve(tResourceID resourceId)
+void gCamTriggerMan_unresolve(tResourceID rid)
 {
-    gCamTriggerMan.unresolve(resourceId);
+    gCamTriggerMan.unresolve(rid);
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", unresolve__17cCameraTriggerManG11tResourceID);
 #ifdef SKIP_ASM
-void cCameraTriggerMan::unresolve(tResourceID resourceId) {}
+void cCameraTriggerMan::unresolve(tResourceID rid) {}
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", setTriggers__17cCameraTriggerMani);
 #ifdef SKIP_ASM
 // Puts the triggers for this game mode into the spatial tree and takes the others out.
-void cCameraTriggerMan::setTriggers(int type)
+void cCameraTriggerMan::setTriggers(int gameMode)
 {
     for (int i = 0; i < TriggerList.NumTriggers; i++) {
         tCameraTrigger* trigger = TriggerList.Triggers[i];
-        if (trigger->GameMode & type) {
+        if (trigger->GameMode & gameMode) {
             if (trigger->SpaceNode.Trigger == 0) {
                 trigger->SpaceNode.Trigger = trigger;
                 SSXApp->getGame()->getNash()->addnode(nash::kNodeType2,
@@ -360,20 +360,20 @@ cCameraTriggerStack::cCameraTriggerStack()
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", recordEnter__19cCameraTriggerStackUi);
 #ifdef SKIP_ASM
-void cCameraTriggerStack::recordEnter(unsigned int id)
+void cCameraTriggerStack::recordEnter(unsigned int triggerID)
 {
-    TriggerIDStack[NumTriggers] = id;
-    LastEnterPlayed = id;
+    TriggerIDStack[NumTriggers] = triggerID;
+    LastEnterPlayed = triggerID;
     NumTriggers++;
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", recordExitGetNext__19cCameraTriggerStackUiPbPUi);
 #ifdef SKIP_ASM
-bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, unsigned int* next)
+bool cCameraTriggerStack::recordExitGetNext(unsigned int triggerID, bool* playEnter_outArg, unsigned int* enterToPlay_outArg)
 {
     for (unsigned int i = 0; i < NumTriggers; i++) {
-        if (TriggerIDStack[i] == id) {
+        if (TriggerIDStack[i] == triggerID) {
             for (unsigned int j = i + 1; j < NumTriggers; j++) {
                 TriggerIDStack[j - 1] = TriggerIDStack[j];
             }
@@ -384,14 +384,14 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
     if (NumTriggers != 0) {
         unsigned int top = TriggerIDStack[NumTriggers - 1];
         if (top == LastEnterPlayed) {
-            *haveNext = false;
+            *playEnter_outArg = false;
         } else {
-            *haveNext = true;
-            *next = top;
+            *playEnter_outArg = true;
+            *enterToPlay_outArg = top;
         }
         return false;
     }
-    *haveNext = false;
+    *playEnter_outArg = false;
     return true;
 }
 #endif

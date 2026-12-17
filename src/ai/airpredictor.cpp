@@ -137,7 +137,7 @@ INCLUDE_ASM("ai/airpredictor", updateFlightPath__13cAirPredictorfR8t4VectorT2);
 #ifdef SKIP_ASM
 // Keeps the landing prediction ahead of the flight and gives the position and velocity timeStep later. A flight
 // predicted past 60 seconds gets a fixed landing at the origin.
-void cAirPredictor::updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity)
+void cAirPredictor::updateFlightPath(float dt, t4Vector& airPos, t4Vector& airVel)
 {
     if (TotalAirTime > 60.0f) {
         if (SimState == 2) {
@@ -147,51 +147,51 @@ void cAirPredictor::updateFlightPath(float timeStep, t4Vector& position, t4Vecto
             GuessLandNormal = t4Vector::ZAxis;
             GuessLandSurface = eST_Impassable;
         } else {
-            initLaunch(position, velocity);
+            initLaunch(airPos, airVel);
             SimState = 2;
         }
     } else {
         if (SimState == 1 && TotalAirTime - CurAirTime < -0.2f) {
-            initLaunch(position, velocity);
+            initLaunch(airPos, airVel);
         }
         if (SimState == 0) {
             simStep();
-            while (SimState == 0 && TotalAirTime < CurAirTime + timeStep) {
+            while (SimState == 0 && TotalAirTime < CurAirTime + dt) {
                 simStep();
             }
         } else if (SimState == 2) {
             simStep();
-            while (SimState == 2 && TotalAirTime < CurAirTime + timeStep) {
+            while (SimState == 2 && TotalAirTime < CurAirTime + dt) {
                 simStep();
             }
         }
     }
 
-    float time = CurAirTime - PrevTickTime + timeStep;
-    while (time >= 1.0f / 60.0f) {
-        time -= 1.0f / 60.0f;
+    float sinceLastTick = CurAirTime - PrevTickTime + dt;
+    while (sinceLastTick >= 1.0f / 60.0f) {
+        sinceLastTick -= 1.0f / 60.0f;
         simOneTick(PrevTickPos, PrevTickVel, PrevTickPos, PrevTickVel);
         PrevTickTime += 1.0f / 60.0f;
     }
-    if (time > 0.01f) {
+    if (sinceLastTick > 0.01f) {
         t4Vector nextPos;
         t4Vector nextVel;
         simOneTick(PrevTickPos, PrevTickVel, nextPos, nextVel);
-        float fraction = time * (1.0f / (1.0f / 60.0f));
-        position = nextPos * fraction + PrevTickPos * (1.0f - fraction);
-        velocity = nextVel * fraction + PrevTickVel * (1.0f - fraction);
-        position.w = 1.0f;
+        float fraction = sinceLastTick * (1.0f / (1.0f / 60.0f));
+        airPos = nextPos * fraction + PrevTickPos * (1.0f - fraction);
+        airVel = nextVel * fraction + PrevTickVel * (1.0f - fraction);
+        airPos.w = 1.0f;
     } else {
-        position = PrevTickPos;
-        velocity = PrevTickVel;
+        airPos = PrevTickPos;
+        airVel = PrevTickVel;
     }
-    CurAirTime += timeStep;
+    CurAirTime += dt;
 }
 #endif
 
 INCLUDE_ASM("ai/airpredictor", land__13cAirPredictorRC8t4VectorT1);
 #ifdef SKIP_ASM
-void cAirPredictor::land(const t4Vector& position, const t4Vector& velocity)
+void cAirPredictor::land(const t4Vector& landPos, const t4Vector& landVel)
 {
     TotalAirTime = 0.0f;
 }
@@ -200,16 +200,16 @@ void cAirPredictor::land(const t4Vector& position, const t4Vector& velocity)
 INCLUDE_ASM("ai/airpredictor", simOneTick__13cAirPredictorRC8t4VectorT1R8t4VectorT3);
 #ifdef SKIP_ASM
 // Drag on the horizontal velocity, a weaker gravity while rising, and a cap at TerminalVel.
-float cAirPredictor::simOneTick(const t4Vector& position, const t4Vector& velocity, t4Vector& newPosition,
-                                t4Vector& newVelocity)
+float cAirPredictor::simOneTick(const t4Vector& curPos, const t4Vector& curVel, t4Vector& nextPos,
+                                t4Vector& nextVel)
 {
-    newPosition = position + velocity * (1.0f / 60.0f);
-    newVelocity = velocity + t4Vector(velocity.x * (-0.2f * (1.0f / 60.0f)),
-                                      velocity.y * (-0.2f * (1.0f / 60.0f)),
-                                      velocity.z > 0.0f ? -850.0f * (1.0f / 60.0f) : -1900.0f * (1.0f / 60.0f), 0.0f);
-    float speed = ~newVelocity;
+    nextPos = curPos + curVel * (1.0f / 60.0f);
+    nextVel = curVel + t4Vector(curVel.x * (-0.2f * (1.0f / 60.0f)),
+                                      curVel.y * (-0.2f * (1.0f / 60.0f)),
+                                      curVel.z > 0.0f ? -850.0f * (1.0f / 60.0f) : -1900.0f * (1.0f / 60.0f), 0.0f);
+    float speed = ~nextVel;
     if (speed > TerminalVel) {
-        newVelocity *= TerminalVel / speed;
+        nextVel *= TerminalVel / speed;
         speed = TerminalVel;
     }
     return speed;
@@ -224,16 +224,16 @@ void cAirPredictor::debugRender() {}
 
 INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAirPredictor::writeToReplayFrame(cReplayFramePtr* frame)
+void cAirPredictor::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
+    data->write(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
 }
 #endif
 
 INCLUDE_ASM("ai/airpredictor", readFromReplayFrame__13cAirPredictorP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAirPredictor::readFromReplayFrame(cReplayFramePtr* frame)
+void cAirPredictor::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
+    data->read(reinterpret_cast<char*>(this), sizeof(cAirPredictor));
 }
 #endif

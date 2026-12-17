@@ -13,7 +13,7 @@ public:
     // Fills buttons with up to maxbuttons values and returns how many.
     virtual int sampleButtons(float* buttons, int maxbuttons) = 0;
     virtual int numActuators();
-    virtual void setActuator(int actuator, float strength);
+    virtual void setActuator(int act, float frequency);
     void clearAllVibrations();
     // Creates up to maxDevices platform pad devices in devices and returns how many (PSP name; defined in padcache).
     static int construct(cPadDevice** devices, int maxDevices);

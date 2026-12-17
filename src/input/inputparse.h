@@ -201,7 +201,7 @@ public:
 
     cInputMapParser(const char* file, int length);
 
-    void error(const char* format, ...);
+    void error(const char* err, ...);
     void skipPastSemicolon();
     tParseNode* newParseNode();
     void freeParseNode(tParseNode* node);
@@ -209,12 +209,12 @@ public:
     int configToRegister(int config);
     int buttonToRegister(int button, int modifier);
     void readToken();
-    int compileStatement(const char* name, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
-    int compileParseNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eButtonModifiers modifier);
-    int compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
-                         eButtonModifiers modifier);
-    int compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
-                          eButtonModifiers modifier);
+    int compileStatement(const char* id, tInputOpCode* codes, int clen, eButtonModifiers defaultModifier);
+    int compileParseNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen, eButtonModifiers defaultModifier);
+    int compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen, eInputOpCodes opcode,
+                         eButtonModifiers defaultModifier);
+    int compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen, eInputOpCodes opcode,
+                          eButtonModifiers defaultModifier);
 
     // Temporary registers (0-63) are recycled through FreeRegisters.
     void freeOutputRegister(int reg)
@@ -243,12 +243,12 @@ public:
     int lookupButtonName(const char* name);
 
     // The character offset places ahead of the read position, or -1 past the end of the file.
-    int getChar(int offset)
+    int getChar(int off)
     {
-        if (FilePointer + offset >= File + FileLength) {
+        if (FilePointer + off >= File + FileLength) {
             return -1;
         }
-        return (unsigned char)FilePointer[offset];
+        return (unsigned char)FilePointer[off];
     }
     void readChar()
     {
@@ -300,18 +300,18 @@ public:
         /* 0xC */ int LineNumber;
     };
 
-    char* loadFileSize(const char* fileName, int* size);
-    void readFile(const char* path, const char* name);
-    void readChar(tInputSource& source);
-    bool copyLine(tInputSource& source, const char* path, const char* name);
-    void readCmdLine(tInputSource& source, const char* path, const char* name);
-    void skipCppComment(tInputSource& source, const char* path, const char* name);
-    void skipCComment(tInputSource& source, const char* path, const char* name);
-    void skipToEOL(tInputSource& source);
-    void error(tInputSource& source, const char* path, const char* name, const char* message);
-    void writeString(const char* string);
+    char* loadFileSize(const char* fn, int* size);
+    void readFile(const char* path, const char* fn);
+    void readChar(tInputSource& isrc);
+    bool copyLine(tInputSource& isrc, const char* path, const char* fn);
+    void readCmdLine(tInputSource& isrc, const char* path, const char* fn);
+    void skipCppComment(tInputSource& isrc, const char* path, const char* fn);
+    void skipCComment(tInputSource& isrc, const char* path, const char* fn);
+    void skipToEOL(tInputSource& isrc);
+    void error(tInputSource& isrc, const char* path, const char* fn, const char* err);
+    void writeString(const char* d);
     void writeChar(char c);
-    void writeTagLine(int line, const char* file);
+    void writeTagLine(int line, const char* name);
 
     /* 0x0 */ int OutputTop;
     /* 0x4 */ int OutputLen;
@@ -326,9 +326,9 @@ class cInputPad;
 class cInputExec {
 public:
     cInputExec();
-    float execute(cInputPad* pad, tInputOpCode* code);
+    float execute(cInputPad* pad, tInputOpCode* program);
     float getButton(int button, eButtonModifiers modifier);
-    float getConfig(int config);
+    float getConfig(int reg);
     float getRegister(int reg);
     float& getTempReg(int reg);
 

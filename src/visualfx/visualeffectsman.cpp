@@ -76,54 +76,54 @@ cVisualEffectsMan::cVisualEffectsMan()
 
 INCLUDE_ASM("visualfx/visualeffectsman", commonUpdate__17cVisualEffectsMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
-void cVisualEffectsMan::commonUpdate(eRenderStateQueryId id)
+void cVisualEffectsMan::commonUpdate(eRenderStateQueryId cameraId)
 {
-    cGraphicsMan* gm = GrMan;
+    cGraphicsMan* grman = GrMan;
 
     if (!cDepthFog::m_OverrideWP) {
-        cDepthFog::m_Density = cRenderStateMan::FogDensity(id);
+        cDepthFog::m_Density = cRenderStateMan::FogDensity(cameraId);
         cDepthFog::m_Exponent = 1;
-        cDepthFog::m_NearPlane = cRenderStateMan::FogNear(id);
-        cDepthFog::m_FarPlane = cRenderStateMan::FogFar(id);
-        cDepthFog::m_Colour = cRenderStateMan::fogColour(id);
+        cDepthFog::m_NearPlane = cRenderStateMan::FogNear(cameraId);
+        cDepthFog::m_FarPlane = cRenderStateMan::FogFar(cameraId);
+        cDepthFog::m_Colour = cRenderStateMan::fogColour(cameraId);
     }
 
     if (!cScreenTint::m_OverrideWP) {
-        cScreenTint::m_ColourR = cRenderStateMan::ScreenTintScaleR(id);
-        cScreenTint::m_ColourG = cRenderStateMan::ScreenTintScaleG(id);
-        cScreenTint::m_ColourB = cRenderStateMan::ScreenTintScaleB(id);
-        cScreenTint::m_FillR = cRenderStateMan::ScreenTintOffsetR(id);
-        cScreenTint::m_FillG = cRenderStateMan::ScreenTintOffsetG(id);
-        cScreenTint::m_FillB = cRenderStateMan::ScreenTintOffsetB(id);
-        cScreenTint::LightningChance() = cRenderStateMan::LightningChance(id);
+        cScreenTint::m_ColourR = cRenderStateMan::ScreenTintScaleR(cameraId);
+        cScreenTint::m_ColourG = cRenderStateMan::ScreenTintScaleG(cameraId);
+        cScreenTint::m_ColourB = cRenderStateMan::ScreenTintScaleB(cameraId);
+        cScreenTint::m_FillR = cRenderStateMan::ScreenTintOffsetR(cameraId);
+        cScreenTint::m_FillG = cRenderStateMan::ScreenTintOffsetG(cameraId);
+        cScreenTint::m_FillB = cRenderStateMan::ScreenTintOffsetB(cameraId);
+        cScreenTint::LightningChance() = cRenderStateMan::LightningChance(cameraId);
         cScreenTint::LightningEnable() = SSXApp->getGame()->getReplay()->isRecordingOrGamePlayback();
     }
 
     if (!cLightGlow::m_OverrideWP) {
-        cLightGlow::m_PS2MinIntensity = cRenderStateMan::LightGlowCutoff(id);
-        cLightGlow::m_PS2ModIntensity = cRenderStateMan::LightGlowCutoffScale(id);
-        cLightGlow::m_PS2CopyIntensity = cRenderStateMan::LightGlowCopyIntensity(id);
-        cLightGlow::m_PS2FrameSrcScale = cRenderStateMan::LightGlowSourceIntensity(id);
-        cLightGlow::m_PS2FrameDstScale = cRenderStateMan::LightGlowFrameIntensity(id);
-        cLightGlow::m_PS2IntensityTex2 = cRenderStateMan::LightGlowBlend2(id);
-        cLightGlow::m_PS2IntensityTex3 = cRenderStateMan::LightGlowBlend3(id);
+        cLightGlow::m_PS2MinIntensity = cRenderStateMan::LightGlowCutoff(cameraId);
+        cLightGlow::m_PS2ModIntensity = cRenderStateMan::LightGlowCutoffScale(cameraId);
+        cLightGlow::m_PS2CopyIntensity = cRenderStateMan::LightGlowCopyIntensity(cameraId);
+        cLightGlow::m_PS2FrameSrcScale = cRenderStateMan::LightGlowSourceIntensity(cameraId);
+        cLightGlow::m_PS2FrameDstScale = cRenderStateMan::LightGlowFrameIntensity(cameraId);
+        cLightGlow::m_PS2IntensityTex2 = cRenderStateMan::LightGlowBlend2(cameraId);
+        cLightGlow::m_PS2IntensityTex3 = cRenderStateMan::LightGlowBlend3(cameraId);
     }
 
-    gm->m_isInNIS[id] = cRenderStateMan::m_inNIS;
-    gm->m_SnowSparkleDensity[id] = cRenderStateMan::SnowSparkleDensity(id);
-    gm->m_DrawDistance[id] = cRenderStateMan::DrawDistance(id);
-    gm->m_FogDensity[id] = cRenderStateMan::FogDensity(id);
-    gm->m_FogColourR[id] = cRenderStateMan::FogColourR(id);
-    gm->m_FogColourG[id] = cRenderStateMan::FogColourG(id);
-    gm->m_FogColourB[id] = cRenderStateMan::FogColourB(id);
-    gm->m_FogNear[id] = cRenderStateMan::FogNear(id);
-    gm->m_FogFar[id] = cRenderStateMan::FogFar(id);
-    gm->m_ScreenTintScaleR[id] = cRenderStateMan::ScreenTintScaleR(id);
-    gm->m_ScreenTintScaleG[id] = cRenderStateMan::ScreenTintScaleG(id);
-    gm->m_ScreenTintScaleB[id] = cRenderStateMan::ScreenTintScaleB(id);
-    gm->m_ScreenTintOffsetR[id] = cRenderStateMan::ScreenTintOffsetR(id);
-    gm->m_ScreenTintOffsetG[id] = cRenderStateMan::ScreenTintOffsetG(id);
-    gm->m_ScreenTintOffsetB[id] = cRenderStateMan::ScreenTintOffsetB(id);
+    grman->m_isInNIS[cameraId] = cRenderStateMan::m_inNIS;
+    grman->m_SnowSparkleDensity[cameraId] = cRenderStateMan::SnowSparkleDensity(cameraId);
+    grman->m_DrawDistance[cameraId] = cRenderStateMan::DrawDistance(cameraId);
+    grman->m_FogDensity[cameraId] = cRenderStateMan::FogDensity(cameraId);
+    grman->m_FogColourR[cameraId] = cRenderStateMan::FogColourR(cameraId);
+    grman->m_FogColourG[cameraId] = cRenderStateMan::FogColourG(cameraId);
+    grman->m_FogColourB[cameraId] = cRenderStateMan::FogColourB(cameraId);
+    grman->m_FogNear[cameraId] = cRenderStateMan::FogNear(cameraId);
+    grman->m_FogFar[cameraId] = cRenderStateMan::FogFar(cameraId);
+    grman->m_ScreenTintScaleR[cameraId] = cRenderStateMan::ScreenTintScaleR(cameraId);
+    grman->m_ScreenTintScaleG[cameraId] = cRenderStateMan::ScreenTintScaleG(cameraId);
+    grman->m_ScreenTintScaleB[cameraId] = cRenderStateMan::ScreenTintScaleB(cameraId);
+    grman->m_ScreenTintOffsetR[cameraId] = cRenderStateMan::ScreenTintOffsetR(cameraId);
+    grman->m_ScreenTintOffsetG[cameraId] = cRenderStateMan::ScreenTintOffsetG(cameraId);
+    grman->m_ScreenTintOffsetB[cameraId] = cRenderStateMan::ScreenTintOffsetB(cameraId);
 }
 #endif
 

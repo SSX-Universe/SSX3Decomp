@@ -166,7 +166,7 @@ INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
 #ifdef SKIP_ASM
 // Sets up the application: the core managers, the input pads, the load icon and indicator, then queues the
 // pre-start screen and creates the async front-end loader.
-void cSSXApp::init(int argc, char** argv)
+void cSSXApp::init(int ac, char** av)
 {
     SSXApp = this;
     ConsoleConfig = cConsoleConfig::construct();
@@ -185,7 +185,7 @@ void cSSXApp::init(int argc, char** argv)
     Game = 0;
     DebugFE = 0;
     m_pAptFE = 0;
-    parseCommandLine(argc, argv);
+    parseCommandLine(ac, av);
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
         SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
@@ -201,11 +201,11 @@ void cSSXApp::init(int argc, char** argv)
 INCLUDE_ASM("main/ssxapp", loadInputMap__7cSSXAppPCc);
 #ifdef SKIP_ASM
 // Loads an input map file and compiles every game action from it by name.
-cInputMap* cSSXApp::loadInputMap(const char* name)
+cInputMap* cSSXApp::loadInputMap(const char* fn)
 {
     cInputPreProcessor loader;
     int size;
-    char* data = loader.loadFileSize(name, &size);
+    char* data = loader.loadFileSize(fn, &size);
     cInputMap* map = new ("InputMap", 0, 0) cInputMap;
     map->init(kIS_Num);
     map->loadMapFile(data, size);
@@ -423,16 +423,16 @@ cInputMap* cSSXApp::loadInputMap(const char* name)
 INCLUDE_ASM("main/ssxapp", parseCommandLine__7cSSXAppiPPc);
 #ifdef SKIP_ASM
 // Reads -track <path>, -username <name>, -password <word>, -realfe, -nohud and -autolobby.
-void cSSXApp::parseCommandLine(int argc, char** argv)
+void cSSXApp::parseCommandLine(int ac, char** av)
 {
-    for (int i = 1; i < argc; i++) {
-        if (argv[i][0] == '-') {
-            char* option = argv[i] + 1;
+    for (int i = 1; i < ac; i++) {
+        if (av[i][0] == '-') {
+            char* option = av[i] + 1;
             if (strcasecmp(option, "track") == 0) {
-                if (++i >= argc) {
+                if (++i >= ac) {
                     break;
                 }
-                cBXString track(argv[i]);
+                cBXString track(av[i]);
                 int slash = track.reverseFind('/');
                 int backslash = track.reverseFind('\\');
                 int colon = track.reverseFind(':');
@@ -446,15 +446,15 @@ void cSSXApp::parseCommandLine(int argc, char** argv)
                 }
                 CommandLineTrack = track;
             } else if (strcasecmp(option, "username") == 0) {
-                if (++i >= argc) {
+                if (++i >= ac) {
                     break;
                 }
-                UserName = argv[i];
+                UserName = av[i];
             } else if (strcasecmp(option, "password") == 0) {
-                if (++i >= argc) {
+                if (++i >= ac) {
                     break;
                 }
-                Password = argv[i];
+                Password = av[i];
             } else if (strcasecmp(option, "realfe") == 0) {
                 UseRealFE = true;
             } else if (strcasecmp(option, "nohud") == 0) {
@@ -689,8 +689,8 @@ void cSSXApp::initLocale()
     if (!FELocale) {
         FELocale = new ("FELocale", 0, 0) cFELocale;
     }
-    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
-    FELocale->setLanguage(options->getOptions().iLanguage);
+    cBEOptionInterface* pBEOption = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    FELocale->setLanguage(pBEOption->getOptions().iLanguage);
     FELocale->loadCommon();
 }
 #endif
@@ -711,8 +711,8 @@ INCLUDE_ASM("main/ssxapp", activateBEOptions__7cSSXApp);
 // Applies the saved display options: the TV display format (a value above 2 counts as 0) and the screen offset.
 void cSSXApp::activateBEOptions()
 {
-    cBEOptionInterface* options = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
-    switch (options->getOptions().iUseWidescreen) {
+    cBEOptionInterface* pBEOption = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
+    switch (pBEOption->getOptions().iUseWidescreen) {
     case 0:
         GrMan->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
@@ -726,7 +726,7 @@ void cSSXApp::activateBEOptions()
         GrMan->SetTVDisplayFormat(GM_FULLSCREEN);
         break;
     }
-    GrMan->SetScreenOffset(options->getOptions().iHzDelta, options->getOptions().iVtDelta);
+    GrMan->SetScreenOffset(pBEOption->getOptions().iHzDelta, pBEOption->getOptions().iVtDelta);
 }
 #endif
 

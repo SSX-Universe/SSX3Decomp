@@ -140,11 +140,11 @@ public:
     cInstanceMan(int instanceSectionId, int numInstances);
     ~cInstanceMan();
     void copyInstance(tInstanceRecord* dst, tInstanceRecord* src);
-    void freeInstance(tInstanceRecord* instance);
+    void freeInstance(tInstanceRecord* inst);
     tInstanceRecord* allocInstance();
     tInstanceRecord* allocInstance(tResourceID id);
     // Unnamed (docs/unnamed_symbols.md): readReplayInstance tries it before the world's own instances.
-    tInstanceRecord* getInstanceRecord(tResourceID id);
+    tInstanceRecord* getInstanceRecord(tResourceID instId);
 
     /* 0x0 */ unsigned int InstanceSectionId;
     /* 0x4 */ int NumInstances;
@@ -157,21 +157,21 @@ public:
 // signatures from the PSP build); cMoveNode overrides exactly the PSP overrides among them.
 class cInstanceNode : public cSortObjNode {
 public:
-    cInstanceNode(const int id, tObjNodeType type, tInstanceRecord* instance);
-    cInstanceNode(const int id, cBxReplayFrame* data);
+    cInstanceNode(const int bucket, tObjNodeType type, tInstanceRecord* inst);
+    cInstanceNode(const int bucket, cBxReplayFrame* data);
     virtual ~cInstanceNode();
     tInstanceRecord* getInstance(); // PSP name
     virtual unsigned int getSectionId(); // cObjNode slot 11
     virtual void update();              // cObjNode slot 2
 
-    void setActiveNode(tInstanceRecord* instance);
-    void clearActiveNode(tInstanceRecord* instance);
+    void setActiveNode(tInstanceRecord* inst);
+    void clearActiveNode(tInstanceRecord* inst);
     void runInitScript();
     static bool hasAnimationChannels(const tInstanceRecord* instance);
     bool runExpireScript();
     bool runOnLoseFocusScript();
-    void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
-    void getBoundBoxInfo(tBoundBox& box, float& radius) const;
+    void runCollideScript(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
+    void getBoundBoxInfo(tBoundBox& boundbox, float& radius) const;
     static void buildMeshMat(const tInstanceRecord* inst, int mesh, t4Matrix& mat);
 
     virtual bool updateNode();
@@ -180,30 +180,30 @@ public:
     virtual void throwMe(const t4Vector& velocity);
     virtual void* getNodeState();
     virtual bool hasFocusCount() const;
-    virtual int incFocusCount(tInstanceRecord* instance);
-    virtual int decFocusCount(tInstanceRecord* instance);
+    virtual int incFocusCount(tInstanceRecord* pInst);
+    virtual int decFocusCount(tInstanceRecord* pInst);
     virtual int getFocusCount() const;
     virtual const t4Matrix* getRootTransform();
-    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* inst);
     virtual bool hasAnimMats() const;
     virtual const t4Matrix* getAnimMats();
-    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
+    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* inst);
     virtual const t4Matrix* getAnimMat(int index);
     virtual float getAnimFrame() const;
     virtual int getAnimDir() const;
     virtual int frameUpdateEvent(float frame);
-    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
-    virtual void expire(const bool runScript);
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* animMats);
+    virtual void expire(const bool runscript);
     virtual void loseFocus();
     void makeThisDead();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     virtual void makeActive();
     virtual bool hasIntersect() const;
-    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
-    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
-    virtual void setDebounce(float time);
+    virtual int intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags);
+    virtual void onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
+    virtual void setDebounce(float seconds);
     virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
     virtual bool hasBoundBox();
     virtual const tBoundBox* getBoundBox() const;
     virtual bool isFlexRail() const;
@@ -216,34 +216,34 @@ public:
 class cDeadNode : public cInstanceNode {
 public:
     virtual ~cDeadNode();
-    cDeadNode(tInstanceRecord* instance);
-    void expire(const bool runScript); // July 17 names (empty in retail)
+    cDeadNode(tInstanceRecord* pInst);
+    void expire(const bool runscript); // July 17 names (empty in retail)
     void loseFocus();
-    void signal(int signal, float value);
+    void signal(int signal, float arg);
 };
 
 // Hides an instance (type ATYPE_HIDE). Size 0x1C.
 class cHideNode : public cInstanceNode {
 public:
-    cHideNode(tInstanceRecord* instance);
-    cHideNode(const int id, cBxReplayFrame* data);
+    cHideNode(tInstanceRecord* pInst);
+    cHideNode(const int bucket, cBxReplayFrame* data);
     virtual ~cHideNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void expire(const bool runScript); // empty in retail
+    virtual void expire(const bool runscript); // empty in retail
     virtual void loseFocus();
-    virtual void signal(int signal, float value);
-    virtual void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
+    virtual void signal(int signal, float arg);
+    virtual void onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
 };
 
 // Restores an instance that was hidden (PSP name). Size 0x1C.
 class cRestoreNode : public cInstanceNode {
 public:
-    cRestoreNode(tInstanceRecord* instance);
-    cRestoreNode(const int id, cBxReplayFrame* data);
+    cRestoreNode(tInstanceRecord* pInst);
+    cRestoreNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRestoreNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    void expire(const bool runScript); // PSP vtable slot (empty on the PS2)
-    void signal(int signal, float value); // PSP vtable slot (empty on the PS2)
+    void expire(const bool runscript); // PSP vtable slot (empty on the PS2)
+    void signal(int signal, float arg); // PSP vtable slot (empty on the PS2)
 };
 
 // What to do with an instance when it dies (PSP layout). Size 0xC.
@@ -267,10 +267,10 @@ struct tMakeDeadData {
 // An instance that fades out after dying. Only the members used by decompiled code are declared.
 class cDeadFadeNode : public cInstanceNode {
 public:
-    cDeadFadeNode(const int id, tInstanceRecord* instance, struct tMakeDeadFadeData* data, cInstanceNode* oldNode);
-    cDeadFadeNode(const int id, cBxReplayFrame* data);
+    cDeadFadeNode(const int bucket, tInstanceRecord* pInst, struct tMakeDeadFadeData* ddata, cInstanceNode* pOldNode);
+    cDeadFadeNode(const int bucket, cBxReplayFrame* data);
     virtual ~cDeadFadeNode();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
 
     virtual void loseFocus();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
@@ -294,13 +294,13 @@ inline cDeadNode::~cDeadNode()
 {
 }
 
-inline void cDeadNode::expire(const bool runScript) {}
+inline void cDeadNode::expire(const bool runscript) {}
 
 inline void cDeadNode::loseFocus() {}
 
-inline void cDeadNode::signal(int signal, float value) {}
+inline void cDeadNode::signal(int signal, float arg) {}
 
-inline void cDeadFadeNode::signal(int signal, float value)
+inline void cDeadFadeNode::signal(int signal, float arg)
 {
 }
 
@@ -308,7 +308,7 @@ inline cHideNode::~cHideNode()
 {
 }
 
-inline void cHideNode::expire(const bool runScript)
+inline void cHideNode::expire(const bool runscript)
 {
 }
 
@@ -316,11 +316,11 @@ inline void cHideNode::loseFocus()
 {
 }
 
-inline void cHideNode::signal(int signal, float value)
+inline void cHideNode::signal(int signal, float arg)
 {
 }
 
-inline void cHideNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+inline void cHideNode::onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing)
 {
 }
 
@@ -328,9 +328,9 @@ inline cRestoreNode::~cRestoreNode()
 {
 }
 
-inline void cRestoreNode::expire(const bool runScript) {}
+inline void cRestoreNode::expire(const bool runscript) {}
 
-inline void cRestoreNode::signal(int signal, float value) {}
+inline void cRestoreNode::signal(int signal, float arg) {}
 
 // Inline bodies (their out-of-line copies are in inline/instancenode_3608E8).
 inline void cInstanceNode::update()
@@ -373,12 +373,12 @@ inline bool cInstanceNode::hasFocusCount() const
     return false;
 }
 
-inline int cInstanceNode::incFocusCount(tInstanceRecord* instance)
+inline int cInstanceNode::incFocusCount(tInstanceRecord* pInst)
 {
     return 0;
 }
 
-inline int cInstanceNode::decFocusCount(tInstanceRecord* instance)
+inline int cInstanceNode::decFocusCount(tInstanceRecord* pInst)
 {
     return 0;
 }
@@ -399,7 +399,7 @@ inline const t4Matrix* cInstanceNode::getRootTransform()
 }
 
 // Ignores its argument: always the node's own instance.
-inline const t4Matrix* cInstanceNode::getRootTransform(tInstanceRecord* instance)
+inline const t4Matrix* cInstanceNode::getRootTransform(tInstanceRecord* inst)
 {
     return &Instance->m_fmTransform;
 }
@@ -414,7 +414,7 @@ inline const t4Matrix* cInstanceNode::getAnimMats()
     return 0;
 }
 
-inline const t4Matrix* cInstanceNode::getInstAnimMats(tInstanceRecord* instance)
+inline const t4Matrix* cInstanceNode::getInstAnimMats(tInstanceRecord* inst)
 {
     return 0;
 }
@@ -440,7 +440,7 @@ inline int cInstanceNode::frameUpdateEvent(float frame)
 }
 
 // Empty in the base class (slot name from the PSP vtable).
-inline void cInstanceNode::signal(int signal, float value)
+inline void cInstanceNode::signal(int signal, float arg)
 {
 }
 
@@ -454,18 +454,18 @@ inline bool cInstanceNode::hasIntersect() const
     return false;
 }
 
-inline int cInstanceNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+inline int cInstanceNode::intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags)
 {
     return 0;
 }
 
 // Empty in the base class (slot name from the PSP vtable).
-inline void cInstanceNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+inline void cInstanceNode::onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing)
 {
 }
 
 // Empty in the base class (slot name from the PSP vtable).
-inline void cInstanceNode::setDebounce(float time)
+inline void cInstanceNode::setDebounce(float seconds)
 {
 }
 
@@ -475,7 +475,7 @@ inline void cInstanceNode::updateIntersectInfo(tIntersectInfo& info)
 }
 
 // Empty in the base class (slot name from the PSP vtable).
-inline void cInstanceNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+inline void cInstanceNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
 }
 

@@ -9,22 +9,22 @@
 INCLUDE_ASM("object/boostnode", __10cBoostNodei12tObjNodeTypeP15tInstanceRecordP14tMakeBoostData);
 #ifdef SKIP_ASM
 // Without a direction in the data, type 2 points up its instance's y axis and the others nowhere.
-cBoostNode::cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* instance, tMakeBoostData* data)
-    : cInstanceNode(id, type, instance)
+cBoostNode::cBoostNode(const int bucket, const tObjNodeType type, tInstanceRecord* pInstance, tMakeBoostData* cdata)
+    : cInstanceNode(bucket, type, pInstance)
 {
-    Type = static_cast<short>(data->Type); // retail loads only the low half
-    BoostTime = static_cast<int>(data->BoostTime * cAppMan::TheAppMan->TimerHz);
-    if (data->BoostX == 0.0f && data->BoostY == 0.0f && data->BoostZ == 0.0f) {
+    Type = static_cast<short>(cdata->Type); // retail loads only the low half
+    BoostTime = static_cast<int>(cdata->BoostTime * cAppMan::TheAppMan->TimerHz);
+    if (cdata->BoostX == 0.0f && cdata->BoostY == 0.0f && cdata->BoostZ == 0.0f) {
         if (Type == 2) {
             Boost = t4Vector::YAxis;
         } else {
             Boost = t4Vector::Zero;
         }
     } else {
-        Boost = !t4Vector(data->BoostX, data->BoostY, data->BoostZ, 0.0f);
+        Boost = !t4Vector(cdata->BoostX, cdata->BoostY, cdata->BoostZ, 0.0f);
     }
-    MaxSpeed = data->MaxSpeed * (100.0f / 3.6f);
-    Drag = data->Drag;
+    MaxSpeed = cdata->MaxSpeed * (100.0f / 3.6f);
+    Drag = cdata->Drag;
     Time = Type ? BoostTime : 0;
     if (Type == 2) {
         const t4Matrix& transform = Instance->m_fmTransform;
@@ -36,7 +36,7 @@ cBoostNode::cBoostNode(const int id, const tObjNodeType type, tInstanceRecord* i
 
 INCLUDE_ASM("object/boostnode", __10cBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBoostNode::cBoostNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cBoostNode::cBoostNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
 }
@@ -90,10 +90,10 @@ void cBoostNode::update()
 
 INCLUDE_ASM("object/boostnode", applyDrag__10cBoostNodeP6cBeing);
 #ifdef SKIP_ASM
-void cBoostNode::applyDrag(cBeing* being)
+void cBoostNode::applyDrag(cBeing* pBeing)
 {
-    t4Vector drag = being->getVelocity() * (Drag + 1.0f) * cObjectInterface::getUpdateTime();
-    being->applyBoost(drag);
+    t4Vector f = pBeing->getVelocity() * (Drag + 1.0f) * cObjectInterface::getUpdateTime();
+    pBeing->applyBoost(f);
 }
 #endif
 
@@ -101,9 +101,9 @@ INCLUDE_ASM("object/boostnode", applyBoost__10cBoostNodeP6cBeing);
 #ifdef SKIP_ASM
 // Pushes along Boost, or along the velocity when it has no direction. Type 2 pushes only a being not moving against
 // it; the others push up to MaxSpeed.
-void cBoostNode::applyBoost(cBeing* being)
+void cBoostNode::applyBoost(cBeing* pBeing)
 {
-    t4Vector velocity = being->getVelocity();
+    t4Vector velocity = pBeing->getVelocity();
     t4Vector boost = Boost;
 
     if (boost.x == 0.0f && boost.y == 0.0f && boost.z == 0.0f) {
@@ -114,11 +114,11 @@ void cBoostNode::applyBoost(cBeing* being)
     if (Type == 2) {
         if (along >= 0.0f) {
             t4Vector push = boost * MaxSpeed * Drag * cObjectInterface::getUpdateTime();
-            being->applyBoost(push);
+            pBeing->applyBoost(push);
         }
     } else if (shortfall > 0.0f) {
         t4Vector push = boost * shortfall * Drag * cObjectInterface::getUpdateTime();
-        being->applyBoost(push);
+        pBeing->applyBoost(push);
     }
 }
 #endif
@@ -126,7 +126,7 @@ void cBoostNode::applyBoost(cBeing* being)
 INCLUDE_ASM("object/boostnode", signal__10cBoostNodeif);
 #ifdef SKIP_ASM
 // Signal 1 restarts the boost timer.
-void cBoostNode::signal(int signal, float value)
+void cBoostNode::signal(int signal, float arg)
 {
     if (signal == 1) {
         Time = BoostTime;

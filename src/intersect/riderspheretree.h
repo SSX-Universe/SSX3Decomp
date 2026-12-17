@@ -23,32 +23,32 @@ struct tSphereList {
 class cRiderSphereTree {
 public:
     void Update(); // PSP name
-    void GetMaskBoundBox(t4Vector& min, t4Vector& max) const; // PSP name
+    void GetMaskBoundBox(t4Vector& boxMin, t4Vector& boxMax) const; // PSP name
     void Draw() const; // PSP name; empty in retail
     // The box around every sphere, ignoring the mask (no callers in retail).
     void GetBoundBox(tBoundBox& box) const;
     cRiderSphereTree();
     cRiderSphereTree(const cRiderSphereTree& other);
     ~cRiderSphereTree();
-    const cRiderSphereTree& operator=(const cRiderSphereTree& other);
+    const cRiderSphereTree& operator=(const cRiderSphereTree& copy);
     void Init(float cursorRadius);
-    void Init(const tPose* poses, int numSpheres, const int* bones, const float* radii, int bone, float radius);
+    void Init(const tPose* _bonePoses, int numSphere, const int* sphBone, const float* sphRadius, int _boundBone, float boundRadius);
     // Sets the spheres from a list of centres and radii, not attached to bones (PSP name).
-    void Update(int numSpheres, const t4Vector* centres, const float* radii, const t4Vector& center, float radius);
+    void Update(int numSphere, const t4Vector* sphCenter, const float* sphRadius, const t4Vector& boundCenter, float boundRadius);
     // Moves the bounding sphere and every collision sphere by an offset.
     void ApplyOffset(const t4Vector& offset);
     // Moves the spheres by a matrix and scales them (PSP name; defined in intersect/worldrider.cpp).
-    void ApplyTransform(const t4Matrix& m, float scale);
+    void ApplyTransform(const t4Matrix& mat, float scale);
     void SetSphereMask(unsigned int mask) { sphMask = mask; }
     void ClearSphereMask() { sphMask = 0xFFFFFFFF; }
     // True when the two trees touch; fills the contact vector and position (PSP signature).
-    bool IsRiderCollision(const cRiderSphereTree& other, t4Vector& direction, t4Vector& position);
+    bool IsRiderCollision(const cRiderSphereTree& oppBoarder, t4Vector& overlap, t4Vector& loc);
     // Triangle and box tests against the active spheres; fill the overlap vector and contact position (PSP names).
-    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
-                        t4Vector& ipos);
-    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
-                              t4Vector& overlap, t4Vector& ipos);
-    bool IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& ipos);
+    bool IsTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& uNorm, t4Vector& overlap,
+                        t4Vector& loc);
+    bool Is2SidedTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& normal,
+                              t4Vector& overlap, t4Vector& loc);
+    bool IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& loc);
 
     /* 0x000 */ const tPose* bonePoses;
     /* 0x010 */ t4Vector boundCen;

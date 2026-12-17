@@ -91,7 +91,7 @@ class cMdfArchive {
 public:
     cMdfArchive();
     ~cMdfArchive();
-    void attachArchive(void* archive);
+    void attachArchive(void* ArchivePointer);
     // Not in the PSP map (names from the PSP class method list; PS2 bodies and order: after attachArchive).
     void attachConstArchive(const void* archive);
     void loadArchive(const char* name, int memFlags);
@@ -101,7 +101,7 @@ public:
     bool findModelPart(const char* name) const;
     const tMdfModelHeader* getModelPartPtr(const char* name) const;
     const tMdfModelHeader* getModelPartPtrByIndex(int index) const;
-    tMdfModelHeader* getModelPart(const char* name) const;
+    tMdfModelHeader* getModelPart(const char* modelName) const;
     tMdfModelHeader* getModelPartByIndex(int index) const;
 
     /* 0x0 */ void* Archive;

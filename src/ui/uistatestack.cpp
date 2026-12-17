@@ -252,24 +252,24 @@ void cUIStateStack::suspendState(cUIState* state)
 
 INCLUDE_ASM("ui/uistatestack", pushExplicit__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
-void cUIStateStack::pushExplicit(cUIState* state)
+void cUIStateStack::pushExplicit(cUIState* pPushState)
 {
-    state->setEnabled(true);
-    state->setExplicit(true);
-    state->onCreateScreen();
-    mExplicitStack.addToEnd(state);
+    pPushState->setEnabled(true);
+    pPushState->setExplicit(true);
+    pPushState->onCreateScreen();
+    mExplicitStack.addToEnd(pPushState);
 }
 #endif
 
 INCLUDE_ASM("ui/uistatestack", pushPopup__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
 // Pushes a popup. The state it covers (its parent, else the top state) is disabled.
-void cUIStateStack::pushPopup(cUIState* state)
+void cUIStateStack::pushPopup(cUIState* pPushState)
 {
-    cUIState* parent = state->mpParentState;
-    if (parent != 0) {
-        parent->setEnabled(false);
-        parent->incrementPopup();
+    cUIState* pParentState = pPushState->mpParentState;
+    if (pParentState != 0) {
+        pParentState->setEnabled(false);
+        pParentState->incrementPopup();
     } else {
         cUIState* top = static_cast<cUIState*>(mStack.first());
         if (top != 0) {
@@ -277,9 +277,9 @@ void cUIStateStack::pushPopup(cUIState* state)
             top->incrementPopup();
         }
     }
-    state->setPopup(true);
-    state->setEnabled(true);
-    mStack.addToFront(state);
+    pPushState->setPopup(true);
+    pPushState->setEnabled(true);
+    mStack.addToFront(pPushState);
 }
 #endif
 
@@ -287,20 +287,20 @@ INCLUDE_ASM("ui/uistatestack", pushSpecial__13cUIStateStackP8cUIStatebT2);
 #ifdef SKIP_ASM
 // Pushes a state over the current one, closing (mode 7) a current state in mode 5. With nothing current, the
 // new state starts enabled in mode 2.
-void cUIStateStack::pushSpecial(cUIState* state, bool enabled, bool pendingDelete)
+void cUIStateStack::pushSpecial(cUIState* pPushState, bool bEnable, bool bDestroyCurrent)
 {
     cUIState* current = getCurrentState();
     if (current != 0) {
         if (current->isEnabled() && current->getMode() == cUIState::kUPDATE) {
             current->setMode(cUIState::kLOSEFOCUS);
-            current->setPendingDelete(pendingDelete);
+            current->setPendingDelete(bDestroyCurrent);
         }
     } else {
-        state->setMode(cUIState::kPENDINGCREATE);
-        enabled = true;
+        pPushState->setMode(cUIState::kPENDINGCREATE);
+        bEnable = true;
     }
-    mStack.addToFront(state);
-    state->setEnabled(enabled);
+    mStack.addToFront(pPushState);
+    pPushState->setEnabled(bEnable);
 }
 #endif
 
@@ -308,7 +308,7 @@ INCLUDE_ASM("ui/uistatestack", push__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
 // Pushes a state. If the top state can be covered it is suspended (mode 6) and the new state starts in
 // mode 1 disabled, otherwise in mode 2 enabled.
-void cUIStateStack::push(cUIState* state)
+void cUIStateStack::push(cUIState* pPushState)
 {
     bool covered = false;
     cUIState* top = static_cast<cUIState*>(mStack.first());
@@ -323,13 +323,13 @@ void cUIStateStack::push(cUIState* state)
         }
     }
     if (covered) {
-        state->setMode(cUIState::kPENDINGNEXT);
-        state->setEnabled(false);
+        pPushState->setMode(cUIState::kPENDINGNEXT);
+        pPushState->setEnabled(false);
     } else {
-        state->setMode(cUIState::kPENDINGCREATE);
-        state->setEnabled(true);
+        pPushState->setMode(cUIState::kPENDINGCREATE);
+        pPushState->setEnabled(true);
     }
-    mStack.addToFront(state);
+    mStack.addToFront(pPushState);
 }
 #endif
 
@@ -337,7 +337,7 @@ INCLUDE_ASM("ui/uistatestack", pushCheck__13cUIStateStackP8cUIState);
 #ifdef SKIP_ASM
 // Pushes a state. Popups on top are closed (mode 7) first; if the state under them can be covered it is
 // suspended (mode 6) and the new state starts in mode 1 disabled, otherwise in mode 2 enabled.
-void cUIStateStack::pushCheck(cUIState* state)
+void cUIStateStack::pushCheck(cUIState* pPushState)
 {
     bool covered = false;
     bool hadPopups = false;
@@ -366,13 +366,13 @@ void cUIStateStack::pushCheck(cUIState* state)
         }
     }
     if (covered) {
-        state->setMode(cUIState::kPENDINGNEXT);
-        state->setEnabled(false);
+        pPushState->setMode(cUIState::kPENDINGNEXT);
+        pPushState->setEnabled(false);
     } else {
-        state->setMode(cUIState::kPENDINGCREATE);
-        state->setEnabled(true);
+        pPushState->setMode(cUIState::kPENDINGCREATE);
+        pPushState->setEnabled(true);
     }
-    mStack.addToFront(state);
+    mStack.addToFront(pPushState);
 }
 #endif
 
@@ -444,18 +444,18 @@ INCLUDE_ASM("ui/uistatestack", setVisibleToChain__13cUIStateStackP8cUIStatebT2);
 #ifdef SKIP_ASM
 // Shows or hides state and the states under it that have a parent; with includeLast, the one the walk stops
 // at too. States marked for deletion (mode 6 and up) are left alone.
-void cUIStateStack::setVisibleToChain(cUIState* state, bool visible, bool includeLast)
+void cUIStateStack::setVisibleToChain(cUIState* pStartState, bool bVisible, bool bIncludeReal)
 {
-    cUIState* cur = state;
+    cUIState* cur = pStartState;
     if (cur) {
         for (; cur->mpParentState; cur = static_cast<cUIState*>(cur->next())) {
             if (cur->getMode() < 6) {
-                cur->setVisible(visible);
+                cur->setVisible(bVisible);
             }
         }
-        if (includeLast) {
+        if (bIncludeReal) {
             if (cur->getMode() < 6) {
-                cur->setVisible(visible);
+                cur->setVisible(bVisible);
             }
         }
     }

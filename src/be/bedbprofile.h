@@ -13,7 +13,7 @@ struct tPeakCounts {
 // One character's saved profile. Only the members used by decompiled code are declared.
 class cBECharProfileDB {
 public:
-    tBETrackScore* getScoreStats(eBELocationID location, eBEGameEvent event);
+    tBETrackScore* getScoreStats(eBELocationID locID, eBEGameEvent event);
     // Keeps the event's score if it beats the saved one. Returns whether it did.
     bool updateScoreStats(eBELocationID location, eBEGameEvent event, unsigned int score);
     bool updateMedalStats(eBELocationID location, eBEGameEvent event, int medal); // records a result's medal, by its use

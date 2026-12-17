@@ -26,24 +26,24 @@ public:
     cOcclusionMan();
     ~cOcclusionMan();
 
-    void addVisCurtain(tVisCurtainRecord* pRecord);
-    void removeVisCurtain(tVisCurtainRecord* pRecord);
+    void addVisCurtain(tVisCurtainRecord* pVisCurtain);
+    void removeVisCurtain(tVisCurtainRecord* pVisCurtain);
 
     // PSP names; inline on the PS2.
     unsigned int getVisMask() { return m_uiVisMask; }
-    void updateView(const tBoundBox& box); // PSP name: sets up the curtains in view of the camera box
+    void updateView(const tBoundBox& camerabox); // PSP name: sets up the curtains in view of the camera box
     static int _VisSortFunc(const void* a, const void* b); // PSP name: qsort order of m_InView, nearest first
-    void updateVisPlane(const t4Vector& eye, tVisCurtainRecord* pVis); // PSP name: the planes from the eye
+    void updateVisPlane(const t4Vector& campos, tVisCurtainRecord* pVis); // PSP name: the planes from the eye
     // Whether the vis curtain hides the sphere (VU0 micro subroutine 0x828).
     bool isSphereOccluded(const t4Vector& sphere, tVisCurtainRecord* pVis)
     {
         return vu0Micro828(pVis->Unknown50, sphere) == 1;
     }
     // Whether any active curtain in visMask hides the sphere.
-    bool isSphereOccluded(const t4Vector& sphere, unsigned int visMask)
+    bool isSphereOccluded(const t4Vector& sphere, unsigned int vismask)
     {
         for (int i = 0; i < m_iNumActive; i++) {
-            if ((visMask & (1 << i)) && isSphereOccluded(sphere, m_InView[i].pVis)) {
+            if ((vismask & (1 << i)) && isSphereOccluded(sphere, m_InView[i].pVis)) {
                 return true;
             }
         }

@@ -37,7 +37,7 @@ INCLUDE_ASM("scripter/scriptobjevent", Update__15cScriptObjEvent);
 // playing NIS scripts once speech has finished if that was requested.
 void cScriptObjEvent::Update()
 {
-    cSSXAudio* audio = cAudioInterface::bxAudio();
+    cSSXAudio* pAudio = cAudioInterface::bxAudio();
 
     for (int i = 0; i < 4; i++) {
         tScriptObjEventSound& sound = mSounds[i];
@@ -45,16 +45,16 @@ void cScriptObjEvent::Update()
             continue;
         }
         if (sound.endSound) {
-            audio->GetStreamSys()->BANKMONITOR_StopHandle(sound.soundHandle, 0.0f, MONITOR_BANK);
+            pAudio->GetStreamSys()->BANKMONITOR_StopHandle(sound.soundHandle, 0.0f, MONITOR_BANK);
             sound.Reset();
-        } else if (!audio->GetStreamSys()->BANKMONITOR_GetHandle(sound.soundHandle, MONITOR_BANK)) {
+        } else if (!pAudio->GetStreamSys()->BANKMONITOR_GetHandle(sound.soundHandle, MONITOR_BANK)) {
             sound.Reset();
         }
     }
 
     if (mCheckForStopOnSpeechEnd) {
         mCheckForStopOnSpeechEnd = false;
-        if (audio->GetSpeechSys()->SPEECH_IsReady(0)) {
+        if (pAudio->GetSpeechSys()->SPEECH_IsReady(0)) {
             ScriptEngine->SkipNISListScripts(static_cast<eNISList>(ScriptEngine->mPlayingNISList), 1, true);
         }
     }
@@ -63,9 +63,9 @@ void cScriptObjEvent::Update()
 
 INCLUDE_ASM("scripter/scriptobjevent", OnStartObjectUse__15cScriptObjEventi);
 #ifdef SKIP_ASM
-void cScriptObjEvent::OnStartObjectUse(int playerId)
+void cScriptObjEvent::OnStartObjectUse(int playerID)
 {
-    cScriptObject::OnStartObjectUse(playerId);
+    cScriptObject::OnStartObjectUse(playerID);
     mNumAbortWorldScripts = 0;
     mHasTriggeredSpeechEvents = false;
     mCheckForStopOnSpeechEnd = false;
@@ -78,9 +78,9 @@ void cScriptObjEvent::OnStartObjectUse(int playerId)
 
 INCLUDE_ASM("scripter/scriptobjevent", OnEndObjectUse__15cScriptObjEventi);
 #ifdef SKIP_ASM
-void cScriptObjEvent::OnEndObjectUse(int playerId)
+void cScriptObjEvent::OnEndObjectUse(int playerID)
 {
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
     for (int i = 0; i < mNumAbortWorldScripts; i++) {
         cWScriptMan::TheWScriptMan->runFunc(mAbortWorldScripts[i].worldSectionID, mAbortWorldScripts[i].hashID);
     }
@@ -109,7 +109,7 @@ void cScriptObjEvent::OnEndObjectUse(int playerId)
 INCLUDE_ASM("scripter/scriptobjevent", IsMatchingEntity__15cScriptObjEventP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
 // PSP: the entity argument is unused; only type 7 matches.
-bool cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity* entity, int type)
+bool cScriptObjEvent::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 {
     if (type == 7) {
         return true;
@@ -123,7 +123,7 @@ INCLUDE_ASM("scripter/scriptobjevent", OnInSeqKeyEvent__15cScriptObjEventP19cScr
 // Runs the frame's game events: world scripts (keeping each one's abort script for OnEndObjectUse), the indoor
 // render state (key bits 8 and 4), music and speech events, and the event sounds (bit 2 marks the playing ones to
 // end unless the frame still has them; bit 1 starts the sounds that begin at or after time).
-void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits)
 {
     tSSXFrameGameEvent frameInfo;
     GetSSXGameEventFrame(pEntity, &frameInfo);
@@ -159,10 +159,10 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
         }
     }
 
-    if (key & 8) {
+    if (eventBits & 8) {
         cRenderStateMan::setIndoor(false);
     }
-    if (key & 4) {
+    if (eventBits & 4) {
         cRenderStateMan::setIndoor(true);
     }
 
@@ -185,7 +185,7 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
         }
     }
 
-    if (key & 2) {
+    if (eventBits & 2) {
         for (i = 0; i < 4; i++) {
             if (mSounds[i].soundHandle >= 0) {
                 mSounds[i].endSound = true;
@@ -196,9 +196,9 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
         }
     }
 
-    if (key & 1) {
+    if (eventBits & 1) {
         for (tSound* sound = frameInfo.pSoundList; sound != 0; sound = sound->pNext) {
-            if (sound->data.scriptStartFrame < time) {
+            if (sound->data.scriptStartFrame < currFrame) {
                 break;
             }
             int track = sound->data.trackIndex;
@@ -229,10 +229,10 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
 
 INCLUDE_ASM("scripter/scriptobjevent", ScriptSoundIDToGameSoundInfo__15cScriptObjEventiRiT2);
 #ifdef SKIP_ASM
-void cScriptObjEvent::ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum)
+void cScriptObjEvent::ScriptSoundIDToGameSoundInfo(int scriptSoundID, int& gameSoundIndex, int& gameSoundBankID)
 {
-    bankNum = mpSoundBankInfo->bankNum;
-    sound = scriptSound;
+    gameSoundBankID = mpSoundBankInfo->bankNum;
+    gameSoundIndex = scriptSoundID;
 }
 #endif
 

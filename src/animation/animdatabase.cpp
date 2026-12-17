@@ -8,18 +8,18 @@
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
 #ifdef SKIP_ASM
 // The slots form a ring; the LRU pointer starts at the first.
-tCmpChanCache* gGenCacheBucket(int bucket, int numChannels)
+tCmpChanCache* gGenCacheBucket(int partID, int numChan)
 {
-    gChanCache[bucket] = new ("AnimChanCache", 0x20000000, 0) tCmpChanCache[20];
+    gChanCache[partID] = new ("AnimChanCache", 0x20000000, 0) tCmpChanCache[20];
     for (int i = 0; i < 20; i++) {
-        gChanCache[bucket][i].next = &gChanCache[bucket][i] + 1;
-        gChanCache[bucket][i].prev = &gChanCache[bucket][i] - 1;
-        gChanCache[bucket][i].animChunk = 0;
-        gChanCache[bucket][i].cmpAccess.mChannels = new ("AnimChanCache", 0x20000000, 0) tCmpChannel[numChannels];
+        gChanCache[partID][i].next = &gChanCache[partID][i] + 1;
+        gChanCache[partID][i].prev = &gChanCache[partID][i] - 1;
+        gChanCache[partID][i].animChunk = 0;
+        gChanCache[partID][i].cmpAccess.mChannels = new ("AnimChanCache", 0x20000000, 0) tCmpChannel[numChan];
     }
-    gChanCache[bucket][0].prev = &gChanCache[bucket][19];
-    gChanCache[bucket][19].next = &gChanCache[bucket][0];
-    return gChanCacheLRU[bucket] = gChanCache[bucket];
+    gChanCache[partID][0].prev = &gChanCache[partID][19];
+    gChanCache[partID][19].next = &gChanCache[partID][0];
+    return gChanCacheLRU[partID] = gChanCache[partID];
 }
 #endif
 
@@ -86,9 +86,9 @@ cAdfDataSource::cAdfDataSource(void* data)
 
 INCLUDE_ASM("animation/animdatabase", __14cAdfDataSourcePCc);
 #ifdef SKIP_ASM
-cAdfDataSource::cAdfDataSource(const char* fileName)
+cAdfDataSource::cAdfDataSource(const char* fn)
 {
-    Data = FILE_loadpack(fileName, 0);
+    Data = FILE_loadpack(fn, 0);
     populateFromData(Data);
 }
 #endif
@@ -120,7 +120,7 @@ INCLUDE_ASM("animation/animdatabase", getFramePartData__C14cAdfDataSourcePfPC16t
 #ifdef SKIP_ASM
 // Finds the chunk that holds the frame and decompresses it, through the part's channel cache: a cached chunk's
 // slot is moved to the back of the LRU ring, an uncached one takes the least recently used slot.
-void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const
+void cAdfDataSource::getFramePartData(float* dest, const tAnimSourceFrame* frame, int part, int start, int len) const
 {
     const tAdfAnimHeader* anim = &Anims[frame->AnimID.AnimID];
     float time = frame->Time * 30.0f;
@@ -138,8 +138,8 @@ void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame,
     tAdfAnimChunk* chunk = Chunks + anim->mAnimChunkIndex + part * anim->mNumChunksPerPart + chunkIndex;
     time -= (float)(chunkIndex * (framesPerChunk - 1));
     int numChannels = ChannelData[chunk->mChannelIndex];
-    if (numChannels < maxChannels) {
-        maxChannels = numChannels;
+    if (numChannels < len) {
+        len = numChannels;
     }
     int bucket = chunk->mPartID;
     tCmpChanCache* slot;
@@ -155,7 +155,7 @@ void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame,
             gChanCacheLRU[bucket]->prev->next = slot;
             gChanCacheLRU[bucket]->prev = slot;
         }
-        dcmpGetFrame(&slot->cmpAccess, time, unknown, maxChannels, out);
+        dcmpGetFrame(&slot->cmpAccess, time, start, len, dest);
         return;
     }
     slot = gChanCacheLRU[bucket];
@@ -173,7 +173,7 @@ void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame,
     slot->animChunk = chunk;
     gChanCacheLRU[bucket] = slot->next;
     dcmpInitFrameAccessor(&slot->cmpAccess, ChannelData + chunk->mChannelIndex, chunk->mNumChunkFrames);
-    dcmpGetFrame(&slot->cmpAccess, time, unknown, maxChannels, out);
+    dcmpGetFrame(&slot->cmpAccess, time, start, len, dest);
 }
 #endif
 

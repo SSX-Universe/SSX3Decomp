@@ -9,15 +9,15 @@
 
 INCLUDE_ASM("main/inputsync", __10cInputSyncii);
 #ifdef SKIP_ASM
-cInputSync::cInputSync(int bufferTicks, int numSamples)
+cInputSync::cInputSync(int l, int n)
 {
-    latency = bufferTicks;
-    numsamples = numSamples;
+    latency = l;
+    numsamples = n;
     tick = 0;
     numsyncedpads = 0;
-    sendlimit = bufferTicks * numSamples;
+    sendlimit = l * n;
     // round the latency to whole samples of a second
-    latency = 60 / numSamples * numSamples;
+    latency = 60 / n * n;
 }
 #endif
 
@@ -36,7 +36,7 @@ cInputSync::~cInputSync()
 
 INCLUDE_ASM("main/inputsync", createlocalinput__10cInputSyncP6cInput);
 #ifdef SKIP_ASM
-cInput* cInputSync::createlocalinput(cInput* input)
+cInput* cInputSync::createlocalinput(cInput* realinput)
 {
     SyncedPad& pad = syncedpads[numsyncedpads++];
     pad.samples = new ("InputSamples", 0, 0) PadSample[latency];
@@ -46,16 +46,16 @@ cInput* cInputSync::createlocalinput(cInput* input)
     }
     pad.readpos = 0;
     pad.writepos = sendlimit;
-    pad.sourcepad = input->Pad;
+    pad.sourcepad = realinput->Pad;
     pad.destinationpad = new ("SyncedPad", 0, 0) cInputPad;
-    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, input->Map);
+    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, realinput->Map);
     return pad.input;
 }
 #endif
 
 INCLUDE_ASM("main/inputsync", createremoteinput__10cInputSyncP9cInputMap);
 #ifdef SKIP_ASM
-cInput* cInputSync::createremoteinput(cInputMap* map)
+cInput* cInputSync::createremoteinput(cInputMap* realinputmap)
 {
     SyncedPad& pad = syncedpads[numsyncedpads++];
     pad.samples = new ("InputSamples", 0, 0) PadSample[latency];
@@ -67,7 +67,7 @@ cInput* cInputSync::createremoteinput(cInputMap* map)
     pad.writepos = sendlimit;
     pad.sourcepad = 0;
     pad.destinationpad = new ("SyncedPad", 0, 0) cInputPad;
-    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, map);
+    pad.input = new ("SyncedInput", 0, 0) cInput(pad.destinationpad, realinputmap);
     return pad.input;
 }
 #endif
@@ -209,34 +209,34 @@ void cInputSync::sendClientInput(PadSample& sample)
 
 INCLUDE_ASM("main/inputsync", compressinput__C10cInputSyncRCQ210cInputSync9PadSampleRQ210cInputSync16CompressedSample);
 #ifdef SKIP_ASM
-int cInputSync::compressinput(const PadSample& sample, CompressedSample& compressed) const
+int cInputSync::compressinput(const PadSample& sample, CompressedSample& compsample) const
 {
-    compressed.NumButtons = sample.NumButtons;
+    compsample.NumButtons = sample.NumButtons;
     for (int j = 0; j < 3; j++) {
-        compressed.Mask[j] = 0;
+        compsample.Mask[j] = 0;
     }
-    int count = 0;
+    int numNonZeroBytes = 0;
     for (int i = 0; i < sample.NumButtons; i++) {
         unsigned char value = static_cast<unsigned char>(static_cast<int>(sample.Buttons[i] * 255.0f));
         if (value) {
-            compressed.Mask[i >> 3] |= 1 << (i & 7);
-            compressed.Values[count++] = value;
+            compsample.Mask[i >> 3] |= 1 << (i & 7);
+            compsample.Values[numNonZeroBytes++] = value;
         }
     }
-    return count + 4;
+    return numNonZeroBytes + 4;
 }
 #endif
 
 INCLUDE_ASM("main/inputsync", decompressinput__C10cInputSyncRQ210cInputSync9PadSampleRCQ210cInputSync16CompressedSample);
 #ifdef SKIP_ASM
-void cInputSync::decompressinput(PadSample& sample, const CompressedSample& compressed) const
+void cInputSync::decompressinput(PadSample& sample, const CompressedSample& compsample) const
 {
-    sample.NumButtons = compressed.NumButtons;
+    sample.NumButtons = compsample.NumButtons;
     MEM_fill(sample.Buttons, 0, sizeof(sample.Buttons));
     int count = 0;
     for (int i = 0; i < sample.NumButtons; i++) {
-        if ((compressed.Mask[i >> 3] >> (i & 7)) & 1)
-            sample.Buttons[i] = compressed.Values[count++] * (1.0f / 255.0f);
+        if ((compsample.Mask[i >> 3] >> (i & 7)) & 1)
+            sample.Buttons[i] = compsample.Values[count++] * (1.0f / 255.0f);
         else
             sample.Buttons[i] = 0.0f;
     }

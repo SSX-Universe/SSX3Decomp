@@ -19,18 +19,18 @@ char D_004A4038[] = "Emitter";
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP15tInstanceRecordP17tMakeParticleDataP13cInstanceNode);
 #ifdef SKIP_ASM
 // Takes over the instance from the node that drove it before, then starts the particles.
-cParticleNode::cParticleNode(const int id, tInstanceRecord* instance, tMakeParticleData* data,
-                             cInstanceNode* oldNode)
-    : cMoveNode(id, ATYPE_PARTICLE, instance)
+cParticleNode::cParticleNode(const int bucket, tInstanceRecord* pInst, tMakeParticleData* pdata,
+                             cInstanceNode* pOldNode)
+    : cMoveNode(bucket, ATYPE_PARTICLE, pInst)
 {
-    transferFromOld(oldNode);
-    addParticle(data);
+    transferFromOld(pOldNode);
+    addParticle(pdata);
 }
 #endif
 
 INCLUDE_ASM("object/particlenode", __13cParticleNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cParticleNode::cParticleNode(const int id, cBxReplayFrame* data) : cMoveNode(id, data)
+cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* data) : cMoveNode(bucket, data)
 {
 }
 #endif
@@ -80,27 +80,27 @@ cMultiParticleMan::~cMultiParticleMan()
 
 INCLUDE_ASM("object/particlenode", addParticle__17cMultiParticleManiP13tParticleDatai);
 #ifdef SKIP_ASM
-void cMultiParticleMan::addParticle(int index, tParticleData* data, int maxInst)
+void cMultiParticleMan::addParticle(int id, tParticleData* pdata, int numInst)
 {
-    if (Particles[index] == 0) {
-        Particles[index] = new ("MultiParticle", 0x20000000, 0) cMultiParticle(data, maxInst);
+    if (Particles[id] == 0) {
+        Particles[id] = new ("MultiParticle", 0x20000000, 0) cMultiParticle(pdata, numInst);
     }
 }
 #endif
 
 INCLUDE_ASM("object/particlenode", addInst__17cMultiParticleManiG11tResourceID);
 #ifdef SKIP_ASM
-void cMultiParticleMan::addInst(int index, tResourceID resourceID)
+void cMultiParticleMan::addInst(int id, tResourceID instId)
 {
-    Particles[index]->addInst(resourceID);
+    Particles[id]->addInst(instId);
 }
 #endif
 
 INCLUDE_ASM("object/particlenode", remInst__17cMultiParticleManiG11tResourceID);
 #ifdef SKIP_ASM
-void cMultiParticleMan::remInst(int index, tResourceID resourceID)
+void cMultiParticleMan::remInst(int id, tResourceID instId)
 {
-    Particles[index]->remInst(resourceID);
+    Particles[id]->remInst(instId);
 }
 #endif
 
@@ -184,12 +184,12 @@ void cMultiParticleMan::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/particlenode", __14cMultiParticleP13tParticleDatai);
 #ifdef SKIP_ASM
-cMultiParticle::cMultiParticle(tParticleData* data, int maxInst)
+cMultiParticle::cMultiParticle(tParticleData* pdata, int maxInst)
 {
     MaxInst = maxInst;
     NumInst = 0;
     Particle = new ("Particle", 0x20000000, 0) tParticleData;
-    MEM_copy(Particle, data, sizeof(tParticleData));
+    MEM_copy(Particle, pdata, sizeof(tParticleData));
     setupMultiParticle();
     BoundBox = Emitter->BoundBox;
     Offset = t4Vector(Emitter->Emitter.Position.x, Emitter->Emitter.Position.y, Emitter->Emitter.Position.z, 0.0f);
@@ -277,20 +277,20 @@ void cMultiParticle::unloadSection(unsigned int sectionId)
 
 INCLUDE_ASM("object/particlenode", addInst__14cMultiParticleG11tResourceID);
 #ifdef SKIP_ASM
-void cMultiParticle::addInst(tResourceID resourceID)
+void cMultiParticle::addInst(tResourceID instId)
 {
     if (NumInst < MaxInst) {
-        InstIds[NumInst++] = resourceID;
+        InstIds[NumInst++] = instId;
     }
 }
 #endif
 
 INCLUDE_ASM("object/particlenode", remInst__14cMultiParticleG11tResourceID);
 #ifdef SKIP_ASM
-void cMultiParticle::remInst(tResourceID resourceID)
+void cMultiParticle::remInst(tResourceID instId)
 {
     for (int i = 0; i < NumInst; i++) {
-        if (InstIds[i] == resourceID) {
+        if (InstIds[i] == instId) {
             NumInst--;
             if (i < NumInst) {
                 InstIds[i] = InstIds[NumInst];

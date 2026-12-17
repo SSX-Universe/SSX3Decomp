@@ -12,7 +12,7 @@
 
 INCLUDE_ASM("ai/focusbox", addcell__10FocusQueryPCQ24nash4Cellb);
 #ifdef SKIP_ASM
-void FocusQuery::addcell(const nash::Cell* cell, bool recurse)
+void FocusQuery::addcell(const nash::Cell* cell, bool isleaf)
 {
     for (nash::Node* node = cell->nodesinside[0].head; node; node = node->next) {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
@@ -20,7 +20,7 @@ void FocusQuery::addcell(const nash::Cell* cell, bool recurse)
             instances[numinstances++] = instance;
         }
     }
-    if (!recurse) {
+    if (!isleaf) {
         return;
     }
     if (cell->children[0][0][0]) {
@@ -178,27 +178,27 @@ void cFocusMan::update()
 INCLUDE_ASM("ai/focusbox", addfocusinstance__9cFocusManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Marks the instance as a focus instance (0x100); 0x200 is cleared on even updates and set otherwise.
-void cFocusMan::addfocusinstance(tInstanceRecord* instance)
+void cFocusMan::addfocusinstance(tInstanceRecord* inst)
 {
-    instance->m_iFlags |= 0x100;
+    inst->m_iFlags |= 0x100;
     if (IsEven) {
-        instance->m_iFlags &= ~0x200u;
+        inst->m_iFlags &= ~0x200u;
     } else {
-        instance->m_iFlags |= 0x200;
+        inst->m_iFlags |= 0x200;
     }
-    FocusInstances[NumFocusInstances++] = instance;
+    FocusInstances[NumFocusInstances++] = inst;
 }
 #endif
 
 INCLUDE_ASM("ai/focusbox", purgesection__9cFocusManUi);
 #ifdef SKIP_ASM
 // Drops the focus instances that belong to a section being unloaded, compacting the list in place.
-void cFocusMan::purgesection(unsigned int section)
+void cFocusMan::purgesection(unsigned int sectionid)
 {
     int kept = 0;
     for (int i = 0; i < NumFocusInstances; i++) {
         tInstanceRecord* instance = FocusInstances[i];
-        if (instance->m_RID.m_bfRID.m_uiSectionID != section) {
+        if (instance->m_RID.m_bfRID.m_uiSectionID != sectionid) {
             FocusInstances[kept] = instance;
             kept++;
         }
@@ -222,11 +222,11 @@ void cFocusMan::reset()
 
 INCLUDE_ASM("ai/focusbox", addbox__9cFocusManP9cFocusBox);
 #ifdef SKIP_ASM
-void cFocusMan::addbox(cFocusBox* box)
+void cFocusMan::addbox(cFocusBox* fb)
 {
     forceupdate();
-    Boxes[NumBoxes].Box = box;
-    Boxes[NumBoxes].Position = box->getPosition();
+    Boxes[NumBoxes].Box = fb;
+    Boxes[NumBoxes].Position = fb->getPosition();
     NumBoxes++;
 }
 #endif
@@ -234,11 +234,11 @@ void cFocusMan::addbox(cFocusBox* box)
 INCLUDE_ASM("ai/focusbox", removebox__9cFocusManP9cFocusBox);
 #ifdef SKIP_ASM
 // Removes the box's record and moves the later records down.
-void cFocusMan::removebox(cFocusBox* box)
+void cFocusMan::removebox(cFocusBox* fb)
 {
     forceupdate();
     for (int i = 0; i < NumBoxes; i++) {
-        if (Boxes[i].Box == box) {
+        if (Boxes[i].Box == fb) {
             for (i++; i < NumBoxes; i++) {
                 Boxes[i - 1] = Boxes[i];
             }
@@ -252,15 +252,15 @@ void cFocusMan::removebox(cFocusBox* box)
 INCLUDE_ASM("ai/focusbox", writeToReplayFrame__9cFocusManP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // The box count isn't saved, only each box's position.
-void cFocusMan::writeToReplayFrame(cReplayFramePtr* frame)
+void cFocusMan::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(&LastUpdateTick), sizeof(LastUpdateTick));
+    data->write(reinterpret_cast<const char*>(&LastUpdateTick), sizeof(LastUpdateTick));
     for (int i = 0; i < NumBoxes; i++) {
-        frame->write(reinterpret_cast<const char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
+        data->write(reinterpret_cast<const char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
     }
-    frame->write(reinterpret_cast<const char*>(&NumFocusInstances), sizeof(NumFocusInstances));
+    data->write(reinterpret_cast<const char*>(&NumFocusInstances), sizeof(NumFocusInstances));
     for (int j = 0; j < NumFocusInstances; j++) {
-        frame->writeReplayInstance(FocusInstances[j]);
+        data->writeReplayInstance(FocusInstances[j]);
     }
 }
 #endif
@@ -269,16 +269,16 @@ INCLUDE_ASM("ai/focusbox", readFromReplayFrame__9cFocusManP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Restores what writeToReplayFrame saved and marks the focus instances again (as reset, 0x100; 0x200 is
 // cleared).
-void cFocusMan::readFromReplayFrame(cReplayFramePtr* frame)
+void cFocusMan::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&LastUpdateTick), sizeof(LastUpdateTick));
+    data->read(reinterpret_cast<char*>(&LastUpdateTick), sizeof(LastUpdateTick));
     for (int i = 0; i < NumBoxes; i++) {
-        frame->read(reinterpret_cast<char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
+        data->read(reinterpret_cast<char*>(&Boxes[i].Position), sizeof(Boxes[i].Position));
     }
     IsEven = true;
-    frame->read(reinterpret_cast<char*>(&NumFocusInstances), sizeof(NumFocusInstances));
+    data->read(reinterpret_cast<char*>(&NumFocusInstances), sizeof(NumFocusInstances));
     for (int j = 0; j < NumFocusInstances; j++) {
-        tInstanceRecord* instance = frame->readReplayInstance();
+        tInstanceRecord* instance = data->readReplayInstance();
         instance->m_iFlags = (instance->m_iFlags | 0x100) & 0xFFFFFDFF;
         FocusInstances[j] = instance;
     }

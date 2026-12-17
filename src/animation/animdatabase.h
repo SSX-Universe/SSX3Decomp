@@ -91,7 +91,7 @@ struct tCmpChanCache {
 
 
 // Allocates one bucket of 20 cache slots, each with room for numChannels channels.
-tCmpChanCache* gGenCacheBucket(int bucket, int numChannels); // the first slot
+tCmpChanCache* gGenCacheBucket(int partID, int numChan); // the first slot
 
 extern tCmpChanCache* gChanCache[48];
 extern tCmpChanCache* gChanCacheLRU[48];
@@ -109,28 +109,28 @@ public:
     cAdfDataSource(void* data);
     ~cAdfDataSource();
     // Loads a packed .adf file and reads it.
-    cAdfDataSource(const char* fileName);
+    cAdfDataSource(const char* fn);
     void populateFromData(void* data);
     // Decompresses up to maxChannels channels of one part of an animation frame into out (PSP name).
-    void getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const;
+    void getFramePartData(float* dest, const tAnimSourceFrame* frame, int part, int start, int len) const;
     // The animation's length in seconds (30 frames a second).
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }
 
     int getNumAnims() const { return Archive->NumAnims; }
-    int getNumFrameParts(int anim) const { return Anims[anim].mNumParts; }
+    int getNumFrameParts(int id) const { return Anims[id].mNumParts; }
     // The part that the animation's chunk for the given part slot belongs to.
-    int getFramePartID(int anim, int part) const
+    int getFramePartID(int id, int part) const
     {
-        const tAdfAnimHeader* header = &Anims[anim];
-        return Chunks[header->mAnimChunkIndex + part * header->mNumChunksPerPart].mPartID;
+        const tAdfAnimHeader* anim = &Anims[id];
+        return Chunks[anim->mAnimChunkIndex + part * anim->mNumChunksPerPart].mPartID;
     }
     unsigned int getHashName(int anim) const { return Anims[anim].mHashName; }
     int getNumTags(int anim) const { return Anims[anim].mNumTags; }
     unsigned short getTagID(int anim, int tag) const { return Tags[Anims[anim].mTagIndex + tag].mTagID; }
     // The time of one of the animation's tags in seconds.
-    float getTagTime(int anim, int tag) const
+    float getTagTime(int id, int tagNum) const
     {
-        return Tags[Anims[anim].mTagIndex + tag].mTagFrame * (1.0f / 30.0f);
+        return Tags[Anims[id].mTagIndex + tagNum].mTagFrame * (1.0f / 30.0f);
     }
 
     /* 0x00 */ void* Data;
@@ -165,17 +165,17 @@ public:
     {
         return getSource(anim.SourceID)->getFramePartID(anim.AnimID, part);
     }
-    void getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const
+    void getFramePartData(float* dest, const tAnimSourceFrame* frame, int part, int start, int len) const
     {
-        getSource(frame->AnimID.SourceID)->getFramePartData(out, frame, part, unknown, maxChannels);
+        getSource(frame->AnimID.SourceID)->getFramePartData(dest, frame, part, start, len);
     }
     unsigned short getTagID(tAnimID anim, int tag) const
     {
         return DataSources[anim.SourceID]->getTagID(anim.AnimID, tag);
     }
-    float getTagTime(tAnimID anim, int tag) const
+    float getTagTime(tAnimID anim, int tagNum) const
     {
-        return DataSources[anim.SourceID]->getTagTime(anim.AnimID, tag);
+        return DataSources[anim.SourceID]->getTagTime(anim.AnimID, tagNum);
     }
 
     /* 0x000 */ cAdfDataSource* DataSources[255];

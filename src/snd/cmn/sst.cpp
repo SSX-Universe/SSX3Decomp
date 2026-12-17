@@ -64,12 +64,12 @@ int SNDSTRMI_destroyall()
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 #ifdef SKIP_ASM
-SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle)
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int sndstreamhandle)
 {
-    if (handle >= sndgs.sso.set.maxstreams || handle < 0) {
+    if (sndstreamhandle >= sndgs.sso.set.maxstreams || sndstreamhandle < 0) {
         return 0;
     }
-    return sndss[handle];
+    return sndss[sndstreamhandle];
 }
 #endif
 

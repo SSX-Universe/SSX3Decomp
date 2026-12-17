@@ -59,17 +59,17 @@ cGraphicsMan::~cGraphicsMan()
 
 INCLUDE_ASM("render/graphicsman", ForceActiveDrawState__12cGraphicsManRC10sDrawState);
 #ifdef SKIP_ASM
-void cGraphicsMan::ForceActiveDrawState(const sDrawState& state)
+void cGraphicsMan::ForceActiveDrawState(const sDrawState& drawstate)
 {
     // Every bit of the active state is made different from the new one, so all of it is sent.
-    const int* bits = reinterpret_cast<const int*>(&state);
+    const int* bits = reinterpret_cast<const int*>(&drawstate);
     for (int i = 0; i < 4; i++) {
         reinterpret_cast<int*>(&m_activeDrawState)[i] = ~bits[i];
     }
     for (unsigned int i = 0; i < 2; i++) {
         m_activeDrawState.m_textureState.m_texid[i] = 0x7FFF;
     }
-    SetActiveDrawState(state);
+    SetActiveDrawState(drawstate);
 }
 #endif
 
@@ -91,17 +91,17 @@ INCLUDE_ASM("render/graphicsman", GetTextureID__12cGraphicsManPc);
 #ifdef SKIP_ASM
 // Looks the first 4 characters of name up in the texture refs; a new name gets a ref, and its texture is added from
 // the first texture file that has a shape of that name (-1 if none does).
-int cGraphicsMan::GetTextureID(char* name)
+int cGraphicsMan::GetTextureID(char* rname)
 {
     char shortName[0x10];
-    char* src = name;
+    char* src = rname;
     if (*src != 0) {
         char* dest = shortName;
         do {
             *dest++ = *src++;
-        } while (*src != 0 && src - name < 4);
+        } while (*src != 0 && src - rname < 4);
     }
-    shortName[src - name] = 0;
+    shortName[src - rname] = 0;
     for (int i = 0; i < mNumTexRefs; i++) {
         if (strcmp(shortName, mTexRefs[i].Name) == 0) {
             return mTexRefs[i].TextureID;
@@ -122,10 +122,10 @@ int cGraphicsMan::GetTextureID(char* name)
 
 INCLUDE_ASM("render/graphicsman", InitTextureFiles__12cGraphicsManiPPCc);
 #ifdef SKIP_ASM
-void cGraphicsMan::InitTextureFiles(int numFiles, const char** files)
+void cGraphicsMan::InitTextureFiles(int NumTextureFiles, const char** TextureFiles)
 {
-    mTextureFiles = files;
-    mNumTextureFiles = numFiles;
+    mTextureFiles = TextureFiles;
+    mNumTextureFiles = NumTextureFiles;
     mNumTexRefs = 0;
 }
 #endif
@@ -251,11 +251,11 @@ void cGraphicsMan::FlushRenderer()
 INCLUDE_ASM("render/graphicsman", RenderModel__12cGraphicsManPC15tInstanceRecordPC8t4MatrixT2i);
 #ifdef SKIP_ASM
 // Draws the instance with its own material block and transform, fully opaque.
-void cGraphicsMan::RenderModel(const tInstanceRecord* instance, const t4Matrix* animMats, const t4Matrix* textureMat,
-                               int flags)
+void cGraphicsMan::RenderModel(const tInstanceRecord* pInstance, const t4Matrix* animMats, const t4Matrix* TexMat,
+                               int Flags)
 {
-    RenderModel(instance, reinterpret_cast<tMaterialBlockRecord*>(instance->m_MaterialBlock), instance->m_fmTransform,
-                1.0f, animMats, textureMat, flags);
+    RenderModel(pInstance, reinterpret_cast<tMaterialBlockRecord*>(pInstance->m_MaterialBlock), pInstance->m_fmTransform,
+                1.0f, animMats, TexMat, Flags);
 }
 #endif
 
@@ -269,43 +269,43 @@ static inline const float& component(const float& value)
 
 // Draws an indexed triangle list one triangle at a time as a three-vertex strip. Each vertex is the indexed position
 // moved by offset, with the indexed colour halved and the indexed texture coordinates (0, 0 without uvs).
-void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
-                                        const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
-                                        const t3Vector& offset)
+void cGraphicsMan::RenderIndexedTriList(int NumTris, int NumVerts, const unsigned char* Indices,
+                                        const t3Vector* P, const t2Vector* UV, const tARGB* Color,
+                                        const t3Vector& Offset)
 {
     tBxVertex verts[3];
     verts[2].one = 1.0f;
     verts[1].one = 1.0f;
     verts[0].one = 1.0f;
-    if (uvs) {
-        for (int i = 0; i < numTriangles; i++) {
+    if (UV) {
+        for (int i = 0; i < NumTris; i++) {
             for (int j = 0; j < 3; j++) {
-                int index = triangles[j];
-                verts[j].p = t4Vector(positions[index] + offset, 1.0f);
-                verts[j].a = static_cast<int>(colours[index].A * 0.5f);
-                verts[j].r = static_cast<int>(colours[index].R * 0.5f);
-                verts[j].g = static_cast<int>(colours[index].G * 0.5f);
-                verts[j].b = static_cast<int>(colours[index].B * 0.5f);
-                verts[j].u = component(uvs[index].x);
-                verts[j].v = component(uvs[index].y);
+                int index = Indices[j];
+                verts[j].p = t4Vector(P[index] + Offset, 1.0f);
+                verts[j].a = static_cast<int>(Color[index].A * 0.5f);
+                verts[j].r = static_cast<int>(Color[index].R * 0.5f);
+                verts[j].g = static_cast<int>(Color[index].G * 0.5f);
+                verts[j].b = static_cast<int>(Color[index].B * 0.5f);
+                verts[j].u = component(UV[index].x);
+                verts[j].v = component(UV[index].y);
             }
-            triangles += 3;
+            Indices += 3;
             DrawMenuStrip(3, verts, 0);
         }
     } else {
-        for (int i = 0; i < numTriangles; i++) {
+        for (int i = 0; i < NumTris; i++) {
             for (int j = 0; j < 3; j++) {
-                int index = triangles[j];
-                verts[j].p = t4Vector(positions[index] + offset, 1.0f);
-                verts[j].a = static_cast<int>(colours[index].A * 0.5f);
-                verts[j].r = static_cast<int>(colours[index].R * 0.5f);
-                verts[j].g = static_cast<int>(colours[index].G * 0.5f);
-                verts[j].b = static_cast<int>(colours[index].B * 0.5f);
+                int index = Indices[j];
+                verts[j].p = t4Vector(P[index] + Offset, 1.0f);
+                verts[j].a = static_cast<int>(Color[index].A * 0.5f);
+                verts[j].r = static_cast<int>(Color[index].R * 0.5f);
+                verts[j].g = static_cast<int>(Color[index].G * 0.5f);
+                verts[j].b = static_cast<int>(Color[index].B * 0.5f);
                 verts[j].one = 1.0f;
                 verts[j].u = 0.0f;
                 verts[j].v = 0.0f;
             }
-            triangles += 3;
+            Indices += 3;
             DrawMenuStrip(3, verts, 0);
         }
     }
@@ -368,19 +368,19 @@ static inline t4Vector MultiplyMatrix(const t4Matrix* m, const t4Vector& v)
 
 // Draws a cubic as a strip of count points through RenderLineStrip: point i is (t^3, t^2, t, 1) times the matrix at
 // t = i / (count - 1), all with texture coordinates (0, 0, 1) and the colour scaled by 128 (devvy: RenderSpline).
-void cGraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count)
+void cGraphicsMan::RenderSpline(const t4Matrix& BezMat, const tARGB& col, int NumPoints)
 {
-    float step = 1.0f / ((float)count - 1.0f);
-    int red = (int)(colour.R * 128.0f);
-    int green = (int)(colour.G * 128.0f);
-    int blue = (int)(colour.B * 128.0f);
-    int alpha = (int)(colour.A * 128.0f);
+    float step = 1.0f / ((float)NumPoints - 1.0f);
+    int red = (int)(col.R * 128.0f);
+    int green = (int)(col.G * 128.0f);
+    int blue = (int)(col.B * 128.0f);
+    int alpha = (int)(col.A * 128.0f);
     float t = 0.0f;
     t4Vector pos;
     tBxVertex verts[20];
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < NumPoints; i++) {
         float t2 = t * t;
-        pos = MultiplyMatrix(&matrix, t4Vector(t * t2, t2, t, 1.0f));
+        pos = MultiplyMatrix(&BezMat, t4Vector(t * t2, t2, t, 1.0f));
         verts[i].u = 0.0f;
         verts[i].v = 0.0f;
         verts[i].one = 1.0f;
@@ -391,25 +391,25 @@ void cGraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int
         verts[i].p = pos;
         t += step;
     }
-    RenderLineStrip(count, reinterpret_cast<const tBxVertex*>(verts), 0);
+    RenderLineStrip(NumPoints, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 
 INCLUDE_ASM("render/graphicsman", DeleteGridMesh__12cGraphicsManP9cGridMesh);
 #ifdef SKIP_ASM
-void cGraphicsMan::DeleteGridMesh(cGridMesh* mesh)
+void cGraphicsMan::DeleteGridMesh(cGridMesh* pData)
 {
-    mesh->Trash();
+    pData->Trash();
 }
 #endif
 
 INCLUDE_ASM("render/graphicsman", CreateScreenGrabTexture__12cGraphicsManR17tScreenGrabHandleUiUi);
 #ifdef SKIP_ASM
 // The base graphics manager makes no texture: the handle is left empty (PSP name).
-void cGraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height)
+void cGraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle& screenGrabHandle, unsigned int width, unsigned int height)
 {
-    handle.mMemory = 0;
-    handle.mTextureId = -1;
+    screenGrabHandle.mMemory = 0;
+    screenGrabHandle.mTextureId = -1;
 }
 #endif
 
@@ -449,10 +449,10 @@ void cGarbageMan::Purge()
 
 INCLUDE_ASM("render/graphicsman", DeformMeshMatrix__12cGraphicsManR8t4Matrix);
 #ifdef SKIP_ASM
-void cGraphicsMan::DeformMeshMatrix(t4Matrix& matrix)
+void cGraphicsMan::DeformMeshMatrix(t4Matrix& mat)
 {
     if (m_isInNIS[eRSCamera0]) {
-        matrix = cPlants::getDeformationMatrix(matrix.getOffset()) * matrix;
+        mat = cPlants::getDeformationMatrix(mat.getOffset()) * mat;
     }
 }
 #endif

@@ -29,13 +29,13 @@ public:
     static cBEEconInterface* getThis();
 
     static cBEEconInterface* instance;
-    int getMoney(int aiIndex) const;
-    unsigned int getTotalMoneyEarned(int rider) const;
-    int getMoney(int profile, eBECharacters character) const;
-    int reduceMoney(int profile, eBECharacters character, unsigned int amount);
+    int getMoney(int iRider) const;
+    unsigned int getTotalMoneyEarned(int iRider) const;
+    int getMoney(int iHuman, eBECharacters charType) const;
+    int reduceMoney(int iHuman, eBECharacters charType, unsigned int uiMoney);
     int getCollectableCash(eBEPeakID peak) const;
     int getMissionCash(int level) const;
-    unsigned int getTotalMoneyEarned(int profile, eBECharacters character) const;
+    unsigned int getTotalMoneyEarned(int iHuman, eBECharacters charType) const;
 };
 
 

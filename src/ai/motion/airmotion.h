@@ -17,14 +17,14 @@ public:
 // Derives from cRider virtually; its pointer to the shared cRider is at 0x04.
 class cAirMotion : public cAirMotionState, virtual public cRider {
 public:
-    bool checkTerrainCollisions(t4Vector& pos); // PSP name
+    bool checkTerrainCollisions(t4Vector& terrainNorm); // PSP name
     // Tests a line through the board along the rider's up axis and tells a hit object; returns the hit depth.
-    float intersectBoard(tIntersectInfo& info); // PSP name
+    float intersectBoard(tIntersectInfo& ti); // PSP name
     // Starts the landing animation that fits the spin speed (PSP names).
-    void chooseFakieLandAnim(float spinSpeed);
-    void chooseLandAnim(float spinSpeed);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void chooseFakieLandAnim(float normSpeed);
+    void chooseLandAnim(float normSpeed);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();

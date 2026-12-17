@@ -14,9 +14,9 @@ cOVSound::cOVSound()
 // Plays a menu sound through cSSXAudio (cSSXAudio::MenuSound).
 INCLUDE_ASM("fe/fesound", playSound__8cOVSoundi);
 #ifdef SKIP_ASM
-void cOVSound::playSound(int sound)
+void cOVSound::playSound(int e)
 {
-    switch (sound) {
+    switch (e) {
     case 1:
         cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGLeftRight);
         break;

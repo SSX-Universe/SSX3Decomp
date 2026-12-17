@@ -638,13 +638,13 @@ INCLUDE_ASM("ai/ai", isAILoadedAndReady__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isAILoadedAndReady()
 {
-    bool ready = true;
+    bool IsReady = true;
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
         if (!Riders[i]->isLoaded()) {
-            ready = false;
+            IsReady = false;
         }
     }
-    return ready;
+    return IsReady;
 }
 #endif
 
@@ -699,24 +699,24 @@ void cAI::swaploadPathFile(const char* filename)
 
 INCLUDE_ASM("ai/ai", swaploadInjectedPathFile__3cAIUiUiPc);
 #ifdef SKIP_ASM
-bool cAI::swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fileType, char* data)
+bool cAI::swaploadInjectedPathFile(unsigned int uiSectionID, unsigned int uiUID, char* data)
 {
-    int section = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(worldSectionID);
+    int section = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(uiSectionID);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     // Sections 17 to 21 have one file for free rides and event 11, another for game mode 6.
     if (section >= 17 && section <= 21) {
         if (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameEvent() == kGAMEEVENT_POINTS_PEAK3) {
-            if (fileType != 1) {
+            if (uiUID != 1) {
                 return false;
             }
         } else if (race->getGameMode() == kGAMEMODE_PNTSCHALLENGE) {
-            if (fileType != 2) {
+            if (uiUID != 2) {
                 return false;
             }
-        } else if (fileType == 1 || fileType == 2) {
+        } else if (uiUID == 1 || uiUID == 2) {
             return false;
         }
-    } else if (fileType == 1 || fileType == 2) {
+    } else if (uiUID == 1 || uiUID == 2) {
         return false;
     }
     if (section < kLOCATION_DEBUG) {
@@ -736,9 +736,9 @@ bool cAI::swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fil
 INCLUDE_ASM("ai/ai", removeInjectedFile__3cAIUi);
 #ifdef SKIP_ASM
 // Drops the AI paths injected by a course section as it unloads.
-void cAI::removeInjectedFile(unsigned int worldSectionID)
+void cAI::removeInjectedFile(unsigned int uiSectionID)
 {
-    if (SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(worldSectionID) < kLOCATION_DEBUG) {
+    if (SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(uiSectionID) < kLOCATION_DEBUG) {
         gPaths.removeInjectedPathFile();
     }
 }
@@ -771,7 +771,7 @@ INCLUDE_ASM("ai/ai", teleportRiderToEnd__3cAIi);
 #ifdef SKIP_ASM
 // Puts one rider (every rider when index is -1) 1000 units before the finish line of the first track path
 // that has one.
-void cAI::teleportRiderToEnd(int index)
+void cAI::teleportRiderToEnd(int rider)
 {
     int numPaths = gPaths.NumTrackPaths;
     for (int i = 0; i < numPaths; i++) {
@@ -785,7 +785,7 @@ void cAI::teleportRiderToEnd(int index)
             t4Vector finishPos = path->getPathPos(finish, 0);
             t4Vector startPos = path->getPathPos(start, 0);
             for (int j = 0; j < NumberOfRidersAllocated; j++) {
-                if (index == -1 || index == j) {
+                if (rider == -1 || rider == j) {
                     Riders[j]->setControlState(CS_Cruise);
                     Riders[j]->setMotionState(MS_Ground);
                     t4Vector direction = finishPos - startPos;
@@ -891,13 +891,13 @@ INCLUDE_ASM("ai/ai", isReadyToPurgeComputerRiders__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isReadyToPurgeComputerRiders()
 {
-    bool ready = true;
+    bool Ready = true;
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
         if (!Computers[i]->isSafeToDelete()) {
-            ready = false;
+            Ready = false;
         }
     }
-    return ready;
+    return Ready;
 }
 #endif
 
@@ -920,13 +920,13 @@ INCLUDE_ASM("ai/ai", isReadyToPurgeComputerActors__3cAI);
 #ifdef SKIP_ASM
 bool cAI::isReadyToPurgeComputerActors()
 {
-    bool ready = true;
+    bool Ready = true;
     for (int i = 0; i < NumberOfActorsAllocated; i++) {
         if (!Actors[i]->isSafeToDelete()) {
-            ready = false;
+            Ready = false;
         }
     }
-    return ready;
+    return Ready;
 }
 #endif
 
@@ -1138,7 +1138,7 @@ unsigned int cAI::syncCheckSum()
 
 INCLUDE_ASM("ai/ai", applyPlayerRulesCustom__3cAIP7cPlayeri);
 #ifdef SKIP_ASM
-void cAI::applyPlayerRulesCustom(cPlayer* player, int playerIndex)
+void cAI::applyPlayerRulesCustom(cPlayer* pPlayer, int playerIndex)
 {
     int boostMode = 1;
     if (cBERules::getNoBoost()) {
@@ -1148,32 +1148,32 @@ void cAI::applyPlayerRulesCustom(cPlayer* player, int playerIndex)
     } else if (cBERules::getLooseAdrenalin(playerIndex)) {
         boostMode = 2;
     }
-    player->setBoostMode(boostMode);
+    pPlayer->setBoostMode(boostMode);
     if (cBERules::getStartFullBoost(playerIndex)) {
-        player->mInitialBoostPower = 1.0f;
+        pPlayer->mInitialBoostPower = 1.0f;
     }
     if (cBERules::getKOBoostOnly()) {
-        player->mAllowedBoostPowerSources = 2;
+        pPlayer->mAllowedBoostPowerSources = 2;
     }
     if (cBERules::getNoUberTricks(playerIndex)) {
-        player->setUbersAllowed(0);
+        pPlayer->setUbersAllowed(0);
     } else if (cBERules::getNoUberRails()) {
-        player->setUbersAllowed(1);
+        pPlayer->setUbersAllowed(1);
     }
     if (cBERules::getFastRecovery(playerIndex)) {
-        player->mWipeoutRecoveryMode = kWRM_Faster;
+        pPlayer->mWipeoutRecoveryMode = kWRM_Faster;
     }
-    player->mLaunchDelaySecs = cBERules::getPlayerStartDelaySecs(playerIndex);
+    pPlayer->mLaunchDelaySecs = cBERules::getPlayerStartDelaySecs(playerIndex);
     cBENetworkInterface* network =
         static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     if (network->getIsNetworkGame()) {
         if (network->getIsRankedGame()) {
-            player->mForcedAttribLevel = 8;
+            pPlayer->mForcedAttribLevel = 8;
         }
     } else if (cBERules::getLevel1Character(playerIndex)) {
-        player->mForcedAttribLevel = 1;
+        pPlayer->mForcedAttribLevel = 1;
     }
-    cRiderMetrix* metrix = player->getMetrix();
+    cRiderMetrix* metrix = pPlayer->getMetrix();
     if (cBERules::getHalfPoints(playerIndex)) {
         metrix->mPointsMultiplier = 0.5f;
     }
@@ -1184,7 +1184,7 @@ void cAI::applyPlayerRulesCustom(cPlayer* player, int playerIndex)
 INCLUDE_ASM("ai/ai", applyComputerRulesCustom__3cAIP9cComputer);
 #ifdef SKIP_ASM
 // The raw boost mode and power source values have no PSP names here.
-void cAI::applyComputerRulesCustom(cComputer* computer)
+void cAI::applyComputerRulesCustom(cComputer* pComputer)
 {
     int boostMode = 1;
     if (cBERules::getNoBoost()) {
@@ -1194,17 +1194,17 @@ void cAI::applyComputerRulesCustom(cComputer* computer)
     } else if (cBERules::getLooseAdrenalin(0)) {
         boostMode = 2;
     }
-    computer->setBoostMode(boostMode);
+    pComputer->setBoostMode(boostMode);
     if (cBERules::getStartFullBoost(0)) {
-        computer->mInitialBoostPower = 1.0f;
+        pComputer->mInitialBoostPower = 1.0f;
     }
     if (cBERules::getKOBoostOnly()) {
-        computer->mAllowedBoostPowerSources = 2;
+        pComputer->mAllowedBoostPowerSources = 2;
     }
     if (cBERules::getNoUberRails()) {
-        computer->setUbersAllowed(1);
+        pComputer->setUbersAllowed(1);
     }
-    computer->mLaunchDelaySecs = cBERules::getAIStartDelaySecs();
+    pComputer->mLaunchDelaySecs = cBERules::getAIStartDelaySecs();
 }
 #endif
 
@@ -1221,43 +1221,43 @@ void cAI::updateOverlapList()
 
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAI::writeToReplayFrame(cReplayFramePtr* frame)
+void cAI::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(this), 0x28); // the cAIState base
+    data->write(reinterpret_cast<const char*>(this), 0x28); // the cAIState base
 
     for (int i = 0; i < NumberOfPlayersAllocated; i++) {
-        Players[i]->getRiderHandler()->writeToReplayFrame(frame);
+        Players[i]->getRiderHandler()->writeToReplayFrame(data);
     }
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
-        Computers[i]->getRiderHandler()->writeToReplayFrame(frame);
+        Computers[i]->getRiderHandler()->writeToReplayFrame(data);
     }
     for (int i = 0; i < NumberOfActorsAllocated; i++) {
-        Actors[i]->getRiderHandler()->writeToReplayFrame(frame);
+        Actors[i]->getRiderHandler()->writeToReplayFrame(data);
     }
-    cRenderStateMan::writeToReplayFrame(frame);
+    cRenderStateMan::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAI::readFromReplayFrame(cReplayFramePtr* frame)
+void cAI::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(this), 0x28); // the cAIState base
+    data->read(reinterpret_cast<char*>(this), 0x28); // the cAIState base
     tAIState state = CurrentAIState;
     forceAIState(PreviousAIState);
     PreviousAIStateHandler = CurrentAIStateHandler;
     forceAIState(state);
 
     for (int i = 0; i < NumberOfPlayersAllocated; i++) {
-        Players[i]->getRiderHandler()->readFromReplayFrame(frame);
+        Players[i]->getRiderHandler()->readFromReplayFrame(data);
     }
     for (int i = 0; i < NumberOfComputersAllocated; i++) {
-        Computers[i]->getRiderHandler()->readFromReplayFrame(frame);
+        Computers[i]->getRiderHandler()->readFromReplayFrame(data);
     }
     for (int i = 0; i < NumberOfActorsAllocated; i++) {
-        Actors[i]->getRiderHandler()->readFromReplayFrame(frame);
+        Actors[i]->getRiderHandler()->readFromReplayFrame(data);
     }
-    cRenderStateMan::readFromReplayFrame(frame);
+    cRenderStateMan::readFromReplayFrame(data);
 }
 #endif
 

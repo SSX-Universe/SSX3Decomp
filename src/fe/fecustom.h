@@ -13,8 +13,8 @@ class cFECustom : public cUICustomInterface {
 public:
     cFECustom(); // the default constructor (never called)
     cFECustom(cUIEngine* engine);
-    unsigned char getPlayerCtrlMask(char userNum) const;
-    void setPlayerCtrlMask(char userNum, unsigned char mask); // PSP name
+    unsigned char getPlayerCtrlMask(char index) const;
+    void setPlayerCtrlMask(char index, unsigned char mask); // PSP name
     void setProfileLaunchScreen(unsigned int s); // PSP name
     // Virtual order from _vt$9cFECustom.
     virtual ~cFECustom();

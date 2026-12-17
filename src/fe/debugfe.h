@@ -29,23 +29,23 @@ struct tLocationInfo {
 class cTrackFileMan {
 public:
     void scanLocations();
-    void scanTrackIndex(const char* indexFile);
+    void scanTrackIndex(const char* indexname);
     // Marks the sections found in the big file; false if it couldn't be read.
-    bool checkLocation(int count, cWorld::tWorldSectionScan* sections, const char* bigFile);
-    bool checkLocation(const char* file, const char* bigFile);
+    bool checkLocation(int iNumSectionScan, cWorld::tWorldSectionScan* pSectionScan, const char* sBigFile);
+    bool checkLocation(const char* sLocationFile, const char* sBigFile);
     // Whether a location can start a world circuit or big mountain run.
-    bool testWCBAMStartLocation(eBELocationID location);
-    int getNextWCBAMStartLocation(int location);
-    int getPrevWCBAMStartLocation(int location);
-    bool legalTrackMode(int location, eBEGameMode mode);
+    bool testWCBAMStartLocation(eBELocationID loc);
+    int getNextWCBAMStartLocation(int i);
+    int getPrevWCBAMStartLocation(int i);
+    bool legalTrackMode(int i, eBEGameMode mode);
     int getNextLocation(int location, eBEGameMode mode);
     int getPrevLocation(int location, eBEGameMode mode);
     // PSP inlines.
     int getNumWCBAMStartLocation() { return NumWCBAMStartLocations; }
-    bool isWCBAMStartLocation(int location) { return LocationInfo[location].bIsWCBAMStart; }
-    eBELocationID getLocationID(int location) { return LocationInfo[location].locationID; }
-    bool isBAMLocation(int location) { return LocationInfo[location].bIsBAM; }
-    const char* getLocationFile(int location) { return LocationInfo[location].File; }
+    bool isWCBAMStartLocation(int i) { return LocationInfo[i].bIsWCBAMStart; }
+    eBELocationID getLocationID(int i) { return LocationInfo[i].locationID; }
+    bool isBAMLocation(int i) { return LocationInfo[i].bIsBAM; }
+    const char* getLocationFile(int i) { return LocationInfo[i].File; }
 
     /* 0x0000 */ int NumLocations;
     /* 0x0004 */ tLocationInfo LocationInfo[256];
@@ -78,7 +78,7 @@ public:
         MEM_fill(History, 0, sizeof(History));
     }
     void update();
-    void draw(int textureId);
+    void draw(int tid);
 
     // PSP names and layout.
     /* 0x000 */ t2Vector Angle;
@@ -101,7 +101,7 @@ public:
     cDebugMenuScreen();
     virtual void update();
     int getMaxAIRiders(eBEGamePath path, eBEGameMode mode, eBEGameEvent event);
-    void setGamePath(int path);
+    void setGamePath(int newPath);
     // Unnamed: in a network game, connects to the other test machine (its address depends on this machine's own),
     // waits for the channel, then starts the game session and VoIP. It doesn't use this.
     void connectNetworkGame(); // descriptive name

@@ -10,14 +10,14 @@
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringRC9cBXString);
 #ifdef SKIP_ASM
-cBXString::cBXString(const cBXString& other)
+cBXString::cBXString(const cBXString& src)
 {
-    if (other.getData()->NumRefs >= 0) {
-        Str = other.Str;
+    if (src.getData()->NumRefs >= 0) {
+        Str = src.Str;
         getData()->NumRefs++;
     } else {
         init();
-        *this = other.Str;
+        *this = src.Str;
     }
 }
 #endif
@@ -25,17 +25,17 @@ cBXString::cBXString(const cBXString& other)
 INCLUDE_ASM("bx/bxstring", allocBuffer__9cBXStringi);
 #ifdef SKIP_ASM
 // Gives the string a new, unshared buffer that holds length characters.
-void cBXString::allocBuffer(int length)
+void cBXString::allocBuffer(int len)
 {
-    if (length == 0) {
+    if (len == 0) {
         init();
     } else {
         tStringData* data = reinterpret_cast<tStringData*>(
-            new ("cStringData", 0x20000000, 0) char[length + 1 + sizeof(tStringData)]);
+            new ("cStringData", 0x20000000, 0) char[len + 1 + sizeof(tStringData)]);
         data->NumRefs = 1;
-        data->data()[length] = '\0';
-        data->DataLength = length;
-        data->AllocLength = length;
+        data->data()[len] = '\0';
+        data->DataLength = len;
+        data->AllocLength = len;
         Str = data->data();
     }
 }
@@ -72,11 +72,11 @@ void cBXString::copyBeforeWrite()
 INCLUDE_ASM("bx/bxstring", allocBeforeWrite__9cBXStringi);
 #ifdef SKIP_ASM
 // Gives the string a buffer of its own that holds at least length characters.
-void cBXString::allocBeforeWrite(int length)
+void cBXString::allocBeforeWrite(int nLen)
 {
-    if (getData()->NumRefs > 1 || getAllocLength() < length) {
+    if (getData()->NumRefs > 1 || getAllocLength() < nLen) {
         release();
-        allocBuffer(length);
+        allocBuffer(nLen);
     }
 }
 #endif
@@ -84,14 +84,14 @@ void cBXString::allocBeforeWrite(int length)
 INCLUDE_ASM("bx/bxstring", allocCopy__C9cBXStringR9cBXStringiii);
 #ifdef SKIP_ASM
 // Makes dest a copy of copyLength characters from copyIndex, with room for extraLength more.
-void cBXString::allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const
+void cBXString::allocCopy(cBXString& dest, int len, int start, int extra) const
 {
-    int length = copyLength + extraLength;
-    if (length == 0) {
+    int newlen = len + extra;
+    if (newlen == 0) {
         dest.init();
     } else {
-        dest.allocBuffer(length);
-        memcpy(dest.Str, Str + copyIndex, copyLength);
+        dest.allocBuffer(newlen);
+        memcpy(dest.Str, Str + start, len);
     }
 }
 #endif
@@ -110,13 +110,13 @@ cBXString::~cBXString()
 
 INCLUDE_ASM("bx/bxstring", __9cBXStringPCc);
 #ifdef SKIP_ASM
-cBXString::cBXString(const char* str)
+cBXString::cBXString(const char* src)
 {
     init();
-    int length = str ? strlen(str) : 0;
+    int length = src ? strlen(src) : 0;
     if (length) {
         allocBuffer(length);
-        memcpy(Str, str, length);
+        memcpy(Str, src, length);
     }
 }
 #endif
@@ -140,13 +140,13 @@ cBXString::cBXString(const char* str, unsigned int length)
 INCLUDE_ASM("bx/bxstring", assignCopy__9cBXStringiPCc);
 #ifdef SKIP_ASM
 // Replaces the characters with the first length characters of str. Retail tests against the empty literal.
-void cBXString::assignCopy(int length, const char* str)
+void cBXString::assignCopy(int len, const char* src)
 {
-    allocBeforeWrite(length);
+    allocBeforeWrite(len);
     if (Str != "") {
-        memcpy(Str, str, length);
-        getData()->DataLength = length;
-        Str[length] = '\0';
+        memcpy(Str, src, len);
+        getData()->DataLength = len;
+        Str[len] = '\0';
     }
 }
 #endif
@@ -155,14 +155,14 @@ INCLUDE_ASM("bx/bxstring", __as__9cBXStringRC9cBXString);
 #ifdef SKIP_ASM
 // Shares the other buffer, or copies the characters when either buffer must not be shared. Retail tests
 // against the empty literal.
-const cBXString& cBXString::operator=(const cBXString& other)
+const cBXString& cBXString::operator=(const cBXString& src)
 {
-    if (Str != other.Str) {
-        if ((getData()->NumRefs < 0 && Str != "") || other.getData()->NumRefs < 0) {
-            assignCopy(other.length(), other.Str);
+    if (Str != src.Str) {
+        if ((getData()->NumRefs < 0 && Str != "") || src.getData()->NumRefs < 0) {
+            assignCopy(src.length(), src.Str);
         } else {
             release();
-            Str = other.Str;
+            Str = src.Str;
             getData()->NumRefs++;
         }
     }
@@ -182,13 +182,13 @@ const cBXString& cBXString::operator=(const char* str)
 INCLUDE_ASM("bx/bxstring", concatCopy__9cBXStringiPCciT2);
 #ifdef SKIP_ASM
 // Builds a new buffer from length1 characters of str1 followed by length2 characters of str2.
-void cBXString::concatCopy(int length1, const char* str1, int length2, const char* str2)
+void cBXString::concatCopy(int len1, const char* src1, int len2, const char* src2)
 {
-    int length = length1 + length2;
-    if (length != 0) {
-        allocBuffer(length);
-        memcpy(Str, str1, length1);
-        memcpy(Str + length1, str2, length2);
+    int len = len1 + len2;
+    if (len != 0) {
+        allocBuffer(len);
+        memcpy(Str, src1, len1);
+        memcpy(Str + len1, src2, len2);
     }
 }
 #endif
@@ -206,17 +206,17 @@ cBXString operator+(const cBXString& string1, const cBXString& string2)
 INCLUDE_ASM("bx/bxstring", __pl__FRC9cBXStringPCc);
 #ifdef SKIP_ASM
 // A null C string counts as empty.
-cBXString operator+(const cBXString& string, const char* str)
+cBXString operator+(const cBXString& str, const char* src)
 {
     cBXString result;
     int length;
-    const int& count = string.getData()->DataLength; // bound before strlen, as in retail
-    if (str != 0) {
-        length = strlen(str);
+    const int& count = str.getData()->DataLength; // bound before strlen, as in retail
+    if (src != 0) {
+        length = strlen(src);
     } else {
         length = 0;
     }
-    result.concatCopy(count, string, length, str);
+    result.concatCopy(count, str, length, src);
     return result;
 }
 #endif
@@ -316,13 +316,13 @@ const cBXString& cBXString::operator+=(const cBXString& string)
 INCLUDE_ASM("bx/bxstring", getBuffer__9cBXStringi);
 #ifdef SKIP_ASM
 // A writable buffer for at least length characters that this string doesn't share.
-char* cBXString::getBuffer(int length)
+char* cBXString::getBuffer(int minlen)
 {
-    if (getData()->NumRefs > 1 || getAllocLength() < length) {
+    if (getData()->NumRefs > 1 || getAllocLength() < minlen) {
         cBXString old(*this);
         int oldLength = old.length();
         release();
-        allocBuffer(oldLength >? length);
+        allocBuffer(oldLength >? minlen);
         memcpy(Str, old.Str, oldLength);
         getData()->DataLength = oldLength;
         Str[oldLength] = 0;
@@ -334,17 +334,17 @@ char* cBXString::getBuffer(int length)
 INCLUDE_ASM("bx/bxstring", releaseBuffer__9cBXStringi);
 #ifdef SKIP_ASM
 // Sets the length after the characters were written directly; -1 measures them. Retail tests against the empty literal.
-void cBXString::releaseBuffer(int length)
+void cBXString::releaseBuffer(int newlen)
 {
     copyBeforeWrite();
-    if (length == -1)
+    if (newlen == -1)
     {
-        length = strlen(Str);
+        newlen = strlen(Str);
     }
     if (Str != "")
     {
-        getData()->DataLength = length;
-        Str[length] = 0;
+        getData()->DataLength = newlen;
+        Str[newlen] = 0;
     }
 }
 #endif
@@ -427,8 +427,8 @@ INCLUDE_ASM("bx/bxstring", reverseFind__C9cBXStringc);
 #ifdef SKIP_ASM
 int cBXString::reverseFind(char ch) const
 {
-    const char* found = strrchr(Str, ch);
-    return found ? found - Str : -1;
+    const char* p = strrchr(Str, ch);
+    return p ? p - Str : -1;
 }
 #endif
 

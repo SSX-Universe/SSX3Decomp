@@ -76,61 +76,61 @@ public:
     void attackTargetCruise(tCruiseCmd& cmd);
     cComputer(bool isActor);
     ~cComputer();
-    virtual void getControlCmd(tControlCmd& cmd);
-    virtual float scorePath(cAIPath* path); // cRider slot 20 (PSP name)
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
-    void setCruiseLogic(int id)
+    virtual void getControlCmd(tControlCmd& _cmd);
+    virtual float scorePath(cAIPath* CurrentPath); // cRider slot 20 (PSP name)
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
+    void setCruiseLogic(int logic)
     {
-        cruiseLogic = mCruiseLogic[id];
-        mCruiseLogicID = id;
+        cruiseLogic = mCruiseLogic[logic];
+        mCruiseLogicID = logic;
     }
     void reInit();      // see docs/unnamed_symbols.md
     // Unnamed (devvy: calcTilt): how steeply a direction runs along the rider's slope, scaled by the accuracy.
     float calcTilt(const t4Vector* direction);
     bool checkForRail();      // see docs/unnamed_symbols.md
-    float calculateDifficultyScore(bool first, bool second, bool third);
+    float calculateDifficultyScore(bool IsEasy, bool IsMedium, bool IsHard);
     void Init();
     void getCruiseCmd(tCruiseCmd& cmd);
-    void setIndividualRiderDifficulty(int level, eBEDifficultyLevel difficulty);
-    bool checkForPunching(bool& right);
+    void setIndividualRiderDifficulty(int CurrentRiderID, eBEDifficultyLevel DifficultyLevel);
+    bool checkForPunching(bool& isPunchRight);
     bool checkForBlock();
-    bool checkForJumpEvent(float& speed, bool& inRange, bool& flag3, bool& flag2, bool& flag1, bool& flag0);
+    bool checkForJumpEvent(float& approachSpeed, bool& isPrewind, bool& toPipe, bool& toRail, bool& isSpin, bool& isFlip);
     void initRiderDifficulty();
     void setupRecklessCrouch(tCruiseCmd& cmd);
     void setupCrouch(tCruiseCmd& cmd);
     void updateRiderDifficulty();
     void setAttributeLevels();
-    int updateRiderPathDifficulty(int level, int index);
+    int updateRiderPathDifficulty(int RiderID, int Heat);
     void resetCounters();
     bool checkForReset();
-    bool checkForBoardPress(bool& press);
-    bool checkForTargets(bool& attack);
+    bool checkForBoardPress(bool& isReversed);
+    bool checkForTargets(bool& isAttack);
     bool shouldRiderUber();
-    bool checkForSpeedZone(float& speed, bool& inZone);
+    bool checkForSpeedZone(float& zoneSpeed, bool& isInZone);
     bool shouldRiderTweak();
     bool shouldRiderGrab();
     bool isAboutToRail(float airTime) const { return mToRail && airTime < 1.0f; }
     // The grab for a jump with this much air time (an uber, a tweak or a plain grab), or -1 for none.
     int chooseGrabMain(float airTime);
-    int chooseRandomUberGrab(float airTime);
+    int chooseRandomUberGrab(float time);
     int chooseRandomTweakGrab(float airTime);
     int chooseRandomGrab(float airTime);
     bool shouldRiderWipeout();
-    void setupPrewindState(bool spin, bool flip, bool toRail, bool toPipe);
+    void setupPrewindState(bool isSpin, bool isFlip, bool toRail, bool toPipe);
     void getWipeoutCmd(tWipeoutCmd& cmd);
     void getPrewindCmd(tPrewindCmd& cmd);
     void getBoardPressCmd(tBoardPressCmd& cmd);
     t4Vector calculateTargetPos();
     // The stick value that turns towards the target.
-    float calcTurn(const t4Vector& target);
+    float calcTurn(const t4Vector& desiredPos);
     void getRailslideCmd(tRailslideCmd& cmd);
     void getSpinCmd(tSpinCmd& cmd);
     void getNaturalAirCmd(tNaturalAirCmd& cmd);
     void getGateCmd(tGateCmd& cmd);
     float setupWarp();
     void setupEndSpin(float airTime);
-    bool checkForAttack(int aiIndex);
+    bool checkForAttack(int oppID);
     int myOpponentIndex();
     cRider* getRival();
     void setInput(cInput* input) { Input = input; } // PSP name

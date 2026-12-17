@@ -43,7 +43,7 @@ public:
 // Eases the load screens' progress value towards each new target (PSP name and layout). Size 0x20.
 class cLoadTimer {
 public:
-    void startload(float time);
+    void startload(float estimate);
     void setnextpercent(float percent);
     void update();
     void endload();
@@ -80,8 +80,8 @@ public:
     virtual void timerCallback() = 0;
     // Runs the timer callbacks that are due, then wakes the main thread.
     void timerFunction();
-    int run(cExecutionMan* execMan, int argc, char** argv);
-    void setNextModule(cAppModule* module);
+    int run(cExecutionMan* ex, int ac, char** av);
+    void setNextModule(cAppModule* next);
     void checkHalt();
     void mainLoop();
     void wakeup();
@@ -103,7 +103,7 @@ public:
     float getFrameRate() { return FrameRate; }
     int getTimerTick() { return TimerTick; }
     int getAIUpdatesPerRender() { return AIUpdatesPerRender; } // the PSP build calls 0xC AIUpdatesPerRender
-    void setAIUpdatesPerRender(int lock) { AIUpdatesPerRender = lock; }
+    void setAIUpdatesPerRender(int aiupdatesperrender) { AIUpdatesPerRender = aiupdatesperrender; }
     cAppModule* getActiveModule() { return ActiveModule; }
     cLoadTimer* getLoadTimer() { return &LoadTimer; }
     void lockThirtyFps(bool lock) { mLock30Fps = lock; }

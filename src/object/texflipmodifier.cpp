@@ -7,21 +7,21 @@
 
 INCLUDE_ASM("object/texflipmodifier", __16cTexFlipModifierRC15tAddTexFlipDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-cTexFlipModifier::cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord* instance)
+cTexFlipModifier::cTexFlipModifier(const tAddTexFlipData& tdata, tInstanceRecord* inst)
 {
-    Instance = instance;
+    Instance = inst;
     TexIndex = 0;
     NumMaterials = 0;
     NumTexFlipMaterials = 0;
-    Type = data.Type;
-    Speed = data.Speed * (1.0f / cAppMan::getAppMan()->getTimerHz());
-    Dir = data.Dir;
+    Type = tdata.Type;
+    Speed = tdata.Speed * (1.0f / cAppMan::getAppMan()->getTimerHz());
+    Dir = tdata.Dir;
     Time = 0.0f;
     BaseSpeed = Speed;
-    if (data.StartId < Time) {
+    if (tdata.StartId < Time) {
         TexIndex = static_cast<int>(EA::Math::fCeil(frand(8.0f)));
     } else {
-        TexIndex = data.StartId;
+        TexIndex = tdata.StartId;
     }
     setupTexFlip();
 }
@@ -29,10 +29,10 @@ cTexFlipModifier::cTexFlipModifier(const tAddTexFlipData& data, tInstanceRecord*
 
 INCLUDE_ASM("object/texflipmodifier", __16cTexFlipModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTexFlipModifier::cTexFlipModifier(cBxReplayFrame* frame)
+cTexFlipModifier::cTexFlipModifier(cBxReplayFrame* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cTexFlipModifierState*>(this)), sizeof(cTexFlipModifierState));
-    Instance = frame->readReplayInstance();
+    data->read(reinterpret_cast<char*>(static_cast<cTexFlipModifierState*>(this)), sizeof(cTexFlipModifierState));
+    Instance = data->readReplayInstance();
     setupTexFlip();
 }
 #endif
@@ -81,12 +81,12 @@ void cTexFlipModifier::setupTexFlip()
 INCLUDE_ASM("object/texflipmodifier", setTexIndex__16cTexFlipModifieri);
 #ifdef SKIP_ASM
 // Picks a texture; an index past the end gives the last one.
-void cTexFlipModifier::setTexIndex(int index)
+void cTexFlipModifier::setTexIndex(int texindex)
 {
-    if (index >= getNumTextures()) {
-        index = getNumTextures() - 1;
+    if (texindex >= getNumTextures()) {
+        texindex = getNumTextures() - 1;
     }
-    TexIndex = index;
+    TexIndex = texindex;
     setupMaterialRecords();
 }
 #endif
@@ -153,15 +153,15 @@ void cTexFlipModifier::update()
 INCLUDE_ASM("object/texflipmodifier", signal__16cTexFlipModifierif);
 #ifdef SKIP_ASM
 // The signal numbers have no names: 300 sets the speed, 301 picks a texture and 302 steps to the next one.
-void cTexFlipModifier::signal(int signal, float value)
+void cTexFlipModifier::signal(int signal, float arg)
 {
     switch (signal) {
     case 300:
-        Speed = value;
+        Speed = arg;
         break;
     case 301:
-        if (value >= 0.0f && value < 9.0f) {
-            TexIndex = static_cast<int>(EA::Math::fCeil(value));
+        if (arg >= 0.0f && arg < 9.0f) {
+            TexIndex = static_cast<int>(EA::Math::fCeil(arg));
             setTexIndex(TexIndex);
         }
         break;
@@ -178,10 +178,10 @@ void cTexFlipModifier::signal(int signal, float value)
 
 INCLUDE_ASM("object/texflipmodifier", writeToReplayFrame__16cTexFlipModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cTexFlipModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cTexFlipModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cTexFlipModifierState*>(this)),
+    data->write(reinterpret_cast<const char*>(static_cast<cTexFlipModifierState*>(this)),
                  sizeof(cTexFlipModifierState));
-    frame->writeReplayInstance(Instance);
+    data->writeReplayInstance(Instance);
 }
 #endif

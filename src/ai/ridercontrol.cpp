@@ -26,58 +26,58 @@
 INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
 #ifdef SKIP_ASM
 // Slides the lean towards the new value; below full speed the lean is scaled down.
-void cRider::setupLean(float lean)
+void cRider::setupLean(float desLean)
 {
     float speedScale = ~Velocity / 694.5388f;
     if (speedScale < 1.0f) {
-        lean *= speedScale;
+        desLean *= speedScale;
     }
-    float speed = bracket(0.1f, cfm_sav::Physics_Lean_kLeanAvgRate * EA::Math::fAbs(lean - Lean.Value), cfm_sav::Physics_Lean_kLeanMaxRate);
+    float speed = bracket(0.1f, cfm_sav::Physics_Lean_kLeanAvgRate * EA::Math::fAbs(desLean - Lean.Value), cfm_sav::Physics_Lean_kLeanMaxRate);
     float rate = speed;
     if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder || SurfaceType == eST_Impassable) {
         rate *= cfm_sav::Physics_Lean_kLeanRatePowderDamp;
     }
-    Lean.RateSlide(lean, rate * (1.0f / 60.0f));
+    Lean.RateSlide(desLean, rate * (1.0f / 60.0f));
 }
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", setupRailBalance__6cRiderf);
 #ifdef SKIP_ASM
 // The slide speed grows with the distance to the new balance.
-void cRider::setupRailBalance(float balance)
+void cRider::setupRailBalance(float desBal)
 {
-    float speed = bracket(0.1f, 7.0f * EA::Math::fAbs(balance - RailBalance.Value), 8.0f);
-    RailBalance.RateSlide(balance, speed * (1.0f / 60.0f));
+    float desRate = bracket(0.1f, 7.0f * EA::Math::fAbs(desBal - RailBalance.Value), 8.0f);
+    RailBalance.RateSlide(desBal, desRate * (1.0f / 60.0f));
 }
 #endif
 
 INCLUDE_ASM("ai/ridercontrol", setupCrouchBrake__6cRiderff);
 #ifdef SKIP_ASM
 // Crouching and braking exclude each other: one slider must be back at 0 before the other moves.
-void cRider::setupCrouchBrake(float crouch, float brake)
+void cRider::setupCrouchBrake(float desCrouch, float desBrake)
 {
-    if (crouch > 0.0f && Brake.Value != 0.0f) {
+    if (desCrouch > 0.0f && Brake.Value != 0.0f) {
         Brake.RateSlide(0.0f, 0.041662414f);
         return;
     }
-    if (brake > 0.0f && Crouch.Value != 0.0f) {
+    if (desBrake > 0.0f && Crouch.Value != 0.0f) {
         Crouch.RateSlide(0.0f, 0.10000183f);
         return;
     }
-    if (crouch > 0.0f && Brake.Value != 0.0f) {
-        crouch = 0.0f;
+    if (desCrouch > 0.0f && Brake.Value != 0.0f) {
+        desCrouch = 0.0f;
     }
-    float distance = EA::Math::fAbs(crouch - Crouch.Value);
+    float distance = EA::Math::fAbs(desCrouch - Crouch.Value);
     float rate = distance >= 0.1f ? distance * 0.10000183f : 0.010000183f;
-    Crouch.RateSlide(crouch, rate);
+    Crouch.RateSlide(desCrouch, rate);
 
-    if (brake > 0.0f && (Crouch.Value > 0.0f || Velocity * SlipDir < 0.0f)) {
-        brake = 0.0f;
+    if (desBrake > 0.0f && (Crouch.Value > 0.0f || Velocity * SlipDir < 0.0f)) {
+        desBrake = 0.0f;
     }
     if ((EA::Math::fAbs(Brake.Value) <= 0.1f && Lean.Value < 0.0f) || (Brake.Value < -0.1f && Lean.Value < 0.1f)) {
-        brake = -brake;
+        desBrake = -desBrake;
     }
-    Brake.RateSlide(brake, bracket(0.1f, EA::Math::fAbs(brake - Brake.Value), 1.0f) * 0.041662414f);
+    Brake.RateSlide(desBrake, bracket(0.1f, EA::Math::fAbs(desBrake - Brake.Value), 1.0f) * 0.041662414f);
 }
 #endif
 
@@ -85,12 +85,12 @@ INCLUDE_ASM("ai/ridercontrol", setupBoostWarp__6cRiderbT1);
 #ifdef SKIP_ASM
 // Starts a boost warp sized by how full the boost bar is (with the turbo sound), or turns it off. While a boost
 // mode is on and no speed boost runs, a low uber state drains the bar a little.
-void cRider::setupBoostWarp(bool unknown1, bool unknown2)
+void cRider::setupBoostWarp(bool isHeld, bool isPressed)
 {
-    if (unknown2) {
+    if (isPressed) {
         RiderHandler->setCheatInput(0);
     }
-    if (unknown1 && BoostPowerBar > 0.0f) {
+    if (isHeld && BoostPowerBar > 0.0f) {
         if (BoostWarp == 0.0f) {
             float full = 1.0f;
             float low = 0.25f;
@@ -101,13 +101,13 @@ void cRider::setupBoostWarp(bool unknown1, bool unknown2)
             } else {
                 BoostWarp = low;
             }
-            cAudioInterface::bxAudio()->TurboOn(this, unknown2);
+            cAudioInterface::bxAudio()->TurboOn(this, isPressed);
         }
         if (SpeedBoostSec == 0.0f && mBoostMode != kBOOST_Unlimited && UberState < eUS_SuperUberMax) {
             BoostPowerBar -= 0.0015067994f;
         }
     } else {
-        if (unknown1 && unknown2) {
+        if (isHeld && isPressed) {
             cAudioInterface::bxAudio()->TurboDeny(this);
         }
         if (BoostWarp > 0.0f) {
@@ -131,17 +131,17 @@ static const float kMinHopPenaltyTime = cfm_sav::Physics_Jump_kMinHopPenaltyTime
 static const float kHopPenalty = cfm_sav::Physics_Jump_kHopPenalty;
 static const float kUpdateTime = 1.0f / 60.0f; // seconds per AI tick
 
-void cRider::applyJumpPop(float scale)
+void cRider::applyJumpPop(float jumpPower)
 {
     float speed = ~Velocity;
     t4Vector startVelocity = Velocity;
     bool isPipe = false;
     float pop;
-    if (scale < 0.0f) {
+    if (jumpPower < 0.0f) {
         pop = kph2cps(kNaturalAirPopStrength);
         getRiderHandler()->notifyNaturalAir();
     } else {
-        pop = scale * scale;
+        pop = jumpPower * jumpPower;
         if (speed < kph2cps(kMaxPopStrengthSpeed)) {
             pop *= kph2cps(kMinPopStrength) + speed * ((kMaxPopStrength - kMinPopStrength) * (1.0f / kMaxPopStrengthSpeed));
         } else {
@@ -210,7 +210,7 @@ void cRider::applyJumpPop(float scale)
         Velocity *= TerminalVelocity / newSpeed;
     }
 
-    if (scale >= 0.0f && !isOnHalfPipeCourse()) {
+    if (jumpPower >= 0.0f && !isOnHalfPipeCourse()) {
         float elapsed = (AITick() - getRiderHandler()->getAITickOnGainFocus()) * kUpdateTime;
         float factor;
         if (elapsed <= kMinHopPenaltyTime) {
@@ -232,7 +232,7 @@ void cRider::applyJumpPop(float scale)
     } else {
         VerticalJump = 0.0f;
     }
-    DidPop = scale > 0.0f;
+    DidPop = jumpPower > 0.0f;
 }
 #endif
 
@@ -421,12 +421,12 @@ INCLUDE_ASM("ai/ridercontrol", snapAxisIncrement__6cRiderRfT1ff);
 #ifdef SKIP_ASM
 // Snaps a stick direction to the nearest multiple of step (radians), keeping its length; components within eps
 // of zero count as zero.
-void cRider::snapAxisIncrement(float& y, float& x, float step, float eps)
+void cRider::snapAxisIncrement(float& y, float& x, float rad, float deadZone)
 {
-    if (EA::Math::fAbs(x) <= eps) {
+    if (EA::Math::fAbs(x) <= deadZone) {
         x = 0.0f;
     }
-    if (EA::Math::fAbs(y) <= eps) {
+    if (EA::Math::fAbs(y) <= deadZone) {
         y = 0.0f;
     }
     float px = x;
@@ -436,7 +436,7 @@ void cRider::snapAxisIncrement(float& y, float& x, float step, float eps)
         return;
     }
     float angle = EA::Math::fATan2(py, px);
-    float steps = angle / step;
+    float steps = angle / rad;
     float rounded;
     if (angle < 0.0f) {
         rounded = steps + -0.5f;
@@ -444,7 +444,7 @@ void cRider::snapAxisIncrement(float& y, float& x, float step, float eps)
         rounded = steps + 0.5f;
     }
     float s, c;
-    EA::Math::fSinCos(static_cast<int>(rounded) * step, s, c);
+    EA::Math::fSinCos(static_cast<int>(rounded) * rad, s, c);
     x = bracket(-1.0f, c * length, 1.0f);
     y = bracket(-1.0f, s * length, 1.0f);
     if (EA::Math::fAbs(x) < 0.001f) {
@@ -594,15 +594,15 @@ void cRider::checkForProximityAction()
 INCLUDE_ASM("ai/ridercontrol", checkForReset__6cRiderb10eAutoReset);
 #ifdef SKIP_ASM
 // Starts a reset (forced, or for an automatic reason); false when there is nothing to do.
-bool cRider::checkForReset(bool force, eAutoReset reason)
+bool cRider::checkForReset(bool isResetInput, eAutoReset forceAutoReset)
 {
-    if (force || reason != eAR_None) {
+    if (isResetInput || forceAutoReset != eAR_None) {
         SpeedBoostSec = 0.0f;
         TrickBoostSec = 0.0f;
-        if (reason == eAR_ResetSurface || reason == eAR_Scripted) {
+        if (forceAutoReset == eAR_ResetSurface || forceAutoReset == eAR_Scripted) {
             RiderMetrix->evAutoResetSurface();
         }
-        RiderHandler->setIsAutoReset(reason != eAR_None);
+        RiderHandler->setIsAutoReset(forceAutoReset != eAR_None);
         setControlState(CS_Reset);
         setMotionState(MS_Static);
         cAudioInterface::bxAudio()->PlayerResetEvent(this);
@@ -617,9 +617,9 @@ INCLUDE_ASM("ai/ridercontrol", checkForBoardPress__6cRiderf);
 #ifdef SKIP_ASM
 // Starts a nose (positive) or tail board press. Not while riding a rail frontside or backside, or in the air
 // when moving against the slip direction.
-bool cRider::checkForBoardPress(float amount)
+bool cRider::checkForBoardPress(float boardPress)
 {
-    if (amount == 0.0f) {
+    if (boardPress == 0.0f) {
         return false;
     }
     if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
@@ -628,7 +628,7 @@ bool cRider::checkForBoardPress(float amount)
     if (getMotionState() == 0 && Velocity * SlipDir < 0.0f) {
         return false;
     }
-    if (amount > 0.0f) {
+    if (boardPress > 0.0f) {
         RiderAnim->play(kAID_NoseInto, false, -1.0f); // nose press
         PressMode = kPM_Nose;
     } else {
@@ -643,12 +643,12 @@ bool cRider::checkForBoardPress(float amount)
 INCLUDE_ASM("ai/ridercontrol", checkForPrewind__6cRiderbT1);
 #ifdef SKIP_ASM
 // Switches to the prewind control. Forced calls also tell the cheat effects.
-bool cRider::checkForPrewind(bool pressed, bool force)
+bool cRider::checkForPrewind(bool isJumpHeld, bool isJumpPressed)
 {
-    if (force) {
+    if (isJumpPressed) {
         RiderHandler->setCheatInput(1);
     }
-    if ((JumpHeldSec == 0.0f && pressed) || force) {
+    if ((JumpHeldSec == 0.0f && isJumpHeld) || isJumpPressed) {
         if (getControlState() == CS_BoardPress) {
             RiderHandler->cBoardPressControl::forceExit();
         }

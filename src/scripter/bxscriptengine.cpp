@@ -113,12 +113,12 @@ void cBXScriptEngine::Update()
 INCLUDE_ASM("scripter/bxscriptengine", AttachScript__15cBXScriptEnginePvi);
 #ifdef SKIP_ASM
 // Attaches script data to an empty slot of the script database. Returns false if the slot is in use.
-bool cBXScriptEngine::AttachScript(void* scriptData, int index)
+bool cBXScriptEngine::AttachScript(void* pScriptData, int scriptIndex)
 {
-    if (mpScriptDatabase[index].pScriptData != 0) {
+    if (mpScriptDatabase[scriptIndex].pScriptData != 0) {
         return false;
     }
-    mpScriptDatabase[index].pScriptData = (const char*)scriptData;
+    mpScriptDatabase[scriptIndex].pScriptData = (const char*)pScriptData;
     return true;
 }
 #endif
@@ -143,26 +143,26 @@ INCLUDE_ASM("scripter/bxscriptengine", RequestAnimationScript__15cBXScriptEngine
 // it. Returns the request handle, or -1 if the data can't be loaded.
 int cBXScriptEngine::RequestAnimationScript(int scriptIndex, void* pUserData)
 {
-    tBXScriptState* pScriptState = &mpScriptDatabase[scriptIndex];
-    tScriptRequestInfo* pRequest = CreateNewRequest(keScriptRequestType_Animation);
-    if (pScriptState->pScriptData == 0) {
-        pRequest->state = keScriptRequestState_DataPending;
-        pRequest->loadPending = 1;
-        pRequest->loadingScriptIndex = scriptIndex;
+    tBXScriptState* pCurrDataState = &mpScriptDatabase[scriptIndex];
+    tScriptRequestInfo* pNewRequest = CreateNewRequest(keScriptRequestType_Animation);
+    if (pCurrDataState->pScriptData == 0) {
+        pNewRequest->state = keScriptRequestState_DataPending;
+        pNewRequest->loadPending = 1;
+        pNewRequest->loadingScriptIndex = scriptIndex;
         if (!OnDataUnavailable(scriptIndex)) {
-            pRequest->state = keScriptRequestState_Reset;
-            ResetRequest(pRequest);
+            pNewRequest->state = keScriptRequestState_Reset;
+            ResetRequest(pNewRequest);
             return -1;
         }
     } else {
-        pRequest->state = keScriptRequestState_Ready;
-        pRequest->data.animFields.animScriptIndex = scriptIndex;
-        pRequest->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(pScriptState->pScriptData));
-        pRequest->pPlayer->SetUserData(pRequest);
-        pScriptState->numLocks++;
+        pNewRequest->state = keScriptRequestState_Ready;
+        pNewRequest->data.animFields.animScriptIndex = scriptIndex;
+        pNewRequest->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(pCurrDataState->pScriptData));
+        pNewRequest->pPlayer->SetUserData(pNewRequest);
+        pCurrDataState->numLocks++;
     }
-    pRequest->pUserData = pUserData;
-    return pRequest->requestHandle;
+    pNewRequest->pUserData = pUserData;
+    return pNewRequest->requestHandle;
 }
 #endif
 
@@ -193,10 +193,10 @@ INCLUDE_ASM("scripter/bxscriptengine", StopScript__15cBXScriptEnginei);
 // Stops a playing script request through the in-game sequencer.
 void cBXScriptEngine::StopScript(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    cScriptPlayerMain* player = request->pPlayer;
-    if (player != 0 && player->IsPlaying() && request->requestType == keScriptRequestType_Animation) {
-        mpInSeq->Stop(player->GetID());
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    cScriptPlayerMain* pCurrPlayer = pRequest->pPlayer;
+    if (pCurrPlayer != 0 && pCurrPlayer->IsPlaying() && pRequest->requestType == keScriptRequestType_Animation) {
+        mpInSeq->Stop(pCurrPlayer->GetID());
     }
 }
 #endif
@@ -232,12 +232,12 @@ INCLUDE_ASM("scripter/bxscriptengine", ForcePlayUpdate__15cBXScriptEnginei);
 // Steps a playing (or paused) request's player one frame; false if there is nothing to update.
 bool cBXScriptEngine::ForcePlayUpdate(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request == 0) {
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest == 0) {
         return false;
     }
-    if (request->state == 3 || request->state == 4) {
-        request->pPlayer->UpdateFrame();
+    if (pRequest->state == 3 || pRequest->state == 4) {
+        pRequest->pPlayer->UpdateFrame();
         return true;
     }
     return false;
@@ -292,16 +292,16 @@ INCLUDE_ASM("scripter/bxscriptengine", ReleaseRequest__15cBXScriptEnginei);
 // Stops a request and gives its script player and database slot back.
 int cBXScriptEngine::ReleaseRequest(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request != 0 && request->requestType != keScriptRequestType_Unused) {
-        request->purgeAfterPlay = 0;
-        switch (request->state) {
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest != 0 && pRequest->requestType != keScriptRequestType_Unused) {
+        pRequest->purgeAfterPlay = 0;
+        switch (pRequest->state) {
         case keScriptRequestState_Invalid:
             break;
         case keScriptRequestState_DataPending: {
-            tBXScriptState* pScriptState = &mpScriptDatabase[request->loadingScriptIndex];
+            tBXScriptState* pScriptState = &mpScriptDatabase[pRequest->loadingScriptIndex];
             if (pScriptState->pScriptData == 0) {
-                OnPendingDataCancelled(request->loadingScriptIndex);
+                OnPendingDataCancelled(pRequest->loadingScriptIndex);
             }
             break;
         }
@@ -313,19 +313,19 @@ int cBXScriptEngine::ReleaseRequest(int requestHandle)
         case keScriptRequestState_Released:
             break;
         }
-        OnReleaseRequest(requestHandle, request->pUserData);
-        if (request->pPlayer != 0) {
-            request->pPlayer->SetUserData(0);
-            mpInSeq->RecyclePlayer(request->pPlayer->GetID());
+        OnReleaseRequest(requestHandle, pRequest->pUserData);
+        if (pRequest->pPlayer != 0) {
+            pRequest->pPlayer->SetUserData(0);
+            mpInSeq->RecyclePlayer(pRequest->pPlayer->GetID());
         }
-        if (request->data.animFields.animScriptIndex >= 0) {
-            tBXScriptState* pScriptState = &mpScriptDatabase[request->data.animFields.animScriptIndex];
+        if (pRequest->data.animFields.animScriptIndex >= 0) {
+            tBXScriptState* pScriptState = &mpScriptDatabase[pRequest->data.animFields.animScriptIndex];
             if (--pScriptState->numLocks == 0) {
-                OnScriptDataReleased(request->data.animFields.animScriptIndex);
+                OnScriptDataReleased(pRequest->data.animFields.animScriptIndex);
             }
         }
-        request->state = keScriptRequestState_Reset;
-        ResetRequest(request);
+        pRequest->state = keScriptRequestState_Reset;
+        ResetRequest(pRequest);
         return keScriptRequestState_Released;
     }
     return keScriptRequestState_Released;
@@ -352,10 +352,10 @@ INCLUDE_ASM("scripter/bxscriptengine", PauseScript__15cBXScriptEnginei);
 #ifdef SKIP_ASM
 void cBXScriptEngine::PauseScript(int requestHandle)
 {
-    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
-    request->pPlayer->Pause();
-    if (request->pPlayer->IsPaused()) {
-        request->state = 5;
+    tScriptRequestInfo* pRequest = &mScriptRequests[requestHandle];
+    pRequest->pPlayer->Pause();
+    if (pRequest->pPlayer->IsPaused()) {
+        pRequest->state = 5;
     }
 }
 #endif
@@ -364,13 +364,13 @@ INCLUDE_ASM("scripter/bxscriptengine", ResumeScript__15cBXScriptEnginei);
 #ifdef SKIP_ASM
 void cBXScriptEngine::ResumeScript(int requestHandle)
 {
-    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
-    request->pPlayer->Resume();
-    if (request->state == keScriptRequestState_Paused && !request->pPlayer->IsPaused()) {
-        if (request->pPlayer->IsFrameDataAvailable()) {
-            request->state = keScriptRequestState_Playing;
+    tScriptRequestInfo* pRequest = &mScriptRequests[requestHandle];
+    pRequest->pPlayer->Resume();
+    if (pRequest->state == keScriptRequestState_Paused && !pRequest->pPlayer->IsPaused()) {
+        if (pRequest->pPlayer->IsFrameDataAvailable()) {
+            pRequest->state = keScriptRequestState_Playing;
         } else {
-            request->state = keScriptRequestState_PlayPending;
+            pRequest->state = keScriptRequestState_PlayPending;
         }
     }
 }
@@ -388,14 +388,14 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequestState__15cBXScriptEnginei);
 #ifdef SKIP_ASM
 int cBXScriptEngine::GetRequestState(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request == 0) {
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest == 0) {
         return 0;
     }
-    if (request->state == 1) {
-        UpdatePendingRequestState(request);
+    if (pRequest->state == 1) {
+        UpdatePendingRequestState(pRequest);
     }
-    return request->state;
+    return pRequest->state;
 }
 #endif
 
@@ -404,14 +404,14 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequestScriptIndex__15cBXScriptEnginei
 // While loading, the index being loaded; otherwise the animation script's.
 int cBXScriptEngine::GetRequestScriptIndex(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request == 0) {
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest == 0) {
         return -1;
     }
-    if (request->state == 1) {
-        return request->loadingScriptIndex;
+    if (pRequest->state == 1) {
+        return pRequest->loadingScriptIndex;
     }
-    return request->data.animFields.animScriptIndex;
+    return pRequest->data.animFields.animScriptIndex;
 }
 #endif
 
@@ -419,13 +419,13 @@ INCLUDE_ASM("scripter/bxscriptengine", IsRequestPlaybackEnding__15cBXScriptEngin
 #ifdef SKIP_ASM
 bool cBXScriptEngine::IsRequestPlaybackEnding(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request != 0) {
-        if (request->state == keScriptRequestState_DataPending) {
-            UpdatePendingRequestState(request);
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest != 0) {
+        if (pRequest->state == keScriptRequestState_DataPending) {
+            UpdatePendingRequestState(pRequest);
         }
-        if (request->state == keScriptRequestState_Playing || request->state == keScriptRequestState_Paused) {
-            return request->pPlayer->IsStopping();
+        if (pRequest->state == keScriptRequestState_Playing || pRequest->state == keScriptRequestState_Paused) {
+            return pRequest->pPlayer->IsStopping();
         }
         return false;
     }
@@ -455,19 +455,19 @@ void cBXScriptEngine::ResetInstVars()
 INCLUDE_ASM("scripter/bxscriptengine", UpdatePendingRequestState__15cBXScriptEngineP18tScriptRequestInfo);
 #ifdef SKIP_ASM
 // Once a waiting request's script data is there, readies a player for it and locks the script.
-void cBXScriptEngine::UpdatePendingRequestState(tScriptRequestInfo* request)
+void cBXScriptEngine::UpdatePendingRequestState(tScriptRequestInfo* pRequest)
 {
-    tBXScriptState* script = &mpScriptDatabase[request->loadingScriptIndex];
+    tBXScriptState* script = &mpScriptDatabase[pRequest->loadingScriptIndex];
     if (script->pScriptData != 0) {
-        request->data.animFields.animScriptIndex = request->loadingScriptIndex;
-        request->loadPending = 0;
-        request->loadingScriptIndex = -1;
-        request->state = keScriptRequestState_Ready;
-        request->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(script->pScriptData));
-        request->pPlayer->SetUserData(request);
-        if (request->playSpeedRequest > 0.0f) {
-            request->pPlayer->SetPlaySpeed(request->playSpeedRequest);
-            request->playSpeedRequest = 0.0f;
+        pRequest->data.animFields.animScriptIndex = pRequest->loadingScriptIndex;
+        pRequest->loadPending = 0;
+        pRequest->loadingScriptIndex = -1;
+        pRequest->state = keScriptRequestState_Ready;
+        pRequest->pPlayer = mpInSeq->GetPlayer(mpInSeq->ReadyPlayer(script->pScriptData));
+        pRequest->pPlayer->SetUserData(pRequest);
+        if (pRequest->playSpeedRequest > 0.0f) {
+            pRequest->pPlayer->SetPlaySpeed(pRequest->playSpeedRequest);
+            pRequest->playSpeedRequest = 0.0f;
         }
         script->numLocks++;
     }
@@ -521,11 +521,11 @@ INCLUDE_ASM("scripter/bxscriptengine", OnInSeqRemoteScriptPlayerReady__15cBXScri
 // A player created by a remote machine gets an animation request that is ready to play.
 void cBXScriptEngine::OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer)
 {
-    tScriptRequestInfo* request = CreateNewRequest(keScriptRequestType_Animation);
-    request->pPlayer = pPlayer;
-    request->state = keScriptRequestState_Ready;
-    request->data.animFields.animScriptIndex = -1;
-    pPlayer->SetUserData(request);
+    tScriptRequestInfo* pNewRequest = CreateNewRequest(keScriptRequestType_Animation);
+    pNewRequest->pPlayer = pPlayer;
+    pNewRequest->state = keScriptRequestState_Ready;
+    pNewRequest->data.animFields.animScriptIndex = -1;
+    pPlayer->SetUserData(pNewRequest);
 }
 #endif
 
@@ -560,8 +560,8 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequestHandleFromPlayer__15cBXScriptEn
 #ifdef SKIP_ASM
 int cBXScriptEngine::GetRequestHandleFromPlayer(cScriptPlayerMain* pPlayer)
 {
-    tScriptRequestInfo* request = (tScriptRequestInfo*)pPlayer->mpUserData;
-    return request->requestHandle;
+    tScriptRequestInfo* pRequest = (tScriptRequestInfo*)pPlayer->mpUserData;
+    return pRequest->requestHandle;
 }
 #endif
 
@@ -569,11 +569,11 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequestPlayerByReqHandle__15cBXScriptE
 #ifdef SKIP_ASM
 cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByReqHandle(int requestHandle)
 {
-    tScriptRequestInfo* request = GetRequest(requestHandle);
-    if (request == 0) {
+    tScriptRequestInfo* pRequest = GetRequest(requestHandle);
+    if (pRequest == 0) {
         return 0;
     }
-    return request->pPlayer;
+    return pRequest->pPlayer;
 }
 #endif
 
@@ -588,12 +588,12 @@ cScriptPlayerMain* cBXScriptEngine::GetRequestPlayerByPlayerID(int playerID)
 INCLUDE_ASM("scripter/bxscriptengine", CreateNewRequest__15cBXScriptEngine18eScriptRequestType);
 #ifdef SKIP_ASM
 // Claims the first unused request, or returns 0 when all are in use.
-tScriptRequestInfo* cBXScriptEngine::CreateNewRequest(eScriptRequestType type)
+tScriptRequestInfo* cBXScriptEngine::CreateNewRequest(eScriptRequestType requestType)
 {
     for (int i = 0; i < 16; i++) {
         if (mScriptRequests[i].requestType == keScriptRequestType_Unused) {
-            mScriptRequests[i].requestType = type;
-            switch (type) {
+            mScriptRequests[i].requestType = requestType;
+            switch (requestType) {
             case keScriptRequestType_Animation:
                 mScriptRequests[i].data.animFields.animScriptIndex = -1;
                 break;
@@ -607,16 +607,16 @@ tScriptRequestInfo* cBXScriptEngine::CreateNewRequest(eScriptRequestType type)
 
 INCLUDE_ASM("scripter/bxscriptengine", ResetRequest__15cBXScriptEngineP18tScriptRequestInfo);
 #ifdef SKIP_ASM
-void cBXScriptEngine::ResetRequest(tScriptRequestInfo* request)
+void cBXScriptEngine::ResetRequest(tScriptRequestInfo* pRequest)
 {
-    request->pPlayer = 0;
-    request->state = keScriptRequestState_Invalid;
-    request->requestType = keScriptRequestType_Unused;
-    request->purgeAfterPlay = 0;
-    request->loadPending = 0;
-    request->playSpeedRequest = 0.0f;
-    request->loadingScriptIndex = -1;
-    request->pUserData = 0;
+    pRequest->pPlayer = 0;
+    pRequest->state = keScriptRequestState_Invalid;
+    pRequest->requestType = keScriptRequestType_Unused;
+    pRequest->purgeAfterPlay = 0;
+    pRequest->loadPending = 0;
+    pRequest->playSpeedRequest = 0.0f;
+    pRequest->loadingScriptIndex = -1;
+    pRequest->pUserData = 0;
 }
 #endif
 
@@ -625,11 +625,11 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
 // The request for a handle, or 0 if that slot is unused.
 tScriptRequestInfo* cBXScriptEngine::GetRequest(int requestHandle)
 {
-    tScriptRequestInfo* request = &mScriptRequests[requestHandle];
-    if (request->requestType == keScriptRequestType_Unused) {
+    tScriptRequestInfo* pRequest = &mScriptRequests[requestHandle];
+    if (pRequest->requestType == keScriptRequestType_Unused) {
         return 0;
     }
-    return request;
+    return pRequest;
 }
 #endif
 

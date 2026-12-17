@@ -20,7 +20,7 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-cUIListBox::cUIListBox(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+cUIListBox::cUIListBox(cUIScreen* pState, cUIThing* pParent) : cUIThing(pState, pParent)
 {
     mNumEntries = 0;
     mCurrentEntry = 0;
@@ -31,10 +31,10 @@ cUIListBox::cUIListBox(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, p
 
 INCLUDE_ASM("ui/uilistbox", setUIData__10cUIListBoxP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIListBox::setUIData(tUIBaseObject* data)
+void cUIListBox::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
-    tUIListBox* listData = static_cast<tUIListBox*>(data);
+    cUIThing::setUIData(pUIBase);
+    tUIListBox* listData = static_cast<tUIListBox*>(pUIBase);
     setFontIndex(listData->mFontID);
     setShadow(listData->mFlags & 1);
     if (hasShadow()) {
@@ -66,7 +66,7 @@ INCLUDE_ASM("ui/uilistbox", onInput__10cUIListBoxPC8cUIInput);
 // Direction keys step the current entry (wrapping if the thing wraps) and tell the screen's state (widget event
 // 9, then list box event 0 to 3). A press of the previous button is event 6 / list box event 4. Bit 0 of the
 // state's answer plays sound 1, bit 4 the thing's sound 0.
-bool cUIListBox::onInput(const cUIInput* input)
+bool cUIListBox::onInput(const cUIInput* pInput)
 {
     if (mNumEntries == 0) {
         return false;
@@ -78,7 +78,7 @@ bool cUIListBox::onInput(const cUIInput* input)
         sound = engine->mpSound;
     }
     int flags;
-    if ((input->isLeft() && isHorizontal()) || (input->isDown() && isVertical())) {
+    if ((pInput->isLeft() && isHorizontal()) || (pInput->isDown() && isVertical())) {
         int current = mCurrentEntry;
         if (current != 0) {
             mCurrentEntry = current - 1;
@@ -109,7 +109,7 @@ bool cUIListBox::onInput(const cUIInput* input)
             sound->playSound(soundID);
         }
         return true;
-    } else if ((input->isRight() && isHorizontal()) || (input->isUp() && isVertical())) {
+    } else if ((pInput->isRight() && isHorizontal()) || (pInput->isUp() && isVertical())) {
         int next = mCurrentEntry + 1;
         if (next < mNumEntries) {
             mCurrentEntry = next;
@@ -140,7 +140,7 @@ bool cUIListBox::onInput(const cUIInput* input)
             sound->playSound(soundID);
         }
         return true;
-    } else if (input->isPrevious()) {
+    } else if (pInput->isPrevious()) {
         mpScreen->getParentState()->onWidgetEvent(this, cUIState::kONPREV);
         flags = mpScreen->getParentState()->onWidgetListBox(this, 4);
         if (flags & 0x100) {
@@ -166,13 +166,13 @@ bool cUIListBox::onInput(const cUIInput* input)
 INCLUDE_ASM("ui/uilistbox", setUnicodePrivate__10cUIListBoxUcPCUs);
 #ifdef SKIP_ASM
 // Gives the entry its own copy of the string.
-void cUIListBox::setUnicodePrivate(unsigned char index, const unsigned short* string)
+void cUIListBox::setUnicodePrivate(unsigned char Index, const unsigned short* pUnicode)
 {
     if (getScreen()->getEngine()->getLocaleInterface()) {
-        delete[] mpEntries[index].mpString;
-        unsigned short* copy = new ("UILISTBOXSTR", 0x100, 0) unsigned short[USTR_length(string) + 1];
-        USTR_copy(copy, string);
-        mpEntries[index].mpString = copy;
+        delete[] mpEntries[Index].mpString;
+        unsigned short* copy = new ("UILISTBOXSTR", 0x100, 0) unsigned short[USTR_length(pUnicode) + 1];
+        USTR_copy(copy, pUnicode);
+        mpEntries[Index].mpString = copy;
     }
 }
 #endif
@@ -204,56 +204,56 @@ INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 // outlines the box, or fills it when the text is wider than the box.
 void cUIListBox::render2D(float x, float y)
 {
-    cFont* font = getFont();
-    if (font == 0 || mNumEntries == 0) {
+    cFont* pFont = getFont();
+    if (pFont == 0 || mNumEntries == 0) {
         return;
     }
-    t2Vector scale(mScale.x, mScale.y);
-    font->setScale(scale);
+    t2Vector Scale(mScale.x, mScale.y);
+    pFont->setScale(Scale);
     if (isStatic() && getUseStaticColour()) {
-        font->setColor(mStaticColour);
+        pFont->setColor(mStaticColour);
     } else {
-        font->setColor(mColour);
+        pFont->setColor(mColour);
     }
     if (hasShadow()) {
         tARGB colour = mShadowColour;
         colour.A = mColour.A;
-        font->ShadowColor = colour;
-        font->setShadowOffset(t2Vector(2.0f, 2.0f));
+        pFont->ShadowColor = colour;
+        pFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     } else {
-        font->clearShadowOffset();
+        pFont->clearShadowOffset();
     }
-    const unsigned short* string;
+    const unsigned short* pString;
     if (mAttrListBox.mCallback) {
-        string = mpEntries[0].mpString;
+        pString = mpEntries[0].mpString;
     } else {
-        string = mpEntries[mCurrentEntry].mpString;
+        pString = mpEntries[mCurrentEntry].mpString;
     }
     // cUIThing::getDrawLayer (only declared): retail loads mAttr's second byte.
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
-    bool tooWide = false;
+    bool bExceedTextBox = false;
     {
         tRect rect;
-        font->textExtent(scale.x, scale.y, string, &rect, false);
+        pFont->textExtent(Scale.x, Scale.y, pString, &rect, false);
         if (mSize.x < rect.W) {
-            tooWide = true;
+            bExceedTextBox = true;
         }
-        t3Vector size(rect.W, mScale.y * font->getMaxCharHeight(), 0.0f);
+        t3Vector size(rect.W, mScale.y * pFont->getMaxCharHeight(), 0.0f);
         t3Vector pos(mPosition.x + x, mPosition.y + y, 0.0f);
         applyPivot(&pos, size);
-        font->text(pos.x, pos.y, string);
+        pFont->text(pos.x, pos.y, pString);
     }
 
-    cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
+    cUILocaleInterface* pLocale = getScreen()->getEngine()->getLocaleInterface();
     // Bit 2 of mAttrLocale (the PSP's isTextBoxFlag): retail tests it in the word that starts the object.
-    if (locale && ((*reinterpret_cast<const int*>(locale) >> 26) & 1)) {
+    if (pLocale && ((*reinterpret_cast<const int*>(pLocale) >> 26) & 1)) {
         t3Vector corner = mPosition;
         corner.x += x;
         corner.y += y;
         applyPivot(&corner, mSize);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
         tBxVertex vertices[5];
-        if (!tooWide) {
+        if (!bExceedTextBox) {
             for (unsigned int i = 0; i < 5; i++) {
                 vertices[i].one = 1.0f;
                 vertices[i].u = 0.0f;
@@ -294,13 +294,13 @@ void cUIListBox::render2D(float x, float y)
 INCLUDE_ASM("ui/uilistbox", addEntryByAsciiString__10cUIListBoxPCcPv);
 #ifdef SKIP_ASM
 // Adds an entry with a Unicode copy of the string. Nothing checks that the 32 entries aren't full.
-unsigned char cUIListBox::addEntryByAsciiString(const char* ascii, void* data)
+unsigned char cUIListBox::addEntryByAsciiString(const char* pAscii, void* pData)
 {
-    unsigned short* unicode = new ("UILBAscii", 0x100, 0) unsigned short[strlen(ascii) + 1];
-    UIAsciiToUnicode(unicode, ascii);
-    mpEntries[mNumEntries].mpAsciiString = ascii;
+    unsigned short* unicode = new ("UILBAscii", 0x100, 0) unsigned short[strlen(pAscii) + 1];
+    UIAsciiToUnicode(unicode, pAscii);
+    mpEntries[mNumEntries].mpAsciiString = pAscii;
     mpEntries[mNumEntries].mpString = unicode;
-    mpEntries[mNumEntries].mpData = data;
+    mpEntries[mNumEntries].mpData = pData;
     return mNumEntries++;
 }
 #endif
@@ -321,18 +321,18 @@ unsigned char cUIListBox::addEntryByUnicodeString(const unsigned short* string, 
 INCLUDE_ASM("ui/uilistbox", addEntryByStringID__10cUIListBoxUiPv);
 #ifdef SKIP_ASM
 // Adds an entry with a copy of the localised string. The entry slot is used up even when there is no string.
-unsigned char cUIListBox::addEntryByStringID(unsigned int stringID, void* data)
+unsigned char cUIListBox::addEntryByStringID(unsigned int id, void* pData)
 {
     cUILocaleInterface* locale = mpScreen->getEngine()->getLocaleInterface();
     if (locale) {
-        const unsigned short* string = locale->getStringByHash(stringID);
+        const unsigned short* string = locale->getStringByHash(id);
         if (string) {
             unsigned short* copy = new ("UILBStrID", 0x100, 0) unsigned short[USTR_length(string) + 1];
             USTR_copy(copy, string);
             mpEntries[mNumEntries].mpAsciiString = 0;
             mpEntries[mNumEntries].mpString = copy;
-            mpEntries[mNumEntries].mpData = data;
-            mpEntries[mNumEntries].mStringID = stringID;
+            mpEntries[mNumEntries].mpData = pData;
+            mpEntries[mNumEntries].mStringID = id;
         }
     }
     return mNumEntries++;
@@ -379,11 +379,11 @@ void* cUIListBox::getCurrentEntryData() const
 
 INCLUDE_ASM("ui/uilistbox", getEntryByData__10cUIListBoxPvPUc);
 #ifdef SKIP_ASM
-bool cUIListBox::getEntryByData(void* data, unsigned char* index)
+bool cUIListBox::getEntryByData(void* pData, unsigned char* pIndex)
 {
     for (int i = 0; i < mNumEntries; i++) {
-        if (mpEntries[i].mpData == data) {
-            *index = i;
+        if (mpEntries[i].mpData == pData) {
+            *pIndex = i;
             return true;
         }
     }
@@ -393,10 +393,10 @@ bool cUIListBox::getEntryByData(void* data, unsigned char* index)
 
 INCLUDE_ASM("ui/uilistbox", setCurrentEntryByIndex__10cUIListBoxUc);
 #ifdef SKIP_ASM
-void cUIListBox::setCurrentEntryByIndex(unsigned char index)
+void cUIListBox::setCurrentEntryByIndex(unsigned char Index)
 {
-    if (index < mNumEntries) {
-        mCurrentEntry = index;
+    if (Index < mNumEntries) {
+        mCurrentEntry = Index;
     }
 }
 #endif

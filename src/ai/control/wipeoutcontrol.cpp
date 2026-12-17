@@ -323,9 +323,9 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", updateStuck__15cWipeoutControl);
 #ifdef SKIP_ASM
 void cWipeoutControl::updateStuck()
 {
-    bool done = RecoverPercent >= 1.0f || isPastFinishLine();
-    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body) || done) {
-        flagEventWipeoutRecover(done);
+    bool forceRecover = RecoverPercent >= 1.0f || isPastFinishLine();
+    if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body) || forceRecover) {
+        flagEventWipeoutRecover(forceRecover);
         checkForReset(false, eAR_Stuck);
     }
 }
@@ -754,16 +754,16 @@ void cWipeoutControl::loseFocus(eControlState next)
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", writeToReplayFrame__15cWipeoutControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWipeoutControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cWipeoutControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", readFromReplayFrame__15cWipeoutControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWipeoutControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cWipeoutControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cWipeoutControlState*>(this)), sizeof(cWipeoutControlState));
 }
 #endif

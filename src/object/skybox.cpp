@@ -59,18 +59,18 @@ void cSkyBox::render()
 INCLUDE_ASM("object/skybox", setSection__7cSkyBoxi);
 #ifdef SKIP_ASM
 // The section's sky is its first instance; a negative section clears it.
-void cSkyBox::setSection(int sectionId)
+void cSkyBox::setSection(int sectionid)
 {
-    m_iSectionID = sectionId;
-    if (sectionId < 0) {
+    m_iSectionID = sectionid;
+    if (sectionid < 0) {
         reset();
         return;
     }
     cWorld* world = cObjectInterface::getWorld();
-    if (world->getNumInstances(sectionId) > 0) {
+    if (world->getNumInstances(sectionid) > 0) {
         tResourceID id;
         id.m_uiRID = 0;
-        id.m_bfRID.m_uiSectionID = sectionId;
+        id.m_bfRID.m_uiSectionID = sectionid;
         m_pInstanceSky = world->getInstanceResource(id);
     }
 }

@@ -24,8 +24,8 @@ public:
         Next = 0;
         Prev = 0;
     }
-    void add(cEffectLink* link);
-    void append(cEffectLink* link);
+    void add(cEffectLink* effect);
+    void append(cEffectLink* effect);
     void unlink();
 
     /* 0x0 */ cEffectLink* Next;
@@ -35,12 +35,12 @@ public:
 // An effect attached to an instance. Size 0x10.
 class cEffectModifier : public cEffectLink {
 public:
-    cEffectModifier(tInstanceRecord* instance);
+    cEffectModifier(tInstanceRecord* inst);
     cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
     virtual void update() {}
     virtual void render() {}
-    virtual void signal(int signal, float value) {}
+    virtual void signal(int signal, float arg) {}
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     static int EffectCount;
@@ -55,7 +55,7 @@ struct tParticleData;
 class cParticleModifier : public cEffectModifier {
 public:
     cParticleModifier(tInstanceRecord* instance);
-    cParticleModifier(tParticleData* data, tInstanceRecord* instance);
+    cParticleModifier(tParticleData* pdata, tInstanceRecord* inst);
     cParticleModifier(cBxReplayFrame* data);
     ~cParticleModifier();
     int getType() { return 1; }
@@ -147,7 +147,7 @@ struct cHaloModifierState {
 // A halo effect. Size 0x40.
 class cHaloModifier : public cEffectModifier, public cHaloModifierState {
 public:
-    cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance);
+    cHaloModifier(const tAddHaloData& hdata, tInstanceRecord* inst);
     cHaloModifier(cBxReplayFrame* data);
     ~cHaloModifier();
     virtual int getType() { return 3; }

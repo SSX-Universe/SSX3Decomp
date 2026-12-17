@@ -18,11 +18,11 @@ float cWorldCache::m_SectionLoadPriority[3] = { 0.9f, 0.91f, 0.92f };
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 #ifdef SKIP_ASM
 // Makes the blocks and their memory and chains them all into the free list.
-void cWorldBlockAllocator::init(unsigned int numBlock, unsigned int blockSize)
+void cWorldBlockAllocator::init(unsigned int uiNumBlocks, unsigned int uiBlockSize)
 {
-    m_uiTotalBlocks = numBlock;
-    m_uiBlockSize = blockSize;
-    m_uiNumFreeBlocks = numBlock;
+    m_uiTotalBlocks = uiNumBlocks;
+    m_uiBlockSize = uiBlockSize;
+    m_uiNumFreeBlocks = uiNumBlocks;
     m_pBlockArray = new ("WORLD BLOCK ARRAY", 0x20000000, 0) tWorldMemBlock[m_uiTotalBlocks];
     for (unsigned int i = 0; i < m_uiTotalBlocks; i++) {
         m_pBlockArray[i].bActive = false;
@@ -63,21 +63,21 @@ tWorldMemBlock* cWorldBlockAllocator::getFreeBlock()
 
 INCLUDE_ASM("world/worldcache", releaseBlock__20cWorldBlockAllocatorP14tWorldMemBlock);
 #ifdef SKIP_ASM
-void cWorldBlockAllocator::releaseBlock(tWorldMemBlock* block)
+void cWorldBlockAllocator::releaseBlock(tWorldMemBlock* pMemBlock)
 {
-    block->bActive = false;
-    block->pNext = m_pFreeBlocks;
-    m_pFreeBlocks = block;
+    pMemBlock->bActive = false;
+    pMemBlock->pNext = m_pFreeBlocks;
+    m_pFreeBlocks = pMemBlock;
     m_uiNumFreeBlocks++;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", __22cSectionBlockAllocatorP20cWorldBlockAllocatorUi);
 #ifdef SKIP_ASM
-cSectionBlockAllocator::cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section)
+cSectionBlockAllocator::cSectionBlockAllocator(cWorldBlockAllocator* pAllocator, unsigned int uiSectionID)
 {
-    m_uiSectionID = section;
-    m_pBlockAllocator = blockAllocator;
+    m_uiSectionID = uiSectionID;
+    m_pBlockAllocator = pAllocator;
     m_uiNumBlocks = 0;
     m_pAllocBlocks = 0;
     m_pMRUBlock = 0;
@@ -110,17 +110,17 @@ INCLUDE_ASM("world/worldcache", allocate__22cSectionBlockAllocatorUii);
 #ifdef SKIP_ASM
 // Bump-allocates from the last used block, else from any other block of the section with room, else from a
 // new one. Bits 24-27 of flags give the alignment, as a power of two times 4.
-void* cSectionBlockAllocator::allocate(unsigned int size, int flags)
+void* cSectionBlockAllocator::allocate(unsigned int uiSize, int type)
 {
     if (m_uiNumBlocks == 0) {
         addNewBlock();
     }
     tWorldMemBlock* mru = m_pMRUBlock;
-    int align = 4 << ((static_cast<unsigned int>(flags) >> 24) & 0xF);
+    int align = 4 << ((static_cast<unsigned int>(type) >> 24) & 0xF);
     int pad = mru->getPad(align);
-    if (mru->iOffset + pad + static_cast<int>(size) < mru->iBaseSize) {
+    if (mru->iOffset + pad + static_cast<int>(uiSize) < mru->iBaseSize) {
         char* mem = mru->pBaseMem + mru->iOffset + pad;
-        mru->iOffset += pad + size;
+        mru->iOffset += pad + uiSize;
         m_pMRUBlock->iPad += pad;
         return mem;
     }
@@ -133,9 +133,9 @@ void* cSectionBlockAllocator::allocate(unsigned int size, int flags)
                     pad = align - remainder;
                 }
                 tWorldMemBlock* block = m_pMRUBlock;
-                if (block->iOffset + pad + static_cast<int>(size) < block->iBaseSize) {
+                if (block->iOffset + pad + static_cast<int>(uiSize) < block->iBaseSize) {
                     char* mem = block->pBaseMem + block->iOffset + pad;
-                    block->iOffset += pad + size;
+                    block->iOffset += pad + uiSize;
                     m_pMRUBlock->iPad += pad;
                     return mem;
                 }
@@ -144,7 +144,7 @@ void* cSectionBlockAllocator::allocate(unsigned int size, int flags)
 
     }
     addNewBlock();
-    m_pMRUBlock->iOffset += size;
+    m_pMRUBlock->iOffset += uiSize;
     return m_pMRUBlock->pBaseMem;
 }
 #endif
@@ -175,28 +175,28 @@ cWorldMemoryMan::~cWorldMemoryMan()
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__15cWorldMemoryManUi18eWorldBlockMemType);
 #ifdef SKIP_ASM
-void cWorldMemoryMan::activateSectionMem(unsigned int section, eWorldBlockMemType type)
+void cWorldMemoryMan::activateSectionMem(unsigned int uiSectionID, eWorldBlockMemType blocktype)
 {
-    m_pSectionAllocator[section] =
-        new ("Section Allocator", 0x20000000, 0) cSectionBlockAllocator(&m_BlockAllocator[type], section);
+    m_pSectionAllocator[uiSectionID] =
+        new ("Section Allocator", 0x20000000, 0) cSectionBlockAllocator(&m_BlockAllocator[blocktype], uiSectionID);
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__15cWorldMemoryManUi);
 #ifdef SKIP_ASM
-void cWorldMemoryMan::deactivateSectionMem(unsigned int section)
+void cWorldMemoryMan::deactivateSectionMem(unsigned int uiSectionID)
 {
-    delete m_pSectionAllocator[section];
-    m_pSectionAllocator[section] = 0;
+    delete m_pSectionAllocator[uiSectionID];
+    m_pSectionAllocator[uiSectionID] = 0;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", __9cHullPagePC10tBxBSPHull);
 #ifdef SKIP_ASM
-cHullPage::cHullPage(const tBxBSPHull* bspHull)
+cHullPage::cHullPage(const tBxBSPHull* pBSPHull)
 {
-    m_pBSPHull = bspHull;
-    m_uiNumPageEntry = bspHull->m_uiNumChunk;
+    m_pBSPHull = pBSPHull;
+    m_uiNumPageEntry = pBSPHull->m_uiNumChunk;
     m_uiCurrentPageEntry = 0;
     m_pPageEntries = new ("cHullPage Entries", 0x20000000, 0) tPageEntry[m_uiNumPageEntry];
 }
@@ -214,9 +214,9 @@ cHullPage::~cHullPage()
 INCLUDE_ASM("world/worldcache", __16cWorldCacheTablePs);
 #ifdef SKIP_ASM
 // table gives the number of tags of each data type; all the tags share one zeroed block.
-cWorldCacheTable::cWorldCacheTable(short* table)
+cWorldCacheTable::cWorldCacheTable(short* piSectionTable)
 {
-    m_piTable = table;
+    m_piTable = piSectionTable;
     memset(m_pCacheTable, 0, sizeof(m_pCacheTable));
     unsigned int total = 0;
     for (int i = 0; i < kBxStreamData_Num; i++) {
@@ -307,10 +307,10 @@ INCLUDE_ASM("world/worldcache", init__11cWorldCachePCcPQ24nash4Nash);
 #ifdef SKIP_ASM
 // Loads the world's stream data header ("|name.sdb"), sets up the cache tables and the chunk resolver, then
 // starts the streaming and the world view.
-bool cWorldCache::init(const char* name, nash::Nash* nash)
+bool cWorldCache::init(const char* baseFileName, nash::Nash* pNash)
 {
     m_pWorldMemMan = new ("WORLD MEMMAN", 0, 0) cWorldMemoryMan;
-    mp_DataHeader = reinterpret_cast<tStreamDataHeader*>(FILE_load("|" + cBXString(name) + ".sdb", 0x2000000));
+    mp_DataHeader = reinterpret_cast<tStreamDataHeader*>(FILE_load("|" + cBXString(baseFileName) + ".sdb", 0x2000000));
     // The section array and the shared table's counts follow the header in the file.
     mp_DataHeader->m_pSection = reinterpret_cast<tBxSection*>(reinterpret_cast<char*>(mp_DataHeader) + 0x50);
     m_pSharedCacheTable = new ("SharedTable", 0, 0)
@@ -320,8 +320,8 @@ bool cWorldCache::init(const char* name, nash::Nash* nash)
         m_pSectionCacheTable[i] = 0;
     }
     mp_ChunkResolve = cChunkResolve::construct();
-    mp_ChunkResolve->init(nash);
-    if (m_StreamMan.init(name, this)) {
+    mp_ChunkResolve->init(pNash);
+    if (m_StreamMan.init(baseFileName, this)) {
         bool result = m_WorldView.init(mp_DataHeader, this);
         if (result) {
             initPageMap();
@@ -334,21 +334,21 @@ bool cWorldCache::init(const char* name, nash::Nash* nash)
 
 INCLUDE_ASM("world/worldcache", activateSectionMem__11cWorldCacheUi18eWorldBlockMemType);
 #ifdef SKIP_ASM
-void cWorldCache::activateSectionMem(unsigned int section, eWorldBlockMemType type)
+void cWorldCache::activateSectionMem(unsigned int uiSectionID, eWorldBlockMemType blocktype)
 {
-    m_pWorldMemMan->activateSectionMem(section, type);
-    m_pSectionCacheTable[section] =
-        new ("SectionTable", 0, 0) cWorldCacheTable(mp_DataHeader->m_pSection[section].m_iTable);
+    m_pWorldMemMan->activateSectionMem(uiSectionID, blocktype);
+    m_pSectionCacheTable[uiSectionID] =
+        new ("SectionTable", 0, 0) cWorldCacheTable(mp_DataHeader->m_pSection[uiSectionID].m_iTable);
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", deactivateSectionMem__11cWorldCacheUi);
 #ifdef SKIP_ASM
-void cWorldCache::deactivateSectionMem(unsigned int section)
+void cWorldCache::deactivateSectionMem(unsigned int uiSectionID)
 {
-    m_pWorldMemMan->deactivateSectionMem(section);
-    delete m_pSectionCacheTable[section];
-    m_pSectionCacheTable[section] = 0;
+    m_pWorldMemMan->deactivateSectionMem(uiSectionID);
+    delete m_pSectionCacheTable[uiSectionID];
+    m_pSectionCacheTable[uiSectionID] = 0;
 }
 #endif
 
@@ -431,21 +431,21 @@ void cWorldCache::resetPageMap()
 INCLUDE_ASM("world/worldcache", touchPage__11cWorldCacheUif);
 #ifdef SKIP_ASM
 // Marks a hull page as wanted: an empty page is queued for loading, an inactive one becomes active again.
-void cWorldCache::touchPage(unsigned int page, float priority)
+void cWorldCache::touchPage(unsigned int uiHullPage, float fPriority)
 {
-    m_HullPages[page].m_iTouchTick = cAppMan::getAppMan()->getTick();
-    m_HullPages[page].m_fPriority = priority;
-    m_HullPages[page].m_bLock = false;
-    switch (m_HullPages[page].m_State) {
+    m_HullPages[uiHullPage].m_iTouchTick = cAppMan::getAppMan()->getTick();
+    m_HullPages[uiHullPage].m_fPriority = fPriority;
+    m_HullPages[uiHullPage].m_bLock = false;
+    switch (m_HullPages[uiHullPage].m_State) {
     case kHullPage_Empty:
-        m_HullPages[page].m_State = kHullPage_Queued;
+        m_HullPages[uiHullPage].m_State = kHullPage_Queued;
         break;
     case kHullPage_Queued:
     case kHullPage_Loading:
     case kHullPage_Active:
         break;
     case kHullPage_InActive:
-        m_HullPages[page].m_State = kHullPage_Active;
+        m_HullPages[uiHullPage].m_State = kHullPage_Active;
         break;
     }
 }
@@ -454,18 +454,18 @@ void cWorldCache::touchPage(unsigned int page, float priority)
 INCLUDE_ASM("world/worldcache", flushPage__11cWorldCacheUi);
 #ifdef SKIP_ASM
 // Unlocks a hull page and ages it so that it counts as stale at once.
-void cWorldCache::flushPage(unsigned int page)
+void cWorldCache::flushPage(unsigned int uiHullPage)
 {
-    m_HullPages[page].m_bLock = false;
-    m_HullPages[page].m_iTouchTick = cAppMan::TheAppMan->Tick - m_iTouchStaleAge;
+    m_HullPages[uiHullPage].m_bLock = false;
+    m_HullPages[uiHullPage].m_iTouchTick = cAppMan::TheAppMan->Tick - m_iTouchStaleAge;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", setPageLock__11cWorldCacheUib);
 #ifdef SKIP_ASM
-void cWorldCache::setPageLock(unsigned int page, bool lock)
+void cWorldCache::setPageLock(unsigned int uiHullPage, bool bLock)
 {
-    m_HullPages[page].m_bLock = lock;
+    m_HullPages[uiHullPage].m_bLock = bLock;
 }
 #endif
 
@@ -480,45 +480,45 @@ bool cWorldCache::isPageLocked(unsigned int page)
 INCLUDE_ASM("world/worldcache", purgePage__11cWorldCacheUi);
 #ifdef SKIP_ASM
 // Removes a hull page's resources from the cache, last first, then frees the page.
-void cWorldCache::purgePage(unsigned int page)
+void cWorldCache::purgePage(unsigned int uiHullPage)
 {
-    cHullPage* hullPage = m_HullPages[page].mp_Page;
+    cHullPage* hullPage = m_HullPages[uiHullPage].mp_Page;
     tResourceID id;
     unsigned int invalidID = 0xFFFFFFFF; // loaded unsigned, as retail does
     id.m_uiRID = invalidID;
     eBxStreamDataType type;
     for (int i = hullPage->getNumEntry() - 1; i >= 0; i--) {
         hullPage->getEntry(i, type, id);
-        removeBxStreamData(page, type, id);
+        removeBxStreamData(uiHullPage, type, id);
     }
-    delete m_HullPages[page].mp_Page;
-    m_HullPages[page].mp_Page = 0;
-    m_HullPages[page].m_State = kHullPage_Empty;
+    delete m_HullPages[uiHullPage].mp_Page;
+    m_HullPages[uiHullPage].mp_Page = 0;
+    m_HullPages[uiHullPage].m_State = kHullPage_Empty;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", isPageLoaded__11cWorldCacheUi);
 #ifdef SKIP_ASM
-bool cWorldCache::isPageLoaded(unsigned int page)
+bool cWorldCache::isPageLoaded(unsigned int uiHullPage)
 {
-    return m_HullPages[page].m_State == kHullPage_Active;
+    return m_HullPages[uiHullPage].m_State == kHullPage_Active;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", isPageEmpty__11cWorldCacheUi);
 #ifdef SKIP_ASM
-bool cWorldCache::isPageEmpty(unsigned int page)
+bool cWorldCache::isPageEmpty(unsigned int uiHullPage)
 {
-    return m_HullPages[page].m_State == kHullPage_Empty;
+    return m_HullPages[uiHullPage].m_State == kHullPage_Empty;
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", signalPageLoadComplete__11cWorldCacheUi);
 #ifdef SKIP_ASM
 // The streaming manager has finished loading a hull page.
-void cWorldCache::signalPageLoadComplete(unsigned int uiPage)
+void cWorldCache::signalPageLoadComplete(unsigned int uiHullPage)
 {
-    m_HullPages[uiPage].m_State = kHullPage_Active;
+    m_HullPages[uiHullPage].m_State = kHullPage_Active;
 }
 #endif
 
@@ -581,11 +581,11 @@ INCLUDE_ASM("world/worldcache", flushInActivePages__11cWorldCache);
 // Drops every unlocked page that hasn't been touched this tick: queued ones are forgotten, loaded ones purged.
 void cWorldCache::flushInActivePages()
 {
-    int tick = cAppMan::getAppMan()->getTick();
+    int iTick = cAppMan::getAppMan()->getTick();
     for (unsigned int i = 0; i < m_uiNumHullPage; i++) {
         if (m_HullPages[i].m_State != kHullPage_Empty) {
             bool stale = false;
-            if (!m_HullPages[i].m_bLock && m_HullPages[i].m_iTouchTick < tick) {
+            if (!m_HullPages[i].m_bLock && m_HullPages[i].m_iTouchTick < iTick) {
                 stale = true;
             }
             switch (m_HullPages[i].m_State) {
@@ -650,80 +650,80 @@ INCLUDE_RODATA("world/worldcache", D_00494E98);
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
 #ifdef SKIP_ASM
-inline void* cWorldMemoryMan::allocate(unsigned int section, unsigned int size, int flags)
+inline void* cWorldMemoryMan::allocate(unsigned int uiSize, unsigned int uiSectionID, int iType)
 {
-    if (section == 0xFF) {
-        return new ("BxStream SHAREDMEM", flags, 0) char[size];
+    if (uiSize == 0xFF) {
+        return new ("BxStream SHAREDMEM", iType, 0) char[uiSectionID];
     }
-    return m_pSectionAllocator[section]->allocate(size, flags);
+    return m_pSectionAllocator[uiSize]->allocate(uiSectionID, iType);
 }
 
 // Adds a page's reference to a resource. If it was already loaded, the page just records it and 0 comes back.
 // Otherwise memory for it is allocated (0 if no size is given) and returned, or 0xFFFFFFFF if that fails.
-char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size)
+char* cWorldCache::addBxStreamDataTest(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID, unsigned int uiDataSize)
 {
-    unsigned int section = id.m_bfRID.m_uiSectionID;
-    unsigned int index = id.m_bfRID.m_uiUID;
+    unsigned int section = RID.m_bfRID.m_uiSectionID;
+    unsigned int index = RID.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
     if (section == 0xFF) {
         table = m_pSharedCacheTable;
     } else {
         table = m_pSectionCacheTable[section];
     }
-    if (table->testIncrement(type, index)) {
-        m_HullPages[page].mp_Page->add(type, id);
+    if (table->testIncrement(dataType, index)) {
+        m_HullPages[uiHullPage].mp_Page->add(dataType, RID);
         return 0;
     }
-    if (size == 0) {
+    if (uiDataSize == 0) {
         return 0;
     }
     char* data;
-    switch (type) {
+    switch (dataType) {
     case kBxStreamData_Image:
     case kBxStreamData_LightPage:
-        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x45000000));
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, uiDataSize, 0x45000000));
         break;
     case kBxStreamData_Patch:
     case kBxStreamData_Model:
     case kBxStreamData_Instance:
     case kBxStreamData_VisCurtain:
     case kBxStreamData_CollideModel:
-        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x22000000));
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, uiDataSize, 0x22000000));
         break;
     case kBxStreamData_AIPath:
-        data = new ("BxStream AIPATH", 0, 0) char[size];
+        data = new ("BxStream AIPATH", 0, 0) char[uiDataSize];
         break;
     default:
-        data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0));
+        data = static_cast<char*>(m_pWorldMemMan->allocate(section, uiDataSize, 0));
         break;
     }
     if (data) {
         return data;
     }
-    table->testDecrement(type, index, true);
+    table->testDecrement(dataType, index, true);
     return reinterpret_cast<char*>(0xFFFFFFFF);
 }
 #endif
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDPc);
 #ifdef SKIP_ASM
-void cWorldCache::addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data)
+void cWorldCache::addBxStreamDataSubmit(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID, char* pData)
 {
-    unsigned int index = id.m_bfRID.m_uiUID;
+    unsigned int index = RID.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
-    if (id.m_bfRID.m_uiSectionID == 0xFF) {
+    if (RID.m_bfRID.m_uiSectionID == 0xFF) {
         table = m_pSharedCacheTable;
     } else {
-        table = m_pSectionCacheTable[id.m_bfRID.m_uiSectionID];
+        table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
     }
-    m_HullPages[page].mp_Page->add(type, id);
+    m_HullPages[uiHullPage].mp_Page->add(dataType, RID);
 
-    if (data == cStreamMan::NULLCHUNK()) {
-        mp_ChunkResolve->resolve(type, id, 0);
+    if (pData == cStreamMan::NULLCHUNK()) {
+        mp_ChunkResolve->resolve(dataType, RID, 0);
     } else {
-        data = mp_ChunkResolve->resolve(type, id, data);
+        pData = mp_ChunkResolve->resolve(dataType, RID, pData);
     }
-    table->set(type, index, data);
+    table->set(dataType, index, pData);
 }
 #endif
 
@@ -732,22 +732,22 @@ INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDa
 // The PSP build reuses the data pointer for the memory unresolve hands back; that gives retail's registers.
 // Releases one of a page's references to a resource; the last one unresolves it, and the memory it hands
 // back is freed if the resource is a shared one (section 0xFF).
-void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id)
+void cWorldCache::removeBxStreamData(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID)
 {
-    unsigned int section = id.m_bfRID.m_uiSectionID;
-    unsigned int index = id.m_bfRID.m_uiUID;
+    unsigned int section = RID.m_bfRID.m_uiSectionID;
+    unsigned int index = RID.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
     if (section == 0xFF) {
         table = m_pSharedCacheTable;
     } else {
         table = m_pSectionCacheTable[section];
     }
-    char* data = static_cast<char*>(table->testDecrement(type, index, true));
+    char* data = static_cast<char*>(table->testDecrement(dataType, index, true));
     if (data) {
         if (data == cStreamMan::NULLCHUNK()) {
-            data = mp_ChunkResolve->unresolve(type, id, 0);
+            data = mp_ChunkResolve->unresolve(dataType, RID, 0);
         } else {
-            data = mp_ChunkResolve->unresolve(type, id, data);
+            data = mp_ChunkResolve->unresolve(dataType, RID, data);
         }
         if (data && section == 0xFF) {
             delete[] data;
@@ -758,12 +758,12 @@ void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, 
 
 INCLUDE_ASM("world/worldcache", activateSectionPatches__11cWorldCacheUi);
 #ifdef SKIP_ASM
-void cWorldCache::activateSectionPatches(unsigned int section)
+void cWorldCache::activateSectionPatches(unsigned int uiSectionID)
 {
-    unsigned int numPatches = getNumPatches(section);
-    cWorldCacheTable* table = m_pSectionCacheTable[section];
-    for (unsigned int i = 0; i < numPatches; i++) {
-        static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, i))->m_sSurfaceFlags |= 0x40;
+    unsigned int uiNumPatches = getNumPatches(uiSectionID);
+    cWorldCacheTable* pTable = m_pSectionCacheTable[uiSectionID];
+    for (unsigned int i = 0; i < uiNumPatches; i++) {
+        static_cast<tPatchRecord*>(pTable->get(kBxStreamData_Patch, i))->m_sSurfaceFlags |= 0x40;
     }
 }
 #endif

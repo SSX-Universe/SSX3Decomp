@@ -409,7 +409,7 @@ void cReplay::setReplayPadNum(int padNum)
 
 INCLUDE_ASM("replay/replay", startReplay__7cReplayP12cReplayFramebT2);
 #ifdef SKIP_ASM
-void cReplay::startReplay(cReplayFrame* frame, bool instant, bool silent)
+void cReplay::startReplay(cReplayFrame* frame, bool instantReplay, bool autoReplay)
 {
     if (!isActive()) {
         return;
@@ -420,15 +420,15 @@ void cReplay::startReplay(cReplayFrame* frame, bool instant, bool silent)
     setReplayState(kPlaybackStart);
     Cmd = 0;
     AutoReplay = false;
-    InstantReplay = instant;
+    InstantReplay = instantReplay;
     rewind(frame);
     stepFrame(true);
-    if (instant) {
+    if (instantReplay) {
         setupInstantReplayCameras();
     } else {
         setupReplayCameras();
     }
-    if (!instant && !silent) {
+    if (!instantReplay && !autoReplay) {
         cAudioInterface::bxAudio()->ReplayMusicStart();
     }
 }
@@ -504,7 +504,7 @@ INCLUDE_ASM("replay/replay", updateInput__7cReplayb);
 #ifdef SKIP_ASM
 // Turns the replay pad into the next command (Cmd); returns whether there is one. Does nothing while a command
 // is pending, and clears it during auto and instant replays. Exit stops the replay at once when stop is set.
-bool cReplay::updateInput(bool stop)
+bool cReplay::updateInput(bool debug)
 {
     // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
     cUIEngine* ui = SSXApp->getGame()->getUI();
@@ -545,7 +545,7 @@ bool cReplay::updateInput(bool stop)
                 cmd = 6;
             }
         } else if (input->getState(kIS_ReplayExit)) {
-            if (stop) {
+            if (debug) {
                 SSXApp->getGame()->stopReplay();
                 Cmd = 8;
             } else if (!isPlaybackInput()) {
@@ -682,11 +682,11 @@ cReplayCache* cReplay::addCache()
 
 INCLUDE_ASM("replay/replay", removeCache__7cReplayP12cReplayCache);
 #ifdef SKIP_ASM
-void cReplay::removeCache(cReplayCache* cache)
+void cReplay::removeCache(cReplayCache* pCache)
 {
-    if (cache) {
+    if (pCache) {
         for (int i = 0; i < 2; i++) {
-            if (InputCache[i] == cache) {
+            if (InputCache[i] == pCache) {
                 delete InputCache[i];
                 InputCache[i] = 0;
                 return;
@@ -751,20 +751,20 @@ INCLUDE_ASM("replay/replay", isPauseAI__C7cReplay);
 // Whether the AI should hold still for the current replay state.
 bool cReplay::isPauseAI() const
 {
-    bool pause = false;
+    bool ret = false;
     switch (State) {
     case kGamePlayback:
     case kPlaybackStart:
         if (!NextFrame) {
-            pause = true;
+            ret = true;
         }
         if (!(PlaybackTick < EndRecordTick)) {
-            pause = true;
+            ret = true;
         }
         break;
     case kPlaybackStep:
         if (!(PlaybackTick < EndRecordTick)) {
-            pause = true;
+            ret = true;
         }
         break;
     case kPlaybackInput:
@@ -772,13 +772,13 @@ bool cReplay::isPauseAI() const
     case kPlaybackStepUpdate:
     case kPlaybackLoad:
     case kStartAutoReplay:
-        pause = true;
+        ret = true;
         break;
     case kGameRecording:
     case kReplayInit:
         break;
     }
-    return pause;
+    return ret;
 }
 #endif
 
@@ -821,15 +821,15 @@ INCLUDE_ASM("replay/replay", stepFrame__7cReplayb);
 #ifdef SKIP_ASM
 // Advances playback by one tick. With restore set, first jumps to the frame at the playback tick and
 // restores it. At the end an auto replay starts over; otherwise playback waits for input.
-void cReplay::stepFrame(bool restore)
+void cReplay::stepFrame(bool setframe)
 {
-    if (restore) {
+    if (setframe) {
         PlaybackFrame = findFrame(PlaybackTick);
     }
     if (PlaybackFrame && PlaybackFrame == SaveFrame) {
         PlaybackFrame = PlaybackFrame->Prev;
     }
-    if (restore) {
+    if (setframe) {
         PlaybackTick = PlaybackFrame->getFrameStartTick();
         for (int i = 0; i < 2; i++) {
             if (InputCache[i]) {
@@ -883,7 +883,7 @@ INCLUDE_ASM("replay/replay", endMarkInstantReplay__7cReplayPC11tRiderStatsb);
 #ifdef SKIP_ASM
 // In single player only: starts the marked instant replay if the points gained (keep) or lost to
 // wipeouts since the mark reach 1000, and otherwise drops it.
-void cReplay::endMarkInstantReplay(const tRiderStats* stats, bool keep)
+void cReplay::endMarkInstantReplay(const tRiderStats* stats, bool land)
 {
     if (InstantReplayFrame == 0) {
         return;
@@ -891,7 +891,7 @@ void cReplay::endMarkInstantReplay(const tRiderStats* stats, bool keep)
     if (SSXApp->getGame()->getAI()->getNumPlayers() != 1) {
         return;
     }
-    if (keep) {
+    if (land) {
         if (stats->TotalPoints - InstantReplayStats.TotalPoints >= 1000) {
             startInstantReplay();
             return;
@@ -970,10 +970,10 @@ void cReplay::stopAutoReplay()
 INCLUDE_ASM("replay/replay", findPlayerId__Fi);
 #ifdef SKIP_ASM
 // The slot of the player whose rider has the AI index, or -1.
-int findPlayerId(int index)
+int findPlayerId(int rider)
 {
     for (int i = 0; i < SSXApp->getGame()->getAI()->getNumPlayers(); i++) {
-        if (SSXApp->getGame()->getAI()->getPlayer(i)->getAIIndex() == index) {
+        if (SSXApp->getGame()->getAI()->getPlayer(i)->getAIIndex() == rider) {
             return i;
         }
     }
@@ -984,10 +984,10 @@ int findPlayerId(int index)
 INCLUDE_ASM("replay/replay", eventJump__7cReplayiRC11tRiderStats);
 #ifdef SKIP_ASM
 // A jump starts marking a highlight and an instant replay.
-void cReplay::eventJump(int index, const tRiderStats& stats)
+void cReplay::eventJump(int rider, const tRiderStats& stats)
 {
     if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
-        int player = findPlayerId(index);
+        int player = findPlayerId(rider);
         if (player >= 0) {
             beginMarkHighlight(player, &stats);
             beginMarkInstantReplay(&stats);
@@ -998,10 +998,10 @@ void cReplay::eventJump(int index, const tRiderStats& stats)
 
 INCLUDE_ASM("replay/replay", eventLand__7cReplayiRC11tRiderStats);
 #ifdef SKIP_ASM
-void cReplay::eventLand(int index, const tRiderStats& stats)
+void cReplay::eventLand(int rider, const tRiderStats& stats)
 {
     if (!AutoReplay && !InstantReplay && State == kGameRecording) {
-        int player = findPlayerId(index);
+        int player = findPlayerId(rider);
         if (player >= 0) {
             endMarkHighlight(player, &stats, true);
             endMarkInstantReplay(&stats, true);
@@ -1012,10 +1012,10 @@ void cReplay::eventLand(int index, const tRiderStats& stats)
 
 INCLUDE_ASM("replay/replay", eventWipeout__7cReplayiRC11tRiderStats);
 #ifdef SKIP_ASM
-void cReplay::eventWipeout(int index, const tRiderStats& stats)
+void cReplay::eventWipeout(int rider, const tRiderStats& stats)
 {
     if (!AutoReplay && !InstantReplay && State == kGameRecording) {
-        int player = findPlayerId(index);
+        int player = findPlayerId(rider);
         if (player >= 0) {
             endMarkHighlight(player, &stats, false);
             endMarkInstantReplay(&stats, false);
@@ -1027,10 +1027,10 @@ void cReplay::eventWipeout(int index, const tRiderStats& stats)
 INCLUDE_ASM("replay/replay", eventReset__7cReplayi);
 #ifdef SKIP_ASM
 // A rider reset while recording drops that rider's pending highlight and the instant replay.
-void cReplay::eventReset(int index)
+void cReplay::eventReset(int rider)
 {
     if (!AutoReplay && !InstantReplay && isRecording()) {
-        int playerId = findPlayerId(index);
+        int playerId = findPlayerId(rider);
         if (playerId >= 0) {
             cancelMarkHighlight(playerId);
             cancelMarkInstantReplay();
@@ -1042,13 +1042,13 @@ void cReplay::eventReset(int index)
 INCLUDE_ASM("replay/replay", eventWScript__7cReplayii);
 #ifdef SKIP_ASM
 // A world script marks a highlight: type 0 for the instant replay, type 1 for the player's highlight.
-void cReplay::eventWScript(int index, int type)
+void cReplay::eventWScript(int index, int cmd)
 {
     if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
         int player = findPlayerId(index);
         if (player >= 0) {
             cRider* rider = SSXApp->getGame()->getAI()->getRider(index);
-            switch (type) {
+            switch (cmd) {
             case 0:
                 beginMarkInstantReplay(&rider->getMetrix()->getTotals());
                 break;
@@ -1064,14 +1064,14 @@ void cReplay::eventWScript(int index, int type)
 INCLUDE_ASM("replay/replay", eventChapter__7cReplayii);
 #ifdef SKIP_ASM
 // Marks a chapter of the player's replay, once per chapter, on the newest frame.
-void cReplay::eventChapter(int index, int chapter)
+void cReplay::eventChapter(int rider, int pos)
 {
     if (!AutoReplay && !InstantReplay && !ReplayError && !EndReplay && isRecording()) {
-        int player = findPlayerId(index);
-        if (player >= 0 && chapter >= 0 && chapter < MaxChapters) {
-            if (!((Chapters[player] >> chapter) & 1)) {
+        int player = findPlayerId(rider);
+        if (player >= 0 && pos >= 0 && pos < MaxChapters) {
+            if (!((Chapters[player] >> pos) & 1)) {
                 FrameList.getHead()->setChapter(player);
-                Chapters[player] |= 1 << chapter;
+                Chapters[player] |= 1 << pos;
             }
         }
     }
@@ -1080,10 +1080,10 @@ void cReplay::eventChapter(int index, int chapter)
 
 INCLUDE_ASM("replay/replay", beginMarkHighlight__7cReplayiPC11tRiderStats);
 #ifdef SKIP_ASM
-void cReplay::beginMarkHighlight(int player, const tRiderStats* stats)
+void cReplay::beginMarkHighlight(int playerId, const tRiderStats* stats)
 {
-    if (isRecording() && !Highlight[player].isActive()) {
-        Highlight[player].begin(FrameList.getHead(), stats);
+    if (isRecording() && !Highlight[playerId].isActive()) {
+        Highlight[playerId].begin(FrameList.getHead(), stats);
     }
 }
 #endif
@@ -1092,16 +1092,16 @@ INCLUDE_ASM("replay/replay", countHighlights__C7cReplayib);
 #ifdef SKIP_ASM
 // Counts the frames that hold one of the player's highlights: with ranked, those with a ranking above 0,
 // otherwise those with no ranking (below 0).
-int cReplay::countHighlights(int player, bool ranked) const
+int cReplay::countHighlights(int playerId, bool land) const
 {
     int count = 0;
     for (cReplayFrame* frame = FrameList.getTail(); frame; frame = frame->Next) {
-        if ((frame->FrameType.Highlights >> player) & 1) {
-            if (ranked) {
-                if (frame->Ranking[player] > 0) {
+        if ((frame->FrameType.Highlights >> playerId) & 1) {
+            if (land) {
+                if (frame->Ranking[playerId] > 0) {
                     count++;
                 }
-            } else if (frame->Ranking[player] < 0) {
+            } else if (frame->Ranking[playerId] < 0) {
                 count++;
             }
         }
@@ -1112,9 +1112,9 @@ int cReplay::countHighlights(int player, bool ranked) const
 
 INCLUDE_ASM("replay/replay", maxHighlights__C7cReplayb);
 #ifdef SKIP_ASM
-int cReplay::maxHighlights(bool allPlayers) const
+int cReplay::maxHighlights(bool land) const
 {
-    if (allPlayers) {
+    if (land) {
         return MaxPlayerHighlights;
     }
     return 1;
@@ -1125,20 +1125,20 @@ INCLUDE_ASM("replay/replay", compareHighlights__C7cReplayiP12cReplayFrameb);
 #ifdef SKIP_ASM
 // Finds the player's best highlight that isn't a chapter start, starting from best. With positive set, positive
 // rankings count and lower is better; otherwise negative rankings count and higher is better.
-cReplayFrame* cReplay::compareHighlights(int player, cReplayFrame* best, bool positive) const
+cReplayFrame* cReplay::compareHighlights(int playerId, cReplayFrame* frame1, bool land) const
 {
-    cReplayFrame* result = best;
+    cReplayFrame* result = frame1;
     for (cReplayFrame* frame = FrameList.getTail(); frame != 0; frame = frame->Next) {
-        if (frame->isPlayerHighlight(player) && !frame->isChapter()) {
-            if (positive) {
-                if (frame->getRanking(player) > 0 && frame->getRanking(player) <= best->getRanking(player)) {
+        if (frame->isPlayerHighlight(playerId) && !frame->isChapter()) {
+            if (land) {
+                if (frame->getRanking(playerId) > 0 && frame->getRanking(playerId) <= frame1->getRanking(playerId)) {
                     result = frame;
-                    best = result;
+                    frame1 = result;
                 }
             } else {
-                if (frame->getRanking(player) < 0 && frame->getRanking(player) >= best->getRanking(player)) {
+                if (frame->getRanking(playerId) < 0 && frame->getRanking(playerId) >= frame1->getRanking(playerId)) {
                     result = frame;
-                    best = result;
+                    frame1 = result;
                 }
             }
         }
@@ -1151,17 +1151,17 @@ INCLUDE_ASM("replay/replay", endMarkHighlight__7cReplayiPC11tRiderStatsb);
 #ifdef SKIP_ASM
 // Ends the player's pending highlight: keeps it if the stats gained rank it, dropping the weakest highlight
 // of its kind when the player already has the maximum.
-void cReplay::endMarkHighlight(int player, const tRiderStats* stats, bool keep)
+void cReplay::endMarkHighlight(int playerId, const tRiderStats* stats, bool land)
 {
-    if (Highlight[player].isActive()) {
-        if (Highlight[player].setRanking(stats, keep)) {
-            if (countHighlights(player, keep) >= maxHighlights(keep)) {
-                compareHighlights(player, Highlight[player].getFrame(), keep)->resetHighlight(player);
+    if (Highlight[playerId].isActive()) {
+        if (Highlight[playerId].setRanking(stats, land)) {
+            if (countHighlights(playerId, land) >= maxHighlights(land)) {
+                compareHighlights(playerId, Highlight[playerId].getFrame(), land)->resetHighlight(playerId);
             }
         } else {
-            Highlight[player].cancel();
+            Highlight[playerId].cancel();
         }
-        Highlight[player].end();
+        Highlight[playerId].end();
     }
 }
 #endif

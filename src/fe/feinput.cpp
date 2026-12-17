@@ -363,10 +363,10 @@ bool cFEInput::keyPressed() const
 
 INCLUDE_ASM("fe/feinput", setPadNum__8cFEInputUc);
 #ifdef SKIP_ASM
-void cFEInput::setPadNum(unsigned char padNum)
+void cFEInput::setPadNum(unsigned char num)
 {
-    cInput* input = SSXApp->Inputs[padNum];
-    mPadNum = padNum;
+    cInput* input = SSXApp->Inputs[num];
+    mPadNum = num;
     mpInput = input;
 }
 #endif

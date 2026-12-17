@@ -27,7 +27,7 @@ struct cDelayOpts {
 // members used by decompiled code are declared.
 class cSndPlayOpts : virtual public cSoundSys {
 public:
-    cSndPlayOpts(eSOUNDDEF_MODE mode);
+    cSndPlayOpts(eSOUNDDEF_MODE audioMode);
     ~cSndPlayOpts();
     int OPTS_Instance();
     SNDPLAYOPTS* OPTS_Current();
@@ -57,10 +57,10 @@ public:
     void OPTS_Key(signed char key);
     void OPTS_Velocity(signed char velocity);
     void OPTS_Vol(int vol);
-    void OPTS_ScaleVol(float scale);
+    void OPTS_ScaleVol(float Scale);
     void OPTS_ScaleVol(int scale);
     void OPTS_Bend(signed char bend);
-    void OPTS_PitchMult(unsigned short mult);
+    void OPTS_PitchMult(unsigned short PitchMult);
     void OPTS_DelayCount(int count);
     void OPTS_DelayTime(int time);
     void OPTS_DelayFeedback(int feedback);
@@ -71,16 +71,16 @@ public:
     void OPTS_StaticPos();
     void OPTS_Viewport(int viewport);
     void OPTS_LowPassCutOffFrequency(int frequency);
-    void OPTS_Ptr(void* ptr);
+    void OPTS_Ptr(void* Ptr);
     void OPTS_VolControl(float* control);
-    void OPTS_Callback(tSndPlayCallback callback);
-    void OPTS_ExternalVol(bool external);
-    void OPTS_MapToMaxVol(int vol);
-    void OPTS_CloseOnEnd(bool close);
-    void OPTS_TwoPlayerPan(bool pan);
-    void OPTS_TwoPlayerSide(int side);
+    void OPTS_Callback(tSndPlayCallback Callback);
+    void OPTS_ExternalVol(bool value);
+    void OPTS_MapToMaxVol(int value);
+    void OPTS_CloseOnEnd(bool value);
+    void OPTS_TwoPlayerPan(bool value);
+    void OPTS_TwoPlayerSide(int value);
     // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; sound/sndplayopts).
-    void OPTS_Radius(float radius, float vanish);
+    void OPTS_Radius(float Dist, float Vanish);
 
     // virtual base pointer (cSoundSys) at 0x0
     /* 0x04 */ SNDPLAYOPTS mDefault;
@@ -269,9 +269,9 @@ inline void cSndPlayOpts::OPTS_Vol(int vol)
     mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
 }
 
-inline void cSndPlayOpts::OPTS_ScaleVol(float scale)
+inline void cSndPlayOpts::OPTS_ScaleVol(float Scale)
 {
-    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * scale, 127.0f), 0.0f);
+    mBaseVol[mInst] = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst] * Scale, 127.0f), 0.0f);
     mCurrent[mInst].vol = SNDOPTS_MAX(SNDOPTS_MIN(mBaseVol[mInst], 127), 0);
 }
 
@@ -286,9 +286,9 @@ inline void cSndPlayOpts::OPTS_Bend(signed char bend)
     mCurrent[mInst].bend = bend;
 }
 
-inline void cSndPlayOpts::OPTS_PitchMult(unsigned short mult)
+inline void cSndPlayOpts::OPTS_PitchMult(unsigned short PitchMult)
 {
-    mCurrent[mInst].pitchmult = mult;
+    mCurrent[mInst].pitchmult = PitchMult;
 }
 
 inline void cSndPlayOpts::OPTS_DelayCount(int count)
@@ -341,9 +341,9 @@ inline void cSndPlayOpts::OPTS_LowPassCutOffFrequency(int frequency)
     mCurrent[mInst].lowpasscutoff = SNDOPTS_MAX(SNDOPTS_MIN(frequency, 0xFFFF), 0);
 }
 
-inline void cSndPlayOpts::OPTS_Ptr(void* ptr)
+inline void cSndPlayOpts::OPTS_Ptr(void* Ptr)
 {
-    mPtr[mInst] = ptr;
+    mPtr[mInst] = Ptr;
 }
 
 inline void cSndPlayOpts::OPTS_VolControl(float* control)
@@ -351,34 +351,34 @@ inline void cSndPlayOpts::OPTS_VolControl(float* control)
     mVolControl[mInst] = control;
 }
 
-inline void cSndPlayOpts::OPTS_Callback(tSndPlayCallback callback)
+inline void cSndPlayOpts::OPTS_Callback(tSndPlayCallback Callback)
 {
-    mCallback[mInst] = callback;
+    mCallback[mInst] = Callback;
 }
 
-inline void cSndPlayOpts::OPTS_ExternalVol(bool external)
+inline void cSndPlayOpts::OPTS_ExternalVol(bool value)
 {
-    mExternalVol[mInst] = external;
+    mExternalVol[mInst] = value;
 }
 
-inline void cSndPlayOpts::OPTS_MapToMaxVol(int vol)
+inline void cSndPlayOpts::OPTS_MapToMaxVol(int value)
 {
-    mMapToMaxVol[mInst] = vol;
+    mMapToMaxVol[mInst] = value;
 }
 
-inline void cSndPlayOpts::OPTS_CloseOnEnd(bool close)
+inline void cSndPlayOpts::OPTS_CloseOnEnd(bool value)
 {
-    mCloseOnEnd[mInst] = close;
+    mCloseOnEnd[mInst] = value;
 }
 
-inline void cSndPlayOpts::OPTS_TwoPlayerPan(bool pan)
+inline void cSndPlayOpts::OPTS_TwoPlayerPan(bool value)
 {
-    mTwoPlayerPan[mInst] = pan;
+    mTwoPlayerPan[mInst] = value;
 }
 
-inline void cSndPlayOpts::OPTS_TwoPlayerSide(int side)
+inline void cSndPlayOpts::OPTS_TwoPlayerSide(int value)
 {
-    mTwoPlayerSide[mInst] = side;
+    mTwoPlayerSide[mInst] = value;
 }
 
 #endif /* SOUND_SNDPLAYOPTS_H */

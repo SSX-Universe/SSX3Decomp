@@ -19,9 +19,9 @@ struct tPrewindCmd {
     /* 0x4 */ int RailBalance : 6;
 
     // The stick values, -1 to 1 (PSP inlines).
-    void setPrewindSpin(float value) { PrewindSpin = static_cast<int>(value * 31.0f); }
-    void setPrewindFlip(float value) { PrewindFlip = static_cast<int>(value * 31.0f); }
-    void setPrewindTurn(float value) { PrewindTurn = static_cast<int>(value * 31.0f); }
+    void setPrewindSpin(float f) { PrewindSpin = static_cast<int>(f * 31.0f); }
+    void setPrewindFlip(float f) { PrewindFlip = static_cast<int>(f * 31.0f); }
+    void setPrewindTurn(float f) { PrewindTurn = static_cast<int>(f * 31.0f); }
     float getPrewindSpin() const { return PrewindSpin * (1.0f / 31.0f); }
     float getPrewindFlip() const { return PrewindFlip * (1.0f / 31.0f); }
     float getPrewindTurn() const { return PrewindTurn * (1.0f / 31.0f); }
@@ -37,7 +37,7 @@ public:
     // Picks the prewind animation from the table (the PSP setupPrewind takes no argument).
     void setupPrewind(const tAIAnimID* animTable);
     void loseFocus(eControlState next);
-    float getFlipSpinInputAng(bool& noInput) const;
+    float getFlipSpinInputAng(bool& isNull) const;
 };
 
 #endif /* AI_CONTROL_PREWINDCONTROL_H */

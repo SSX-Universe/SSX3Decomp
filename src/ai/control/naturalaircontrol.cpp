@@ -111,16 +111,16 @@ void cNaturalAirControl::loseFocus(eControlState next)
 
 INCLUDE_ASM("ai/control/naturalaircontrol", writeToReplayFrame__18cNaturalAirControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cNaturalAirControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cNaturalAirControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/naturalaircontrol", readFromReplayFrame__18cNaturalAirControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cNaturalAirControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cNaturalAirControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cNaturalAirControlState*>(this)), sizeof(cNaturalAirControlState));
 }
 #endif

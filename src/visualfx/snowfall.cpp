@@ -16,29 +16,29 @@
 
 #ifdef SKIP_ASM
 // Wraps x back into [-range/2, range/2] by keeping its remainder modulo range.
-inline void BringIntoRange(float& x, float range)
+inline void BringIntoRange(float& num, float range)
 {
-    if (x > range * 0.5f) {
-        float q = x / range;
+    if (num > range * 0.5f) {
+        float q = num / range;
         q -= static_cast<float>(static_cast<int>(q));
-        x = q * range - range;
-    } else if (x < -(range * 0.5f)) {
-        float q = x / range;
+        num = q * range - range;
+    } else if (num < -(range * 0.5f)) {
+        float q = num / range;
         q -= static_cast<float>(static_cast<int>(q));
-        x = q * range + range;
+        num = q * range + range;
     }
 }
 #endif
 
 INCLUDE_ASM("visualfx/snowfall", __8cSnowBoxi12eSnowBoxTypeffff);
 #ifdef SKIP_ASM
-cSnowBox::cSnowBox(int viewNum, eSnowBoxType type, float boxScale, float flakeSize, float opacity, float gravity)
+cSnowBox::cSnowBox(int viewNum, eSnowBoxType snowBoxType, float boxScale, float flakeSize, float opacity, float gravity)
     : mNumFlakes(0), mWindScale(0.0f), mOffset(0.0f, 0.0f, 0.0f, 1.0f), mWindNext(0.0f, 0.0f, 0.0f, 0.0f),
       mWindLast(0.0f, 0.0f, 0.0f, 0.0f), mCurrentTimeToWindChange(0.0f), mTotalTimeToWindChange(0.0f),
       mColourR(1.0f), mColourG(1.0f), mColourB(1.0f)
 {
     mViewNum = viewNum;
-    mSnowBoxType = type;
+    mSnowBoxType = snowBoxType;
     mBoxScale = boxScale;
     mFlakeSize = flakeSize;
     mOpacity = opacity;
@@ -125,9 +125,9 @@ void cSnowBox::update(const tWorldPainterSnowfallParameters& params)
 
 INCLUDE_ASM("visualfx/snowfall", updateForCameraPosition__8cSnowBoxRC8t4Vector);
 #ifdef SKIP_ASM
-void cSnowBox::updateForCameraPosition(const t4Vector& cameraPos)
+void cSnowBox::updateForCameraPosition(const t4Vector& cameraDifference)
 {
-    mOffset -= cameraPos;
+    mOffset -= cameraDifference;
     float x = mOffset.x;
     float y = mOffset.y;
     float z = mOffset.z;
@@ -155,7 +155,7 @@ static inline void cSnowBox_subtractInPlace(t4Vector& a, const t4Vector& b)
         : "memory");
 }
 
-void cSnowBox::render(t4Matrix& view, float minX, float minY, float minZ)
+void cSnowBox::render(t4Matrix& snowMatrix, float minX, float minY, float minZ)
 {
     if (mNumFlakes == 0)
         return;
@@ -163,7 +163,7 @@ void cSnowBox::render(t4Matrix& view, float minX, float minY, float minZ)
     float maxY = minY + 1.0f;
     float maxZ = minZ + 1.0f;
     tSnowBoxData data;
-    data.mSnowBoxToWorldMatrix = mBoxMatrix * view;
+    data.mSnowBoxToWorldMatrix = mBoxMatrix * snowMatrix;
     t4Vector temp = mOffset / mBoxScale;
     data.mParticleOffset = temp;
     float red = mColourR * 128.0f;
@@ -220,7 +220,7 @@ INCLUDE_ASM("visualfx/snowfall", __9cSnowFalli);
 #ifdef SKIP_ASM
 // Six boxes of snow per view: four of flakes at three scales and two of fluff; the second view's only when two
 // players are allocated.
-cSnowFall::cSnowFall(const int id) : cObjNode(id)
+cSnowFall::cSnowFall(const int bucket) : cObjNode(bucket)
 {
     cMemMan::validate();
     for (int i = 0; i < 12; i++) {

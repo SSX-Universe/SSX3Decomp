@@ -52,8 +52,8 @@ char D_004A4008[] = "Tube";
 
 INCLUDE_ASM("object/flexrailnode", __13cFlexRailNode12tObjNodeTypeP15tInstanceRecordPC17tMakeFlexRailData);
 #ifdef SKIP_ASM
-cFlexRailNode::cFlexRailNode(tObjNodeType type, tInstanceRecord* instance, const tMakeFlexRailData* data)
-    : cInstanceNode(1, type, instance)
+cFlexRailNode::cFlexRailNode(tObjNodeType type, tInstanceRecord* pInst, const tMakeFlexRailData* data)
+    : cInstanceNode(1, type, pInst)
 {
     RailFlags = data->Flags;
     NumNodes = 0;
@@ -69,8 +69,8 @@ cFlexRailNode::cFlexRailNode(tObjNodeType type, tInstanceRecord* instance, const
 
 INCLUDE_ASM("object/flexrailnode", __13cFlexRailNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFlexRailNode::cFlexRailNode(const int id, cBxReplayFrame* data)
-    : cInstanceNode(id, data)
+cFlexRailNode::cFlexRailNode(const int bucket, cBxReplayFrame* data)
+    : cInstanceNode(bucket, data)
 {
     cFlexRailNodeState* state = this;
     data->read(reinterpret_cast<char*>(state), sizeof(cFlexRailNodeState));
@@ -315,8 +315,8 @@ void cFlexRailNode::remSpaceHash()
 
 INCLUDE_ASM("object/flexrailnode", __14cFloatRailNodeP15tInstanceRecordPC18tMakeFloatRailData);
 #ifdef SKIP_ASM
-cFloatRailNode::cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailData* data)
-    : cFlexRailNode(ATYPE_FLOATRAIL, instance, data)
+cFloatRailNode::cFloatRailNode(tInstanceRecord* pInst, const tMakeFloatRailData* data)
+    : cFlexRailNode(ATYPE_FLOATRAIL, pInst, data)
 {
     LSpring = data->LSpring;
     LDamp = data->LDamp;
@@ -350,8 +350,8 @@ cFloatRailNode::cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailDa
 
 INCLUDE_ASM("object/flexrailnode", __14cFloatRailNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFloatRailNode::cFloatRailNode(const int id, cBxReplayFrame* data)
-    : cFlexRailNode(id, data)
+cFloatRailNode::cFloatRailNode(const int bucket, cBxReplayFrame* data)
+    : cFlexRailNode(bucket, data)
 {
     cFloatRailNodeState* state = this;
     data->read(reinterpret_cast<char*>(state), sizeof(cFloatRailNodeState));
@@ -411,22 +411,22 @@ void cFloatRailNode::updateMats()
 
 INCLUDE_ASM("object/flexrailnode", applyForce__14cFloatRailNodeRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
-void cFloatRailNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cFloatRailNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
-    if (info.Seg >= 0) {
-        Nodes[info.Seg].Force += force * (1.0f - info.T);
-        Nodes[info.Seg + 1].Force += force * info.T;
+    if (intInfo.Seg >= 0) {
+        Nodes[intInfo.Seg].Force += force * (1.0f - intInfo.T);
+        Nodes[intInfo.Seg + 1].Force += force * intInfo.T;
     }
 }
 #endif
 
 INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__14cFloatRailNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
-void cFloatRailNode::updateIntersectInfo(tIntersectInfo& info)
+void cFloatRailNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    if (info.Seg >= 0) {
-        info.Ivel += Nodes[info.Seg].Vel * info.T;
-        info.Ivel += Nodes[info.Seg + 1].Vel * (1.0f - info.T);
+    if (intInfo.Seg >= 0) {
+        intInfo.Ivel += Nodes[intInfo.Seg].Vel * intInfo.T;
+        intInfo.Ivel += Nodes[intInfo.Seg + 1].Vel * (1.0f - intInfo.T);
     }
 }
 #endif
@@ -466,8 +466,8 @@ void cFloatRailNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/flexrailnode", __15cSpringRailNodeP15tInstanceRecordPC19tMakeSpringRailData);
 #ifdef SKIP_ASM
-cSpringRailNode::cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRailData* data)
-    : cFlexRailNode(ATYPE_SPRINGRAIL, instance, data)
+cSpringRailNode::cSpringRailNode(tInstanceRecord* pInst, const tMakeSpringRailData* data)
+    : cFlexRailNode(ATYPE_SPRINGRAIL, pInst, data)
 {
     ASpring = data->ASpring;
     ADamp = data->ADamp;
@@ -505,8 +505,8 @@ cSpringRailNode::cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRai
 
 INCLUDE_ASM("object/flexrailnode", __15cSpringRailNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cSpringRailNode::cSpringRailNode(const int id, cBxReplayFrame* data)
-    : cFlexRailNode(id, data)
+cSpringRailNode::cSpringRailNode(const int bucket, cBxReplayFrame* data)
+    : cFlexRailNode(bucket, data)
 {
     cSpringRailNodeState* state = this;
     data->read(reinterpret_cast<char*>(state), sizeof(cSpringRailNodeState));
@@ -587,25 +587,25 @@ INCLUDE_ASM("object/flexrailnode", applyForce__15cSpringRailNodeRC14tIntersectIn
 #ifdef SKIP_ASM
 // Turns the force, capped at 200, into a torque about each node up to the hit segment, scaled by the node's
 // segment length against the lever arm from the first node.
-void cSpringRailNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cSpringRailNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
-    t4Vector capped;
-    float length = ~force;
-    if (length > 200.0f) {
-        capped = (200.0f / length) * force;
+    t4Vector newForce;
+    float f = ~force;
+    if (f > 200.0f) {
+        newForce = (200.0f / f) * force;
     } else {
-        capped = force;
+        newForce = force;
     }
-    if (info.Seg >= 0) {
-        t4Vector arm = info.Ipos - Nodes[0].P;
-        t4Vector torque = capped % arm;
+    if (intInfo.Seg >= 0) {
+        t4Vector arm = intInfo.Ipos - Nodes[0].P;
+        t4Vector torque = newForce % arm;
         float armLength = ~arm;
-        for (int i = 0; i < info.Seg; i++) {
+        for (int i = 0; i < intInfo.Seg; i++) {
             t4Vector lever = arm;
             lever.makeLength(~Nodes[i].V); // the result is unused
             Nodes[i].T += torque * (~Nodes[i].V / armLength) * TorqueScale;
         }
-        Nodes[info.Seg].T += torque * (~(info.Ipos - Nodes[info.Seg].P) / armLength) * TorqueScale;
+        Nodes[intInfo.Seg].T += torque * (~(intInfo.Ipos - Nodes[intInfo.Seg].P) / armLength) * TorqueScale;
     }
 }
 #endif
@@ -613,11 +613,11 @@ void cSpringRailNode::applyForce(const tIntersectInfo& info, const t4Vector& for
 INCLUDE_ASM("object/flexrailnode", updateIntersectInfo__15cSpringRailNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
 // Adds the angular velocity of each node up to the hit segment, at the hit point, to the hit velocity.
-void cSpringRailNode::updateIntersectInfo(tIntersectInfo& info)
+void cSpringRailNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    if (info.Seg >= 0) {
-        for (int i = 0; i <= info.Seg; i++) {
-            info.Ivel += (info.Ipos - Nodes[i].P) % Nodes[i].W;
+    if (intInfo.Seg >= 0) {
+        for (int i = 0; i <= intInfo.Seg; i++) {
+            intInfo.Ivel += (intInfo.Ipos - Nodes[i].P) % Nodes[i].W;
         }
     }
 }

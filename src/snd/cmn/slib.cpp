@@ -5,18 +5,18 @@ INCLUDE_ASM("snd/cmn/slib", iSNDcalcvol__Fi);
 #ifdef SKIP_ASM
 // A channel's volume: the patch, programmed and envelope volumes, then the volume LFO, the volume table and the
 // master volume.
-void iSNDcalcvol(int channel)
+void iSNDcalcvol(int voice)
 {
-    CHANPUB* chan = &sndgs.chan[channel];
+    CHANPUB* pv = &sndgs.chan[voice];
 
-    chan->finalvol = static_cast<float>(chan->builtinvol * (chan->programmedVol >> 16) * (chan->envvol >> 16)) /
+    pv->finalvol = static_cast<float>(pv->builtinvol * (pv->programmedVol >> 16) * (pv->envvol >> 16)) /
                      2048383.0f;
-    if (chan->pvollfo != 0) {
-        chan->finalvol = chan->finalvol * chan->pvollfo[chan->curvollfoentry] / 127.0f;
+    if (pv->pvollfo != 0) {
+        pv->finalvol = pv->finalvol * pv->pvollfo[pv->curvollfoentry] / 127.0f;
     }
-    if (chan->pvoltable != 0) {
-        chan->finalvol = chan->pvoltable[SNDI_ftoifast(chan->finalvol * 127.0f)];
+    if (pv->pvoltable != 0) {
+        pv->finalvol = pv->pvoltable[SNDI_ftoifast(pv->finalvol * 127.0f)];
     }
-    chan->finalvol = chan->finalvol * sndgs.mastervol / 127.0f;
+    pv->finalvol = pv->finalvol * sndgs.mastervol / 127.0f;
 }
 #endif

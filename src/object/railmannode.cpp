@@ -9,7 +9,7 @@
 
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 #ifdef SKIP_ASM
-cRailManNode::cRailManNode(const int id) : cSortObjNode(id, ATYPE_RAILMAN)
+cRailManNode::cRailManNode(const int bucket) : cSortObjNode(bucket, ATYPE_RAILMAN)
 {
     ActiveNode = this;
     for (int i = 0; i < 128; i++) {
@@ -21,7 +21,7 @@ cRailManNode::cRailManNode(const int id) : cSortObjNode(id, ATYPE_RAILMAN)
 INCLUDE_ASM("object/railmannode", __12cRailManNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Restores the tracked rails and disables each of them again.
-cRailManNode::cRailManNode(const int id, cBxReplayFrame* data) : cSortObjNode(id, data)
+cRailManNode::cRailManNode(const int bucket, cBxReplayFrame* data) : cSortObjNode(bucket, data)
 {
     ActiveNode = this;
     data->read(reinterpret_cast<char*>(RailInfo), sizeof(RailInfo));

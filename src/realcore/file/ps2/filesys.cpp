@@ -253,7 +253,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 extern FILEOPERATION_def* D_00519AD8[];
 
 void freehandle(HANDLE_def* handle);
-void freeop(FILEOPERATION_def* op);
+void freeop(FILEOPERATION_def* fop);
 
 // Finishes an operation and returns its result: the handle for an open or addbig, the byte count for a read or
 // write (a write past the end grows the file), the value for a size or exist, else the status. A failed open or
@@ -463,15 +463,15 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigreadcallback);
 #ifdef SKIP_ASM
 // The read of a big file's header finished. A header longer than what was read is read again in full; else the big
 // file joins the list and the addbig operation runs.
-void iFILE_addbigreadcallback(int op, int result, void* userdata)
+void iFILE_addbigreadcallback(int ophandle, int opstatus, void* userdata)
 {
-    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&ophandle)->sep.index];
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
     int priority = fop->priority;
     int size;
 
     big->fop->handle = big->handle = fop->handle;
-    FILESYS_completeop(op);
+    FILESYS_completeop(ophandle);
     if (!BIG_typeofheader(big->header)) {
         gFileSysOpts.free(big->header);
     }
@@ -480,8 +480,8 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
         gFileSysOpts.free(big->header);
         big->headersize = size;
         big->header = gFileSysOpts.malloc(D_00495D68, size, big->memflags);
-        op = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
-        FILESYS_callbackop(op, iFILE_addbigreadcallback);
+        ophandle = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
+        FILESYS_callbackop(ophandle, iFILE_addbigreadcallback);
     } else {
         big->next = gFileDevice.bigfilelist;
         gFileDevice.bigfilelist = big;
@@ -493,18 +493,18 @@ void iFILE_addbigreadcallback(int op, int result, void* userdata)
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_addbigopencallback);
 #ifdef SKIP_ASM
 // The open of a big file finished: reads its header, or fails the addbig operation with error 4.
-void iFILE_addbigopencallback(int op, int result, void* userdata)
+void iFILE_addbigopencallback(int ophandle, int opstatus, void* userdata)
 {
     FILEBIG_def* big = static_cast<FILEBIG_def*>(userdata);
-    int priority = gFileDevice.oplist[((OP_def*)&op)->sep.index].priority;
-    int handle = FILESYS_completeop(op);
+    int priority = gFileDevice.oplist[((OP_def*)&ophandle)->sep.index].priority;
+    int handle = FILESYS_completeop(ophandle);
 
-    if (result != 1) {
+    if (opstatus != 1) {
         big->fop->error = 4;
         iFILESYS_ExecCommand(big->fop);
     } else {
-        op = FILESYS_read(handle, 0, big->header, 0x800, priority, big);
-        FILESYS_callbackop(op, iFILE_addbigreadcallback);
+        ophandle = FILESYS_read(handle, 0, big->header, 0x800, priority, big);
+        FILESYS_callbackop(ophandle, iFILE_addbigreadcallback);
     }
 }
 #endif
@@ -541,9 +541,9 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
 
 INCLUDE_ASM("realcore/file/ps2/filesys", iFILE_delbigclosecallback);
 #ifdef SKIP_ASM
-void iFILE_delbigclosecallback(int op, int result, void* userdata)
+void iFILE_delbigclosecallback(int ophandle, int opstatus, void* userdata)
 {
-    FILESYS_completeop(op);
+    FILESYS_completeop(ophandle);
     iFILESYS_ExecCommand((struct FILEOPERATION_def*)userdata);
 }
 #endif
@@ -670,20 +670,20 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_ExecCommand);
 // up on the device and in the added big files as FILESYS_bypassqueuefileinfo does; reads and writes go to the
 // device (a read of a big file's member reads the big file at its offset). Operations that finish here report
 // through iFILESYS_CommandCompleteCallback.
-void iFILESYS_ExecCommand(FILEOPERATION_def* command)
+void iFILESYS_ExecCommand(FILEOPERATION_def* fop)
 {
     FILEOPERATION_def* prev;
     MUTEX_lock(&gFileDevice.mutex);
-    if (command != 0) {
+    if (fop != 0) {
         prev = 0;
-        for (command->next = gFileDevice.opqhead; command->next != 0 && command->priority >= command->next->priority;
-             command->next = prev->next) {
-            prev = command->next;
+        for (fop->next = gFileDevice.opqhead; fop->next != 0 && fop->priority >= fop->next->priority;
+             fop->next = prev->next) {
+            prev = fop->next;
         }
         if (prev != 0) {
-            prev->next = command;
+            prev->next = fop;
         } else {
-            gFileDevice.opqhead = command;
+            gFileDevice.opqhead = fop;
         }
         gFileDevice.numopsqueued++;
     }
@@ -691,23 +691,23 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
         MUTEX_unlock(&gFileDevice.mutex);
         return;
     }
-    command = gFileDevice.opqhead;
-    if (command != 0 && command->priority <= gFileDevice.minpriority) {
-        gFileDevice.opqhead = command->next;
+    fop = gFileDevice.opqhead;
+    if (fop != 0 && fop->priority <= gFileDevice.minpriority) {
+        gFileDevice.opqhead = fop->next;
         gFileDevice.numopsqueued--;
     } else {
-        command = 0;
+        fop = 0;
     }
-    gFileDevice.exec = command;
+    gFileDevice.exec = fop;
     MUTEX_unlock(&gFileDevice.mutex);
-    if (command == 0) {
+    if (fop == 0) {
         return;
     }
-    if (command->cancelled) {
+    if (fop->cancelled) {
         iFILESYS_CommandCompleteCallback(0);
         return;
     }
-    switch (command->op.sep.type) {
+    switch (fop->op.sep.type) {
     case FOPTYPE_open:
     case FOPTYPE_exist: {
         char bigName[0x100];
@@ -718,33 +718,33 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
         int type;
         FILEBIG_def* big;
         memberName[0] = 0;
-        if (strchr(command->handle->name, '|') != 0) {
-            if (command->handle->name[0] == '|') {
+        if (strchr(fop->handle->name, '|') != 0) {
+            if (fop->handle->name[0] == '|') {
                 type = 2;
             } else {
-                int length = strchr(command->handle->name, '|') - command->handle->name;
+                int length = strchr(fop->handle->name, '|') - fop->handle->name;
                 type = 4;
                 bigName[0] = 0;
-                strncpy(bigName, command->handle->name, length);
+                strncpy(bigName, fop->handle->name, length);
                 bigName[length] = 0;
             }
-            strcpy(memberName, strchr(command->handle->name, '|') + 1);
+            strcpy(memberName, strchr(fop->handle->name, '|') + 1);
         } else {
             type = 1;
-            if (command->value & 1) {
+            if (fop->value & 1) {
                 type |= 2;
-                strcpy(memberName, command->handle->name);
+                strcpy(memberName, fop->handle->name);
             }
         }
         found = 0;
         if (type & 1) {
-            if (FILEDEV_open(command->handle->name, command->value, &command->handle->info.fh) != 0) {
+            if (FILEDEV_open(fop->handle->name, fop->value, &fop->handle->info.fh) != 0) {
                 found = 1;
-                if ((int)command->op.sep.type == FOPTYPE_exist) {
-                    FILEDEV_close(command->handle->info.fh);
+                if ((int)fop->op.sep.type == FOPTYPE_exist) {
+                    FILEDEV_close(fop->handle->info.fh);
                 } else {
-                    command->handle->length = FILEDEV_getsize(command->handle->info.fh);
-                    command->handle->DVDstartsector = FILEDEV_getstartsector(command->handle->info.fh);
+                    fop->handle->length = FILEDEV_getsize(fop->handle->info.fh);
+                    fop->handle->DVDstartsector = FILEDEV_getstartsector(fop->handle->info.fh);
                 }
             }
         }
@@ -757,56 +757,56 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
                 }
                 if (BIG_locateentryz(big->header, memberName, 0, &offset, &size) != 0) {
                     found = 1;
-                    command->handle->info.pBig = big;
-                    command->handle->length = size;
-                    command->handle->bigoffset = offset;
+                    fop->handle->info.pBig = big;
+                    fop->handle->length = size;
+                    fop->handle->bigoffset = offset;
                 }
                 big = big->next;
             }
         }
-        if ((int)command->op.sep.type == FOPTYPE_exist) {
-            freehandle(command->handle);
-            command->value = found;
+        if ((int)fop->op.sep.type == FOPTYPE_exist) {
+            freehandle(fop->handle);
+            fop->value = found;
         }
         iFILESYS_CommandCompleteCallback(found);
         break;
     }
     case FOPTYPE_close:
-        command->error = 1;
-        if (command->handle != 0) {
-            if (command->handle->bigoffset == 0) {
-                command->error = FILEDEV_close(command->handle->info.fh);
+        fop->error = 1;
+        if (fop->handle != 0) {
+            if (fop->handle->bigoffset == 0) {
+                fop->error = FILEDEV_close(fop->handle->info.fh);
             } else {
-                command->error = 0;
+                fop->error = 0;
             }
-            freehandle(command->handle);
-            command->handle = 0;
+            freehandle(fop->handle);
+            fop->handle = 0;
         }
-        iFILESYS_CommandCompleteCallback(command->error == 0);
+        iFILESYS_CommandCompleteCallback(fop->error == 0);
         break;
     case FOPTYPE_read:
-        if (command->amount > 0) {
-            if (command->handle->bigoffset != 0) {
-                FILEDEV_readreq(command->handle->info.pBig->handle->info.fh, command->data,
-                              command->handle->bigoffset + command->value, command->amount);
+        if (fop->amount > 0) {
+            if (fop->handle->bigoffset != 0) {
+                FILEDEV_readreq(fop->handle->info.pBig->handle->info.fh, fop->data,
+                              fop->handle->bigoffset + fop->value, fop->amount);
             } else {
-                FILEDEV_readreq(command->handle->info.fh, command->data, command->value, command->amount);
+                FILEDEV_readreq(fop->handle->info.fh, fop->data, fop->value, fop->amount);
             }
         } else {
             iFILESYS_CommandCompleteCallback(1);
         }
         break;
     case FOPTYPE_write:
-        FILEDEV_write(command->handle->info.fh, command->data, command->value, command->amount);
+        FILEDEV_write(fop->handle->info.fh, fop->data, fop->value, fop->amount);
         break;
     case FOPTYPE_size:
-        command->value = command->handle->length;
+        fop->value = fop->handle->length;
         iFILESYS_CommandCompleteCallback(1);
         break;
     case FOPTYPE_null:
     case FOPTYPE_addbig:
     case FOPTYPE_delbig:
-        iFILESYS_CommandCompleteCallback(command->error == 0);
+        iFILESYS_CommandCompleteCallback(fop->error == 0);
         break;
     }
 }
@@ -816,7 +816,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", iFILESYS_CommandCompleteCallback);
 #ifdef SKIP_ASM
 // Finishes the running operation: sets its status (1, -2 on failure, -1 if cancelled), calls its callback and,
 // when no completion is still being handled, starts the next operation.
-void iFILESYS_CommandCompleteCallback(int success)
+void iFILESYS_CommandCompleteCallback(int result)
 {
     FILEOPERATION_def* fop;
 
@@ -826,7 +826,7 @@ void iFILESYS_CommandCompleteCallback(int success)
         if (fop->cancelled) {
             fop->status = -1;
         } else {
-            fop->status = success ? 1 : -2;
+            fop->status = result ? 1 : -2;
         }
         gFileDevice.exec = 0;
         if (fop->callback != 0) {
@@ -956,10 +956,10 @@ extern MUTEX D_00519AC4[];
 INCLUDE_ASM("realcore/file/ps2/filesys", freeop__FP17FILEOPERATION_def);
 #ifdef SKIP_ASM
 // Clears the operation so it can be reserved again (reserveop).
-void freeop(FILEOPERATION_def* op)
+void freeop(FILEOPERATION_def* fop)
 {
     MUTEX_lock(D_00519AC4);
-    MEM_fill(op, 0, sizeof(FILEOPERATION_def));
+    MEM_fill(fop, 0, sizeof(FILEOPERATION_def));
     MUTEX_unlock(D_00519AC4);
 }
 #endif

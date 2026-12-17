@@ -16,11 +16,11 @@ public:
                 int data2, int data3, int data4);
     bool IsFree();
     void Reset();
-    void CountReset(int count);
+    void CountReset(int ms);
     void Enable();
     void Disable();
     // Counts the slot down and runs its callback on controller when it reaches zero (PSP name and signature).
-    void Update(cController* controller);
+    void Update(cController* ControlPtr);
 
     /* 0x00 */ int mEnabled;
     /* 0x04 */ int mCountReset;
@@ -38,7 +38,7 @@ public:
 // build. Only the members used by decompiled code are declared.
 class cMonitor : public cSndPlayOpts {
 public:
-    cMonitor(eSOUNDDEF_MODE mode);
+    cMonitor(eSOUNDDEF_MODE audioMode);
     ~cMonitor();
     virtual void MONITOR_Update(); // the vtable's one new slot (0x483BA8)
     void MONITOR_BeginMonitoring();
@@ -56,7 +56,7 @@ public:
         return (counter - last) * 0.01f;
     }
     // The index of the nth free callback slot, or -1.
-    int MONITOR_GetFreeInstance(int nth);
+    int MONITOR_GetFreeInstance(int Count);
     void MONITOR_Destroy(int slot); // resets one instance (unnamed)
     // Frees every slot that would call callback.
     void MONITOR_DestroyAll(int (cController::*callback)(cController&, cMonitorInstance*));

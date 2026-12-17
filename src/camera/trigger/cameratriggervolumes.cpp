@@ -11,30 +11,30 @@
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camspline__FPPcRP9cCTSpline);
 #ifdef SKIP_ASM
-int get_camspline(char** buffer, cCTSpline*& spline)
+int get_camspline(char** src, cCTSpline*& spline)
 {
     spline = new ("Camera Trigger Spline", 0, 0) cCTSpline;
-    int size = get_t3Vector(buffer, spline->pos());
-    size += get_t3Vector(buffer, spline->scale());
-    size += get_float(buffer, spline->heading());
-    size += get_float(buffer, spline->pitch());
-    size += get_float(buffer, spline->roll());
-    size += get_t3Vector(buffer, spline->Point[0]);
-    size += get_t3Vector(buffer, spline->Point[1]);
-    size += get_t3Vector(buffer, spline->Point[2]);
-    size += get_t3Vector(buffer, spline->Point[3]);
+    int size = get_t3Vector(src, spline->pos());
+    size += get_t3Vector(src, spline->scale());
+    size += get_float(src, spline->heading());
+    size += get_float(src, spline->pitch());
+    size += get_float(src, spline->roll());
+    size += get_t3Vector(src, spline->Point[0]);
+    size += get_t3Vector(src, spline->Point[1]);
+    size += get_t3Vector(src, spline->Point[2]);
+    size += get_t3Vector(src, spline->Point[3]);
     return size;
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", getBoundaryPointClosestTo__9cCTVolumeRC8t4Vectorf);
 #ifdef SKIP_ASM
-t4Vector cCTVolume::getBoundaryPointClosestTo(const t4Vector& point, const float distance)
+t4Vector cCTVolume::getBoundaryPointClosestTo(const t4Vector& pos, const float tolerance_cm)
 {
     t4Vector center = boundBox().getCenter();
     float scale = 2.0f;
-    t4Vector delta = point - center;
-    t4Vector outer = point;
+    t4Vector delta = pos - center;
+    t4Vector outer = pos;
     t4Vector inner = center;
     while (containsPoint(outer)) {
         inner = outer;
@@ -42,7 +42,7 @@ t4Vector cCTVolume::getBoundaryPointClosestTo(const t4Vector& point, const float
         outer = center + step;
         scale += scale;
     }
-    int steps = static_cast<int>(logf(~(outer - inner) / distance)) + 1;
+    int steps = static_cast<int>(logf(~(outer - inner) / tolerance_cm)) + 1;
     for (int i = 0; i < steps; i++) {
         t4Vector middle = (outer + inner) * 0.5f;
         if (containsPoint(middle)) {
@@ -81,17 +81,17 @@ tBoundBox cCTVolumeEllipse::boundBox() return box
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", containsPoint__16cCTVolumeEllipseRC8t4Vector);
 #ifdef SKIP_ASM
 // Takes the point into the unit sphere the ellipse is scaled, turned and moved from, and tests its length.
-bool cCTVolumeEllipse::containsPoint(const t4Vector& point)
+bool cCTVolumeEllipse::containsPoint(const t4Vector& pt)
 {
-    t4Matrix m;
-    m.setIdentity();
-    m = m.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
-    m.rotate(t4Vector::ZAxis, -Heading);
-    m.rotate(t4Vector::YAxis, -Roll);
-    m.rotate(t4Vector::XAxis, -Pitch);
-    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
-    t4Vector local = m * point;
-    return local.x * local.x + local.y * local.y + local.z * local.z <= 1.0f;
+    t4Matrix mat;
+    mat.setIdentity();
+    mat = mat.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
+    mat.rotate(t4Vector::ZAxis, -Heading);
+    mat.rotate(t4Vector::YAxis, -Roll);
+    mat.rotate(t4Vector::XAxis, -Pitch);
+    mat.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    t4Vector transPt = mat * pt;
+    return transPt.x * transPt.x + transPt.y * transPt.y + transPt.z * transPt.z <= 1.0f;
 }
 #endif
 
@@ -122,14 +122,14 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", containsPoint__12cCTVolumeBox
 #ifdef SKIP_ASM
 // Takes the point into the box's frame (undoing the pitch, heading and position) and tests it against the six
 // faces at +-Scale.
-bool cCTVolumeBox::containsPoint(const t4Vector& point)
+bool cCTVolumeBox::containsPoint(const t4Vector& pt)
 {
     t4Matrix m;
     m.setIdentity();
     m.rotate(t4Vector::XAxis, -Pitch);
     m.rotate(t4Vector::ZAxis, -Heading);
     m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
-    t4Vector local = m * point;
+    t4Vector local = m * pt;
     local.w = 1.0f;
     t4Vector low = local - t4Vector(t3Vector(-Scale.x, -Scale.y, -Scale.z), 1.0f);
     t4Vector high = local - t4Vector(Scale, 1.0f);
@@ -150,25 +150,25 @@ bool cCTVolumeBox::containsPoint(const t4Vector& point)
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_camvolume__FPPcRP9cCTVolume);
 #ifdef SKIP_ASM
-int get_camvolume(char** buffer, cCTVolume*& volume)
+int get_camvolume(char** src, cCTVolume*& vol)
 {
     unsigned int type;
-    int size = get_uint(buffer, type);
+    int size = get_uint(src, type);
     switch (type) {
     case eCTVolumeEllipse: {
         cCTVolumeEllipse* ellipse = new ("Camera Sphere Trigger", 0, 0) cCTVolumeEllipse;
-        size += get_cCTVolumeEllipse(buffer, *ellipse);
-        volume = ellipse;
+        size += get_cCTVolumeEllipse(src, *ellipse);
+        vol = ellipse;
         break;
     }
     case eCTVolumeBox: {
         cCTVolumeBox* box = new ("Camera Box Trigger", 0, 0) cCTVolumeBox;
-        size += get_cCTVolumeBox(buffer, *box);
-        volume = box;
+        size += get_cCTVolumeBox(src, *box);
+        vol = box;
         break;
     }
     default:
-        *buffer -= size;
+        *src -= size;
         return 0;
     }
     return size;
@@ -177,36 +177,36 @@ int get_camvolume(char** buffer, cCTVolume*& volume)
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeEllipse__FPPcR16cCTVolumeEllipse);
 #ifdef SKIP_ASM
-int get_cCTVolumeEllipse(char** buffer, cCTVolumeEllipse& volume)
+int get_cCTVolumeEllipse(char** src, cCTVolumeEllipse& ellipse)
 {
-    volume.Type = eCTVolumeEllipse;
-    int size = get_t3Vector(buffer, volume.pos());
-    size += get_t3Vector(buffer, volume.scale());
-    size += get_float(buffer, volume.heading());
-    size += get_float(buffer, volume.pitch());
-    size += get_float(buffer, volume.roll());
+    ellipse.Type = eCTVolumeEllipse;
+    int size = get_t3Vector(src, ellipse.pos());
+    size += get_t3Vector(src, ellipse.scale());
+    size += get_float(src, ellipse.heading());
+    size += get_float(src, ellipse.pitch());
+    size += get_float(src, ellipse.roll());
     return size;
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", get_cCTVolumeBox__FPPcR12cCTVolumeBox);
 #ifdef SKIP_ASM
-int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume)
+int get_cCTVolumeBox(char** src, cCTVolumeBox& box)
 {
-    volume.Type = eCTVolumeBox;
-    int size = get_t3Vector(buffer, volume.pos());
-    size += get_t3Vector(buffer, volume.scale());
-    size += get_float(buffer, volume.heading());
-    size += get_float(buffer, volume.pitch());
-    size += get_float(buffer, volume.roll());
+    box.Type = eCTVolumeBox;
+    int size = get_t3Vector(src, box.pos());
+    size += get_t3Vector(src, box.scale());
+    size += get_float(src, box.heading());
+    size += get_float(src, box.pitch());
+    size += get_float(src, box.roll());
     return size;
 }
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggervolumes", GetMaxElement__FRC8t3Vector);
 #ifdef SKIP_ASM
-float GetMaxElement(const t3Vector& v)
+float GetMaxElement(const t3Vector& vec)
 {
-    return v.x > v.y ? (v.x > v.z ? v.x : v.z) : (v.y > v.z ? v.y : v.z);
+    return vec.x > vec.y ? (vec.x > vec.z ? vec.x : vec.z) : (vec.y > vec.z ? vec.y : vec.z);
 }
 #endif

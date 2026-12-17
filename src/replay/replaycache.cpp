@@ -55,7 +55,7 @@ bool cReplayCache::updateControlCmd(tControlCmd& cmd)
     if (CmdFrame == 0) {
         return false;
     }
-    bool result = true;
+    bool ret = true;
     switch (SSXApp->getGame()->getReplay()->State) {
     case kGameRecording:
         if (SSXApp->getGame()->getReplay()->EndReplay || SSXApp->getGame()->getReplay()->Loaded
@@ -67,15 +67,15 @@ bool cReplayCache::updateControlCmd(tControlCmd& cmd)
     case kStartRace:
     case kStartRace1:
     case kReplayPaused:
-        result = false;
+        ret = false;
         break;
     case kGamePlayback:
     case kInstantPlayback:
     case kPlaybackStep:
-        result = getControlCmd(cmd);
+        ret = getControlCmd(cmd);
         break;
     }
-    return result;
+    return ret;
 }
 #endif
 
@@ -158,7 +158,7 @@ bool cReplayCache::getControlCmd(tControlCmd& cmd)
 INCLUDE_ASM("replay/replaycache", moveTo__12cReplayCacheUi);
 #ifdef SKIP_ASM
 // Puts the playback cursor on the command that covers the given frame.
-bool cReplayCache::moveTo(unsigned int frame)
+bool cReplayCache::moveTo(unsigned int ticks)
 {
     tControlCmd* cmd = CmdFrame;
     unsigned int total = 0;
@@ -166,7 +166,7 @@ bool cReplayCache::moveTo(unsigned int frame)
     for (index = 0; index < RecordCursor; index++) {
         total += cmd->VoidCmd.Count;
         cmd++;
-        if (frame < total) {
+        if (ticks < total) {
             break;
         }
     }
@@ -174,7 +174,7 @@ bool cReplayCache::moveTo(unsigned int frame)
         return false;
     }
     PlaybackCursor = index;
-    PlaybackLeft = total - frame;
+    PlaybackLeft = total - ticks;
     return true;
 }
 #endif
@@ -183,17 +183,17 @@ INCLUDE_ASM("replay/replaycache", load__12cReplayCachePPc);
 #ifdef SKIP_ASM
 // Reads a saved command cache: two header words (a signature, then the record cursor), the compressed size
 // and the Huffman-coded commands, moving *data past them.
-bool cReplayCache::load(char** data)
+bool cReplayCache::load(char** d)
 {
     tReplayCacheSave tmp;
-    MEM_copy(&tmp, *data, sizeof(tmp));
-    *data += sizeof(tmp);
+    MEM_copy(&tmp, *d, sizeof(tmp));
+    *d += sizeof(tmp);
     RecordCursor = tmp.RecordCursor;
     int size;
-    MEM_copy(&size, *data, sizeof(size));
-    *data += sizeof(size);
-    HUFF_decode(*data, 0, CmdFrame);
-    *data += size;
+    MEM_copy(&size, *d, sizeof(size));
+    *d += sizeof(size);
+    HUFF_decode(*d, 0, CmdFrame);
+    *d += size;
     return true;
 }
 #endif

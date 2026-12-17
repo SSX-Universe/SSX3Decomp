@@ -7,24 +7,24 @@
 
 INCLUDE_ASM("object/boostmodifier", __14cBoostModifierRC13tAddBoostDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-cBoostModifier::cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance)
+cBoostModifier::cBoostModifier(const tAddBoostData& cdata, tInstanceRecord* pInst)
 {
-    Instance = instance;
-    Type = static_cast<short>(data.Type);
-    BoostTime = static_cast<int>(data.BoostTime * cAppMan::getAppMan()->getTimerHz());
-    Boost = t4Vector(data.BoostX, data.BoostY, data.BoostZ, 0.0f);
-    MaxSpeed = data.MaxSpeed * 100.0f;
-    Drag = data.Drag;
+    Instance = pInst;
+    Type = static_cast<short>(cdata.Type);
+    BoostTime = static_cast<int>(cdata.BoostTime * cAppMan::getAppMan()->getTimerHz());
+    Boost = t4Vector(cdata.BoostX, cdata.BoostY, cdata.BoostZ, 0.0f);
+    MaxSpeed = cdata.MaxSpeed * 100.0f;
+    Drag = cdata.Drag;
     Time = Type == 1 ? BoostTime : 0;
 }
 #endif
 
 INCLUDE_ASM("object/boostmodifier", __14cBoostModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBoostModifier::cBoostModifier(cBxReplayFrame* frame)
+cBoostModifier::cBoostModifier(cBxReplayFrame* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cBoostModifierState*>(this)), sizeof(cBoostModifierState));
-    Instance = frame->readReplayInstance();
+    data->read(reinterpret_cast<char*>(static_cast<cBoostModifierState*>(this)), sizeof(cBoostModifierState));
+    Instance = data->readReplayInstance();
 }
 #endif
 
@@ -64,29 +64,29 @@ void cBoostModifier::update()
 
 INCLUDE_ASM("object/boostmodifier", applyDrag__14cBoostModifierP6cBeing);
 #ifdef SKIP_ASM
-void cBoostModifier::applyDrag(cBeing* being)
+void cBoostModifier::applyDrag(cBeing* pBeing)
 {
-    const t4Vector& boost = (being->getVelocity() * (Drag + 1.0f)) * cObjectInterface::getUpdateTime();
-    being->applyBoost(boost);
+    const t4Vector& boost = (pBeing->getVelocity() * (Drag + 1.0f)) * cObjectInterface::getUpdateTime();
+    pBeing->applyBoost(boost);
 }
 #endif
 
 INCLUDE_ASM("object/boostmodifier", applyBoost__14cBoostModifierP6cBeing);
 #ifdef SKIP_ASM
 // Pushes the being along the boost until its speed that way reaches the maximum.
-void cBoostModifier::applyBoost(cBeing* being)
+void cBoostModifier::applyBoost(cBeing* pBeing)
 {
-    float excess = MaxSpeed - being->getVelocity() * Boost;
+    float excess = MaxSpeed - pBeing->getVelocity() * Boost;
     if (excess > 0.0f) {
         t4Vector boost = ((Boost * excess) * Drag) * cObjectInterface::getUpdateTime();
-        being->applyBoost(boost);
+        pBeing->applyBoost(boost);
     }
 }
 #endif
 
 INCLUDE_ASM("object/boostmodifier", signal__14cBoostModifierif);
 #ifdef SKIP_ASM
-void cBoostModifier::signal(int signal, float value)
+void cBoostModifier::signal(int signal, float arg)
 {
     if (signal == 600) {
         Time = BoostTime;
@@ -96,10 +96,10 @@ void cBoostModifier::signal(int signal, float value)
 
 INCLUDE_ASM("object/boostmodifier", writeToReplayFrame__14cBoostModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoostModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cBoostModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    cPhysicsModifier::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<char*>(static_cast<cBoostModifierState*>(this)), sizeof(cBoostModifierState));
-    frame->writeReplayInstance(Instance);
+    cPhysicsModifier::writeToReplayFrame(data);
+    data->write(reinterpret_cast<char*>(static_cast<cBoostModifierState*>(this)), sizeof(cBoostModifierState));
+    data->writeReplayInstance(Instance);
 }
 #endif

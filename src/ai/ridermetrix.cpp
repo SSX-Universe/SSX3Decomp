@@ -298,27 +298,27 @@ void cHUDFX::update()
 
 INCLUDE_ASM("ai/ridermetrix", copyDispStr__6cHUDFXPCc);
 #ifdef SKIP_ASM
-void cHUDFX::copyDispStr(const char* text)
+void cHUDFX::copyDispStr(const char* s)
 {
-    char* dest = DisplayStr;
-    if (text)
+    char* d = DisplayStr;
+    if (s)
     {
-        while (*text)
+        while (*s)
         {
-            *dest++ = *text++;
+            *d++ = *s++;
         }
     }
-    *dest = 0;
+    *d = 0;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDPCcfi);
 #ifdef SKIP_ASM
-void cHUDFX::set(eHUDFXID id, const char* text, float decay, int data)
+void cHUDFX::set(eHUDFXID id, const char* displayStr, float decayTime, int data)
 {
-    copyDispStr(text);
+    copyDispStr(displayStr);
     ID = id;
-    MaxDecay = decay;
+    MaxDecay = decayTime;
     Data = data;
     CurDecay = 0.0f;
     DisplayInt = 0;
@@ -328,19 +328,19 @@ void cHUDFX::set(eHUDFXID id, const char* text, float decay, int data)
 INCLUDE_ASM("ai/ridermetrix", set__6cHUDFX8eHUDFXIDifi);
 #ifdef SKIP_ASM
 // gGenIntStr in the PSP build; inlined on PS2.
-static inline const char* gGenIntStr(int value)
+static inline const char* gGenIntStr(int num)
 {
     static char buffer[16];
-    sprintf(buffer, "%d", value);
+    sprintf(buffer, "%d", num);
     return buffer;
 }
 
-void cHUDFX::set(eHUDFXID id, int value, float decay, int data)
+void cHUDFX::set(eHUDFXID id, int displayInt, float decayTime, int data)
 {
-    copyDispStr(gGenIntStr(value));
-    DisplayInt = value;
+    copyDispStr(gGenIntStr(displayInt));
+    DisplayInt = displayInt;
     ID = id;
-    MaxDecay = decay;
+    MaxDecay = decayTime;
     Data = data;
     CurDecay = 0.0f;
 }
@@ -363,12 +363,12 @@ void cHUDFX::setAsync(eHUDFXID id, const char* text, float decay, int data)
 INCLUDE_ASM("ai/ridermetrix", setAsync__6cHUDFX8eHUDFXIDifi);
 #ifdef SKIP_ASM
 // Like set(), but the effect never fades and starts partway through its animation.
-void cHUDFX::setAsync(eHUDFXID id, int value, float decay, int data)
+void cHUDFX::setAsync(eHUDFXID id, int displayInt, float animPercent, int data)
 {
-    copyDispStr(gGenIntStr(value));
-    DisplayInt = value;
+    copyDispStr(gGenIntStr(displayInt));
+    DisplayInt = displayInt;
     ID = id;
-    CurDecay = -decay;
+    CurDecay = -animPercent;
     Data = data;
     MaxDecay = -1.0f;
 }
@@ -434,7 +434,7 @@ void cRiderMetrix::resetHUDfx()
 INCLUDE_ASM("ai/ridermetrix", hasActiveHUDfx__12cRiderMetrix8eHUDFXID);
 #ifdef SKIP_ASM
 // The set of active effects is cached as a bit set until the effects change.
-bool cRiderMetrix::hasActiveHUDfx(eHUDFXID id)
+bool cRiderMetrix::hasActiveHUDfx(eHUDFXID hudFXID)
 {
     if (!HUDfx)
     {
@@ -456,33 +456,33 @@ bool cRiderMetrix::hasActiveHUDfx(eHUDFXID id)
     }
     // The word that holds the bit, addressed by its byte offset.
     char* words = reinterpret_cast<char*>(ActiveFXListCache);
-    return (*reinterpret_cast<unsigned int*>(words + ((id & ~31) >> 3)) & (1 << id)) != 0;
+    return (*reinterpret_cast<unsigned int*>(words + ((hudFXID & ~31) >> 3)) & (1 << hudFXID)) != 0;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", writeToReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRiderMetrix::writeToReplayFrame(cBxReplayFrame* frame)
+void cRiderMetrix::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(this), sizeof(cRiderMetrixState));
+    data->write(reinterpret_cast<const char*>(this), sizeof(cRiderMetrixState));
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", readFromReplayFrame__12cRiderMetrixP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRiderMetrix::readFromReplayFrame(cBxReplayFrame* frame)
+void cRiderMetrix::readFromReplayFrame(cBxReplayFrame* data)
 {
-    frame->read(reinterpret_cast<char*>(this), sizeof(cRiderMetrixState));
+    data->read(reinterpret_cast<char*>(this), sizeof(cRiderMetrixState));
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", setInitialPointsTotal__12cRiderMetrixi);
 #ifdef SKIP_ASM
-void cRiderMetrix::setInitialPointsTotal(int total)
+void cRiderMetrix::setInitialPointsTotal(int pointsTotal)
 {
     int previous = mPointsTotalInitial;
-    mPointsTotalInitial = total;
-    Totals.TotalPoints += total - previous;
+    mPointsTotalInitial = pointsTotal;
+    Totals.TotalPoints += pointsTotal - previous;
 }
 #endif
 
@@ -561,9 +561,9 @@ void cRiderMetrix::cancelComboChainReset()
 
 INCLUDE_ASM("ai/ridermetrix", delayComboChainReset__12cRiderMetrixf);
 #ifdef SKIP_ASM
-void cRiderMetrix::delayComboChainReset(float delay)
+void cRiderMetrix::delayComboChainReset(float delaySec)
 {
-    ComboResetDelay = EA::Math::fMax(ComboResetDelay, delay);
+    ComboResetDelay = EA::Math::fMax(ComboResetDelay, delaySec);
 }
 #endif
 
@@ -654,8 +654,8 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickStyleSubPoints__C12cRiderMetrix);
 // Rounded down to a multiple of 10.
 int cRiderMetrix::getCurTrickStyleSubPoints() const
 {
-    int points = static_cast<int>(CurTrickStylePower * 10000.0f + 5.0f);
-    return points - points % 10;
+    int trickPoints = static_cast<int>(CurTrickStylePower * 10000.0f + 5.0f);
+    return trickPoints - trickPoints % 10;
 }
 #endif
 
@@ -664,8 +664,8 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickPoints__C12cRiderMetrix);
 // Rounded down to a multiple of 10.
 int cRiderMetrix::getCurTrickPoints() const
 {
-    int points = static_cast<int>(mPointsMultiplier * CurTrickPower * 10000.0f + 5.0f);
-    return points - points % 10;
+    int trickPoints = static_cast<int>(mPointsMultiplier * CurTrickPower * 10000.0f + 5.0f);
+    return trickPoints - trickPoints % 10;
 }
 #endif
 
@@ -674,27 +674,27 @@ INCLUDE_ASM("ai/ridermetrix", getCurTrickPointsWithMult__C12cRiderMetrix);
 // Rounded down to a multiple of 10.
 int cRiderMetrix::getCurTrickPointsWithMult() const
 {
-    int points = static_cast<int>(mPointsMultiplier * CurTrickPointMult * CurTrickPower * 10000.0f + 5.0f);
-    return points - points % 10;
+    int trickPoints = static_cast<int>(mPointsMultiplier * CurTrickPointMult * CurTrickPower * 10000.0f + 5.0f);
+    return trickPoints - trickPoints % 10;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", removeHUDfx__12cRiderMetrix8eHUDFXID);
 #ifdef SKIP_ASM
 // Effects below kHFX_UniqueFXNum have their own slot; the others share the slots after it.
-void cRiderMetrix::removeHUDfx(eHUDFXID id)
+void cRiderMetrix::removeHUDfx(eHUDFXID hfx)
 {
     if (HUDfx)
     {
-        if (id < kHFX_UniqueFXNum)
+        if (hfx < kHFX_UniqueFXNum)
         {
-            HUDfx[id].ID = kHFX_Null;
+            HUDfx[hfx].ID = kHFX_Null;
         }
         else
         {
             for (int i = kHFX_UniqueFXNum + 1; i < NumHUDfx; i++)
             {
-                if (HUDfx[i].ID == id)
+                if (HUDfx[i].ID == hfx)
                 {
                     HUDfx[i].ID = kHFX_Null;
                 }
@@ -707,14 +707,14 @@ void cRiderMetrix::removeHUDfx(eHUDFXID id)
 INCLUDE_ASM("ai/ridermetrix", allocHUDfx__12cRiderMetrix8eHUDFXID);
 #ifdef SKIP_ASM
 // A shared effect takes a free slot, or else the one closest to fading out.
-int cRiderMetrix::allocHUDfx(eHUDFXID id)
+int cRiderMetrix::allocHUDfx(eHUDFXID hfx)
 {
-    if (id < kHFX_UniqueFXNum)
+    if (hfx < kHFX_UniqueFXNum)
     {
-        return id;
+        return hfx;
     }
-    int best = -1;
-    float bestDecay = 1.0f;
+    int candidate = -1;
+    float oldest = 1.0f;
     for (int i = kHFX_UniqueFXNum + 1; i < NumHUDfx; i++)
     {
         if (HUDfx[i].isFree())
@@ -722,40 +722,40 @@ int cRiderMetrix::allocHUDfx(eHUDFXID id)
             return i;
         }
         float decay = HUDfx[i].CurDecay / HUDfx[i].MaxDecay;
-        if (decay < bestDecay)
+        if (decay < oldest)
         {
-            bestDecay = decay;
-            best = i;
+            oldest = decay;
+            candidate = i;
         }
     }
-    return best;
+    return candidate;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDPCcfi);
 #ifdef SKIP_ASM
-int cRiderMetrix::addHUDfx(eHUDFXID id, const char* text, float decay, int data)
+int cRiderMetrix::addHUDfx(eHUDFXID hfx, const char* displayStr, float decayTime, int data)
 {
     if (!HUDfx)
     {
         return -1;
     }
-    int slot = allocHUDfx(id);
-    HUDfx[slot].set(id, text, decay, data);
+    int slot = allocHUDfx(hfx);
+    HUDfx[slot].set(hfx, displayStr, decayTime, data);
     return slot;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrix8eHUDFXIDifi);
 #ifdef SKIP_ASM
-int cRiderMetrix::addHUDfx(eHUDFXID id, int value, float decay, int data)
+int cRiderMetrix::addHUDfx(eHUDFXID hfx, int displayInt, float decayTime, int data)
 {
     if (!HUDfx)
     {
         return -1;
     }
-    int slot = allocHUDfx(id);
-    HUDfx[slot].set(id, value, decay, data);
+    int slot = allocHUDfx(hfx);
+    HUDfx[slot].set(hfx, displayInt, decayTime, data);
     return slot;
 }
 #endif
@@ -1273,30 +1273,30 @@ INCLUDE_ASM("ai/ridermetrix", addTrick__12cRiderMetrixPC13tTrickNameDefb);
 // Writes the trick's display name into name.
 void gGenTrickName(char* name, const tTrickNameDef* trick, int size);
 
-void cRiderMetrix::addTrick(const tTrickNameDef* trick, bool repeat)
+void cRiderMetrix::addTrick(const tTrickNameDef* td, bool isRepeat)
 {
     char name[256];
-    gGenTrickName(name, trick, 255);
-    addHUDfx(kHFX_TrickName, name, 3.0f, repeat);
-    cWScriptMan::TheWScriptMan->eventTrick(trick);
+    gGenTrickName(name, td, 255);
+    addHUDfx(kHFX_TrickName, name, 3.0f, isRepeat);
+    cWScriptMan::TheWScriptMan->eventTrick(td);
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", addGrab__12cRiderMetrix14eTrickNameGrab);
 #ifdef SKIP_ASM
 // Records a grab in the first free slot; a repeat of the grab just before a free slot isn't recorded again.
-void cRiderMetrix::addGrab(eTrickNameGrab grab)
+void cRiderMetrix::addGrab(eTrickNameGrab grabID)
 {
     for (int i = 0; i < 3; i++)
     {
         if (CurTrickGrabList[i] == kGrab_None)
         {
-            CurTrickGrabList[i] = grab;
+            CurTrickGrabList[i] = grabID;
             break;
         }
-        if (CurTrickGrabList[i] == grab && i < 2 && CurTrickGrabList[i + 1] == kGrab_None)
+        if (CurTrickGrabList[i] == grabID && i < 2 && CurTrickGrabList[i + 1] == kGrab_None)
         {
-            CurTrickGrabList[i] = grab;
+            CurTrickGrabList[i] = grabID;
             break;
         }
     }
@@ -1306,10 +1306,10 @@ void cRiderMetrix::addGrab(eTrickNameGrab grab)
 INCLUDE_ASM("ai/ridermetrix", addToHistory__12cRiderMetrixPC13tTrickNameDef);
 #ifdef SKIP_ASM
 // gIsSameTrick in the PSP build; inlined on PS2.
-static inline bool gIsSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
+static inline bool gIsSameTrick(const tTrickNameDef* tn1, const tTrickNameDef* tn2)
 {
-    const unsigned char* bytesA = reinterpret_cast<const unsigned char*>(a);
-    const unsigned char* bytesB = reinterpret_cast<const unsigned char*>(b);
+    const unsigned char* bytesA = reinterpret_cast<const unsigned char*>(tn1);
+    const unsigned char* bytesB = reinterpret_cast<const unsigned char*>(tn2);
     int size = sizeof(tTrickNameDef);
     while (size--)
     {
@@ -1324,24 +1324,24 @@ static inline bool gIsSameTrick(const tTrickNameDef* a, const tTrickNameDef* b)
 }
 
 // Returns how many of the last ten tricks were the same. Rail, press and handplant tricks aren't recorded.
-int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
+int cRiderMetrix::addToHistory(const tTrickNameDef* tn)
 {
     if (InitTrickIsLateSpin || CurTrickRailslideMode || CurTrickUberGrind || CurTrickHandplant || CurTrickPressMode)
     {
         return 0;
     }
     int count = 0;
-    if (trick->lateGrab != 1 && trick->special != 1)
+    if (tn->lateGrab != 1 && tn->special != 1)
     {
         for (int i = 0; i < 10; i++)
         {
-            if (gIsSameTrick(trick, &TrickHistory[i]))
+            if (gIsSameTrick(tn, &TrickHistory[i]))
             {
                 count++;
             }
         }
     }
-    TrickHistory[TrickHistoryPtr] = *trick;
+    TrickHistory[TrickHistoryPtr] = *tn;
     TrickHistoryPtr++;
     TrickHistoryPtr %= 10;
     return count;
@@ -1351,46 +1351,46 @@ int cRiderMetrix::addToHistory(const tTrickNameDef* trick)
 INCLUDE_ASM("ai/ridermetrix", updateBonusLevelAndCalcPoints__12cRiderMetrixRifPC12tHoldBonusDB8eHUDFXID);
 #ifdef SKIP_ASM
 // Awards the next bonus level once value reaches its target; a negative target ends the table.
-int cRiderMetrix::updateBonusLevelAndCalcPoints(int& level, float value, const tHoldBonusDB* bonuses, eHUDFXID id)
+int cRiderMetrix::updateBonusLevelAndCalcPoints(int& curBonusLevel, float curMeasure, const tHoldBonusDB* pBonusDB, eHUDFXID hfxAdvance)
 {
-    float target = bonuses[level].minTarget;
-    if (target < 0.0f || !(target <= value))
+    float target = pBonusDB[curBonusLevel].minTarget;
+    if (target < 0.0f || !(target <= curMeasure))
     {
         return 0;
     }
-    int points = static_cast<int>(bonuses[level].points * mPointsMultiplier + 0.5f);
-    level++;
+    int points = static_cast<int>(pBonusDB[curBonusLevel].points * mPointsMultiplier + 0.5f);
+    curBonusLevel++;
     removeHUDfx(kHFX_EarnAirTimePoints);
     removeHUDfx(kHFX_EarnLongRailPoints);
     removeHUDfx(kHFX_EarnLongPressPoints);
     removeHUDfx(kHFX_EarnLongHandplantPoints);
     removeHUDfx(kHFX_EarnLongGrabPoints);
-    addHUDfx(id, points, 1.5f, static_cast<int>(target));
+    addHUDfx(hfxAdvance, points, 1.5f, static_cast<int>(target));
     return points;
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", calcTrickLevel__C12cRiderMetrixi);
 #ifdef SKIP_ASM
-int cRiderMetrix::calcTrickLevel(int points) const
+int cRiderMetrix::calcTrickLevel(int trickPoints) const
 {
-    if (points < 1000)
+    if (trickPoints < 1000)
     {
         return 0;
     }
-    if (points < 2500)
+    if (trickPoints < 2500)
     {
         return 1;
     }
-    if (points < 4000)
+    if (trickPoints < 4000)
     {
         return 2;
     }
-    if (points < 7500)
+    if (trickPoints < 7500)
     {
         return 3;
     }
-    if (points < 11500)
+    if (trickPoints < 11500)
     {
         return 4;
     }
@@ -1401,13 +1401,13 @@ int cRiderMetrix::calcTrickLevel(int points) const
 INCLUDE_ASM("ai/ridermetrix", evReset__12cRiderMetrixb);
 #ifdef SKIP_ASM
 // Returns the boost the reset costs.
-float cRiderMetrix::evReset(bool automatic)
+float cRiderMetrix::evReset(bool isUserReset)
 {
     Totals.TotalPointsLostToResets += losePoints();
     resetCurTrick();
     resetComboChain();
     Totals.NumResets++;
-    return automatic ? Rider->BoostPowerBar * -0.7f : Rider->BoostPowerBar * -0.1f;
+    return isUserReset ? Rider->BoostPowerBar * -0.7f : Rider->BoostPowerBar * -0.1f;
 }
 #endif
 
@@ -1432,13 +1432,13 @@ float cRiderMetrix::evFrag()
 
 INCLUDE_ASM("ai/ridermetrix", evCollectMultiplier__12cRiderMetrixf);
 #ifdef SKIP_ASM
-float cRiderMetrix::evCollectMultiplier(float multiplier)
+float cRiderMetrix::evCollectMultiplier(float factor)
 {
     Totals.NumMultipliers++;
-    if (HUDfx && multiplier > CurTrickPointMult)
+    if (HUDfx && factor > CurTrickPointMult)
     {
-        HUDfx[kHFX_TrickMultiplier].setAsync(kHFX_TrickMultiplier, static_cast<int>(multiplier), 0.0f, 0);
-        CurTrickPointMult = multiplier;
+        HUDfx[kHFX_TrickMultiplier].setAsync(kHFX_TrickMultiplier, static_cast<int>(factor), 0.0f, 0);
+        CurTrickPointMult = factor;
     }
     return 0.0f;
 }
@@ -1446,14 +1446,14 @@ float cRiderMetrix::evCollectMultiplier(float multiplier)
 
 INCLUDE_ASM("ai/ridermetrix", evCheckpoint__12cRiderMetrixi);
 #ifdef SKIP_ASM
-float cRiderMetrix::evCheckpoint(int checkpoint)
+float cRiderMetrix::evCheckpoint(int sec)
 {
     if (Rider->isHuman())
     {
         cGameModeMan* gameMode = SSXApp->getGameManager();
-        if (gameMode->riderCheckpointHit(Rider->getAIIndex(), checkpoint))
+        if (gameMode->riderCheckpointHit(Rider->getAIIndex(), sec))
         {
-            addHUDfx(kHFX_CheckpointTime, checkpoint, 2.5f, 0);
+            addHUDfx(kHFX_CheckpointTime, sec, 2.5f, 0);
             bool speak = Rider->Human && Rider->Local;
             if (speak)
             {
@@ -1467,9 +1467,9 @@ float cRiderMetrix::evCheckpoint(int checkpoint)
 
 INCLUDE_ASM("ai/ridermetrix", evSplitTime__12cRiderMetrixi);
 #ifdef SKIP_ASM
-float cRiderMetrix::evSplitTime(int time)
+float cRiderMetrix::evSplitTime(int sec)
 {
-    addHUDfx(kHFX_SplitTime, time, 5.0f, 0);
+    addHUDfx(kHFX_SplitTime, sec, 5.0f, 0);
     return 0.0f;
 }
 #endif
@@ -1485,9 +1485,9 @@ float cRiderMetrix::evSplitPoints(int points)
 
 INCLUDE_ASM("ai/ridermetrix", evAddPoints__12cRiderMetrixi);
 #ifdef SKIP_ASM
-float cRiderMetrix::evAddPoints(int points)
+float cRiderMetrix::evAddPoints(int trickPoints)
 {
-    int total = static_cast<int>(points * mPointsMultiplier + 0.5f);
+    int total = static_cast<int>(trickPoints * mPointsMultiplier + 0.5f);
     if (!gDoCashAward())
     {
         addHUDfx(kHFX_EarnPoints, total, 2.5f, 0);
@@ -1504,18 +1504,18 @@ float cRiderMetrix::evAddPoints(int points)
 
 INCLUDE_ASM("ai/ridermetrix", evGrabHold__12cRiderMetrix14eTrickNameGrab);
 #ifdef SKIP_ASM
-float cRiderMetrix::evGrabHold(eTrickNameGrab grab)
+float cRiderMetrix::evGrabHold(eTrickNameGrab grabID)
 {
     cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
-    float power = bagt->getGrabPoints(grab) * (1.0f / 10000.0f);
-    float powerPerTick = bagt->getGrabPointsPerSec(grab) * ((1.0f / 60.0f) * (1.0f / 10000.0f));
+    float power = bagt->getGrabPoints(grabID) * (1.0f / 10000.0f);
+    float powerPerTick = bagt->getGrabPointsPerSec(grabID) * ((1.0f / 60.0f) * (1.0f / 10000.0f));
     CurTrickPower += power;
     CurGrabPowerPerTick = powerPerTick;
     if (CurGrabHoldSec < 0.0f)
     {
         CurGrabHoldSec = 0.0f;
     }
-    if (grab >= kGrab_FirstUber)
+    if (grabID >= kGrab_FirstUber)
     {
         CurTrickIsUber = true;
     }
@@ -1526,10 +1526,10 @@ float cRiderMetrix::evGrabHold(eTrickNameGrab grab)
 
 INCLUDE_ASM("ai/ridermetrix", evReleaseGrab__12cRiderMetrix14eTrickNameGrab);
 #ifdef SKIP_ASM
-float cRiderMetrix::evReleaseGrab(eTrickNameGrab grab)
+float cRiderMetrix::evReleaseGrab(eTrickNameGrab grabID)
 {
-    addGrab(grab);
-    if (grab >= kGrab_FirstUber)
+    addGrab(grabID);
+    if (grabID >= kGrab_FirstUber)
     {
         CurTrickNumUbers++;
         if (Rider->UberState >= eUS_SuperUber)
@@ -1537,7 +1537,7 @@ float cRiderMetrix::evReleaseGrab(eTrickNameGrab grab)
             CurTrickNumSuperUbers++;
         }
     }
-    else if (grab >= kGrab_FirstTweak)
+    else if (grabID >= kGrab_FirstTweak)
     {
         CurTrickNumTweaks++;
     }
@@ -1556,13 +1556,13 @@ float cRiderMetrix::evReleaseGrab(eTrickNameGrab grab)
 INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 #ifdef SKIP_ASM
 // A full half turn is worth 500 points; the power for the previous angle is replaced by the new one.
-float cRiderMetrix::evSpin(float angle)
+float cRiderMetrix::evSpin(float rad)
 {
     // 500 / 10000 / pi, one ulp under the float quotient.
     const float powerPerRadian = 0.0159154925f;
     CurTrickPower -= EA::Math::fAbs(CurTrickSpinAng) * powerPerRadian;
-    CurTrickSpinAng = angle;
-    CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
+    CurTrickSpinAng = rad;
+    CurTrickPower += EA::Math::fAbs(rad) * powerPerRadian;
     CurTrickPower = CurTrickPower >? 0.0f; // GNU max operator (max.s)
     return 0.0f;
 }
@@ -1571,13 +1571,13 @@ float cRiderMetrix::evSpin(float angle)
 INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
 #ifdef SKIP_ASM
 // A full half turn is worth 900 points; the power for the previous angle is replaced by the new one.
-float cRiderMetrix::evFlip(float angle)
+float cRiderMetrix::evFlip(float rad)
 {
     // 900 / 10000 / pi, three ulps under the float quotient.
     const float powerPerRadian = 0.0286478847f;
     CurTrickPower -= EA::Math::fAbs(CurTrickFlipAng) * powerPerRadian;
-    CurTrickFlipAng = angle;
-    CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
+    CurTrickFlipAng = rad;
+    CurTrickPower += EA::Math::fAbs(rad) * powerPerRadian;
     CurTrickPower = CurTrickPower >? 0.0f; // GNU max operator (max.s)
     return 0.0f;
 }
@@ -1585,21 +1585,21 @@ float cRiderMetrix::evFlip(float angle)
 
 INCLUDE_ASM("ai/ridermetrix", evRailSpin__12cRiderMetrixfi);
 #ifdef SKIP_ASM
-float cRiderMetrix::evRailSpin(float angle, int railslideMode)
+float cRiderMetrix::evRailSpin(float rad, int rsm)
 {
-    CurTrickRailslideMode = railslideMode;
-    return evSpin(angle);
+    CurTrickRailslideMode = rsm;
+    return evSpin(rad);
 }
 #endif
 
 INCLUDE_ASM("ai/ridermetrix", evUberGrindStart__12cRiderMetrix19eTrickNameUberGrindi);
 #ifdef SKIP_ASM
-float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind uberGrind, int railslideMode)
+float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind grindID, int rsm)
 {
-    InitTrickRailslideMode = railslideMode;
-    CurTrickRailslideMode = railslideMode;
+    InitTrickRailslideMode = rsm;
+    CurTrickRailslideMode = rsm;
     CurTrickUberGrindHoldSec = 0.0f;
-    CurTrickUberGrind = uberGrind;
+    CurTrickUberGrind = grindID;
     CurTrickIsUber = true;
     return CurTrickUberGrindHoldSec;
 }
@@ -1608,7 +1608,7 @@ float cRiderMetrix::evUberGrindStart(eTrickNameUberGrind uberGrind, int railslid
 INCLUDE_ASM("ai/ridermetrix", evUberGrindEnd__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // Scores the trick, then carries the air time and rail state into the next one.
-float cRiderMetrix::evUberGrindEnd(int railslideMode)
+float cRiderMetrix::evUberGrindEnd(int rsm)
 {
     float railslideDist = CurTrickRailslideDist;
     float airSec = CurTrickAirSec;
@@ -1616,8 +1616,8 @@ float cRiderMetrix::evUberGrindEnd(int railslideMode)
     CurTrickNumUberGrinds++;
     float result = earnNameAndPoints(false, false, 0, 0, false);
     resetCurTrick();
-    InitTrickRailslideMode = railslideMode;
-    CurTrickRailslideMode = railslideMode;
+    InitTrickRailslideMode = rsm;
+    CurTrickRailslideMode = rsm;
     CurTrickRailslideDist = railslideDist;
     CurTrickAirSec = airSec;
     return result;
@@ -1666,9 +1666,9 @@ float cRiderMetrix::evPressPivot(int pressMode)
 
 INCLUDE_ASM("ai/ridermetrix", evWipeout__12cRiderMetrixb);
 #ifdef SKIP_ASM
-float cRiderMetrix::evWipeout(bool death)
+float cRiderMetrix::evWipeout(bool isFrag)
 {
-    if (death)
+    if (isFrag)
     {
         Totals.NumDeaths++;
         addHUDfx(kHFX_Death, 0, 1.5f, 0);
@@ -1691,10 +1691,10 @@ float cRiderMetrix::evWipeout(bool death)
 
 INCLUDE_ASM("ai/ridermetrix", evWipeoutRecover__12cRiderMetrixb);
 #ifdef SKIP_ASM
-float cRiderMetrix::evWipeoutRecover(bool recovered)
+float cRiderMetrix::evWipeoutRecover(bool isUserRecover)
 {
     float result;
-    if (recovered)
+    if (isUserRecover)
     {
         addHUDfx(kHFX_EarnWipeoutRecover, 0, 1.5f, 0);
         result = 0.1f;
@@ -1709,10 +1709,10 @@ float cRiderMetrix::evWipeoutRecover(bool recovered)
 
 INCLUDE_ASM("ai/ridermetrix", evHandplantStart__12cRiderMetrix19eTrickNameHandplant);
 #ifdef SKIP_ASM
-float cRiderMetrix::evHandplantStart(eTrickNameHandplant handplant)
+float cRiderMetrix::evHandplantStart(eTrickNameHandplant plant)
 {
     CurTrickPower += 0.049999997f; // retail 0x3D4CCCCC, one ulp under 0.05f
-    CurTrickHandplant = handplant;
+    CurTrickHandplant = plant;
     CurTrickAirSec = -1.0f;
     CurTrickHandplantHoldSec = 0.0f;
     cancelComboChainReset();
@@ -1735,12 +1735,12 @@ float cRiderMetrix::evHandplantEnd()
 INCLUDE_ASM("ai/ridermetrix", evLateSpin__12cRiderMetrixb);
 #ifdef SKIP_ASM
 // Names the trick so far; what follows is scored as a new late-spin trick.
-float cRiderMetrix::evLateSpin(bool isFakie)
+float cRiderMetrix::evLateSpin(bool isFakieInit)
 {
     earnName(false, false, 0, 0);
     if (CurTrickPower > 0.0f)
     {
-        InitTrickIsFakie = isFakie;
+        InitTrickIsFakie = isFakieInit;
         CurTrickSpinAng = 0.0f;
         CurTrickFlipAng = 0.0f;
         InitTrickIsPipe = false;
@@ -1757,27 +1757,27 @@ float cRiderMetrix::evLateSpin(bool isFakie)
 
 INCLUDE_ASM("ai/ridermetrix", evLand__12cRiderMetrixbT1ii);
 #ifdef SKIP_ASM
-float cRiderMetrix::evLand(bool isFakie, bool isPipe, int railslideMode, int pressMode)
+float cRiderMetrix::evLand(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand)
 {
-    if (railslideMode && CurTrickPower > 0.0f)
+    if (rsmLand && CurTrickPower > 0.0f)
     {
         CurTrickPower += 0.13f;
     }
     eTrickNameUberGrind uberGrind = CurTrickUberGrind;
-    float result = earnNameAndPoints(isFakie, isPipe, railslideMode, pressMode, false);
+    float result = earnNameAndPoints(isFakieLand, isPipeLand, rsmLand, pressLand, false);
     resetCurTrick();
-    InitTrickIsFakie = isFakie;
-    InitTrickIsPipe = isPipe;
-    InitTrickRailslideMode = railslideMode;
-    InitTrickPressMode = pressMode;
-    if (railslideMode)
+    InitTrickIsFakie = isFakieLand;
+    InitTrickIsPipe = isPipeLand;
+    InitTrickRailslideMode = rsmLand;
+    InitTrickPressMode = pressLand;
+    if (rsmLand)
     {
-        CurTrickRailslideMode = railslideMode;
+        CurTrickRailslideMode = rsmLand;
         CurTrickRailslideDist = 0.0f;
     }
-    if (pressMode)
+    if (pressLand)
     {
-        CurTrickPressMode = pressMode;
+        CurTrickPressMode = pressLand;
         CurTrickPressSec = 0.0f;
     }
     if (uberGrind)
@@ -1793,7 +1793,7 @@ float cRiderMetrix::evLand(bool isFakie, bool isPipe, int railslideMode, int pre
 INCLUDE_ASM("ai/ridermetrix", evTakeoff__12cRiderMetrixbT1);
 #ifdef SKIP_ASM
 // Leaving the ground off an uber grind keeps the trick going; otherwise the ground trick is scored.
-float cRiderMetrix::evTakeoff(bool isFakie, bool isPipe)
+float cRiderMetrix::evTakeoff(bool isFakieTakeoff, bool isPipeTakeoff)
 {
     float result = 0.0f;
     eTrickNameUberGrind uberGrind = CurTrickUberGrind;
@@ -1812,8 +1812,8 @@ float cRiderMetrix::evTakeoff(bool isFakie, bool isPipe)
     }
     InitTrickRailslideMode = railslideMode;
     InitTrickPressMode = pressMode;
-    InitTrickIsPipe = isPipe;
-    InitTrickIsFakie = isFakie;
+    InitTrickIsPipe = isPipeTakeoff;
+    InitTrickIsFakie = isFakieTakeoff;
     CurTrickAirSec = 0.0f;
     return result;
 }
@@ -1833,9 +1833,9 @@ INCLUDE_ASM("ai/ridermetrix", evAddCash__12cRiderMetrix22eRiderMetrixCashSourcei
 #ifdef SKIP_ASM
 void postEarningsTargetMessages(int aiIndex, int cash); // see docs/unnamed_symbols.md
 
-float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
+float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int money)
 {
-    if (amount == 0)
+    if (money == 0)
     {
         return 0.0f;
     }
@@ -1844,22 +1844,22 @@ float cRiderMetrix::evAddCash(eRiderMetrixCashSource source, int amount)
         return 0.0f;
     }
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    postEarningsTargetMessages(Rider->getAIIndex(), amount);
-    reward->awardUserCash(Rider->getAIIndex(), amount);
-    addHUDfx(kHFX_CashOrPointsAdded, amount, 0.7f, 0);
+    postEarningsTargetMessages(Rider->getAIIndex(), money);
+    reward->awardUserCash(Rider->getAIIndex(), money);
+    addHUDfx(kHFX_CashOrPointsAdded, money, 0.7f, 0);
     switch (source)
     {
         case kCashSource_Collectible:
-            addHUDfx(kHFX_EarnCollectible, amount, 1.5f, amount);
+            addHUDfx(kHFX_EarnCollectible, money, 1.5f, money);
             break;
         case kCashSource_Points:
-            addHUDfx(kHFX_EarnBonusCash, amount, 2.5f, 0);
+            addHUDfx(kHFX_EarnBonusCash, money, 2.5f, 0);
             break;
         case kCashSource_TrickPoints:
-            addHUDfx(kHFX_EarnTrickPointCash, amount, 2.5f, 0);
+            addHUDfx(kHFX_EarnTrickPointCash, money, 2.5f, 0);
             break;
         case kCashSource_Combo:
-            addHUDfx(kHFX_EarnComboCash, amount, 2.5f, NumCombos);
+            addHUDfx(kHFX_EarnComboCash, money, 2.5f, NumCombos);
             break;
         case kCashSource_Mission:
             break;
@@ -1882,7 +1882,7 @@ INCLUDE_RODATA("ai/ridermetrix", D_00457888);
 INCLUDE_ASM("ai/ridermetrix", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM
 // A danger level change is worth nothing (compare evAutoResetSurface).
-float cRiderMetrix::evDangerLevelChange(int level)
+float cRiderMetrix::evDangerLevelChange(int newDangerLevel)
 {
     return 0.0f;
 }
@@ -1908,10 +1908,10 @@ float cRiderMetrix::evMissionStart()
 
 INCLUDE_ASM("ai/ridermetrix", evMissionSuccess__12cRiderMetrixii);
 #ifdef SKIP_ASM
-float cRiderMetrix::evMissionSuccess(int points, int cash)
+float cRiderMetrix::evMissionSuccess(int money, int ML)
 {
-    addHUDfx(kHFX_MissionSuccess, points, 1.5f, 0);
-    evAddCash(kCashSource_Mission, points);
+    addHUDfx(kHFX_MissionSuccess, money, 1.5f, 0);
+    evAddCash(kCashSource_Mission, money);
     return 0.0f;
 }
 #endif
@@ -1919,10 +1919,10 @@ float cRiderMetrix::evMissionSuccess(int points, int cash)
 INCLUDE_ASM("ai/ridermetrix", earnName__12cRiderMetrixbT1ii);
 #ifdef SKIP_ASM
 // Names the trick so far; a monster trick also earns its points.
-void cRiderMetrix::earnName(bool isFakie, bool isPipe, int railslideMode, int pressMode)
+void cRiderMetrix::earnName(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand)
 {
     tTrickNameDef trick;
-    if (buildTrickName(trick, isFakie, isPipe, railslideMode, pressMode))
+    if (buildTrickName(trick, isFakieLand, isPipeLand, rsmLand, pressLand))
     {
         int points = checkForMonsterTrick(trick);
         if (points > 0)
@@ -1939,23 +1939,23 @@ void cRiderMetrix::earnName(bool isFakie, bool isPipe, int railslideMode, int pr
 INCLUDE_ASM("ai/ridermetrix", earnNameAndPoints__12cRiderMetrixbT1iiT1);
 #ifdef SKIP_ASM
 // gRound180 in the PSP build; inlined on PS2. Rounds an angle in degrees to a half turn.
-static inline int gRound180(int degrees)
+static inline int gRound180(int ang)
 {
-    int rest = degrees % 180;
-    if (rest < -90)
+    int remain = ang % 180;
+    if (remain < -90)
     {
-        return degrees - rest - 180;
+        return ang - remain - 180;
     }
-    if (rest > 90)
+    if (remain > 90)
     {
-        return degrees - rest + 180;
+        return ang - remain + 180;
     }
-    return degrees - rest;
+    return ang - remain;
 }
 
 // Banks the trick in progress into the totals and shows its points; returns the boost it earns.
 // Repeating a recent trick divides both.
-float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMode, int pressMode, bool isTakeoff)
+float cRiderMetrix::earnNameAndPoints(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand, bool isTakeoff)
 {
     removeHUDfx(kHFX_PotentialPoints);
     removeHUDfx(kHFX_PotentialBonusPoints);
@@ -1970,7 +1970,7 @@ float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMo
         return 0.0f;
     }
     tTrickNameDef trick;
-    bool named = buildTrickName(trick, isFakie, isPipe, railslideMode, pressMode);
+    bool named = buildTrickName(trick, isFakieLand, isPipeLand, rsmLand, pressLand);
     float boost = 0.0f;
     if (getCurTrickPoints() > 0)
     {
@@ -2045,7 +2045,7 @@ float cRiderMetrix::earnNameAndPoints(bool isFakie, bool isPipe, int railslideMo
     // A rail or press carries the combo on.
     if (!isTakeoff)
     {
-        if (railslideMode || pressMode)
+        if (rsmLand || pressLand)
         {
             return boost;
         }
@@ -2101,16 +2101,16 @@ extern unsigned char gKickerSpecial[29][11];
 extern unsigned char gWallSpecial[29][11];
 
 // Packs the trick in progress into trick; returns false if there is nothing to name.
-bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPipe, int railslideMode, int pressMode)
+bool cRiderMetrix::buildTrickName(tTrickNameDef& tn, bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand)
 {
-    MEM_fill(&trick, 0, sizeof(trick));
+    MEM_fill(&tn, 0, sizeof(tn));
     if (CurTrickUberGrind)
     {
-        trick.rail = InitTrickRailslideMode;
-        trick.uberGrind = CurTrickUberGrind;
-        if (railslideMode)
+        tn.rail = InitTrickRailslideMode;
+        tn.uberGrind = CurTrickUberGrind;
+        if (rsmLand)
         {
-            trick.land = 3;
+            tn.land = 3;
         }
         return true;
     }
@@ -2143,19 +2143,19 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
             {
                 press = 15;
             }
-            trick.press = press;
+            tn.press = press;
         }
         else if (spins == 1 && CurTrickPressSec >= 3.0f)
         {
             if (CurTrickPressMode == spins)
             {
-                trick.press = CurTrickPressSec < 12.0f
+                tn.press = CurTrickPressSec < 12.0f
                     ? (CurTrickPressSec < 9.0f ? (CurTrickPressSec >= 6.0f ? 7 : 5) : 9)
                     : 11;
             }
             else
             {
-                trick.press = CurTrickPressSec < 12.0f
+                tn.press = CurTrickPressSec < 12.0f
                     ? (CurTrickPressSec < 9.0f ? (CurTrickPressSec >= 6.0f ? 8 : 6) : 10)
                     : 12;
             }
@@ -2164,13 +2164,13 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
         {
             if (CurTrickPressMode == 1)
             {
-                trick.press = CurTrickRailslideMode ? 3 : 1;
+                tn.press = CurTrickRailslideMode ? 3 : 1;
             }
             else
             {
-                trick.press = CurTrickRailslideMode == 0 ? 2 : 4;
+                tn.press = CurTrickRailslideMode == 0 ? 2 : 4;
             }
-            trick.railSpin = spins < 11 ? spins : 10;
+            tn.railSpin = spins < 11 ? spins : 10;
         }
         return true;
     }
@@ -2178,21 +2178,21 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
     {
         if (CurTrickRailslideDist <= 50.0f)
         {
-            trick.rail = 5;
+            tn.rail = 5;
         }
         else
         {
-            trick.rail = CurTrickRailslideMode;
-            trick.railSpin = spins < 11 ? spins : 10;
+            tn.rail = CurTrickRailslideMode;
+            tn.railSpin = spins < 11 ? spins : 10;
             if (Rider->IsGoofyStance)
             {
                 if (CurTrickRailslideMode == 1)
                 {
-                    trick.rail = 2;
+                    tn.rail = 2;
                 }
                 else if (CurTrickRailslideMode == 2)
                 {
-                    trick.rail = 1;
+                    tn.rail = 1;
                 }
             }
         }
@@ -2224,138 +2224,138 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
     }
     if (InitTrickPressMode == 1)
     {
-        trick.takeoff = 5;
+        tn.takeoff = 5;
     }
     else if (InitTrickPressMode == 2)
     {
-        trick.takeoff = 6;
+        tn.takeoff = 6;
     }
     else if (InitTrickRailslideMode)
     {
         if (InitTrickIsFakie)
         {
-            trick.takeoff = 3;
+            tn.takeoff = 3;
         }
         else
         {
-            trick.takeoff = 2;
+            tn.takeoff = 2;
         }
     }
     else if (InitTrickIsLateSpin)
     {
-        trick.takeoff = 4;
+        tn.takeoff = 4;
     }
     else if (InitTrickIsFakie)
     {
-        trick.takeoff = 1;
+        tn.takeoff = 1;
     }
     if (spinIndex < 29 && flipIndex < 11)
     {
-        if (InitTrickIsPipe && isPipe)
+        if (InitTrickIsPipe && isPipeLand)
         {
-            trick.special = gWallSpecial[spinIndex][flipIndex];
+            tn.special = gWallSpecial[spinIndex][flipIndex];
         }
         else
         {
-            trick.special = gKickerSpecial[spinIndex][flipIndex];
+            tn.special = gKickerSpecial[spinIndex][flipIndex];
         }
     }
     else
     {
-        MEM_fill(&trick, 0, sizeof(trick));
-        trick.special = 1;
+        MEM_fill(&tn, 0, sizeof(tn));
+        tn.special = 1;
         return true;
     }
-    if (!trick.special)
+    if (!tn.special)
     {
         if (spins > 0)
         {
             if (spinDegrees > 0)
             {
-                trick.orient = 2;
+                tn.orient = 2;
             }
             else
             {
-                trick.orient = 1;
+                tn.orient = 1;
             }
         }
         if (!flips)
         {
-            trick.spin = spins;
+            tn.spin = spins;
         }
-        trick.reps = flips;
+        tn.reps = flips;
         if (flips > 0)
         {
             if (corks > 0 && corks == flips)
             {
                 if (CurTrickFlipAng > 0.0f)
                 {
-                    trick.flip = 4;
+                    tn.flip = 4;
                 }
                 else
                 {
-                    trick.flip = 3;
+                    tn.flip = 3;
                 }
             }
             else
             {
                 if (CurTrickFlipAng > 0.0f)
                 {
-                    trick.flip = 1;
+                    tn.flip = 1;
                 }
                 else
                 {
-                    trick.flip = 2;
+                    tn.flip = 2;
                 }
             }
         }
     }
     if (flips > 0 && spins != flips * 3 && spins < 15)
     {
-        trick.postSpin = spins;
+        tn.postSpin = spins;
     }
-    if (pressMode == 1)
+    if (pressLand == 1)
     {
-        trick.land = 4;
+        tn.land = 4;
     }
-    else if (pressMode == 2)
+    else if (pressLand == 2)
     {
-        trick.land = 5;
+        tn.land = 5;
     }
-    else if (railslideMode)
+    else if (rsmLand)
     {
-        trick.land = 3;
+        tn.land = 3;
     }
-    else if (!trick.special && (!corks || trick.postSpin))
+    else if (!tn.special && (!corks || tn.postSpin))
     {
-        if (isFakie && !InitTrickIsFakie)
+        if (isFakieLand && !InitTrickIsFakie)
         {
-            trick.land = 2;
+            tn.land = 2;
         }
         else if (!spins && !flips && numGrabs > 0)
         {
-            trick.land = 1;
+            tn.land = 1;
         }
     }
     if (numGrabs > 0)
     {
-        trick.grab = CurTrickGrabList[0];
+        tn.grab = CurTrickGrabList[0];
         if (numGrabs > 1)
         {
-            trick.toLate = 1;
+            tn.toLate = 1;
             if (numGrabs == 2)
             {
-                trick.lateGrab = CurTrickGrabList[1];
+                tn.lateGrab = CurTrickGrabList[1];
             }
             else
             {
-                trick.lateGrab = 1;
+                tn.lateGrab = 1;
             }
         }
     }
     if (CurTrickHandplant)
     {
-        trick.handplant = CurTrickHandplant;
+        tn.handplant = CurTrickHandplant;
     }
     return flips > 0 || spins > 0 || numGrabs > 0 || CurTrickHandplant;
 }
@@ -2364,17 +2364,17 @@ bool cRiderMetrix::buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPip
 INCLUDE_ASM("ai/ridermetrix", checkForMonsterTrick__12cRiderMetrixR13tTrickNameDef);
 #ifdef SKIP_ASM
 // A trick that is a monster trick is renamed to it; returns its points, or 0.
-int cRiderMetrix::checkForMonsterTrick(tTrickNameDef& trick)
+int cRiderMetrix::checkForMonsterTrick(tTrickNameDef& tn)
 {
     for (int i = 0; i < 24; i++)
     {
-        if (trick.orient == gMonsterComboTable[i].orient && trick.spin == gMonsterComboTable[i].spin
-            && trick.reps == gMonsterComboTable[i].reps && trick.flip == gMonsterComboTable[i].flip
-            && trick.postSpin == gMonsterComboTable[i].postSpin && trick.grab == gMonsterComboTable[i].grab
-            && trick.lateGrab == gMonsterComboTable[i].lateGrab)
+        if (tn.orient == gMonsterComboTable[i].orient && tn.spin == gMonsterComboTable[i].spin
+            && tn.reps == gMonsterComboTable[i].reps && tn.flip == gMonsterComboTable[i].flip
+            && tn.postSpin == gMonsterComboTable[i].postSpin && tn.grab == gMonsterComboTable[i].grab
+            && tn.lateGrab == gMonsterComboTable[i].lateGrab)
         {
-            MEM_fill(&trick, 0, sizeof(trick));
-            trick.monster = gMonsterComboTable[i].monster;
+            MEM_fill(&tn, 0, sizeof(tn));
+            tn.monster = gMonsterComboTable[i].monster;
             return gMonsterComboTable[i].points;
         }
     }

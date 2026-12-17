@@ -12,7 +12,7 @@ public:
     void AddAmbient(const tRGB& colour);
     void AddDirectional(const t4Vector& direction, const tRGB& colour);
     void PlayerIsAdditive(bool additive);
-    void BoardIsAdditive(bool additive);
+    void BoardIsAdditive(bool value);
 
     /* 0x00 */ tRGB mExtraAmbientLight;
     /* 0x0C */ int mNumDirectionalLights;

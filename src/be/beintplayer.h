@@ -20,8 +20,8 @@ public:
     // neither, so they store this class's vtable (0x0045AE88).
     virtual void submit() {}
     virtual void discard() {}
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) {}
-    virtual void readFromReplayFrame(cReplayFramePtr* frame) {}
+    virtual void writeToReplayFrame(cReplayFramePtr* data) {}
+    virtual void readFromReplayFrame(cReplayFramePtr* data) {}
 
     /* 0x0 */ bool bCanSubmit;
     /* 0x4 */ bool bDataChanged;
@@ -42,17 +42,17 @@ public:
     static cBENewPlayerInterface* instance;
     static cBEPlayerDB tempPlayers[]; // the players being edited; discard() copies cBELibrary::playerDB back in
     static int getPlayerID(int rider);
-    eBELocationID getLastHub(int rider) const;
+    eBELocationID getLastHub(int iRider) const;
     // The player profile difficulty (the PSP eBEDifficultyLevel); the PS2 adds a race-mode flag (PSP call site).
     int getDifficultyLevel(bool race) const;
-    bool isRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime) const;
-    void setRivalChallengePlayed(int rider, eBEPeakID peak, bool isTime, bool played);
-    void setLastHub(int rider, eBELocationID hub);
-    bool isFirstTimeWC(int rider) const;
-    int isFirstTimeOnTrack(int rider, eBELocationID location) const;
-    void setFirstTimeOnTrack(bool firstTime, int rider, eBELocationID location) const;
-    void setIsFirstTimeWC(int rider, bool value);
-    bool isPeakLocked(int rider, eBEPeakID peak) const;
+    bool isRivalChallengePlayed(int iRider, eBEPeakID peakID, bool isTime) const;
+    void setRivalChallengePlayed(int iRider, eBEPeakID peakID, bool isTime, bool bLocked);
+    void setLastHub(int iRider, eBELocationID locHub);
+    bool isFirstTimeWC(int iRider) const;
+    int isFirstTimeOnTrack(int iRider, eBELocationID locTrack) const;
+    void setFirstTimeOnTrack(bool value, int iRider, eBELocationID locTrack) const;
+    void setIsFirstTimeWC(int iRider, bool var);
+    bool isPeakLocked(int iRider, eBEPeakID peak) const;
     bool hasVisitedPeakWC(int rider, eBEPeakID peak) const;
     bool hasPlayedEvent(int rider, eBELocationID location, eBEGameEvent gameEvent) const;
     void setPeakLocked(int rider, eBEPeakID peak, bool locked);
@@ -62,28 +62,28 @@ public:
     const char* getUserName(int rider);
     bool isRivalEventLocked(int rider, eBECharacters character, eBEPeakID peak, bool isTime);
     // The peak challenges (events 6-11).
-    bool isEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent);
+    bool isEventLocked(int iRider, eBECharacters character, eBEGameEvent event);
     void setEventLocked(int rider, eBECharacters character, eBEGameEvent gameEvent, bool locked);
-    bool isPeakLocked(int profile, eBECharacters character, eBEPeakID peak) const;
+    bool isPeakLocked(int iProfileIndex, eBECharacters iCharacterID, eBEPeakID peak) const;
     static bool isMissionMan(int rider);
     static void setToMissionMan(int rider);
-    void setPlayerName(int player, const char* name);
-    void setPlayerCharID(int player, int charID);
-    int getPlayerCharID(int player) const;
-    int getPlayerCheatCharID(int player) const;
-    int getRiderCharID(int rider) const;
-    void resetFromMissionMan(int rider);
-    void setRiderCheatCharID(int rider, int cheatCharID);
-    int getRiderCheatCharID(int rider) const;
-    int getControllerMapping(int rider) const;
-    void setControllerMapping(int rider, int controlMap);
-    void setPlayerCtrlID(int player, int ctrlID);
-    int getPlayerCtrlID(int player) const;
-    void setRiderCharID(int rider, int charID);
-    void setRiderCtrlID(int rider, int ctrlID);
-    int getRiderCtrlID(int rider) const;
-    int getHumanRider(bool second);
-    const char* getPlayerName(int player) const;
+    void setPlayerName(int iPlayer, const char* var);
+    void setPlayerCharID(int iPlayer, int var);
+    int getPlayerCharID(int iPlayer) const;
+    int getPlayerCheatCharID(int iPlayer) const;
+    int getRiderCharID(int iRider) const;
+    void resetFromMissionMan(int iRider);
+    void setRiderCheatCharID(int iRider, int var);
+    int getRiderCheatCharID(int iRider) const;
+    int getControllerMapping(int iRider) const;
+    void setControllerMapping(int iRider, int map);
+    void setPlayerCtrlID(int iPlayer, int var);
+    int getPlayerCtrlID(int iPlayer) const;
+    void setRiderCharID(int iRider, int var);
+    void setRiderCtrlID(int iRider, int var);
+    int getRiderCtrlID(int iRider) const;
+    int getHumanRider(bool bSecond);
+    const char* getPlayerName(int iPlayer) const;
     static void purgeInterface();
     static void setNewPlayerActive(bool value);
     void setUserName(int rider, const char* name); // descriptive name

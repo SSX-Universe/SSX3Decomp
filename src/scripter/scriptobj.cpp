@@ -68,7 +68,7 @@ void cScriptObject::ResumeObjScript()
 
 INCLUDE_ASM("scripter/scriptobj", OnStartObjectUse__13cScriptObjecti);
 #ifdef SKIP_ASM
-void cScriptObject::OnStartObjectUse(int playerId)
+void cScriptObject::OnStartObjectUse(int playerID)
 {
     mInUse++;
 }
@@ -76,7 +76,7 @@ void cScriptObject::OnStartObjectUse(int playerId)
 
 INCLUDE_ASM("scripter/scriptobj", OnEndObjectUse__13cScriptObjecti);
 #ifdef SKIP_ASM
-void cScriptObject::OnEndObjectUse(int playerId)
+void cScriptObject::OnEndObjectUse(int playerID)
 {
     mInUse--;
 }

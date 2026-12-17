@@ -2,7 +2,7 @@
 #include "refpack.h"
 
 // The RefPack decoder (refdecode.cpp); returns the unpacked size.
-int REF_decode(void* dest, const void* src, int* srcLength);
+int REF_decode(void* dest, const void* compresseddata, int* compressedsize);
 
 // Reads a big-endian number of 3 or 4 bytes.
 static inline unsigned int getm(const void* src, int bytes)

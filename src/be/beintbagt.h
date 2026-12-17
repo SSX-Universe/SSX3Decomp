@@ -42,9 +42,9 @@ public:
     tAIAnimID getGrabAnim(int aiIndex, int grab) const;
     // 0x1B6 means the grab has no tweak, or no uber.
     tAIAnimID getTweakAnim(int aiIndex, int grab) const;
-    tAIAnimID getUberAnim(int aiIndex, int grab, bool secondUber) const;
-    tAIAnimID getUberCycleAnim(int aiIndex, int grab, bool secondUber) const;
-    eTrickNameGrab getUberName(int aiIndex, int grab, bool secondUber) const;
+    tAIAnimID getUberAnim(int isBoard, int iInput, bool var) const;
+    tAIAnimID getUberCycleAnim(int isBoard, int iInput, bool var) const;
+    eTrickNameGrab getUberName(int isBoard, int iInput, bool var) const;
     // The variant the rider's career picked for the grab's first or second uber, or -1 if it has none.
     int chooseUberVar(int rider, int grab, bool secondUber) const;
     int setSecondUber(int rider, int grab, int variant); // sets the second uber's variant; returns 1
@@ -53,8 +53,8 @@ public:
     int isUberVariantAvailable(int rider, int grab, int variant) const; // the variant's canSelectMask bit
     // The grab's uber variant table; *count gets its length.
     tBEUber* getUberVariants(int rider, int grab, int* count) const;
-    int getGrabPoints(eTrickNameGrab grab) const;
-    int getGrabPointsPerSec(eTrickNameGrab grab) const;
+    int getGrabPoints(eTrickNameGrab grabEnum) const;
+    int getGrabPointsPerSec(eTrickNameGrab grabEnum) const;
 
     static cBEBAGTInterface* instance;
     static void purgeInterface();

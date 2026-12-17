@@ -49,12 +49,12 @@ void cHandplantControl::gainFocus(eControlState prev)
 
 INCLUDE_ASM("ai/control/handplantcontrol", init__17cHandplantControlfRC14tIntersectInfob);
 #ifdef SKIP_ASM
-void cHandplantControl::init(float enterSec, const tIntersectInfo& info, bool isToeside)
+void cHandplantControl::init(float enterSec, const tIntersectInfo& ti, bool isToeside)
 {
     EnterSec = enterSec;
     HandplantType = isToeside ? kHT_TS : kHT_HS;
     IsMissedHandplant = ~Velocity > 2222.2222f; // kph2cps(80) in the PSP build
-    IsRailSpline = info.Spline != 0 && (info.Spline->m_iFlags & 1);
+    IsRailSpline = ti.Spline != 0 && (ti.Spline->m_iFlags & 1);
 }
 #endif
 
@@ -197,17 +197,17 @@ void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControl
 
 INCLUDE_ASM("ai/control/handplantcontrol", writeToReplayFrame__17cHandplantControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cHandplantControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cHandplantControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/handplantcontrol", readFromReplayFrame__17cHandplantControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cHandplantControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cHandplantControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cHandplantControlState*>(this)), sizeof(cHandplantControlState));
 }
 #endif
 

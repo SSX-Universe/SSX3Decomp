@@ -42,7 +42,7 @@ public:
     void end();
     void cancel();
     // Ranks the highlight's frame from the stats gained since it began; false when nothing changed.
-    bool setRanking(const tRiderStats* stats, bool landed);
+    bool setRanking(const tRiderStats* stats, bool land);
 
     /* 0x00 */ int PlayerId;
     /* 0x04 */ tRiderStats Stats;
@@ -84,19 +84,19 @@ public:
     bool load(char* data);
     cReplay();
     ~cReplay();
-    cReplayFrame* compareHighlights(int player, cReplayFrame* best, bool positive) const;
+    cReplayFrame* compareHighlights(int playerId, cReplayFrame* frame1, bool land) const;
     // How far playback is through the recording, 0 to 1.
     float getPlaybackPercent() const
     {
         return EndRecordTick > 0 ? static_cast<float>(PlaybackTick) / static_cast<float>(EndRecordTick) : 0.0f;
     }
     // The next block of the replay to save; false when there is none left.
-    bool getSaveData(tReplayMemCardBlock** block, int& size);
+    bool getSaveData(tReplayMemCardBlock** data, int& size);
     void initSave(); // resets the save state before a replay is saved; see docs/unnamed_symbols.md
     void allocSaveSpace();
     cReplayCache* addCache();
     void writeInputStart();
-    void writeSetup(char* src, int size);
+    void writeSetup(char* data, int size);
     int writeFrameCount();
     void writeCheckSum();
     void writeHeaderStart();
@@ -105,7 +105,7 @@ public:
     void writeFrames();
     void updateCameraSelect();
     // Reads the replay pad; returns whether it set a command.
-    bool updateInput(bool stop);
+    bool updateInput(bool debug);
     void setupReplayCameras();
     void setupGameCamerasOnExitInstantReplay();
     void setupGameCamerasOnExitReplay();
@@ -119,7 +119,7 @@ public:
     cReplayFrame* allocReplayFrame();
     void freeReplayFrame(cReplayFrame* frame);
     void freeOneReplayFrame();
-    void removeCache(cReplayCache* cache);
+    void removeCache(cReplayCache* pCache);
     cReplayFrame* findFrame(int tick);
     cReplayFrame* findNextFrame(int tick);
     cReplayFrame* findPrevFrame(int tick);
@@ -127,19 +127,19 @@ public:
     void nextFrame();
     void prevFrame();
     void saveFrame(cReplayFrame* frame, tReplayFrameType type);
-    void saveFrame(cReplayFramePtr* frame);
+    void saveFrame(cReplayFramePtr* framePtr);
     void saveBucket(cReplayFramePtr* data, const int bucket);
     void saveDeadBucket(cReplayFramePtr* data);
     void writeBuffered();
-    void beginMarkHighlight(int player, const tRiderStats* stats);
+    void beginMarkHighlight(int playerId, const tRiderStats* stats);
     void beginMarkInstantReplay(const tRiderStats* stats);
-    void eventJump(int index, const tRiderStats& stats);
-    void eventWScript(int index, int type);
-    void endMarkHighlight(int player, const tRiderStats* stats, bool keep);
-    void endMarkInstantReplay(const tRiderStats* stats, bool keep);
-    void eventLand(int index, const tRiderStats& stats);
-    void eventWipeout(int index, const tRiderStats& stats);
-    int countHighlights(int player, bool ranked) const;
+    void eventJump(int rider, const tRiderStats& stats);
+    void eventWScript(int rider, int cmd);
+    void endMarkHighlight(int playerId, const tRiderStats* stats, bool land);
+    void endMarkInstantReplay(const tRiderStats* stats, bool land);
+    void eventLand(int rider, const tRiderStats& stats);
+    void eventWipeout(int rider, const tRiderStats& stats);
+    int countHighlights(int playerId, bool land) const;
     void applyBucket(int bucket);
     void restoreBucket(int bucket, cReplayFramePtr* data);
     void restoreDeadBucket(cReplayFramePtr* data);
@@ -152,9 +152,9 @@ public:
         ReplayError = true;
         ShowError = 180;
     }
-    void restoreFrame(cReplayFrame* frame);
+    void restoreFrame(cReplayFrame* framePtr);
     void addReplayFrame(cReplayFrame* frame);
-    void restoreFrame(cReplayFramePtr* frame);
+    void restoreFrame(cReplayFramePtr* framePtr);
     bool isActive() const
     {
         bool active = false;
@@ -179,10 +179,10 @@ public:
     }
     void stopReplay();
     // Plays back from this frame. The second flag only suppresses the sound call (its real name isn't known).
-    void startReplay(cReplayFrame* frame, bool instant, bool silent);
+    void startReplay(cReplayFrame* frame, bool instantReplay, bool autoReplay);
     void purgeSave();
     void purgeSaveSpace(); // PSP name
-    void stepFrame(bool unknown);
+    void stepFrame(bool setframe);
     // Starts playback at this frame, or at the oldest one.
     void rewind(cReplayFrame* frame);
     void endReplay();
@@ -215,10 +215,10 @@ public:
     void purgeIdleFrames();
     void stopInstantReplay();
     void cancelMarkHighlights();
-    int maxHighlights(bool allPlayers) const;
+    int maxHighlights(bool land) const;
     void writeCheckSumStart();
-    void eventReset(int index);
-    void eventChapter(int index, int chapter);
+    void eventReset(int rider);
+    void eventChapter(int rider, int pos);
 
     /* 0x000 */ tReplayState State;
     /* 0x004 */ tReplayState SaveState;
@@ -280,6 +280,6 @@ public:
     /* 0x680 */ tWriteCheckSum WriteCheckSum;
 };
 
-int findPlayerId(int index);
+int findPlayerId(int rider);
 
 #endif /* REPLAY_REPLAY_H */

@@ -119,13 +119,13 @@ enum eMovementDirection {
 class cKeyboardPopup : public cUIState {
 public:
     cKeyboardPopup() : cUIState(0, 0) { miMaxCharacters = 63; } // never called; only #pragma implementation emits it
-    cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits);
+    cKeyboardPopup(cUIEngine* pEngine, cUIState* pParentState, bool Password, unsigned char CtrlBits);
     void fillSelectableKeys();
-    void setClearOnFirstCharacter(bool clear) { mbClearOnFirst = clear; } // PSP name
-    void setDisableSpaceForFirst(bool disable) { mbDisableForFirst = disable; } // PSP name
+    void setClearOnFirstCharacter(bool bClearOnFirst) { mbClearOnFirst = bClearOnFirst; } // PSP name
+    void setDisableSpaceForFirst(bool bDisableForFirst) { mbDisableForFirst = bDisableForFirst; } // PSP name
     const char* getInputText() const { return mszEditString; } // PSP name
-    void setCurrentKey(eScreenFullKeyboard key) { miCurrentKey = key; } // PSP name
-    void setIncludeSpace(bool include) { setIncludeKey(eKeyboard_SPACE, include, eKeyStateType_Both); } // PSP name
+    void setCurrentKey(eScreenFullKeyboard eCharacter) { miCurrentKey = eCharacter; } // PSP name
+    void setIncludeSpace(bool bIncludeSpace) { setIncludeKey(eKeyboard_SPACE, bIncludeSpace, eKeyStateType_Both); } // PSP name
     // Moves the cursor left (PSP name).
     void cursorLeft()
     {
@@ -152,31 +152,31 @@ public:
     bool getReferEventsToParent() const { return mbReferEventsToParent; }
     void setCallParentsUpdate(bool call) { mbCallParentsUpdate = call; }
     bool isAcceptText() const { return mbAcceptText; }
-    void setStatic(const unsigned short* string);
-    void setStatic(unsigned int stringID);
-    void setStatic(const char* string);
+    void setStatic(const unsigned short* ustrStatic);
+    void setStatic(unsigned int iStatic);
+    void setStatic(const char* szStatic);
     virtual ~cKeyboardPopup();
     virtual void onCreateScreen();
-    virtual void onGainFocus(cUIState* previous);
-    virtual bool onGainTransition(bool gain);
-    virtual bool onInputBegin(cUIInput* input);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual bool onGainTransition(bool bFirstTime);
+    virtual bool onInputBegin(cUIInput* pInput);
     virtual bool onLoseTransition() { return true; }
-    void onWidgetCreate(cUIThing* widget);
+    void onWidgetCreate(cUIThing* pWidget);
     virtual void onUpdate();
 
     void setInputText(const char* szText);
     void redrawScreen();
     // The screen object of a key (its background with the second flag); false for the unused keys.
-    bool getObjName(int key, char* name, bool background);
-    void SetNameForKey(cUIText* pText, int key);
+    bool getObjName(int iCursorPos, char* objName, bool bCursor);
+    void SetNameForKey(cUIText* pText, int iValue);
     void updateCursor();
-    void updateViewable(bool flag);
-    void updateEdit(bool flag);
+    void updateViewable(bool bDropFromRight);
+    void updateEdit(bool bDropFromRight);
     void setScale(cUIText* pText);
     void AddCharacterEdit();
     // Appends a quick message (the player's own or the default one), cut to the room left.
-    void handleQuickKeyPress(int key);
-    void AddAsciiEdit(char ch);
+    void handleQuickKeyPress(int iKeyIndex);
+    void AddAsciiEdit(char c);
     // Moves the cursor right, staying within the character limit.
     void cursorRight()
     {
@@ -189,32 +189,32 @@ public:
     static char m_AltValues[eKeyboard_Count + 1];
     void setMaxCharacters(int iMaxCharacters);
     void setMinCharacters(int iMinCharacters);
-    bool allowSelection(int iKey, bool* bOtherState);
+    bool allowSelection(int iKey, bool* bOtherSet);
     // Moves the selection to the key that types ch, when one of them can be selected (unnamed; onInputBegin
     // calls it, see docs/unnamed_symbols.md).
     bool updateToAscii(char ch);
     // user is true for the player's own move, which remembers where it came from.
-    void pressKey(bool fromScan);
-    void kbMoveLeft(bool user);
-    void kbMoveRight(bool user);
-    void kbMoveUp(bool user);
-    void kbMoveDown(bool wrap);
-    bool handleMovementDownFromQuickKeyRow(bool wrap);
-    bool handleMovementDownToLast(bool wrap);
-    bool handleMovementDownFromLast(bool wrap);
-    bool handleMovementUpFromLast(bool wrap);
-    bool handleMovementUpFromQuickKeyRow(bool wrap);
-    bool handleMovementUpFromNumberRow(bool wrap);
+    void pressKey(bool bScreenUpdateOnly);
+    void kbMoveLeft(bool bControllerInput);
+    void kbMoveRight(bool bControllerInput);
+    void kbMoveUp(bool bControllerInput);
+    void kbMoveDown(bool bControllerInput);
+    bool handleMovementDownFromQuickKeyRow(bool bUseReg);
+    bool handleMovementDownToLast(bool bUseReg);
+    bool handleMovementDownFromLast(bool bUseReg);
+    bool handleMovementUpFromLast(bool bUseReg);
+    bool handleMovementUpFromQuickKeyRow(bool bUseReg);
+    bool handleMovementUpFromNumberRow(bool bUseReg);
     void checkAndFixConflict();
     void moveUpRows();
     void moveDownRows();
     void skipRowToTop();
-    void skipRowToBottom(int key);
+    void skipRowToBottom(int iStartingLook);
     void setPasswordText(char* szText);
-    void setDisableShiftNumbers(bool disable);
-    void setIncludeQuickKeyRow(bool include);
-    void setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state);
-    void onWidgetEvent(cUIThing* pWidget, unsigned int event);
+    void setDisableShiftNumbers(bool bDisable);
+    void setIncludeQuickKeyRow(bool bIncludeQuickKeyRow);
+    void setIncludeKey(eScreenFullKeyboard eCharacter, bool bIncludeKey, eKeyStateType eType);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     int handleEvent(int msg, void* pParam);
 
     /* 0x48 */ cUIVector* mpBackCompact;

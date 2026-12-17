@@ -60,15 +60,15 @@ bool cBERewardInterface::isRewardsLoaded() const
 INCLUDE_ASM("be/beintreward", isBetterMedal__C18cBERewardInterface10eBEMedalIDT1);
 #ifdef SKIP_ASM
 // Gold is the lowest value, so a better medal compares lower; any medal beats none.
-bool cBERewardInterface::isBetterMedal(eBEMedalID medal, eBEMedalID other) const
+bool cBERewardInterface::isBetterMedal(eBEMedalID oldMedal, eBEMedalID newMedal) const
 {
-    if (other == kMEDAL_NONE) {
+    if (newMedal == kMEDAL_NONE) {
         return false;
     }
-    if (medal == kMEDAL_NONE) {
+    if (oldMedal == kMEDAL_NONE) {
         return true;
     }
-    return other < medal;
+    return newMedal < oldMedal;
 }
 #endif
 
@@ -257,19 +257,19 @@ INCLUDE_RODATA("be/beintreward", D_0045A938);
 
 INCLUDE_ASM("be/beintreward", getRandomLockedRewardIndex__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getRandomLockedRewardIndex(int profile, int character, int kind) const
+int cBERewardInterface::getRandomLockedRewardIndex(int iProfileIndex, int iCharacterID, int rewardType) const
 {
-    int total = getTotalNumRewards(kind);
+    int total = getTotalNumRewards(rewardType);
     int index = -1;
-    int owned = getNumOwnedRewards(profile, character, kind);
+    int owned = getNumOwnedRewards(iProfileIndex, iCharacterID, rewardType);
     if (owned >= total) {
         return -1;
     }
     {
         int pick = BXrand() % (total - owned);
-        cBEProfileLib& career = cBELibrary::getCareer(profile, character);
+        cBEProfileLib& career = cBELibrary::getCareer(iProfileIndex, iCharacterID);
         char* pOwnedBits = 0;
-        switch (kind) {
+        switch (rewardType) {
         case 3:
             pOwnedBits = career.bPosters;
             break;
@@ -306,9 +306,9 @@ int cBERewardInterface::getRandomLockedRewardIndex(int profile, int character, i
 
 INCLUDE_ASM("be/beintreward", getTotalNumRewards__C18cBERewardInterfacei);
 #ifdef SKIP_ASM
-int cBERewardInterface::getTotalNumRewards(int kind) const
+int cBERewardInterface::getTotalNumRewards(int rewardType) const
 {
-    switch (kind) {
+    switch (rewardType) {
     case 3:
         return getTotalNumPosters();
     case 4:
@@ -387,13 +387,13 @@ int cBERewardInterface::getTotalNumCheatChars() const
 INCLUDE_ASM("be/beintreward", countOwnedRewards__C18cBERewardInterfaceiPCc);
 #ifdef SKIP_ASM
 // Counts the set bits among the first count bits of an owned-rewards bit array.
-int cBERewardInterface::countOwnedRewards(int count, const char* pOwnedBits) const
+int cBERewardInterface::countOwnedRewards(int nRewards, const char* flags) const
 {
     int owned = 0;
     int index = 0;
-    while (index < count) {
-        char bits = *pOwnedBits++;
-        for (int bit = 0; bit < 8 && index < count; bit++) {
+    while (index < nRewards) {
+        char bits = *flags++;
+        for (int bit = 0; bit < 8 && index < nRewards; bit++) {
             owned += (bits >> bit) & 1;
             index++;
         }
@@ -405,11 +405,11 @@ int cBERewardInterface::countOwnedRewards(int count, const char* pOwnedBits) con
 INCLUDE_ASM("be/beintreward", markRewardOwned__C18cBERewardInterfaceiPc);
 #ifdef SKIP_ASM
 // Sets reward index's bit in an owned-rewards bit array.
-void cBERewardInterface::markRewardOwned(int index, char* pOwnedBits) const
+void cBERewardInterface::markRewardOwned(int rewardIndex, char* flags) const
 {
-    unsigned int byteIndex = (unsigned int)index >> 3;
-    int bit = index % 8;
-    pOwnedBits[byteIndex] |= 1 << bit;
+    unsigned int byteIndex = (unsigned int)rewardIndex >> 3;
+    int bit = rewardIndex % 8;
+    flags[byteIndex] |= 1 << bit;
 }
 #endif
 
@@ -450,21 +450,21 @@ INCLUDE_ASM("be/beintreward", getNumOwnedRewards__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // The reward kinds have no PSP names: 3 posters, 4 trading cards, 5 concept arts, 6 videos, 7 toys,
 // 8 cheat characters.
-int cBERewardInterface::getNumOwnedRewards(int profile, int character, int kind) const
+int cBERewardInterface::getNumOwnedRewards(int iProfileIndex, int iCharacterID, int rewardType) const
 {
-    switch (kind) {
+    switch (rewardType) {
     case 3:
-        return getNumOwnedPosters(profile, character);
+        return getNumOwnedPosters(iProfileIndex, iCharacterID);
     case 4:
-        return getNumOwnedTradingCards(profile, character);
+        return getNumOwnedTradingCards(iProfileIndex, iCharacterID);
     case 5:
-        return getNumOwnedConceptArts(profile, character);
+        return getNumOwnedConceptArts(iProfileIndex, iCharacterID);
     case 6:
-        return getNumOwnedVideos(profile, character);
+        return getNumOwnedVideos(iProfileIndex, iCharacterID);
     case 7:
-        return getNumOwnedToys(profile, character);
+        return getNumOwnedToys(iProfileIndex, iCharacterID);
     case 8:
-        return getNumOwnedCheatChars(profile, character);
+        return getNumOwnedCheatChars(iProfileIndex, iCharacterID);
     }
     return 0;
 }
@@ -472,83 +472,83 @@ int cBERewardInterface::getNumOwnedRewards(int profile, int character, int kind)
 
 INCLUDE_ASM("be/beintreward", getNumOwnedPosters__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedPosters(int profile, int character) const
+int cBERewardInterface::getNumOwnedPosters(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return countOwnedRewards(getDB()->mNumPosters, record.bPosters);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedTradingCards__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedTradingCards(int profile, int character) const
+int cBERewardInterface::getNumOwnedTradingCards(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return countOwnedRewards(getDB()->mNumTradingCards, record.bTradingCards);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedConceptArts__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedConceptArts(int profile, int character) const
+int cBERewardInterface::getNumOwnedConceptArts(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return countOwnedRewards(getDB()->mNumConceptArts, record.bConceptArts);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedToys__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedToys(int profile, int character) const
+int cBERewardInterface::getNumOwnedToys(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return countOwnedRewards(getDB()->mNumToys, record.bToys);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedVideos__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedVideos(int profile, int character) const
+int cBERewardInterface::getNumOwnedVideos(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return countOwnedRewards(getDB()->mNumVideos, record.bVideos);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getNumOwnedCheatChars__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumOwnedCheatChars(int profile, int character) const
+int cBERewardInterface::getNumOwnedCheatChars(int iProfileIndex, int iCharacterID) const
 {
-    return countOwnedRewards(20, cBELibrary::profileLib[profile].charProfile[character].bCheatChars);
+    return countOwnedRewards(20, cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bCheatChars);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", isMountainConquered__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 // All three peaks conquered, and at least 24 highlight levels reached over the 8 challenge types.
-bool cBERewardInterface::isMountainConquered(int profile, int character) const
+bool cBERewardInterface::isMountainConquered(int iProfileIndex, int iCharacterID) const
 {
     for (int peak = 0; peak < 3; peak++) {
-        if (!isPeakConquered(profile, character, peak)) {
+        if (!isPeakConquered(iProfileIndex, iCharacterID, peak)) {
             return false;
         }
     }
-    cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    int levels = 0;
+    cBEScoreInterface* pScoreInt = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
+    int currentHighlights = 0;
     for (int challenge = 0; challenge < 8; challenge++) {
-        levels += score->getCurrentHighlightLevel(challenge);
+        currentHighlights += pScoreInt->getCurrentHighlightLevel(challenge);
     }
-    return levels >= 24;
+    return currentHighlights >= 24;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", isMountainCompleted__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 // A mountain is completed when all three of its peaks are.
-bool cBERewardInterface::isMountainCompleted(int profile, int character) const
+bool cBERewardInterface::isMountainCompleted(int iProfileIndex, int iCharacterID) const
 {
     for (int peak = 0; peak < 3; peak++) {
-        if (!isPeakCompleted(profile, character, peak)) {
+        if (!isPeakCompleted(iProfileIndex, iCharacterID, peak)) {
             return false;
         }
     }
@@ -562,12 +562,12 @@ INCLUDE_ASM("be/beintreward", isPeakConquered__C18cBERewardInterfaceiii);
 
 // A peak is conquered with gold or silver in its events (any medal on tracks 4 to 11) and the best medal for
 // both collectibles and big challenges. The fourth trophy doesn't count.
-bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) const
+bool cBERewardInterface::isPeakConquered(int iProfileIndex, int iCharacterID, int peakID) const
 {
     for (int trophy = 0; trophy < 4; trophy++) {
         for (int i = 0; i < 5; i++) {
-            int track = gMedalsInfo[peak][trophy][i].mGameEvent;
-            int kind = gMedalsInfo[peak][trophy][i].mLocationID;
+            int track = gMedalsInfo[peakID][trophy][i].mGameEvent;
+            int kind = gMedalsInfo[peakID][trophy][i].mLocationID;
             if (track < 0) {
                 break;
             }
@@ -575,14 +575,14 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
                 continue;
             }
             if (trophy == 2) {
-                if (getCollectiblesMedal(profile, character, peak) != kMEDAL_PLATINUM) {
+                if (getCollectiblesMedal(iProfileIndex, iCharacterID, peakID) != kMEDAL_PLATINUM) {
                     return false;
                 }
-                if (getBigChallengesMedal(profile, character, peak) != kMEDAL_PLATINUM) {
+                if (getBigChallengesMedal(iProfileIndex, iCharacterID, peakID) != kMEDAL_PLATINUM) {
                     return false;
                 }
             } else {
-                int medal = getTrackMedal(profile, character, track, kind);
+                int medal = getTrackMedal(iProfileIndex, iCharacterID, track, kind);
                 if (track >= 4 && track <= 11) {
                     if (!isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(medal))) {
                         return false;
@@ -600,10 +600,10 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
 INCLUDE_ASM("be/beintreward", isPeakCompleted__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // A peak is completed once all four of its trophies are owned.
-bool cBERewardInterface::isPeakCompleted(int profile, int character, int peak) const
+bool cBERewardInterface::isPeakCompleted(int iProfileIndex, int iCharacterID, int peakID) const
 {
     for (int i = 0; i < 4; i++) {
-        if (!isTrophyOwned(profile, character, peak, i)) {
+        if (!isTrophyOwned(iProfileIndex, iCharacterID, peakID, i)) {
             return false;
         }
     }
@@ -640,28 +640,28 @@ INCLUDE_ASM("be/beintreward", isTrophyOwned__C18cBERewardInterfaceiiii);
 #ifdef SKIP_ASM
 // The first two trophies need a medal in each of their events, the third a collectibles and a big challenges
 // medal, and the fourth an earnings medal.
-bool cBERewardInterface::isTrophyOwned(int profile, int character, int peak, int trophy) const
+bool cBERewardInterface::isTrophyOwned(int iProfileIndex, int iCharacterID, int peakID, int trophyID) const
 {
-    switch (trophy) {
+    switch (trophyID) {
     case 0:
     case 1:
         for (int i = 0; i < 5; i++) {
-            int track = gMedalsInfo[peak][trophy][i].mGameEvent;
-            int kind = gMedalsInfo[peak][trophy][i].mLocationID;
+            int track = gMedalsInfo[peakID][trophyID][i].mGameEvent;
+            int kind = gMedalsInfo[peakID][trophyID][i].mLocationID;
             if (track < 0) {
                 break;
             }
             if (!isBetterMedal(kMEDAL_NONE,
-                               static_cast<eBEMedalID>(getTrackMedal(profile, character, track, kind)))) {
+                               static_cast<eBEMedalID>(getTrackMedal(iProfileIndex, iCharacterID, track, kind)))) {
                 return false;
             }
         }
         return true;
     case 2:
-        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getCollectiblesMedal(profile, character, peak)))
-            && isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getBigChallengesMedal(profile, character, peak)));
+        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getCollectiblesMedal(iProfileIndex, iCharacterID, peakID)))
+            && isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getBigChallengesMedal(iProfileIndex, iCharacterID, peakID)));
     case 3:
-        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getEarningsMedal(profile, character, peak)));
+        return isBetterMedal(kMEDAL_NONE, static_cast<eBEMedalID>(getEarningsMedal(iProfileIndex, iCharacterID, peakID)));
     }
     return false;
 }
@@ -751,67 +751,67 @@ int cBERewardInterface::buyReward(int profile, int character, int kind, int inde
 
 INCLUDE_ASM("be/beintreward", buyPoster__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
-int cBERewardInterface::buyPoster(int profile, int character, int poster, bool charge) const
+int cBERewardInterface::buyPoster(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    markRewardOwned(poster, cBELibrary::getCareer(profile, character).bPosters);
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character), getDB()->getPoster(poster)->getCost());
+    markRewardOwned(rewardIndex, cBELibrary::getCareer(iProfileIndex, iCharacterID).bPosters);
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID), getDB()->getPoster(rewardIndex)->getCost());
     }
-    if (getNumOwnedPosters(profile, character) == getTotalNumPosters()) {
-        buyCheatChar(profile, character, 20, false);
+    if (getNumOwnedPosters(iProfileIndex, iCharacterID) == getTotalNumPosters()) {
+        buyCheatChar(iProfileIndex, iCharacterID, 20, false);
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", buyTradingCard__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
-int cBERewardInterface::buyTradingCard(int profile, int character, int card, bool charge) const
+int cBERewardInterface::buyTradingCard(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    markRewardOwned(card, cBELibrary::getCareer(profile, character).bTradingCards);
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character),
-            getDB()->getTradingCard(card)->getCost());
+    markRewardOwned(rewardIndex, cBELibrary::getCareer(iProfileIndex, iCharacterID).bTradingCards);
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID),
+            getDB()->getTradingCard(rewardIndex)->getCost());
     }
-    if (getNumOwnedTradingCards(profile, character) == getTotalNumTradingCards()) {
-        buyCheatChar(profile, character, 17, false);
+    if (getNumOwnedTradingCards(iProfileIndex, iCharacterID) == getTotalNumTradingCards()) {
+        buyCheatChar(iProfileIndex, iCharacterID, 17, false);
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", buyConceptArt__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
-int cBERewardInterface::buyConceptArt(int profile, int character, int art, bool charge) const
+int cBERewardInterface::buyConceptArt(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    markRewardOwned(art, cBELibrary::getCareer(profile, character).bConceptArts);
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character),
-            getDB()->getConceptArt(art)->getCost());
+    markRewardOwned(rewardIndex, cBELibrary::getCareer(iProfileIndex, iCharacterID).bConceptArts);
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID),
+            getDB()->getConceptArt(rewardIndex)->getCost());
     }
-    if (getNumOwnedConceptArts(profile, character) == getTotalNumConceptArts()) {
-        buyCheatChar(profile, character, 22, false);
+    if (getNumOwnedConceptArts(iProfileIndex, iCharacterID) == getTotalNumConceptArts()) {
+        buyCheatChar(iProfileIndex, iCharacterID, 22, false);
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", buyToy__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
-int cBERewardInterface::buyToy(int profile, int character, int toy, bool charge) const
+int cBERewardInterface::buyToy(int iProfileIndex, int iCharacterID, int rewardIndex, bool payForIt) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    markRewardOwned(toy, cBELibrary::getCareer(profile, character).bToys);
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character), getDB()->getToy(toy)->getCost());
+    markRewardOwned(rewardIndex, cBELibrary::getCareer(iProfileIndex, iCharacterID).bToys);
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID), getDB()->getToy(rewardIndex)->getCost());
     }
-    if (getNumOwnedToys(profile, character) == getTotalNumToys()) {
-        buyCheatChar(profile, character, 19, false);
+    if (getNumOwnedToys(iProfileIndex, iCharacterID) == getTotalNumToys()) {
+        buyCheatChar(iProfileIndex, iCharacterID, 19, false);
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
@@ -830,55 +830,55 @@ int cBERewardInterface::buyVideo(int profile, int character, int video, bool cha
 
 INCLUDE_ASM("be/beintreward", buySong__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
-int cBERewardInterface::buySong(int profile, int character, int song, bool charge) const
+int cBERewardInterface::buySong(int iProfileIndex, int iCharacterID, int songIndex, bool payForIt) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    cBELibrary::getCareer(profile, character).iOwnedSongList |= static_cast<unsigned long>(1) << song;
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character), 5000);
+    cBELibrary::getCareer(iProfileIndex, iCharacterID).iOwnedSongList |= static_cast<unsigned long>(1) << songIndex;
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID), 5000);
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", buyCheatChar__C18cBERewardInterfaceiiib);
 #ifdef SKIP_ASM
 // Cheat character IDs start at 10.
-int cBERewardInterface::buyCheatChar(int profile, int character, int cheatChar, bool charge) const
+int cBERewardInterface::buyCheatChar(int iProfileIndex, int iCharacterID, int cheatCharID, bool payForIt) const
 {
-    int index = cheatChar - 10;
+    int index = cheatCharID - 10;
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    markRewardOwned(index, cBELibrary::getCareer(profile, character).bCheatChars);
-    if (charge) {
-        econ->reduceMoney(profile, static_cast<eBECharacters>(character),
+    markRewardOwned(index, cBELibrary::getCareer(iProfileIndex, iCharacterID).bCheatChars);
+    if (payForIt) {
+        econ->reduceMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID),
                           getDB()->getCheatChar(index)->getCost());
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
+    return econ->getMoney(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getRadioMode__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getRadioMode(int profile, int character) const
+int cBERewardInterface::getRadioMode(int iProfileIndex, int iCharacterID) const
 {
-    return cBELibrary::getCareer(profile, character).mRadioMode;
+    return cBELibrary::getCareer(iProfileIndex, iCharacterID).mRadioMode;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getOwnedSongList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-unsigned long cBERewardInterface::getOwnedSongList(int profile, int character) const
+unsigned long cBERewardInterface::getOwnedSongList(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return record.iOwnedSongList;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", getPlayList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-unsigned long cBERewardInterface::getPlayList(int profile, int character) const
+unsigned long cBERewardInterface::getPlayList(int iProfileIndex, int iCharacterID) const
 {
-    cBEProfileLib& record = cBELibrary::getCareer(profile, character);
+    cBEProfileLib& record = cBELibrary::getCareer(iProfileIndex, iCharacterID);
     return *reinterpret_cast<unsigned long*>(record.iPlayList);
 }
 #endif
@@ -893,33 +893,33 @@ int cBERewardInterface::getNumOwnedSongs(int profile, int character) const
 
 INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
+int cBERewardInterface::getNumSongsInPlayList(int iProfileIndex, int iCharacterID) const
 {
-    return countOwnedRewards(64, cBELibrary::profileLib[profile].charProfile[character].iPlayList);
+    return countOwnedRewards(64, cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].iPlayList);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", setRadioMode__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
-void cBERewardInterface::setRadioMode(int profile, int character, int mode) const
+void cBERewardInterface::setRadioMode(int iProfileIndex, int iCharacterID, int radioMode) const
 {
-    cBELibrary::getCareer(profile, character).mRadioMode = mode;
+    cBELibrary::getCareer(iProfileIndex, iCharacterID).mRadioMode = radioMode;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", setOwnedSongList__C18cBERewardInterfaceiiUl);
 #ifdef SKIP_ASM
-void cBERewardInterface::setOwnedSongList(int profile, int character, unsigned long songs) const
+void cBERewardInterface::setOwnedSongList(int iProfileIndex, int iCharacterID, unsigned long iOwnedSongList) const
 {
-    cBELibrary::getCareer(profile, character).iOwnedSongList = songs;
+    cBELibrary::getCareer(iProfileIndex, iCharacterID).iOwnedSongList = iOwnedSongList;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", setPlayList__C18cBERewardInterfaceiiUl);
 #ifdef SKIP_ASM
-void cBERewardInterface::setPlayList(int profile, int character, unsigned long songs) const
+void cBERewardInterface::setPlayList(int iProfileIndex, int iCharacterID, unsigned long iPlayList) const
 {
-    *reinterpret_cast<unsigned long*>(cBELibrary::getCareer(profile, character).iPlayList) = songs;
+    *reinterpret_cast<unsigned long*>(cBELibrary::getCareer(iProfileIndex, iCharacterID).iPlayList) = iPlayList;
 }
 #endif
 
@@ -928,9 +928,9 @@ INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
 extern const int gCollectiblesMedalLevel[][4];
 
-int cBERewardInterface::getCollectibleMedalTarget(int location, eBEMedalID medal)
+int cBERewardInterface::getCollectibleMedalTarget(int peakID, eBEMedalID medal)
 {
-    return gCollectiblesMedalLevel[location][medal];
+    return gCollectiblesMedalLevel[peakID][medal];
 }
 #endif
 
@@ -939,9 +939,9 @@ INCLUDE_ASM("be/beintreward", getChallengesMedalTarget__18cBERewardInterfacei10e
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
 extern const int gBigChallengesMedalLevel[][4];
 
-int cBERewardInterface::getChallengesMedalTarget(int location, eBEMedalID medal)
+int cBERewardInterface::getChallengesMedalTarget(int peakID, eBEMedalID medal)
 {
-    return gBigChallengesMedalLevel[location][medal];
+    return gBigChallengesMedalLevel[peakID][medal];
 }
 #endif
 
@@ -949,9 +949,9 @@ INCLUDE_ASM("be/beintreward", getEarningsTarget__18cBERewardInterfacei);
 #ifdef SKIP_ASM
 extern const int gEarningsMedalLevel[];
 
-int cBERewardInterface::getEarningsTarget(int level)
+int cBERewardInterface::getEarningsTarget(int peakID)
 {
-    return gEarningsMedalLevel[level];
+    return gEarningsMedalLevel[peakID];
 }
 #endif
 
@@ -970,12 +970,12 @@ int cBERewardInterface::calculateCollectibleMedal(int peak, int count) const
 
 INCLUDE_ASM("be/beintreward", getTrackMedal__C18cBERewardInterfaceiiii);
 #ifdef SKIP_ASM
-int cBERewardInterface::getTrackMedal(int rider, int character, int gameEvent, int location) const
+int cBERewardInterface::getTrackMedal(int iProfileIndex, int iCharacterID, int eventID, int location) const
 {
     // The career record starts with the PSP's cBECharProfileDB part, which holds the score tables.
-    cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(rider, character));
+    cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(&cBELibrary::getCareer(iProfileIndex, iCharacterID));
     tBETrackScore* score =
-        profile->getScoreStats(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(gameEvent));
+        profile->getScoreStats(static_cast<eBELocationID>(location), static_cast<eBEGameEvent>(eventID));
 
     if (!score) {
         return -1;
@@ -1004,13 +1004,13 @@ INCLUDE_ASM("be/beintreward", getCollectiblesMedal__C18cBERewardInterfaceiii);
 // Collectible medal targets, one row per peak, one column per eBEMedalID (see docs/unnamed_symbols.md).
 
 // The best medal whose target the character's collectible count on the peak reaches; -1 when none.
-int cBERewardInterface::getCollectiblesMedal(int profile, int character, int peak) const
+int cBERewardInterface::getCollectiblesMedal(int iProfileIndex, int iCharacterID, int peakID) const
 {
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    int count = mission->getCurrentCollectForPeakByChar(profile, static_cast<eBECharacters>(character),
-                                                        static_cast<eBEPeakID>(peak));
+    int count = mission->getCurrentCollectForPeakByChar(iProfileIndex, static_cast<eBECharacters>(iCharacterID),
+                                                        static_cast<eBEPeakID>(peakID));
     for (int medal = 0; medal < 4; medal++) {
-        if (count >= gCollectiblesMedalLevel[peak][medal]) {
+        if (count >= gCollectiblesMedalLevel[peakID][medal]) {
             return medal;
         }
     }
@@ -1021,13 +1021,13 @@ int cBERewardInterface::getCollectiblesMedal(int profile, int character, int pea
 INCLUDE_ASM("be/beintreward", getBigChallengesMedal__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // The best medal whose target the number of completed missions reaches, or -1.
-int cBERewardInterface::getBigChallengesMedal(int profile, int character, int peak) const
+int cBERewardInterface::getBigChallengesMedal(int iProfileIndex, int iCharacterID, int peakID) const
 {
     cBEMissionInterface* missions = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    int completed = missions->getNumberCompletedMissionsOnPeakByChar(profile, static_cast<eBECharacters>(character),
-                                                                    static_cast<eBEPeakID>(peak));
+    int completed = missions->getNumberCompletedMissionsOnPeakByChar(iProfileIndex, static_cast<eBECharacters>(iCharacterID),
+                                                                    static_cast<eBEPeakID>(peakID));
     for (int medal = 0; medal < 4; medal++) {
-        if (completed >= gBigChallengesMedalLevel[peak][medal]) {
+        if (completed >= gBigChallengesMedalLevel[peakID][medal]) {
             return medal;
         }
     }
@@ -1038,11 +1038,11 @@ int cBERewardInterface::getBigChallengesMedal(int profile, int character, int pe
 INCLUDE_ASM("be/beintreward", getEarningsMedal__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // 1 once the character has earned the peak's target, otherwise -1.
-int cBERewardInterface::getEarningsMedal(int profile, int character, int peak) const
+int cBERewardInterface::getEarningsMedal(int iProfileIndex, int iCharacterID, int peakID) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    unsigned int earned = econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character));
-    return earned < gEarningsMedalLevel[peak] ? -1 : 1;
+    unsigned int earned = econ->getTotalMoneyEarned(iProfileIndex, static_cast<eBECharacters>(iCharacterID));
+    return earned < gEarningsMedalLevel[peakID] ? -1 : 1;
 }
 #endif
 
@@ -1069,10 +1069,10 @@ int cBERewardInterface::calculateEarningMedal(int peak, unsigned int earned) con
 
 INCLUDE_ASM("be/beintreward", calculateNextEarningsLevel__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-int cBERewardInterface::calculateNextEarningsLevel(int profile, int character) const
+int cBERewardInterface::calculateNextEarningsLevel(int iProfileIndex, int iCharacterID) const
 {
     for (int level = 0; level < 3; level++) {
-        eBEMedalID medal = static_cast<eBEMedalID>(getEarningsMedal(profile, character, level));
+        eBEMedalID medal = static_cast<eBEMedalID>(getEarningsMedal(iProfileIndex, iCharacterID, level));
         if (!isBetterMedal(kMEDAL_NONE, medal)) {
             return gEarningsMedalLevel[level];
         }
@@ -1086,14 +1086,14 @@ int cBERewardInterface::calculateNextEarningsLevel(int profile, int character) c
 INCLUDE_ASM("be/beintreward", calculateNextCollectiblesLevel__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // The smallest target among the medals better than the one already won, or 0.
-int cBERewardInterface::calculateNextCollectiblesLevel(int profile, int character, int peak) const
+int cBERewardInterface::calculateNextCollectiblesLevel(int iProfileIndex, int iCharacterID, int peakID) const
 {
-    eBEMedalID medal = static_cast<eBEMedalID>(getCollectiblesMedal(profile, character, peak));
+    eBEMedalID medal = static_cast<eBEMedalID>(getCollectiblesMedal(iProfileIndex, iCharacterID, peakID));
     int target = 0;
     for (int level = 0; level < 4; level++) {
         if (isBetterMedal(medal, static_cast<eBEMedalID>(level))) {
-            if (target == 0 || gCollectiblesMedalLevel[peak][level] < target) {
-                target = gCollectiblesMedalLevel[peak][level];
+            if (target == 0 || gCollectiblesMedalLevel[peakID][level] < target) {
+                target = gCollectiblesMedalLevel[peakID][level];
             }
         }
     }
@@ -1104,14 +1104,14 @@ int cBERewardInterface::calculateNextCollectiblesLevel(int profile, int characte
 INCLUDE_ASM("be/beintreward", calculateNextBigChallengesLevel__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 // The lowest count needed for any medal better than the one already won; 0 when there is none.
-int cBERewardInterface::calculateNextBigChallengesLevel(int profile, int character, int peak) const
+int cBERewardInterface::calculateNextBigChallengesLevel(int iProfileIndex, int iCharacterID, int peakID) const
 {
-    int medal = getBigChallengesMedal(profile, character, peak);
+    int medal = getBigChallengesMedal(iProfileIndex, iCharacterID, peakID);
     int level = 0;
     for (int i = 0; i < 4; i++) {
         if (isBetterMedal(static_cast<eBEMedalID>(medal), static_cast<eBEMedalID>(i))) {
-            if (level == 0 || gBigChallengesMedalLevel[peak][i] < level) {
-                level = gBigChallengesMedalLevel[peak][i];
+            if (level == 0 || gBigChallengesMedalLevel[peakID][i] < level) {
+                level = gBigChallengesMedalLevel[peakID][i];
             }
         }
     }
@@ -1168,25 +1168,25 @@ unsigned int cBERewardInterface::getAwardedCash() const
 
 INCLUDE_ASM("be/beintreward", awardUserPeakPass__C18cBERewardInterfaceiii9eBEPeakID);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserPeakPass(int profile, int character, int award, eBEPeakID peak) const
+void cBERewardInterface::awardUserPeakPass(int iProfileIndex, int iCharacterID, int awardCategory, eBEPeakID peakID) const
 {
-    cBEUserAwards& awards = cBELibrary::userAwards;
-    switch (peak) {
+    cBEUserAwards& pAwards = cBELibrary::userAwards;
+    switch (peakID) {
     case kPEAK_1:
         break;
     case kPEAK_3: {
-        bool locked3 = cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked;
+        bool locked3 = cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak3Locked;
         if (locked3) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked = 0;
-            awards.setAward(award, 2, character * 3 + 2);
+            cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak3Locked = 0;
+            pAwards.setAward(awardCategory, 2, iCharacterID * 3 + 2);
         }
         }
         // fall through
     case kPEAK_2: {
-        bool locked2 = cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked;
+        bool locked2 = cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak2Locked;
         if (locked2) {
-            cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked = 0;
-            awards.setAward(award, 2, character * 3 + 1);
+            cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID].bPeak2Locked = 0;
+            pAwards.setAward(awardCategory, 2, iCharacterID * 3 + 1);
         }
         break;
     }
@@ -1196,58 +1196,58 @@ void cBERewardInterface::awardUserPeakPass(int profile, int character, int award
 
 INCLUDE_ASM("be/beintreward", getAwardTrophyCategory__C18cBERewardInterfaceii9eBEPeakID11eBETrophyID);
 #ifdef SKIP_ASM
-int cBERewardInterface::getAwardTrophyCategory(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const
+int cBERewardInterface::getAwardTrophyCategory(int iProfileIndex, int iCharacterID, eBEPeakID peakID, eBETrophyID trophyID) const
 {
-    int category = -1;
-    switch (trophy) {
+    int awardCategory = -1;
+    switch (trophyID) {
     case 0:
-        if (peak == kPEAK_1) {
-            category = 5;
-        } else if (peak == kPEAK_2) {
-            category = 6;
-        } else if (peak == kPEAK_3) {
-            category = 7;
+        if (peakID == kPEAK_1) {
+            awardCategory = 5;
+        } else if (peakID == kPEAK_2) {
+            awardCategory = 6;
+        } else if (peakID == kPEAK_3) {
+            awardCategory = 7;
         }
         break;
     case 1:
-        if (peak == kPEAK_1) {
-            category = 8;
-        } else if (peak == kPEAK_2) {
-            category = 9;
-        } else if (peak == kPEAK_3) {
-            category = 10;
+        if (peakID == kPEAK_1) {
+            awardCategory = 8;
+        } else if (peakID == kPEAK_2) {
+            awardCategory = 9;
+        } else if (peakID == kPEAK_3) {
+            awardCategory = 10;
         }
         break;
     case 2:
-        if (peak == kPEAK_1) {
-            category = 11;
-        } else if (peak == kPEAK_2) {
-            category = 12;
-        } else if (peak == kPEAK_3) {
-            category = 13;
+        if (peakID == kPEAK_1) {
+            awardCategory = 11;
+        } else if (peakID == kPEAK_2) {
+            awardCategory = 12;
+        } else if (peakID == kPEAK_3) {
+            awardCategory = 13;
         }
         break;
     case 3:
-        if (peak == kPEAK_1) {
-            category = 14;
-        } else if (peak == kPEAK_2) {
-            category = 15;
-        } else if (peak == kPEAK_3) {
-            category = 16;
+        if (peakID == kPEAK_1) {
+            awardCategory = 14;
+        } else if (peakID == kPEAK_2) {
+            awardCategory = 15;
+        } else if (peakID == kPEAK_3) {
+            awardCategory = 16;
         }
         break;
     }
-    return category;
+    return awardCategory;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", awardUserTrophy__C18cBERewardInterfaceii9eBEPeakID11eBETrophyID);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserTrophy(int profile, int character, eBEPeakID peak, eBETrophyID trophy) const
+void cBERewardInterface::awardUserTrophy(int iProfileIndex, int iCharacterID, eBEPeakID peakID, eBETrophyID trophyID) const
 {
-    int award = getAwardTrophyCategory(profile, character, peak, trophy);
-    if (!isAwardReceived(profile, character, award)) {
-        awardUser(profile, character, award);
+    int awardCategory = getAwardTrophyCategory(iProfileIndex, iCharacterID, peakID, trophyID);
+    if (!isAwardReceived(iProfileIndex, iCharacterID, awardCategory)) {
+        awardUser(iProfileIndex, iCharacterID, awardCategory);
     }
 }
 #endif
@@ -1419,52 +1419,52 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
 
 INCLUDE_ASM("be/beintreward", awardUserCash__C18cBERewardInterfaceiUi);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserCash(int aiIndex, unsigned int cash) const
+void cBERewardInterface::awardUserCash(int iRider, unsigned int cash) const
 {
-    int profile = cBELibrary::getProfileIndex(aiIndex);
-    int character = cBELibrary::getCharacterID(aiIndex);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     awardUserCash(profile, character, cash);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", awardUserCash__C18cBERewardInterfaceiiUi);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserCash(int profile, int character, unsigned int cash) const
+void cBERewardInterface::awardUserCash(int iProfileIndex, int iCharacterID, unsigned int cash) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBELibrary::userAwards.mCash += cash;
     if (gNextEarningsLimit != 0
-        && econ->getTotalMoneyEarned(profile, static_cast<eBECharacters>(character)) + cash >= gNextEarningsLimit) {
+        && econ->getTotalMoneyEarned(iProfileIndex, static_cast<eBECharacters>(iCharacterID)) + cash >= gNextEarningsLimit) {
         bool owned[3];
         for (int i = 0; i < 3; i++) {
-            owned[i] = isTrophyOwned(profile, character, i, kTROPHY_EARNINGS);
+            owned[i] = isTrophyOwned(iProfileIndex, iCharacterID, i, kTROPHY_EARNINGS);
         }
-        econ->addMoney(profile, character, cash);
-        gNextEarningsLimit = calculateNextEarningsLevel(profile, character);
+        econ->addMoney(iProfileIndex, iCharacterID, cash);
+        gNextEarningsLimit = calculateNextEarningsLevel(iProfileIndex, iCharacterID);
         for (int peak = 0; peak < 3; peak++) {
-            if (!owned[peak] && isTrophyOwned(profile, character, peak, kTROPHY_EARNINGS)) {
-                awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EARNINGS);
+            if (!owned[peak] && isTrophyOwned(iProfileIndex, iCharacterID, peak, kTROPHY_EARNINGS)) {
+                awardUserTrophy(iProfileIndex, iCharacterID, static_cast<eBEPeakID>(peak), kTROPHY_EARNINGS);
             }
         }
     } else {
-        econ->addMoney(profile, character, cash);
+        econ->addMoney(iProfileIndex, iCharacterID, cash);
     }
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", awardUserCollectible__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserCollectible(int aiIndex, int peak) const
+void cBERewardInterface::awardUserCollectible(int iRider, int peakID) const
 {
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    int count = mission->getCurrentCollectForPeak(aiIndex, static_cast<eBEPeakID>(peak));
-    if (gNextCollectiblesLimit[peak] > 0 && count >= gNextCollectiblesLimit[peak]) {
-        int profile = cBELibrary::getProfileIndex(aiIndex);
-        int character = cBELibrary::getCharacterID(aiIndex);
-        bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
-        gNextCollectiblesLimit[peak] = calculateNextCollectiblesLevel(profile, character, peak);
-        if (owned && count == gCollectiblesMedalLevel[peak][3]) {
-            awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
+    int count = mission->getCurrentCollectForPeak(iRider, static_cast<eBEPeakID>(peakID));
+    if (gNextCollectiblesLimit[peakID] > 0 && count >= gNextCollectiblesLimit[peakID]) {
+        int profile = cBELibrary::getProfileIndex(iRider);
+        int character = cBELibrary::getCharacterID(iRider);
+        bool owned = isTrophyOwned(profile, character, peakID, kTROPHY_EXPLORE);
+        gNextCollectiblesLimit[peakID] = calculateNextCollectiblesLevel(profile, character, peakID);
+        if (owned && count == gCollectiblesMedalLevel[peakID][3]) {
+            awardUserTrophy(profile, character, static_cast<eBEPeakID>(peakID), kTROPHY_EXPLORE);
         }
         if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
             awardUser(profile, character, 0);
@@ -1475,17 +1475,17 @@ void cBERewardInterface::awardUserCollectible(int aiIndex, int peak) const
 
 INCLUDE_ASM("be/beintreward", awardUserBigChallenge__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUserBigChallenge(int aiIndex, int peak) const
+void cBERewardInterface::awardUserBigChallenge(int iRider, int peakID) const
 {
-    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    int count = mission->getNumberCompletedMissionsOnPeak(static_cast<eBEPeakID>(peak));
-    if (gNextBigChallengesLimit[peak] > 0 && count >= gNextBigChallengesLimit[peak]) {
-        int profile = cBELibrary::getProfileIndex(aiIndex);
-        int character = cBELibrary::getCharacterID(aiIndex);
-        bool owned = isTrophyOwned(profile, character, peak, kTROPHY_EXPLORE);
-        gNextBigChallengesLimit[peak] = calculateNextBigChallengesLevel(profile, character, peak);
-        if (owned && count == gBigChallengesMedalLevel[peak][3]) {
-            awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), kTROPHY_EXPLORE);
+    cBEMissionInterface* pMissionInt = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    int numMissions = pMissionInt->getNumberCompletedMissionsOnPeak(static_cast<eBEPeakID>(peakID));
+    if (gNextBigChallengesLimit[peakID] > 0 && numMissions >= gNextBigChallengesLimit[peakID]) {
+        int profile = cBELibrary::getProfileIndex(iRider);
+        int character = cBELibrary::getCharacterID(iRider);
+        bool owned = isTrophyOwned(profile, character, peakID, kTROPHY_EXPLORE);
+        gNextBigChallengesLimit[peakID] = calculateNextBigChallengesLevel(profile, character, peakID);
+        if (owned && numMissions == gBigChallengesMedalLevel[peakID][3]) {
+            awardUserTrophy(profile, character, static_cast<eBEPeakID>(peakID), kTROPHY_EXPLORE);
         }
         if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
             awardUser(profile, character, 0);
@@ -1508,9 +1508,9 @@ INCLUDE_RODATA("be/beintreward", D_0045AA28);
 
 INCLUDE_ASM("be/beintreward", awardUser__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
-void cBERewardInterface::awardUser(int profile, int character, int award) const
+void cBERewardInterface::awardUser(int iProfileIndex, int iCharacterID, int awardCategory) const
 {
-    cBEProfileLib& career = cBELibrary::profileLib[profile].charProfile[character];
+    cBEProfileLib& career = cBELibrary::profileLib[iProfileIndex].charProfile[iCharacterID];
     cBEUserAwards& awards = cBELibrary::userAwards;
     int cards[4] = { -1, -1, -1, -1 };
     int arts[2] = { -1, -1 };
@@ -1518,11 +1518,11 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     int cheatChar = 0;
 
     // Awards 17 to 19 can be won again.
-    if ((award < 17 || award > 19) && isAwardReceived(profile, character, award)) {
+    if ((awardCategory < 17 || awardCategory > 19) && isAwardReceived(iProfileIndex, iCharacterID, awardCategory)) {
         return;
     }
 
-    switch (award) {
+    switch (awardCategory) {
     case 0:
         postAwardMessage38();
         cheatChar = 29;
@@ -1547,38 +1547,38 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     case 8:
     case 11:
     case 14: {
-        for (int i = 0; i < 4 && (cards[i] = getRandomLockedRewardIndex(profile, character, 4)) >= 0; i++) {
-            buyTradingCard(profile, character, cards[i], false);
-            awards.setAward(award, 4, cards[i]);
+        for (int i = 0; i < 4 && (cards[i] = getRandomLockedRewardIndex(iProfileIndex, iCharacterID, 4)) >= 0; i++) {
+            buyTradingCard(iProfileIndex, iCharacterID, cards[i], false);
+            awards.setAward(awardCategory, 4, cards[i]);
         }
-        int poster = getRandomLockedRewardIndex(profile, character, 3);
+        int poster = getRandomLockedRewardIndex(iProfileIndex, iCharacterID, 3);
         if (poster >= 0) {
-            buyPoster(profile, character, poster, false);
-            awards.setAward(award, 3, poster);
+            buyPoster(iProfileIndex, iCharacterID, poster, false);
+            awards.setAward(awardCategory, 3, poster);
         }
-        if (award == 11) {
-            postPeakTrophyMessages(profile);
+        if (awardCategory == 11) {
+            postPeakTrophyMessages(iProfileIndex);
         }
-        awardUserPeakPass(profile, character, award, kPEAK_2);
+        awardUserPeakPass(iProfileIndex, iCharacterID, awardCategory, kPEAK_2);
         break;
     }
     case 6:
     case 9:
     case 12:
     case 15: {
-        int toy = getRandomLockedRewardIndex(profile, character, 7);
+        int toy = getRandomLockedRewardIndex(iProfileIndex, iCharacterID, 7);
         if (toy >= 0) {
-            buyToy(profile, character, toy, false);
-            awards.setAward(award, 7, toy);
+            buyToy(iProfileIndex, iCharacterID, toy, false);
+            awards.setAward(awardCategory, 7, toy);
         }
-        for (int i = 0; i < 2 && (arts[i] = getRandomLockedRewardIndex(profile, character, 5)) >= 0; i++) {
-            buyConceptArt(profile, character, arts[i], false);
-            awards.setAward(award, 5, arts[i]);
+        for (int i = 0; i < 2 && (arts[i] = getRandomLockedRewardIndex(iProfileIndex, iCharacterID, 5)) >= 0; i++) {
+            buyConceptArt(iProfileIndex, iCharacterID, arts[i], false);
+            awards.setAward(awardCategory, 5, arts[i]);
         }
-        if (award == 12) {
-            postPeakTrophyMessages(profile);
+        if (awardCategory == 12) {
+            postPeakTrophyMessages(iProfileIndex);
         }
-        awardUserPeakPass(profile, character, award, kPEAK_3);
+        awardUserPeakPass(iProfileIndex, iCharacterID, awardCategory, kPEAK_3);
         break;
     }
     case 7:
@@ -1594,13 +1594,13 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         cheatChar = 21;
         break;
     case 17:
-        bolt[0] = pickUnownedBolt(profile, character, 0);
+        bolt[0] = pickUnownedBolt(iProfileIndex, iCharacterID, 0);
         break;
     case 18:
-        bolt[0] = pickUnownedBolt(profile, character, 1);
+        bolt[0] = pickUnownedBolt(iProfileIndex, iCharacterID, 1);
         break;
     case 19:
-        bolt[0] = pickUnownedBolt(profile, character, 2);
+        bolt[0] = pickUnownedBolt(iProfileIndex, iCharacterID, 2);
         break;
     case 20:
     case 21:
@@ -1614,38 +1614,38 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     case 29:
     case 30:
     case 31:
-        bolt[0] = getNumUnownedBolts(profile, character);
+        bolt[0] = getNumUnownedBolts(iProfileIndex, iCharacterID);
         break;
     }
-    setBit(award, career.mAwardsReceived);
+    setBit(awardCategory, career.mAwardsReceived);
     if (cheatChar != 0) {
-        awards.setAward(award, 8, cheatChar);
-        buyCheatChar(profile, character, cheatChar, false);
+        awards.setAward(awardCategory, 8, cheatChar);
+        buyCheatChar(iProfileIndex, iCharacterID, cheatChar, false);
     }
     if (bolt[0] != -1) {
         cBEBoltInterface* items = static_cast<cBEBoltInterface*>(
             cBE::getBE()->getInterface(kInt_Unknown9));
-        awards.setAward(award, 9, bolt[0]);
-        items->buyBolt(profile, character, bolt[0], 0);
+        awards.setAward(awardCategory, 9, bolt[0]);
+        items->buyBolt(iProfileIndex, iCharacterID, bolt[0], 0);
     }
-    if (isMountainConquered(profile, character) && !isAwardReceived(profile, character, 0)) {
-        awardUser(profile, character, 0);
+    if (isMountainConquered(iProfileIndex, iCharacterID) && !isAwardReceived(iProfileIndex, iCharacterID, 0)) {
+        awardUser(iProfileIndex, iCharacterID, 0);
     }
-    if (isMountainCompleted(profile, character) && !isAwardReceived(profile, character, 1)) {
-        awardUser(profile, character, 1);
+    if (isMountainCompleted(iProfileIndex, iCharacterID) && !isAwardReceived(iProfileIndex, iCharacterID, 1)) {
+        awardUser(iProfileIndex, iCharacterID, 1);
     }
     for (int i = 0; i < 3; i++) {
-        if (isPeakCompleted(profile, character, i) && !isAwardReceived(profile, character, i + 2)) {
-            awardUser(profile, character, i + 2);
+        if (isPeakCompleted(iProfileIndex, iCharacterID, i) && !isAwardReceived(iProfileIndex, iCharacterID, i + 2)) {
+            awardUser(iProfileIndex, iCharacterID, i + 2);
         }
     }
     for (int peak = 0; peak < 3; peak++) {
         for (int trophy = 0; trophy < 4; trophy++) {
-            int category = getAwardTrophyCategory(profile, character, static_cast<eBEPeakID>(peak),
+            int category = getAwardTrophyCategory(iProfileIndex, iCharacterID, static_cast<eBEPeakID>(peak),
                                                   static_cast<eBETrophyID>(trophy));
-            if (isTrophyOwned(profile, character, peak, trophy)
-                && !isAwardReceived(profile, character, category)) {
-                awardUserTrophy(profile, character, static_cast<eBEPeakID>(peak), static_cast<eBETrophyID>(trophy));
+            if (isTrophyOwned(iProfileIndex, iCharacterID, peak, trophy)
+                && !isAwardReceived(iProfileIndex, iCharacterID, category)) {
+                awardUserTrophy(iProfileIndex, iCharacterID, static_cast<eBEPeakID>(peak), static_cast<eBETrophyID>(trophy));
             }
         }
     }
@@ -1654,29 +1654,29 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
 
 INCLUDE_ASM("be/beintreward", isAwardReceived__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
-bool cBERewardInterface::isAwardReceived(int profile, int character, int award) const
+bool cBERewardInterface::isAwardReceived(int iProfileIndex, int iCharacterID, int awardCategory) const
 {
-    return isBitSet(award, cBELibrary::getCareer(profile, character).mAwardsReceived);
+    return isBitSet(awardCategory, cBELibrary::getCareer(iProfileIndex, iCharacterID).mAwardsReceived);
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", isBitSet__C18cBERewardInterfaceiPCUc);
 #ifdef SKIP_ASM
-bool cBERewardInterface::isBitSet(int bit, const unsigned char* bits) const
+bool cBERewardInterface::isBitSet(int bitIndex, const unsigned char* pBitsArray) const
 {
-    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
-    int shift = bit % 8;
-    return (bits[byteIndex] >> shift) & 1;
+    unsigned int byteIndex = static_cast<unsigned int>(bitIndex) >> 3;
+    int shift = bitIndex % 8;
+    return (pBitsArray[byteIndex] >> shift) & 1;
 }
 #endif
 
 INCLUDE_ASM("be/beintreward", setBit__C18cBERewardInterfaceiPUc);
 #ifdef SKIP_ASM
-void cBERewardInterface::setBit(int bit, unsigned char* bits) const
+void cBERewardInterface::setBit(int bitIndex, unsigned char* pBitsArray) const
 {
-    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
-    int shift = bit % 8;
-    bits[byteIndex] |= 1 << shift;
+    unsigned int byteIndex = static_cast<unsigned int>(bitIndex) >> 3;
+    int shift = bitIndex % 8;
+    pBitsArray[byteIndex] |= 1 << shift;
 }
 #endif
 

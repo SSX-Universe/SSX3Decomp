@@ -43,31 +43,31 @@ int PRINTinitialized = 0; // nonzero once PRINT_init has run
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 #ifdef SKIP_ASM
-void PRINT_movedevice(PRINTDEVICE device, int state)
+void PRINT_movedevice(PRINTDEVICE device, int enable)
 {
-    PRINTdevicelist[device].enabled = state;
+    PRINTdevicelist[device].enabled = enable;
 }
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movechannel__F12PRINTCHANNELi);
 #ifdef SKIP_ASM
 // Switches a channel on or off. Channel 0 means every channel; channel 1 means every channel with real set.
-void PRINT_movechannel(PRINTCHANNEL channel, int state)
+void PRINT_movechannel(PRINTCHANNEL channel, int enable)
 {
     int i;
 
     if (channel == 0) {
         for (i = 0; i < 64; i++) {
-            PRINTchannellist[i].enabled = state != 0;
+            PRINTchannellist[i].enabled = enable != 0;
         }
     } else if (channel == 1) {
         for (i = 0; i < 64; i++) {
             if (PRINTchannellist[i].real) {
-                PRINTchannellist[i].enabled = state != 0;
+                PRINTchannellist[i].enabled = enable != 0;
             }
         }
     } else {
-        PRINTchannellist[channel].enabled = state != 0;
+        PRINTchannellist[channel].enabled = enable != 0;
     }
 }
 #endif

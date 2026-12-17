@@ -64,9 +64,9 @@ cTriggerAlgorithm::~cTriggerAlgorithm()
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cTriggerAlgorithmi);
 #ifdef SKIP_ASM
 // 99.07%: one float load is scheduled earlier (see docs/problematic_functions.md).
-void cTriggerAlgorithm::snap(int viewIndex)
+void cTriggerAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
+    if (subjectID == Target->getRider()->getAIIndex()) {
         t4Vector pos;
         t4Vector dir;
         t4Vector look;
@@ -153,11 +153,11 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", getPose__17cTriggerAlgorithm);
 #ifdef SKIP_ASM
 tPose cTriggerAlgorithm::getPose()
 {
-    t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position);
-    matrix.rotate(t4Vector::YAxis, -Pitch);
-    matrix.rotate(t4Vector::ZAxis, Heading);
-    return tPose(matrix);
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(Position);
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 
@@ -200,9 +200,9 @@ void cBoundedAlgorithm::update()
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cBoundedAlgorithmi);
 #ifdef SKIP_ASM
-void cBoundedAlgorithm::snap(int viewIndex)
+void cBoundedAlgorithm::snap(int subjectID)
 {
-    if (Target->getRider()->getAIIndex() == viewIndex) {
+    if (Target->getRider()->getAIIndex() == subjectID) {
         t4Vector target = BoundAction->TargetType == eCTTargetPoint
                               ? t4Vector(BoundAction->TargetPoint, 1.0f)
                               : Target->getPosition() + LeadDistance * Target->getFront() +
@@ -212,7 +212,7 @@ void cBoundedAlgorithm::snap(int viewIndex)
         PitchOffset = BoundAction->PitchOffset;
         View = BoundAction->FieldOfView;
         LeadDistance = BoundAction->LeadDistance;
-        cTriggerAlgorithm::snap(viewIndex);
+        cTriggerAlgorithm::snap(subjectID);
         BoundAction->BoundObj->limitPoint(Position);
         t4Vector dir = target - Position;
         Heading = EA::Math::fATan2(dir.y, dir.x);
@@ -459,9 +459,9 @@ t3Vector& cCTBoundObjLine::point2()
 
 INCLUDE_ASM("camera/trigger/triggeralgorithms", limitPoint__16cCTBoundObjPointR8t4Vector);
 #ifdef SKIP_ASM
-void cCTBoundObjPoint::limitPoint(t4Vector& point)
+void cCTBoundObjPoint::limitPoint(t4Vector& worldP)
 {
-    point = t4Vector(Pos.x, Pos.y, Pos.z, 1.0f);
+    worldP = t4Vector(Pos.x, Pos.y, Pos.z, 1.0f);
 }
 #endif
 

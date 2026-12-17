@@ -532,10 +532,10 @@ INCLUDE_RODATA("animation/gameanimmap", D_0048CFB0);
 
 INCLUDE_ASM("animation/gameanimmap", gameanimcmp__FPCvT0);
 #ifdef SKIP_ASM
-int gameanimcmp(const void* a, const void* b)
+int gameanimcmp(const void* p0, const void* p1)
 {
-    int slotA = *static_cast<const int*>(a);
-    int slotB = *static_cast<const int*>(b);
+    int slotA = *static_cast<const int*>(p0);
+    int slotB = *static_cast<const int*>(p1);
     return gameanimcmphack[slotA] < gameanimcmphack[slotB] ? -1 : 1;
 }
 #endif
@@ -596,11 +596,11 @@ int cGameAnimMap::lookupGAD(unsigned int hash)
 
 INCLUDE_ASM("animation/gameanimmap", setMap__12cGameAnimMapUiG7tAnimID);
 #ifdef SKIP_ASM
-void cGameAnimMap::setMap(unsigned int hash, tAnimID anim)
+void cGameAnimMap::setMap(unsigned int hash, tAnimID animID)
 {
-    int slot = lookupGAD(hash);
-    if (slot >= 0) {
-        GameAnimMap[slot] = anim;
+    int gad = lookupGAD(hash);
+    if (gad >= 0) {
+        GameAnimMap[gad] = animID;
     }
 }
 #endif
@@ -614,22 +614,22 @@ static inline void setAnimID(tAnimID& id, int sourceID, int animID)
     id.AnimID = animID;
 }
 
-void cGameAnimMap::addSource(int sourceID, cAdfDataSource* source)
+void cGameAnimMap::addSource(int bankID, cAdfDataSource* bank)
 {
-    for (int i = 0; i < source->getNumAnims(); i++) {
+    for (int i = 0; i < bank->getNumAnims(); i++) {
         tAnimID anim;
-        setAnimID(anim, sourceID, i);
-        setMap(source->getHashName(i), anim);
+        setAnimID(anim, bankID, i);
+        setMap(bank->getHashName(i), anim);
     }
 }
 #endif
 
 INCLUDE_ASM("animation/gameanimmap", remSource__12cGameAnimMapP14cAdfDataSource);
 #ifdef SKIP_ASM
-void cGameAnimMap::remSource(cAdfDataSource* source)
+void cGameAnimMap::remSource(cAdfDataSource* bank)
 {
-    for (int i = 0; i < source->getNumAnims(); i++) {
-        setMap(source->getHashName(i), kAnimIDInvalid);
+    for (int i = 0; i < bank->getNumAnims(); i++) {
+        setMap(bank->getHashName(i), kAnimIDInvalid);
     }
 }
 #endif
@@ -724,9 +724,9 @@ void cRiderAnimBase::setOrientationOffset(const tPose& offset)
 
 INCLUDE_ASM("animation/gameanimmap", setGraftingMask__14cRiderAnimBaseUl);
 #ifdef SKIP_ASM
-void cRiderAnimBase::setGraftingMask(unsigned long mask)
+void cRiderAnimBase::setGraftingMask(unsigned long gm)
 {
-    GraftingMask = mask;
+    GraftingMask = gm;
 }
 #endif
 

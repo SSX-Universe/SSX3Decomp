@@ -30,15 +30,15 @@ class cSSXApp : public cAppMan {
 public:
     cSSXApp();
     virtual void loadexecpurge();
-    virtual void init(int argc, char** argv);
+    virtual void init(int ac, char** av);
     virtual void purge();
     virtual int flush() const;
     virtual bool preUpdate();
     virtual void timerCallback();
-    void parseCommandLine(int argc, char** argv);
+    void parseCommandLine(int ac, char** av);
     void startGameLoad();
     void initload();
-    cInputMap* loadInputMap(const char* name);
+    cInputMap* loadInputMap(const char* fn);
     void initLocale();
     void activateBEOptions();
     void startFELoad();
@@ -63,7 +63,7 @@ public:
     cRealFE* getAptFE() { return m_pAptFE; }        // PSP name
     cDebugFE* getDebugFE() { return DebugFE; }      // PSP name
     cUIFontInterface* getFonts() { return FontInterface; } // PSP name
-    cInputMap* getInputMap(int index) { return static_cast<cInputMap*>(InputMaps[index]); } // PSP name
+    cInputMap* getInputMap(int idx) { return static_cast<cInputMap*>(InputMaps[idx]); } // PSP name
     cBXString& getUserName() { return UserName; }  
     cBXString& getPassword() { return Password; }  
     void* getNetMan() { return NetMan; }            // July 17 name

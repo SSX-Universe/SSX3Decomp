@@ -86,13 +86,13 @@ void SNDI_precalcaztospkrvol()
 
 INCLUDE_ASM("snd/cmn/satospkr", SNDI_aztospkrvol__FiPf);
 #ifdef SKIP_ASM
-void SNDI_aztospkrvol(int az, float* vol)
+void SNDI_aztospkrvol(int azimuth, float* balance)
 {
-    int step = (az & 0xFFFF) >> 8;
+    int step = (azimuth & 0xFFFF) >> 8;
     int i;
 
     for (i = 0; i < sndgs.sso.set.outputchannels; i++) {
-        vol[i] = sndaztospkr[i][step] / 255.0f;
+        balance[i] = sndaztospkr[i][step] / 255.0f;
     }
 }
 #endif

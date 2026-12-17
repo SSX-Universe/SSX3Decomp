@@ -126,12 +126,12 @@ public:
     tWPInGameData_MusicTrigger();
     virtual const int& Type();
     virtual const int& Value();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ int m_Type;
     /* 0x0C */ int m_lastType;
@@ -143,12 +143,12 @@ class tWPInGameData_Mix : public tWPInGameData {
 public:
     tWPInGameData_Mix();
     virtual const int& MixPreset();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ int m_MixPreset;
     /* 0x0C */ int m_lastMixPreset;
@@ -158,12 +158,12 @@ class tWPInGameData_Ambience : public tWPInGameData {
 public:
     tWPInGameData_Ambience();
     virtual const int& BankID();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ int m_BankID;
     /* 0x0C */ int m_lastBankID;
@@ -173,12 +173,12 @@ class tWPInGameData_Speech : public tWPInGameData {
 public:
     tWPInGameData_Speech();
     virtual const int& SpeechID();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ int m_SpeechID;
     /* 0x0C */ int m_lastSpeechID;
@@ -188,12 +188,12 @@ class tWPInGameData_Camera : public tWPInGameData {
 public:
     tWPInGameData_Camera();
     virtual const float& DrawDistance();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_DrawDistance;
     /* 0x0C */ float m_lastDrawDistance;
@@ -208,12 +208,12 @@ public:
     virtual const float& FogColourR();
     virtual const float& FogColourG();
     virtual const float& FogColourB();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_FogDensity;
     /* 0x0C */ float m_lastFogDensity;
@@ -239,12 +239,12 @@ public:
     virtual const float& LightGlowFrameIntensity();
     virtual const float& LightGlowBlend2();
     virtual const float& LightGlowBlend3();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_LightGlowCutoff;
     /* 0x0C */ float m_lastLightGlowCutoff;
@@ -271,12 +271,12 @@ public:
     virtual const float& ScreenTintOffsetR();
     virtual const float& ScreenTintOffsetG();
     virtual const float& ScreenTintOffsetB();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_ScreenTintScaleR;
     /* 0x0C */ float m_lastScreenTintScaleR;
@@ -296,12 +296,12 @@ class tWPInGameData_SkyBox : public tWPInGameData {
 public:
     tWPInGameData_SkyBox();
     virtual const float& SkyBoxRotation();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_SkyBoxRotation;
     /* 0x0C */ float m_lastSkyBoxRotation;
@@ -319,12 +319,12 @@ public:
     virtual const int& SunType();
     virtual const float& LensIntensity();
     virtual const float& SunRadius();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_SunPitchOffset;
     /* 0x0C */ float m_lastSunPitchOffset;
@@ -350,12 +350,12 @@ class tWPInGameData_Surface : public tWPInGameData {
 public:
     tWPInGameData_Surface();
     virtual const float& SnowSparkleDensity();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_SnowSparkleDensity;
     /* 0x0C */ float m_lastSnowSparkleDensity;
@@ -370,12 +370,12 @@ public:
     virtual const tWPNameField& ObjectIrradianceName();
     virtual const float& AmbientLightIntensityOffset();
     virtual const float& RimLightIntensityOffset();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ tWPNameField m_LightIrradianceName;
     /* 0x10 */ tWPNameField m_lastLightIrradianceName;
@@ -413,12 +413,12 @@ public:
     virtual const float& SnowFluffColourR();
     virtual const float& SnowFluffColourG();
     virtual const float& SnowFluffColourB();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ float m_SnowIntensity;
     /* 0x0C */ float m_lastSnowIntensity;
@@ -465,12 +465,12 @@ public:
     tWPInGameData_Danger();
     virtual const int& Level();
     virtual const float& PointRate();
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* rhs, float blend);
     void debugBlend();
-    bool isEqual(const tWPData* data);
+    bool isEqual(const tWPData* rhs);
     void setDefaults();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data) const;
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
     /* 0x08 */ int m_Level;
     /* 0x0C */ int m_lastLevel;

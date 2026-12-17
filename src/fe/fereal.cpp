@@ -118,17 +118,17 @@ void cFEFlowState::purge()
 
 INCLUDE_ASM("fe/fereal", getValue__12cFEFlowStatec);
 #ifdef SKIP_ASM
-char cFEFlowState::getValue(char state)
+char cFEFlowState::getValue(char State)
 {
-    return mpValues[state];
+    return mpValues[State];
 }
 #endif
 
 INCLUDE_ASM("fe/fereal", setValue__12cFEFlowStatecc);
 #ifdef SKIP_ASM
-void cFEFlowState::setValue(char state, char value)
+void cFEFlowState::setValue(char State, char Value)
 {
-    mpValues[state] = value;
+    mpValues[State] = Value;
 }
 #endif
 
@@ -662,17 +662,17 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
 
 INCLUDE_ASM("fe/fereal", setPlayerCtrlMask__9cFECustomcUc);
 #ifdef SKIP_ASM
-void cFECustom::setPlayerCtrlMask(char userNum, unsigned char mask)
+void cFECustom::setPlayerCtrlMask(char index, unsigned char mask)
 {
-    mCtrlMask[userNum] = mask;
+    mCtrlMask[index] = mask;
 }
 #endif
 
 INCLUDE_ASM("fe/fereal", getPlayerCtrlMask__C9cFECustomc);
 #ifdef SKIP_ASM
-unsigned char cFECustom::getPlayerCtrlMask(char userNum) const
+unsigned char cFECustom::getPlayerCtrlMask(char index) const
 {
-    return mCtrlMask[userNum];
+    return mCtrlMask[index];
 }
 #endif
 

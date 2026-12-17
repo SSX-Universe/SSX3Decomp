@@ -22,7 +22,7 @@ public:
 // Pulls riders towards an instance. Size 0xB0.
 class cMagnetModifier : public cTransformModifier, public cMagnetModifierState {
 public:
-    cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius, float strength);
+    cMagnetModifier(tInstanceRecord* inst, const t4Matrix& mat, float radius, float speed);
     cMagnetModifier(cBxReplayFrame* data);
     virtual ~cMagnetModifier();
     virtual void setRadius(float radius);
@@ -31,13 +31,13 @@ public:
     virtual bool isRootTransformDirty() const;
     virtual bool hasIntersect() const;
     virtual const tBoundBox* getBoundBox() const;
-    virtual void setBoundBox(const tBoundBox& box);
+    virtual void setBoundBox(const tBoundBox& boundbox);
     virtual float getRadius() const;
     virtual int getTransformType() const;
-    virtual bool runCollide(int index);
+    virtual bool runCollide(int being);
     virtual void update();
-    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int maxHits, int flags);
-    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual int intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
 
     /* 0x60 */ t4Matrix Transform;
     /* 0xA0 */ tInstanceRecord* Instance;
@@ -61,9 +61,9 @@ inline const tBoundBox* cMagnetModifier::getBoundBox() const
     return &BoundBox;
 }
 
-inline void cMagnetModifier::setBoundBox(const tBoundBox& box)
+inline void cMagnetModifier::setBoundBox(const tBoundBox& boundbox)
 {
-    BoundBox = box;
+    BoundBox = boundbox;
 }
 
 inline float cMagnetModifier::getRadius() const

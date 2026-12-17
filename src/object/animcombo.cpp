@@ -9,17 +9,17 @@
 
 INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData);
 #ifdef SKIP_ASM
-cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAnimComboData* data)
-    : cAnimObjectNode(id, ATYPE_ANIMCOMBO, instance,
-                      reinterpret_cast<const tMakeAnimObjectData*>(data))
+cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* pInstance, const tMakeAnimComboData* adata)
+    : cAnimObjectNode(bucket, ATYPE_ANIMCOMBO, pInstance,
+                      reinterpret_cast<const tMakeAnimObjectData*>(adata))
 {
-    tModelRecord* model = instance->m_Model.m_pModel;
-    FromTime2 = (data->FromTime2 < 0.0f ? data->ToTime : data->FromTime2) * (1.0f / 30.0f);
-    ToTime2 = data->ToTime2 < 0.0f ? model->m_fAnimTime : data->ToTime2 * (1.0f / 30.0f);
+    tModelRecord* model = pInstance->m_Model.m_pModel;
+    FromTime2 = (adata->FromTime2 < 0.0f ? adata->ToTime : adata->FromTime2) * (1.0f / 30.0f);
+    ToTime2 = adata->ToTime2 < 0.0f ? model->m_fAnimTime : adata->ToTime2 * (1.0f / 30.0f);
 
-    AnimSpeed2 = data->Speed2 * (1.0f / 30.0f) / static_cast<float>(cAppMan::getAppMan()->getTimerHz());
-    Stop = data->Stop != 0;
-    StopInPlace = data->Stop < 0;
+    AnimSpeed2 = adata->Speed2 * (1.0f / 30.0f) / static_cast<float>(cAppMan::getAppMan()->getTimerHz());
+    Stop = adata->Stop != 0;
+    StopInPlace = adata->Stop < 0;
     ComboXform = new ("ComboXform", 0x20000000, 0) t4Matrix[NumAnimMeshes];
     AnimActive2 = false;
     AnimComplete2 = false;
@@ -29,7 +29,7 @@ cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAni
 
 INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimComboNode::cAnimComboNode(const int id, cBxReplayFrame* data) : cAnimObjectNode(id, data)
+cAnimComboNode::cAnimComboNode(const int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
     ComboXform = new ("ComboXform", 0x20000000, 0) t4Matrix[NumAnimMeshes];
@@ -85,18 +85,18 @@ bool cAnimComboNode::updateNode()
 INCLUDE_ASM("object/animcombo", updateIntersectInfo__14cAnimComboNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
 // A blended animation reports no velocity.
-void cAnimComboNode::updateIntersectInfo(tIntersectInfo& info)
+void cAnimComboNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    cMoveNode::updateIntersectInfo(info);
-    info.Ivel = t4Vector::Zero;
-    info.Iangvel = t4Vector::Zero;
+    cMoveNode::updateIntersectInfo(intInfo);
+    intInfo.Ivel = t4Vector::Zero;
+    intInfo.Iangvel = t4Vector::Zero;
 }
 #endif
 
 INCLUDE_ASM("object/animcombo", signal__14cAnimComboNodeif);
 #ifdef SKIP_ASM
 // Signal 0x82 blends into the second animation from the current pose; the rest go to the base node.
-void cAnimComboNode::signal(int signal, float value)
+void cAnimComboNode::signal(int signal, float arg)
 {
     if (signal == 0x82) {
         if (!AnimActive2 && !AnimComplete2) {
@@ -106,7 +106,7 @@ void cAnimComboNode::signal(int signal, float value)
             CurrTime2 = FromTime2;
         }
     } else {
-        cAnimObjectNode::signal(signal, value);
+        cAnimObjectNode::signal(signal, arg);
     }
 }
 #endif

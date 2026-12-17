@@ -5,9 +5,9 @@ INCLUDE_ASM("realcore/codec/cmn/refdecode", REF_decode__FPvPCvPi);
 // Unpacks RefPack data (EA's LZ77 format) into dest and returns the unpacked size; stores the packed size in
 // *srcLength when it isn't null. The header is a 2-byte type (bit 0x8000: 4-byte sizes, bit 0x100: a packed size
 // comes first) and the unpacked size; then each command copies 0-3 (or up to 112) literal bytes and a match.
-int REF_decode(void* dest, const void* src, int* srcLength)
+int REF_decode(void* dest, const void* compresseddata, int* compressedsize)
 {
-    const unsigned char* s = (const unsigned char*)src;
+    const unsigned char* s = (const unsigned char*)compresseddata;
     unsigned char* d = (unsigned char*)dest;
     unsigned char* ref;
     unsigned char first;
@@ -94,8 +94,8 @@ int REF_decode(void* dest, const void* src, int* srcLength)
             break;
         }
     }
-    if (srcLength != 0) {
-        *srcLength = (const unsigned char*)s - (const unsigned char*)src;
+    if (compressedsize != 0) {
+        *compressedsize = (const unsigned char*)s - (const unsigned char*)compresseddata;
     }
     return ulen;
 }

@@ -32,12 +32,12 @@ static tWorldPainterRegionType kWPR_Danger(13, 13);
 // decompiled code are declared.
 class cWorldPainterQuery : public tWorldPainterQuery {
 public:
-    cWorldPainterQuery(tWorldPainterRegionType regionType);
+    cWorldPainterQuery(tWorldPainterRegionType regiontype);
     virtual ~cWorldPainterQuery();
     // The region data at a position (a tWPInGameData subclass for the query type).
-    virtual tWPInGameData* queryPosition(float x, float y, float travelDistance);
+    virtual tWPInGameData* queryPosition(float fx, float fy, float blend);
     static void reset();
-    tWPRegion* lookupRegion(cWorldPainterLayer* layer, float x, float y);
+    tWPRegion* lookupRegion(cWorldPainterLayer* pWPLayer, float fx, float fy);
 
     /* 0x08 */ float m_x; // the last position queried
     /* 0x0C */ float m_y;

@@ -13,18 +13,18 @@ char D_004A4020[] = "Buckets";
 
 INCLUDE_ASM("object/objnode", __8cObjNodei);
 #ifdef SKIP_ASM
-cObjNode::cObjNode(const int id)
+cObjNode::cObjNode(const int bucket)
 {
-    gBucketMan.add(this, id);
+    gBucketMan.add(this, bucket);
 }
 #endif
 
 INCLUDE_ASM("object/objnode", __8cObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Used when a node is rebuilt from a replay; the base node reads nothing.
-cObjNode::cObjNode(const int id, cBxReplayFrame* data)
+cObjNode::cObjNode(const int bucket, cBxReplayFrame* data)
 {
-    gBucketMan.add(this, id);
+    gBucketMan.add(this, bucket);
 }
 #endif
 
@@ -39,7 +39,7 @@ cObjNode::~cObjNode()
 INCLUDE_ASM("object/objnode", __12cTypeObjNodei12tObjNodeType);
 #ifdef SKIP_ASM
 // Counts the nodes of each type.
-cTypeObjNode::cTypeObjNode(const int id, tObjNodeType type) : cObjNode(id)
+cTypeObjNode::cTypeObjNode(const int bucket, tObjNodeType type) : cObjNode(bucket)
 {
     ObjNodeType = type;
     Flags = 0;
@@ -49,7 +49,7 @@ cTypeObjNode::cTypeObjNode(const int id, tObjNodeType type) : cObjNode(id)
 
 INCLUDE_ASM("object/objnode", __12cTypeObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTypeObjNode::cTypeObjNode(const int id, cBxReplayFrame* data) : cObjNode(id, data)
+cTypeObjNode::cTypeObjNode(const int bucket, cBxReplayFrame* data) : cObjNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(&ObjNodeType), 4); // ObjNodeType and Flags
     ObjNodeCount[ObjNodeType]++;
@@ -67,7 +67,7 @@ cTypeObjNode::~cTypeObjNode()
 INCLUDE_ASM("object/objnode", __12cSortObjNodei12tObjNodeType);
 #ifdef SKIP_ASM
 // Dead nodes are numbered separately from the others.
-cSortObjNode::cSortObjNode(const int id, tObjNodeType type) : cTypeObjNode(id, type)
+cSortObjNode::cSortObjNode(const int bucket, tObjNodeType type) : cTypeObjNode(bucket, type)
 {
     if (type == ATYPE_DEAD) {
         SortIndex = nextNoSortIndex();
@@ -79,7 +79,7 @@ cSortObjNode::cSortObjNode(const int id, tObjNodeType type) : cTypeObjNode(id, t
 
 INCLUDE_ASM("object/objnode", __12cSortObjNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cSortObjNode::cSortObjNode(const int id, cBxReplayFrame* data) : cTypeObjNode(id, data)
+cSortObjNode::cSortObjNode(const int bucket, cBxReplayFrame* data) : cTypeObjNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(&SortIndex), 4);
 }
@@ -239,12 +239,12 @@ INCLUDE_ASM("object/objnode", first__10cBucketMani);
 // Returns the first node in a bucket's main list, or 0 when the list is empty.
 cObjNode* cBucketMan::first(int bucket)
 {
-    cObjNode* node = Buckets[bucket].Head.Next;
+    cObjNode* n = Buckets[bucket].Head.Next;
 
-    if (node == &Buckets[bucket].Tail) {
+    if (n == &Buckets[bucket].Tail) {
         return 0;
     }
-    return node;
+    return n;
 }
 #endif
 
@@ -253,8 +253,8 @@ INCLUDE_ASM("object/objnode", last__10cBucketMani);
 // The last node of the bucket's main list, or 0 when it is empty.
 cObjNode* cBucketMan::last(int bucket)
 {
-    cObjNode* node = Buckets[bucket].Tail.Prev;
-    return node == &Buckets[bucket].Head ? 0 : node;
+    cObjNode* n = Buckets[bucket].Tail.Prev;
+    return n == &Buckets[bucket].Head ? 0 : n;
 }
 #endif
 
@@ -263,8 +263,8 @@ INCLUDE_ASM("object/objnode", next__10cBucketManP8cObjNodei);
 // The node after node in the bucket's main list, or 0 at the Tail sentinel.
 cObjNode* cBucketMan::next(cObjNode* node, const int bucket)
 {
-    cObjNode* next = node->Next;
-    return next == &Buckets[bucket].Tail ? 0 : next;
+    cObjNode* n = node->Next;
+    return n == &Buckets[bucket].Tail ? 0 : n;
 }
 #endif
 
@@ -273,8 +273,8 @@ INCLUDE_ASM("object/objnode", prev__10cBucketManP8cObjNodei);
 // The node before node in the bucket's main list, or 0 at the Head sentinel.
 cObjNode* cBucketMan::prev(cObjNode* node, const int bucket)
 {
-    cObjNode* prev = node->Prev;
-    return prev == &Buckets[bucket].Head ? 0 : prev;
+    cObjNode* n = node->Prev;
+    return n == &Buckets[bucket].Head ? 0 : n;
 }
 #endif
 
@@ -283,11 +283,11 @@ INCLUDE_ASM("object/objnode", addfirst__10cBucketMani);
 // The first node waiting to be added to the bucket, or 0 when there is none.
 cObjNode* cBucketMan::addfirst(int bucket)
 {
-    cObjNode* node = Buckets[bucket].AddHead.Next;
-    if (node == &Buckets[bucket].AddTail) {
+    cObjNode* n = Buckets[bucket].AddHead.Next;
+    if (n == &Buckets[bucket].AddTail) {
         return 0;
     }
-    return node;
+    return n;
 }
 #endif
 
@@ -296,8 +296,8 @@ INCLUDE_ASM("object/objnode", addnext__10cBucketManP8cObjNodei);
 // The node after node in the bucket's add list, or 0 at the AddTail sentinel.
 cObjNode* cBucketMan::addnext(cObjNode* node, const int bucket)
 {
-    cObjNode* next = node->Next;
-    return next == &Buckets[bucket].AddTail ? 0 : next;
+    cObjNode* n = node->Next;
+    return n == &Buckets[bucket].AddTail ? 0 : n;
 }
 #endif
 

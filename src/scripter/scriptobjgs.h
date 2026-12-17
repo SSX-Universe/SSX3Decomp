@@ -16,12 +16,12 @@ public:
     // Inline: the engine destructor expands it (linkonce in the July 17 build).
     virtual ~cScriptObjGS() {}
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnEndObjectUse(int playerID);
     // PSP names; the out-of-line copies follow the destructor in scripter/scriptobjgs.
     virtual int GetNumScriptEntities() { return 1; }
     virtual cScriptEntity* GetScriptEntity(int index) { return this; }
     // Probably virtual; its slot isn't confirmed.
-    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int channel, float time, int flags);
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
 };
 
 #endif /* SCRIPTER_SCRIPTOBJGS_H */

@@ -87,16 +87,16 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
 
 INCLUDE_ASM("ai/control/finishlinecontrol", writeToReplayFrame__18cFinishLineControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cFinishLineControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cFinishLineControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/finishlinecontrol", readFromReplayFrame__18cFinishLineControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cFinishLineControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cFinishLineControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cFinishLineControlState*>(this)), sizeof(cFinishLineControlState));
 }
 #endif

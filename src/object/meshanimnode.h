@@ -15,11 +15,11 @@ struct cMeshAnimNodeState {
 class cMeshAnimNode : public cInstanceNode, public cMeshAnimNodeState {
 public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* mdata, const tCollideInfo* collide,
-                  cInstanceNode* parent);
-    cMeshAnimNode(const int id, cBxReplayFrame* data);
+    cMeshAnimNode(const int bucket, tInstanceRecord* pInstance, struct tMakeMeshAnimData* mdata, const tCollideInfo* tc,
+                  cInstanceNode* pOldNode);
+    cMeshAnimNode(const int bucket, cBxReplayFrame* data);
     virtual ~cMeshAnimNode();
-    virtual void expire(const bool runScript);
+    virtual void expire(const bool runscript);
     virtual void loseFocus();
     virtual void render();
     void init();

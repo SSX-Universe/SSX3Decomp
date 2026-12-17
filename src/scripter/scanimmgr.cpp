@@ -5,12 +5,12 @@
 
 INCLUDE_ASM("scripter/scanimmgr", __22cScriptAnimBankManageriii);
 #ifdef SKIP_ASM
-cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int firstBankNum)
+cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int startBankNum)
 {
     mMemFlags = memFlags;
     mMaxBanks = maxBanks;
     mpBankInfo = new ("tScriptAnimBankInfo", mMemFlags, 0) tScriptAnimBankInfo[maxBanks];
-    int bankNum = firstBankNum;
+    int bankNum = startBankNum;
     for (int i = 0; i < mMaxBanks; i++) {
         mpBankInfo[i].userID = -1;
         mpBankInfo[i].bankNum = bankNum++;
@@ -33,15 +33,15 @@ cScriptAnimBankManager::~cScriptAnimBankManager()
 INCLUDE_ASM("scripter/scanimmgr", LinkBank__22cScriptAnimBankManageriPc);
 #ifdef SKIP_ASM
 // The table lists the animations of the file that have a name.
-int cScriptAnimBankManager::LinkBank(int bankID, char* data)
+int cScriptAnimBankManager::LinkBank(int userID, char* pData)
 {
-    tScriptAnimBankInfo* info = GetBankInfo(bankID);
+    tScriptAnimBankInfo* info = GetBankInfo(userID);
     if (info != 0) {
         return info->bankNum;
     }
     info = GetEmptyBankInfo();
-    info->userID = bankID;
-    info->pData = data;
+    info->userID = userID;
+    info->pData = pData;
     cAdfDataSource* source = new ("cAdfDataSource", mMemFlags, 0) cAdfDataSource(static_cast<void*>(info->pData));
     int numAnims = source->getNumAnims();
     info->numAnims = 0;
@@ -66,11 +66,11 @@ int cScriptAnimBankManager::LinkBank(int bankID, char* data)
 
 INCLUDE_ASM("scripter/scanimmgr", UnlinkBank__22cScriptAnimBankManageri);
 #ifdef SKIP_ASM
-void cScriptAnimBankManager::UnlinkBank(int bankID)
+void cScriptAnimBankManager::UnlinkBank(int userID)
 {
-    tScriptAnimBankInfo* info = GetBankInfo(bankID);
-    if (info != 0) {
-        UnlinkBank(info);
+    tScriptAnimBankInfo* pBankInfo = GetBankInfo(userID);
+    if (pBankInfo != 0) {
+        UnlinkBank(pBankInfo);
     }
 }
 #endif
@@ -89,10 +89,10 @@ void cScriptAnimBankManager::UnlinkBanksAll()
 
 INCLUDE_ASM("scripter/scanimmgr", GetBankInfo__22cScriptAnimBankManageri);
 #ifdef SKIP_ASM
-tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int bankID)
+tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int userID)
 {
     for (int i = 0; i < mMaxBanks; i++) {
-        if (mpBankInfo[i].pData != 0 && mpBankInfo[i].userID == bankID) {
+        if (mpBankInfo[i].pData != 0 && mpBankInfo[i].userID == userID) {
             return &mpBankInfo[i];
         }
     }
@@ -103,18 +103,18 @@ tScriptAnimBankInfo* cScriptAnimBankManager::GetBankInfo(int bankID)
 INCLUDE_ASM("scripter/scanimmgr", UnlinkBank__22cScriptAnimBankManagerP19tScriptAnimBankInfo);
 #ifdef SKIP_ASM
 // Frees the bank's animation source and table and empties the slot.
-void cScriptAnimBankManager::UnlinkBank(tScriptAnimBankInfo* info)
+void cScriptAnimBankManager::UnlinkBank(tScriptAnimBankInfo* pBankInfo)
 {
-    cAdfDataSource* source = cAnimDataBase::getAnimDataBase()->getSource(info->bankNum);
-    cAnimDataBase::getAnimDataBase()->removeSource(info->bankNum);
+    cAdfDataSource* source = cAnimDataBase::getAnimDataBase()->getSource(pBankInfo->bankNum);
+    cAnimDataBase::getAnimDataBase()->removeSource(pBankInfo->bankNum);
     delete source;
-    if (info->numAnims) {
-        delete[] info->pTableAnimID;
+    if (pBankInfo->numAnims) {
+        delete[] pBankInfo->pTableAnimID;
     }
-    info->pTableAnimID = 0;
-    info->numAnims = 0;
-    info->pData = 0;
-    info->userID = -1;
+    pBankInfo->pTableAnimID = 0;
+    pBankInfo->numAnims = 0;
+    pBankInfo->pData = 0;
+    pBankInfo->userID = -1;
 }
 #endif
 

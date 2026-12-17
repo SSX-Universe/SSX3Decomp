@@ -3,9 +3,9 @@
 
 INCLUDE_ASM("ui/uigroup", setUIData__8cUIGroupP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIGroup::setUIData(tUIBaseObject* data)
+void cUIGroup::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
 }
 #endif
 
@@ -22,15 +22,15 @@ void cUIGroup::setFocus(bool focus)
 INCLUDE_ASM("ui/uigroup", getObjectByHashName__8cUIGroupUi);
 #ifdef SKIP_ASM
 // The group itself, or the first child (searched recursively) with that hash name.
-cUIThing* cUIGroup::getObjectByHashName(unsigned int hashName)
+cUIThing* cUIGroup::getObjectByHashName(unsigned int hashname)
 {
-    if (cUIThing::getObjectByHashName(hashName) != 0) {
+    if (cUIThing::getObjectByHashName(hashname) != 0) {
         return this;
     }
     cUIThing* child = static_cast<cUIThing*>(mList.first());
     if (child != 0) {
         do {
-            cUIThing* found = child->getObjectByHashName(hashName);
+            cUIThing* found = child->getObjectByHashName(hashname);
             if (found != 0) {
                 return found;
             }
@@ -58,24 +58,24 @@ void cUIGroup::updateLocale()
 
 INCLUDE_ASM("ui/uigroup", onInput__8cUIGroupPC8cUIInput);
 #ifdef SKIP_ASM
-bool cUIGroup::onInput(const cUIInput* input)
+bool cUIGroup::onInput(const cUIInput* pInput)
 {
     if (isStatic()) {
         return false;
     }
-    cListOpOnInput op(input);
+    cListOpOnInput op(pInput);
     return mList.traverseFlat(&op) != 0;
 }
 #endif
 
 INCLUDE_ASM("ui/uigroup", render3D__8cUIGroupP16cUIRenderContext);
 #ifdef SKIP_ASM
-void cUIGroup::render3D(cUIRenderContext* context)
+void cUIGroup::render3D(cUIRenderContext* pRenCon)
 {
     cUIThing* child = static_cast<cUIThing*>(mList.first());
     if (child != 0) {
         while (!child->isSentinel()) {
-            child->render3D(context);
+            child->render3D(pRenCon);
             child = static_cast<cUIThing*>(child->next());
         }
     }
@@ -102,16 +102,16 @@ void cUIGroup::render2D(float x, float y)
 INCLUDE_ASM("ui/uigroup", update__8cUIGroupUs);
 #ifdef SKIP_ASM
 // Updates the children, then the group itself.
-void cUIGroup::update(unsigned short frame)
+void cUIGroup::update(unsigned short FrameNum)
 {
     cUIThing* child = static_cast<cUIThing*>(mList.first());
     if (child != 0) {
         while (!child->isSentinel()) {
-            child->update(frame);
+            child->update(FrameNum);
             child = static_cast<cUIThing*>(child->next());
         }
     }
-    cUIThing::update(frame);
+    cUIThing::update(FrameNum);
 }
 #endif
 

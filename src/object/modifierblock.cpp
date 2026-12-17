@@ -196,19 +196,19 @@ void tModifierBlock::clearComplete()
 INCLUDE_ASM("object/modifierblock", signal__14tModifierBlockif);
 #ifdef SKIP_ASM
 // Passes the signal to every modifier; the next effect is read first in case one unlinks itself.
-void tModifierBlock::signal(int signal, float value)
+void tModifierBlock::signal(int signal, float arg)
 {
     if (RootTransform) {
-        RootTransform->signal(signal, value);
+        RootTransform->signal(signal, arg);
     }
     if (UVScroll) {
-        UVScroll->signal(signal, value);
+        UVScroll->signal(signal, arg);
     }
     if (TexFlip) {
-        TexFlip->signal(signal, value);
+        TexFlip->signal(signal, arg);
     }
     if (Physics) {
-        Physics->signal(signal, value);
+        Physics->signal(signal, arg);
     }
     cEffectLink* head = Effect.getNext();
     if (head) {
@@ -216,7 +216,7 @@ void tModifierBlock::signal(int signal, float value)
         cEffectLink* next;
         do {
             next = link->getNext();
-            static_cast<cEffectModifier*>(link)->signal(signal, value);
+            static_cast<cEffectModifier*>(link)->signal(signal, arg);
             link = next;
         } while (link);
     }
@@ -225,21 +225,21 @@ void tModifierBlock::signal(int signal, float value)
 
 INCLUDE_ASM("object/modifierblock", applyForce__14tModifierBlockRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
-void tModifierBlock::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void tModifierBlock::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
     cMoveNode* parent = getParent();
     if (parent != 0) {
-        parent->applyForce(info, force);
+        parent->applyForce(intInfo, force);
     }
 }
 #endif
 
 INCLUDE_ASM("object/modifierblock", updateIntersectInfo__14tModifierBlockR14tIntersectInfo);
 #ifdef SKIP_ASM
-void tModifierBlock::updateIntersectInfo(tIntersectInfo& info)
+void tModifierBlock::updateIntersectInfo(tIntersectInfo& intInfo)
 {
     if (RootTransform != 0) {
-        RootTransform->updateIntersectInfo(info);
+        RootTransform->updateIntersectInfo(intInfo);
     }
 }
 #endif

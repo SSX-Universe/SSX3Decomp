@@ -71,7 +71,7 @@ struct tInSeqSplineChannelKey {
 };
 
 // The value of a cubic spline segment at t (PSP name; defined in inseq/inseq).
-float GetCubicSplineValue(float t, float* coefficients);
+float GetCubicSplineValue(float paramValue, float* pCoefficientArray);
 
 // A channel that follows a spline of keys (names from the PSP build; PS2 offsets). Play is declared first so
 // that no vtable is emitted here.
@@ -80,7 +80,7 @@ public:
     cScriptPlayerChannelSpline();
     virtual bool Play(const char* pScriptData, cScriptPlayerEntity* pOwner, int& events);
     virtual void Stop();
-    virtual bool Update(float currFrame, float frameDelta, int& eventBits);
+    virtual bool Update(float currFrameNum, float frameDelta, int& events);
     virtual void* GetValue();
     virtual void* GetCustom();
     virtual int GetNextKeyFrame();
@@ -110,8 +110,8 @@ public:
     cScriptPlayerEntity();
     ~cScriptPlayerEntity();
     // Returns the size of the entity's block.
-    unsigned int Init(const char* pData, cScriptPlayerMain* owner);
-    cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* comm);
+    unsigned int Init(const char* pScriptData, cScriptPlayerMain* pOwner);
+    cInSeqCommEntity* SetEntityComm(cInSeqCommEntity* pEntityComm);
     // Replaces the user data and returns the previous one.
     void* SetUserData(void* userData);
     int GetCurrVariation();
@@ -125,18 +125,18 @@ public:
     int GetNumFrames(); // descriptive name
     int GetScriptLength();
     unsigned int GetProjectID();
-    cScriptPlayerChannel* GetChannel(int index);
+    cScriptPlayerChannel* GetChannel(int channelIndex);
     void Stop();
     bool SetupPlay();
     bool ExecutePlay();
     // Plays every channel again from the start; true if any of them has keys left.
     bool Restart();
     // Runs every channel up to currFrame; true while any of them is still playing.
-    bool DoFrameUpdate(float currFrame, float frameDelta);
+    bool DoFrameUpdate(float currFrameNum, float frameDelta);
     // Advances to currFrame, optionally stopping at every channel key on the way.
-    bool Update(float lastFrame, float currFrame, float frameDelta, bool stepKeys);
+    bool Update(float prevFrameNum, float currFrameNum, float frameDelta, bool checkForKeyFrameBreaks);
     void DeInit();
-    void SetEntityVariation(int variation);
+    void SetEntityVariation(int varIndex);
 
     // The empty base takes 4 bytes at 0x0.
     /* 0x4 */ const char* mpData;
@@ -171,14 +171,14 @@ public:
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     // Empty; their bodies are in scripter/scriptobjrider.h.
-    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
     void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
     void ResumeEntityScript();
     // The next vtable slot; the body is out of line.
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptPlayerEntity* GetPlayer() { return mpEntity; }
     int GetDatabaseID() { return mDBID; }
-    void SetDatabaseID(int id) { mDBID = id; }   // PSP name
+    void SetDatabaseID(int dbID) { mDBID = dbID; }   // PSP name
     void ClearDatabaseID() { mDBID = -1; }      // PSP name
 
     /* 0x0 */ // vtable pointer
@@ -271,7 +271,7 @@ public:
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
     bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
-    void SetCameraManager(cScriptObjCameraManager* manager) { mpCamManager = manager; }
+    void SetCameraManager(cScriptObjCameraManager* pCamManager) { mpCamManager = pCamManager; }
     int GetSubType() { return mSubType; } // PSP name
 
     /* 0x0C */ int mSubType;

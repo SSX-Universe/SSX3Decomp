@@ -22,20 +22,20 @@ public:
 // A modifier that places its object at a position. Only what decompiled code uses is declared. Size 0x90.
 class cPositionModifier : public cTransformModifier, public cPositionModifierState {
 public:
-    cPositionModifier(const t4Vector& position);
-    cPositionModifier(const t4Matrix& transform);
+    cPositionModifier(const t4Vector& offset);
+    cPositionModifier(const t4Matrix& mat);
     cPositionModifier(cBxReplayFrame* data);
     virtual ~cPositionModifier() {}
     virtual void update();
     virtual void updateRootTransform();
     virtual const t4Matrix* getRootTransform();
     virtual int getTransformType() const;
-    virtual void setBoundBox(const tBoundBox& box);
+    virtual void setBoundBox(const tBoundBox& boundbox);
     virtual const tBoundBox* getBoundBox() const;
     virtual float getRadius() const;
     virtual void setRadius(float radius);
     virtual bool isRootTransformDirty() const;
-    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     /* 0x50 */ t4Matrix Transform;
 };
 
@@ -47,15 +47,15 @@ public:
 // Keeps an object attached to a mesh of a parent instance. Size 0xB0.
 class cParentModifier : public cPositionModifier, public cParentModifierState {
 public:
-    cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset);
+    cParentModifier(tInstanceRecord* parentinst, int mesh, const t4Vector& offset);
     cParentModifier(cBxReplayFrame* data);
     virtual ~cParentModifier() {}
     virtual void update();
     virtual int getMesh() const;
     virtual int getTransformType() const;
     void updateRootTransform();
-    virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
+    virtual void writeToReplayFrame(cBxReplayFrame* data);
     void setParent(tInstanceRecord* parent) { ParentInst = parent; } // July 17 .gnu.linkonce.t name
 
     /* 0xA0 */ tInstanceRecord* ParentInst; // PSP 0x94
@@ -82,9 +82,9 @@ inline const tBoundBox* cPositionModifier::getBoundBox() const
     return &BoundBox;
 }
 
-inline void cPositionModifier::setBoundBox(const tBoundBox& box)
+inline void cPositionModifier::setBoundBox(const tBoundBox& boundbox)
 {
-    BoundBox = box;
+    BoundBox = boundbox;
 }
 
 inline float cPositionModifier::getRadius() const

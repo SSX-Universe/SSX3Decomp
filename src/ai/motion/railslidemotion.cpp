@@ -60,11 +60,11 @@ void cRailslideMotion::gainFocus(eMotionState prev)
 
 INCLUDE_ASM("ai/motion/railslidemotion", setCrookedAngle__16cRailslideMotionRC8t4Vector);
 #ifdef SKIP_ASM
-void cRailslideMotion::setCrookedAngle(const t4Vector& railNorm)
+void cRailslideMotion::setCrookedAngle(const t4Vector& railnorm)
 {
-    t4Vector upNorm = getRailUpNorm(railNorm);
-    t4Vector sideNorm = upNorm % railNorm;
-    CrookedSlideAngle = EA::Math::fATan2(getFront() * sideNorm, getFront() * railNorm);
+    t4Vector upNorm = getRailUpNorm(railnorm);
+    t4Vector sideNorm = upNorm % railnorm;
+    CrookedSlideAngle = EA::Math::fATan2(getFront() * sideNorm, getFront() * railnorm);
     CrookedSlideAngle = bracket(-deg2rad(45.0f), CrookedSlideAngle, deg2rad(45.0f));
 }
 #endif
@@ -261,22 +261,22 @@ void cRailslideMotion::step()
 INCLUDE_ASM("ai/motion/railslidemotion", getRailUpNorm__16cRailslideMotionRC8t4Vector);
 #ifdef SKIP_ASM
 // 97.34%, see docs/problematic_functions.md: the vector subtract loads ZAxis differently.
-t4Vector cRailslideMotion::getRailUpNorm(const t4Vector& railNorm)
+t4Vector cRailslideMotion::getRailUpNorm(const t4Vector& railnorm)
 {
     float sinLean;
     float cosLean;
     EA::Math::fSinCos(RailLeanAngle, sinLean, cosLean);
 
     t4Vector upNorm;
-    bool isSteep = EA::Math::fAbs(railNorm.z) > 0.92f;
+    bool isSteep = EA::Math::fAbs(railnorm.z) > 0.92f;
     if (!isSteep) {
-        upNorm = !(t4Vector::ZAxis - railNorm * railNorm.z);
+        upNorm = !(t4Vector::ZAxis - railnorm * railnorm.z);
         if (upNorm * getUp() < 0.0f) {
             upNorm *= -1.0f;
         }
     } else {
-        t4Vector sideNorm = !(getUp() % railNorm);
-        t4Vector perpNorm = railNorm % sideNorm;
+        t4Vector sideNorm = !(getUp() % railnorm);
+        t4Vector perpNorm = railnorm % sideNorm;
         upNorm = perpNorm * cosLean - sideNorm * sinLean;
     }
     return upNorm;
@@ -398,16 +398,16 @@ void cRailslideMotion::loseFocus(eMotionState next)
 
 INCLUDE_ASM("ai/motion/railslidemotion", writeToReplayFrame__16cRailslideMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRailslideMotion::writeToReplayFrame(cReplayFramePtr* frame)
+void cRailslideMotion::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
+    data->write(reinterpret_cast<const char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
 }
 #endif
 
 INCLUDE_ASM("ai/motion/railslidemotion", readFromReplayFrame__16cRailslideMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cRailslideMotion::readFromReplayFrame(cReplayFramePtr* frame)
+void cRailslideMotion::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
+    data->read(reinterpret_cast<char*>(static_cast<cRailslideMotionState*>(this)), sizeof(cRailslideMotionState));
 }
 #endif

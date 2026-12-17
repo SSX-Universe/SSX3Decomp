@@ -249,7 +249,7 @@ void cBoardWakeFX::render()
 INCLUDE_ASM("visualfx/boardwakefx", fillCurrentSeg__12cBoardWakeFXRC8t4VectorT1f);
 #ifdef SKIP_ASM
 // Fills the current wake line: its spray velocities along the strips and the strip vertices' position and alpha.
-void cBoardWakeFX::fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, float extraVelocityFactor)
+void cBoardWakeFX::fillCurrentSeg(const t4Vector& pos, const t4Vector& front, float extraInitialVelocity)
 {
     float noise = perlinNoise(mWakeRandomnessSeed, 3);
     tWakeLine& line = mWakeLines[mCurrentWakeLine];
@@ -273,7 +273,7 @@ void cBoardWakeFX::fillCurrentSeg(const t4Vector& pos, const t4Vector& unused, f
         mWakeVerts[j][mCurrentWakeLine].p = mWakeVerts[0][mCurrentWakeLine].p;
         mWakeVerts[j][mCurrentWakeLine].a = mWakeVerts[0][mCurrentWakeLine].a;
     }
-    line.mExtraInitalVelocityFactor = extraVelocityFactor;
+    line.mExtraInitalVelocityFactor = extraInitialVelocity;
 }
 #endif
 
@@ -281,7 +281,7 @@ INCLUDE_ASM("visualfx/boardwakefx", createSeg__12cBoardWakeFXPC9tSurfDataRC8t4Ve
 #ifdef SKIP_ASM
 // Starts a new wake line: it takes the ground colour of the rider's render state and the next stretch of the
 // strip texture.
-void cBoardWakeFX::createSeg(const tSurfData* surface, const t4Vector& pos)
+void cBoardWakeFX::createSeg(const tSurfData* surfaceData, const t4Vector& pos)
 {
     mWakeRandomnessSeed += 1.0f / 30.0f;
     if (mWakeRandomnessSeed >= 4.0f) {

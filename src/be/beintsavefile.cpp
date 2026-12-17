@@ -156,16 +156,16 @@ int cBESaveInterface::getSaveProfileSize()
 INCLUDE_ASM("be/beintsavefile", loadSaveGame__16cBESaveInterfacePc);
 #ifdef SKIP_ASM
 // Checks the CRC, then loads what generateSaveGame wrote; each interface drops its edits to pick up the new data.
-bool cBESaveInterface::loadSaveGame(char* data)
+bool cBESaveInterface::loadSaveGame(char* buffer)
 {
     int size = getSaveGameSize() - 4;
-    int crc = MEM_crc16(data, size, 0xFBEA);
+    int crc = MEM_crc16(buffer, size, 0xFBEA);
     int savedCrc = 0;
-    memcpy(&savedCrc, data + size, sizeof(savedCrc));
+    memcpy(&savedCrc, buffer + size, sizeof(savedCrc));
     if (crc != savedCrc) {
         return false;
     }
-    char* in = data;
+    char* in = buffer;
     cBEInterface* interface;
     memcpy(&cBELibrary::optionDB, in, sizeof(cBELibrary::optionDB));
     interface = cBEOptionInterface::getThis();
@@ -194,31 +194,31 @@ INCLUDE_ASM("be/beintsavefile", loadSaveProfile__16cBESaveInterfacePci);
 #ifdef SKIP_ASM
 // Checks the CRC, then loads what generateSaveProfile wrote into the player's slot. Each career's mpBoltsMap
 // table pointer is kept across the copy, and restoreEquipped then runs on every career.
-bool cBESaveInterface::loadSaveProfile(char* data, int player)
+bool cBESaveInterface::loadSaveProfile(char* buffer, int iProfile)
 {
     int size = getSaveProfileSize() - 4;
-    int crc = MEM_crc16(data, size, 0xFBEA);
+    int crc = MEM_crc16(buffer, size, 0xFBEA);
     int savedCrc = 0;
-    memcpy(&savedCrc, data + size, sizeof(savedCrc));
+    memcpy(&savedCrc, buffer + size, sizeof(savedCrc));
     if (crc != savedCrc) {
         return false;
     }
     short* tables[10];
     for (int i = 0; i < 10; i++) {
-        tables[i] = cBELibrary::profileLib[player].charProfile[i].mpBoltsMap;
+        tables[i] = cBELibrary::profileLib[iProfile].charProfile[i].mpBoltsMap;
     }
-    char* in = data;
-    strncpy(cBELibrary::playerDB[player].strUserName, in, sizeof(cBELibrary::playerDB[player].strUserName));
-    in += sizeof(cBELibrary::playerDB[player].strUserName);
-    memcpy(cBELibrary::profileLib[player].charProfile, in, sizeof(cBELibrary::profileLib[player]));
-    in += sizeof(cBELibrary::profileLib[player]);
-    memcpy(&cBELibrary::playerDB[player].cCharacterID, in, sizeof(cBELibrary::playerDB[player].cCharacterID));
+    char* in = buffer;
+    strncpy(cBELibrary::playerDB[iProfile].strUserName, in, sizeof(cBELibrary::playerDB[iProfile].strUserName));
+    in += sizeof(cBELibrary::playerDB[iProfile].strUserName);
+    memcpy(cBELibrary::profileLib[iProfile].charProfile, in, sizeof(cBELibrary::profileLib[iProfile]));
+    in += sizeof(cBELibrary::profileLib[iProfile]);
+    memcpy(&cBELibrary::playerDB[iProfile].cCharacterID, in, sizeof(cBELibrary::playerDB[iProfile].cCharacterID));
     cBENewPlayerInterface::getThis()->discard();
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();
     for (int j = 0; j < 10; j++) {
-        cBELibrary::profileLib[player].charProfile[j].mpBoltsMap = tables[j];
-        cBELibrary::profileLib[player].charProfile[j].restoreEquipped();
+        cBELibrary::profileLib[iProfile].charProfile[j].mpBoltsMap = tables[j];
+        cBELibrary::profileLib[iProfile].charProfile[j].restoreEquipped();
     }
     return true;
 }

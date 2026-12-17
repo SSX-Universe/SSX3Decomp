@@ -88,10 +88,10 @@ void cStreamInstance::SetBigFile(const char* path)
 
 INCLUDE_ASM("sound/streamsys", Set3DPosition__15cStreamInstanceii);
 #ifdef SKIP_ASM
-void cStreamInstance::Set3DPosition(int azimuth, int elevation)
+void cStreamInstance::Set3DPosition(int Azimuth, int Elevation)
 {
     SNDSYS_entercritical();
-    SNDSTRM_setazimuth(mHandle, azimuth, elevation);
+    SNDSTRM_setazimuth(mHandle, Azimuth, Elevation);
     SNDSYS_leavecritical();
 }
 #endif
@@ -106,10 +106,10 @@ void cStreamInstance::SetBaseVolume(int Vol)
 
 INCLUDE_ASM("sound/streamsys", SetPitch__15cStreamInstancei);
 #ifdef SKIP_ASM
-void cStreamInstance::SetPitch(int pitch)
+void cStreamInstance::SetPitch(int Pitch)
 {
     SNDSYS_entercritical();
-    SNDSTRM_pitchmult(mHandle, pitch);
+    SNDSTRM_pitchmult(mHandle, Pitch);
     SNDSYS_leavecritical();
 }
 #endif

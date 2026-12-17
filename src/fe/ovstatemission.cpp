@@ -54,12 +54,12 @@ bool cOVState_BIGCHALLENGE_START::onGainTransition(bool bFirstTime)
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__27cOVState_BIGCHALLENGE_STARTP8cUIThing);
 #ifdef SKIP_ASM
 // Tags the yes and no buttons so the menu can tell them apart.
-void cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing* thing)
+void cOVState_BIGCHALLENGE_START::onWidgetCreate(cUIThing* pWidget)
 {
-    if (thing->getHashName() == GetHashValue32("yes")) {
-        thing->setMiscData(0);
-    } else if (thing->getHashName() == GetHashValue32("no")) {
-        thing->setMiscData(1);
+    if (pWidget->getHashName() == GetHashValue32("yes")) {
+        pWidget->setMiscData(0);
+    } else if (pWidget->getHashName() == GetHashValue32("no")) {
+        pWidget->setMiscData(1);
     }
 }
 #endif
@@ -69,9 +69,9 @@ INCLUDE_ASM("fe/ovstatemission", getChallengeData__27cOVState_BIGCHALLENGE_START
 // The queued big challenge if the front end queued one, else the mission running now.
 void cOVState_BIGCHALLENGE_START::getChallengeData()
 {
-    tMissionMenuQueueEntry* queued = cWScriptMan::TheWScriptMan->MissionMenuQueue.getNextEntry();
-    if (queued) {
-        mMissionId = queued->MissionId;
+    tMissionMenuQueueEntry* e = cWScriptMan::TheWScriptMan->MissionMenuQueue.getNextEntry();
+    if (e) {
+        mMissionId = e->MissionId;
     } else {
         mMissionId = cWScriptMan::TheWScriptMan->LocalMissionId;
     }
@@ -92,12 +92,12 @@ int cOVState_BIGCHALLENGE_START::onWidgetMenu(cUIMenu* pMenu, unsigned int Event
 INCLUDE_ASM("fe/ovstatemission", onWidgetEvent__27cOVState_BIGCHALLENGE_STARTP8cUIThingUi);
 #ifdef SKIP_ASM
 // Yes (misc data 0) starts or restarts the challenge; no, or backing out, cancels it. Both leave the menu.
-void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_BIGCHALLENGE_START::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (thing) {
-        switch (event) {
+    if (pWidget) {
+        switch (Event) {
         case cUIState::kONNEXT:
-            if (thing->getMiscData() == 0) {
+            if (pWidget->getMiscData() == 0) {
                 if (cWScriptMan::TheWScriptMan->isLocalMissionActive()) {
                     cWScriptMan::TheWScriptMan->restartLocalMission();
                 } else {
@@ -144,14 +144,14 @@ void cOVState_BIGCHALLENGE_FAIL::getChallengeData()
 
 INCLUDE_ASM("fe/ovstatemission", onWidgetCreate__26cOVState_BIGCHALLENGE_FAILP8cUIThing);
 #ifdef SKIP_ASM
-void cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing* thing)
+void cOVState_BIGCHALLENGE_FAIL::onWidgetCreate(cUIThing* pWidget)
 {
-    if (thing->getHashName() == GetHashValue32("yes")) {
-        thing->setMiscData(0);
-    } else if (thing->getHashName() == GetHashValue32("no")) {
-        thing->setMiscData(1);
-    } else if (thing->getHashName() == GetHashValue32("info")) {
-        thing->setMiscData(2);
+    if (pWidget->getHashName() == GetHashValue32("yes")) {
+        pWidget->setMiscData(0);
+    } else if (pWidget->getHashName() == GetHashValue32("no")) {
+        pWidget->setMiscData(1);
+    } else if (pWidget->getHashName() == GetHashValue32("info")) {
+        pWidget->setMiscData(2);
     }
 }
 #endif
@@ -170,12 +170,12 @@ int cOVState_BIGCHALLENGE_FAIL::onWidgetMenu(cUIMenu* pMenu, unsigned int Event,
 INCLUDE_ASM("fe/ovstatemission", onWidgetEvent__26cOVState_BIGCHALLENGE_FAILP8cUIThingUi);
 #ifdef SKIP_ASM
 // Yes (0) retries the challenge, info (2) opens its overlay; no (1) or backing out cancels it.
-void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (thing) {
-        switch (event) {
+    if (pWidget) {
+        switch (Event) {
         case cUIState::kONNEXT: {
-            unsigned int choice = thing->getMiscData();
+            unsigned int choice = pWidget->getMiscData();
             if (choice == 0) {
                 cWScriptMan::TheWScriptMan->setLocalMissionId(mMissionId);
                 cWScriptMan::TheWScriptMan->restartLocalMission();

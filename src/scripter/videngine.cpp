@@ -57,7 +57,7 @@ void cVidEngine::ResetVideoEngine()
 INCLUDE_ASM("scripter/videngine", ReadyVideo__10cVidEnginePCc);
 #ifdef SKIP_ASM
 // Opens a movie for playback; false if one is already open or it can't be played.
-bool cVidEngine::ReadyVideo(const char* fileName)
+bool cVidEngine::ReadyVideo(const char* pVideoFileName)
 {
     if (mpPlayer) {
         return false;
@@ -65,7 +65,7 @@ bool cVidEngine::ReadyVideo(const char* fileName)
     mpPlayer = new ("VidEnginePlayer", 0x100, 0) cMoviePlayer;
     tMoviePlayOptions options;
     options.SetDefaults();
-    options.sVideoFileName = fileName;
+    options.sVideoFileName = pVideoFileName;
     options.bFullScreen = false;
     options.bSoundOn = true;
     options.bPreLoad = false;
@@ -145,10 +145,10 @@ void cVidEngine::RenderVideo()
 INCLUDE_ASM("scripter/videngine", PauseVideo__10cVidEngineb);
 #ifdef SKIP_ASM
 // Pauses nest.
-void cVidEngine::PauseVideo(bool pause)
+void cVidEngine::PauseVideo(bool doPause)
 {
     if (mpPlayer != 0 && mIsPlaying != 0) {
-        if (pause) {
+        if (doPause) {
             mNumPause++;
         } else if (mNumPause != 0) {
             mNumPause--;

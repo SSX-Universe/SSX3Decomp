@@ -27,10 +27,10 @@ class cUIAnimationChannel;
 // The vtable pointer follows 0x10 bytes of members. Names from the PSP build.
 class cUIAnimation {
 public:
-    cUIAnimation(tUIAnimation* header);
+    cUIAnimation(tUIAnimation* pAnimHeader);
     cUIAnimation();
     virtual ~cUIAnimation();
-    void start(unsigned char mode, unsigned short FrameNum);
+    void start(unsigned char playback, unsigned short FrameNum);
     void updateThing(cUIThing* pThing, unsigned char playback, unsigned short FrameNum);
     void updateFrame(unsigned char playback);
     bool isLastFrame() const;
@@ -69,7 +69,7 @@ class cUIEngine;
 class cUIAnimationBank {
 public:
     void setData(char* pData);
-    cUIAnimation* getAnimationByHashName(unsigned int hashName);
+    cUIAnimation* getAnimationByHashName(unsigned int index);
 
     /* 0x0 */ tUIAnimationBlock* mpAnimationBlock;
     /* 0x4 */ cUIEngine* mpEngine;
@@ -80,7 +80,7 @@ public:
     cUIAnimationChannel() : mpAnimChan(0) {}
     ~cUIAnimationChannel() {}
     unsigned short getAnimChanType() const;
-    float evalAtFrameFloat(int frame) const;
+    float evalAtFrameFloat(int FrameNum) const;
 
     /* 0x000 */ tUIAnimChannel* mpAnimChan;
     

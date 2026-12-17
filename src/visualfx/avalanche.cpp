@@ -114,12 +114,12 @@ void tAvalanchePackedFrameData::setColour(float r, float g, float b)
 
 INCLUDE_ASM("visualfx/avalanche", setRotation__25tAvalanchePackedFrameDataffff);
 #ifdef SKIP_ASM
-void tAvalanchePackedFrameData::setRotation(float x, float y, float z, float w)
+void tAvalanchePackedFrameData::setRotation(float x, float y, float z, float s)
 {
     m_rx = static_cast<int>(x * 127.0f);
     m_ry = static_cast<int>(y * 127.0f);
     m_rz = static_cast<int>(z * 127.0f);
-    m_rs = static_cast<int>(w * 255.0f);
+    m_rs = static_cast<int>(s * 255.0f);
 }
 #endif
 
@@ -133,10 +133,10 @@ tActiveAvalancheNode::~tActiveAvalancheNode()
 
 INCLUDE_ASM("visualfx/avalanche", compareAvalancheCollisions__FPCvT0);
 #ifdef SKIP_ASM
-int compareAvalancheCollisions(const void* a, const void* b)
+int compareAvalancheCollisions(const void* larg, const void* rarg)
 {
-    const tAvalancheCollision* left = static_cast<const tAvalancheCollision*>(a);
-    const tAvalancheCollision* right = static_cast<const tAvalancheCollision*>(b);
+    const tAvalancheCollision* left = static_cast<const tAvalancheCollision*>(larg);
+    const tAvalancheCollision* right = static_cast<const tAvalancheCollision*>(rarg);
     if (left->m_time < right->m_time) {
         return -1;
     }
@@ -149,10 +149,10 @@ int compareAvalancheCollisions(const void* a, const void* b)
 
 INCLUDE_ASM("visualfx/avalanche", compareAvalancheGroundCollisions__FPCvT0);
 #ifdef SKIP_ASM
-int compareAvalancheGroundCollisions(const void* a, const void* b)
+int compareAvalancheGroundCollisions(const void* larg, const void* rarg)
 {
-    const tAvalancheGroundCollision* left = static_cast<const tAvalancheGroundCollision*>(a);
-    const tAvalancheGroundCollision* right = static_cast<const tAvalancheGroundCollision*>(b);
+    const tAvalancheGroundCollision* left = static_cast<const tAvalancheGroundCollision*>(larg);
+    const tAvalancheGroundCollision* right = static_cast<const tAvalancheGroundCollision*>(rarg);
     if (left->m_time < right->m_time) {
         return -1;
     }
@@ -330,9 +330,9 @@ static inline float& vecX(t4Vector& v) { return v.x; }
 static inline float& vecY(t4Vector& v) { return v.y; }
 static inline float& vecZ(t4Vector& v) { return v.z; }
 
-static inline bool isBadFloat(const float& value)
+static inline bool isBadFloat(const float& f)
 {
-    unsigned int bits = *reinterpret_cast<const unsigned int*>(&value);
+    unsigned int bits = *reinterpret_cast<const unsigned int*>(&f);
     bool bad = false;
     if (bits == 0x7F800000 || bits == 0x7FC00000 || bits == 0xFF800000 || bits == 0xFFC00000) {
         bad = true;
@@ -610,9 +610,9 @@ bool tActiveAvalancheNode::update(float currTime)
 INCLUDE_ASM("visualfx/avalanche", end__20tActiveAvalancheNodeb);
 #ifdef SKIP_ASM
 // Detaches from the node, deleting the node of its instance. Nodes of base type 2 only end when forced.
-void tActiveAvalancheNode::end(bool force)
+void tActiveAvalancheNode::end(bool forceEnd)
 {
-    if (m_node && (force || m_node->getBaseType() != 2)) {
+    if (m_node && (forceEnd || m_node->getBaseType() != 2)) {
         tInstanceRecord* instance = m_node->m_instance;
         if (instance && instance->m_pActiveNode) {
             delete instance->m_pActiveNode;
@@ -884,7 +884,7 @@ void tActiveAvalancheNode::renderLines()
     if (!isActive()) {
         return;
     }
-    t4Matrix rotation = t4Matrix::Identity;
+    t4Matrix matrix = t4Matrix::Identity;
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
     if (cAvalanche::RenderLines()) {
@@ -893,12 +893,12 @@ void tActiveAvalancheNode::renderLines()
         for (; i < static_cast<int>(m_node->m_life); i++) {
             position += t4Vector(m_node->m_history[i].m_x * 2.0f, m_node->m_history[i].m_y * 2.0f,
                                  m_node->m_history[i].m_z * 2.0f, 0.0f);
-            rotation.preRotate(t4Vector(!t3Vector(m_node->m_history[i].m_rx * (1.0f / 127.0f),
+            matrix.preRotate(t4Vector(!t3Vector(m_node->m_history[i].m_rx * (1.0f / 127.0f),
                                                   m_node->m_history[i].m_ry * (1.0f / 127.0f),
                                                   m_node->m_history[i].m_rz * (1.0f / 127.0f)),
                                         0.0f),
                                m_node->m_history[i].m_rs * ((2.0f * EA::Math::kPi / 3.0f) * (1.0f / 255.0f)));
-            rotation.setOffset(position);
+            matrix.setOffset(position);
             vertlist[i].r = m_node->m_history[i].m_r;
             vertlist[i].g = m_node->m_history[i].m_g;
             vertlist[i].b = m_node->m_history[i].m_b;
@@ -1092,12 +1092,12 @@ void cAvalanche::calculate()
 
 INCLUDE_ASM("visualfx/avalanche", addGroundCollision__10tAvalancheiP14tAvalancheNode);
 #ifdef SKIP_ASM
-void tAvalanche::addGroundCollision(int time, tAvalancheNode* node)
+void tAvalanche::addGroundCollision(int time, tAvalancheNode* collidenode)
 {
     if (m_numGroundCollisions < 64) {
         int nodeId = 0;
         for (tAvalancheNode* current = m_nodeList; current != 0; current = current->m_next) {
-            if (current == node) {
+            if (current == collidenode) {
                 break;
             }
             nodeId++;

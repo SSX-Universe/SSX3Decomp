@@ -13,10 +13,10 @@ struct tLightRecord;
 class cLightInst {
 public:
     void CreateAmbient(const tARGB& colour, float intensity);
-    void CreateDirectional(const tARGB& colour, const t3Vector& direction, float intensity);
-    void CreatePoint(const tARGB& colour, const t3Vector& position, float radius, int flags);
-    void CreateSpot(const tARGB& colour, const t3Vector& position, const t3Vector& direction, float innerAngle,
-                    float outerAngle, int flags, float radius);
+    void CreateDirectional(const tARGB& colour, const t3Vector& dir, float Intensity);
+    void CreatePoint(const tARGB& colour, const t3Vector& pos, float intensity, int decay);
+    void CreateSpot(const tARGB& colour, const t3Vector& pos, const t3Vector& dir, float ang,
+                    float intensity, int decay, float dropoff);
 
     /* 0x0 */ int Unknown0;
 };
@@ -35,14 +35,14 @@ public:
     virtual void ResetDynamicLights() = 0;
     virtual int GetDynamicLight() = 0;
     virtual void SetAmbient(const tARGB& colour) = 0;
-    virtual void CreateAmbient(int index, const tARGB& colour, float intensity);
+    virtual void CreateAmbient(int light, const tARGB& colour, float intensity);
     virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity) = 0;
     virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags) = 0;
     virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position, const t3Vector& direction,
                             float innerAngle, float outerAngle, int flags, float radius) = 0;
-    virtual void LoadLight(int light, int channel);
-    virtual void SetChannel(int light, int channel);
-    virtual void ClearChannel(int channel);
+    virtual void LoadLight(int Index, int ID);
+    virtual void SetChannel(int Channel, int Mask);
+    virtual void ClearChannel(int Channel);
 
     static cLightMan* construct();
     static cLightMan* getTheLightMan();
@@ -56,19 +56,19 @@ inline cLightMan* cLightMan::getTheLightMan()
     return TheLightMan;
 }
 
-inline void cLightMan::CreateAmbient(int index, const tARGB& colour, float intensity)
+inline void cLightMan::CreateAmbient(int light, const tARGB& colour, float intensity)
 {
 }
 
-inline void cLightMan::LoadLight(int light, int channel)
+inline void cLightMan::LoadLight(int Index, int ID)
 {
 }
 
-inline void cLightMan::SetChannel(int light, int channel)
+inline void cLightMan::SetChannel(int Channel, int Mask)
 {
 }
 
-inline void cLightMan::ClearChannel(int channel)
+inline void cLightMan::ClearChannel(int Channel)
 {
 }
 

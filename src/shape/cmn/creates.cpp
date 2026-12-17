@@ -20,7 +20,7 @@ INCLUDE_ASM("shape/cmn/creates", SHAPE_imagesize__Fiiii);
 #ifdef SKIP_ASM
 // The size in bytes of an image with the given number of mip levels: each level rows are padded to whole bytes
 // and each level after the first starts on a 16-byte boundary. 0 for a size or format it cannot handle.
-int SHAPE_imagesize(int width, int height, int bpc, int levels)
+int SHAPE_imagesize(int width, int height, int bpc, int mipmaplevels)
 {
     int bpp = SHAPE_bpctobpp(bpc);
     int bits = 16;
@@ -33,7 +33,7 @@ int SHAPE_imagesize(int width, int height, int bpc, int levels)
         || width * height > 1000000000 || SHAPE_type(bpp) == 0) {
         return 0;
     }
-    for (level = 0; level <= levels; level++) {
+    for (level = 0; level <= mipmaplevels; level++) {
         int w = width >> level;
         int h = height >> level;
         if (w < 1) {

@@ -21,17 +21,17 @@ cCameraAlgoList::~cCameraAlgoList()
 
 INCLUDE_ASM("camera/cameraalgolist", insert__15cCameraAlgoListP16cCameraAlgorithmfb);
 #ifdef SKIP_ASM
-void cCameraAlgoList::insert(cCameraAlgorithm* algorithm, float blendTime, bool replace)
+void cCameraAlgoList::insert(cCameraAlgorithm* algo, float blendRate, bool deleteAlgorithmOnDestruction)
 {
-    algorithm->snapCurrent();
-    cCameraAlgoListNode* node = new ("Algorithm List Node", 0x20000000, 0) cCameraAlgoListNode(replace);
-    node->Algorithm = algorithm;
-    if (blendTime == 1.0f) {
+    algo->snapCurrent();
+    cCameraAlgoListNode* node = new ("Algorithm List Node", 0x20000000, 0) cCameraAlgoListNode(deleteAlgorithmOnDestruction);
+    node->Algorithm = algo;
+    if (blendRate == 1.0f) {
         node->Weight = 1.0f;
     } else {
         node->Weight = 0.0f;
     }
-    node->BlendRate = blendTime;
+    node->BlendRate = blendRate;
     if (Head) {
         Head->Prev = node;
     }
@@ -45,7 +45,7 @@ INCLUDE_ASM("camera/cameraalgolist", remove__15cCameraAlgoListP19cCameraAlgoList
 #ifdef SKIP_ASM
 cCameraAlgoListNode* cCameraAlgoList::remove(cCameraAlgoListNode* node)
 {
-    cCameraAlgoListNode* next = node->Next;
+    cCameraAlgoListNode* retNode = node->Next;
     if (node->Prev == 0) {
         Head = node->Next;
     } else {
@@ -56,7 +56,7 @@ cCameraAlgoListNode* cCameraAlgoList::remove(cCameraAlgoListNode* node)
     }
     delete node;
     Length--;
-    return next;
+    return retNode;
 }
 #endif
 

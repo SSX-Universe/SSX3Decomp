@@ -83,7 +83,7 @@ public:
     ~cRiderHandler() {}
     // PSP names.
     void resetRiderFX();
-    void updateRiderFX(bool unknown);
+    void updateRiderFX(bool a_bIsLocalHuman);
     eMotionState _getMotionState() const { return MotionState; }
     eControlState _getControlState() const { return ControlState; }
     const char* _getMotionStateName() const;
@@ -91,19 +91,19 @@ public:
     void renderRiderFX();
     // Passes a landing (position, normal, surface, speed) on to the dynamic spray effect. See docs/unnamed_symbols.md.
     void addLandingSpray(const t4Vector& pos, const t4Vector& normal, int surface, float speed);
-    void _setMotionState(eMotionState state);
-    void _setControlState(eControlState state);
-    void loseMotionState(eMotionState state);
-    void gainMotionState(eMotionState state);
-    void loseControlState(eControlState state);
-    void gainControlState(eControlState state);
+    void _setMotionState(eMotionState mstate);
+    void _setControlState(eControlState cstate);
+    void loseMotionState(eMotionState next);
+    void gainMotionState(eMotionState prev);
+    void loseControlState(eControlState next);
+    void gainControlState(eControlState prev);
     void resolveMotion();
     void stepMotion();
     // Overridden by cPlayer and cComputer (PSP name).
     virtual void getControlCmd(tControlCmd& cmd) = 0;
     // Slots 2 and 3 of the retail vtable (cComputer's at 0x004585F0).
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
     void updateControl(const tControlCmd& cmd);
 
     // 0x000-0x1C0: the six motion bases, 0x1C0-0x3B0: the fourteen control bases (offsets from the

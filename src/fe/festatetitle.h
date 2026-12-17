@@ -12,13 +12,13 @@ class cUIThing;
 class cFEStateTitle : public cFEState {
 public:
     cFEStateTitle() {} // never called; only #pragma implementation emits it
-    cFEStateTitle(cUIEngine* engine);
+    cFEStateTitle(cUIEngine* pEngine);
     virtual void onCreateScreen();
-    virtual bool onGainTransition(bool gained);
+    virtual bool onGainTransition(bool bFirstTime);
     virtual void onUpdate();
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     virtual ~cFEStateTitle();
-    void onWidgetCreate(cUIThing* thing);
+    void onWidgetCreate(cUIThing* pWidget);
     void onPopupEvent(cUIState *, unsigned int);
     int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 

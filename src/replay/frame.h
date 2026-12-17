@@ -40,19 +40,19 @@ public:
     cReplayFrame();
     virtual ~cReplayFrame() {} // retail vtable slot 7
     void clearFrame();
-    bool loadFrame(char** data);
-    void setRanking(int rider, int ranking);
-    int getRanking(int rider) const { return Ranking[rider]; }
-    bool isPlayerHighlight(int player) const { return (FrameType.Highlights >> player) & 1; }
+    bool loadFrame(char** d);
+    void setRanking(int playerId, int ranking);
+    int getRanking(int playerId) const { return Ranking[playerId]; }
+    bool isPlayerHighlight(int playerId) const { return (FrameType.Highlights >> playerId) & 1; }
     bool isChapter() const { return FrameType.Chapter != 0; }
     bool isHighlight() const { return FrameType.Highlights != 0; }
     // As in the PSP build: clears bit 8 of the byte-wide Highlights, so it does nothing. It still keeps the
     // frame pointer live in its callers, which the retail registers show (cReplay::cancelMarkInstantReplay).
     void resetInstantReplay() { FrameType.Highlights &= ~(1 << 8); }
     int getFrameStartTick() const { return FrameStartTick; }
-    void setHighlight(int player) { FrameType.Highlights |= 1 << player; }
-    void resetHighlight(int player) { FrameType.Highlights &= ~(1 << player); }
-    void setChapter(int player) { FrameType.Chapter |= 1 << player; }
+    void setHighlight(int playerId) { FrameType.Highlights |= 1 << playerId; }
+    void resetHighlight(int playerId) { FrameType.Highlights &= ~(1 << playerId); }
+    void setChapter(int playerId) { FrameType.Chapter |= 1 << playerId; }
 
     /* 0x14 */ cReplayFrame* Next;
     /* 0x18 */ cReplayFrame* Prev;

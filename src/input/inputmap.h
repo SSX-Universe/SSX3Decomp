@@ -13,10 +13,10 @@ class cInputMap {
 public:
     bool getState(cInputPad* pad, int state); // PSP name; bool like cFEInput::isStart, which passes it on
     void init(int maxMaps);
-    void loadMapFile(const char* file, int length);
+    void loadMapFile(const char* mem, int len);
     void purgeMapFile();
     void loadMapFile(const char* fileName); // loads a map file and passes it to loadMapFile
-    void compileMap(int map, const char* code);
+    void compileMap(int id, const char* ident);
     float getValue(cInputPad* pad, int state);
     void purge(); // frees the map table and the op code buffer
     // getValue with a button modifier and eight config values (Config[1-8]) for the expression
