@@ -69,6 +69,7 @@ public:
     void free(void* ptr);
     void* alloc(unsigned int size);
     bool isBlock(void* ptr); // whether the pointer lies inside the heap
+    void validate(); // PSP name; empty in retail
     void dlfree(void* ptr);
     // Gives memory above the top chunk's first pad bytes back to the heap; returns 1 if any was released.
     // Gets more memory from dlmorecore for a request of nb bytes that the heap can't satisfy.
@@ -90,6 +91,7 @@ public:
     void* dlpvalloc(unsigned int bytes);
     int dlmalloc_trim(unsigned int pad);
     struct mallinfo dlmallinfo();
+    void dlmalloc_stats(); // PSP name; empty in retail
     int dlmallopt(int param, int value);
     void* allocAlign(unsigned int alignment, unsigned int size);
     void* dlmemalignhdr(unsigned int alignment, unsigned int size, unsigned int headerSize);

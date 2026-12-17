@@ -1625,7 +1625,7 @@ INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 void cRider::updateSplitMiscFX()
 {
     updateAttachedEmitters(Unknown88C);
-    func_002ECF78(BoltOnFX);
+    updateBoltOnFX(BoltOnFX);
 }
 #endif
 

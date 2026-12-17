@@ -1099,9 +1099,10 @@ struct mallinfo cDynamicMemMan::dlmallinfo()
 }
 #endif
 
-INCLUDE_ASM("bx/dynamicmem", func_0031FE28__Fv);
+INCLUDE_ASM("bx/dynamicmem", dlmalloc_stats__14cDynamicMemMan);
 #ifdef SKIP_ASM
-void func_0031FE28() {}
+// dlmalloc 2.7's malloc_stats; its printing is compiled out.
+void cDynamicMemMan::dlmalloc_stats() {}
 #endif
 
 INCLUDE_ASM("bx/dynamicmem", dlmallopt__14cDynamicMemManii);
@@ -1238,9 +1239,10 @@ void cDynamicMemMan::free(void* ptr)
 }
 #endif
 
-INCLUDE_ASM("bx/dynamicmem", func_003200E0__Fv);
+INCLUDE_ASM("bx/dynamicmem", validate__14cDynamicMemMan);
 #ifdef SKIP_ASM
-void func_003200E0() {}
+// Checks the heap in debug builds (PSP: do_check_malloc_state); empty in retail and in July 17.
+void cDynamicMemMan::validate() {}
 #endif
 
 INCLUDE_RODATA("bx/dynamicmem", _vt$16cPS2ExecutionMan);

@@ -95,6 +95,7 @@ struct CameraCollisionCallback {
 class cCameraTriggerMan {
 public:
     void loadTriggersIfNotStreaming(const char* name); // PSP name
+    static void mergeCamFiles(); // PSP name; empty
     void checkCollisions(cRider& rider); // PSP name
     static void doTriggerAction(cCTAction* action, cRider& rider); // PSP name
     cCameraTriggerMan(); // PSP name

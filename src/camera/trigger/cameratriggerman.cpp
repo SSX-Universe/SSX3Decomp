@@ -171,9 +171,10 @@ void cCameraTriggerMan::cleanupOnExit()
 }
 #endif
 
-INCLUDE_ASM("camera/trigger/cameratriggerman", func_0016CA08__Fv);
+INCLUDE_ASM("camera/trigger/cameratriggerman", mergeCamFiles__17cCameraTriggerMan);
 #ifdef SKIP_ASM
-void func_0016CA08() {}
+// Empty in retail and in the PSP build.
+void cCameraTriggerMan::mergeCamFiles() {}
 #endif
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", loadTriggersIfNotStreaming__17cCameraTriggerManPCc);

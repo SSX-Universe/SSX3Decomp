@@ -312,6 +312,9 @@ public:
     void gainFocus(int startupFlag);
     void loseFocus();
     void update();
+    // PSP names; empty.
+    void writeToReplayFrame(cReplayFramePtr* data) {}
+    void readFromReplayFrame(cReplayFramePtr* data) {}
 };
 
 

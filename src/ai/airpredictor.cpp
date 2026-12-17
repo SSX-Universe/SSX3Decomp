@@ -216,9 +216,10 @@ float cAirPredictor::simOneTick(const t4Vector& position, const t4Vector& veloci
 }
 #endif
 
-INCLUDE_ASM("ai/airpredictor", func_00113A98__Fv);
+INCLUDE_ASM("ai/airpredictor", debugRender__13cAirPredictor);
 #ifdef SKIP_ASM
-void func_00113A98() {}
+// Draws the predicted path in the PSP debug build; empty in retail.
+void cAirPredictor::debugRender() {}
 #endif
 
 INCLUDE_ASM("ai/airpredictor", writeToReplayFrame__13cAirPredictorP15cReplayFramePtr);

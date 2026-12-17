@@ -266,6 +266,7 @@ public:
     void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
     void renderModels(const FrustumIntersector& frustum); // PSP name
     void renderPatches(const FrustumIntersector& frustum); // PSP name
+    void updateDebug(); // PSP name; empty in retail
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name
     void preUpdateOnline(); // PSP name

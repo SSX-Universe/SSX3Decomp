@@ -465,7 +465,7 @@ void cFERider::update()
         }
         updateModelPose();
         updateAttachedEmitters(mpAttachedEmitterFX);
-        func_002ECF78(mpBoltOnFX);
+        updateBoltOnFX(mpBoltOnFX);
     }
 }
 #endif

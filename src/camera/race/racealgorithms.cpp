@@ -505,38 +505,39 @@ float func_001635C8()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635D8__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", doRenderAirPositionGraph__Fv);
 #ifdef SKIP_ASM
-int func_001635D8()
+// PSP names: whether to draw the curves' debug graphs; always false here and in the PSP build.
+bool doRenderAirPositionGraph()
 {
-    return 0;
+    return false;
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_001635E0__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", doRenderAirTargetGraph__Fv);
 #ifdef SKIP_ASM
-int func_001635E0()
+bool doRenderAirTargetGraph()
 {
-    return 0;
+    return false;
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", getLastPositionCSI__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getAirPositionCamCSI__Fv);
 #ifdef SKIP_ASM
 // The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters).
 extern cCubicSplineInterpolant* positionCSI;
 extern cCubicSplineInterpolant* targetCSI;
 extern cCubicSplineInterpolant* halfpipeAngleCSI;
 
-cCubicSplineInterpolant* getLastPositionCSI()
+cCubicSplineInterpolant* getAirPositionCamCSI()
 {
     return positionCSI;
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", getLastTargetCSI__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getAirTargetCamCSI__Fv);
 #ifdef SKIP_ASM
-cCubicSplineInterpolant* getLastTargetCSI()
+cCubicSplineInterpolant* getAirTargetCamCSI()
 {
     return targetCSI;
 }
@@ -545,7 +546,7 @@ cCubicSplineInterpolant* getLastTargetCSI()
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 #ifdef SKIP_ASM
 // Set while the air camera's curves run, with the two curves they read (unnamed debug globals; see
-// getLastPositionCSI/getLastTargetCSI above).
+// getAirPositionCamCSI/getAirTargetCamCSI above).
 extern int splineReady;
 
 // Adds the jump camera's vertical swoop: at take-off builds height curves for the look-at point and the eye (13 keys
@@ -822,17 +823,17 @@ void cLookAtChaseAlgorithm::updateRailCam(const cChaseSetup& setup, float height
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00164868__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", doRenderHalfPipeAngleGraph__Fv);
 #ifdef SKIP_ASM
-int func_00164868()
+bool doRenderHalfPipeAngleGraph()
 {
-    return 0;
+    return false;
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", getLastHalfpipeAngleCSI__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", getHalfPipeAngleCSI__Fv);
 #ifdef SKIP_ASM
-cCubicSplineInterpolant* getLastHalfpipeAngleCSI()
+cCubicSplineInterpolant* getHalfPipeAngleCSI()
 {
     return halfpipeAngleCSI;
 }
@@ -1598,24 +1599,24 @@ INCLUDE_ASM("camera/race/racealgorithms", getTarget__22cChaseCameraController);
 // Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00167FF8__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", switchCamera_EndInstantReplay__22cChaseCameraController);
 #ifdef SKIP_ASM
-void func_00167FF8() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00168000__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", switchCamera_InstantReplay__22cChaseCameraController12eCamAlgoType);
 #ifdef SKIP_ASM
-void func_00168000() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00168008__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", switchCamera_EndScript__22cChaseCameraController);
 #ifdef SKIP_ASM
-void func_00168008() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00168010__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", switchCamera_Script__22cChaseCameraController12eCamAlgoTypef);
 #ifdef SKIP_ASM
-void func_00168010() {}
+// Out-of-line copy of the header inline (#pragma implementation).
 #endif
 
 INCLUDE_ASM("camera/race/racealgorithms", getPreferredChaseAlgorithm__22cChaseCameraController);
