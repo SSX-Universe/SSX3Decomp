@@ -50,7 +50,7 @@
 // The 2D renderer object (one byte; created here, its class isn't named yet).
 extern void* G2D;
 // The load icon's embedded shape file.
-extern char D_0047AB40[];
+extern char kLoadIconShape[]; // descriptive name
 // "load", in retail small data (shared, so not a literal here).
 extern char D_004A28B0[];
 
@@ -188,7 +188,7 @@ void cSSXApp::init(int ac, char** av)
     parseCommandLine(ac, av);
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
-        SHAPE_locate(D_0047AB40, D_004A28B0), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
+        SHAPE_locate(kLoadIconShape, D_004A28B0), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
     cGraphicsMan::TheGraphicsMan->UploadTextures();
     LoadIndicator = new ("LoadIndicator", 0, 0) cLoadIndicator;
     setNextModule(new ("PreStartScreen", 0x100, 0) cPreStartScreen);
@@ -1246,5 +1246,5 @@ INCLUDE_RODATA("main/ssxapp", D_0047AB18);
 
 INCLUDE_RODATA("main/ssxapp", D_0047AB30);
 
-INCLUDE_RODATA("main/ssxapp", D_0047AB40);
+INCLUDE_RODATA("main/ssxapp", kLoadIconShape);
 

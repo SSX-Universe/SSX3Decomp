@@ -166,10 +166,10 @@ void cBEProfileLib::initAggression(int character)
     tBERelationDB relation = kDefaultRelation[0];
     for (int i = 0; i < 10; i++) {
         mAggression[i] = relation;
-        if (i == D_004406F8[character].Unknown4) {
+        if (i == kRivalPairs[character].Unknown4) {
             mAggression[i].aggState = kAGG_FRIEND;
             mAggression[i].aggLevel = kAGG_NONE;
-        } else if (i == D_004406F8[character].Unknown8) {
+        } else if (i == kRivalPairs[character].Unknown8) {
             mAggression[i].aggState = kAGG_ENEMY;
             mAggression[i].aggLevel = kAGG_MOD;
         }

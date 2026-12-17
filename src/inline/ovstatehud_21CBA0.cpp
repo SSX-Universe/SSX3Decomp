@@ -477,10 +477,10 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     if (pct <= 0.0f) {
         return;
     }
-    static t2Vector inset(3.0f, 3.0f);
+    static t2Vector kMeterOffset(3.0f, 3.0f); // PSP name
     t2Vector border;
-    border.Vector.X = inset.Vector.X * scale.Vector.X;
-    border.Vector.Y = inset.Vector.Y * scale.Vector.Y;
+    border.Vector.X = kMeterOffset.Vector.X * scale.Vector.X;
+    border.Vector.Y = kMeterOffset.Vector.Y * scale.Vector.Y;
     t2Vector fillSize;
     fillSize.Vector.X = (size.Vector.X - (border.Vector.X + border.Vector.X)) * pct;
     fillSize.Vector.Y = size.Vector.Y - (border.Vector.Y + border.Vector.Y);
