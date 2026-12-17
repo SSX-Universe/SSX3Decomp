@@ -61,15 +61,15 @@ struct tDisplayMode {
 };
 
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
-// mShdwProjPos and mShdwClipMat are the PSP tShdwRend names (same use: the clip matrix is what CheckProjectiveTexturesHits
-// clips the box with); the PSP calls the other two mShdwProjMat and mShdwTexID, not applied yet because
-// render/ps2bezierman uses them. The PS2 layout differs from the PSP's.
+// The m names are the PSP tShdwRend names (same use: the clip matrix is what CheckProjectiveTexturesHits clips the box
+// with, and the projection matrix is uploaded for each projected texture pass).
+// The PS2 layout differs from the PSP's.
 struct tShdwRend {
     /* 0x00 */ t4Vector mShdwProjPos;
     /* 0x10 */ t4Matrix mShdwClipMat;
-    /* 0x50 */ t4Matrix Matrix2; // PSP mShdwProjMat: uploaded for each projected texture pass
+    /* 0x50 */ t4Matrix mShdwProjMat;
     /* 0x90 */ float Value;
-    /* 0x94 */ int TextureId; // PSP mShdwTexID
+    /* 0x94 */ int mShdwTexID;
     /* 0x98 */ char Unknown98[0x8];
 };
 
@@ -288,14 +288,14 @@ public:
         sDrawState* drawState = m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-            int unknown = deferMan->Unknown69CC0;
+            int unknown = deferMan->mCurViewState;
             // Retail indexes the uncached packet array by shifting (DevvyDont's form); &packets[n++] gives other registers.
             tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
                 (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
             packet->End = end;
-            packet->Unknown1C = unknown;
+            packet->ViewState = unknown;
             packet->Flag = flag;
         }
     }
@@ -433,10 +433,9 @@ public:
     // Names marked "descriptive" have no PSP or prototype source (style guide: descriptive names); "PSP" names
     // match a cPSPGraphicsMan member used the same way; "July 17" names come from that prototype's asserts.
     /* 0x13E8 */ t4Matrix* BlendedMatrixBuffer; // descriptive: where GenerateBlendedMatrices writes when given no output (the scratchpad, Init)
-    // The PSP and July 17 call these two mNumShdw and mShdwRend (assert "mNumShdw < kMaxShadow" in
-    // AddProjectiveTexture); not renamed yet because render/ps2bezierman uses them.
-    /* 0x13EC */ int NumProjTextures; // GetNumProjTextures in the July 17 prototype
-    /* 0x13F0 */ tShdwRend ProjTextures[8];
+    // PSP and July 17 names (assert "mNumShdw < kMaxShadow" in AddProjectiveTexture; GetNumProjTextures returns it).
+    /* 0x13EC */ int mNumShdw;
+    /* 0x13F0 */ tShdwRend mShdwRend[8];
     /* 0x18F0 */ cPS2DeferManager* mpDeferMan; // GetDeferMan in the July 17 prototype (next to the texture manager)
     /* 0x18F4 */ cPS2TexMan* mTexMan; // July 17 asserts "mTexMan->GetTextureWidth(iTexId) == pShp->width" (its 0xD24, next to the defer manager)
     /* 0x18F8 */ int TextureUsed[2000];
@@ -545,7 +544,7 @@ public:
     /* 0x6B30 */ t4Matrix ScreenNetMatrix; // ScreenMatrix * view, the transform GetOutCode uses (ComputeNetMatrix builds it)
     /* 0x6B70 */ t4Vector ScreenMin;       // the viewport's near corner in GS coordinates (the outcode bounds)
     /* 0x6B80 */ t4Vector ScreenMax;       // its far corner
-    /* 0x6B90 */ int Unknown6B90; // 1 while the net matrices are current (ComputeNetMatrix sets it, view changes clear it); not renamed yet because render/ps2bezierman uses it
+    /* 0x6B90 */ int NetMatrixValid; // 1 while the net matrices are current (ComputeNetMatrix sets it, view changes clear it)
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x8];
     /* 0x6BB0 */ cIrradiance mIrradiance; // GetIrradiance returns it (the PSP keeps a tIrradianceInfo, m_irradianceInfo; July 17's
@@ -666,17 +665,17 @@ inline const t4Matrix& cPS2GraphicsMan::GetGuardBandMatrix()
 
 inline void cPS2GraphicsMan::ClearProjTextures()
 {
-    NumProjTextures = 0;
+    mNumShdw = 0;
 }
 
 inline int cPS2GraphicsMan::GetNumProjTextures() const
 {
-    return NumProjTextures;
+    return mNumShdw;
 }
 
 inline const tShdwRend& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
 {
-    return ProjTextures[index];
+    return mShdwRend[index];
 }
 
 inline void cPS2GraphicsMan::SetVifCodeState(VifCodeState state)
@@ -799,7 +798,7 @@ inline void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned l
     cPS2DeferManager* deferMan = mpDeferMan;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
+        int unknown = deferMan->mCurViewState;
         // The packet is written through the uncached alias of the packet array (address | 0x30000000), so the index
         // is added to the aliased address.
         tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
@@ -807,7 +806,7 @@ inline void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned l
         packet->DrawState = *drawState;
         packet->Start = start;
         packet->End = end;
-        packet->Unknown1C = unknown;
+        packet->ViewState = unknown;
         packet->Flag = flag;
     }
 }
@@ -850,7 +849,7 @@ inline void cPS2GraphicsMan::PopView()
 {
     CurrentView--;
     mViewStackIdx--;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 // A view looking from position with the three angles (rotations about x, z and y, in that order; the world is
@@ -889,13 +888,13 @@ inline void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, c
         :
         : "r"(CurrentView), "o"(offset)
         : "memory");
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 inline void cPS2GraphicsMan::SetView(const t4Matrix& view)
 {
     *CurrentView = view;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 inline const t4Matrix& cPS2GraphicsMan::GetView()
@@ -906,25 +905,25 @@ inline const t4Matrix& cPS2GraphicsMan::GetView()
 inline void cPS2GraphicsMan::AppendView(const t4Matrix& view)
 {
     *CurrentView *= view;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 inline void cPS2GraphicsMan::IdentityView()
 {
     *CurrentView = t4Matrix::Identity;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 inline void cPS2GraphicsMan::TranslateView(const t4Vector& translation)
 {
     CurrentView->translate(translation);
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 inline void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 {
     CurrentView->rotate(axis, angle);
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 
 // The integer depth-sort key of a point: rebuilds the matrices first when they are stale, then on VU0 transforms the
@@ -933,7 +932,7 @@ inline void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 inline int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 {
     long sortZ;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     __asm__ __volatile__("lqc2      $vf5, 0x5920(%1)

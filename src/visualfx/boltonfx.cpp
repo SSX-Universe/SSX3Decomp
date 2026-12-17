@@ -119,16 +119,16 @@ void cBoltOnFXInterface::assignCharBolts()
     count = db->getNumCharBolts(charID);
     tCharBolt* bolt = db->getCharBolts(charID);
     for (int i = 0; i < count; i++, bolt++) {
-        int kind = bolt->Unknown11;
+        int kind = bolt->SpecialID;
         if (kind == -1) {
             continue;
         }
         tBEProfileSlot* slot = career->findSlot(bolt->BoltID);
-        if (charID < 10 && !(slot->Unknown2 & 0x10)) {
+        if (charID < 10 && !(slot->Flags & 0x10)) {
             continue;
         }
         for (int j = 0; j < 2; j++) {
-            int item = bolt->Unknown12[j];
+            int item = bolt->SpecialIDs[j];
             if (item == -1) {
                 continue;
             }

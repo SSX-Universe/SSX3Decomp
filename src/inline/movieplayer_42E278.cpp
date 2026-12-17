@@ -93,7 +93,7 @@ INCLUDE_ASM("inline/movieplayer_42E278", __vn__Q24RCMP7DECODERUi);
 #ifdef SKIP_ASM
 void* RCMP::DECODER::operator new[](unsigned int size)
 {
-    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
 }
 #endif
 
@@ -101,7 +101,7 @@ INCLUDE_ASM("inline/movieplayer_42E278", __nw__Q24RCMP7DECODERUi);
 #ifdef SKIP_ASM
 void* RCMP::DECODER::operator new(unsigned int size)
 {
-    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
 }
 #endif
 
@@ -122,11 +122,11 @@ INCLUDE_ASM("inline/movieplayer_42E278", Update__Q24RCMP11AV_MS_TIMER);
 void RCMP::AV_MS_TIMER::Update()
 {
     unsigned int now = TIMER_gettick();
-    if (Unknown10 == 0x1000) {
-        Unknown8 += (unsigned int)(now - Unknown0);
+    if (m_Speed == 0x1000) {
+        m_AccTime += (unsigned int)(now - m_OldTime);
     } else {
-        Unknown8 += ((unsigned long)Unknown10 * (now - Unknown0)) >> 12;
+        m_AccTime += ((unsigned long)m_Speed * (now - m_OldTime)) >> 12;
     }
-    Unknown0 = now;
+    m_OldTime = now;
 }
 #endif

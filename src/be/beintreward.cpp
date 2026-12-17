@@ -172,16 +172,16 @@ int cBERewardInterface::pickUnownedBolt(int profile, int character, int category
     int count = 0;
     tCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
-        if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Unknown34)[1] & 1)) {
-            if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {
+        if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Flags)[1] & 1)) {
+            if (!(career.findSlot(bolt->BoltID)->Flags & 2)) {
                 count++;
             }
-        } else if (category == 1 && (bolt->Unknown34 & 0x200)) {
-            if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {
+        } else if (category == 1 && (bolt->Flags & 0x200)) {
+            if (!(career.findSlot(bolt->BoltID)->Flags & 2)) {
                 count++;
             }
-        } else if (category == 2 && (bolt->Unknown34 & 0x400)) {
-            if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {
+        } else if (category == 2 && (bolt->Flags & 0x400)) {
+            if (!(career.findSlot(bolt->BoltID)->Flags & 2)) {
                 count++;
             }
         }
@@ -190,23 +190,23 @@ int cBERewardInterface::pickUnownedBolt(int profile, int character, int category
         int pick = BXrand() % count;
         bolt = db->getCharBolts(character);
         for (int j = 0; j < total; j++, bolt++) {
-            if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Unknown34)[1] & 1)) {
+            if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Flags)[1] & 1)) {
                 int id = bolt->BoltID;
-                if (!(career.findSlot(id)->Unknown2 & 2)) {
+                if (!(career.findSlot(id)->Flags & 2)) {
                     if (--pick < 0) {
                         return id;
                     }
                 }
-            } else if (category == 1 && (bolt->Unknown34 & 0x200)) {
+            } else if (category == 1 && (bolt->Flags & 0x200)) {
                 int id = bolt->BoltID;
-                if (!(career.findSlot(id)->Unknown2 & 2)) {
+                if (!(career.findSlot(id)->Flags & 2)) {
                     if (--pick < 0) {
                         return id;
                     }
                 }
-            } else if (category == 2 && (bolt->Unknown34 & 0x400)) {
+            } else if (category == 2 && (bolt->Flags & 0x400)) {
                 int id = bolt->BoltID;
-                if (!(career.findSlot(id)->Unknown2 & 2)) {
+                if (!(career.findSlot(id)->Flags & 2)) {
                     if (--pick < 0) {
                         return id;
                     }
@@ -229,8 +229,8 @@ int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
     int count = 0;
     tCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
-        if (bolt->Unknown34 & 0x800) {
-            if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {
+        if (bolt->Flags & 0x800) {
+            if (!(career.findSlot(bolt->BoltID)->Flags & 2)) {
                 count++;
             }
         }
@@ -239,9 +239,9 @@ int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
         int pick = BXrand() % count;
         bolt = db->getCharBolts(character);
         for (int j = 0; j < total; j++, bolt++) {
-            if (bolt->Unknown34 & 0x800) {
+            if (bolt->Flags & 0x800) {
                 int id = bolt->BoltID;
-                if (!(career.findSlot(id)->Unknown2 & 2)) {
+                if (!(career.findSlot(id)->Flags & 2)) {
                     if (--pick < 0) {
                         return id;
                     }
@@ -714,7 +714,7 @@ INCLUDE_ASM("be/beintreward", isSongInPlayList__C18cBERewardInterfaceiii);
 bool cBERewardInterface::isSongInPlayList(int profile, int character, int song) const
 {
     cBEProfileLib& record = cBELibrary::getCareer(profile, character);
-    return (*reinterpret_cast<unsigned long*>(record.UnknownF78) >> song) & 1;
+    return (*reinterpret_cast<unsigned long*>(record.iPlayList) >> song) & 1;
 }
 #endif
 
@@ -833,7 +833,7 @@ INCLUDE_ASM("be/beintreward", buySong__C18cBERewardInterfaceiiib);
 int cBERewardInterface::buySong(int profile, int character, int song, bool charge) const
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
-    cBELibrary::getCareer(profile, character).UnknownF70 |= static_cast<unsigned long>(1) << song;
+    cBELibrary::getCareer(profile, character).iOwnedSongList |= static_cast<unsigned long>(1) << song;
     if (charge) {
         econ->reduceMoney(profile, static_cast<eBECharacters>(character), 5000);
     }
@@ -870,7 +870,7 @@ INCLUDE_ASM("be/beintreward", getOwnedSongList__C18cBERewardInterfaceii);
 unsigned long cBERewardInterface::getOwnedSongList(int profile, int character) const
 {
     cBEProfileLib& record = cBELibrary::getCareer(profile, character);
-    return record.UnknownF70;
+    return record.iOwnedSongList;
 }
 #endif
 
@@ -879,7 +879,7 @@ INCLUDE_ASM("be/beintreward", getPlayList__C18cBERewardInterfaceii);
 unsigned long cBERewardInterface::getPlayList(int profile, int character) const
 {
     cBEProfileLib& record = cBELibrary::getCareer(profile, character);
-    return *reinterpret_cast<unsigned long*>(record.UnknownF78);
+    return *reinterpret_cast<unsigned long*>(record.iPlayList);
 }
 #endif
 
@@ -887,7 +887,7 @@ INCLUDE_ASM("be/beintreward", getNumOwnedSongs__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getNumOwnedSongs(int profile, int character) const
 {
-    return countOwnedRewards(64, reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].UnknownF70));
+    return countOwnedRewards(64, reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].iOwnedSongList));
 }
 #endif
 
@@ -895,7 +895,7 @@ INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
 {
-    return countOwnedRewards(64, cBELibrary::profileLib[profile].charProfile[character].UnknownF78);
+    return countOwnedRewards(64, cBELibrary::profileLib[profile].charProfile[character].iPlayList);
 }
 #endif
 
@@ -911,7 +911,7 @@ INCLUDE_ASM("be/beintreward", setOwnedSongList__C18cBERewardInterfaceiiUl);
 #ifdef SKIP_ASM
 void cBERewardInterface::setOwnedSongList(int profile, int character, unsigned long songs) const
 {
-    cBELibrary::getCareer(profile, character).UnknownF70 = songs;
+    cBELibrary::getCareer(profile, character).iOwnedSongList = songs;
 }
 #endif
 
@@ -919,7 +919,7 @@ INCLUDE_ASM("be/beintreward", setPlayList__C18cBERewardInterfaceiiUl);
 #ifdef SKIP_ASM
 void cBERewardInterface::setPlayList(int profile, int character, unsigned long songs) const
 {
-    *reinterpret_cast<unsigned long*>(cBELibrary::getCareer(profile, character).UnknownF78) = songs;
+    *reinterpret_cast<unsigned long*>(cBELibrary::getCareer(profile, character).iPlayList) = songs;
 }
 #endif
 
@@ -1617,7 +1617,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
         bolt[0] = getNumUnownedBolts(profile, character);
         break;
     }
-    setBit(award, career.UnknownF28);
+    setBit(award, career.mAwardsReceived);
     if (cheatChar != 0) {
         awards.setAward(award, 8, cheatChar);
         buyCheatChar(profile, character, cheatChar, false);
@@ -1656,7 +1656,7 @@ INCLUDE_ASM("be/beintreward", isAwardReceived__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isAwardReceived(int profile, int character, int award) const
 {
-    return isBitSet(award, cBELibrary::getCareer(profile, character).UnknownF28);
+    return isBitSet(award, cBELibrary::getCareer(profile, character).mAwardsReceived);
 }
 #endif
 

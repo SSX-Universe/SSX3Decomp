@@ -134,7 +134,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", updateNetMat__15cPS2GraphicsMan);
 // Kept in this unit: GetNetMatrix (in the header) calls it, and from the header GCC inlines it there.
 void cPS2GraphicsMan::updateNetMat()
 {
-    if (!Unknown6B90) {
+    if (!NetMatrixValid) {
         ComputeNetMatrix();
     }
 }

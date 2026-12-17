@@ -8,11 +8,11 @@ struct tPatchRecord;
 struct tPatchEntry;
 struct tMixedPatchEntry;
 
-// One 12-byte entry of the cache's per-level tables (no source name).
+// One 12-byte entry of the cache's per-level tables (no source name; descriptive member names).
 struct tBezierCacheEntry {
     /* 0x0 */ tPatchRecord* Patch;
-    /* 0x4 */ unsigned int Unknown4;
-    /* 0x8 */ int Unknown8; // -1 when unused
+    /* 0x4 */ unsigned int Flags; // a bit per view the entry was used in, and 4 and 8 (Age clears them in turn)
+    /* 0x8 */ int NrmBlock; // the entry's block of the normal cache; -1 when unused
 };
 
 // One square grid of n x n vectors, as the cache allocates them per entry or block (no source name). The empty
@@ -49,31 +49,51 @@ struct tBezierCache {
     void markUsed(int count, const tMixedPatchEntry* entries, int level, int view);
     void Age(); // unnamed; DrawPatches calls it in view 0
 
+    // The July 17 asserts name mCacheSize, mFreeListSP, mNrmCacheSize, mFreeNrmListSP and the m4x4CacheRecord set
+    // ("m4x4CacheRecord == NULL" in beziercache.cpp). The other per-size members are named after their memory
+    // tracker labels in the same way ("4x4CacheRecord" etc.); those and the per-level arrays are descriptive names.
     /* 0x000 */ int mCacheSize[3];                     // entries per level
-    /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry
-    /* 0x018 */ tBezierCacheEntry* Unknown018[3]; // the same buffers as entries
-    /* 0x024 */ int* Unknown024[3];                    // "4x4FreeList" etc.
-    /* 0x030 */ int* Unknown030[3];                    // the same: free entry indices
-    /* 0x03C */ int mFreeListSP[3];                     // number of free entry indices
-    /* 0x048 */ t3Vector* Unknown048[3];               // "4x4PosCache" etc.: a 4x4/6x6/8x8 grid per entry
-    /* 0x054 */ t2Vector* Unknown054[3];               // "4x4UVCache" etc.: a grid per entry
-    /* 0x060 */ t2Vector* Unknown060[3];               // "4x4LMUVCache" etc.: a grid per entry
-    // Per level, one (u^3, u^2, u, 1) row for each grid step u = i / (n - 1).
-    /* 0x070 */ t4Vector Unknown070[4];
-    /* 0x0B0 */ t4Vector Unknown0B0[6];
-    /* 0x110 */ t4Vector Unknown110[8];
-    /* 0x190 */ t4Vector* Unknown190[3];               // Unknown070, Unknown0B0 and Unknown110
-    /* 0x19C */ int Unknown19C[3];                     // grid vertices along one side: 4, 6 and 8
-    /* 0x1A8 */ int mNrmCacheSize[3];                     // blocks per level
-    /* 0x1B4 */ t3Vector* Unknown1B4[3];               // "4x4NrmCache" etc.: a grid per block
-    /* 0x1C0 */ int* Unknown1C0[3];                    // "4x4FreeNrmList" etc.
-    /* 0x1CC */ int* Unknown1CC[3];                    // the same: free block indices
-    /* 0x1D8 */ int mFreeNrmListSP[3];                     // number of free block indices
-    // Per level, the derivative rows (3u^2, 2u, 1, 0).
-    /* 0x1F0 */ t4Vector Unknown1F0[4];
-    /* 0x230 */ t4Vector Unknown230[6];
-    /* 0x290 */ t4Vector Unknown290[8];
-    /* 0x310 */ t4Vector* Unknown310[3];               // Unknown1F0, Unknown230 and Unknown290
+    /* 0x00C */ char* m4x4CacheRecord;                 // the entry buffers, 12 bytes per entry
+    /* 0x010 */ char* m6x6CacheRecord;
+    /* 0x014 */ char* m8x8CacheRecord;
+    /* 0x018 */ tBezierCacheEntry* mCacheRecord[3];    // descriptive name: the same buffers as entries
+    /* 0x024 */ int* m4x4FreeList;                     // descriptive names (labels "4x4FreeList" etc.)
+    /* 0x028 */ int* m6x6FreeList;
+    /* 0x02C */ int* m8x8FreeList;
+    /* 0x030 */ int* mFreeList[3];                     // descriptive name: the same, free entry indices
+    /* 0x03C */ int mFreeListSP[3];                    // number of free entry indices
+    // Descriptive names (labels "4x4PosCache", "4x4UVCache", "4x4LMUVCache" etc.): a 4x4/6x6/8x8 grid per entry.
+    /* 0x048 */ t3Vector* m4x4PosCache;
+    /* 0x04C */ t3Vector* m6x6PosCache;
+    /* 0x050 */ t3Vector* m8x8PosCache;
+    /* 0x054 */ t2Vector* m4x4UVCache;
+    /* 0x058 */ t2Vector* m6x6UVCache;
+    /* 0x05C */ t2Vector* m8x8UVCache;
+    /* 0x060 */ t2Vector* m4x4LMUVCache;
+    /* 0x064 */ t2Vector* m6x6LMUVCache;
+    /* 0x068 */ t2Vector* m8x8LMUVCache;
+    // Per level, one (u^3, u^2, u, 1) row for each grid step u = i / (n - 1). Descriptive names, after the July 17
+    // accessors cPS2BezierMan::GetBezST and GetBezdST, which return mBezST[0] and mBezdST[0].
+    /* 0x070 */ t4Vector m4x4BezST[4];
+    /* 0x0B0 */ t4Vector m6x6BezST[6];
+    /* 0x110 */ t4Vector m8x8BezST[8];
+    /* 0x190 */ t4Vector* mBezST[3];                   // m4x4BezST, m6x6BezST and m8x8BezST
+    /* 0x19C */ int mGridSize[3];                      // descriptive name: grid vertices along one side, 4, 6 and 8
+    /* 0x1A8 */ int mNrmCacheSize[3];                  // blocks per level
+    // Descriptive names (labels "4x4NrmCache" and "4x4FreeNrmList" etc.).
+    /* 0x1B4 */ t3Vector* m4x4NrmCache;                // a grid per block
+    /* 0x1B8 */ t3Vector* m6x6NrmCache;
+    /* 0x1BC */ t3Vector* m8x8NrmCache;
+    /* 0x1C0 */ int* m4x4FreeNrmList;
+    /* 0x1C4 */ int* m6x6FreeNrmList;
+    /* 0x1C8 */ int* m8x8FreeNrmList;
+    /* 0x1CC */ int* mFreeNrmList[3];                  // the same, free block indices
+    /* 0x1D8 */ int mFreeNrmListSP[3];                 // number of free block indices
+    // Per level, the derivative rows (3u^2, 2u, 1, 0) (descriptive names).
+    /* 0x1F0 */ t4Vector m4x4BezdST[4];
+    /* 0x230 */ t4Vector m6x6BezdST[6];
+    /* 0x290 */ t4Vector m8x8BezdST[8];
+    /* 0x310 */ t4Vector* mBezdST[3];                  // m4x4BezdST, m6x6BezdST and m8x8BezdST
 };
 
 #endif /* RENDER_BEZIERCACHE_H */

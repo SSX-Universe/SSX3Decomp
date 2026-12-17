@@ -11,8 +11,8 @@ INCLUDE_ASM("be/bedbprofile", _$_13cBEProfileLib);
 #ifdef SKIP_ASM
 cBEProfileLib::~cBEProfileLib()
 {
-    delete[] Unknown288;
-    Unknown288 = 0;
+    delete[] mpSlotIndex;
+    mpSlotIndex = 0;
 }
 #endif
 
@@ -24,36 +24,36 @@ extern const char D_0045A7A8[];
 void cBEProfileLib::equipDefaultBolts()
 {
     cBEBoltDB* db = &gBoltDB;
-    int numDefaults = db->getNumTableDRecords(UnknownBC0);
-    tBEBoltRecordC* defaults = db->getTableDRecords(UnknownBC0);
+    int numDefaults = db->getNumTableDRecords(mCharacterID);
+    tBEBoltRecordC* defaults = db->getTableDRecords(mCharacterID);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         setBoltEquipped(defaults->Unknown06, 1);
     }
-    for (int i = 0; i < Unknown28C; i++) {
-        tBEProfileSlot* slot = &Unknown290[i];
-        if (slot->Unknown2 & 0x10) {
-            slot->Unknown2 |= 0x26;
+    for (int i = 0; i < mNumSlots; i++) {
+        tBEProfileSlot* slot = &mSlots[i];
+        if (slot->Flags & 0x10) {
+            slot->Flags |= 0x26;
         }
     }
-    int numBolts = db->getNumCharBolts(UnknownBC0);
-    tCharBolt* bolt = db->getCharBolts(UnknownBC0);
+    int numBolts = db->getNumCharBolts(mCharacterID);
+    tCharBolt* bolt = db->getCharBolts(mCharacterID);
     bool changed = false;
     for (int j = 0; j < numBolts; j++, bolt++) {
-        if (bolt->getUnknown0E() == 0) {
-            findSlot(bolt->BoltID)->Unknown2 |= 2;
-        } else if (bolt->getUnknown0E() == -1) {
-            findSlot(bolt->BoltID)->Unknown2 |= 2;
+        if (bolt->getCost() == 0) {
+            findSlot(bolt->BoltID)->Flags |= 2;
+        } else if (bolt->getCost() == -1) {
+            findSlot(bolt->BoltID)->Flags |= 2;
             setBoltEquipped(bolt->BoltID, 1);
             changed = true;
         }
     }
     if (changed) {
-        for (int k = 0; k < Unknown28C; k++) {
-            tBEProfileSlot* slot = &Unknown290[k];
-            if (slot->Unknown2 & 0x10) {
-                slot->Unknown2 |= 6;
+        for (int k = 0; k < mNumSlots; k++) {
+            tBEProfileSlot* slot = &mSlots[k];
+            if (slot->Flags & 0x10) {
+                slot->Flags |= 6;
             } else {
-                slot->Unknown2 &= ~4;
+                slot->Flags &= ~4;
             }
         }
     }
@@ -64,13 +64,13 @@ INCLUDE_ASM("be/bedbprofile", restoreEquipped__13cBEProfileLib);
 #ifdef SKIP_ASM
 void cBEProfileLib::restoreEquipped()
 {
-    int count = Unknown28C;
+    int count = mNumSlots;
     for (int i = 0; i < count; i++) {
-        tBEProfileSlot* slot = &Unknown290[i];
-        if (slot->Unknown2 & 4) {
-            slot->Unknown2 |= 0x10;
+        tBEProfileSlot* slot = &mSlots[i];
+        if (slot->Flags & 4) {
+            slot->Flags |= 0x10;
         } else {
-            slot->Unknown2 &= ~0x10;
+            slot->Flags &= ~0x10;
         }
     }
 }
@@ -139,8 +139,8 @@ void cBEProfileLib::init(int character, int resetSlots)
     statDB = cBELibrary::statDefault[character].start;
     mMoney = 0;
     mTotalMoneyEarned = 0;
-    initAggression(UnknownBC0);
-    initDefaultUberVariants(UnknownBC0, &UnknownBE6);
+    initAggression(mCharacterID);
+    initDefaultUberVariants(mCharacterID, &mBAGTData);
     memset(mCareerHighlights, 0, sizeof(mCareerHighlights));
     memset(&mCareerBests, 0, sizeof(mCareerBests));
     Messages.Count = 0;
@@ -152,7 +152,7 @@ void cBEProfileLib::init(int character, int resetSlots)
     for (int flag = 0; flag < 61; flag++) {
         setFlag(flag, false);
     }
-    MEM_fill(UnknownF28, 0, 4);
+    MEM_fill(mAwardsReceived, 0, 4);
     MEM_fill(bPosters, 0, 0x50);
     mRadioMode = 0;
     locLastHub = kLOCATION_HUB_A;
@@ -183,24 +183,24 @@ void cBEProfileLib::initSlots(int character)
 {
     tCharBolt* bolt = gBoltDB.getCharBolts(character);
     int numBolts = gBoltDB.getNumCharBolts(character);
-    UnknownBC0 = character;
-    Unknown28C = numBolts;
-    if (Unknown288 == 0) {
-        Unknown288 = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
+    mCharacterID = character;
+    mNumSlots = numBolts;
+    if (mpSlotIndex == 0) {
+        mpSlotIndex = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
     }
     int i;
     for (i = 0; i < gTotalNumBolts; i++) {
-        Unknown288[i] = -1;
+        mpSlotIndex[i] = -1;
     }
     for (i = 0; i < numBolts; i++, bolt++) {
-        Unknown290[i].Unknown2 = 0;
-        Unknown290[i].Unknown0 = bolt->getBoltID();
-        Unknown288[bolt->getBoltID()] = i;
+        mSlots[i].Flags = 0;
+        mSlots[i].BoltID = bolt->getBoltID();
+        mpSlotIndex[bolt->getBoltID()] = i;
     }
     for (i = numBolts; i < 525; i++) {
-        tBEProfileSlot* slot = &Unknown290[i];
-        slot->Unknown0 = -1;
-        slot->Unknown2 = 0;
+        tBEProfileSlot* slot = &mSlots[i];
+        slot->BoltID = -1;
+        slot->Flags = 0;
     }
     equipDefaultBolts();
 }
@@ -210,13 +210,13 @@ INCLUDE_ASM("be/bedbprofile", resetSlotFlags__13cBEProfileLib);
 #ifdef SKIP_ASM
 void cBEProfileLib::resetSlotFlags()
 {
-    for (int i = 0; i < Unknown28C; i++) {
-        tBEProfileSlot* slot = &Unknown290[i];
-        if (slot->Unknown2 & 0x20) {
-            slot->Unknown2 |= 0x16;
+    for (int i = 0; i < mNumSlots; i++) {
+        tBEProfileSlot* slot = &mSlots[i];
+        if (slot->Flags & 0x20) {
+            slot->Flags |= 0x16;
         } else {
-            slot->Unknown2 &= ~0x10;
-            slot->Unknown2 &= ~4;
+            slot->Flags &= ~0x10;
+            slot->Flags &= ~4;
         }
     }
 }
@@ -226,10 +226,10 @@ INCLUDE_ASM("be/bedbprofile", getSlotBoltID__13cBEProfileLibi);
 #ifdef SKIP_ASM
 int cBEProfileLib::getSlotBoltID(int slot)
 {
-    if (slot >= Unknown28C) {
+    if (slot >= mNumSlots) {
         return -1;
     } else {
-        return (slot + Unknown290)->Unknown0;
+        return (slot + mSlots)->BoltID;
     }
 }
 #endif
@@ -238,12 +238,12 @@ INCLUDE_ASM("be/bedbprofile", setBoltOwned__13cBEProfileLibib);
 #ifdef SKIP_ASM
 void cBEProfileLib::setBoltOwned(int id, bool value)
 {
-    int slot = Unknown288[id];
-    tBEProfileSlot* entry = slot >= 0 ? &Unknown290[slot] : 0;
+    int slot = mpSlotIndex[id];
+    tBEProfileSlot* entry = slot >= 0 ? &mSlots[slot] : 0;
     if (value) {
-        entry->Unknown2 |= 2;
+        entry->Flags |= 2;
     } else {
-        entry->Unknown2 &= ~2;
+        entry->Flags &= ~2;
     }
 }
 #endif
@@ -253,30 +253,30 @@ INCLUDE_ASM("be/bedbprofile", setBoltEquipped__13cBEProfileLibib);
 int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-    tCharBolt* bolt = db->getBolt(UnknownBC0, boltID);
+    tCharBolt* bolt = db->getBolt(mCharacterID, boltID);
     tBEProfileSlot* slot = findSlot(boltID);
-    int exclusive = bolt->Unknown34 & 1;
+    int exclusive = bolt->Flags & 1;
     bool always = false;
-    if (bolt->Unknown34 & 8)
+    if (bolt->Flags & 8)
         always = true;
     bool wasEquipped = slot->isEquipped();
     if (equip) {
-        slot->Unknown2 |= 0x10;
+        slot->Flags |= 0x10;
     } else {
-        slot->Unknown2 &= ~0x10;
+        slot->Flags &= ~0x10;
     }
     if (equip && wasEquipped) {
         return 1;
     }
     if (equip && exclusive) {
         int parent = bolt->ParentBoltID;
-        tCharBolt* other = db->getChildBolts(UnknownBC0, parent);
-        int count = db->getNumChildBolts(UnknownBC0, parent);
+        tCharBolt* other = db->getChildBolts(mCharacterID, parent);
+        int count = db->getNumChildBolts(mCharacterID, parent);
         for (int i = 0; i < count; i++, other++) {
             int otherID = other->BoltID;
             if (otherID != boltID) {
-                int index = Unknown288[otherID];
-                if (index >= 0 && (Unknown290[index].isEquipped() || (other->Unknown34 & 8))) {
+                int index = mpSlotIndex[otherID];
+                if (index >= 0 && (mSlots[index].isEquipped() || (other->Flags & 8))) {
                     if (!setBoltEquipped(otherID, 0)) {
                         return 0;
                     }
@@ -284,8 +284,8 @@ int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
             }
         }
     } else if (!equip && (wasEquipped || always)) {
-        tCharBolt* child = db->getChildBolts(UnknownBC0, boltID);
-        int count = db->getNumChildBolts(UnknownBC0, boltID);
+        tCharBolt* child = db->getChildBolts(mCharacterID, boltID);
+        int count = db->getNumChildBolts(mCharacterID, boltID);
         for (int i = 0; i < count; i++, child++) {
             if (!setBoltEquipped(child->BoltID, 0)) {
                 return 0;
@@ -307,29 +307,29 @@ int cBEProfileLib::checkBoltRules(int boltID, int equip)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int count = 0;
-    tBEBoltRecordB* rule = db->findGroupRecords(UnknownBC0, boltID, equip, &count);
+    tBEBoltRecordB* rule = db->findGroupRecords(mCharacterID, boltID, equip, &count);
     tBEProfileSlot* slot = findSlot(boltID);
     for (int i = 0; i < count; i++, rule++) {
-        if (rule->Unknown0A == -1) {
+        if (rule->TargetBoltID == -1) {
             continue;
         }
-        if (rule->Unknown06 != -1) {
-            if (findSlot(rule->Unknown06)->isEquipped() != (rule->Unknown05 != 0)) {
+        if (rule->ConditionBoltID != -1) {
+            if (findSlot(rule->ConditionBoltID)->isEquipped() != (rule->ConditionEquipped != 0)) {
                 continue;
             }
         }
-        int otherID = rule->Unknown0A;
+        int otherID = rule->TargetBoltID;
         tBEProfileSlot* other = getSlot(otherID);
         bool equipped = other->isEquipped();
-        if (equipped != (rule->Unknown09 != 0) ||
-            (!equipped && (db->getBolt(UnknownBC0, otherID)->Unknown34 & 8))) {
-            if (other->Unknown0 == boltID) {
-                if (rule->Unknown09) {
-                    slot->Unknown2 |= 0x10;
+        if (equipped != (rule->TargetEquipped != 0) ||
+            (!equipped && (db->getBolt(mCharacterID, otherID)->Flags & 8))) {
+            if (other->BoltID == boltID) {
+                if (rule->TargetEquipped) {
+                    slot->Flags |= 0x10;
                 } else {
-                    slot->Unknown2 &= ~0x10;
+                    slot->Flags &= ~0x10;
                 }
-            } else if (!setBoltEquipped(other->Unknown0, rule->Unknown09 != 0)) {
+            } else if (!setBoltEquipped(other->BoltID, rule->TargetEquipped != 0)) {
                 return 0;
             }
         }
@@ -343,12 +343,12 @@ INCLUDE_ASM("be/bedbprofile", func_001520E8__13cBEProfileLibPi);
 int cBEProfileLib::func_001520E8(int* found)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-    int numBolts = db->getNumCharBolts(UnknownBC0);
-    tCharBolt* bolt = db->getCharBolts(UnknownBC0);
+    int numBolts = db->getNumCharBolts(mCharacterID);
+    tCharBolt* bolt = db->getCharBolts(mCharacterID);
     *found = 0;
     for (int i = 0; i < numBolts; i++, bolt++) {
-        if (bolt->Unknown34 & 0x1000) {
-            if (findSlot(bolt->BoltID)->Unknown2 & 0x10) {
+        if (bolt->Flags & 0x1000) {
+            if (findSlot(bolt->BoltID)->Flags & 0x10) {
                 *found = 1;
                 if (!checkBoltRules(bolt->BoltID, 1)) {
                     return 0;
@@ -366,14 +366,14 @@ int cBEProfileLib::func_001521F0()
 {
     int result = 1;
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-    tBEBoltRecordC* defaults = db->getTableDRecords(UnknownBC0);
-    int numDefaults = db->getNumTableDRecords(UnknownBC0);
+    tBEBoltRecordC* defaults = db->getTableDRecords(mCharacterID);
+    int numDefaults = db->getNumTableDRecords(mCharacterID);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         tCharBolt* list[525];
-        int count = db->listChildBolts(UnknownBC0, defaults->Unknown04, list, -1, 1);
+        int count = db->listChildBolts(mCharacterID, defaults->Unknown04, list, -1, 1);
         int j;
         for (j = 0; j < count; j++) {
-            if ((findSlot(list[j]->BoltID)->Unknown2 & 0x10) && (list[j]->Unknown34 & 0x10)) {
+            if ((findSlot(list[j]->BoltID)->Flags & 0x10) && (list[j]->Flags & 0x10)) {
                 break;
             }
         }
@@ -392,7 +392,7 @@ INCLUDE_ASM("be/bedbprofile", isBoltEquipped__13cBEProfileLibi);
 #ifdef SKIP_ASM
 int cBEProfileLib::isBoltEquipped(int id)
 {
-    return (getSlot(id)->Unknown2 & 0x10) > 0;
+    return (getSlot(id)->Flags & 0x10) > 0;
 }
 #endif
 
@@ -400,7 +400,7 @@ INCLUDE_ASM("be/bedbprofile", hasSlotFlags__13cBEProfileLibii);
 #ifdef SKIP_ASM
 int cBEProfileLib::hasSlotFlags(int id, int mask)
 {
-    return (~static_cast<unsigned short>(getSlot(id)->Unknown2) & mask) == 0;
+    return (~static_cast<unsigned short>(getSlot(id)->Flags) & mask) == 0;
 }
 #endif
 

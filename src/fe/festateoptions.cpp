@@ -125,7 +125,7 @@ INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 // A library item's type (1-3 are the board groups the graphicdelight code unlocks).
 static inline int boltType(const tCharBolt* item)
 {
-    return item->Unknown02[0];
+    return item->StoreID;
 }
 
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
@@ -334,7 +334,7 @@ int CheatToggle(const char* code)
                 int count = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
                 cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {
-                    if (item->Unknown02[0] == 1) {
+                    if (item->StoreID == 1) {
                         career->setBoltOwned(item->BoltID, true);
                     }
                 }

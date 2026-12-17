@@ -5,7 +5,7 @@ INCLUDE_ASM("av/ps2/ps2avplayer", __Q24RCMP11Ps2AvPlayerPCciii);
 #ifdef SKIP_ASM
 RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound)
 {
-    Unknown60 = 0;
+    mStreamer = 0;
     Init(videoFile, 0, videoBufferSize, 0, 0, 0, preload, noSound);
 }
 #endif
@@ -18,7 +18,7 @@ INCLUDE_ASM("av/ps2/ps2avplayer", __Q24RCMP11Ps2AvPlayerPCciT1iii);
 RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                                int preload, int noSound)
 {
-    Unknown60 = 0;
+    mStreamer = 0;
     Init(videoFile, 0, videoBufferSize, audioFile, 0, audioBufferSize, preload, noSound);
 }
 #endif
@@ -31,7 +31,7 @@ INCLUDE_ASM("av/ps2/ps2avplayer", __Q24RCMP11Ps2AvPlayerPCciiT1iiii);
 RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile,
                                int unknown2, int audioBufferSize, int preload, int noSound)
 {
-    Unknown60 = 0;
+    mStreamer = 0;
     Init(videoFile, unknown1, videoBufferSize, audioFile, unknown2, audioBufferSize, preload, noSound);
 }
 #endif
@@ -44,7 +44,7 @@ INCLUDE_ASM("av/ps2/ps2avplayer", __Q24RCMP11Ps2AvPlayerPCciiT1iii);
 RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile,
                                int unknown2, int audioBufferSize, int noSound)
 {
-    Unknown60 = 0;
+    mStreamer = 0;
     Init(videoFile, unknown1, videoBufferSize, audioFile, unknown2, audioBufferSize, 2, noSound);
 }
 #endif
@@ -76,73 +76,73 @@ void RCMP::Ps2AvPlayer::Init(const char* videoFile, int videoDataSize, int video
         noSound = 1;
     }
     MEM_fill(this, 0, sizeof(Ps2AvPlayer));
-    Unknown18 = preload;
-    Unknown1C = noSound;
-    Unknown20 = 0;
-    Unknown28 = 0;
-    Unknown24 = 0;
-    Unknown2C = 0;
-    mCurrentFrame = 0;
-    Unknown5C = 0;
+    mLoadMode = preload;
+    mSndMode = noSound;
+    mVideoData = 0;
+    mAudioData = 0;
+    mVideoLoad = 0;
+    mAudioLoad = 0;
+    mCurFrame = 0;
+    mMSTimer = 0;
     mDecoder = 0;
-    Unknown00 = 0;
+    mAudioPlayer = 0;
     mSubtitleArray = 0;
-    mFrame = 0;
-    Unknown0C = videoFile;
-    Unknown10 = audioFile;
+    mCurRCMPFrame = 0;
+    mVideoFileName = videoFile;
+    mAudioFileName = audioFile;
     if (!MemoryCallbacksSet(&rcmp_sys)) {
         DEBUG_break();
         return;
     }
     if (audioFile != 0) {
-        Unknown14 = 1;
-        Unknown04 = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.Unknown8);
-        Unknown08 = rcmp_sys.Alloc(D_00495230, audioBufferSize, 0, 0, rcmp_sys.Unknown8);
-        Unknown30 = STREAM_create(2, 2, 1, Unknown04, videoBufferSize);
-        Unknown34 = STREAM_create(2, 2, 1, Unknown08, audioBufferSize);
-        STREAM_setpriority(Unknown34, 152, 52);
-        STREAM_setpriority(Unknown30, 152, 52);
-        STREAM_setfilter(Unknown30, 1, 0xFF, 77, 1);
-        STREAM_setfilter(Unknown30, 2, 0, 0, -2);
-        if (Unknown1C == 0) {
-            STREAM_setfilter(Unknown34, 1, 0xFFFF, 17235, 1);
+        mSndFromDifferentFile = 1;
+        mVideoBuffer = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mAudioBuffer = rcmp_sys.Alloc(D_00495230, audioBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mVideoStream = STREAM_create(2, 2, 1, mVideoBuffer, videoBufferSize);
+        mAudioStream = STREAM_create(2, 2, 1, mAudioBuffer, audioBufferSize);
+        STREAM_setpriority(mAudioStream, 152, 52);
+        STREAM_setpriority(mVideoStream, 152, 52);
+        STREAM_setfilter(mVideoStream, 1, 0xFF, 77, 1);
+        STREAM_setfilter(mVideoStream, 2, 0, 0, -2);
+        if (mSndMode == 0) {
+            STREAM_setfilter(mAudioStream, 1, 0xFFFF, 17235, 1);
         } else {
-            STREAM_setfilter(Unknown34, 1, 0xFFFF, 17235, -1);
+            STREAM_setfilter(mAudioStream, 1, 0xFFFF, 17235, -1);
         }
-        STREAM_setfilter(Unknown34, 2, 0, 0, -2);
-        int type = Unknown18;
+        STREAM_setfilter(mAudioStream, 2, 0, 0, -2);
+        int type = mLoadMode;
         if (type == 1) {
-            Unknown2C = ASYNCFILE_load(audioFile, rcmp_sys.Unknown8);
-            Unknown24 = ASYNCFILE_load(videoFile, rcmp_sys.Unknown8);
+            mAudioLoad = ASYNCFILE_load(audioFile, rcmp_sys.m_DefaultMemDir);
+            mVideoLoad = ASYNCFILE_load(videoFile, rcmp_sys.m_DefaultMemDir);
         } else if (type == 0) {
-            Unknown3C = STREAM_queuefile(Unknown34, audioFile, 0, 0);
-            Unknown38 = STREAM_queuefile(Unknown30, videoFile, 0, 0);
+            mAudioRequest = STREAM_queuefile(mAudioStream, audioFile, 0, 0);
+            mVideoRequest = STREAM_queuefile(mVideoStream, videoFile, 0, 0);
         } else if (type == 2) {
-            Unknown38 = STREAM_queuemem(Unknown30, (void*)Unknown0C, videoDataSize, 0);
-            Unknown3C = STREAM_queuemem(Unknown34, (void*)Unknown10, audioDataSize, 0);
+            mVideoRequest = STREAM_queuemem(mVideoStream, (void*)mVideoFileName, videoDataSize, 0);
+            mAudioRequest = STREAM_queuemem(mAudioStream, (void*)mAudioFileName, audioDataSize, 0);
         }
     } else {
-        Unknown14 = 0;
-        Unknown04 = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.Unknown8);
-        Unknown08 = 0;
-        Unknown30 = STREAM_create(2, 3, 2, Unknown04, videoBufferSize);
-        Unknown34 = STREAM_taphandle(Unknown30, 2);
-        STREAM_setpriority(Unknown34, 152, 52);
-        STREAM_setpriority(Unknown30, 152, 52);
-        STREAM_setfilter(Unknown30, 1, 0xFF, 77, 1);
-        STREAM_setfilter(Unknown30, 3, 0, 0, -2);
-        if (Unknown1C == 0) {
-            STREAM_setfilter(Unknown30, 2, 0xFFFF, 17235, 2);
+        mSndFromDifferentFile = 0;
+        mVideoBuffer = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mAudioBuffer = 0;
+        mVideoStream = STREAM_create(2, 3, 2, mVideoBuffer, videoBufferSize);
+        mAudioStream = STREAM_taphandle(mVideoStream, 2);
+        STREAM_setpriority(mAudioStream, 152, 52);
+        STREAM_setpriority(mVideoStream, 152, 52);
+        STREAM_setfilter(mVideoStream, 1, 0xFF, 77, 1);
+        STREAM_setfilter(mVideoStream, 3, 0, 0, -2);
+        if (mSndMode == 0) {
+            STREAM_setfilter(mVideoStream, 2, 0xFFFF, 17235, 2);
         } else {
-            STREAM_setfilter(Unknown30, 2, 0xFFFF, 17235, -1);
+            STREAM_setfilter(mVideoStream, 2, 0xFFFF, 17235, -1);
         }
-        int type = Unknown18;
+        int type = mLoadMode;
         if (type == 1) {
-            Unknown24 = ASYNCFILE_load(videoFile, rcmp_sys.Unknown8);
+            mVideoLoad = ASYNCFILE_load(videoFile, rcmp_sys.m_DefaultMemDir);
         } else if (type == 0) {
-            Unknown38 = STREAM_queuefile(Unknown30, videoFile, 0, 0);
+            mVideoRequest = STREAM_queuefile(mVideoStream, videoFile, 0, 0);
         } else if (type == 2) {
-            Unknown38 = STREAM_queuemem(Unknown30, (void*)Unknown0C, videoDataSize, 0);
+            mVideoRequest = STREAM_queuemem(mVideoStream, (void*)mVideoFileName, videoDataSize, 0);
         }
     }
 }
@@ -187,43 +187,43 @@ RCMP::Ps2AvPlayer::~Ps2AvPlayer()
         delete mDecoder;
         mDecoder = 0;
     }
-    if (Unknown00) {
-        DestroyAudio(Unknown00, 3);
-        Unknown00 = 0;
+    if (mAudioPlayer) {
+        DestroyAudio(mAudioPlayer, 3);
+        mAudioPlayer = 0;
     }
-    if (Unknown5C) {
-        RCMP::rcmp_sys.Free(Unknown5C);
-        Unknown5C = 0;
+    if (mMSTimer) {
+        RCMP::rcmp_sys.Free(mMSTimer);
+        mMSTimer = 0;
     }
-    STREAM_destroy(Unknown30);
-    Unknown30 = 0;
-    if (Unknown14) {
-        STREAM_destroy(Unknown34);
-        Unknown34 = 0;
+    STREAM_destroy(mVideoStream);
+    mVideoStream = 0;
+    if (mSndFromDifferentFile) {
+        STREAM_destroy(mAudioStream);
+        mAudioStream = 0;
     }
-    void* buffer20 = Unknown20;
+    void* buffer20 = mVideoData;
     if (buffer20) {
         tRCMPMemCallbacks callbacks;
         callbacks.size = 0x20;
         RCMPGetFileSysOpts(&callbacks);
         callbacks.Free(buffer20);
-        Unknown20 = 0;
+        mVideoData = 0;
     }
-    void* buffer28 = Unknown28;
+    void* buffer28 = mAudioData;
     if (buffer28) {
         tRCMPMemCallbacks callbacks;
         callbacks.size = 0x20;
         RCMPGetFileSysOpts(&callbacks);
         callbacks.Free(buffer28);
-        Unknown28 = 0;
+        mAudioData = 0;
     }
-    if (Unknown04) {
-        RCMP::rcmp_sys.Free(Unknown04);
-        Unknown04 = 0;
+    if (mVideoBuffer) {
+        RCMP::rcmp_sys.Free(mVideoBuffer);
+        mVideoBuffer = 0;
     }
-    if (Unknown08) {
-        RCMP::rcmp_sys.Free(Unknown08);
-        Unknown08 = 0;
+    if (mAudioBuffer) {
+        RCMP::rcmp_sys.Free(mAudioBuffer);
+        mAudioBuffer = 0;
     }
 }
 #endif
@@ -244,51 +244,51 @@ INCLUDE_ASM("av/ps2/ps2avplayer", GetFirstFrame__Q24RCMP11Ps2AvPlayerUii);
 // Queues the movie's data, builds the audio stream, the decoder and the timer, and returns the first frame.
 RCMP::FRAME* RCMP::Ps2AvPlayer::GetFirstFrame(unsigned int flags, int timeout)
 {
-    STREAM_setpriority(Unknown34, 0x97, 0x33);
-    STREAM_setpriority(Unknown30, 0x97, 0x33);
-    if (Unknown24) {
+    STREAM_setpriority(mAudioStream, 0x97, 0x33);
+    STREAM_setpriority(mVideoStream, 0x97, 0x33);
+    if (mVideoLoad) {
         int size;
-        ASYNCFILE_release(Unknown24, &Unknown20, &size);
-        Unknown38 = STREAM_queuemem(Unknown30, Unknown20, size, 0);
+        ASYNCFILE_release(mVideoLoad, &mVideoData, &size);
+        mVideoRequest = STREAM_queuemem(mVideoStream, mVideoData, size, 0);
     }
-    if (Unknown2C) {
+    if (mAudioLoad) {
         int size;
-        ASYNCFILE_release(Unknown2C, &Unknown28, &size);
-        Unknown3C = STREAM_queuemem(Unknown34, Unknown28, size, 0);
+        ASYNCFILE_release(mAudioLoad, &mAudioData, &size);
+        mAudioRequest = STREAM_queuemem(mAudioStream, mAudioData, size, 0);
     }
-    if (!Unknown14) {
-        Unknown3C = Unknown38;
+    if (!mSndFromDifferentFile) {
+        mAudioRequest = mVideoRequest;
     }
-    if (!Unknown1C) {
-        Unknown00 = CreateAudio(
-            static_cast<Ps2AudioPlayer*>(rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.Unknown8)), Unknown34, Unknown3C);
-        Unknown54 = Unknown00->Stream >= 0;
+    if (!mSndMode) {
+        mAudioPlayer = CreateAudio(
+            static_cast<Ps2AudioPlayer*>(rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.m_DefaultMemDir)), mAudioStream, mAudioRequest);
+        mTrackingAudio = mAudioPlayer->Stream >= 0;
     } else {
-        Unknown54 = 0;
+        mTrackingAudio = 0;
     }
     mDecoder = 0;
     if (MemoryCallbacksSet(&rcmp_sys)) {
-        Unknown60 = reinterpret_cast<int>(this);
-        CODEC_IDATA idata(reinterpret_cast<STREAMER*>(&Unknown60), GetChunkCallback, ReleaseChunkCallback, flags);
-        DECODER* decoder = static_cast<DECODER*>(rcmp_sys.Alloc(D_00495210, 0x1C, 0, 0, rcmp_sys.Unknown8));
+        mStreamer = reinterpret_cast<int>(this);
+        CODEC_IDATA idata(reinterpret_cast<STREAMER*>(&mStreamer), GetChunkCallback, ReleaseChunkCallback, flags);
+        DECODER* decoder = static_cast<DECODER*>(rcmp_sys.Alloc(D_00495210, 0x1C, 0, 0, rcmp_sys.m_DefaultMemDir));
         mDecoder = ::new (static_cast<void*>(decoder)) DECODER(&idata);
     }
-    mFrame = mDecoder->GetFrame(0);
-    AV_MS_TIMER* timer = static_cast<AV_MS_TIMER*>(rcmp_sys.Alloc(D_00495210, 0x18, 0, 0, rcmp_sys.Unknown8));
-    timer->Unknown8 = 0;
-    timer->Unknown0 = TIMER_gettick();
-    timer->Unknown10 = 0x1000;
-    Unknown5C = timer;
+    mCurRCMPFrame = mDecoder->GetFrame(0);
+    AV_MS_TIMER* timer = static_cast<AV_MS_TIMER*>(rcmp_sys.Alloc(D_00495210, 0x18, 0, 0, rcmp_sys.m_DefaultMemDir));
+    timer->m_AccTime = 0;
+    timer->m_OldTime = TIMER_gettick();
+    timer->m_Speed = 0x1000;
+    mMSTimer = timer;
     timer->Update();
-    Unknown4C = static_cast<unsigned int>(timer->Unknown8 * 1000) / TIMER_getfrequency();
-    Unknown40 = timeout;
-    Unknown50 = 0;
-    Unknown58 = 0;
-    if (Unknown00) {
-        func_003AEEF8(Unknown00);
+    mRefMS = static_cast<unsigned int>(timer->m_AccTime * 1000) / TIMER_getfrequency();
+    mVideoLatencyInMs = timeout;
+    mOldAudioTime = 0;
+    mFilteredError = 0;
+    if (mAudioPlayer) {
+        func_003AEEF8(mAudioPlayer);
     }
     SetSpeed(0x1000);
-    return mFrame;
+    return mCurRCMPFrame;
 }
 #endif
 
@@ -300,9 +300,9 @@ INCLUDE_ASM("av/ps2/ps2avplayer", GetFrame__Q24RCMP11Ps2AvPlayerf);
 RCMP::FRAME* RCMP::Ps2AvPlayer::GetFrame(float frame)
 {
     mGoalFrame = frame;
-    mFrame = mDecoder->GetFrame(static_cast<unsigned int>(frame));
-    mCurrentFrame = mDecoder->GetCurrentFrameNumber();
-    return mFrame;
+    mCurRCMPFrame = mDecoder->GetFrame(static_cast<unsigned int>(frame));
+    mCurFrame = mDecoder->GetCurrentFrameNumber();
+    return mCurRCMPFrame;
 }
 #endif
 
@@ -314,8 +314,8 @@ INCLUDE_ASM("av/ps2/ps2avplayer", GetSubtitle__Q24RCMP11Ps2AvPlayer);
 RCMP::AV_SUBTITLE* RCMP::Ps2AvPlayer::GetSubtitle()
 {
     if (mSubtitleArray != 0) {
-        if (mFrame != 0) {
-            return mSubtitleArray->FindSubtitle(mCurrentFrame);
+        if (mCurRCMPFrame != 0) {
+            return mSubtitleArray->FindSubtitle(mCurFrame);
         } else {
             return mSubtitleArray->FindSubtitle((unsigned int)mGoalFrame);
         }
@@ -336,9 +336,9 @@ bool RCMP::Ps2AvPlayer::IsTimeForDecode()
 {
     unsigned int count = SyncedAudioTime();
     float scale = GetFrameRate(mDecoder);
-    float goal = static_cast<float>(count + Unknown40) * 0.001f * scale;
+    float goal = static_cast<float>(count + mVideoLatencyInMs) * 0.001f * scale;
     mGoalFrame = goal;
-    float frame = static_cast<float>(mCurrentFrame);
+    float frame = static_cast<float>(mCurFrame);
     if (mGoalFrame < frame + 1.0f) {
         return false;
     }
@@ -354,8 +354,8 @@ INCLUDE_ASM("av/ps2/ps2avplayer", IsAudioFinished__Q24RCMP11Ps2AvPlayer);
 bool RCMP::Ps2AvPlayer::IsAudioFinished()
 {
     bool finished = true;
-    if (Unknown00) {
-        finished = static_cast<Ps2AudioPlayer*>(Unknown00)->IsAudioFinished();
+    if (mAudioPlayer) {
+        finished = static_cast<Ps2AudioPlayer*>(mAudioPlayer)->IsAudioFinished();
     }
     return finished;
 }
@@ -380,18 +380,18 @@ int RCMP::Ps2AvPlayer::SetSpeed(unsigned int speed)
     } else {
         capped = speed;
     }
-    if (Unknown00 != 0) {
-        SetAudioPitch(Unknown00, capped);
+    if (mAudioPlayer != 0) {
+        SetAudioPitch(mAudioPlayer, capped);
     }
-    AV_MS_TIMER* timer = Unknown5C;
+    AV_MS_TIMER* timer = mMSTimer;
     unsigned int now = TIMER_gettick();
-    if (timer->Unknown10 == 0x1000) {
-        timer->Unknown8 += static_cast<unsigned int>(now - timer->Unknown0);
+    if (timer->m_Speed == 0x1000) {
+        timer->m_AccTime += static_cast<unsigned int>(now - timer->m_OldTime);
     } else {
-        timer->Unknown8 += (static_cast<unsigned long>(timer->Unknown10) * (now - timer->Unknown0)) >> 12;
+        timer->m_AccTime += (static_cast<unsigned long>(timer->m_Speed) * (now - timer->m_OldTime)) >> 12;
     }
-    timer->Unknown10 = capped;
-    timer->Unknown0 = now;
+    timer->m_Speed = capped;
+    timer->m_OldTime = now;
     return 0;
 }
 #endif
@@ -426,8 +426,8 @@ INCLUDE_ASM("av/ps2/ps2avplayer", SetVolume__Q24RCMP11Ps2AvPlayeri);
 int RCMP::Ps2AvPlayer::SetVolume(int volume)
 {
     int result = 0;
-    if (Unknown00) {
-        result = SetAudioVolume(Unknown00, volume);
+    if (mAudioPlayer) {
+        result = SetAudioVolume(mAudioPlayer, volume);
     }
     return result;
 }
@@ -446,28 +446,28 @@ unsigned int RCMP::Ps2AvPlayer::SyncedAudioTime()
 {
     SNDREQUESTSTATUS request;
     SNDSTREAMSTATUS stream;
-    RCMP::AV_MS_TIMER* timer = Unknown5C;
+    RCMP::AV_MS_TIMER* timer = mMSTimer;
     timer->Update();
-    unsigned int elapsed = (unsigned int)(timer->Unknown8 * 1000) / TIMER_getfrequency();
-    int result = elapsed - Unknown4C;
-    if (Unknown54 != 0) {
+    unsigned int elapsed = (unsigned int)(timer->m_AccTime * 1000) / TIMER_getfrequency();
+    int result = elapsed - mRefMS;
+    if (mTrackingAudio != 0) {
         SNDSYS_entercritical();
-        SNDSTRM_status(static_cast<Ps2AudioPlayer*>(Unknown00)->Stream, &stream);
+        SNDSTRM_status(static_cast<Ps2AudioPlayer*>(mAudioPlayer)->Stream, &stream);
         SNDSTRM_requeststatus(stream.currentrequest, &request);
         SNDSYS_leavecritical();
         int audioTime = request.currenttime - SNDPROFILE_outputlatency();
-        if (Unknown50 < audioTime) {
-            Unknown50 = audioTime;
-            int drift = Unknown58 - Unknown58 / 8 + (audioTime - result);
-            Unknown58 = drift;
+        if (mOldAudioTime < audioTime) {
+            mOldAudioTime = audioTime;
+            int drift = mFilteredError - mFilteredError / 8 + (audioTime - result);
+            mFilteredError = drift;
             int magnitude = -drift;
             if (magnitude < drift) {
                 magnitude = drift;
             }
             if (magnitude > 264) {
-                Unknown58 = 0;
-                Unknown4C -= drift / 8;
-                result = elapsed - Unknown4C;
+                mFilteredError = 0;
+                mRefMS -= drift / 8;
+                result = elapsed - mRefMS;
             }
         }
     }

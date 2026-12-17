@@ -123,8 +123,8 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
     ModelRefs[NumModelParts].Unknown40 = data + header->mOffsetVerts;
     ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tMdfHotSpot*>(data + header->mOffsetHotSpots);
     ModelRefs[NumModelParts].NumBones = header->mNumBones;
-    ModelRefs[NumModelParts].NumHotSpots = header->Unknown4E;
-    ModelRefs[NumModelParts].NumMorphTargs = header->Unknown50;
+    ModelRefs[NumModelParts].NumHotSpots = header->mNumHotSpots;
+    ModelRefs[NumModelParts].NumMorphTargs = header->mNumMorphTargs;
     ModelRefs[NumModelParts].Variant = variant;
     NumModelParts++;
 }

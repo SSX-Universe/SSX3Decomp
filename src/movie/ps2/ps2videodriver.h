@@ -24,8 +24,8 @@ public:
                               eGMDrawLayer layer);
 
     // Inline (the July 17 prototype has them as .gnu.linkonce copies); ps2videodriver.cpp emits the copies.
-    void* operator new(unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8); }
-    void* operator new[](unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8); }
+    void* operator new(unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir); }
+    void* operator new[](unsigned int size) { return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir); }
     void* operator new(unsigned int size, const char* name, int align, int offset, int flags)
     {
         return RCMP::rcmp_sys.Alloc(name, size, align, offset, flags);

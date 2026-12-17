@@ -33,25 +33,25 @@ static inline int SameStateWords(const unsigned int* a, const unsigned int* b)
 // of StateSlots (no capacity check) and returns the entry (devvy: cPS2DeferManager::Find).
 const cDrawStateList* cPS2DeferManager::Find(const sDrawState* state, unsigned char hash)
 {
-    cDrawStateList** pp = &Unknown674A0[hash];
+    cDrawStateList** pp = &mDrawStateBuckets[hash];
     while (*pp != 0) {
         cDrawStateList* entry = *pp;
         if (SameStateWords(reinterpret_cast<const unsigned int*>(&entry->mDrawState),
                            reinterpret_cast<const unsigned int*>(state))) {
-            if (entry == Unknown674A0[hash]) {
+            if (entry == mDrawStateBuckets[hash]) {
                 return entry;
             }
             *pp = entry->mpNext;
-            entry->mpNext = Unknown674A0[hash];
-            Unknown674A0[hash] = entry;
+            entry->mpNext = mDrawStateBuckets[hash];
+            mDrawStateBuckets[hash] = entry;
             return entry;
         }
         pp = &entry->mpNext;
     }
-    cDrawStateList* entry = reinterpret_cast<cDrawStateList*>(&StateSlots[Unknown51480++]);
+    cDrawStateList* entry = reinterpret_cast<cDrawStateList*>(&StateSlots[mUsedDrawStates++]);
     entry->mDrawState = *state;
-    entry->mpNext = Unknown674A0[hash];
-    Unknown674A0[hash] = entry;
+    entry->mpNext = mDrawStateBuckets[hash];
+    mDrawStateBuckets[hash] = entry;
     return entry;
 }
 #endif

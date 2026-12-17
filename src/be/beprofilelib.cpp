@@ -28,15 +28,15 @@ void cBEProfileLib::copy(const cBEProfileLib* source)
 {
     for (int i = 0; i < 10; i++) {
         cBEProfileLib* record = &this[i];
-        short* map = record->Unknown288;
+        short* map = record->mpSlotIndex;
         MEM_copy(record, &source[i], sizeof(cBEProfileLib));
-        record->Unknown288 = map;
+        record->mpSlotIndex = map;
         for (int j = 0; j < gTotalNumBolts; j++) {
             map[j] = -1;
         }
-        const tBEProfileSlot* slots = this[i].Unknown290;
+        const tBEProfileSlot* slots = this[i].mSlots;
         for (int slot = 0; slot < 525; slot++) {
-            short id = slots[slot].Unknown0;
+            short id = slots[slot].BoltID;
             if (id >= 0) {
                 map[id] = slot;
             }

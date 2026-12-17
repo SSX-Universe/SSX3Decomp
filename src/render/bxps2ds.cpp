@@ -294,7 +294,7 @@ INCLUDE_ASM("render/bxps2ds", Init__16cPS2DeferManager);
 #ifdef SKIP_ASM
 void cPS2DeferManager::Init()
 {
-    Unknown57484 = 0;
+    mNumInitDrawStates = 0;
     Clear();
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
     gfx->SetDefaultDrawState();
@@ -305,12 +305,12 @@ void cPS2DeferManager::Init()
     gfx->SetBlendMode(1);
     gfx->SetBlendMode(0x11, 1);
     sDrawState* stateUnknown57488 = gfx->CurrentDrawState();
-    tDeferStateSlot* slotUnknown57488 = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown57488 = &StateSlots[mUsedDrawStates++];
     slotUnknown57488->State = *stateUnknown57488;
     Unknown57488 = slotUnknown57488;
     gfx->SetBlendMode(2, 1);
     sDrawState* stateUnknown5748C = gfx->CurrentDrawState();
-    tDeferStateSlot* slotUnknown5748C = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown5748C = &StateSlots[mUsedDrawStates++];
     slotUnknown5748C->State = *stateUnknown5748C;
     Unknown5748C = slotUnknown5748C;
     gfx->SetBlendMode(5);
@@ -318,10 +318,10 @@ void cPS2DeferManager::Init()
     gfx->SetAlphaSort(1, 0);
     gfx->SetPixelTest(1, 3, 0x5C);
     sDrawState* stateUnknown57490 = gfx->CurrentDrawState();
-    tDeferStateSlot* slotUnknown57490 = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown57490 = &StateSlots[mUsedDrawStates++];
     slotUnknown57490->State = *stateUnknown57490;
     Unknown57490 = slotUnknown57490;
-    Unknown57484 = Unknown51480;
+    mNumInitDrawStates = mUsedDrawStates;
 }
 #endif
 
@@ -337,19 +337,19 @@ static inline void copyDrawState(sDrawState& to, const sDrawState& from)
 void cPS2DeferManager::Clear()
 {
     mNumSubmitDMA = 0;
-    Unknown51480 = Unknown57484;
-    Unknown57494 = 0;
-    InvalidDCache(Unknown674A0, reinterpret_cast<char*>(Unknown674A0) + sizeof(Unknown674A0) - 1);
+    mUsedDrawStates = mNumInitDrawStates;
+    mUsedStates = 0;
+    InvalidDCache(mDrawStateBuckets, reinterpret_cast<char*>(mDrawStateBuckets) + sizeof(mDrawStateBuckets) - 1);
     InvalidDCache(Buckets, reinterpret_cast<char*>(Buckets) + sizeof(Buckets) - 1);
     MEM_fill(gpScratchpadWork, 0, 0x400);
-    storeScratchpad(Unknown674A0, sizeof(Unknown674A0), 2);
+    storeScratchpad(mDrawStateBuckets, sizeof(mDrawStateBuckets), 2);
     storeScratchpad(Buckets, sizeof(Buckets), 2);
     NumSortSlots = 0;
-    copyDrawState(Unknown69CA8, sDrawState::s_defaultDrawState);
-    Unknown69CC0 = -1;
+    copyDrawState(mCurDrawState, sDrawState::s_defaultDrawState);
+    mCurViewState = -1;
     mActivePortIndex = -1;
-    Unknown69CC8 = 0;
-    Unknown6AED0 = 0;
+    mNumViewStates = 0;
+    mNumPorts = 0;
 }
 #endif
 
@@ -375,13 +375,13 @@ static inline int deferTexHash(const cDrawStateList* list, cTexKey key)
 // Takes the next entry of the pool and clears it (no source name).
 static inline tDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
 {
-    tDeferEntry* created = &self->Unknown57498[self->Unknown57494++];
+    tDeferEntry* created = &self->mStates[self->mUsedStates++];
     created->DrawStateList = list;
     created->TexKey = key;
-    created->Unknown08 = unknown;
-    created->Unknown0C = 0;
+    created->ViewState = unknown;
+    created->ChainHead = 0;
     created->Unknown14 = 0;
-    created->SortNext = 0;
+    created->mImmState = 0;
     return created;
 }
 
@@ -400,37 +400,37 @@ static inline void addPacket(cPS2DeferManager* self, const tDeferPacket* packet)
     if (packet->Flag != 0) {
         entry = 0;
     } else {
-        entry = self->Find(list, key, deferTexHash(list, key), packet->Unknown1C);
+        entry = self->Find(list, key, deferTexHash(list, key), packet->ViewState);
     }
     if (entry == 0) {
-        tDeferEntry* created = newEntry(self, list, key, packet->Unknown1C);
+        tDeferEntry* created = newEntry(self, list, key, packet->ViewState);
         entry = created;
-        if (packet->Flag != 0 && self->Unknown67CA0 != 0) {
+        if (packet->Flag != 0 && self->mLastEntry != 0) {
             entry->Unknown14 = 1;
         } else {
             int sortKey = getSortKey(list, key);
             int hash = deferTexHash(list, key);
             created->Next = self->Buckets[hash];
             self->Buckets[hash] = created;
-            self->SortSlots[self->NumSortSlots].Unknown0 = sortKey;
+            self->SortSlots[self->NumSortSlots].Key = sortKey;
             self->SortSlots[self->NumSortSlots++].Head = created;
         }
     }
     reinterpret_cast<tDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(packet->Start),
                                                                 reinterpret_cast<unsigned int>(packet->End));
     if (packet->Flag != 0) {
-        tDeferEntry* previous = self->Unknown67CA0;
+        tDeferEntry* previous = self->mLastEntry;
         if (previous != 0) {
-            previous->SortNext = entry;
+            previous->mImmState = entry;
             previous->Unknown14 = 1;
         }
     }
-    self->Unknown67CA0 = entry;
+    self->mLastEntry = entry;
 }
 
 void cPS2DeferManager::SortPackets()
 {
-    Unknown67CA0 = 0;
+    mLastEntry = 0;
     SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
     tScratchpadRing* ring = SPRMan;
     int bytes = ring->DefaultSize << 4;
@@ -471,7 +471,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     *head = 0;
     *uploadHead = 0;
     unsigned long* p = UNCACHED_ACCEL(unsigned long*, *chain);
-    resetDrawState(&Unknown69CA8);
+    resetDrawState(&mCurDrawState);
     WriteDrawState(&p);
     RadixSortSlots();
     resetTextureUsage();
@@ -485,7 +485,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     if (NumSortSlots != 0) {
         int index = 0;
         for (int i = 0; i < NumSortSlots; i++) {
-            for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+            for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->mImmState) {
                 short id = static_cast<short>(entry->TexKey.Value);
                 if (id >= 0) {
                     gTexUsage[id].Frame = index;
@@ -525,21 +525,21 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
             int start = seg != 0 ? ends[seg - 1] : 0;
             long end = ends[seg];
             for (int i = start; i < end; i++) {
-                for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+                for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->mImmState) {
                     const cDrawStateList* drawStateList = entry->DrawStateList;
                     if (drawStateList != current) {
-                        SetupDrawState(drawStateList, entry->Unknown08, &p);
+                        SetupDrawState(drawStateList, entry->ViewState, &p);
                         current = drawStateList;
                     }
                     cTexKey key = entry->TexKey;
                     texMan->EnsureResident(reinterpret_cast<short*>(&key)[0], reinterpret_cast<short*>(&key)[1],
                                           index++, p, *upload);
-                    if (entry->Unknown0C != 0) {
-                        p[0] = (static_cast<unsigned long>(entry->Unknown0C) << 32) | DMA_TAG_CALL;
+                    if (entry->ChainHead != 0) {
+                        p[0] = (static_cast<unsigned long>(entry->ChainHead) << 32) | DMA_TAG_CALL;
                         p[1] = 0;
                         p += 2;
                         unsigned long* ret = reinterpret_cast<unsigned long*>(
-                            reinterpret_cast<unsigned int>(entry->Unknown10) | 0x30000000);
+                            reinterpret_cast<unsigned int>(entry->ChainTail) | 0x30000000);
                         ret[0] = DMA_TAG_RET;
                         ret[1] = 0;
                     }
@@ -551,7 +551,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
                     gfx->QueueDepthFogPass(i, &p, upload);
                 }
                 mActivePortIndex = -1;
-                resetDrawState(&Unknown69CA8);
+                resetDrawState(&mCurDrawState);
                 current = 0;
                 WriteDrawState(&p);
                 for (int i = 1; i >= 0; i--) {
@@ -576,7 +576,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
                     gfx->QueueScreenTintPass(i, &p, upload);
                 }
                 mActivePortIndex = -1;
-                resetDrawState(&Unknown69CA8);
+                resetDrawState(&mCurDrawState);
                 current = 0;
                 WriteDrawState(&p);
                 for (int i = 1; i >= 0; i--) {
@@ -635,7 +635,7 @@ static inline unsigned int maskBits(unsigned int mask, unsigned int word)
 
 static inline sDrawState* currentState(cPS2DeferManager* self)
 {
-    return &self->Unknown69CA8;
+    return &self->mCurDrawState;
 }
 
 // Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
@@ -652,17 +652,17 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
     if (blendRank(asState(drawStateList)) != 0) {
         unsigned int address = maskBits(0x3FFFFFFF, asState(drawStateList)->UnknownC);
         if (blendRank(currentState(this)) != blendRank(asState(drawStateList))) {
-            Unknown69CC0 = unknown;
-            Unknown69CBC = address;
+            mCurViewState = unknown;
+            mCurProgramAddr = address;
             WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 0, address, chain);
-        } else if (unknown != Unknown69CC0) {
-            Unknown69CC0 = unknown;
-            Unknown69CBC = address;
+        } else if (unknown != mCurViewState) {
+            mCurViewState = unknown;
+            mCurProgramAddr = address;
             WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 1, address, chain);
         }
-        if (Unknown69CBC != address) {
-            Unknown69CC0 = unknown;
-            Unknown69CBC = address;
+        if (mCurProgramAddr != address) {
+            mCurViewState = unknown;
+            mCurProgramAddr = address;
             WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 2, address, chain);
         }
     }
@@ -673,8 +673,8 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
     if (port != mActivePortIndex) {
         mActivePortIndex = port;
         if (port >= 0) {
-            packet.setScissor(Unknown6AED4[port].X, Unknown6AED4[port].W, Unknown6AED4[port].Y,
-                                 Unknown6AED4[port].H);
+            packet.setScissor(mPorts[port].X, mPorts[port].W, mPorts[port].Y,
+                                 mPorts[port].H);
         }
     }
     if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
@@ -704,7 +704,7 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
         (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
         packet.setAlpha((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF, 1);
     }
-    Unknown69CA8 = *asState(drawStateList);
+    mCurDrawState = *asState(drawStateList);
     packet.closeList(*chain, 1);
 }
 #endif
@@ -728,7 +728,7 @@ void cPS2DeferManager::RadixSortSlots()
 
     MEM_fill(counts, 0, 4 * sizeof(counts[0]));
     for (i = 0; i < count; i++) {
-        unsigned int key = src[i].Unknown0;
+        unsigned int key = src[i].Key;
         counts[0][(key & 0xFF) + 1]++;
         counts[1][((key >> 8) & 0xFF) + 1]++;
         counts[2][((key >> 16) & 0xFF) + 1]++;
@@ -743,7 +743,7 @@ void cPS2DeferManager::RadixSortSlots()
     for (shift = 0; shift < 32; shift += 8) {
         int* offsets = &counts[0][shift * 32 + (shift >> 3)];
         for (k = 0; k < count; k++) {
-            int n = offsets[(static_cast<unsigned int>(src[k].Unknown0) >> shift) & 0xFF]++;
+            int n = offsets[(static_cast<unsigned int>(src[k].Key) >> shift) & 0xFF]++;
             dst[n] = src[k];
         }
         tDeferSortSlot* other = dst;

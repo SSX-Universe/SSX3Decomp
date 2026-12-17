@@ -54,7 +54,7 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DE
 #ifdef SKIP_ASM
 inline void* tVDTexture::operator new(unsigned int size)
 {
-    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
 }
 
 // A 16 pixel wide tile of the frame as a dynamic texture.
@@ -95,7 +95,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     float imageHeight = height;
     float imageWidth = width;
     m_ppTex = static_cast<tVDTexture**>(RCMP::rcmp_sys.Alloc(
-        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
+        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tVDTexture), 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
     int index = 0;
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;

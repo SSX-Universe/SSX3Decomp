@@ -24,7 +24,8 @@ struct tPatchEntry {
     /* 0x0 */ tPatchRecord* Patch;
     /* 0x4 */ int Flag; // the bool AddPatch is given
     /* 0x8 */ int Type; // which list: 0, 1 or 2
-    /* 0xC */ short Unknown0C; // the patch's cache entry at its level; -1 until DrawPatches gets one
+    /* 0xC */ short mCache; // the patch's cache entry at its level; -1 until DrawPatches gets one (July 17 assert
+                            // "Patch.mCache >= 0" in ps2bezierman.cpp)
     /* 0xE */ char Unknown0E[0x2];
 };
 
@@ -68,8 +69,8 @@ public:
     virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const int* indices, bool flag,
                           tLightMats* lights);
     // The cache's first basis table and first derivative table.
-    t4Vector* GetBezST() { return mCache.Unknown190[0]; }
-    t4Vector* GetBezdST() { return mCache.Unknown310[0]; }
+    t4Vector* GetBezST() { return mCache.mBezST[0]; }
+    t4Vector* GetBezdST() { return mCache.mBezdST[0]; }
     // Unnamed; Init calls it. It only clears the patch lists.
     void ClearPatchLists();
     // Unnamed: CheckProjectiveTexturesHits for the bounding box of the patch.
@@ -81,14 +82,14 @@ public:
     // entries with a type above 0 (DrawPatches).
     void QueueSparkles(unsigned long*& packet);
     // Unnamed: queues a patch whose cache entry is ready: a call of its cached VIF data and the passes the patch
-    // asks for, or, with none, records it in Unknown5368 (DrawPatches).
+    // asks for, or, with none, records it in mQueuedPatches (DrawPatches).
     void QueuePatches(int level, int index, const tPatchEntry* entry, unsigned long*& packet);
     // Unnamed: QueuePatches for a level 2 patch, with an optional upload of the patch's four lod bytes and
     // control points first (DrawPatches passes the mixed list's).
     void QueueMixedPatch(int index, const tPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void BuildVifCache(int level, int index); // descriptive name
-    // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
+    // Unnamed: queues the reflection pass, which uploads the cache entry's normals and mSpecularMatrix, then starts a
     // VU1 program from programs (kBezierVUProgramsByLevel[level]) (DrawPatches).
     void DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                        const int* programs, const tPatchEntry* entry, unsigned long*& packet);
@@ -107,31 +108,32 @@ public:
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
     /* 0x0358 */ tBezierElement Unknown358[2];
-    /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (DrawSpecularPass)
+    // Descriptive names from here on, except VifCache (no PSP or prototype names).
+    /* 0x0360 */ t4Matrix mSpecularMatrix; // loaded into VU1 for the normal pass (DrawSpecularPass)
     /* 0x03A0 */ char Unknown3A0[0x40];
-    // VU1 parameters that DrawSparkles copies into the sparkle packet.
-    /* 0x03E0 */ t4Matrix Unknown3E0;
-    /* 0x0420 */ t4Vector Unknown420;
+    // VU1 parameters that DrawSparkles copies into the sparkle packet: the spin rotation and the colour.
+    /* 0x03E0 */ t4Matrix mSparkleRotation;
+    /* 0x0420 */ t4Vector mSparkleColour;
     // cDetailSystem::m_PS2SparkleSize, m_PS2MinSparkleSize and m_PS2MaxSparkleSize (DrawPatches).
-    /* 0x0430 */ float Unknown430[3];
-    /* 0x043C */ int Unknown43C; // the sparkle count, sent with Unknown420's quadword pair
-    // Three buffers that Purge frees; their element types aren't known.
-    /* 0x0440 */ tVifCacheEntry* Unknown440; // 900 entries
-    /* 0x0444 */ tVifCacheEntry* Unknown444; // 220 entries
-    /* 0x0448 */ tVifCacheEntry* Unknown448; // 140 entries
+    /* 0x0430 */ float mSparkleSize[3];
+    /* 0x043C */ int mNumSparkles; // the sparkle count, sent with mSparkleColour's quadword pair
+    // Three buffers that Purge frees, named after their memory tracker labels ("4x4VifCache" etc.).
+    /* 0x0440 */ tVifCacheEntry* m4x4VifCache; // 900 entries
+    /* 0x0444 */ tVifCacheEntry* m6x6VifCache; // 220 entries
+    /* 0x0448 */ tVifCacheEntry* m8x8VifCache; // 140 entries
     /* 0x044C */ tVifCacheEntry* VifCache[3]; // the same three buffers
     // Four patch lists, each a count and its entries; ClearPatches empties them.
-    /* 0x0458 */ int Unknown458;
-    /* 0x045C */ tPatchEntry Unknown45C[900];
-    /* 0x3C9C */ int Unknown3C9C;
-    /* 0x3CA0 */ tPatchEntry Unknown3CA0[220];
-    /* 0x4A60 */ int Unknown4A60;
-    /* 0x4A64 */ tPatchEntry Unknown4A64[50];
-    /* 0x4D84 */ int Unknown4D84;
-    /* 0x4D88 */ tMixedPatchEntry Unknown4D88[75];
-    /* 0x5364 */ int Unknown5364;
+    /* 0x0458 */ int mNum4x4Patches;
+    /* 0x045C */ tPatchEntry m4x4Patches[900];
+    /* 0x3C9C */ int mNum6x6Patches;
+    /* 0x3CA0 */ tPatchEntry m6x6Patches[220];
+    /* 0x4A60 */ int mNum8x8Patches;
+    /* 0x4A64 */ tPatchEntry m8x8Patches[50];
+    /* 0x4D84 */ int mNumMixedPatches;
+    /* 0x4D88 */ tMixedPatchEntry mMixedPatches[75];
+    /* 0x5364 */ int mNumQueuedPatches;
     // Patches QueuePatches queued without a pass (the count isn't known; the array is sized to fill the class).
-    /* 0x5368 */ tQueuedPatch Unknown5368[1170];
+    /* 0x5368 */ tQueuedPatch mQueuedPatches[1170];
     char Unknown9C88[0x8];
 };
 
@@ -140,7 +142,7 @@ public:
 extern int* kBezierVUProgramsByLevel[4];
 // The fourth of those tables (kBezierVUProgramsByLevel[3]), which QueueMixedPatch uses directly.
 extern int kBezierVUProgramsLevel3[24];
-// The matrix DrawPatches multiplies its camera-driven rotation by for Unknown360 (bss).
+// The matrix DrawPatches multiplies its camera-driven rotation by for mSpecularMatrix (bss).
 extern t4Matrix gPatchBaseMatrix;
 // The scale DrawPatches gives the camera position for the angles of that rotation (-0.0005).
 extern float kBezierDepthBias;
