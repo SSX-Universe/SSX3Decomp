@@ -6,8 +6,6 @@
 
 class cReplayFramePtr;
 
-// The irradiance name that new lighting data starts with.
-extern tWPNameField D_004A53D0;
 
 // A world painter data block as saved in the world file; each in-game data class compares itself with its own kind
 // (PSP layouts).

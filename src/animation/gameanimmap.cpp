@@ -629,7 +629,7 @@ INCLUDE_ASM("animation/gameanimmap", remSource__12cGameAnimMapP14cAdfDataSource)
 void cGameAnimMap::remSource(cAdfDataSource* source)
 {
     for (int i = 0; i < source->getNumAnims(); i++) {
-        setMap(source->getHashName(i), D_004A5950);
+        setMap(source->getHashName(i), kAnimIDInvalid);
     }
 }
 #endif

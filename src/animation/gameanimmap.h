@@ -9,8 +9,9 @@
 // (803 in the PSP build). Only the members used by decompiled code are declared.
 class cAdfDataSource;
 
-// The invalid animation, which unmapped slots hold (unnamed; see docs/unnamed_symbols.md).
-extern tAnimID D_004A5950;
+// The invalid animation, which unmapped slots hold: this unit's copy of the file static kAnimIDInvalid (PSP name;
+// other units have their own copies, such as ai/all_in_one_ai's).
+extern tAnimID kAnimIDInvalid;
 // The animation ID that playWipeoutStuckAnim and flagEventWipeout pass to getAIAnimFrame (unnamed; small data,
 // see docs/unnamed_symbols.md).
 extern tAnimID D_004A4C08;

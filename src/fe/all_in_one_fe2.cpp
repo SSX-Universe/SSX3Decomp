@@ -1277,6 +1277,7 @@ INCLUDE_RODATA("fe/all_in_one_fe2", D_00477B88);
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 int kSimpleOverlayOptions[2] = {0, 0};
-// The online pause menu's options (unreferenced).
-int kOnlinePauseOptions[2] = {1, 13};
+// The online pause menu's options while the user may not open the pause menu (PSP name; cOVState_PAUSE_ONLINE reads
+// it through $gp).
+int gSystemInitiatedPauseMenu[2] = {1, 13};
 #endif

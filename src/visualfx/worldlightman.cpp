@@ -14,8 +14,6 @@
 #include "object/flexrailnode.h"
 #include "object/instancenode.h"
 
-extern tWorldPainterRegionType D_004A5598;
-
 INCLUDE_ASM("visualfx/worldlightman", getInstanceLights__FP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Looks up an instance's irradiance in the world light manager (bit 12 of its flags asks for a refresh).
@@ -33,7 +31,7 @@ cWorldLightMan::cWorldLightMan(cBXNash* nash)
     initLightCache();
     // The query class is cWorldPainterQuery, whose base is the tWorldPainterQuery seen here.
     m_pWPQuery = reinterpret_cast<tWorldPainterQuery*>(
-        SSXApp->getGame()->getWorld()->m_pWorldPainterMan->getQuery(D_004A5598));
+        SSXApp->getGame()->getWorld()->m_pWorldPainterMan->getQuery(kWPR_Lighting));
 }
 #endif
 
