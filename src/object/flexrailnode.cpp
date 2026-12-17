@@ -114,7 +114,7 @@ INCLUDE_ASM("object/flexrailnode", render__13cFlexRailNode);
 #ifdef SKIP_ASM
 // Cubic basis rows (t^3, t^2, t, 1) that render fills once; nothing reads them.
 static bool sFlexRailBasisReady;
-static float sFlexRailBasis[8][4];
+static float t[8][4]; // PSP name (a static of render there)
 
 // Starts drawing the rail but draws nothing: the cubic basis table is filled once (rows 4-7 repeat t = 3/7),
 // then the per-segment loops are empty.
@@ -126,38 +126,38 @@ void cFlexRailNode::render()
     }
     const float kStep = 1.0f / 7.0f;
     if (!sFlexRailBasisReady) {
-        sFlexRailBasis[0][0] = 0.0f;
-        sFlexRailBasis[0][1] = 0.0f;
-        sFlexRailBasis[0][2] = 0.0f;
-        sFlexRailBasis[0][3] = 1.0f;
-        sFlexRailBasis[1][0] = kStep * kStep * kStep;
-        sFlexRailBasis[1][1] = kStep * kStep;
-        sFlexRailBasis[1][2] = kStep;
-        sFlexRailBasis[1][3] = 1.0f;
-        sFlexRailBasis[2][0] = (kStep + kStep) * (kStep + kStep) * (kStep + kStep);
-        sFlexRailBasis[2][1] = (kStep + kStep) * (kStep + kStep);
-        sFlexRailBasis[2][2] = (kStep + kStep);
-        sFlexRailBasis[2][3] = 1.0f;
-        sFlexRailBasis[3][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[3][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[3][2] = (kStep + kStep + kStep);
-        sFlexRailBasis[3][3] = 1.0f;
-        sFlexRailBasis[4][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[4][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[4][2] = (kStep + kStep + kStep);
-        sFlexRailBasis[4][3] = 1.0f;
-        sFlexRailBasis[5][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[5][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[5][2] = (kStep + kStep + kStep);
-        sFlexRailBasis[5][3] = 1.0f;
-        sFlexRailBasis[6][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[6][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[6][2] = (kStep + kStep + kStep);
-        sFlexRailBasis[6][3] = 1.0f;
-        sFlexRailBasis[7][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[7][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
-        sFlexRailBasis[7][2] = (kStep + kStep + kStep);
-        sFlexRailBasis[7][3] = 1.0f;
+        t[0][0] = 0.0f;
+        t[0][1] = 0.0f;
+        t[0][2] = 0.0f;
+        t[0][3] = 1.0f;
+        t[1][0] = kStep * kStep * kStep;
+        t[1][1] = kStep * kStep;
+        t[1][2] = kStep;
+        t[1][3] = 1.0f;
+        t[2][0] = (kStep + kStep) * (kStep + kStep) * (kStep + kStep);
+        t[2][1] = (kStep + kStep) * (kStep + kStep);
+        t[2][2] = (kStep + kStep);
+        t[2][3] = 1.0f;
+        t[3][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[3][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[3][2] = (kStep + kStep + kStep);
+        t[3][3] = 1.0f;
+        t[4][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[4][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[4][2] = (kStep + kStep + kStep);
+        t[4][3] = 1.0f;
+        t[5][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[5][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[5][2] = (kStep + kStep + kStep);
+        t[5][3] = 1.0f;
+        t[6][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[6][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[6][2] = (kStep + kStep + kStep);
+        t[6][3] = 1.0f;
+        t[7][0] = (kStep + kStep + kStep) * (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[7][1] = (kStep + kStep + kStep) * (kStep + kStep + kStep);
+        t[7][2] = (kStep + kStep + kStep);
+        t[7][3] = 1.0f;
         sFlexRailBasisReady = true;
     }
     graphics->SetTexture(-1, 0);
