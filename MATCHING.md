@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,997 | 99.56% |
+| Matching | 13,944 | 99.56% |
 | Partial | 62 | 0.44% |
 | Not started | 0 | 0.00% |
-| **Total** | **14,059** | |
+| **Total** | **14,006** | |
 
-Code matched: 2,972,892 of 3,135,756 bytes (94.81%).
+Code matched: 2,948,788 of 3,111,652 bytes (94.77%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -76,7 +76,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 54 | 0 | 0 | 54 |
 | `fe/feinput` | 54 | 0 | 0 | 54 |
 | `inline/screentint_396D30` | 54 | 0 | 0 | 54 |
-| `fe/debugfe` | 53 | 0 | 0 | 53 |
 | `inline/uistate_3A57B8` | 53 | 0 | 0 | 53 |
 | `sharedlogin/sharedlogin` | 52 | 0 | 0 | 52 |
 | `be/beintmission` | 50 | 0 | 0 | 50 |
@@ -4558,66 +4557,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `func_001E12B0` | Matching | 100.00% | 32 |
 | `func_001E12D0` | Matching | 100.00% | 32 |
-
-### `fe/debugfe`
-
-53 matching, 0 partial, 0 not started (53 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cTrackFileMan::testWCBAMStartLocation(eBELocationID)` | Matching | 100.00% | 96 |
-| `cTrackFileMan::getNextWCBAMStartLocation(int)` | Matching | 100.00% | 144 |
-| `cTrackFileMan::getPrevWCBAMStartLocation(int)` | Matching | 100.00% | 160 |
-| `cTrackFileMan::legalTrackMode(int, eBEGameMode)` | Matching | 100.00% | 200 |
-| `cTrackFileMan::getNextLocation(int, eBEGameMode)` | Matching | 100.00% | 168 |
-| `cTrackFileMan::getPrevLocation(int, eBEGameMode)` | Matching | 100.00% | 176 |
-| `cTrackFileMan::scanTrackIndex(char const *)` | Matching | 100.00% | 704 |
-| `cTrackFileMan::scanLocations` | Matching | 100.00% | 504 |
-| `cTrackFileMan::checkLocation(char const *, char const *)` | Matching | 100.00% | 328 |
-| `cTrackFileMan::checkLocation(int, cWorld::tWorldSectionScan *, char const *)` | Matching | 100.00% | 592 |
-| `cBackgroundMan::cBackgroundMan(void)` | Matching | 100.00% | 24 |
-| `cBackgroundMan::~cBackgroundMan(void)` | Matching | 100.00% | 184 |
-| `cBackgroundMan::setActiveImage(int)` | Matching | 100.00% | 48 |
-| `cBackgroundMan::loadImages` | Matching | 100.00% | 312 |
-| `cBackgroundMan::renderImage` | Matching | 100.00% | 944 |
-| `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 100.00% | 816 |
-| `cDebugMenuScreen::update` | Matching | 100.00% | 4376 |
-| `cDebugMenuScreen::draw` | Matching | 100.00% | 2576 |
-| `cDebugMenuScreen::setGamePath(int)` | Matching | 100.00% | 160 |
-| `cDebugMenuScreen::connectNetworkGame` | Matching | 100.00% | 272 |
-| `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 100.00% | 72 |
-| `ContinueMenu::ContinueMenu(void)` | Matching | 100.00% | 96 |
-| `dispatchLobbyEvent(LobbyMan*, online::Event*)` | Matching | 100.00% | 56 |
-| `cDebugLobbyScreen::cDebugLobbyScreen(void)` | Matching | 100.00% | 280 |
-| `cDebugLobbyScreen::~cDebugLobbyScreen(void)` | Matching | 100.00% | 728 |
-| `cDebugLobbyScreen::update` | Matching | 100.00% | 104 |
-| `cDebugLobbyScreen::onLobbyEvent(online::Event *)` | Matching | 100.00% | 832 |
-| `cDebugLobbyScreen::onLobbyResult(int)` | Matching | 100.00% | 232 |
-| `cDebugLobbyScreen::updateConnect` | Matching | 100.00% | 856 |
-| `cDebugLobbyScreen::startNetworkRace` | Matching | 100.00% | 448 |
-| `cDebugLobbyScreen::createAccount(char const *, char const *)` | Matching | 100.00% | 232 |
-| `cDebugLobbyScreen::login(char const *, char const *)` | Matching | 100.00% | 168 |
-| `cDebugLobbyScreen::createPersona(char const *)` | Matching | 100.00% | 104 |
-| `cDebugLobbyScreen::deletePersona(int)` | Matching | 100.00% | 104 |
-| `cDebugLobbyScreen::selectPersona(int)` | Matching | 100.00% | 104 |
-| `cDebugLobbyScreen::joinRoom(char const *)` | Matching | 100.00% | 112 |
-| `cDebugLobbyScreen::closeLobbyMenus` | Matching | 100.00% | 80 |
-| `cDebugLobbyScreen::openChatMenu` | Matching | 100.00% | 96 |
-| `cDebugLobbyScreen::sendChat(char const *)` | Matching | 100.00% | 120 |
-| `cDebugLobbyScreen::acceptChallenge` | Matching | 100.00% | 96 |
-| `cDebugLobbyScreen::declineChallenge` | Matching | 100.00% | 104 |
-| `cDebugLobbyScreen::cancelChallenge` | Matching | 100.00% | 112 |
-| `cDebugLobbyScreen::draw` | Matching | 100.00% | 3336 |
-| `cHeartBeat::update` | Matching | 100.00% | 560 |
-| `cHeartBeat::draw(int)` | Matching | 100.00% | 696 |
-| `cDebugFE::cDebugFE(void)` | Matching | 100.00% | 128 |
-| `cDebugFE::~cDebugFE(void)` | Matching | 100.00% | 48 |
-| `cDebugFE::load` | Matching | 100.00% | 504 |
-| `cDebugFE::gainFocus` | Matching | 100.00% | 80 |
-| `cDebugFE::loseFocus` | Matching | 100.00% | 32 |
-| `cDebugFE::purge` | Matching | 100.00% | 200 |
-| `cDebugFE::update` | Matching | 100.00% | 88 |
-| `cDebugFE::render` | Matching | 100.00% | 512 |
 
 ### `fe/fe`
 

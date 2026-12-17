@@ -1594,7 +1594,7 @@ void cDebugLobbyScreen::createAccount(const char* first, const char* second)
     UserName = first;
     Password = second;
     LobbyState = 4;
-    tNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
+    tNetAccount* account = &LobbyMan::mLobbyMan->newaccount;
     account->Name = first;
     account->Password = second;
     account->ConfirmPassword = second;
