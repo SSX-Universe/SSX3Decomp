@@ -9,13 +9,13 @@ struct DECODETABLEENTRY { // descriptive name
     /* 0x8 */ float value; // the sample it stands for
 };
 
-// Bit masks by count.
-unsigned int sndbitmask[9] = {
+namespace Snd {
+// Bit masks by count (PSP name).
+unsigned int bitmask[9] = {
     0x00000000, 0x00000001, 0x00000003, 0x00000007, 0x0000000F, 0x0000001F, 0x0000003F, 0x0000007F,
     0x000000FF,
 };
 
-namespace Snd {
 // The reflection coefficient values (PSP name).
 float coeff_table[64] = {
     0.0f, -0.996775985f, -0.990327001f, -0.98387903f, -0.977430999f, -0.970982015f, -0.964533985f, -0.958085001f,
@@ -27,10 +27,9 @@ float coeff_table[64] = {
     0.750198007f, 0.775991976f, 0.801786005f, 0.827579021f, 0.853372991f, 0.87916702f, 0.904959977f, 0.930754006f,
     0.95163703f, 0.958085001f, 0.964533985f, 0.970982015f, 0.977430999f, 0.98387903f, 0.990327001f, 0.996775985f,
 };
-} // namespace Snd
 
-// The code for the next 8 bits, by table.
-unsigned char sndvlctable[2][256] = {
+// The code for the next 8 bits, by table (PSP name).
+unsigned char index_table[2][256] = {
     {
         0x04, 0x06, 0x05, 0x09, 0x04, 0x06, 0x05, 0x0D, 0x04, 0x06, 0x05, 0x0A, 0x04, 0x06, 0x05, 0x11,
         0x04, 0x06, 0x05, 0x09, 0x04, 0x06, 0x05, 0x0E, 0x04, 0x06, 0x05, 0x0A, 0x04, 0x06, 0x05, 0x15,
@@ -69,7 +68,6 @@ unsigned char sndvlctable[2][256] = {
     },
 };
 
-namespace Snd {
 // The codes: the table to look the next code up in, the bits used and the sample (PSP name).
 DECODETABLEENTRY decode_table[29] = {
     { 1, 8, 0.0f },
@@ -108,7 +106,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", __nw__Q23Snd10CMTBLKDecfUi);
 #ifdef SKIP_ASM
 void* Snd::CMTBLKDecf::operator new(unsigned int size)
 {
-    return codanewhook[0](size);
+    return CODANew[0](size);
 }
 #endif
 
@@ -116,7 +114,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", __dl__Q23Snd10CMTBLKDecfPv);
 #ifdef SKIP_ASM
 void Snd::CMTBLKDecf::operator delete(void* p)
 {
-    codadeletehook[0](p);
+    CODADelete[0](p);
 }
 #endif
 
@@ -125,7 +123,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", getbits__3SndPQ23Snd15UTALKSTATE_CODAi
 // Reads count bits.
 unsigned int Snd::getbits(UTALKSTATE_CODA* state, int count)
 {
-    unsigned int result = state->shiftreg & sndbitmask[count];
+    unsigned int result = state->shiftreg & bitmask[count];
     state->shiftreg >>= count;
     state->bitcount -= count;
     if (state->bitcount < 8) {
@@ -163,7 +161,7 @@ void Snd::readsamples(UTALKSTATE_CODA* state, int voiced, float* sample, int ste
         decode_state = 0;
         index = 0;
         do {
-            code = sndvlctable[decode_state][state->shiftreg & 0xFF];
+            code = index_table[decode_state][state->shiftreg & 0xFF];
             decode_state = (decode_table + code)->next;
             discardbits(state, decode_table[code].bits);
             if (code >= 4) {

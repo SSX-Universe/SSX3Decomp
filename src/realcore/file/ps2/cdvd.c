@@ -81,7 +81,7 @@ extern tCdState gDiscState;
 tCdOptions cdoptions = { "", 0x100, 0, 0 };
 tCdFile* cdfilelist = 0;       // the raw file list
 unsigned int cdnumfiles = 0;   // the number of files in it
-int cdhashseed = 0x1505;       // the first hash seed
+int hashseed = 0x1505;       // the first hash seed (PSP name: UMDVD_init's, same value)
 extern char cdsectorbuffer[];  // the sector buffer
 extern char cdcurrentpath[];   // the path the directory walk is at
 extern int hashcollision;     // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
@@ -553,7 +553,7 @@ unsigned int CDVD_init(unsigned int n, void* files)
     }
     gDiscState.Table = files;
     gDiscState.Count = cdnumfiles;
-    gDiscState.HashSeed = CDVD_buildfiletable((char*)cdfilelist, files, cdnumfiles, cdhashseed);
+    gDiscState.HashSeed = CDVD_buildfiletable((char*)cdfilelist, files, cdnumfiles, hashseed);
     gFileSysOpts.free(cdfilelist);
     cdnumfiles = 0;
     sp.initCount = 0;

@@ -374,8 +374,8 @@ int FILE_save(const char* path, const char* data, int size)
     char name[0x100];
     int file;
     name[0] = 0;
-    if (strncmp(path, hostdevice, strlen(hostdevice))) {
-        strcpy(name, hostdevice);
+    if (strncmp(path, REAL_filedevice, strlen(REAL_filedevice))) {
+        strcpy(name, REAL_filedevice);
     }
     strcat(name, path);
     file = sceOpen(name, 0x602);
@@ -403,8 +403,8 @@ int FILE_savez(const char* path, const char* data, int size)
     char name[0x100];
     int file;
     name[0] = 0;
-    if (strncmp(path, hostdevice, strlen(hostdevice))) {
-        strcpy(name, hostdevice);
+    if (strncmp(path, REAL_filedevice, strlen(REAL_filedevice))) {
+        strcpy(name, REAL_filedevice);
     }
     strcat(name, path);
     file = sceOpen(name, 0x602);

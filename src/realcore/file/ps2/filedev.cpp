@@ -14,7 +14,7 @@ int hostreadfd = -1; // descriptive name
 int currentfilesystem = 0;
 int availablefilesystems = 0;
 int hostreadpos = 0;
-const char* hostdevice = "host0:";
+const char* REAL_filedevice = "host0:"; // PSP name (filevars.cpp there: "host1:", read by FILESYS_getopts)
 int D_00450C54 = 0; // unreferenced
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
@@ -49,11 +49,11 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
     out[0] = 0;
     k = currentfilesystem;
     if (strchr(path, 58) != 0) {
-        int n = strlen(hostdevice);
+        int n = strlen(REAL_filedevice);
         if (strncmp(path, CDdevicename, 3) == 0) {
             k = 1;
             path += 3;
-        } else if (strncmp(path, hostdevice, n) == 0) {
+        } else if (strncmp(path, REAL_filedevice, n) == 0) {
             path += n;
             k = 2;
         } else {
@@ -64,7 +64,7 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
         }
     }
     if (k == 2) {
-        strcat(out, hostdevice);
+        strcat(out, REAL_filedevice);
     }
     if (path[0] != 92 && path[0] != 47 && path[0] != 0x7E) {
         strcat(out, currentdirectory);

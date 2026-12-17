@@ -212,7 +212,7 @@ extern int gPreLoadTicks;                 /* gp+0x174C: set by SPCH_SetPreLoadTi
 extern int gSPCHPlayStatus;                 /* gp+0x175C: re-entry guard */
 
 extern int gExtVecs[];             /* [2]: the clock callback read by SPCHEXT_gettick */
-extern int gWeightScale[];               /* 8 per-range scales for iSPCH_DecodeWeight */
+extern int multiple[];               /* 8 per-range scales for iSPCH_DecodeWeight */
 extern int gChosenKey[];               /* {key, value} checked by iSPCH_OneChosen */
 extern int gCallbacks[];
 extern UnkEntry_00450660 gVoxInGame[];

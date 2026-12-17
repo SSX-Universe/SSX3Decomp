@@ -259,9 +259,9 @@ typedef struct {
     unsigned short index[1]; /* 0xC: count entries, word offsets of the weight bytes */
 } UnkWeights;
 
-/* A weight byte: the low 5 bits scaled by gWeightScale[top 3 bits]. */
+/* A weight byte: the low 5 bits scaled by multiple[top 3 bits]. */
 __inline__ int iSPCH_DecodeWeight(unsigned char a) {
-    return (a & 0x1F) * gWeightScale[a >> 5];
+    return (a & 0x1F) * multiple[a >> 5];
 }
 
 void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out) {
@@ -1455,7 +1455,8 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_CheckFrequency);
 // .data at this point of the file in retail (the linked build takes it from the asm piece).
 // The largest weight each range of iSPCH_DecodeWeight's encoding holds; nothing reads it.
 int gWeightRangeLimit[] = {32, 126, 504, 2016, 8064, 32256, 0x1F800, 0x7E000};
-int gWeightScale[] = {1, 4, 16, 64, 256, 1024, 4096, 16384};
+/* NASCAR 2005's name (its spchpick.c object has the 32-byte .data "multiple"). */
+int multiple[] = {1, 4, 16, 64, 256, 1024, 4096, 16384};
 // The whole UnkState block (STATE in spchpriv.h), kept an int array as the code reads it.
 int gChosenKey[sizeof(UnkState) / sizeof(int)] = {0};
 #endif
