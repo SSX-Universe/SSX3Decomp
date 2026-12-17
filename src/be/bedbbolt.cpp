@@ -184,25 +184,25 @@ void cBEBoltDB::countTableDRecords()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C548__9cBEBoltDBiii);
+INCLUDE_ASM("be/bedbbolt", setPartSlot__9cBEBoltDBiii);
 #ifdef SKIP_ASM
-void cBEBoltDB::func_0014C548(int charID, int boltID, int value)
+void cBEBoltDB::setPartSlot(int charID, int boltID, int value)
 {
     mpCharBolts[getBoltIndex(charID, boltID)].PartSlot = value;
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C590__9cBEBoltDBiii);
+INCLUDE_ASM("be/bedbbolt", setVariant__9cBEBoltDBiii);
 #ifdef SKIP_ASM
-void cBEBoltDB::func_0014C590(int charID, int boltID, int value)
+void cBEBoltDB::setVariant(int charID, int boltID, int value)
 {
     mpCharBolts[getBoltIndex(charID, boltID)].Variant = value;
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", func_0014C5D8__9cBEBoltDBiii);
+INCLUDE_ASM("be/bedbbolt", setItemLimitWeight__9cBEBoltDBiii);
 #ifdef SKIP_ASM
-void cBEBoltDB::func_0014C5D8(int charID, int boltID, int value)
+void cBEBoltDB::setItemLimitWeight(int charID, int boltID, int value)
 {
     mpCharBolts[getBoltIndex(charID, boltID)].ItemLimitWeight = value;
 }

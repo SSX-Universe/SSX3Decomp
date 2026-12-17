@@ -41,6 +41,7 @@ public:
     int getPeakSplitTimePoints(eBEGameEvent gameEvent, int difficulty, int split) const;
     // The score to beat and the time limit (seconds) of a peak event.
     int getPeakGoal(eBEGameEvent gameEvent, int difficulty) const;
+    eBEGameMode getDefaultGameMode(eBEGameEvent gameEvent) const; // PSP name
     int getPlatinumGoal(eBELocationID location, eBEEventGoal goal) const;
     int getPeakTimeLimit(eBEGameEvent gameEvent, int difficulty) const;
     // The cash for a peak event's last split, times 100 (see docs/unnamed_symbols.md).

@@ -108,6 +108,7 @@ public:
     void DoCancel(bool bAll);
     void ASYNCSYS_StartLoad();
     void ASYNCSYS_Update();
+    void* ASYNCSYS_OnCurAsyncMainMemAlloc(int size); // PSP DWARF name
 
     /* 0x000 */ int mHandle;
     /* 0x004 */ int mBusy;

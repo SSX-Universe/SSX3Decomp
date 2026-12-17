@@ -232,10 +232,10 @@ t4Vector cPath::getPathHeading(float distance) return heading;
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_0026A920__FP16tKeyedRecordListii);
+INCLUDE_ASM("path/basepath", findKeyedRecord__FP16tKeyedRecordListii);
 #ifdef SKIP_ASM
-// Finds the entry whose first two words equal key0 and key1 (see func_0026A970), or 0.
-tKeyedRecord* func_0026A920(tKeyedRecordList* list, int key0, int key1)
+// Finds the entry whose first two words equal key0 and key1 (see the one-key overload below), or 0. Descriptive name.
+tKeyedRecord* findKeyedRecord(tKeyedRecordList* list, int key0, int key1)
 {
     tKeyedRecord* e = list->Records;
     for (int i = 0; i < list->Count; i++, e++) {
@@ -246,10 +246,11 @@ tKeyedRecord* func_0026A920(tKeyedRecordList* list, int key0, int key1)
 }
 #endif
 
-INCLUDE_ASM("path/basepath", func_0026A970__FP16tKeyedRecordListi);
+INCLUDE_ASM("path/basepath", findKeyedRecord__FP16tKeyedRecordListi);
 #ifdef SKIP_ASM
 // Finds the entry whose first word equals key (a list of 16-byte entries: count, then the array), or 0.
-tKeyedRecord* func_0026A970(tKeyedRecordList* list, int key)
+// Descriptive name.
+tKeyedRecord* findKeyedRecord(tKeyedRecordList* list, int key)
 {
     tKeyedRecord* e = list->Records;
     for (int i = 0; i < list->Count; i++, e++) {

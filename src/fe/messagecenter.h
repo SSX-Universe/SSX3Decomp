@@ -93,8 +93,8 @@ public:
     void showWidgetSafe(cUIThing* thing); // descriptive name
     void updateMessageCount();
     unsigned char getSeriesPosition(int record); // descriptive name
-    void func_001E4C78(int item, int row, int record, unsigned char variant);
-    void func_001E4F70(int row, int record, unsigned char variant);
+    void updateMessageRow(int item, int row, int record, unsigned char variant); // descriptive name
+    void setSeriesSubject(int row, int record, unsigned char variant); // descriptive name
     void openViewPopup(int item, int row); // descriptive name
     void deleteMessage(int item); // descriptive name
 

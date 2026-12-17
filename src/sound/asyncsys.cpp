@@ -291,13 +291,13 @@ void cAsyncSys::ASYNCSYS_Update()
 }
 #endif
 
-INCLUDE_ASM("sound/asyncsys", func_0028B0F0__FP9cAsyncSysi);
+INCLUDE_ASM("sound/asyncsys", ASYNCSYS_OnCurAsyncMainMemAlloc__9cAsyncSysi);
 #ifdef SKIP_ASM
 // Allocates main memory for the current load through the user callback, with its user handle and memory flags
-// (unnamed).
-void* func_0028B0F0(cAsyncSys* sys, int size)
+// (PSP DWARF name).
+void* cAsyncSys::ASYNCSYS_OnCurAsyncMainMemAlloc(int size)
 {
-    return sys->ASYNCSYS_OnAsyncMainMemAlloc(sys->mUserHandle.Peek(), size, sys->mMainMemFlags.Peek());
+    return ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
 }
 #endif
 

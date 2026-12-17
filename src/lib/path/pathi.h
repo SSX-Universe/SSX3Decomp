@@ -398,8 +398,8 @@ int pathxSND_setdrylevel(int index, int value);
 int pathxSND_setfxlevel(int index, int fx, int level);
 int pathxSND_setvolume(int index, int volume);
 int pathxSND_fade(int index, int volume, int time, char skip);
-int func_002AEAA8(int index, int sound);
-int func_002AEC28(int index);
+int pathxSND_getrequestposition(int index, int sound); // descriptive name
+int pathxSND_invalidate(int index); // descriptive name
 void func_00411310(int unknown) __attribute__((noreturn));
 #ifdef __cplusplus
 }

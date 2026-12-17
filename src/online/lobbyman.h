@@ -38,7 +38,7 @@ struct tBuddy {
     /* 0x40 */ char Unknown40[0x14]; // text; a new record gets BuddyMan's resourcename
     /* 0x54 */ char Unknown54[0x50]; // tag fields; its "S" field is compared with BuddyMan's resourcename
     /* 0xA4 */ char UnknownA4[0x3];
-    /* 0xA7 */ unsigned char UnknownA7; // bit 0 is read by func_00263338
+    /* 0xA7 */ unsigned char UnknownA7; // bit 0 is read by isOnline
     // Bit 2 (4): a buddy; bit 9 (0x200): blocked; bits 20 and 23 (0x900000): a temporary buddy.
     /* 0xA8 */ int Flags;
     /* 0xAC */ char UnknownAC[0x14]; // the size (0xC0) is from addRosterEntry's frame
@@ -63,7 +63,7 @@ public:
     void update(); // descriptive name
     // The challenge received from the named player, or null.
     cChallenger* getChallenger(const char* player); // descriptive name
-    int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
+    int isOnline(const char* name);  // descriptive name; isOnline of the buddy with this name
     bool isUsingSameResource(const char* name); // isUsingSameResource of the buddy with this name
     bool func_unknownIsConnecting() const { return state == 1; } // inline in retail; no name known
     // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
@@ -113,7 +113,7 @@ public:
     bool isBlocked(const char* name);      // true when this name is blocked
     int getMessageCount();                       // the number of messages
     const cBXString* getChallengerName(int index); // the name of the challenger at index, or 0
-    int func_00263338(int index);              // 1 when the buddy at index has UnknownA7 bit 0 or is temporary
+    int isOnline(int index);              // descriptive name; 1 when the buddy at index has UnknownA7 bit 0 or is temporary
     bool isUsingSameResource(int index);             // true when the "S" field of the buddy at index is resourcename
     int findBuddy(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* getMessage(int index); // the message at index, or 0

@@ -14,7 +14,7 @@ int MEM_free(void* ptr)
 }
 #endif
 
-INCLUDE_ASM("mem/memfree", func_002523D0);
+INCLUDE_ASM("mem/memfree", _MEM_free);
 #ifdef SKIP_ASM
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (PSP name; inlined here).
@@ -48,7 +48,7 @@ inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
 
 // Frees a block (the real work of MEM_free): merges it with a free block before and after it, then links
 // the result into the class's free list. Returns 1.
-int func_002523D0(void* ptr)
+int _MEM_free(void* ptr)
 {
     if (ptr) {
         MEMBLOCK* block = static_cast<MEMBLOCK*>(ptr) - 1;

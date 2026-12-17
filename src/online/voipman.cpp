@@ -113,10 +113,10 @@ void voipStopSession(void* voip)
 void voipStartSession(void*);
 void voipStopSession(void*);
 
-INCLUDE_ASM("online/voipman", func_00266ED0__FPv);
+INCLUDE_ASM("online/voipman", voipToggleSession__FPv);
 #ifdef SKIP_ASM
 // Picks between two helpers on the word at +4 of its argument (unnamed; no caller found in C).
-void func_00266ED0(void* obj)
+void voipToggleSession(void* obj) // descriptive name
 {
     if (static_cast<int*>(obj)[1] != 0)
         voipStopSession(obj);

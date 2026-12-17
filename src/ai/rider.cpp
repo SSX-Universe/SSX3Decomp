@@ -892,7 +892,7 @@ bool cRider::isLoaded()
 INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 #ifdef SKIP_ASM
 // Flags rider aiIndex's 0x18-byte record at gRadarRiderInfo. Unnamed; see docs/unnamed_symbols.md.
-void func_002105B0(int aiIndex);
+void resetRadarRider(int aiIndex); // descriptive name
 
 static const float kPutAtLineBot = -7000.0f;
 static const float kPutAtLineTop = 200.0f;
@@ -1007,7 +1007,7 @@ void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, 
     updateBoundBox(0);
     OverlapList->geteverything(BoundBox);
     updateActiveLights();
-    func_002105B0(AIIndex);
+    resetRadarRider(AIIndex);
     vibrationReset();
 
     if (ViewIndex == 0 || ViewIndex == 1) {

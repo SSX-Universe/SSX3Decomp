@@ -391,7 +391,7 @@ public:
     }
     void SetConstantColour(tARGB colour, int id) { m_constantColours[id] = colour; } // PSP name
     // Unnamed: the getter next to it; colour is not read.
-    tARGB func_00394418(tARGB colour, int id) { return m_constantColours[id]; }
+    tARGB GetConstantColour(tARGB colour, int id) { return m_constantColours[id]; } // descriptive name
     int GetDrawLayer() const { return CurrentDrawState()->getDrawLayer(); } // PSP name
     // Descriptive names (no PSP or prototype counterpart): the draw state's other packed settings.
     void SetAlphaSortKey(unsigned int key)

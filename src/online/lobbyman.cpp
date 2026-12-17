@@ -3364,9 +3364,9 @@ const cBXString* BuddyMan::getChallengerName(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_00263338__8BuddyMani);
+INCLUDE_ASM("online/lobbyman", isOnline__8BuddyMani);
 #ifdef SKIP_ASM
-int BuddyMan::func_00263338(int index)
+int BuddyMan::isOnline(int index)
 {
     if (index < 0 || getRosterCount() < index) {
         return 0;
@@ -3383,11 +3383,11 @@ int BuddyMan::func_00263338(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", func_002633C8__8BuddyManPCc);
+INCLUDE_ASM("online/lobbyman", isOnline__8BuddyManPCc);
 #ifdef SKIP_ASM
-int BuddyMan::func_002633C8(const char* name)
+int BuddyMan::isOnline(const char* name)
 {
-    return func_00263338(findBuddy(name));
+    return isOnline(findBuddy(name));
 }
 #endif
 

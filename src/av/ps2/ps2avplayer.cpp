@@ -237,7 +237,7 @@ inline void* operator new(unsigned int, void* ptr) { return ptr; }
 extern const char D_00495210[]; // the empty allocation name
 void GetChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK** chunk);
 void ReleaseChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK* chunk);
-int func_003AEEF8(void* audio); // releases the audio stream hold
+int StartAudio(void* audio); // descriptive name; releases the audio stream hold
 
 INCLUDE_ASM("av/ps2/ps2avplayer", GetFirstFrame__Q24RCMP11Ps2AvPlayerUii);
 #ifdef SKIP_ASM
@@ -285,7 +285,7 @@ RCMP::FRAME* RCMP::Ps2AvPlayer::GetFirstFrame(unsigned int flags, int timeout)
     mOldAudioTime = 0;
     mFilteredError = 0;
     if (mAudioPlayer) {
-        func_003AEEF8(mAudioPlayer);
+        StartAudio(mAudioPlayer);
     }
     SetSpeed(0x1000);
     return mCurRCMPFrame;

@@ -10,18 +10,18 @@ int inctable[14] = {
     3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF,
 };
 
-int func_003E6428(int unused, const char* text);
+int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* text);
 
 // The device names (strings in realcore/system/cmn/abortmsg's piece of .rodata).
 extern char D_00495F18[];
 extern char D_00495F20[];
 
 // The print device table (PSP name), 8 entries: two unnamed slots and the console, which prints with
-// func_003E6428 above.
+// PRINT_debuggerfunc above.
 PRINTDEVICEINFO PRINTdevicelist[8] = {
     { D_00495F18, 0, 0 },
     { D_00495F18, 0, 0 },
-    { D_00495F20, (void (*)(PRINTCHANNEL, const char*))func_003E6428, 0 },
+    { D_00495F20, (void (*)(PRINTCHANNEL, const char*))PRINT_debuggerfunc, 0 },
 };
 
 INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);
@@ -59,12 +59,11 @@ void SORT_shell(int count, int* keys, int* order)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/ssort", func_003E6428__FiPCc);
+INCLUDE_ASM("realcore/system/cmn/ssort", PRINT_debuggerfunc__F12PRINTCHANNELPCc);
 #ifdef SKIP_ASM
-// Prints a string, ignoring its first argument (no name or caller known; no counterpart in the PSP map, FIFA 2005's
-// librealsystemz, NASCAR 2005, GoldenEye or MoH). It sits between SORT_shell and memfill's MEM_fill, so it goes with
-// the file before it.
-int func_003E6428(int unused, const char* text)
+// The console print device's function (GoldenEye/MoH name PRINT_debuggerfunc__F12PRINTCHANNELPCc, printps2.o in
+// the PSP map): prints the string and ignores the channel.
+int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* text)
 {
     return printf(text);
 }

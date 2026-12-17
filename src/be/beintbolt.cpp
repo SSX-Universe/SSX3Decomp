@@ -181,10 +181,10 @@ bool cBEBoltInterface::setEquipped(int profile, int character, int boltID, bool 
         } else {
             slot->Flags &= ~0x10;
         }
-        if (career.func_001521F0()) {
+        if (career.equipMissingDefaults()) {
             int found = 0;
-            if (career.func_001520E8(&found)) {
-                if (!found || career.func_001521F0()) {
+            if (career.checkRuleBolts(&found)) {
+                if (!found || career.equipMissingDefaults()) {
                     return true;
                 }
             }
@@ -530,27 +530,27 @@ cBEBoltDB* cBEBoltInterface::getBoltDB()
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BDC8__16cBEBoltInterfaceiii);
+INCLUDE_ASM("be/beintbolt", setPartSlot__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-void cBEBoltInterface::func_0014BDC8(int charID, int boltID, int value)
+void cBEBoltInterface::setPartSlot(int charID, int boltID, int value)
 {
-    gBoltDB.func_0014C548(charID, boltID, value);
+    gBoltDB.setPartSlot(charID, boltID, value);
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BE00__16cBEBoltInterfaceiii);
+INCLUDE_ASM("be/beintbolt", setVariant__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-void cBEBoltInterface::func_0014BE00(int charID, int boltID, int value)
+void cBEBoltInterface::setVariant(int charID, int boltID, int value)
 {
-    gBoltDB.func_0014C590(charID, boltID, value);
+    gBoltDB.setVariant(charID, boltID, value);
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", func_0014BE38__16cBEBoltInterfaceiii);
+INCLUDE_ASM("be/beintbolt", setItemLimitWeight__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
-void cBEBoltInterface::func_0014BE38(int charID, int boltID, int value)
+void cBEBoltInterface::setItemLimitWeight(int charID, int boltID, int value)
 {
-    gBoltDB.func_0014C5D8(charID, boltID, value);
+    gBoltDB.setItemLimitWeight(charID, boltID, value);
 }
 #endif
 

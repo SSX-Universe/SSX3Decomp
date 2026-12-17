@@ -74,11 +74,11 @@ int SetAudioPitch(void* audio, unsigned int pitch)
 
 #include "snd.h"
 
-INCLUDE_ASM("av/ps2/ps2audioplayer", func_003AEEF8__FPv);
+INCLUDE_ASM("av/ps2/ps2audioplayer", StartAudio__FPv);
 #ifdef SKIP_ASM
 // Releases the hold on the movie's audio stream (SNDSTRM_modifyhold with 0 under the sound critical section). The
 // stream handle is at 0x10 of the audio object; -1 (no stream) returns 0.
-int func_003AEEF8(void* audio)
+int StartAudio(void* audio)
 {
     int* fields = (int*)audio;
     if (fields[0x10 / 4] != -1) {

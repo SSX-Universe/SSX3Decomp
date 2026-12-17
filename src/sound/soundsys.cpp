@@ -502,10 +502,10 @@ void pathxSND_releasehold(int index, int hold)
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AEA38__Fi);
+INCLUDE_ASM("sound/soundsys", PATHI_getplayerposition__Fi);
 #ifdef SKIP_ASM
 // Reads field 0x50 of the music slot with the index, first running PATHI_serviceplayers when the slot is stopped (unnamed).
-int func_002AEA38(int index)
+int PATHI_getplayerposition(int index)
 {
     if (gMusicStreamSlots[index] && gMusicStreamSlots[index]->Stopped) {
         PATHI_serviceplayers(0);
@@ -514,11 +514,11 @@ int func_002AEA38(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AEAA8);
+INCLUDE_ASM("sound/soundsys", pathxSND_getrequestposition);
 #ifdef SKIP_ASM
 // The value of the music slot with the index (sound -1) or of one of its sounds (unnamed); -8 for a sound out of
 // range or not playing.
-int func_002AEAA8(int index, int sound)
+int pathxSND_getrequestposition(int index, int sound)
 {
     tPathPlayer* slot = gMusicStreamSlots[index];
     if (slot && slot->Stopped) {
@@ -537,10 +537,10 @@ int func_002AEAA8(int index, int sound)
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AEB40__Fii);
+INCLUDE_ASM("sound/soundsys", PATHI_gethandleposition__Fii);
 #ifdef SKIP_ASM
 // The value of the sound with the handle in the music slot with the index (unnamed); -8 when it has none.
-int func_002AEB40(int index, int handle)
+int PATHI_gethandleposition(int index, int handle)
 {
     tPathPlayer* slot = gMusicStreamSlots[index];
     if (slot && slot->Stopped) {
@@ -569,10 +569,10 @@ int PATHI_getplayerstatus(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AEC28);
+INCLUDE_ASM("sound/soundsys", pathxSND_invalidate);
 #ifdef SKIP_ASM
 // Marks the slot stopped (so the next read refreshes it) and returns 1, or -8 for an empty slot.
-int func_002AEC28(int index)
+int pathxSND_invalidate(int index)
 {
     tPathPlayer* entry = gMusicStreamSlots[index];
     if (entry == 0)
@@ -809,10 +809,10 @@ unsigned int PATH_milliseconds()
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AF3B8__Fi);
+INCLUDE_ASM("sound/soundsys", PATHI_getplayerbank__Fi);
 #ifdef SKIP_ASM
-// The slot's bank handle when it plays bank sounds, else -1 (func_002AF3F0 is the opposite test).
-int func_002AF3B8(int index)
+// The slot's bank handle when it plays bank sounds, else -1 (PATHI_getplayerstream is the opposite test).
+int PATHI_getplayerbank(int index)
 {
     tPathPlayer* entry = gMusicStreamSlots[index];
     if (entry != 0 && entry->IsBankPlayer != 0)
@@ -821,10 +821,10 @@ int func_002AF3B8(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/soundsys", func_002AF3F0__Fi);
+INCLUDE_ASM("sound/soundsys", PATHI_getplayerstream__Fi);
 #ifdef SKIP_ASM
-// The slot's stream handle when it plays a stream, else -1 (func_002AF3B8 is the opposite test).
-int func_002AF3F0(int index)
+// The slot's stream handle when it plays a stream, else -1 (PATHI_getplayerbank is the opposite test).
+int PATHI_getplayerstream(int index)
 {
     tPathPlayer* entry = gMusicStreamSlots[index];
     if (entry != 0 && entry->IsBankPlayer == 0)

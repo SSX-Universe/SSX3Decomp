@@ -80,13 +80,13 @@ int findMusicBank(int owner, int id);
 int func_002AE290();
 int PATHI_memsize(int requests, int priority);
 int PATHI_createplayer(char* name, SNDPLAYOPTS* desc, int count, int maxChunks, char* mem, int size);
-int func_002AEA38(int index);
-int func_002AEB40(int index, int handle);
+int PATHI_getplayerposition(int index); // descriptive name
+int PATHI_gethandleposition(int index, int handle); // descriptive name
 int PATHI_getplayerstatus(int index);
 void PATHI_serviceplayers(int reset);
 unsigned int PATH_milliseconds();
-int func_002AF3B8(int index);
-int func_002AF3F0(int index);
+int PATHI_getplayerbank(int index); // descriptive name
+int PATHI_getplayerstream(int index); // descriptive name
 int PATHI_getplayervolume(int index);
 
 // What the PATH library calls (C names: lib/path/pathi.h declares them for the library, the SSX 3 build of PATH
@@ -105,8 +105,8 @@ void pathxSND_setstreammem(unsigned int index, int first, int second);
 int pathxSND_play(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
                   int patchOffset, int purge);
 void pathxSND_releasehold(int index, int hold);
-int func_002AEAA8(int index, int sound);
-int func_002AEC28(int index);
+int pathxSND_getrequestposition(int index, int sound); // descriptive name
+int pathxSND_invalidate(int index); // descriptive name
 int pathxSND_getposition(int index, int* elapsed, int* remaining);
 int pathxSND_status(int index, int* out48, int* out4C);
 int pathxSND_getdrylevel(int index);

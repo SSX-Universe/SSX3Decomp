@@ -291,7 +291,7 @@ INCLUDE_ASM("fe/festatenetmessenger", getRowIconType__20cFEStateNetMessengeri);
 int cFEStateNetMessenger::getRowIconType(int index)
 {
     if (!BuddyMan::func_unknownInstance()->isTemporary(index)) {
-        return !BuddyMan::func_unknownInstance()->func_00263338(index) ? 1 : 2;
+        return !BuddyMan::func_unknownInstance()->isOnline(index) ? 1 : 2;
     }
     return 0;
 }
@@ -835,7 +835,7 @@ int cFEStateNetMessenger::showBuddyInfo(int index)
     static_cast<cUIText*>(nameText)->setAsciiString(name);
     nameText->setVisible(true);
     location->setVisible(true);
-    if (BuddyMan::func_unknownInstance()->func_00263338(buddy)) {
+    if (BuddyMan::func_unknownInstance()->isOnline(buddy)) {
         showPresence(name, BuddyMan::func_unknownInstance()->isUsingSameResource(buddy));
     } else {
         static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_279PresenceOffline"));
