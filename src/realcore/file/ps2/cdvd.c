@@ -660,21 +660,18 @@ static inline void NextStep(tCdRead* read, int count)
     }
 }
 
-// 98.78%: same behaviour, see docs/problematic_functions.md. The length clamp is an if/else on entry->Size - offset
-// (no local): the arm is then two insns, so the first jump pass cannot turn it into a conditional move, and the branch
-// keeps offset % 0x800 out of the first block, which lets GCSE share offset + 0x7ff with the later offset / 0x800.
+// The size is clamped in place with an if on entry->Size - offset: the arm is two insns, so the first jump pass
+// can't turn it into a conditional move, and the branch keeps offset % 0x800 out of the first block, which lets GCSE
+// share offset + 0x7ff with the later offset / 0x800.
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)
 {
     tCdEntry* entry = (tCdEntry*)(gDiscState.Table + (file - 1) * (cdoptions.NameLength + 0xC));
-    int length;
     tCdRead* read = &gDiscState.Read;
 
     if (entry->Size - offset < size) {
-        length = entry->Size - offset;
-    } else {
-        length = size;
+        size = entry->Size - offset;
     }
 
     read->Head = offset % 0x800;
@@ -682,11 +679,11 @@ int CDVD_readstep(int file, void* data, int offset, int size)
     if (read->Head != 0) {
         read->Sectors = 1;
         gDiscState.Flags |= 1;
-        read->Chunk = read->Head + length > 0x800 ? 0x800 - read->Head : length;
+        read->Chunk = read->Head + size > 0x800 ? 0x800 - read->Head : size;
     } else {
-        NextStep(read, length);
+        NextStep(read, size);
     }
-    read->Remaining = length - read->Chunk;
+    read->Remaining = size - read->Chunk;
     read->Sector = entry->Sector + offset / 0x800;
     if (read->Sector == gDiscState.Cached && read->Chunk <= 0x800) {
         MEM_copy(read->Dest, gDiscState.Buffer + read->Head, read->Chunk);
@@ -699,13 +696,13 @@ int CDVD_readstep(int file, void* data, int offset, int size)
         } else {
             gDiscState.Flags &= ~2;
             iFILESYS_CommandCompleteCallback(1);
-            return length;
+            return size;
         }
     }
     gDiscState.Flags |= 0xA;
     gDiscState.Retries = 3;
     SignalSema(gDiscState.Sema);
-    return length;
+    return size;
 }
 #endif
 
