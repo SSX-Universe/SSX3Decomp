@@ -20,7 +20,7 @@ public:
     virtual bool onInputBegin(cUIInput* input);
     virtual bool onLoseTransition();
 
-    /* 0x48 */ char Unknown048;
+    /* 0x48 */ char mImage; // PSP name and place
 };
 
 
@@ -66,14 +66,14 @@ inline void cFEPopupVideoCalibration::onCreateScreen() {
     if (text) {
         text->setUnicodeStringByID(GetHashValue32("kT_THXBrightness"));
     }
-    Unknown048 = 0;
+    mImage = 0;
 }
 
 // The first press swaps the brightness image for the colour bars; the second closes the popup.
 inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
 {
     if (input->isNext()) {
-        if (Unknown048 == 0) {
+        if (mImage == 0) {
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(kCalibrationImageNames[0]));
             if (thing) {
                 thing->setVisible(false);
@@ -90,7 +90,7 @@ inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
             if (thing) {
                 thing->setVisible(false);
             }
-            Unknown048 = 1;
+            mImage = 1;
         } else {
             setPendingDelete(true);
             setMode(cUIState::kLOSEFOCUS);

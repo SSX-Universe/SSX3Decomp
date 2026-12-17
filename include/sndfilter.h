@@ -4,13 +4,13 @@
 /* EA SND's software filter graph (SFILTER_*; PSP DWARF names and layouts). Each filter's state starts with its
    graph node. */
 
-// The settings MIX_create creates the software mixer with (names unknown). Size 0xC.
+// The settings MIX_create creates the software mixer with (PSP names; the PS2 has the callback last). Size 0xC.
 struct MIXCONFIG {
-    /* 0x0 */ int Unknown0;           // the output rate
-    /* 0x4 */ unsigned char Unknown4; // the number of voices (sso.set.voicesmaincpu)
-    /* 0x5 */ unsigned char Unknown5; // the number of buses (the output channels, LFE included)
-    /* 0x6 */ unsigned char Unknown6;
-    /* 0x8 */ void (*Unknown8)(void* voice); // SNDDRV_freegroupvoice
+    /* 0x0 */ int outputrate;
+    /* 0x4 */ unsigned char inputchannels;     // the number of voices (sso.set.voicesmaincpu)
+    /* 0x5 */ unsigned char outputchannels;    // the number of buses (the output channels, LFE included)
+    /* 0x6 */ unsigned char outputinterleaved;
+    /* 0x8 */ void (*chanovercallback)(void* voice); // SNDDRV_freegroupvoice
 };
 
 typedef struct SFILTERNODE SFILTERNODE;

@@ -231,9 +231,9 @@ bool cStreamMan::processChunk(int& iSize, char*& pData)
                     dst[i] = *pData++;
                     iSize--;
                 }
-                m_BxChunkDataType = chunk.Unknown00;
+                m_BxChunkDataType = chunk.m_bfuiType;
                 m_BxChunkResourceID = chunk.m_RID;
-                m_uiBxChunkSizeLeft = chunk.Unknown01;
+                m_uiBxChunkSizeLeft = chunk.m_bfuiSize;
                 m_iCarrySize = 0;
             } else {
                 tStreamChunk chunk;
@@ -242,9 +242,9 @@ bool cStreamMan::processChunk(int& iSize, char*& pData)
                     *dst++ = *pData++;
                     iSize--;
                 }
-                m_BxChunkDataType = chunk.Unknown00;
+                m_BxChunkDataType = chunk.m_bfuiType;
                 m_BxChunkResourceID = chunk.m_RID;
-                m_uiBxChunkSizeLeft = chunk.Unknown01;
+                m_uiBxChunkSizeLeft = chunk.m_bfuiSize;
             }
         m_pBxChunkMemHandle = mp_WorldCache->addBxStreamDataTest(m_ActiveHull,
                                                                  static_cast<eBxStreamDataType>(m_BxChunkDataType),

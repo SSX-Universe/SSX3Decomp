@@ -16,18 +16,18 @@ struct tBEUber {
     /* 0x6 */ unsigned short Cost;      // the price shown on the uber trick screen
 };
 
-// One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the
-// animations are known.
+// One entry per grab slot (PSP names and layout; seven in the PSP build, which has a second table for the other
+// stance).
 struct tBEGrabDB {
-    /* 0x00 */ unsigned short Anim; // a tAIAnimID
-    /* 0x02 */ unsigned short Unknown02;
-    /* 0x04 */ unsigned short Unknown04;
-    /* 0x06 */ unsigned short TweakAnim; // a tAIAnimID
-    /* 0x08 */ unsigned short Unknown08;
-    /* 0x0A */ unsigned short Unknown0A;
+    /* 0x00 */ unsigned short grabAnim; // a tAIAnimID
+    /* 0x02 */ unsigned short grabCycleAnim;
+    /* 0x04 */ unsigned short grabID; // the grab's eTrickNameGrab (getGrabName)
+    /* 0x06 */ unsigned short tweakAnim; // a tAIAnimID
+    /* 0x08 */ unsigned short tweakCycleAnim;
+    /* 0x0A */ unsigned short tweakID; // getTweakName
     /* 0x0C */ unsigned short numUbers;
     /* 0x0E */ unsigned short Unknown0E;
-    /* 0x10 */ tBEUber* UberVars;
+    /* 0x10 */ tBEUber* ubers;
 };
 // The grab table (name from a July 17 assert, "kGrabDB[i].numUbers < 8 * sizeof(ubers[i].canBuyMask)").
 extern const tBEGrabDB kGrabDB[];

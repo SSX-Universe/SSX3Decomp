@@ -4,12 +4,17 @@
 #include "common.h"
 #include "vu0micro.h"
 
-// A vis curtain in the occlusion manager's list. The PSP record holds geometry in front of these.
+// A vis curtain in the occlusion manager's list (PSP _tPSPVisCurtainRecord names and layout).
 struct tVisCurtainRecord {
-    /* 0x00 */ char Unknown00[0x10];
-    /* 0x10 */ t4Vector Unknown10[4]; // the curtain's corners
-    /* 0x50 */ t4Vector Unknown50[5]; // the planes the VU0 sphere test (micro subroutine 0x828) reads
-    /* 0xA0 */ char UnknownA0[0x1C];
+    /* 0x00 */ t4Vector m_fvBSphere;
+    /* 0x10 */ t4Vector m_fvCorners[4];
+    // The curtain's plane and the four edge planes from the eye (updateVisPlane); the VU0 sphere test (micro
+    // subroutine 0x828) reads all five.
+    /* 0x50 */ t4Vector m_fvPlaneCoeffs;
+    /* 0x60 */ t4Vector m_fvVisFrustum[4];
+    /* 0xA0 */ t3Vector m_fvMin;
+    /* 0xAC */ t3Vector m_fvMax;
+    /* 0xB8 */ int m_iFlags;
     /* 0xBC */ tVisCurtainRecord* m_pNext;
     /* 0xC0 */ tVisCurtainRecord* m_pPrev;
 };
@@ -37,7 +42,7 @@ public:
     // Whether the vis curtain hides the sphere (VU0 micro subroutine 0x828).
     bool isSphereOccluded(const t4Vector& sphere, tVisCurtainRecord* pVis)
     {
-        return vu0Micro828(pVis->Unknown50, sphere) == 1;
+        return vu0Micro828(&pVis->m_fvPlaneCoeffs, sphere) == 1;
     }
     // Whether any active curtain in visMask hides the sphere.
     bool isSphereOccluded(const t4Vector& sphere, unsigned int vismask)

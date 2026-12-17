@@ -60,7 +60,7 @@ public:
     void updateWidget();
 
     /* 0x48 */ int mbIsFirst;
-    /* 0x4C */ int Unknown04C;
+    /* 0x4C */ int mbDraw3D; // PSP name, by its place (a bool there): show3DCharacter sets it
 };
 
 // The rider details screen (PSP class).
@@ -76,7 +76,7 @@ public:
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
-    /* 0x50 */ bool Unknown050; // mbCheatCharEnable in the PSP build, by its place
+    /* 0x50 */ bool mbCheatCharEnable; // PSP name, by its place: set when the character has a cheat character
 };
 
 // The uber trick screen (July 17 class name). Only what decompiled code uses is declared.

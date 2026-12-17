@@ -63,7 +63,7 @@ void cWorldSound::TriggerGridAudioNode(const t4Vector& wpos, int ViewPort, tInst
     float dist;
     float vol;
     origin = t3Vector(instPos[0], instPos[1], instPos[2]);
-    tInstanceAudioData* data = pInstA->Unknown10;
+    tInstanceAudioData* data = pInstA->m_pAudioData;
     char* cursor = data->Unknown08;
     cursor += data->NumUnknown00 * 4;
     int numVolumes = data->NumVolumes;
@@ -192,7 +192,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", GetAudioVolumeTriggers__11cWorldSoundP
 void cWorldSound::GetAudioVolumeTriggers(tInstanceRecord* pInst, int& t1, int& t2,
     int& t3, int& t4)
 {
-    tInstanceAudioData* data = pInst->m_pInstanceAudio->Unknown10;
+    tInstanceAudioData* data = pInst->m_pInstanceAudio->m_pAudioData;
     int numVolumes = data->NumVolumes;
     int numUnknown00 = data->NumUnknown00;
     char* cursor = data->Unknown08;

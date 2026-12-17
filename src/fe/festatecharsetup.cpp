@@ -460,7 +460,7 @@ cFEStateCharSetup::cFEStateCharSetup(cUIEngine* engine, char userNum) : cFEState
     setHashName(0xC);
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
-    Unknown04C = 0;
+    mbDraw3D = 0;
 }
 #endif
 
@@ -613,7 +613,7 @@ INCLUDE_ASM("fe/festatecharsetup", updateCharacter3DPos__17cFEStateCharSetup);
 void cFEStateCharSetup::updateCharacter3DPos()
 {
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
-    if (rider->isLoaded() && Unknown04C) {
+    if (rider->isLoaded() && mbDraw3D) {
         const t4Vector& xAxis = t4Vector::XAxis;
         const t4Vector& yAxis = t4Vector::YAxis;
         const t4Vector& zAxis = t4Vector::ZAxis;
@@ -655,7 +655,7 @@ void cFEStateCharSetup::show3DCharacter(int state)
         if (!state) {
             rider->setVisible(false);
         }
-        Unknown04C = state;
+        mbDraw3D = state;
         if (!state) {
             mbIsFirst = 1;
         }
@@ -670,7 +670,7 @@ cFEStateRiderDetail::cFEStateRiderDetail(cUIEngine* engine, char userNum) : cFES
     setHashName(0xD);
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
-    Unknown04C = 0;
+    mbDraw3D = 0;
 }
 #endif
 
@@ -689,10 +689,10 @@ void cFEStateRiderDetail::onCreateScreen()
     SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
     SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
     cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
-    Unknown050 = true;
+    mbCheatCharEnable = true;
     if (static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
             ->getNumOwnedCheatChars(mUserNum, charID) == 0) {
-        Unknown050 = false;
+        mbCheatCharEnable = false;
     }
 }
 #endif
@@ -734,7 +734,7 @@ INCLUDE_ASM("fe/festatecharsetup", onPreRender2D__19cFEStateRiderDetail);
 #ifdef SKIP_ASM
 void cFEStateRiderDetail::onPreRender2D()
 {
-    if (!Unknown050) {
+    if (!mbCheatCharEnable) {
         cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("Option_2"));
         if (widget) {
             DisableTextWidget(widget);

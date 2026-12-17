@@ -41,8 +41,8 @@ public:
     /* 0xDF0 */ cInput* Input; // PSP 0x1870
     /* 0xDF4 */ cPadDevice* Pad; // PSP 0x1874
     /* 0xDF8 */ cReplayCache* ReplayCache; // PSP 0x1878
-    /* 0xDFC */ float UnknownDFC; // rumble from a wipeout impact (slot 17 keeps the largest speed)
-    /* 0xE00 */ float UnknownE00; // rumble while getting up (slot 18)
+    /* 0xDFC */ float VibrationBump; // descriptive name (after vibrationBump): rumble from a wipeout impact (slot 17 keeps the largest speed)
+    /* 0xE00 */ float VibrationRumble; // descriptive name (after vibrationRumble): rumble while getting up (slot 18)
     // 0xE10: the shared cRider
 };
 

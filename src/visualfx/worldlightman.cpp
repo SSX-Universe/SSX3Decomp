@@ -340,15 +340,15 @@ float cWorldLightMan::GetIntensity(const t4Vector& P, const tLightRecord& Light)
         return Light.m_fRGBIntensity;
     case eNEWLight_Spot:
         if (CalcLightDist(&P, &Light, &distance, &invDistance, &cosAngle)) {
-            if (cosAngle >= Light.Unknown60) {
+            if (cosAngle >= Light.m_fCosSpread) {
                 distanceScale = cGraphicsMan::adjustDistanceIntensity(Light.m_fMaxDistance, distance);
                 intensity = cGraphicsMan::getIntensityInv(invDistance, Light.m_cDecayRate) * Light.m_fIntensity *
                                   distanceScale;
-                if (cosAngle >= Light.Unknown5C) {
+                if (cosAngle >= Light.m_fCosCone) {
                     intensity *= cGraphicsMan::calcLightPowf(cosAngle, Light.m_cDropOff);
                 } else {
-                    intensity *= cGraphicsMan::calcLightPowf(Light.Unknown5C, Light.m_cDropOff);
-                    intensity *= (cosAngle - Light.Unknown60) / (Light.Unknown5C - Light.Unknown60);
+                    intensity *= cGraphicsMan::calcLightPowf(Light.m_fCosCone, Light.m_cDropOff);
+                    intensity *= (cosAngle - Light.m_fCosSpread) / (Light.m_fCosCone - Light.m_fCosSpread);
                 }
                 return Light.m_fRGBIntensity * intensity;
             }

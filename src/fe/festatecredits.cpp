@@ -17,12 +17,12 @@ INCLUDE_ASM("fe/festatecredits", __17cFEOptionsCreditsP9cUIEngine);
 #ifdef SKIP_ASM
 cFEOptionsCredits::cFEOptionsCredits(cUIEngine* engine) : cFEState(engine)
 {
-    mScrollPos = -100;
-    mScrollSpeed = 1;
+    mPixelOffset = -100;
+    mPixelDelta = 1;
     setHashName(0x24);
-    Unknown58 = 0;
-    Unknown5C = 0;
-    Unknown48 = 0;
+    mpDolbyIcon = 0;
+    mpTextScroll = 0;
+    mpWidget = 0;
 }
 #endif
 
@@ -143,50 +143,50 @@ INCLUDE_RODATA("fe/festatecredits", D_0045DC40);
 
 INCLUDE_ASM("fe/festatecredits", onRender2D__17cFEOptionsCredits);
 #ifdef SKIP_ASM
-// Draws the visible credits lines centred, scrolled by mScrollPos. A "~" line shows the icon, a "^" line is drawn
+// Draws the visible credits lines centred, scrolled by mPixelOffset. A "~" line shows the icon, a "^" line is drawn
 // white at the scroll's scale, the rest in its colour slightly smaller. The scroll position wraps at either end.
 void cFEOptionsCredits::onRender2D()
 {
-    if (Unknown5C) {
-        t3Vector pos = Unknown5C->mPosition;
-        t3Vector scale = Unknown5C->mScale;
+    if (mpTextScroll) {
+        t3Vector pos = mpTextScroll->mPosition;
+        t3Vector scale = mpTextScroll->mScale;
         t3Vector size;
-        Unknown5C->getSize(size);
-        cFont* font = Unknown5C->getFont();
+        mpTextScroll->getSize(size);
+        cFont* font = mpTextScroll->getFont();
         if (font) {
             float charHeight = font->getMaxCharHeight();
             float lineScale = scale.Vector.Y;
             float areaHeight = size.Vector.Y;
             tARGB headerColour(1.0f, 1.0f, 1.0f, 1.0f);
-            tARGB colour = Unknown5C->mColour;
+            tARGB colour = mpTextScroll->mColour;
             bool iconShown = false;
             cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
             char lineHeight = static_cast<int>(lineScale * charHeight) + 3;
-            int firstLine = mScrollPos / lineHeight;
-            int offset = mScrollPos % lineHeight;
+            int firstLine = mPixelOffset / lineHeight;
+            int offset = mPixelOffset % lineHeight;
             char numLines = static_cast<int>(areaHeight / lineHeight);
             if (offset < 0) {
-                offset = -mScrollPos % lineHeight;
+                offset = -mPixelOffset % lineHeight;
             }
             for (int i = 0; i < numLines; i++) {
-                unsigned short* string = Unknown5C->getStringByIndex(i + firstLine);
+                unsigned short* string = mpTextScroll->getStringByIndex(i + firstLine);
                 if (string) {
                     while (*string == ' ') {
                         string++;
                     }
                     t3Vector linePos = pos;
-                    if (mScrollPos > 0) {
+                    if (mPixelOffset > 0) {
                         linePos.Vector.Y -= offset;
                     } else {
                         linePos.Vector.Y += offset;
                     }
-                    if (*string == '~' && Unknown58) {
+                    if (*string == '~' && mpDolbyIcon) {
                         t3Vector iconSize;
-                        Unknown58->getSize(iconSize);
+                        mpDolbyIcon->getSize(iconSize);
                         iconShown = true;
                         linePos.Vector.X = (640.0f - iconSize.Vector.X) * 0.5f;
-                        Unknown58->setPosition(linePos);
-                        Unknown58->setVisible(true);
+                        mpDolbyIcon->setPosition(linePos);
+                        mpDolbyIcon->setVisible(true);
                     } else {
                         t2Vector textScale(scale.Vector.X, scale.Vector.Y);
                         if (*string == '^') {
@@ -208,16 +208,16 @@ void cFEOptionsCredits::onRender2D()
                 }
                 pos.Vector.Y += lineHeight;
             }
-            if (!iconShown && Unknown58) {
-                Unknown58->setVisible(false);
+            if (!iconShown && mpDolbyIcon) {
+                mpDolbyIcon->setVisible(false);
             }
             int height = numLines * lineHeight;
-            int end = Unknown5C->mLineSize * lineHeight + height;
-            if (mScrollPos < -height && mScrollSpeed < 0) {
-                mScrollPos = end;
+            int end = mpTextScroll->mLineSize * lineHeight + height;
+            if (mPixelOffset < -height && mPixelDelta < 0) {
+                mPixelOffset = end;
             }
-            if (end < mScrollPos && mScrollSpeed > 0) {
-                mScrollPos = -height;
+            if (end < mPixelOffset && mPixelDelta > 0) {
+                mPixelOffset = -height;
             }
         }
     }
@@ -229,7 +229,7 @@ INCLUDE_ASM("fe/festatecredits", onUpdate__17cFEOptionsCredits);
 #ifdef SKIP_ASM
 void cFEOptionsCredits::onUpdate()
 {
-    mScrollPos += mScrollSpeed;
+    mPixelOffset += mPixelDelta;
     cUIState::onUpdate();
 }
 #endif
@@ -239,14 +239,14 @@ INCLUDE_ASM("fe/festatecredits", onInputBegin__17cFEOptionsCreditsP8cUIInput);
 bool cFEOptionsCredits::onInputBegin(cUIInput* input)
 {
     if (input->isUp()) {
-        if (mScrollSpeed >= -7) {
-            mScrollSpeed--;
+        if (mPixelDelta >= -7) {
+            mPixelDelta--;
         }
         return true;
     }
     if (input->isDown()) {
-        if (mScrollSpeed < 8) {
-            mScrollSpeed++;
+        if (mPixelDelta < 8) {
+            mPixelDelta++;
         }
         return true;
     }

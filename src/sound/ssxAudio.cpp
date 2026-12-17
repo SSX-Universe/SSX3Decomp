@@ -171,7 +171,7 @@ extern char D_004A3568[];
 cSSXAudio::cSSXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode)
     : cSoundSys(audioMode), cBankManager(MaxBanks, audioMode), cStreamSys(MaxBanks, MaxStreams, audioMode),
       cController(MaxBanks, MaxStreams, audioMode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
-      Unknown5734(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
+      mGruntCycle(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
       Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
       Unknown5784(0), Unknown5788(0), Unknown578C(0), mFirstTimeOnPeak(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
       mLastUberState(-1), mLastUberView(0), Unknown5828(0), mPlayHistory(200), mLastPatchRID(0xFFFFFFFF),

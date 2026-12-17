@@ -452,8 +452,8 @@ void cGame::updateAI()
             gBucketMan.updateBucket(3);
         }
         WScriptMan->update();
-        Unknown38->update();
-        Unknown3C->update();
+        CrowdMan2d->update();
+        CrowdMan3d->update();
         MultiParticleMan->update();
         gBucketMan.mergeBucket(1);
     } else {

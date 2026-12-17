@@ -20,10 +20,10 @@ void cWorldPainterLayer::resolve()
     m_pRegions = reinterpret_cast<tWPRegion*>(reinterpret_cast<char*>(this) + m_iRegionOffset);
     tWPRegion* region = m_pRegions;
     for (int i = 0; i < m_iNumRegions; i++, region++) {
-        if (reinterpret_cast<int>(region->Unknown4) != -1) {
-            region->Unknown4 = reinterpret_cast<char*>(this) + reinterpret_cast<int>(region->Unknown4);
+        if (reinterpret_cast<int>(region->m_pData) != -1) {
+            region->m_pData = reinterpret_cast<char*>(this) + reinterpret_cast<int>(region->m_pData);
         } else {
-            region->Unknown4 = 0;
+            region->m_pData = 0;
         }
     }
 }

@@ -40,9 +40,11 @@ union tParticleVolumeID {
     tParticleVolumeRecord* m_pVolume;
 };
 
-// The PSP build has m_ParticleVolumes at 0x24. Only the members used by decompiled code are declared.
+// A particle mesh (PSP names; the PS2 record has no m_iFlags, so m_ParticleVolumes is at 0x20, not 0x24).
 struct tParticleMeshRecord {
-    /* 0x00 */ char Unknown00[0x1C];
+    /* 0x00 */ unsigned int m_iLength;
+    /* 0x04 */ t3Vector m_fvMin;
+    /* 0x10 */ t3Vector m_fvMax;
     /* 0x1C */ int m_iNumParticleVolumes; // PSP name (0x20 there)
     /* 0x20 */ tParticleVolumeID m_ParticleVolumes;
 };
@@ -118,8 +120,8 @@ struct tLightRecord {
     /* 0x38 */ t3Vector m_fvWorldPos;
     /* 0x44 */ t3Vector m_fvMin;
     /* 0x50 */ t3Vector m_fvMax;
-    /* 0x5C */ float Unknown5C; // unnamed in the PSP build; at or above it a spot light is at full strength
-    /* 0x60 */ float Unknown60; // unnamed in the PSP build; below it a spot light gives nothing
+    /* 0x5C */ float m_fCosCone;   // PSP name (in an anonymous union there): at or above it a spot light is at full strength
+    /* 0x60 */ float m_fCosSpread; // PSP name (in an anonymous union there): below it a spot light gives nothing
     /* 0x64 */ char m_cDecayRate;
     /* 0x65 */ char m_cDropOff;
     /* 0x66 */ char Unknown66[0xA]; // pads the record to 0x70 (CreateLights steps by 0x70)
@@ -340,7 +342,7 @@ struct tParticleInstanceRecord {
     };
     /* 0x68 */ t3Vector m_fvMin; // PSP name
     /* 0x74 */ t3Vector m_fvMax; // PSP name
-    /* 0x80 */ char Unknown80[0x4]; // m_pActiveNode in the PSP build
+    /* 0x80 */ char m_pActiveNode[0x4]; // PSP name and place (a cInstanceNode* there)
     /* 0x84 */ tInstanceAudio* m_pInstanceAudio;
     /* 0x88 */ char m_PadBytes[8];
 };

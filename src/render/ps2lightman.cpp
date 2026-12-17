@@ -88,7 +88,7 @@ void cPS2LightMan::CreateLights(tLightRecord* lights, int count, int first)
         case eNEWLight_Spot: {
             const t3Vector& position = lights[i].m_fvWorldPos;
             t3Vector direction = !lights[i].m_fvDirection;
-            light->CreateSpot(colour, position, direction, EA::Math::fACos(lights[i].Unknown5C),
+            light->CreateSpot(colour, position, direction, EA::Math::fACos(lights[i].m_fCosCone),
                               lights[i].m_fIntensity, lights[i].m_cDecayRate, lights[i].m_cDropOff);
             break;
         }

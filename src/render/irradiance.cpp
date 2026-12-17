@@ -404,15 +404,15 @@ void cIrradiance::AddLight(const t4Vector& position, const tLightRecord* light)
         break;
     case eNEWLight_Spot:
         if (getSpotLightDir(reinterpret_cast<const t3Vector&>(position), dir, light, &distance, &invDistance, &cosAngle)) {
-            if (cosAngle >= light->Unknown60) {
+            if (cosAngle >= light->m_fCosSpread) {
                 distanceScale = cGraphicsMan::adjustDistanceIntensity(light->m_fMaxDistance, distance);
                 intensity = cGraphicsMan::getIntensityInv(invDistance, light->m_cDecayRate) *
                                   light->m_fIntensity * distanceScale;
-                if (cosAngle >= light->Unknown5C) {
+                if (cosAngle >= light->m_fCosCone) {
                     intensity *= cGraphicsMan::calcLightPowf(cosAngle, light->m_cDropOff);
                 } else {
-                    intensity *= cGraphicsMan::calcLightPowf(light->Unknown5C, light->m_cDropOff);
-                    intensity *= (cosAngle - light->Unknown60) / (light->Unknown5C - light->Unknown60);
+                    intensity *= cGraphicsMan::calcLightPowf(light->m_fCosCone, light->m_cDropOff);
+                    intensity *= (cosAngle - light->m_fCosSpread) / (light->m_fCosCone - light->m_fCosSpread);
                 }
                 intensity = bracket(0.0f, intensity, 5.0f);
                 AddDirectional(dir, light->m_fvColor * intensity);

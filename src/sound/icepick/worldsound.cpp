@@ -60,7 +60,7 @@ bool cWorldSound::ResolveAudioFile(char* pIcePickData, tResourceID RID)
     int numInstances = header->NumInstances;
     tInstanceAudio* audio = instances;
     for (int i = 0; i < numInstances; i++, audio++) {
-        audio->Unknown10 = reinterpret_cast<tInstanceAudioData*>(pIcePickData + audio->Unknown10Offset);
+        audio->m_pAudioData = reinterpret_cast<tInstanceAudioData*>(pIcePickData + audio->m_iAudioDataOffset);
         tResourceID instanceId;
         instanceId.m_uiRID = audio->InstanceId;
         if (instanceId.m_uiRID != 0xFFFFFFFF) {
@@ -113,7 +113,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* pInst, t3Vector& t3mi
     t3min = t3Vector(10000.0f, 10000.0f, 10000.0f);
     t3max = t3Vector(-10000.0f, -10000.0f, -10000.0f);
 
-    tInstanceAudioData* data = pInst->Unknown10;
+    tInstanceAudioData* data = pInst->m_pAudioData;
     int numUnknown00 = data->NumUnknown00;
     char* words = data->Unknown08;
     char* cursor = words + numUnknown00 * 4;
@@ -228,7 +228,7 @@ INCLUDE_ASM("sound/icepick/worldsound", AddInstanceToGrid__11cWorldSoundP14tInst
 #ifdef SKIP_ASM
 void cWorldSound::AddInstanceToGrid(tInstanceAudio* pInst)
 {
-    if (pInst == 0 || pInst->Instance == 0 || pInst->Unknown10->NumVolumes == 0) {
+    if (pInst == 0 || pInst->Instance == 0 || pInst->m_pAudioData->NumVolumes == 0) {
         return;
     }
     t3Vector min;
@@ -244,7 +244,7 @@ INCLUDE_ASM("sound/icepick/worldsound", RemoveInstanceFromGrid__11cWorldSoundP14
 #ifdef SKIP_ASM
 void cWorldSound::RemoveInstanceFromGrid(tInstanceAudio* pInst)
 {
-    if (pInst && pInst->Instance && pInst->Unknown10->NumVolumes) {
+    if (pInst && pInst->Instance && pInst->m_pAudioData->NumVolumes) {
         t3Vector min;
         t3Vector max;
         CalcInstAudioBoundingBox(pInst, min, max);

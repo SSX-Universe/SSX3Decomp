@@ -925,11 +925,11 @@ int SNDPLATFORM_init()
     SNDDRV_initfx(4);
     for (i = 0; i < sndgs.sso.set.numrendermodes; i++) {
         if (sndgs.sso.set.rendermode[i] & 4) {
-            mix.Unknown5 = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
-            mix.Unknown4 = sndgs.sso.set.voicesmaincpu;
-            mix.Unknown0 = sndgs.sso.set.outputrate;
-            mix.Unknown8 = SNDDRV_freegroupvoice;
-            mix.Unknown6 = 0;
+            mix.outputchannels = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
+            mix.inputchannels = sndgs.sso.set.voicesmaincpu;
+            mix.outputrate = sndgs.sso.set.outputrate;
+            mix.chanovercallback = SNDDRV_freegroupvoice;
+            mix.outputinterleaved = 0;
             MIX_create(&mix);
             break;
         }

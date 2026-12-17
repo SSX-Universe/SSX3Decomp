@@ -75,8 +75,8 @@ struct tInstanceAudio : public nash::Node {
     };
     // An offset from the start of the audio file until resolved.
     union {
-        /* 0x10 */ tInstanceAudioData* Unknown10;
-        /* 0x10 */ int Unknown10Offset;
+        /* 0x10 */ tInstanceAudioData* m_pAudioData; // PSP name (a tAudioData* there)
+        /* 0x10 */ int m_iAudioDataOffset;
     };
     /* 0x14 */ char Unknown14[0x4];
 };

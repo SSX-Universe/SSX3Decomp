@@ -312,8 +312,8 @@ void cGame::load()
     World = new ("World", 0, 0) cWorld;
     WorldLightMan = new ("WorldLightMan", 0x20000000, 0) cWorldLightMan(BXNash);
     WScriptMan = new ("WScriptMan", 0x20000000, 0) cWScriptMan;
-    Unknown38 = new ("CrowdMan2d", 0x20000000, 0) cCrowdMan2d;
-    Unknown3C = new ("CrowdMan3d", 0x20000000, 0) cCrowdMan3d;
+    CrowdMan2d = new ("CrowdMan2d", 0x20000000, 0) cCrowdMan2d;
+    CrowdMan3d = new ("CrowdMan3d", 0x20000000, 0) cCrowdMan3d;
     MultiParticleMan = new ("MultiParticleMan", 0x20000000, 0) cMultiParticleMan;
     InstanceMan = new ("InstancesMan", 0x20000000, 0) cInstanceMan(0x80, 0x40);
     cIrradianceDataBase::GetTheDataBase().Load();
@@ -385,7 +385,7 @@ void cGame::load()
     int boxTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
         static_cast<SHAPE*>(INLINESHAPE_pointer(menuShapes, 0)), "menu", GM_TEXTYPE_DYNAMIC, true,
         -1);
-    Unknown220 = boxTexture;
+    mBoxTextureID = boxTexture;
     MenuSys->BoxTexture = boxTexture;
     delete[] menuShapes;
     cAppMan::TheAppMan->LoadTimer.setnextpercent(93.0f);
@@ -524,8 +524,8 @@ void cGame::purge()
     gBucketMan.mergeBucket(1);
     gBucketMan.purge();
     delete WScriptMan;
-    delete Unknown38;
-    delete Unknown3C;
+    delete CrowdMan2d;
+    delete CrowdMan3d;
     delete MultiParticleMan;
     delete PlaybackMan;
     delete InstanceMan;
@@ -545,7 +545,7 @@ void cGame::purge()
     delete DebugFont;
     delete BXNash;
     cGraphicsMan::TheGraphicsMan->PurgeCharModels(); // PurgeCharModels in the PSP's purge
-    cGraphicsMan::TheGraphicsMan->RemoveTexture(Unknown220);
+    cGraphicsMan::TheGraphicsMan->RemoveTexture(mBoxTextureID);
     cGraphicsMan::TheGraphicsMan->PurgeTextures();
     cIrradianceDataBase::GetTheDataBase().Purge();
     SSXApp->Game = 0;
@@ -618,8 +618,8 @@ void cGame::partialRestart()
     Replay->reset();
     ScriptEngine->Restart();
     cCamera::onRestart();
-    Unknown38->clear();
-    Unknown3C->reset();
+    CrowdMan2d->clear();
+    CrowdMan3d->reset();
     MultiParticleMan->reset();
     cUIState* hud = UI->getStateStack()->findState(GetHashValue32("hud"));
     if (hud) {
@@ -907,8 +907,8 @@ inline void cGame::updateAI()
             gBucketMan.updateBucket(3);
         }
         WScriptMan->update();
-        Unknown38->update();
-        Unknown3C->update();
+        CrowdMan2d->update();
+        CrowdMan3d->update();
         MultiParticleMan->update();
         gBucketMan.mergeBucket(1);
     } else {
