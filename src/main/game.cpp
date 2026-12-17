@@ -122,11 +122,11 @@ char D_004A2AA8[] = ".cam";
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 #ifdef SKIP_ASM
 // Makes the players' cameras; split screen draws less far.
-cGameViewMan::cGameViewMan(unsigned int numPlayers)
+cGameViewMan::cGameViewMan(unsigned int uiNumPlayers)
 {
-    m_uiNumPlayers = numPlayers;
+    m_uiNumPlayers = uiNumPlayers;
     float farPlane = 30000.0f;
-    if (numPlayers >= 2) {
+    if (uiNumPlayers >= 2) {
         farPlane = 20000.0f;
     }
     for (unsigned int i = 0; i < 2; i++) {

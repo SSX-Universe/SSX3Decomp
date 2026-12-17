@@ -51,14 +51,14 @@ void cWorldLightMan::initLightCache()
     unsigned int i;
     for (i = 0; i < 8; i++)
     {
-        OverlapNodeList[i].RID.m_ID = 0xFFFFFFFF;
+        OverlapNodeList[i].RID.m_uiRID = 0xFFFFFFFF;
         OverlapNodeList[i].iTick = 0;
         OverlapNodeList[i].pOverlapList = new ("RTLOverlapList", 0x20000000, 0) cOverlapList(m_pNash);
     }
     for (i = 0; i < 32; i++)
     {
         LightCacheArray[i].iTick = 0;
-        LightCacheArray[i].RID.m_ID = 0xFFFFFFFF;
+        LightCacheArray[i].RID.m_uiRID = 0xFFFFFFFF;
         LightCacheArray[i].pos = t4Vector::Zero;
         LightCacheArray[i].pOverlapNode = 0;
         LightCacheArray[i].pNext = 0;
@@ -92,10 +92,10 @@ INCLUDE_ASM("visualfx/worldlightman", getRealTimeLights__14cWorldLightManP15tIns
 cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool refresh)
 {
     bool found = false;
-    int hash = (instance->m_RID.m_ID >> 8) & 0x1F;
+    int hash = (instance->m_RID.m_uiRID >> 8) & 0x1F;
     tLightCacheEntry* entry;
     for (entry = LightCacheHashTable[hash]; entry; entry = entry->pNext) {
-        if (entry->RID.m_ID == instance->m_RID.m_ID) {
+        if (entry->RID.m_uiRID == instance->m_RID.m_uiRID) {
             found = true;
             break;
         }
@@ -107,7 +107,7 @@ cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool r
         } else {
             entry = evictHashTableEntry(tick);
         }
-        entry->RID.m_ID = instance->m_RID.m_ID;
+        entry->RID.m_uiRID = instance->m_RID.m_uiRID;
         entry->pNext = LightCacheHashTable[hash];
         entry->pPrev = 0;
         if (entry->pNext) {
@@ -176,20 +176,21 @@ cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool r
             } else {
                 static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.x, entry->pos.y, -99999.0f);
                 tWPNameField& object = const_cast<tWPNameField&>(m_pWPQuery->m_data->ObjectIrradianceName());
-                if (object.m_name[0]) {
-                    if (object.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
-                        object.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(object.m_name);
-                        object.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+                if (object.m_nameId.m_name[0]) {
+                    if (object.m_nameId.m_id[1] != tWPNameField::kResolvedNameFieldId) {
+                        object.m_nameId.m_id[0] = cIrradianceDataBase::TheDataBase.GetIDByName(object.m_nameId.m_name);
+                        object.m_nameId.m_id[1] = tWPNameField::kResolvedNameFieldId;
                     }
-                    *irradiance = cIrradianceDataBase::TheDataBase.Get(object.m_resolved.m_nameId);
+                    *irradiance = cIrradianceDataBase::TheDataBase.Get(object.m_nameId.m_id[0]);
                 } else {
                     tWPNameField& light = const_cast<tWPNameField&>(m_pWPQuery->m_data->LightIrradianceName());
-                    if (light.m_name[0]) {
-                        if (light.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
-                            light.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(light.m_name);
-                            light.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+                    if (light.m_nameId.m_name[0]) {
+                        if (light.m_nameId.m_id[1] != tWPNameField::kResolvedNameFieldId) {
+                            light.m_nameId.m_id[0] =
+                                cIrradianceDataBase::TheDataBase.GetIDByName(light.m_nameId.m_name);
+                            light.m_nameId.m_id[1] = tWPNameField::kResolvedNameFieldId;
                         }
-                        *irradiance = cIrradianceDataBase::TheDataBase.Get(light.m_resolved.m_nameId);
+                        *irradiance = cIrradianceDataBase::TheDataBase.Get(light.m_nameId.m_id[0]);
                     } else {
                         *irradiance = cIrradianceDataBase::GetTheDataBase().Get();
                     }
@@ -211,7 +212,7 @@ void cWorldLightMan::flushOverlapCache()
 {
     for (unsigned int i = 0; i < 8; i++)
     {
-        OverlapNodeList[i].RID.m_ID = 0xFFFFFFFF;
+        OverlapNodeList[i].RID.m_uiRID = 0xFFFFFFFF;
     }
 }
 #endif
@@ -228,7 +229,7 @@ tLightCacheEntry* cWorldLightMan::evictHashTableEntry(int tick)
             oldest = &LightCacheArray[i];
         }
     }
-    int hash = oldest->RID.m_Index & 0x1F;
+    int hash = oldest->RID.m_bfRID.m_uiUID & 0x1F;
     if (oldest->pPrev == 0) {
         LightCacheHashTable[hash] = oldest->pNext;
         if (oldest->pNext) {

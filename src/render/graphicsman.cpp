@@ -33,7 +33,7 @@ cGraphicsMan::cGraphicsMan()
 
     sTextureState::initDefaults();
     sDrawState::initDefaults();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kDrawStateStackSize; i++) {
         m_drawStateStack[i].SetDefaults();
     }
     m_pCurrentDrawState = &m_drawStateStack[0];

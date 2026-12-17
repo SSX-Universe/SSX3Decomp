@@ -13,7 +13,7 @@ class cBEEconInterface : public cBEInterface {
 public:
     bool getPeakPass(int profile, eBECharacters character, eBEPeakID peak, bool pass);
     bool buyAttribute(int profile, eBECharacters character, int attribute); // attribute: a tBEStatDB index
-    int getAttribCost(int level);
+    int getAttribCost(int iLevel);
     // Unnamed (devvy: getCostForNextIncrement): the price of the character's next level of the attribute, from the
     // table at (level + 1) / 5 (buyAttribute charges the entry below the level's own); 0 for a profile of 2 or more.
     int getCostForNextIncrement(int profile, eBECharacters character, unsigned int attribute);

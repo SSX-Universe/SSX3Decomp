@@ -94,9 +94,9 @@ void cScriptObjEvent::OnEndObjectUse(int playerId)
         }
         mSounds[i].Reset();
     }
-    tSSXFrameGameEvent frame;
-    GetSSXGameEventFrame(GetPlayer(), &frame);
-    if (frame.pEnviroStateList) {
+    tSSXFrameGameEvent frameInfo;
+    GetSSXGameEventFrame(GetPlayer(), &frameInfo);
+    if (frameInfo.pEnviroStateList) {
         cRenderStateMan::setIndoor(false);
     }
     mNumAbortWorldScripts = 0;
@@ -125,8 +125,8 @@ INCLUDE_ASM("scripter/scriptobjevent", OnInSeqKeyEvent__15cScriptObjEventP19cScr
 // end unless the frame still has them; bit 1 starts the sounds that begin at or after time).
 void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
 {
-    tSSXFrameGameEvent frame;
-    GetSSXGameEventFrame(pEntity, &frame);
+    tSSXFrameGameEvent frameInfo;
+    GetSSXGameEventFrame(pEntity, &frameInfo);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     tSSXScriptHeader* header = GetSSXScriptHeader(pEntity->GetOwner());
     int worldSectionID;
@@ -138,8 +138,8 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
     }
 
     int i;
-    for (i = 0; i < frame.numWorldScriptEvent; i++) {
-        tWorldScriptEvent* event = &frame.pWorldScriptEventArray[i];
+    for (i = 0; i < frameInfo.numWorldScriptEvent; i++) {
+        tWorldScriptEvent* event = &frameInfo.pWorldScriptEventArray[i];
         cWScriptMan::TheWScriptMan->runFunc(worldSectionID, event->eventID);
         unsigned int abortScript = event->pCustom->abortScript;
         if (abortScript != kNoScriptHashID) {
@@ -167,14 +167,14 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
     }
 
     cSSXAudio* audio = cAudioInterface::bxAudio();
-    for (i = 0; i < frame.numMusicEvent; i++) {
-        tMusicEvent* music = &frame.pMusicEventArray[i];
+    for (i = 0; i < frameInfo.numMusicEvent; i++) {
+        tMusicEvent* music = &frameInfo.pMusicEventArray[i];
         if (music->eventID != 0xFF) {
             audio->OnScriptMusicEvent(music->eventID, 0);
         }
     }
-    for (i = 0; i < frame.numSpeechEvent; i++) {
-        tSpeechEvent* speech = &frame.pSpeechEventArray[i];
+    for (i = 0; i < frameInfo.numSpeechEvent; i++) {
+        tSpeechEvent* speech = &frameInfo.pSpeechEventArray[i];
         if (speech->eventID != 0x11) {
             if (speech->eventID == 0x10) {
                 mCheckForStopOnSpeechEnd = true;
@@ -191,13 +191,13 @@ void cScriptObjEvent::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, fl
                 mSounds[i].endSound = true;
             }
         }
-        for (tSound* sound = frame.pSoundList; sound != 0; sound = sound->pNext) {
+        for (tSound* sound = frameInfo.pSoundList; sound != 0; sound = sound->pNext) {
             mSounds[sound->data.trackIndex].endSound = false;
         }
     }
 
     if (key & 1) {
-        for (tSound* sound = frame.pSoundList; sound != 0; sound = sound->pNext) {
+        for (tSound* sound = frameInfo.pSoundList; sound != 0; sound = sound->pNext) {
             if (sound->data.scriptStartFrame < time) {
                 break;
             }

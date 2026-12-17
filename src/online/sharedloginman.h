@@ -13,7 +13,7 @@ class cPS2MemCard;
 extern cSharedLoginMan* SharedLoginMan; // the object createSharedLoginMan allocates
 extern int gLoginMemCardRequest; // the state the callbacks below leave for the manager
 extern cPS2MemCard* gpLoginMemCard; // the memory card the functions below drive
-extern int gSharedLoginDevice; // its device
+extern int MemCardDevice; // its device
 extern int gSharedLoginRetries;
 extern char D_004A33E8[]; // a sprintf format that joins two strings
 extern char D_00480F30[]; // allocation tag
@@ -73,7 +73,7 @@ int SFIOFreeSpaceCallback(const void* source);
 int SFIOFreeEntryCallback(const void* source);
 int SFIOUnMountCallback(const void* source);
 void SFIOSetAttrCallback();
-int SFIOProcessCallback(int* status, int* value);
+int SFIOProcessCallback(int* status, int* pResult);
 int SFIOTranslateError(int error);
 
 // The memory card callbacks the shared login library is given (SLoginInit); it hands them to SFIOInit. Size 0x48.

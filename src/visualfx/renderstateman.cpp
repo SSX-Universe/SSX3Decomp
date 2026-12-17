@@ -118,8 +118,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     if (rid != tResourceID::Invalid()) {
         patch = cWorld::getTheWorld()->getPatchResource(rid);
         if (id == eRSPlayer0) {
-            cWorldPainterMan::m_iCurrSection = rid.m_Section;
-            m_sectionId = rid.m_Section;
+            cWorldPainterMan::m_iCurrSection = rid.m_bfRID.m_uiSectionID;
+            m_sectionId = rid.m_bfRID.m_uiSectionID;
         }
     } else {
         patch = 0;
@@ -260,8 +260,8 @@ INCLUDE_ASM("visualfx/renderstateman", resolveIrradianceName__15cRenderStateManR
 #ifdef SKIP_ASM
 void cRenderStateMan::resolveIrradianceName(tWPNameField& name)
 {
-    name.m_resolved.m_nameId = cIrradianceDataBase::TheDataBase.GetIDByName(name.m_name);
-    name.m_resolved.m_resolvedTag = tWPNameField::kResolved;
+    name.m_nameId.m_id[0] = cIrradianceDataBase::TheDataBase.GetIDByName(name.m_nameId.m_name);
+    name.m_nameId.m_id[1] = tWPNameField::kResolvedNameFieldId;
 }
 #endif
 
@@ -269,13 +269,13 @@ INCLUDE_ASM("visualfx/renderstateman", Irradiance__15cRenderStateManRC12tWPNameF
 #ifdef SKIP_ASM
 cIrradiance& cRenderStateMan::Irradiance(const tWPNameField& name)
 {
-    if (name.m_resolved.m_resolvedTag != tWPNameField::kResolved) {
-        if (name.m_name[0] == '\0') {
+    if (name.m_nameId.m_id[1] != tWPNameField::kResolvedNameFieldId) {
+        if (name.m_nameId.m_name[0] == '\0') {
             return cIrradianceDataBase::GetTheDataBase().Get();
         }
         resolveIrradianceName(const_cast<tWPNameField&>(name));
     }
-    return cIrradianceDataBase::GetTheDataBase().Get(name.m_resolved.m_nameId);
+    return cIrradianceDataBase::GetTheDataBase().Get(name.m_nameId.m_id[0]);
 }
 #endif
 
@@ -982,7 +982,7 @@ void cRenderStateMan::setCustomIrradiance(const char* name)
     if (name == 0) {
         m_hasCustomIrradiance = false;
     } else {
-        strcpy(m_customIrradiance.m_name, name);
+        strcpy(m_customIrradiance.m_nameId.m_name, name);
         m_hasCustomIrradiance = true;
     }
 }

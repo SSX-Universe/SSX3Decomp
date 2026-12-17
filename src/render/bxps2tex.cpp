@@ -566,12 +566,12 @@ void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
     int bits = info->mClutBits;
     char* data = static_cast<char*>(info->mData);
     for (int level = 0; level <= info->Unknown24; level++) {
-        int size = width * height * bits / 8;
-        if (size <= 0xFF)
-            size = 0x100;
-        MEM_copy(buffer, data, size);
+        int Size = width * height * bits / 8;
+        if (Size <= 0xFF)
+            Size = 0x100;
+        MEM_copy(buffer, data, Size);
         Swizzle8(width, height, buffer, data);
-        data += size;
+        data += Size;
         width >>= 1;
         height >>= 1;
     }

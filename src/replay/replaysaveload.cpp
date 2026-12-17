@@ -200,7 +200,7 @@ void cReplay::writeHeaderStart()
     header->RecordTick = RecordTick;
     header->EndRecordTick = EndRecordTick;
     header->Players = SSXApp->getGame()->getAI()->getNumPlayers();
-    header->Version = 0xABCD0002;
+    header->Version = kMCReplayFileVersion;
     SSXApp->getGame()->getAI()->getPodiumActorList(header->PodiumActorList);
     WriteSrc = 0;
     WriteSrcSize = 0;
@@ -408,25 +408,25 @@ INCLUDE_ASM("replay/replaysaveload", load__7cReplayPc);
 bool cReplay::load(char* data)
 {
     char** cursor = &data;
-    tReplayManSaveHeader* header = reinterpret_cast<tReplayManSaveHeader*>(data);
-    if (header->Players != SSXApp->getGame()->getAI()->getNumPlayers()) {
+    tReplayManSaveHeader* load = reinterpret_cast<tReplayManSaveHeader*>(data);
+    if (load->Players != SSXApp->getGame()->getAI()->getNumPlayers()) {
         return false;
     }
     Loaded = true;
-    SaveFrameTicks = header->SaveFrameTicks;
-    ReplayError = header->ReplayError != 0;
-    RecordTick = header->RecordTick;
-    EndRecordTick = header->EndRecordTick;
+    SaveFrameTicks = load->SaveFrameTicks;
+    ReplayError = load->ReplayError != 0;
+    RecordTick = load->RecordTick;
+    EndRecordTick = load->EndRecordTick;
     SaveFrame = 0;
     PlaybackTick = 0;
     FrameList.reset();
-    data = reinterpret_cast<char*>(header + 1);
-    for (int i = 0; i < header->NumSaveFrames; i++) {
+    data = reinterpret_cast<char*>(load + 1);
+    for (int i = 0; i < load->NumSaveFrames; i++) {
         cReplayFrame* frame = allocReplayFrame();
         frame->loadFrame(cursor);
         FrameList.addFrame(frame);
     }
-    for (int j = 0; j < header->Players; j++) {
+    for (int j = 0; j < load->Players; j++) {
         if (InputCache[j]) {
             InputCache[j]->load(cursor);
         }

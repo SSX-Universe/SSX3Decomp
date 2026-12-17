@@ -19,23 +19,24 @@ public:
     cScriptObjCameraManager();
     virtual ~cScriptObjCameraManager();
     int GetViewIndex();
-    virtual void OnStartObjectUse(int playerId);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
+    virtual void OnEndObjectUse(int playerID);
     virtual int GetNumScriptEntities();
     virtual cScriptEntity* GetScriptEntity(int index);
     bool AddCameraObject(cScriptObjCamera* pCameraObject);
     bool RemoveCameraObject(cScriptObjCamera* pCameraObject);
     void Update();
     // Attaches or (with 0) detaches the transition object; false when one is already attached.
-    bool SetTransitionObject(cScriptObjTransition* pTransition);
+    bool SetTransitionObject(cScriptObjTransition* pTransitionObject);
     bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     void SetViewIndex(int viewIndex);
     void SetupCameraObject(int trackIndex, int subType);
     void ResetScriptManagementVars();
-    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int flags);
-    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
-    void DoCameraTransition(tSSXFrameCameraManager* pFrame, float time);
-    cScriptObjCamera* GetCameraObjectByTrack(int trackIndex);
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
+    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float currFrame, float frameDelta,
+                               int eventBits);
+    void DoCameraTransition(tSSXFrameCameraManager* pFrameInfo, float currFrame);
+    cScriptObjCamera* GetCameraObjectByTrack(int track);
 
     /* 0x01C */ cScriptEntityCamera mEntityCameras[9];
     /* 0x0D0 */ cScriptObjCamera* mpCameraObjects[2];

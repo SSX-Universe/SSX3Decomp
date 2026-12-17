@@ -384,8 +384,8 @@ struct tBEProfileCollectBits {
 struct tBEBAGTData {
     struct tSlot {
         /* 0x0 */ unsigned char UberVar[2]; // [1] is the second uber's
-        /* 0x2 */ unsigned short Unknown2;  // a bit per variant
-        /* 0x4 */ unsigned short Unknown4;  // a bit per variant
+        /* 0x2 */ unsigned short canBuyMask;    // a bit per variant still to buy (July 17 assert names)
+        /* 0x4 */ unsigned short canSelectMask; // a bit per variant the menu offers
     } Slots[85];
 };
 
@@ -701,8 +701,8 @@ struct tBEProfileRow {
 
 // The price of each attribute level (PSP DWARF name, the type of cBELibrary::attribCost).
 struct tBEAttribcostDB {
-    /* 0x0 */ int Level;
-    /* 0x4 */ int Cost;
+    /* 0x0 */ int iLevel;
+    /* 0x4 */ int iCost;
 };
 
 // What each medal is worth at a location, in hundreds (PSP DWARF name, the type of cBELibrary::trackReward). Size 0x14.

@@ -310,6 +310,8 @@ struct tTextureRef {
 
 class cGraphicsMan {
 public:
+    enum { kDrawStateStackSize = 4 }; // July 17 assert name (PushDrawState/PopDrawState bounds)
+
     // Makes the matrix's weights those of a near-equal matrix in the history, or adds it.
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     void UploadTextures();
@@ -741,7 +743,7 @@ public:
     /* 0x280 */ tTextureRef mTexRefs[256]; // copied in by SetTextureRefs
     /* 0xE80 */ int mNumTexRefs;
     /* 0xE84 */ sDrawState* m_pCurrentDrawState; // the top of the draw state stack
-    /* 0xE88 */ sDrawState m_drawStateStack[4];
+    /* 0xE88 */ sDrawState m_drawStateStack[kDrawStateStackSize];
     /* 0xED8 */ sDrawState m_activeDrawState; // the draw state last sent to the GS
     /* 0xEEC */ sTextureState* m_pCurrentTextureState; // PSP names
     /* 0xEF0 */ sTextureState m_textureStateStack[4];

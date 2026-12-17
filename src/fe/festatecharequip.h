@@ -35,7 +35,10 @@ struct tEquipItem {
 // retail vtable at 0x46A548 follows cUIState's slot order). Only what decompiled code uses is declared.
 class cFEStateCharEquip : public cFEState {
 public:
-    cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch);
+    // mEquipMode's values (July 17 assert names).
+    enum { kEQUIP_INVENTORY = 0, kEQUIP_STORE = 1 };
+
+    cFEStateCharEquip(cUIEngine* pEngine, char userNum, bool inStore, bool canSwitchMode);
     virtual ~cFEStateCharEquip();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -83,7 +86,7 @@ public:
     void update3DPositions(); // PSP name
     void openBuyPopup(tEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
-    bool isInStore(); // mEquipMode == 1, the store (buy) mode
+    bool isInStore(); // mEquipMode == kEQUIP_STORE
     // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.
     int isIconsLoaded();
     void setCanSwitchEquipMode(int canSwitch);
@@ -113,7 +116,7 @@ public:
     /* 0x0BC */ int mCharID; // the bolt file group and economy character
     /* 0x0C0 */ int mMoneyAvailable; // cBEEconInterface::getMoney
     /* 0x0C4 */ int mCurrentPolyCount; // getEquippedBoltTotal, checked against gMaxRowWidth
-    /* 0x0C8 */ int mEquipMode; // 1 while equipping
+    /* 0x0C8 */ int mEquipMode; // kEQUIP_STORE while buying, kEQUIP_INVENTORY while equipping
     /* 0x0CC */ int mStoreNum; // -1, or the value an item's byte 2 must have
     /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (gRootBoltFolder)
     /* 0x120 */ int mCurrentStackPos; // PSP name
@@ -166,8 +169,8 @@ const char* getDollarString(int amount);
 
 inline bool cFEStateCharEquip::isInStore()
 {
-    bool equipping = mEquipMode == 1;
-    return equipping;
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    return inStore;
 }
 
 inline int cFEStateCharEquip::isIconsLoaded()

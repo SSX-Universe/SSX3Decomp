@@ -8,40 +8,40 @@ const void* ChecksumCRC32QueryType(void);
 
 INCLUDE_ASM("sharedfileio/llsharedfileio", llSFIOGetDeviceInformation);
 #ifdef SKIP_ASM
-void llSFIOGetDeviceInformation(unsigned int device, char* info)
+void llSFIOGetDeviceInformation(unsigned int device, SFIODeviceInfoT* info)
 {
     switch (device) {
     case 0:
-        info[0] = 0;
-        info[1] = 0;
+        info->uPort = 0;
+        info->uSlot = 0;
         break;
     case 1:
-        info[0] = 0;
-        info[1] = 1;
+        info->uPort = 0;
+        info->uSlot = 1;
         break;
     case 2:
-        info[0] = 0;
-        info[1] = 2;
+        info->uPort = 0;
+        info->uSlot = 2;
         break;
     case 3:
-        info[0] = 0;
-        info[1] = 3;
+        info->uPort = 0;
+        info->uSlot = 3;
         break;
     case 4:
-        info[1] = 0;
-        info[0] = 1;
+        info->uSlot = 0;
+        info->uPort = 1;
         break;
     case 5:
-        info[0] = 1;
-        info[1] = 1;
+        info->uPort = 1;
+        info->uSlot = 1;
         break;
     case 6:
-        info[0] = 1;
-        info[1] = 2;
+        info->uPort = 1;
+        info->uSlot = 2;
         break;
     case 7:
-        info[0] = 1;
-        info[1] = 3;
+        info->uPort = 1;
+        info->uSlot = 3;
         break;
     }
 }

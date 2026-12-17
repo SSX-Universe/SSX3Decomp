@@ -160,7 +160,7 @@ class cCrowdMan3d;
 // build has two player cameras, the PSP one four). Only the members used by decompiled code are declared.
 class cGameViewMan {
 public:
-    cGameViewMan(unsigned int numPlayers);
+    cGameViewMan(unsigned int uiNumPlayers);
     ~cGameViewMan();
     bool isStreamReady();
     unsigned int getNumView() const { return m_uiNumView; }
@@ -171,7 +171,7 @@ public:
     void updateViewState();
     cCamera* getCurrentView() const { return PlayerCamera[m_uiCurrentView]; }
     int getNumPlayers() const { return m_uiNumPlayers; }
-    cCamera* getView(unsigned int view) const { return PlayerCamera[view]; }
+    cCamera* getView(unsigned int id) const { return PlayerCamera[id]; }
     unsigned int getCurrentViewNum() const { return m_uiCurrentView; }
 
     /* 0x00 */ unsigned int m_uiNumPlayers;

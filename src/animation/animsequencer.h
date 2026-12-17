@@ -104,7 +104,7 @@ public:
         }
         return result;
     }
-    tAnimID getAnimID(int index) { return SubAnims[index].AnimID; }
+    tAnimID getAnimID(int sub) { return SubAnims[sub].AnimID; }
     bool isEventSet(int event) { return EventFlags.isSet(event); }
     void removeAllTriggers();
     void fadeWeight(float target, float time);
@@ -126,18 +126,18 @@ public:
         }
         return updateWeight(timeStep);
     }
-    float getNetWeight(int index);
-    void setSubAnim(int index, tAnimID anim);
-    void setSubAnimWeight(int index, float weight);
-    void setSubAnimTime(int index, float time);
-    void setSubAnimType(int index, eSequenceType type);
-    void setSubAnimTimeScale(int index, float scale);
-    void resetSubAnim(int index);
+    float getNetWeight(int sub);
+    void setSubAnim(int sub, tAnimID animID);
+    void setSubAnimWeight(int sub, float weight);
+    void setSubAnimTime(int sub, float time);
+    void setSubAnimType(int sub, eSequenceType type);
+    void setSubAnimTimeScale(int sub, float timeScale);
+    void resetSubAnim(int sub);
     bool isEndEventSet() { return EndEvent; }
     void setWeight(float weight) { CurrentWeight = TargetWeight = weight; }
     void setTimeScale(float scale) { TimeScale = scale; }
-    float getTime(int index) { return SubAnims[index].Time; }
-    float getTotalTime(int index) { return SubAnims[index].TotalTime; }
+    float getTime(int sub) { return SubAnims[sub].Time; }
+    float getTotalTime(int sub) { return SubAnims[sub].TotalTime; }
 
     /* 0x00 */ int SequenceID;
     /* 0x04 */ tSubAnim SubAnims[3];

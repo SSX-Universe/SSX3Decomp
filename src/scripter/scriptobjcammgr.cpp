@@ -115,9 +115,9 @@ bool cScriptObjCameraManager::RemoveCameraObject(cScriptObjCamera* pCameraObject
 
 INCLUDE_ASM("scripter/scriptobjcammgr", SetTransitionObject__23cScriptObjCameraManagerP20cScriptObjTransition);
 #ifdef SKIP_ASM
-bool cScriptObjCameraManager::SetTransitionObject(cScriptObjTransition* pTransition)
+bool cScriptObjCameraManager::SetTransitionObject(cScriptObjTransition* pTransitionObject)
 {
-    if (pTransition == 0) {
+    if (pTransitionObject == 0) {
         if (mpTransitionObject->IsInUse()) {
             mpTransitionObject->SetTransition(-1, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
             mInTransition = false;
@@ -129,8 +129,8 @@ bool cScriptObjCameraManager::SetTransitionObject(cScriptObjTransition* pTransit
     if (mpTransitionObject) {
         return false;
     }
-    mpTransitionObject = pTransition;
-    pTransition->SetCameraManager(this);
+    mpTransitionObject = pTransitionObject;
+    pTransitionObject->SetCameraManager(this);
     return true;
 }
 #endif
@@ -139,22 +139,22 @@ INCLUDE_ASM("scripter/scriptobjcammgr", OnStartObjectUse__23cScriptObjCameraMana
 #ifdef SKIP_ASM
 // Reserves the manager for the player. While the player runs a queued script, the AI keeps the cameras' focus
 // box in focus.
-void cScriptObjCameraManager::OnStartObjectUse(int playerId)
+void cScriptObjCameraManager::OnStartObjectUse(int playerID)
 {
-    cScriptDatabaseObject::GetDatabaseObject()->MarkObjectAsReserved(mObjID, playerId);
+    cScriptDatabaseObject::GetDatabaseObject()->MarkObjectAsReserved(mObjID, playerID);
     ResetScriptManagementVars();
-    if (ScriptEngine->IsPlayingNISListPlayer(ScriptEngine->GetRequestPlayerByPlayerID(playerId))) {
+    if (ScriptEngine->IsPlayingNISListPlayer(ScriptEngine->GetRequestPlayerByPlayerID(playerID))) {
         SSXApp->getGame()->getAI()->getFocusMan()->addbox(&mFocusBox);
         mUseFocusBox = true;
     }
-    cScriptObject::OnStartObjectUse(playerId);
+    cScriptObject::OnStartObjectUse(playerID);
 }
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcammgr", OnEndObjectUse__23cScriptObjCameraManageri);
 #ifdef SKIP_ASM
 // Frees the manager's reservation, lets go of the cameras and the transition, and takes the focus box back.
-void cScriptObjCameraManager::OnEndObjectUse(int playerId)
+void cScriptObjCameraManager::OnEndObjectUse(int playerID)
 {
     cScriptDatabaseObject::GetDatabaseObject()->MarkObjectAsUnreserved(mObjID);
     for (int i = 0; i < 2; i++) {
@@ -172,7 +172,7 @@ void cScriptObjCameraManager::OnEndObjectUse(int playerId)
         mUseFocusBox = false;
     }
     ResetScriptManagementVars();
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
 }
 #endif
 
@@ -180,14 +180,14 @@ INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqKeyEvent__23cScriptObjCameraManag
 #ifdef SKIP_ASM
 // Key flag 4 starts the transition to the frame's cameras (a music-synced cut is put off
 // until the beat); flag 8 ends the blocks: with no camera left everything is let go.
-void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int flags)
+void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits)
 {
-    if ((flags & 0xC) == 0) {
+    if ((eventBits & 0xC) == 0) {
         return;
     }
     tSSXFrameCameraManager frame;
     GetSSXCameraManagerFrame(pEntity, &frame);
-    if (flags & 4) {
+    if (eventBits & 4) {
         bool doTransition = true;
         tSSXHeaderCameraManager* header = GetSSXCameraManagerHeader(pEntity);
         if (header->musicSync) {
@@ -199,10 +199,10 @@ void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int 
             }
         }
         if (doTransition) {
-            DoCameraTransition(&frame, time);
+            DoCameraTransition(&frame, currFrame);
         }
     }
-    if (flags & 8) {
+    if (eventBits & 8) {
         if (frame.numActiveCamera == 0) {
             if (mpTransitionObject) {
                 mpTransitionObject->SetTransition(-1, keScriptTransition_Num, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -212,7 +212,7 @@ void cScriptObjCameraManager::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int 
             }
         } else {
             if (mCutOnBeat) {
-                DoCameraTransition(&frame, time);
+                DoCameraTransition(&frame, currFrame);
                 mCutOnBeat = false;
             }
             int tracks = 0;
@@ -235,8 +235,8 @@ INCLUDE_ASM("scripter/scriptobjcammgr", OnInSeqUpdate__23cScriptObjCameraManager
 // waiting for the beat. Then runs the transition into the frame's camera: a camera blend shares the weight between
 // the two tracks over the overlap, the effect transitions run the transition object and swap the cameras when it
 // is done, a cross fade just waits for the transition object.
-void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime,
-                                            int frame)
+void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float currFrame, float frameDelta,
+                                            int eventBits)
 {
     tSSXFrameCameraManager camFrame;
     GetSSXCameraManagerFrame(pEntity, &camFrame);
@@ -248,7 +248,7 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
             if (mLastBeatTimeLeft < timeLeft) {
                 mBeatOccurred = true;
                 if (mCutOnBeat) {
-                    DoCameraTransition(&camFrame, time);
+                    DoCameraTransition(&camFrame, currFrame);
                     mCutOnBeat = false;
                 }
             }
@@ -264,7 +264,7 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
     tActiveCamera* active = camFrame.pActiveCameraList;
     switch (active->pCustom->transitionIn) {
     case keScriptTransition_CameraBlend: {
-        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < time) {
+        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < currFrame) {
             mInTransition = false;
         }
         cScriptObjCamera* camera = GetCameraObjectByTrack(active->data.track);
@@ -274,10 +274,10 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
             break;
         }
         float weight = 1.0f;
-        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < time) {
+        if (static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame) < currFrame) {
             mInTransition = false;
         } else {
-            weight = (time - active->data.scriptStartFrame) / static_cast<float>(active->data.overlapInFrames);
+            weight = (currFrame - active->data.scriptStartFrame) / static_cast<float>(active->data.overlapInFrames);
         }
         camera->SetCameraWeight(weight);
         other->SetCameraWeight(1.0f - weight);
@@ -291,12 +291,12 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
     case keScriptTransition_WipeCircle: {
         cScriptObjCamera* camera = GetCameraObjectByTrack(active->data.track);
         cScriptObjCamera* other = GetCameraObjectByTrack(1 - active->data.track);
-        mpTransitionObject->Update(deltaTime);
+        mpTransitionObject->Update(frameDelta);
         if (!mpTransitionObject->IsInUse()) {
             mInTransition = false;
         }
         if (mInTransition && other != 0 &&
-            time < static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame)) {
+            currFrame < static_cast<float>(active->data.overlapInFrames + active->data.scriptStartFrame)) {
             other->SetCameraWeight(1.0f);
             camera->SetCameraWeight(0.0f);
         } else {
@@ -308,7 +308,7 @@ void cScriptObjCameraManager::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int ty
         break;
     }
     case keScriptTransition_CrossFade:
-        mpTransitionObject->Update(deltaTime);
+        mpTransitionObject->Update(frameDelta);
         if (!mpTransitionObject->IsInUse()) {
             mInTransition = false;
         }
@@ -398,9 +398,9 @@ void cScriptObjCameraManager::SetupCameraObject(int trackIndex, int subType)
 
 INCLUDE_ASM("scripter/scriptobjcammgr", GetCameraObjectByTrack__23cScriptObjCameraManageri);
 #ifdef SKIP_ASM
-cScriptObjCamera* cScriptObjCameraManager::GetCameraObjectByTrack(int trackIndex)
+cScriptObjCamera* cScriptObjCameraManager::GetCameraObjectByTrack(int track)
 {
-    int attached = mAttachedCameraObject[trackIndex];
+    int attached = mAttachedCameraObject[track];
     if (attached < 0) {
         return 0;
     }
@@ -412,9 +412,9 @@ INCLUDE_ASM("scripter/scriptobjcammgr", DoCameraTransition__23cScriptObjCameraMa
 #ifdef SKIP_ASM
 // Cuts to the frame's active camera, releasing the other track's. Unless the transition is a cut or has no
 // overlap, the transition object runs it (blends need none).
-void cScriptObjCameraManager::DoCameraTransition(tSSXFrameCameraManager* pFrame, float time)
+void cScriptObjCameraManager::DoCameraTransition(tSSXFrameCameraManager* pFrameInfo, float currFrame)
 {
-    tActiveCamera* active = pFrame->pActiveCameraList;
+    tActiveCamera* active = pFrameInfo->pActiveCameraList;
     int track = active->data.track;
     for (int i = 0; i < 2; i++) {
         if (i != track) {
@@ -441,7 +441,7 @@ void cScriptObjCameraManager::DoCameraTransition(tSSXFrameCameraManager* pFrame,
             int playerID = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(this);
             transition->SetTransition(playerID,
                                               static_cast<eScriptTransition>(active->pCustom->transitionIn),
-                                              time - active->data.scriptStartFrame,
+                                              currFrame - active->data.scriptStartFrame,
                                               active->data.overlapInFrames, 0.0f, 0.0f);
         } else if (active->pCustom->transitionIn > keScriptTransition_CameraBlend) {
             cScriptObjTransition*& transition = mpTransitionObject;
@@ -453,7 +453,7 @@ void cScriptObjCameraManager::DoCameraTransition(tSSXFrameCameraManager* pFrame,
             transition->SetTransition(playerID,
                                               static_cast<eScriptTransition>(active->pCustom->transitionIn),
                                               active->pCustom->transitionColour,
-                                              time - active->data.scriptStartFrame,
+                                              currFrame - active->data.scriptStartFrame,
                                               active->pCustom->transitionOutFrames, active->data.overlapInFrames,
                                               active->pCustom->transitionHoldFrames);
         }
