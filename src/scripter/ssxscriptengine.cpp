@@ -354,7 +354,8 @@ int tNISList::Play(bool startWithTransitionIn, bool forceUpdate)
                         mTransitionWaitFrames = fadeToFrames + holdFrames;
                     }
                 } else if (fadeToFrames != 0) {
-                    cTransitionObj* screenGrab = ScriptEngine->MakeTransitionObject(7, header->startTransitionColour);
+                    cTransitionObj* screenGrab
+                        = ScriptEngine->MakeTransitionObject(keScriptTransition_CrossFade, header->startTransitionColour);
                     float fadeToTime = fadeToFrames * (1.0f / 60.0f);
                     transition->StartTransitionScreenGrab(eTransitionInitiator_NIS, screenGrab, fadeToTime, 0);
                     cutSceneTime = fadeToTime;
@@ -1080,9 +1081,10 @@ bool tNISList::DoTransitionToNext()
                                             header->endFadeFromTransitionFrames * (1.0f / 60.0f), false, 0);
                 mTransitionWaitFrames = header->endFadeToTransitionFrames + header->endHoldTransitionFrames;
             } else {
-                transition->StartTransitionScreenGrab(eTransitionInitiator_NIS,
-                                                      ScriptEngine->MakeTransitionObject(7, header->endTransitionColour),
-                                                      header->endFadeToTransitionFrames * (1.0f / 60.0f), 0);
+                transition->StartTransitionScreenGrab(
+                    eTransitionInitiator_NIS,
+                    ScriptEngine->MakeTransitionObject(keScriptTransition_CrossFade, header->endTransitionColour),
+                    header->endFadeToTransitionFrames * (1.0f / 60.0f), 0);
                 mTransitionWaitFrames = 0;
             }
             if (mTransitionWaitFrames > 0) {
@@ -1105,7 +1107,8 @@ bool tNISList::DoTransitionToNext()
                 mTransitionWaitFrames = 0;
             } else {
                 transition->StartTransitionScreenGrab(
-                    eTransitionInitiator_NIS, ScriptEngine->MakeTransitionObject(7, pVideoDBEntry->transitionColour),
+                    eTransitionInitiator_NIS,
+                    ScriptEngine->MakeTransitionObject(keScriptTransition_CrossFade, pVideoDBEntry->transitionColour),
                     pVideoDBEntry->transitionOutTime, 0);
                 mTransitionWaitFrames = 0;
             }
@@ -2413,37 +2416,37 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
 
 INCLUDE_ASM("scripter/ssxscriptengine", MakeTransitionObject__16cSSXScriptEngineii);
 #ifdef SKIP_ASM
-// Builds a script transition: a fade (1, or 7 always in white), a wipe left, right, up or down (2-5) or a
-// circle (6), in black (colour 0) or white (colour 1). 0 for no transition.
+// Builds a script transition (an eScriptTransition) in black or white; the cross fade is always white. None for the
+// camera blend and the cut.
 cTransitionObj* cSSXScriptEngine::MakeTransitionObject(int transitionType, int transitionColour)
 {
     tARGB transitionARGB;
     switch (transitionColour) {
-    case 0:
+    case keScriptTransitionColour_Black:
         transitionARGB.set(1.0f, 0.0f, 0.0f, 0.0f);
         break;
-    case 1:
+    case keScriptTransitionColour_White:
         transitionARGB.set(1.0f, 1.0f, 1.0f, 1.0f);
         break;
     }
     switch (transitionType) {
-    case 0:
+    case keScriptTransition_CameraBlend:
         break;
-    case 1:
+    case keScriptTransition_Fade:
         return new cFade_TObj(transitionARGB);
-    case 2:
+    case keScriptTransition_WipeLeft:
         return new cWipe_TObj(transitionARGB, kHTransitionLeft, kVTransitionNone);
-    case 3:
+    case keScriptTransition_WipeRight:
         return new cWipe_TObj(transitionARGB, kHTransitionRight, kVTransitionNone);
-    case 4:
+    case keScriptTransition_WipeUp:
         return new cWipe_TObj(transitionARGB, kHTransitionNone, kVTransitionUp);
-    case 5:
+    case keScriptTransition_WipeDown:
         return new cWipe_TObj(transitionARGB, kHTransitionNone, kVTransitionDown);
-    case 6:
+    case keScriptTransition_WipeCircle:
         return new cCircle_TObj(transitionARGB);
-    case 7:
+    case keScriptTransition_CrossFade:
         return new cFade_TObj(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
-    case 8:
+    case keScriptTransition_Cut:
         break;
     }
     return 0;

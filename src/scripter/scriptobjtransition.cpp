@@ -14,7 +14,7 @@ cScriptObjTransition::cScriptObjTransition()
     mInfo.holdTime = 0.0f;
     mInfo.outTime = 0.0f;
     mInfo.transition = keScriptTransition_Num;
-    mInfo.transitionColour = 0;
+    mInfo.transitionColour = keScriptTransitionColour_Black;
 }
 #endif
 

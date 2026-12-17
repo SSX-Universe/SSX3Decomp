@@ -21,6 +21,12 @@ enum eScriptTransition {
     keScriptTransition_Num
 };
 
+// The colour of a script transition (PSP names and values; cSSXScriptEngine::MakeTransitionObject).
+enum eScriptTransitionColour {
+    keScriptTransitionColour_Black = 0,
+    keScriptTransitionColour_White = 1,
+};
+
 // The transition being run. Size 0x18.
 struct tScriptObjTransitionInfo {
     /* 0x00 */ eScriptTransition transition;
