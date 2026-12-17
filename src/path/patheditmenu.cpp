@@ -18,10 +18,8 @@ AccountDetailsMenu<TCallback>::AccountDetailsMenu(const TCallback& callback, con
     addItem(&SecondItem, -1);
     addItem(&DoneItem, -1);
     addItem(&BackItem, -1);
-    FirstItem.Text[0] = 0;
-    strncat(FirstItem.Text, SSXApp->UserName, 15);
-    SecondItem.Text[0] = 0;
-    strncat(SecondItem.Text, SSXApp->Password, 15);
+    FirstItem.settext(SSXApp->UserName);
+    SecondItem.settext(SSXApp->Password);
 }
 
 template <class TCreate, class TLogin>
