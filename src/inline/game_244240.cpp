@@ -300,9 +300,10 @@ INCLUDE_ASM("inline/game_244240", update__16cSSXStatsObjNode);
 
 INCLUDE_ASM("inline/game_244240", render__16cSSXStatsObjNode);
 
-INCLUDE_ASM("inline/game_244240", func_00244A38__Fv);
+INCLUDE_ASM("inline/game_244240", updateDebug__5cGame);
 #ifdef SKIP_ASM
-void func_00244A38() {}
+// Updates the debug tools in the PSP debug build; empty in retail.
+void cGame::updateDebug() {}
 #endif
 
 INCLUDE_ASM("inline/game_244240", updateStreamLoading__5cGame);

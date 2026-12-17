@@ -31,6 +31,7 @@ public:
     void* alloc(int size); // PSP name
     void free(void* block); // PSP name
     bool isBlock(void* block); // PSP name: whether block lies inside the pools' memory
+    void print(); // PSP name; empty in retail
 
     // PSP names.
     /* 0x00 */ char* Memory;

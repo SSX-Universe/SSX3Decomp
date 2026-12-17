@@ -109,7 +109,8 @@ void cBlockMan::free(void* block)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", func_00316CC8__Fv);
+INCLUDE_ASM("bx/blockman", print__9cBlockMan);
 #ifdef SKIP_ASM
-void func_00316CC8() {}
+// Prints the pools' usage in the PSP debug build; empty in retail.
+void cBlockMan::print() {}
 #endif

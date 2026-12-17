@@ -55,9 +55,10 @@ cSoundSys::~cSoundSys()
 
 INCLUDE_RODATA("sound/soundsys", _vt$9cSoundSys);
 
-INCLUDE_ASM("sound/soundsys", func_002ADF58__Fv);
+INCLUDE_ASM("sound/soundsys", SndAssert__9cSoundSysiPcT2i);
 #ifdef SKIP_ASM
-void func_002ADF58() {}
+// The sound system's assert; empty in retail.
+void cSoundSys::SndAssert(int assertion, char* Desc, char* File, int Line) {}
 #endif
 
 INCLUDE_ASM("sound/soundsys", SndRand__9cSoundSys);

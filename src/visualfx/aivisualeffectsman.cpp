@@ -20,9 +20,10 @@ cAIVisualEffectsMan::cAIVisualEffectsMan()
 }
 #endif
 
-INCLUDE_ASM("visualfx/aivisualeffectsman", func_002F0388__Fv);
+INCLUDE_ASM("visualfx/aivisualeffectsman", commonUpdate__19cAIVisualEffectsMan19eRenderStateQueryId);
 #ifdef SKIP_ASM
-void func_002F0388() {}
+// Empty in retail (cVisualEffectsMan has its own commonUpdate).
+void cAIVisualEffectsMan::commonUpdate(eRenderStateQueryId id) {}
 #endif
 
 INCLUDE_ASM("visualfx/aivisualeffectsman", construct__19cAIVisualEffectsMan);

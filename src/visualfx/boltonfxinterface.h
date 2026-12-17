@@ -28,7 +28,7 @@ public:
     void resetSlots();                       // marks every slot free
     int findSlot(int type, int unknown);   // the slot running that effect, else starts it
     int addSlot(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
-    // Starts the effects of the rider's fitted bolt-ons and stops the rest (unnamed; func_002ECF78 calls it
+    // Starts the effects of the rider's fitted bolt-ons and stops the rest (updateBoltOnFX calls it
     // while Unknown00 is set).
     void assignCharBolts();
 

@@ -165,7 +165,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x0028F768` `cSSXAudio::StartLoadScreenLoop()`: starts the load screen's looping sound (bank 13, patch 0); called by `cGameLoadScreen::gainFocus`. Real name unknown.
 - `LobbyApiDebug` (DirtySock lobby API, 0x3E8FD0): takes the lobby API reference and a `LobbyApiMsgT*`; `LobbyMan::onincomingmsg` forwards to it with the reference at +0x54. Real name unknown (declared `void` in dirtysock/lobbyapi.h).
 - `0x002F1A08` `updateAttachedEmitters(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
-- `0x002ECF78` `func_002ECF78(void*)`: update on the object at cRider+0x890, called by cRider::updateSplitMiscFX.
 - `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.
 - `D_004A17C0` (fe/festatetitle, small data int at 0x4A17C0): frames `cFEStateTitle::onGainTransition` counts down before it focuses "Menu0000" and shows "tReal". Real name unknown.
 - `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
@@ -431,7 +430,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `GetLocationBit`, `GetRiderPlaceBit`: speech event bits for a location and for a rider's placing.
 - `StartGateDropSpeech`: restarts the speech state and records the current song's value.
 - `SPEECH_Choose` (cSpeechSys): declared for its callers; not decompiled here.
-- camera/race/racealgorithms: `func_001635C8` (returns 0.0f), `func_001635D8`/`func_001635E0`/`func_00164868` (return 0) and `getLastPositionCSI`/`getLastTargetCSI`/`getLastHalfpipeAngleCSI` (return the splines at `D_004A4DD8`/`DDC`/`DE0` that updateAirCam and updateHalfPipeCam last evaluated) look like debug getters with no callers. `func_001673B8(void*, ...)` is a variadic stub that returns its first argument.
+- camera/race/racealgorithms: `func_001635C0` (empty) and `func_001635C8` (returns 0.0f) have no callers and no PSP counterpart between updateHandplant and the debug graph functions (doRenderAirPositionGraph etc., PSP names from the PSP line order). `func_001673B8(void*, ...)` is a variadic stub that returns its first argument.
 
 ## fe/festateoptions (options screens, 2026-11-30)
 

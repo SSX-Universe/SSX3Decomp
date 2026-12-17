@@ -102,6 +102,11 @@ public:
     void switchCamera_HardReset(int viewIndex);
     eCamAlgoType getLatestAlgoType() { return LatestAlgoType; }
     cRiderCameraTarget* getTarget() { return Target; }
+    // PSP names; empty here and in the PSP build.
+    void switchCamera_EndInstantReplay() {}
+    void switchCamera_InstantReplay(eCamAlgoType type) {}
+    void switchCamera_EndScript() {}
+    void switchCamera_Script(eCamAlgoType type, float blendTime) {}
     cRider* getRider();
     void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();

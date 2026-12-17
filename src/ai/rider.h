@@ -234,7 +234,7 @@ enum ePressMode {
 
 // The rider's state, cRider's first base. Size 0x6C0 (up to the cBeing base).
 void updateAttachedEmitters(void* fx); // see docs/unnamed_symbols.md
-void func_002ECF78(void* fx); // see docs/unnamed_symbols.md
+void updateBoltOnFX(void* fx); // descriptive name: runs cBoltOnFXInterface::assignCharBolts when an update is pending
 
 class cRiderState {
 public:
@@ -717,7 +717,7 @@ public:
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by renderMiscFX
-    /* 0x890 */ cBoltOnFXInterface* BoltOnFX; // descriptive name; its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
+    /* 0x890 */ cBoltOnFXInterface* BoltOnFX; // descriptive name; its vtable pointer is at 0xC4; passed to updateBoltOnFX in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438

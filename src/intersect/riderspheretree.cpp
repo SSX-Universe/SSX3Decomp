@@ -407,9 +407,10 @@ bool cRiderSphereTree::IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax
 }
 #endif
 
-INCLUDE_ASM("intersect/riderspheretree", func_0032B460__Fv);
+INCLUDE_ASM("intersect/riderspheretree", Draw__C16cRiderSphereTree);
 #ifdef SKIP_ASM
-void func_0032B460() {}
+// Draws the spheres in debug builds; empty in retail.
+void cRiderSphereTree::Draw() const {}
 #endif
 
 INCLUDE_ASM("intersect/riderspheretree", sphTreeRLE__FPUcT0ii);

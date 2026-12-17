@@ -20,6 +20,7 @@ public:
     // Advances a position and velocity by one 60th of a second; returns the new speed.
     float simOneTick(const t4Vector& position, const t4Vector& velocity, t4Vector& newPosition, t4Vector& newVelocity);
     void simStep();
+    void debugRender(); // PSP name; empty in retail
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
     bool isSimDone() const { return SimState == 1 || SimState == 3; }

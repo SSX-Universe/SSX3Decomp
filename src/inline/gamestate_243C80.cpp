@@ -78,12 +78,6 @@ INCLUDE_ASM("inline/gamestate_243C80", _$_19cGFReplayStartState);
 
 INCLUDE_ASM("inline/gamestate_243C80", __19cGFReplayStartState);
 
-INCLUDE_ASM("inline/gamestate_243C80", func_00244230__Fv);
-#ifdef SKIP_ASM
-void func_00244230() {}
-#endif
+INCLUDE_ASM("inline/gamestate_243C80", writeToReplayFrame__19cGFReplayStartStateP15cReplayFramePtr);
 
-INCLUDE_ASM("inline/gamestate_243C80", func_00244238__Fv);
-#ifdef SKIP_ASM
-void func_00244238() {}
-#endif
+INCLUDE_ASM("inline/gamestate_243C80", readFromReplayFrame__19cGFReplayStartStateP15cReplayFramePtr);

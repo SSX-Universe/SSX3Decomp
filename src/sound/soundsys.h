@@ -46,6 +46,7 @@ public:
     virtual ~cSoundSys();
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     cSoundManager* GetSoundManager() { return pManager; }
+    void SndAssert(int assertion, char* Desc, char* File, int Line); // PSP name and parameters; empty in retail
     int SndRand();
 
     /* 0x0 */ cSoundManager* pManager;

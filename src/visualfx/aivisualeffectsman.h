@@ -4,6 +4,7 @@
 #pragma interface
 
 #include "common.h"
+#include "render/graphicsman.h"
 
 // Effects driven by the AI. The vtable pointer follows one word of data; only the virtual slots used by
 // decompiled code are named.
@@ -12,6 +13,7 @@ class cAvalanche;
 class cAIVisualEffectsMan {
 public:
     cAIVisualEffectsMan();
+    void commonUpdate(eRenderStateQueryId id); // PSP name; empty in retail
     static cAIVisualEffectsMan* construct();
     virtual ~cAIVisualEffectsMan() {} // out-of-line copy in inline/aivisualeffectsman_2F8340
     virtual void update() = 0;
