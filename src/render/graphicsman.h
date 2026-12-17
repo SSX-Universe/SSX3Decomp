@@ -180,6 +180,38 @@ enum eGMClampMode {
     GM_CLAMP_NUMSTATES = 4,
 };
 
+enum eGMCullMode {
+    GM_CULL_NONE = 0,
+    GM_CULL_CW = 1,
+    GM_CULL_CCW = 2,
+    GM_CULL_NUMSTATES = 3,
+};
+
+// The VU1 program a draw state's packets run (PSP names and values; the PS2's VU1 programs: the PS2 sets
+// VIFCODE_BEZ and VIFCODE_BEZ_MxN for the track patches, VIFCODE_OBJECT for models and 2D, VIFCODE_PARTICLE,
+// VIFCODE_SNOWBOX, VIFCODE_CHARACTER and VIFCODE_SHADOW from the renderers of those names, and getSortKey ranks
+// all nine).
+enum VifCodeState {
+    VIFCODE_EMPTY = 0,
+    VIFCODE_BEZ = 1,
+    VIFCODE_BEZ_MxN = 2,
+    VIFCODE_OBJECT = 3,
+    VIFCODE_PARTICLE = 4,
+    VIFCODE_SNOWBOX = 5,
+    VIFCODE_CHARACTER = 6,
+    VIFCODE_SHADOW = 7,
+    VIFCODE_FXS = 8,
+    GM_VIFCODESTATE_NUMSTATES = 9,
+};
+
+// PSP names and values.
+enum VUCodeInitType {
+    VUC_INITFULL = 0,
+    VUC_INITVIEW = 1,
+    VUC_INITDATA = 2,
+    GM_VIFCODEINIT_NUMSTATES = 3,
+};
+
 // The GS drawing contexts (PSP name; the PSP has eight, the PS2 GS two).
 enum eDSContextId {
     DS_CONTEXT_0 = 0,
@@ -197,88 +229,156 @@ struct tBoardWakeVertex;
 // word's bits 12-19.
 inline int DS_ATESTREF_MASK(int elementid) { return 0xFF << (elementid * 8 + 12); }
 
-// One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
-// layer is decoded.
+// The packed draw state fields: the PSP's field names (mBitField0-2 of its sDrawState), the PS2 layout. The PS2
+// packs its own set of fields into four words; retail's DS_x_MASKf globals (vifpacket.cpp) give each field's mask.
+// The PS2 code reads and writes the words with masks and shifts: a bitfield store masks the value before it
+// shifts it and a bitfield read shifts twice, where retail shifts and then masks, so each field here is a shift
+// and its mask in place. The per-context fields (clamp, blend mode, alpha fix) repeat at their width for the
+// GS's second context.
+// Descriptive names (the PSP's DS_x field names with _SHIFT and _BITS).
+enum {
+    // m_bitGroups[0]
+    DS_CULL_SHIFT = 0, // mCULL, 2 bits (only cleared on the PS2)
+    DS_CULL_BITS = 0x3,
+    DS_CLAMP_SHIFT = 2, // mCLAMP, 2 bits per context (context 1: bits 4-5)
+    DS_CLAMP_BITS = 0xC,
+    DS_VIFCODESTATE_SHIFT = 6, // the VU1 program (VifCodeState), 4 bits
+    DS_VIFCODESTATE_BITS = 0x3C0,
+    DS_VIFCODEINIT_SHIFT = 10, // VUCodeInitType, 2 bits
+    DS_VIFCODEINIT_BITS = 0xC00,
+    DS_ALPHAFIX_SHIFT = 12, // the GS ALPHA register's FIX, 8 bits per context (context 1: bits 20-27)
+    DS_ALPHAFIX_BITS = 0xFF000,
+    // m_bitGroups[1]
+    DS_ASORT_SHIFT = 0, // mASORT (eGMAlphaSort), 2 bits
+    DS_ASORT_BITS = 0x3,
+    DS_ABLEND_SHIFT = 2, // mABLEND (eGMBlendMode), 5 bits per context (context 1: bits 7-11)
+    DS_ABLEND_BITS = 0x7C,
+    DS_ATESTREF_SHIFT = 12, // mATESTREF, 8 bits
+    DS_ATESTREF_BITS = 0xFF000,
+    DS_ATEST_SHIFT = 20, // mATEST (eGMAlphaTestMode), 2 bits
+    DS_ATEST_BITS = 0x300000,
+    DS_ZWRITE_SHIFT = 22, // mZWRITE (eGMDepthMaskMode), 1 bit
+    DS_ZWRITE_BITS = 0x400000,
+    DS_ZTEST_SHIFT = 23, // mZTEST (eGMDepthTestMode), 2 bits
+    DS_ZTEST_BITS = 0x1800000,
+    // m_bitGroups[2]
+    DS_VIEWPORT_SHIFT = 0, // mVIEWPORT: the scissor port (cPS2DeferManager::mActivePortIndex), 5 bits
+    DS_VIEWPORT_BITS = 0x1F,
+    DS_LAYER_SHIFT = 5, // mLAYER, 5 bits
+    DS_LAYER_BITS = 0x3E0,
+    DS_ALPHASORTKEY_SHIFT = 10, // mALPHASORTKEY, 19 bits
+    DS_ALPHASORTKEY_BITS = 0x1FFFFC00,
+    // m_bitGroups[3]: bits 0-29 the VU1 program's data (DMADataPtr), bits 30-31 unknown (kept by every write)
+    DS_DMADATAPTR_BITS = 0x3FFFFFFF,
+};
+
+// One entry of the graphics manager's draw state stack. Size 0x14 (the PSP's is 0x10: three bit groups, its
+// texture state at 0xC and m_standardOpaque at 0xE).
 struct sDrawState {
     sDrawState() { memset(this, 0, 0x10); }
     static sDrawState s_defaultDrawState;
-    int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
-    void setDrawLayer(int layer)
+    // The accessors (PSP names; the PSP's take a context for every field, the PS2's only for the per-context ones).
+    int drawLayer() const
     {
-        int mask = ~0x3E0;
-        Unknown8 = (Unknown8 & mask) | ((layer << 5) & 0x3E0);
+        return static_cast<unsigned int>(m_bitGroups[2] & DS_LAYER_BITS) >> DS_LAYER_SHIFT;
     }
-    // Packed GS settings in the second word (PSP method names).
-    int depthTestMode() const { return static_cast<unsigned int>(Unknown0[1] & 0x1800000) >> 23; }
+    void drawLayer(int layer)
+    {
+        int mask = ~DS_LAYER_BITS;
+        m_bitGroups[2] = (m_bitGroups[2] & mask) | ((layer << DS_LAYER_SHIFT) & DS_LAYER_BITS);
+    }
+    int depthTestMode() const
+    {
+        return static_cast<unsigned int>(m_bitGroups[1] & DS_ZTEST_BITS) >> DS_ZTEST_SHIFT;
+    }
     void depthTestMode(int mode)
     {
-        int mask = ~0x1800000;
-        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 23) & 0x1800000);
+        int mask = ~DS_ZTEST_BITS;
+        m_bitGroups[1] = (m_bitGroups[1] & mask) | ((mode << DS_ZTEST_SHIFT) & DS_ZTEST_BITS);
     }
     void alphaTestMode(int elementid)
     {
-        int value = (elementid << 20) & 0x300000;
-        int mask = ~0x300000;
-        Unknown0[1] = (Unknown0[1] & mask) | value;
+        int value = (elementid << DS_ATEST_SHIFT) & DS_ATEST_BITS;
+        int mask = ~DS_ATEST_BITS;
+        m_bitGroups[1] = (m_bitGroups[1] & mask) | value;
     }
     // As the PSP writes it: both masks from DS_ATESTREF_MASK(0). The out-of-line mask call leaves a register
     // holding 0xFF000 that cse then shares with a later equal mask in the same block (RenderModel's alphaFix),
     // which is what lets loop.c hoist that mask in retail.
     void alphaTestRef(int elementid)
     {
-        Unknown0[1] = (Unknown0[1] & ~DS_ATESTREF_MASK(0)) | ((elementid << 12) & DS_ATESTREF_MASK(0));
+        m_bitGroups[1] =
+            (m_bitGroups[1] & ~DS_ATESTREF_MASK(0)) | ((elementid << DS_ATESTREF_SHIFT) & DS_ATESTREF_MASK(0));
     }
     void depthMaskMode(int elementid)
     {
-        int value = (elementid << 22) & 0x400000;
-        int mask = ~0x400000;
-        Unknown0[1] = (Unknown0[1] & mask) | value;
+        int value = (elementid << DS_ZWRITE_SHIFT) & DS_ZWRITE_BITS;
+        int mask = ~DS_ZWRITE_BITS;
+        m_bitGroups[1] = (m_bitGroups[1] & mask) | value;
     }
     void blendMode(int elementid)
     {
-        int mask = ~0x7C;
-        Unknown0[1] = (Unknown0[1] & mask) | ((elementid << 2) & 0x7C);
+        int mask = ~DS_ABLEND_BITS;
+        m_bitGroups[1] = (m_bitGroups[1] & mask) | ((elementid << DS_ABLEND_SHIFT) & DS_ABLEND_BITS);
     }
-    void alphaSortMode(int mode)
+    void alphaSort(int mode)
     {
-        int mask = ~0x3;
-        Unknown0[1] = (Unknown0[1] & mask) | (mode & 0x3);
+        int mask = ~DS_ASORT_BITS;
+        m_bitGroups[1] = (m_bitGroups[1] & mask) | (mode & DS_ASORT_BITS);
     }
-    void alphaSortRef(unsigned int ref)
+    void alphaSortKey(unsigned int key)
     {
-        int mask = ~0x1FFFFC00;
-        Unknown8 = (Unknown8 & mask) | ((ref << 10) & 0x1FFFFC00);
+        int mask = ~DS_ALPHASORTKEY_BITS;
+        m_bitGroups[2] = (m_bitGroups[2] & mask) | ((key << DS_ALPHASORTKEY_SHIFT) & DS_ALPHASORTKEY_BITS);
     }
-    // The first word's bits 2-3.
-    void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
+    void clampMode(int mode)
+    {
+        m_bitGroups[0] = (m_bitGroups[0] & ~DS_CLAMP_BITS) | ((mode << DS_CLAMP_SHIFT) & DS_CLAMP_BITS);
+    }
 
-    // Per-context settings (PSP names; the PS2 has two contexts): the blend mode in the second word's bits
-    // 2-6 and 7-11, the fixed alpha in the first word's bits 12-19 and 20-27, the clamp mode in its bits 2-3
-    // and 4-5.
+    // The per-context forms: the blend mode in the second word's bits 2-6 and 7-11, the fixed alpha in the first
+    // word's bits 12-19 and 20-27, the clamp mode in its bits 2-3 and 4-5.
     void blendMode(int mode, unsigned int context)
     {
-        int shift = context * 5 + 2;
-        Unknown0[1] = (Unknown0[1] & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
+        int shift = context * 5 + DS_ABLEND_SHIFT;
+        m_bitGroups[1] = (m_bitGroups[1] & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
     }
     void alphaFix(int arg, unsigned int elementid)
     {
-        int shift = elementid * 8 + 12;
-        Unknown0[0] = (Unknown0[0] & ~(0xFF << shift)) | ((arg << shift) & (0xFF << shift));
+        int shift = elementid * 8 + DS_ALPHAFIX_SHIFT;
+        m_bitGroups[0] = (m_bitGroups[0] & ~(0xFF << shift)) | ((arg << shift) & (0xFF << shift));
     }
     void clampMode(int mode, unsigned int context)
     {
-        int shift = context * 2 + 2;
-        Unknown0[0] = (Unknown0[0] & ~(3 << shift)) | ((mode << shift) & (3 << shift));
+        int shift = context * 2 + DS_CLAMP_SHIFT;
+        m_bitGroups[0] = (m_bitGroups[0] & ~(3 << shift)) | ((mode << shift) & (3 << shift));
     }
-    sTextureState& textureState() { return m_textureState; } // PSP name
-    void viewport(int elementid) { Unknown8 = (Unknown8 & ~0x1F) | (elementid & 0x1F); } // PSP name
-    // Fields that the defaults clear but nothing decompiled reads yet (descriptive names).
-    void clearUnknown0Bits0() { Unknown0[0] &= ~0x3; }
-    void clearUnknown0Bits6() { Unknown0[0] &= ~0x3C0; }
-    void clearUnknown0Bits10() { Unknown0[0] &= ~0xC00; }
-    void clearUnknownC() { UnknownC &= 0xC0000000; }
+    sTextureState& textureState() { return m_textureState; }
+    void viewport(int elementid)
+    {
+        m_bitGroups[2] = (m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (elementid & DS_VIEWPORT_BITS);
+    }
+    void cullMode(int mode)
+    {
+        m_bitGroups[0] = (m_bitGroups[0] & ~DS_CULL_BITS) | (mode & DS_CULL_BITS);
+    }
+    void vifCodeState(int state)
+    {
+        m_bitGroups[0] =
+            (m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | ((state << DS_VIFCODESTATE_SHIFT) & DS_VIFCODESTATE_BITS);
+    }
+    void vifCodeInitType(int type)
+    {
+        m_bitGroups[0] =
+            (m_bitGroups[0] & ~DS_VIFCODEINIT_BITS) | ((type << DS_VIFCODEINIT_SHIFT) & DS_VIFCODEINIT_BITS);
+    }
+    void DMADataPtr(int ptr)
+    {
+        m_bitGroups[3] = (m_bitGroups[3] & ~DS_DMADATAPTR_BITS) | (ptr & DS_DMADATAPTR_BITS);
+    }
 
-    // PSP names: the defaults every draw state starts from, set up by the graphics manager's constructor.
+    // PSP names: the defaults every draw state starts from, set up by the graphics manager's constructor. The PSP
+    // also sets its fog, stencil, colour write and shader fields, which the PS2 doesn't have.
     static void initDefaults()
     {
         memset(&s_defaultDrawState, 0, 0x10);
@@ -286,13 +386,13 @@ struct sDrawState {
         s_defaultDrawState.depthMaskMode(GM_ZMASK_OFF);
         s_defaultDrawState.alphaTestMode(GM_ATEST_GREATER);
         s_defaultDrawState.alphaTestRef(0);
-        s_defaultDrawState.alphaSortMode(GM_SORT_OPAQUE);
-        s_defaultDrawState.setDrawLayer(4); // the game layer (9 in the PSP's eGMDrawLayer)
+        s_defaultDrawState.alphaSort(GM_SORT_OPAQUE);
+        s_defaultDrawState.drawLayer(4); // the game layer (9 in the PSP's eGMDrawLayer)
         s_defaultDrawState.viewport(0);
-        s_defaultDrawState.clearUnknown0Bits0();
-        s_defaultDrawState.clearUnknown0Bits10();
-        s_defaultDrawState.clearUnknown0Bits6();
-        s_defaultDrawState.clearUnknownC();
+        s_defaultDrawState.cullMode(GM_CULL_NONE);
+        s_defaultDrawState.vifCodeInitType(VUC_INITFULL);
+        s_defaultDrawState.vifCodeState(VIFCODE_EMPTY);
+        s_defaultDrawState.DMADataPtr(0);
         for (unsigned int i = 0; i < 2; i++) {
             s_defaultDrawState.blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA, i);
             s_defaultDrawState.alphaFix(0, i);
@@ -304,9 +404,7 @@ struct sDrawState {
     }
     void SetDefaults() { *this = s_defaultDrawState; }
 
-    /* 0x0 */ int Unknown0[2];
-    /* 0x8 */ int Unknown8; // bits 0-4: the scissor index (cPS2GraphicsMan::AddDMAToWorld); bits 5-9: the draw layer
-    /* 0xC */ unsigned int UnknownC;
+    /* 0x0 */ int m_bitGroups[4]; // the packed fields (DS_x_SHIFT/DS_x_BITS above); the PSP has three
     /* 0x10 */ sTextureState m_textureState;
 };
 
@@ -460,12 +558,11 @@ public:
     sDrawState* CurrentDrawState() { return m_pCurrentDrawState; }
     const sDrawState* CurrentDrawState() const { return m_pCurrentDrawState; } // PSP name
     // Descriptive name: true when the current draw state differs from the one last sent to the GS.
-    // The first loop indexes all four state words (Unknown0, Unknown8, UnknownC) through Unknown0, as retail's
-    // addressing shows; a reinterpret_cast to int* gives other operand orders.
+    // The first loop compares the four bit groups.
     bool DrawStateChanged()
     {
         for (int i = 0; i < 4; i++) {
-            if (CurrentDrawState()->Unknown0[i] != ActiveDrawState()->Unknown0[i]) {
+            if (CurrentDrawState()->m_bitGroups[i] != ActiveDrawState()->m_bitGroups[i]) {
                 return true;
             }
         }
@@ -476,7 +573,7 @@ public:
         }
         return false;
     }
-    void SetDrawLayer(int layer) { CurrentDrawState()->setDrawLayer(layer); }
+    void SetDrawLayer(int layer) { CurrentDrawState()->drawLayer(layer); }
     void SetPixelTest(int depthtestmode, int atestmode, unsigned int aref)
     {
         CurrentDrawState()->depthTestMode(depthtestmode);
@@ -487,39 +584,43 @@ public:
     void SetBlendMode(int mode) { CurrentDrawState()->blendMode(mode); }
     void SetBlendMode(int mode, unsigned int context)
     {
-        unsigned int shift = context * 5 + 2;
-        int* bits = &CurrentDrawState()->Unknown0[1];
+        unsigned int shift = context * 5 + DS_ABLEND_SHIFT;
+        int* bits = &CurrentDrawState()->m_bitGroups[1];
         *bits = (*bits & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
     }
     void SetAlphaSort(int mode, unsigned int ref)
     {
-        CurrentDrawState()->alphaSortMode(mode);
-        CurrentDrawState()->alphaSortRef(ref);
+        CurrentDrawState()->alphaSort(mode);
+        CurrentDrawState()->alphaSortKey(ref);
     }
     void SetDepthMask(int mode) { CurrentDrawState()->depthMaskMode(mode); }
     // PSP name; the PS2 packs two bits per texture stage into the first word.
-    void SetTextureClamp(int mode) { CurrentDrawState()->textureClampMode(mode); }
+    void SetTextureClamp(int mode) { CurrentDrawState()->clampMode(mode); }
     void SetTextureClamp(int mode, unsigned int stage)
     {
-        unsigned int shift = stage * 2 + 2;
-        int* bits = &CurrentDrawState()->Unknown0[0];
+        unsigned int shift = stage * 2 + DS_CLAMP_SHIFT;
+        int* bits = &CurrentDrawState()->m_bitGroups[0];
         *bits = (*bits & ~(3 << shift)) | ((mode << shift) & (3 << shift));
     }
     void SetConstantColour(tARGB colour, int id) { m_constantColours[id] = colour; } // PSP name
     // Unnamed: the getter next to it; colour is not read.
     tARGB GetConstantColour(tARGB colour, int id) { return m_constantColours[id]; } // descriptive name
-    int GetDrawLayer() const { return CurrentDrawState()->getDrawLayer(); } // PSP name
-    // Descriptive names (no PSP or prototype counterpart): the draw state's other packed settings.
-    void SetAlphaSortKey(unsigned int key)
+    int GetDrawLayer() const { return CurrentDrawState()->drawLayer(); } // PSP name
+    // PSP names (the PSP declares SetDmaDataPtr between SetTextureClamp and GetDrawLayer, retail's order of the
+    // out-of-line copies); the parameter type is a guess.
+    void SetDmaDataPtr(unsigned int ptr)
     {
-        unsigned int mask = 0x3FFFFFFF;
-        CurrentDrawState()->UnknownC = (CurrentDrawState()->UnknownC & ~mask) | (key & mask);
+        unsigned int mask = DS_DMADATAPTR_BITS;
+        CurrentDrawState()->m_bitGroups[3] = (CurrentDrawState()->m_bitGroups[3] & ~mask) | (ptr & mask);
     }
-    int GetBlendMode() const { return static_cast<unsigned int>(CurrentDrawState()->Unknown0[1] & 0x7C) >> 2; }
-    int GetAlphaSort() const { return CurrentDrawState()->Unknown0[1] & 0x3; }
+    int GetBlendMode() const
+    {
+        return static_cast<unsigned int>(CurrentDrawState()->m_bitGroups[1] & DS_ABLEND_BITS) >> DS_ABLEND_SHIFT;
+    }
+    int GetAlphaSort() const { return CurrentDrawState()->m_bitGroups[1] & DS_ASORT_BITS; }
     unsigned int GetAlphaSortKey() const
     {
-        return static_cast<unsigned int>(CurrentDrawState()->Unknown8 & 0x1FFFFC00) >> 10;
+        return static_cast<unsigned int>(CurrentDrawState()->m_bitGroups[2] & DS_ALPHASORTKEY_BITS) >> DS_ALPHASORTKEY_SHIFT;
     }
     int GetNumTexRefs() const { return mNumTexRefs; } // PSP name
     const tTextureRef* GetTexRef(int i) const { return &mTexRefs[i]; } // PSP name

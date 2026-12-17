@@ -141,7 +141,7 @@ INCLUDE_ASM("inline/graphicsman_393FA8", SetAlphaSort__12cGraphicsManiUi);
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetTextureClamp__12cGraphicsManiUi);
 
-INCLUDE_ASM("inline/graphicsman_393FA8", SetAlphaSortKey__12cGraphicsManUi);
+INCLUDE_ASM("inline/graphicsman_393FA8", SetDmaDataPtr__12cGraphicsManUi);
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetDrawLayer__C12cGraphicsMan);
 

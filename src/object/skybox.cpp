@@ -37,7 +37,7 @@ void cSkyBox::render()
             t4Vector position = cObjectInterface::getCameraPosition(cObjectInterface::getCurrentCameraNum());
             transform.Rows.Offset = position;
             graphics->PushDrawState();
-            int layer = graphics->CurrentDrawState()->getDrawLayer();
+            int layer = graphics->CurrentDrawState()->drawLayer();
             graphics->SetDrawLayer(0);
             graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
             graphics->SetDepthMask(GM_ZMASK_ON);

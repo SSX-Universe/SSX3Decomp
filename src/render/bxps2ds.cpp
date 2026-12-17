@@ -301,7 +301,8 @@ void cPS2DeferManager::Init()
     gfx->SetAlphaSort(GM_SORT_OPAQUE, 0);
     gfx->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
     gfx->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV, 1);
-    gfx->CurrentDrawState()->Unknown0[0] = (gfx->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
+    gfx->CurrentDrawState()->m_bitGroups[0] =
+        (gfx->CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
     gfx->SetBlendMode(GM_SRCxONE__DSTxZERO);
     gfx->SetBlendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
     sDrawState* stateUnknown57488 = gfx->CurrentDrawState();
@@ -391,7 +392,7 @@ static inline void addPacket(cPS2DeferManager* self, const tDeferPacket* packet)
 {
     const sDrawState* state = &packet->DrawState;
     const cDrawStateList* list = self->Find(
-        state, deferHash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
+        state, deferHash(state->m_bitGroups[0] ^ state->m_bitGroups[1] ^ state->m_bitGroups[2] ^ state->m_bitGroups[3]));
     tTexKeyPair pair;
     pair.set(state->m_textureState.m_texid[0], state->m_textureState.m_texid[1]);
     cTexKey key;
@@ -508,7 +509,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
             while (hi - lo >= 2) {
                 int mid = (lo + hi) >> 1;
                 ends[k] = mid;
-                if (reinterpret_cast<const sDrawState*>(SortSlots[mid].Head->DrawStateList)->getDrawLayer() >=
+                if (reinterpret_cast<const sDrawState*>(SortSlots[mid].Head->DrawStateList)->drawLayer() >=
                     layers[k]) {
                     hi = mid;
                 } else {
@@ -622,9 +623,9 @@ static inline const sDrawState* asState(const cDrawStateList* list)
     return reinterpret_cast<const sDrawState*>(list);
 }
 
-static inline int blendRank(const sDrawState* state)
+static inline int vifCodeState(const sDrawState* state)
 {
-    return static_cast<unsigned int>(state->Unknown0[0] & 0x3C0) >> 6;
+    return static_cast<unsigned int>(state->m_bitGroups[0] & DS_VIFCODESTATE_BITS) >> DS_VIFCODESTATE_SHIFT;
 }
 
 // A word masked, with the mask given first (retail loads the word before it forms the other operands).
@@ -639,8 +640,9 @@ static inline sDrawState* currentState(cPS2DeferManager* self)
 }
 
 // Unnamed: sets up the draw state of a list for the entries that follow in the chain. A short block opens it, then
-// the blend mode's setup is called when the mode, its parameter (unknown) or its address changes, and the
-// registers that differ from the last state (scissor, depth mask, tests, clamp, alpha) are written as a packet.
+// the VU1 program's setup is called when the program (the VifCodeState), the view state or the program's data
+// address (DMADataPtr) changes, and the registers that differ from the last state (scissor, depth mask, tests,
+// clamp, alpha) are written as a packet.
 void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
 {
     cGSPacket packet;
@@ -649,27 +651,27 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
     (*chain)[2] = 0;
     (*chain)[3] = static_cast<unsigned long>(VIF_FLUSHE) << 32;
     *chain += 4;
-    if (blendRank(asState(drawStateList)) != 0) {
-        unsigned int address = maskBits(0x3FFFFFFF, asState(drawStateList)->UnknownC);
-        if (blendRank(currentState(this)) != blendRank(asState(drawStateList))) {
+    if (vifCodeState(asState(drawStateList)) != 0) {
+        unsigned int address = maskBits(DS_DMADATAPTR_BITS, asState(drawStateList)->m_bitGroups[3]);
+        if (vifCodeState(currentState(this)) != vifCodeState(asState(drawStateList))) {
             mCurViewState = unknown;
             mCurProgramAddr = address;
-            WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 0, address, chain);
+            WriteVu1ProgramSetup(vifCodeState(asState(drawStateList)), 0, address, chain);
         } else if (unknown != mCurViewState) {
             mCurViewState = unknown;
             mCurProgramAddr = address;
-            WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 1, address, chain);
+            WriteVu1ProgramSetup(vifCodeState(asState(drawStateList)), 1, address, chain);
         }
         if (mCurProgramAddr != address) {
             mCurViewState = unknown;
             mCurProgramAddr = address;
-            WriteVu1ProgramSetup(blendRank(asState(drawStateList)), 2, address, chain);
+            WriteVu1ProgramSetup(vifCodeState(asState(drawStateList)), 2, address, chain);
         }
     }
     packet.Unknown0 = 0;
     packet.Unknown8 = *chain;
     packet.Unknown4 = *chain + 6;
-    int port = asState(drawStateList)->Unknown8 & 0x1F;
+    int port = asState(drawStateList)->m_bitGroups[2] & DS_VIEWPORT_BITS;
     if (port != mActivePortIndex) {
         mActivePortIndex = port;
         if (port >= 0) {
@@ -677,32 +679,32 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
                                  mPorts[port].H);
         }
     }
-    if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
+    if (((currentState(this)->m_bitGroups[1] & DS_ZWRITE_BITS) >> DS_ZWRITE_SHIFT) != ((asState(drawStateList)->m_bitGroups[1] & DS_ZWRITE_BITS) >> DS_ZWRITE_SHIFT)) {
         cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
-        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
-        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
+        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->m_bitGroups[1] & DS_ZWRITE_BITS) >> DS_ZWRITE_SHIFT, 0);
+        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->m_bitGroups[1] & DS_ZWRITE_BITS) >> DS_ZWRITE_SHIFT, 1);
     }
-    if ((currentState(this)->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
-        (currentState(this)->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||
-        (currentState(this)->Unknown0[1] & 0xFF000) != (asState(drawStateList)->Unknown0[1] & 0xFF000)) {
-        packet.setTest((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
-                             (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 0);
-        packet.setTest((asState(drawStateList)->Unknown0[1] & 0x1800000) >> 23, (asState(drawStateList)->Unknown0[1] & 0x300000) >> 20,
-                             (asState(drawStateList)->Unknown0[1] & 0xFF000) >> 12, 1);
+    if ((currentState(this)->m_bitGroups[1] & DS_ZTEST_BITS) != (asState(drawStateList)->m_bitGroups[1] & DS_ZTEST_BITS) ||
+        (currentState(this)->m_bitGroups[1] & DS_ATEST_BITS) != (asState(drawStateList)->m_bitGroups[1] & DS_ATEST_BITS) ||
+        (currentState(this)->m_bitGroups[1] & DS_ATESTREF_BITS) != (asState(drawStateList)->m_bitGroups[1] & DS_ATESTREF_BITS)) {
+        packet.setTest((asState(drawStateList)->m_bitGroups[1] & DS_ZTEST_BITS) >> DS_ZTEST_SHIFT, (asState(drawStateList)->m_bitGroups[1] & DS_ATEST_BITS) >> DS_ATEST_SHIFT,
+                             (asState(drawStateList)->m_bitGroups[1] & DS_ATESTREF_BITS) >> DS_ATESTREF_SHIFT, 0);
+        packet.setTest((asState(drawStateList)->m_bitGroups[1] & DS_ZTEST_BITS) >> DS_ZTEST_SHIFT, (asState(drawStateList)->m_bitGroups[1] & DS_ATEST_BITS) >> DS_ATEST_SHIFT,
+                             (asState(drawStateList)->m_bitGroups[1] & DS_ATESTREF_BITS) >> DS_ATESTREF_SHIFT, 1);
     }
-    if ((currentState(this)->Unknown0[0] & 0xC) != (asState(drawStateList)->Unknown0[0] & 0xC)) {
-        packet.setClamp((asState(drawStateList)->Unknown0[0] & 0xC) >> 2, 0);
+    if ((currentState(this)->m_bitGroups[0] & DS_CLAMP_BITS) != (asState(drawStateList)->m_bitGroups[0] & DS_CLAMP_BITS)) {
+        packet.setClamp((asState(drawStateList)->m_bitGroups[0] & DS_CLAMP_BITS) >> DS_CLAMP_SHIFT, 0);
     }
-    if (((currentState(this)->Unknown0[1] & 0x7C) >> 2) != ((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2) ||
-        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 12 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF)) {
-        packet.setAlpha((asState(drawStateList)->Unknown0[1] & 0x7C) >> 2, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 12 & 0xFF, 0);
+    if (((currentState(this)->m_bitGroups[1] & DS_ABLEND_BITS) >> DS_ABLEND_SHIFT) != ((asState(drawStateList)->m_bitGroups[1] & DS_ABLEND_BITS) >> DS_ABLEND_SHIFT) ||
+        (static_cast<unsigned int>(currentState(this)->m_bitGroups[0]) >> DS_ALPHAFIX_SHIFT & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->m_bitGroups[0]) >> DS_ALPHAFIX_SHIFT & 0xFF)) {
+        packet.setAlpha((asState(drawStateList)->m_bitGroups[1] & DS_ABLEND_BITS) >> DS_ABLEND_SHIFT, static_cast<unsigned int>(asState(drawStateList)->m_bitGroups[0]) >> DS_ALPHAFIX_SHIFT & 0xFF, 0);
     }
-    if ((currentState(this)->Unknown0[0] & 0x30) != (asState(drawStateList)->Unknown0[0] & 0x30)) {
-        packet.setClamp((asState(drawStateList)->Unknown0[0] & 0x30) >> 4, 1);
+    if ((currentState(this)->m_bitGroups[0] & (DS_CLAMP_BITS << 2)) != (asState(drawStateList)->m_bitGroups[0] & (DS_CLAMP_BITS << 2))) {
+        packet.setClamp((asState(drawStateList)->m_bitGroups[0] & (DS_CLAMP_BITS << 2)) >> (DS_CLAMP_SHIFT + 2), 1);
     }
-    if (((currentState(this)->Unknown0[1] & 0xF80) >> 7) != ((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7) ||
-        (static_cast<unsigned int>(currentState(this)->Unknown0[0]) >> 20 & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF)) {
-        packet.setAlpha((asState(drawStateList)->Unknown0[1] & 0xF80) >> 7, static_cast<unsigned int>(asState(drawStateList)->Unknown0[0]) >> 20 & 0xFF, 1);
+    if (((currentState(this)->m_bitGroups[1] & (DS_ABLEND_BITS << 5)) >> (DS_ABLEND_SHIFT + 5)) != ((asState(drawStateList)->m_bitGroups[1] & (DS_ABLEND_BITS << 5)) >> (DS_ABLEND_SHIFT + 5)) ||
+        (static_cast<unsigned int>(currentState(this)->m_bitGroups[0]) >> (DS_ALPHAFIX_SHIFT + 8) & 0xFF) != (static_cast<unsigned int>(asState(drawStateList)->m_bitGroups[0]) >> (DS_ALPHAFIX_SHIFT + 8) & 0xFF)) {
+        packet.setAlpha((asState(drawStateList)->m_bitGroups[1] & (DS_ABLEND_BITS << 5)) >> (DS_ABLEND_SHIFT + 5), static_cast<unsigned int>(asState(drawStateList)->m_bitGroups[0]) >> (DS_ALPHAFIX_SHIFT + 8) & 0xFF, 1);
     }
     mCurDrawState = *asState(drawStateList);
     packet.closeList(*chain, 1);
@@ -756,14 +758,14 @@ void cPS2DeferManager::RadixSortSlots()
 
 INCLUDE_ASM("render/bxps2ds", getSortKey__FPC14cDrawStateListG7cTexKey);
 #ifdef SKIP_ASM
-// Sort key of a draw state list and texture: the draw layer (reversed), the alpha sort reference, the blend mode
-// (mapped to a rank) and the texture, inverted so that bigger keys draw first. The list starts with an sDrawState.
+// Sort key of a draw state list and texture: the draw layer (reversed), the alpha sort key, the VU1 program
+// (the VifCodeState, mapped to a rank) and the texture, inverted so that bigger keys draw first. The list starts with an sDrawState.
 int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey)
 {
     const sDrawState* state = reinterpret_cast<const sDrawState*>(drawStateList);
-    int layer = 31 - state->getDrawLayer();
+    int layer = 31 - state->drawLayer();
     unsigned int alphaRef;
-    int sortMode = state->Unknown0[1] & 3;
+    int sortMode = state->m_bitGroups[1] & DS_ASORT_BITS;
     switch (sortMode) {
     case GM_SORT_OPAQUE:
         alphaRef = 0x3FF;
@@ -772,14 +774,14 @@ int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey)
         alphaRef = 0x3FE;
         break;
     case GM_SORT_TRANSLUCENT:
-        alphaRef = static_cast<unsigned int>(state->Unknown8 & 0x1FFFFC00) >> 10;
+        alphaRef = static_cast<unsigned int>(state->m_bitGroups[2] & DS_ALPHASORTKEY_BITS) >> DS_ALPHASORTKEY_SHIFT;
         break;
     default:
         alphaRef = 0;
         break;
     }
     int rank;
-    switch (static_cast<unsigned int>(state->Unknown0[0] & 0x3C0) >> 6) {
+    switch (static_cast<unsigned int>(state->m_bitGroups[0] & DS_VIFCODESTATE_BITS) >> DS_VIFCODESTATE_SHIFT) {
     case 5:
         rank = 6;
         break;

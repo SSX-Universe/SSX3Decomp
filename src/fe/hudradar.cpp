@@ -209,7 +209,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     }
     gpHUDPartFont->ShadowColor = shadowColour;
     gpHUDPartFont->ShadowOffset = shadowOffset;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(10);
     gpHUDPartFont->centertext(PercentPos.Vector.X, PercentPos.Vector.Y, text);
     gpHUDPartFont->setScale(1.0f, 1.0f);
 
@@ -260,7 +260,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         corner.Vector.Z = 0.0f;
         corner.Vector.W = 1.0f;
         verts[3].p = corner;
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(10);
         cGraphicsMan::TheGraphicsMan->SetTexture(arrowTexture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
@@ -303,7 +303,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     corner.Vector.Z = 0.0f;
     corner.Vector.W = 1.0f;
     verts[3].p = corner;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(barTexture->mSourceShape, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
@@ -334,7 +334,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         verts[i].g = 0;
         verts[i].b = 0;
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(10);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     for (int i = 0; i < 4; i++) {
@@ -418,7 +418,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         corner.Vector.Z = 0.0f;
         corner.Vector.W = 1.0f;
         verts[3].p = corner;
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
@@ -490,7 +490,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
             corner.Vector.Z = 0.0f;
             corner.Vector.W = 1.0f;
             verts[3].p = corner;
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }
@@ -603,7 +603,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     corner.Vector.Z = 0.0f;
     corner.Vector.W = 1.0f;
     verts[3].p = corner;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(lineTexture->mSourceShape, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
@@ -710,7 +710,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             corner.Vector.W = 1.0f;
             verts[3].p = corner;
         }
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
@@ -819,7 +819,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
                 corner.Vector.W = 1.0f;
                 verts[3].p = corner;
             }
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }

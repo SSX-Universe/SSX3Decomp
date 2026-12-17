@@ -621,8 +621,8 @@ void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* particleData, 
     mDrawState = sDrawState::s_defaultDrawState;
     mDrawState.depthMaskMode(GM_ZMASK_ON);
     mDrawState.alphaTestMode(GM_ATEST_NONE);
-    mDrawState.alphaSortMode(GM_SORT_TRANSLUCENT);
-    mDrawState.alphaSortRef(0);
+    mDrawState.alphaSort(GM_SORT_TRANSLUCENT);
+    mDrawState.alphaSortKey(0);
 }
 #endif
 
@@ -718,9 +718,11 @@ void cDynamicEmitter::render(eGMDrawLayer drawLayer)
         cGraphicsMan* graphics = GrMan;
         int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
         if (textureId >= 0) {
-            // sDrawState::blendMode and setDrawLayer written out, as in cDynamicColourEmitter::render.
-            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
-            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((drawLayer << 5) & 0x3E0);
+            // sDrawState::blendMode and drawLayer written out, as in cDynamicColourEmitter::render.
+            mDrawState.m_bitGroups[1] =
+                (mDrawState.m_bitGroups[1] & ~DS_ABLEND_BITS) | ((gBlendTable[BlendMode] << DS_ABLEND_SHIFT) & DS_ABLEND_BITS);
+            mDrawState.m_bitGroups[2] =
+                (mDrawState.m_bitGroups[2] & ~DS_LAYER_BITS) | ((drawLayer << DS_LAYER_SHIFT) & DS_LAYER_BITS);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();
             graphics->SetDrawState(mDrawState);
@@ -793,10 +795,12 @@ void cDynamicColourEmitter::render(eGMDrawLayer drawLayer)
         cGraphicsMan* graphics = GrMan;
         int textureId = graphics->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture));
         if (textureId >= 0) {
-            // sDrawState::blendMode and setDrawLayer written out: through the inline methods retail's load order
+            // sDrawState::blendMode and drawLayer written out: through the inline methods retail's load order
             // does not come out.
-            mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
-            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((drawLayer << 5) & 0x3E0);
+            mDrawState.m_bitGroups[1] =
+                (mDrawState.m_bitGroups[1] & ~DS_ABLEND_BITS) | ((gBlendTable[BlendMode] << DS_ABLEND_SHIFT) & DS_ABLEND_BITS);
+            mDrawState.m_bitGroups[2] =
+                (mDrawState.m_bitGroups[2] & ~DS_LAYER_BITS) | ((drawLayer << DS_LAYER_SHIFT) & DS_LAYER_BITS);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();
             graphics->SetDrawState(mDrawState);

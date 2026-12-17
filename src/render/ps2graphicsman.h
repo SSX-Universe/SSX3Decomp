@@ -73,9 +73,6 @@ struct tShdwRend {
     /* 0x98 */ char Unknown98[0x8];
 };
 
-// July 17 prototype names, from the signatures of the draw state setters below; their values aren't known.
-enum VifCodeState {};
-enum VUCodeInitType {};
 struct tLightMats;
 
 // The PS2 graphics manager. Only what decompiled code uses is declared.
@@ -287,7 +284,8 @@ public:
         cPS2DeferManager* deferMan = mpDeferMan;
         sDrawState* drawState = m_pCurrentDrawState;
         if (deferMan->mNumSubmitDMA < 0xA28) {
-            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+            drawState->m_bitGroups[2] =
+                (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
             int unknown = deferMan->mCurViewState;
             // Retail indexes the uncached packet array by shifting (DevvyDont's form); &packets[n++] gives other registers.
             tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
@@ -680,18 +678,20 @@ inline const tShdwRend& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) cons
 
 inline void cPS2GraphicsMan::SetVifCodeState(VifCodeState state)
 {
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | ((state << 6) & 0x3C0);
+    m_pCurrentDrawState->m_bitGroups[0] = (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) |
+                                      ((state << DS_VIFCODESTATE_SHIFT) & DS_VIFCODESTATE_BITS);
 }
 
 inline void cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType type)
 {
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0xC00) | ((type << 10) & 0xC00);
+    m_pCurrentDrawState->m_bitGroups[0] = (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODEINIT_BITS) |
+                                      ((type << DS_VIFCODEINIT_SHIFT) & DS_VIFCODEINIT_BITS);
 }
 
 inline void cPS2GraphicsMan::SetFixAlpha(int alpha, unsigned int context)
 {
-    unsigned int shift = context * 8 + 12;
-    int* bits = &m_pCurrentDrawState->Unknown0[0];
+    unsigned int shift = context * 8 + DS_ALPHAFIX_SHIFT;
+    int* bits = &m_pCurrentDrawState->m_bitGroups[0];
     *bits = (*bits & ~(0xFF << shift)) | (((alpha & 0xFF) << shift) & (0xFF << shift));
 }
 
@@ -797,7 +797,8 @@ inline void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned l
     sDrawState* drawState = m_pCurrentDrawState;
     cPS2DeferManager* deferMan = mpDeferMan;
     if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        drawState->m_bitGroups[2] =
+            (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
         int unknown = deferMan->mCurViewState;
         // The packet is written through the uncached alias of the packet array (address | 0x30000000), so the index
         // is added to the aliased address.

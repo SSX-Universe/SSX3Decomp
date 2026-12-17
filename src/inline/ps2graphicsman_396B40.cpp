@@ -12,10 +12,11 @@ extern char D_1150[]; // the VU1 microprogram address the packet calls (an absol
 void cPS2GraphicsMan::InitCharMatrices(float scale)
 {
     sDrawState* state = m_pCurrentDrawState;
-    unsigned int addressMask = 0x3FFFFFFF;
-    state->Unknown0[0] = (state->Unknown0[0] & ~0x3C0) | 0x180;
+    unsigned int addressMask = DS_DMADATAPTR_BITS;
+    state->m_bitGroups[0] =
+        (state->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_CHARACTER << DS_VIFCODESTATE_SHIFT);
     sDrawState* state2 = m_pCurrentDrawState;
-    state2->UnknownC = (state2->UnknownC & 0xC0000000) | ((unsigned int)VifPtr & addressMask);
+    state2->m_bitGroups[3] = (state2->m_bitGroups[3] & ~DS_DMADATAPTR_BITS) | ((unsigned int)VifPtr & addressMask);
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, VifPtr);
     packet[0] = DMA_TAG_RET | 12;
     packet[2] = (unsigned long)VIF_FLUSHE << 32;

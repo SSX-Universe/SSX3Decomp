@@ -417,13 +417,13 @@ void cFERider::render()
         t4Vector position = mpAnimModel->getSkelPose()[hips].P;
         irradiance.AddSunTerm(&position, 1.0f);
         cGraphicsMan::TheGraphicsMan->SetIrradiance(irradiance, 1);
-        int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+        int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer();
         if (static_cast<int>(mDrawLayer) >= 0) {
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(mDrawLayer);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(mDrawLayer);
         }
         mpAnimModel->render(0, false, false);
         mpAttachedEmitterFX->render();
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
     }
 }
 #endif

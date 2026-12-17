@@ -1416,7 +1416,7 @@ float constants). The same pattern is in `fASin`.
   out. Ours hoists %hi(s_defaultDrawState) (life 3), -13, 0xffbfffff, 0xfe7fffff, 0xffcfffff, 0xfff00fff and -4,
   then stops; e00003ff, -993 and -125 stay inside. Retail's code shows -13, -993 and -125 as hoisted constants that
   got no register (each reloaded right before its AND) and -4 and 0x400000 as block constants, so retail moved -993
-  and -125 and did not move %hi or -4. -4 has life 2 because alphaSortMode's `int mask = ~0x3;` is set before the
+  and -125 and did not move %hi or -4. -4 has life 2 because alphaSort's `int mask = ~0x3;` is set before the
   word is loaded. A load-first form (`int bits = Unknown0[1]; ... (bits & ~0x3)`, shared header, tested only)
   gives -4 life 1, so e00003ff is hoisted again (93.30%). %hi's life of 3 counts the inlined SetDrawState's two
   NOTE_INSN_BLOCK_BEG notes: loop.c's luids count notes with a negative line number. SetDefaultDrawState() and a
@@ -1548,7 +1548,7 @@ the last column says what was wrong.
 | inline/debugfe_1DAAC8 | `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | 60.29% | MATCH: the persona loop indexes `PersonaItems[i]` and uses `setCaption(lobby->personas[i])` |
 | inline/debugfe_1DBAB8 | `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::onCommand(cMenuItem *, int)` | 83.33% | MATCH: the user handler takes the item's id (retail keeps it in a1 for the call): `closeLobbyMenus()` renamed `selectUser(int)`, its only caller |
 | inline/fefullkeyboard_1DE288 | `cKeyboardPopup::cKeyboardPopup(void)` | 60.00% | MATCH: `miMaxCharacters(63)` in the initialiser list (it is stored before mszStatic's constructor) |
-| inline/graphicsman_393FA8 | `cGraphicsMan::SetAlphaSortKey(unsigned int)` | 80.00% | MATCH: a named `mask` (as sDrawState's other setters) |
+| inline/graphicsman_393FA8 | `cGraphicsMan::SetDmaDataPtr(unsigned int)` | 80.00% | MATCH: a named `mask` (as sDrawState's other setters) |
 | inline/graphicsman_393FA8 | `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | 59.38% | unchanged (59.38%): register allocation and order of the depth-test constants. depthTestMode with `value` computed before `mask` (as alphaTestMode) matches this copy but breaks cGame::renderVideo's inlined SetPixelTest (98.19%), as do `mask` then `value` (59.38% / 98.19%) and the value first in the or (56.25%); `~0x1800000` inline with a `value` local matches here but gives renderVideo 98.37%. The header keeps the form its callers match with. Same behaviour |
 | inline/graphicsman_393FA8 | `cGraphicsMan::DrawStateChanged` | 16.67% | MATCH: CurrentDrawState is now defined before it (GCC only inlines bodies it has already read; ours called it out of line), and the first loop indexes `Unknown0[i]` over the four state words |
 | inline/loadscreens_245228 | `cFELoadState::InitwidgetMultiP(char)` | 98.82% | MATCH: the score branch reads the rider index into a local before indexing uiFinalScores |

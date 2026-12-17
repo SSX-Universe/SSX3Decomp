@@ -149,7 +149,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
     float screenHeight = m_pGrMan->GetScreenHeight();
     m_pGrMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
     m_pGrMan->SetView(t4Matrix::Identity);
-    m_pGrMan->m_pCurrentDrawState->setDrawLayer(mDrawLayer);
+    m_pGrMan->m_pCurrentDrawState->drawLayer(mDrawLayer);
 
     tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {

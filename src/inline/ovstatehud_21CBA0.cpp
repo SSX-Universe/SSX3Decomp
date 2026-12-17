@@ -188,7 +188,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     one.Vector.X = 1.0f;
     one.Vector.Y = 1.0f;
     calcElemPos(at, hudPos, size, one, def->pivotX, def->pivotY, flags);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(def->layer);
     tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
         vertices[i].a = static_cast<int>(colour.A * 128.0f);
@@ -383,7 +383,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     tmp.Vector.Y = 1.0f;
     calcElemPos(at, hudPos, size, tmp, pHUDDef[kHUD_WipeOutRecoverMeter].pivotX, pHUDDef[kHUD_WipeOutRecoverMeter].pivotY,
                 reflect);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer);
     tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
         vertices[i].a = static_cast<int>(alphaMult * 128.0f);
@@ -488,7 +488,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     colour.A *= alphaMult;
     tmp.Vector.X += border.Vector.X;
     tmp.Vector.Y += border.Vector.Y;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer + 1);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer + 1);
     t2Vector one;
     one.Vector.X = 1.0f;
     one.Vector.Y = 1.0f;
@@ -546,7 +546,7 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     calcElemPos(at, pos, boxSize, scale, pHUDDef[kHUD_Rank].pivotX, pHUDDef[kHUD_Rank].pivotY, reflect);
     at.Vector.X += digitSize.Vector.X;
     at.Vector.Y += suffixSize.Vector.Y;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_Rank].layer);
     gHUDRank[7].getColour(totalColour);
     gHUDRank[7].getSize(totalSize, 0);
     totalSize.Vector.X *= elemScale.Vector.X;
@@ -566,14 +566,14 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
         boxSize.Vector.Y *= grow;
     }
     calcElemPos(at, pos, boxSize, scale, pHUDDef[kHUD_Rank].pivotX, pHUDDef[kHUD_Rank].pivotY, reflect);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_Rank].layer);
     renderBitmap(mpNumWhite[rider->RaceRanking], at, digitSize, scale, colour);
     signed char ordinal = rider->RaceRanking < 4 ? rider->RaceRanking : 3;
     suffixAt = at;
     suffixAt.Vector.X += digitSize.Vector.X;
     renderBitmap(mpNumOrdinal[ordinal], suffixAt, suffixSize, scale, colour);
     if (pRiderInfo->rankGlowFrame >= 0.0f) {
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer - 1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_Rank].layer - 1);
         renderGlow(colour, at, digitSize, pRiderInfo->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
         renderGlow(colour, suffixAt, suffixSize, pRiderInfo->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
     }
@@ -749,7 +749,7 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     float& sy = scale.Vector.Y;
     sx = sx * (1.0f / 18.0f) * size.Vector.X;
     sy = sy * (1.0f / 18.0f) * size.Vector.Y;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[element].layer + layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(defs[element].layer + layer);
     mpHUDFont->Color = colour;
     mpHUDFont->setScale(scale);
     mpHUDFont->text(at.Vector.X, at.Vector.Y, text);
@@ -764,11 +764,11 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
         calcElemPos(at, pos, size, one, defs[element].pivotX, defs[element].pivotY, mode);
         bkgd->getColour(*c);
         mpHUDFont->Color = colour;
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + layer);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(bkgd->layer + layer);
         renderBitmap(mpGenTexElem[0], at, size, one, *c);
         if (kind == 2 && info->uberGlowFrame >= 0.0f) {
             int under = layer - 1;
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(bkgd->layer + under);
             renderGlow(info->uberGlowColour, at, size, info->uberGlowFrame, 3.4f, 3.4f, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
                           cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
         }
@@ -811,7 +811,7 @@ void cOVStateHUD1P::renderTrickLevel(const tHUDDef* pHUDDef, int trickLevel, int
             at.Vector.X -= (texSize.Vector.X * trickLevel + (trickLevel - 1) * 2.0f) * scale.Vector.X * 0.5f;
             at.Vector.Y -= texSize.Vector.Y * scale.Vector.Y * 0.5f;
         }
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_TrickLevel].layer);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_TrickLevel].layer);
         float step = (texSize.Vector.X + 2.0f) * scale.Vector.X;
         tARGB colour = colours[trickLevel - 1];
         colour.A *= alphaMult;
@@ -857,7 +857,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* p
     size.Vector.Y *= elemScale.Vector.Y;
     calcElemPos(at, hudPos, size, scale, def.pivotX, def.pivotY, reflect);
     def.getColour(colour);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def.layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(def.layer);
     renderBitmap(texture, at, size, scale, colour);
     if (!outOfTime) {
         cBE::getBE()->getInterface(kInt_Newrace);
@@ -919,7 +919,7 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     scale.Vector.X *= grow;
     scale.Vector.Y *= grow;
     calcElemPos(at, pos, size, one, defs[57].pivotX, defs[57].pivotY, flags);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[57].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(defs[57].layer);
     tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
     renderBitmap(mpGenTexElem[5], at, size, one, colour);
     at.Vector.X += size.Vector.X;
@@ -966,7 +966,7 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     def.getSize(size, mpGenTexElem[14]);
     calcElemPos(at, pos, size, one, def.pivotX, def.pivotY, 0);
     def.getColour(colour);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
     renderBitmap(mpGenTexElem[14], at, size, one, colour);
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     if (!mission->isMissionCompleted(mLastMissionID)) {
@@ -977,7 +977,7 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     // The PSP build has the same y from at.Vector.X.
     t2Vector iconAt(at.Vector.X + border.Vector.X, at.Vector.X + border.Vector.Y);
     layer++;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
     renderBitmap(mpGenTexElem[15], iconAt, iconSize, one, colour);
     float textHeight = mpHUDFont->getMaxCharHeight() * 0.3880567849f;
     int idx = mission->getMissionIdx(mLastMissionID);
@@ -994,7 +994,7 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
         scaleY = font->BaseScale.Vector.Y * cfm_sav::FE_HUD_Mission_kMissionIDScale;
     }
     layer += 2;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
     mpHUDFont->centertextf(at.Vector.X + vecX(centre), at.Vector.Y + vecY(centre) - textHeight, D_004A2138, idx + 1);
     mpHUDFont->setScale(1.0f, 1.0f);
 }
@@ -1193,7 +1193,7 @@ void cOVStateHUD1P::renderNISSkipMessage(const tHUDDef* pHUDDef, float animFrame
     shadow.Vector.X = 2.0f;
     shadow.Vector.Y = 2.0f;
     mSkipMessage.pFont->setShadowOffset(shadow);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_NISSkipMessage].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[kHUD_NISSkipMessage].layer);
     drawTextPictLine(&mSkipMessage, pos, scale, colour, pHUDDef[kHUD_NISSkipMessage].pivotX,
                      pHUDDef[kHUD_NISSkipMessage].pivotY);
 }

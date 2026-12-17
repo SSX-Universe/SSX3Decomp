@@ -105,9 +105,9 @@ void cPlayerIndicatorFX::render()
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(GM_SORT_TRANSLUCENT);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSort(GM_SORT_TRANSLUCENT);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortKey(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(7);
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(43), 0);
     const t4Matrix* view = &cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector right(view->Matrix.M[0][0], view->Matrix.M[1][0], view->Matrix.M[2][0], 0.0f);

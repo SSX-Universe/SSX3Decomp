@@ -511,7 +511,7 @@ void cMenu::drawBox(const tRect& rect, const tARGB& color)
         vertices[i].one = 1.0f;
     }
 
-    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer();
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer - 2) >? 0);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetTexture(MenuSys->getBoxTexture(), 0);
@@ -2953,7 +2953,7 @@ void cGraphMenuItem::render(const tRect& rect)
     graph.H = height;
     graph.Y = rect.Y + (rect.H - height) * 0.5f;
     graph.X = rect.X + rect.W - 16.0f - graph.W;
-    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
+    int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer();
     tBxVertex vertices[4];
     int i;
     for (i = 0; i < 4; i++) {

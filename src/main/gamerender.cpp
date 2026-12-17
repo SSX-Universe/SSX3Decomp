@@ -633,9 +633,9 @@ void cGame::renderModels(const FrustumIntersector& frustum)
 {
     cGraphicsMan::TheGraphicsMan->SetTexture(
         cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] =
-        (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] & ~0xF80) | 0x880;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[0] |= 0x30;
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_bitGroups[1] =
+        (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_bitGroups[1] & ~(DS_ABLEND_BITS << 5)) | (GM_SRCxDST_ALPHA__DSTxONE << (DS_ABLEND_SHIFT + 5));
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_bitGroups[0] |= GM_CLAMP_CLAMPU_CLAMPV << (DS_CLAMP_SHIFT + 2); // context 1
 
     int flags = ViewMan->getNumView() >= 2 ? 0x400 : 0xC00;
     int count;

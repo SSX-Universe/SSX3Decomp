@@ -2090,7 +2090,7 @@ extern "C" void func_00122680()
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(24);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(24);
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
         font->setShadowOffset(t2Vector(2.0f, 2.0f));
         t2Vector none;

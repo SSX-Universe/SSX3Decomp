@@ -2628,7 +2628,7 @@ void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem
         colour = *pOverrideColour;
     }
     tARGB shadow(colour.A, 0.0f, 0.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[hudElem].layer);
     pFont->setColor(colour);
     pFont->ShadowColor = shadow;
     pFont->text(at.Vector.X, at.Vector.Y, pText);
@@ -2725,7 +2725,7 @@ void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem
         col = *pOverrideColour;
         col.A = col.A * (1.0f - pct);
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[26].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[26].layer);
     pFont->Color = col;
     float baseScaleX = pFont->BaseScale.Vector.X;
     float blendScaleX = resEsc.Vector.X;
@@ -2779,7 +2779,7 @@ void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem
         colour = *pOverrideColour;
     }
     tARGB shadow(colour.A, 0.0f, 0.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[hudElem].layer);
     pFont->setColor(colour);
     pFont->ShadowColor = shadow;
     pFont->text(at.Vector.X, at.Vector.Y, pText);
@@ -2876,7 +2876,7 @@ void cOVStateHUD1P::renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem
         col = *pOverrideColour;
         col.A = col.A * (1.0f - pct);
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[26].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[26].layer);
     pFont->Color = col;
     float baseScaleX = pFont->BaseScale.Vector.X;
     float blendScaleX = resEsc.Vector.X;
@@ -2930,7 +2930,7 @@ void cOVStateHUD1P::renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hu
     pHUDDef[hudElem].getColour(colour);
     pFont->setColor(colour);
     float lines_f = count;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[hudElem].layer);
     float lineHeight = pFont->MaxCharHeight * pFont->BaseScale.Vector.Y * scale.Vector.Y;
     float height = lineHeight * lines_f;
     float y = alignPos(pos.Vector.Y, pHUDDef[hudElem].pivotY, height);
@@ -3006,7 +3006,7 @@ void cOVStateHUD1P::renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hu
     pHUDDef[hudElem].getColour(colour);
     pFont->setColor(colour);
     float lines_f = count;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[hudElem].layer);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(pHUDDef[hudElem].layer);
     float lineHeight = pFont->MaxCharHeight * pFont->BaseScale.Vector.Y * scale.Vector.Y;
     float height = lineHeight * lines_f;
     float y = alignPos(pos.Vector.Y, pHUDDef[hudElem].pivotY, height);
@@ -3143,7 +3143,7 @@ void cBXLoadIndicator::Render()
     mpFont->ShadowOffset = *reinterpret_cast<t2Vector*>(&sShadowOffset);
     float width = mpFont->textExtent(mpFont->Scale.Vector.X, mpFont->Scale.Vector.Y, mpLoadText, 0, false);
     t4Vector pos(620.0f - width, 445.0f - mpFont->getMaxCharHeight() * 0.35f, 0.0f, 1.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(31);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(31);
     mpFont->text(pos.Vector.X, pos.Vector.Y, mpLoadText);
     mpFont->ShadowOffset = t2Vector(2.0f, 2.0f);
     // The spinner sits left of the text on the 445 line (retail resets y, not the text's raised y).
