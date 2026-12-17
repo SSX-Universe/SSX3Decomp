@@ -955,17 +955,21 @@ struct __attribute__((aligned(16))) t4Matrix {
         Matrix.M[2][3] = m23;
         Matrix.M[3][3] = m33;
     }
-    // VU0 copy, like operator=: retail copies a returned matrix with lqc2/sqc2, not lq/sq.
+    // VU0 copy, like operator=: retail copies a returned matrix with lqc2/sqc2, not lq/sq. noreorder as in
+    // operator=: retail never has the last sqc2 in a jr's delay slot (cRider::getRoot ends with jr ra; nop).
     t4Matrix(const t4Matrix& other)
     {
-        asm volatile("lqc2 $vf1, 0x0(%1)\n"
+        asm volatile(".set push\n"
+                     ".set noreorder\n"
+                     "lqc2 $vf1, 0x0(%1)\n"
                      "lqc2 $vf2, 0x10(%1)\n"
                      "lqc2 $vf3, 0x20(%1)\n"
                      "lqc2 $vf4, 0x30(%1)\n"
                      "sqc2 $vf1, 0x0(%0)\n"
                      "sqc2 $vf2, 0x10(%0)\n"
                      "sqc2 $vf3, 0x20(%0)\n"
-                     "sqc2 $vf4, 0x30(%0)"
+                     "sqc2 $vf4, 0x30(%0)\n"
+                     ".set pop"
                      :
                      : "r"(this), "r"(&other)
                      : "memory");
