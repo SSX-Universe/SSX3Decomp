@@ -121,6 +121,12 @@ public:
     void setSlotID(int slotID) { SlotID = slotID; }
     void copyDispStr(const char* text);
     float getAnimPercent() const { return CurDecay / MaxDecay; } // PSP inline
+    // PSP inlines.
+    eHUDFXID getID() const { return ID; }
+    int getData() const { return Data; }
+    int getAdditionalData() const { return AdditionalData; }
+    int getDisplayInt() const { return DisplayInt; }
+    const char* getDisplayStr() const { return DisplayStr; }
 
     /* 0x00 */ eHUDFXID ID;
     /* 0x04 */ float MaxDecay;
@@ -235,6 +241,7 @@ public:
     void resetTotals();
     void update();
     void resetHUDfx();
+    int getNumHUDfx() const { return NumHUDfx; } // PSP inline
     cHUDFX* getHUDfx(int id) // PSP inline
     {
         cHUDFX* fx = 0;

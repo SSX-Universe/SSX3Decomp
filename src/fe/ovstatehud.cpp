@@ -1198,6 +1198,12 @@ extern const tARGB kOppPointDiffAheadColour;
 extern const cOVStateHUD1P::tHUDDef D_004768B0[kHUD_Num]; // the one player HUD layout
 extern const cOVStateHUD1P::tHUDDef D_004773F0[kHUD_Num]; // the split screen HUD layout
 
+// The race's AI (PSP name; a file-local helper there too).
+static inline cAI* AI()
+{
+    return SSXApp->getGame()->getAI();
+}
+
 // A pop in size: 1 plus a sine wave of the given size that dies away as t goes from 0 to 1.
 static inline float popScale(float t, float amount)
 {
@@ -1217,7 +1223,7 @@ static inline void blendColour(tARGB& out, const tARGB& from, const tARGB& to, f
 
 // Draws the HUD (PSP name): the message boxes, then each local rider's HUD fx, gauges and mission lines, then the
 // countdown, network timers and clock.
-// 94.64%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
+// 94.73%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
 // (docs/problematic_functions.md).
 void cOVStateHUD1P::onRender2D()
 {
@@ -1243,7 +1249,7 @@ void cOVStateHUD1P::onRender2D()
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, true, false);
-    unsigned int numViews = SSXApp->getGame()->getViewMan()->m_uiNumView;
+    int numViews = SSXApp->getGame()->getViewMan()->getNumView();
     const tHUDDef* defs;
     const tBarConfig* uberBar;
     const tBarConfig* wipeoutBar;
@@ -1297,9 +1303,9 @@ void cOVStateHUD1P::onRender2D()
             break;
         }
         int letter = 0;
-        cRider* rider = SSXApp->getGame()->getAI()->getRider(info->rider);
+        cRider* rider = AI()->getRider(info->rider);
         cRiderMetrix* metrix = rider->getMetrix();
-        if (rider->getViewIndex() >= static_cast<int>(numViews)) {
+        if (rider->getViewIndex() >= numViews) {
             continue;
         }
         unsigned int flags = (mRenderFlags & ~info->renderFilterMask) | info->renderAddMask;
@@ -1325,13 +1331,13 @@ void cOVStateHUD1P::onRender2D()
         if (hideAll) {
             continue;
         }
-        for (int j = 0; j < metrix->NumHUDfx; j++) {
+        for (int j = 0; j < metrix->getNumHUDfx(); j++) {
             cHUDFX* fx = metrix->getHUDfx(j);
-            const char* str = fx->DisplayStr;
-            int data = fx->Data;
+            const char* str = fx->getDisplayStr();
             float t = fx->getAnimPercent();
-            int extra = fx->AdditionalData;
-            switch (fx->ID) {
+            int data = fx->getData();
+            int extra = fx->getAdditionalData();
+            switch (fx->getID()) {
             case kHFX_PotentialPower:
                 if (flags & 0x200000) {
                     tARGB colour;
@@ -1371,7 +1377,7 @@ void cOVStateHUD1P::onRender2D()
                     char buf[32];
                     int points = fx->DisplayInt + info->pointOffset;
                     if (flags & 0x400) {
-                        points = cWScriptMan::TheWScriptMan->MissionPoints;
+                        points = cWScriptMan::getTheWScriptMan()->getNumPointsCurr();
                     }
                     sprintf(buf, D_004A2138, points);
                     if (cashT < 0.0f) {
@@ -1446,12 +1452,11 @@ void cOVStateHUD1P::onRender2D()
                         renderText(mpHUDFont, defs, 23, goal, i, scaleMul, 0, info->beatPointChallenge ? &colour : 0);
                     }
                     if ((flags & 0x8000001) == 0x8000001) {
-                        cAI* ai = SSXApp->getGame()->getAI();
                         cRider* opponent;
-                        if (ai->NumberOfPlayersAllocated >= 2) {
-                            opponent = ai->Players[1 - info->playerID];
+                        if (AI()->getNumPlayers() >= 2) {
+                            opponent = AI()->getPlayer(1 - info->playerID);
                         } else {
-                            opponent = ai->Computers[0];
+                            opponent = AI()->getComputer(0);
                         }
                         int diff = opponent->getMetrix()->getTotals().TotalPoints -
                                    rider->getMetrix()->getTotals().TotalPoints;
@@ -2198,17 +2203,17 @@ void cOVStateHUD1P::onRender2D()
             if (flags & 0x400000) {
                 renderMissionIndicator(defs);
             }
-            cWScriptMan* wscript = cWScriptMan::TheWScriptMan;
+            cWScriptMan* wscript = cWScriptMan::getTheWScriptMan();
             int elem = kHUD_MissionMeter1;
             char buf[128];
             if (flags & 0x400) {
-                if (wscript->MissionPointsGoal >= 0) {
-                    sprintf(buf, D_0046EBE0, wscript->MissionPointsGoal);
+                if (wscript->getNumPointsGoal() >= 0) {
+                    sprintf(buf, D_0046EBE0, wscript->getNumPointsGoal());
                     renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
                 }
             }
             if (flags & 0x800) {
-                sprintf(buf, D_0046EBF0, wscript->MissionCount, wscript->MissionCountMax);
+                sprintf(buf, D_0046EBF0, wscript->getCountCurr(), wscript->getCountMax());
                 renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
             }
             if (flags & 0x1000) {
@@ -2347,14 +2352,14 @@ void cOVStateHUD1P::onRender2D()
                        0);
             renderText(Unknown428, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);
         }
-        int endTimer = SSXApp->getGame()->getAI()->getEndOfRaceTimer();
+        int endTimer = AI()->getEndOfRaceTimer();
         if (endTimer > 0) {
             int secs = static_cast<int>(endTimer * 0.016666668f);
             int mins = secs / 60;
             int rem = secs % 60;
             unsigned short* title = SSXApp->getFELocale()->getString(D_0046EC40);
             for (int k = 0; k < 2; k++) {
-                cRider* rider = SSXApp->getGame()->getAI()->Riders[k];
+                cRider* rider = AI()->getRider(k);
                 if (rider->isPastFinishLine() && rider->isLocal()) {
                     title = SSXApp->getFELocale()->getString(D_0046EC58);
                     break;
