@@ -70,8 +70,8 @@ void cSharedLoginMan::init()
 {
     State = 1;
     gLoginMemCardRequest = 0;
-    Unknown4 = 0;
-    gSharedLoginConfig.Unknown0 = &gSharedLoginCallbacks;
+    Error = 0;
+    gSharedLoginConfig.Callbacks = &gSharedLoginCallbacks;
     gSharedLoginDeviceFailed = 0;
     gSharedLoginDevice = 0;
     gSharedLoginRetries = 0;
@@ -156,8 +156,8 @@ void sharedLoginUpdate(cSharedLoginMan* login)
     case 7:
     case 11:
     case 15:
-        login->Unknown4 = SLoginProcess(&status);
-        if (login->Unknown4 == 0) {
+        login->Error = SLoginProcess(&status);
+        if (login->Error == 0) {
             if (status == 2) {
                 login->State += 1;
             }
@@ -233,7 +233,7 @@ INCLUDE_ASM("online/sharedloginman", startLoad__15cSharedLoginMan);
 #ifdef SKIP_ASM
 void cSharedLoginMan::startLoad()
 {
-    Unknown4 = 0;
+    Error = 0;
     gSharedLoginDeviceFailed = 0;
     MEM_fill(gLoginWorkBuffer, 0, 0x24);
     int result = SLoginLoadStart(gLoginWorkBuffer); // unused; keeping it in a local gives retail's registers
@@ -285,7 +285,7 @@ INCLUDE_ASM("online/sharedloginman", startSave__15cSharedLoginMan);
 #ifdef SKIP_ASM
 int cSharedLoginMan::startSave()
 {
-    Unknown4 = 0;
+    Error = 0;
     gSharedLoginDeviceFailed = 0;
     int result = SLoginSaveStart(gLoginWorkBuffer);
     State = 7;
@@ -297,7 +297,7 @@ INCLUDE_ASM("online/sharedloginman", startCreate__15cSharedLoginMan);
 #ifdef SKIP_ASM
 int cSharedLoginMan::startCreate()
 {
-    Unknown4 = 0;
+    Error = 0;
     gSharedLoginDeviceFailed = 0;
     int result = SLoginCreateStart(kSaveIconData, gLoginWorkBuffer);
     State = 0xB;
@@ -309,7 +309,7 @@ INCLUDE_ASM("online/sharedloginman", startDelete__15cSharedLoginMan);
 #ifdef SKIP_ASM
 int cSharedLoginMan::startDelete()
 {
-    Unknown4 = 0;
+    Error = 0;
     gSharedLoginDeviceFailed = 0;
     int result = SLoginDeleteStart();
     State = 0xF;
@@ -321,7 +321,7 @@ INCLUDE_ASM("online/sharedloginman", resetLogin__15cSharedLoginMan);
 #ifdef SKIP_ASM
 void cSharedLoginMan::resetLogin()
 {
-    Unknown4 = 0;
+    Error = 0;
     gSharedLoginDeviceFailed = 0;
     State = 0x13;
 }

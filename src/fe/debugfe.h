@@ -578,6 +578,52 @@ void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
     }
 }
 
+// A separate inline for the caption keeps its own item address (the original did not share it with the call).
+static inline void SetCaption(cCommandMenuItem* item, const char* caption)
+{
+    item->Caption = caption;
+}
+
+// Fills the delete menu from the lobby personas: every persona but the first (which is never offered) gets an item
+// with its name as caption and its index as ID; the remaining items are switched off.
+template <class TCallback>
+void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
+{
+    int i = 0;
+    while (i < lobby->numpersonas - 1) {
+        int next = i + 1;
+        SetCaption(&PersonaItems[i], (lobby->personas + next)->Str);
+        PersonaItems[i].activate(1);
+        (PersonaItems + i)->ID = next;
+        i = next;
+    }
+    while (i < 4) {
+        PersonaItems[i].activate(0);
+        i++;
+    }
+}
+
+// Fills the persona items from the lobby personas: each gets its name as caption and its index as ID, the rest are
+// switched off. Then refreshes the delete menu, enables the delete item from 2 personas up and the create item while
+// there are fewer than 4.
+template <class TSelect, class TCreate, class TDelete>
+void PersonaMenu<TSelect, TCreate, TDelete>::setpersonas(LobbyMan* lobby)
+{
+    int i = 0;
+    cCommandMenuItem* item = PersonaItems;
+    cBXString* name = lobby->personas;
+    for (; i < lobby->numpersonas; i++, item++, name++) {
+        item->Caption = name->Str;
+        item->activate(1);
+        item->ID = i;
+    }
+    for (; i < 4; i++) {
+        PersonaItems[i].activate(0);
+    }
+    DeleteMenu.setpersonas(lobby);
+    DeleteItem.activate(lobby->numpersonas >= 2);
+    CreateItem.activate(lobby->numpersonas < 4);
+}
 
 // Template members; inline/debugfe_1DBAB8 instantiates the copies.
 

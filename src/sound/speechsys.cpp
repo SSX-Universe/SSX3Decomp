@@ -94,16 +94,16 @@ INCLUDE_ASM("sound/speechsys", __15cSpeechInstanceiiiiii);
 cSpeechInstance::cSpeechInstance(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4)
 {
     mStream = stream;
-    Unknown900 = 1;
+    mChooseNext = 1;
     Unknown008 = unknown4;
     mIndex = index;
     mNumSlots = 0;
     mNumBanks = 0;
     Unknown8C4 = 0;
-    Unknown8C8 = 0;
-    Unknown8CC = 0;
-    Unknown8D0 = 0;
-    Unknown8F4 = 0;
+    mPriority = 0;
+    mPosition = 0;
+    mPtr = 0;
+    mRadius = 0;
     Unknown00C[0] = 0;
     for (int i = 0; i < 4; i++) {
         mSlots[i].mData = 0;
@@ -145,16 +145,16 @@ INCLUDE_ASM("sound/speechsys", Update__15cSpeechInstancei);
 void cSpeechInstance::Update(int index)
 {
     if (IsReady()) {
-        if (Unknown900) {
+        if (mChooseNext) {
             gpSpeechSys->UpdateQueuedSpeech();
             if (SPCH_Choose(index))
-                Unknown900 = 0;
+                mChooseNext = 0;
         } else {
             SPCH_Play(index);
-            Unknown900 = 1;
+            mChooseNext = 1;
         }
     } else {
-        Unknown900 = 1;
+        mChooseNext = 1;
     }
 }
 #endif
@@ -164,7 +164,7 @@ INCLUDE_ASM("sound/speechsys", Choose__15cSpeechInstancei);
 void cSpeechInstance::Choose(int value)
 {
     if (SPCH_Choose(value))
-        Unknown900 = 0;
+        mChooseNext = 0;
 }
 #endif
 
@@ -359,9 +359,9 @@ int cSpeechInstance::FindBank(int unknown)
         if (gpSpeechSys->STREAM_Requests(mStream)) {
             int handle;
             if (gpSpeechSys->STREAM_Playing(mStream)) {
-                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
-                                                  -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
-                                                  Unknown8FC);
+                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(mPosition),
+                                                  -1, reinterpret_cast<void*>(mPtr), mRadius, mTwoPlayerPan,
+                                                  mTwoPlayerSide);
                 if (handle >= 0) {
                     gpSpeechSys->MONITOR_Create(
                         delay,
@@ -370,9 +370,9 @@ int cSpeechInstance::FindBank(int unknown)
                 }
                 return handle;
             } else {
-                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
-                                                  -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
-                                                  Unknown8FC);
+                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(mPosition),
+                                                  -1, reinterpret_cast<void*>(mPtr), mRadius, mTwoPlayerPan,
+                                                  mTwoPlayerSide);
                 if (handle >= 0) {
                     gpSpeechSys->MONITOR_Create(
                         200,
@@ -382,12 +382,12 @@ int cSpeechInstance::FindBank(int unknown)
             }
             return handle;
         }
-        float* volume = gpSpeechSys->UpdateSpeechVolume(mIndex, identifier, Unknown8D0);
+        float* volume = gpSpeechSys->UpdateSpeechVolume(mIndex, identifier, mPtr);
         if (volume) {
             gpSpeechSys->STREAM_SetVolControl(mStream, volume);
         }
-        return gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
-                                        Unknown8C8, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8, Unknown8FC);
+        return gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(mPosition),
+                                        mPriority, reinterpret_cast<void*>(mPtr), mRadius, mTwoPlayerPan, mTwoPlayerSide);
     }
     return -1;
 }
@@ -409,11 +409,11 @@ void cSpeechInstance::SetUnknown8C4(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", SetUnknown8C8__15cSpeechInstancei);
+INCLUDE_ASM("sound/speechsys", SetPriority__15cSpeechInstancei);
 #ifdef SKIP_ASM
-void cSpeechInstance::SetUnknown8C8(int value)
+void cSpeechInstance::SetPriority(int value)
 {
-    Unknown8C8 = value;
+    mPriority = value;
 }
 #endif
 
@@ -424,11 +424,11 @@ cSpeechSys::cSpeechSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
 {
     mCallbackIndex = -1;
     mBankMem = 0;
-    mCallback = 0;
+    mQueueSpeechCallback = 0;
     gpSpeechSys = this;
-    mChannels = new ("mSpeechInstance", 0, 0) cSpeechInstance*[2];
+    mSpeechInstance = new ("mSpeechInstance", 0, 0) cSpeechInstance*[2];
     for (int i = 0; i < 2; i++) {
-        mChannels[i] = 0;
+        mSpeechInstance[i] = 0;
     }
     SPEECH_ClearEntries();
     strcpy(mBigFiles[0], "audio/speech.big");
@@ -443,7 +443,7 @@ INCLUDE_ASM("sound/speechsys", _$_10cSpeechSys);
 #ifdef SKIP_ASM
 cSpeechSys::~cSpeechSys()
 {
-    delete[] mChannels;
+    delete[] mSpeechInstance;
     gpSpeechSys = 0;
 }
 #endif
@@ -453,8 +453,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Update__10cSpeechSys);
 void cSpeechSys::SPEECH_Update()
 {
     for (int i = 0; i < 2; i++) {
-        if (mChannels[i])
-            mChannels[i]->Update(i);
+        if (mSpeechInstance[i])
+            mSpeechInstance[i]->Update(i);
     }
     SPEECH_UpdateEntries();
 }
@@ -480,8 +480,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Deinit__10cSpeechSys);
 void cSpeechSys::SPEECH_Deinit()
 {
     for (int i = 0; i < 2; i++) {
-        delete mChannels[i];
-        mChannels[i] = 0;
+        delete mSpeechInstance[i];
+        mSpeechInstance[i] = 0;
     }
     SPCH_Deinit();
     MEM_free(mBankMem);
@@ -493,8 +493,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_IsReady__10cSpeechSysi);
 #ifdef SKIP_ASM
 int cSpeechSys::SPEECH_IsReady(int index)
 {
-    if (mChannels[index])
-        return mChannels[index]->IsReady();
+    if (mSpeechInstance[index])
+        return mSpeechInstance[index]->IsReady();
     return 0;
 }
 #endif
@@ -503,7 +503,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_CreateChannel__10cSpeechSysiiiiii);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_CreateChannel(int index, int stream, int unknown1, int unknown2, int unknown3, int unknown4)
 {
-    mChannels[index] = new ("SpeechInstance", 0, 0)
+    mSpeechInstance[index] = new ("SpeechInstance", 0, 0)
         cSpeechInstance(index, stream, unknown1, unknown2, unknown3, unknown4);
 }
 #endif
@@ -512,8 +512,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_LoadConfig__10cSpeechSysii);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_LoadConfig(int index, int unknown)
 {
-    if (mChannels[index])
-        mChannels[index]->LoadConfig(index, unknown, 0);
+    if (mSpeechInstance[index])
+        mSpeechInstance[index]->LoadConfig(index, unknown, 0);
 }
 #endif
 
@@ -522,11 +522,11 @@ INCLUDE_ASM("sound/speechsys", SPEECH_FindBank__10cSpeechSysi);
 int cSpeechSys::SPEECH_FindBank(int unknown)
 {
     for (int i = 0; i < 2; i++) {
-        if (mChannels[i]) {
-            int result = mChannels[i]->FindBank(unknown);
+        if (mSpeechInstance[i]) {
+            int result = mSpeechInstance[i]->FindBank(unknown);
             if (result >= 0) {
                 if (mCallbackIndex == i)
-                    mCallback(result);
+                    mQueueSpeechCallback(result);
                 return result;
             }
         }
@@ -539,17 +539,17 @@ INCLUDE_ASM("sound/speechsys", SPEECH_SetUnknown8C4__10cSpeechSysii);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_SetUnknown8C4(int index, int value)
 {
-    if (mChannels[index])
-        mChannels[index]->SetUnknown8C4(value);
+    if (mSpeechInstance[index])
+        mSpeechInstance[index]->SetUnknown8C4(value);
 }
 #endif
 
-INCLUDE_ASM("sound/speechsys", SPEECH_SetUnknown8C8__10cSpeechSysii);
+INCLUDE_ASM("sound/speechsys", SPEECH_SetPriority__10cSpeechSysii);
 #ifdef SKIP_ASM
-void cSpeechSys::SPEECH_SetUnknown8C8(int index, int value)
+void cSpeechSys::SPEECH_SetPriority(int index, int value)
 {
-    if (mChannels[index])
-        mChannels[index]->SetUnknown8C8(value);
+    if (mSpeechInstance[index])
+        mSpeechInstance[index]->SetPriority(value);
 }
 #endif
 
@@ -557,21 +557,21 @@ INCLUDE_ASM("sound/speechsys", SPEECH_SetRequest__10cSpeechSysiiPFi_vif);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_SetRequest(int index, int unknown1, void (*callback)(int), int unknown2, float unknown3)
 {
-    if (mChannels[index]) {
-        mChannels[index]->Unknown8CC = unknown1;
+    if (mSpeechInstance[index]) {
+        mSpeechInstance[index]->mPosition = unknown1;
         if (unknown3 > 0.0f)
-            mChannels[index]->Unknown8F4 = unknown3;
-        mChannels[index]->Unknown8D0 = unknown2;
+            mSpeechInstance[index]->mRadius = unknown3;
+        mSpeechInstance[index]->mPtr = unknown2;
         if (callback) {
-            mCallback = callback;
+            mQueueSpeechCallback = callback;
             mCallbackIndex = index;
         }
         SPCH_Play(index);
         mCallbackIndex = -1;
-        mCallback = 0;
-        mChannels[index]->Unknown8F4 = 0.0f;
-        mChannels[index]->Unknown8CC = 0;
-        mChannels[index]->Unknown8D0 = 0;
+        mQueueSpeechCallback = 0;
+        mSpeechInstance[index]->mRadius = 0.0f;
+        mSpeechInstance[index]->mPosition = 0;
+        mSpeechInstance[index]->mPtr = 0;
     }
 }
 #endif
@@ -580,7 +580,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_ClearRequests__10cSpeechSysi);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_ClearRequests(int index)
 {
-    if (mChannels[index]) {
+    if (mSpeechInstance[index]) {
         gSpeechEnabled = 1;
         for (int i = 0; i < 4; i++)
             SPEECH_SetRequest(index, 0, 0, 0, 0.0f);
@@ -594,8 +594,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Purge__FPvi);
 void SPEECH_Purge(void* speech, int index)
 {
     cSpeechSys* sys = static_cast<cSpeechSys*>(speech);
-    if (sys->mChannels[index])
-        sys->mChannels[index]->Purge();
+    if (sys->mSpeechInstance[index])
+        sys->mSpeechInstance[index]->Purge();
 }
 #endif
 
@@ -603,8 +603,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_IsPlaying__10cSpeechSysi);
 #ifdef SKIP_ASM
 int cSpeechSys::SPEECH_IsPlaying(int index)
 {
-    if (mChannels[index])
-        return mChannels[index]->IsPlaying();
+    if (mSpeechInstance[index])
+        return mSpeechInstance[index]->IsPlaying();
     return 0;
 }
 #endif
@@ -613,8 +613,8 @@ INCLUDE_ASM("sound/speechsys", SPEECH_GetStreamHandle__10cSpeechSysi);
 #ifdef SKIP_ASM
 int cSpeechSys::SPEECH_GetStreamHandle(int index)
 {
-    if (mChannels[index])
-        return mChannels[index]->mStream;
+    if (mSpeechInstance[index])
+        return mSpeechInstance[index]->mStream;
     return -1;
 }
 #endif
@@ -639,7 +639,7 @@ int cSpeechSys::SPEECH_SampleChangeCallback(cMonitorInstance* instance)
         return 1;
     }
     if (instance->mData2 != -1) {
-        float* volume = UpdateSpeechVolume(channel->mIndex, instance->mData2, channel->Unknown8D0);
+        float* volume = UpdateSpeechVolume(channel->mIndex, instance->mData2, channel->mPtr);
         if (volume)
             STREAM_SetVolControl(channel->mStream, volume);
     }
@@ -692,7 +692,7 @@ int cSpeechSys::SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4,
     int freeIndex = -1;
     for (int i = 0; i < 10; i++) {
         if (mEntries[i].mActive) {
-            if (mEntries[i].mChannel == channel && mEntries[i].Unknown0C == id) {
+            if (mEntries[i].mChannel == channel && mEntries[i].mEventID == id) {
                 if (!refresh) {
                     return 0;
                 }
@@ -710,10 +710,10 @@ int cSpeechSys::SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4,
     entry->mActive = 1;
     mEntries[freeIndex].mTimer = 180;
     mEntries[freeIndex].mChannel = channel;
-    mEntries[freeIndex].Unknown0C = id;
+    mEntries[freeIndex].mEventID = id;
     mEntries[freeIndex].mRider = reinterpret_cast<cRider*>(unknown3);
-    mEntries[freeIndex].Unknown14 = unknown4;
-    mEntries[freeIndex].Unknown18 = unknown5;
+    mEntries[freeIndex].mPtr = unknown4;
+    mEntries[freeIndex].mRadius = unknown5;
     mEntries[freeIndex].mCallback = reinterpret_cast<void (*)(int)>(unknown6);
     return 1;
 }
@@ -724,7 +724,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_PlayEntry__10cSpeechSysii);
 int cSpeechSys::SPEECH_PlayEntry(int channel, int id)
 {
     for (int i = 0; i < 10; i++) {
-        if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].Unknown0C == id) {
+        if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].mEventID == id) {
             const t4Vector* position = 0;
             int human = 0;
             int view = -1;
@@ -733,17 +733,17 @@ int cSpeechSys::SPEECH_PlayEntry(int channel, int id)
                 human = mEntries[i].mRider->isHuman();
                 view = mEntries[i].mRider->ViewIndex;
             }
-            mChannels[channel]->Unknown8CC = reinterpret_cast<int>(position);
-            mChannels[channel]->Unknown8F8 = human;
-            mChannels[channel]->Unknown8FC = view;
-            mChannels[channel]->Unknown8F4 = mEntries[i].Unknown18;
-            mChannels[channel]->Unknown8D0 = mEntries[i].Unknown14;
+            mSpeechInstance[channel]->mPosition = reinterpret_cast<int>(position);
+            mSpeechInstance[channel]->mTwoPlayerPan = human;
+            mSpeechInstance[channel]->mTwoPlayerSide = view;
+            mSpeechInstance[channel]->mRadius = mEntries[i].mRadius;
+            mSpeechInstance[channel]->mPtr = mEntries[i].mPtr;
             void (*callback)(int) = mEntries[i].mCallback;
             if (callback) {
-                mCallback = callback;
+                mQueueSpeechCallback = callback;
                 mCallbackIndex = channel;
             } else {
-                mCallback = 0;
+                mQueueSpeechCallback = 0;
                 mCallbackIndex = -1;
             }
             return 1;
@@ -758,12 +758,12 @@ INCLUDE_ASM("sound/speechsys", SPEECH_RemoveEntry__10cSpeechSysii);
 void cSpeechSys::SPEECH_RemoveEntry(int channel, int value)
 {
     for (int i = 0; i < 10; i++) {
-        if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].Unknown0C == value) {
-            mCallback = 0;
+        if (mEntries[i].mActive && mEntries[i].mChannel == channel && mEntries[i].mEventID == value) {
+            mQueueSpeechCallback = 0;
             mCallbackIndex = -1;
-            mChannels[channel]->Unknown8F4 = 0;
-            mChannels[channel]->Unknown8CC = 0;
-            mChannels[channel]->Unknown8D0 = 0;
+            mSpeechInstance[channel]->mRadius = 0;
+            mSpeechInstance[channel]->mPosition = 0;
+            mSpeechInstance[channel]->mPtr = 0;
             mEntries[i].mActive = 0;
         }
     }
@@ -785,7 +785,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_Choose__10cSpeechSysi);
 #ifdef SKIP_ASM
 void cSpeechSys::SPEECH_Choose(int index)
 {
-    mChannels[index]->Choose(index);
+    mSpeechInstance[index]->Choose(index);
 }
 #endif
 

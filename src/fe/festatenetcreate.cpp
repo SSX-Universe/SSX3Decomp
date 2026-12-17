@@ -408,7 +408,7 @@ cFEStateCreateStep1::cFEStateCreateStep1(cUIEngine* engine, void* unknown)
         setHashName(0x50);
     }
     Unknown6EC = unknown;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -417,9 +417,9 @@ INCLUDE_ASM("fe/festatenetcreate", onCreateScreen__19cFEStateCreateStep1);
 void cFEStateCreateStep1::onCreateScreen()
 {
     if (Unknown6EC) {
-        mpAccount = &LobbyMan::mLobbyMan->Unknown260;
+        mpAccount = &LobbyMan::mLobbyMan->newaccount;
     } else {
-        mpAccount = &LobbyMan::mLobbyMan->Unknown2B0;
+        mpAccount = &LobbyMan::mLobbyMan->account;
     }
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("210create_step1"), 0);
     if (mpScreen) {
@@ -534,28 +534,28 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
             if (text) {
                 openKeyboard(text, GetHashValue32("kT_210AccountName"), mpAccount->Name, false, 10, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticPassword")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
             if (text) {
                 openKeyboard(text, GetHashValue32("kT_210Password"), mpAccount->Password, true, 11, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticConfirmPassword")) {
             cUIText* text
                 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
             if (text) {
                 openKeyboard(text, GetHashValue32("kT_210ConfirmPassword"), mpAccount->ConfirmPassword, true, 12, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticEmail")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterEmail")));
             if (text) {
                 openKeyboard(text, GetHashValue32("kT_210EmailAddress"), mpAccount->Mail, false, 13, 0x32);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticContinue")) {
             if (validateFields()) {
@@ -775,7 +775,7 @@ void cFEStateCreateStep1::updatePassword()
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
     if (text) {
         maskPassword(mpAccount->Password);
-        text->setAsciiString(Unknown05C);
+        text->setAsciiString(MaskedText);
     }
 }
 #endif
@@ -787,7 +787,7 @@ void cFEStateCreateStep1::updateConfirmPassword()
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
     if (text) {
         maskPassword(mpAccount->ConfirmPassword);
-        text->setAsciiString(Unknown05C);
+        text->setAsciiString(MaskedText);
     }
 }
 #endif
@@ -834,31 +834,31 @@ INCLUDE_ASM("fe/festatenetcreate", takeKeyboardText__19cFEStateCreateStep1);
 // Takes the keyboard popup's text for the field it was opened for.
 void cFEStateCreateStep1::takeKeyboardText()
 {
-    switch (Unknown69C->miMiscData) {
+    switch (KeyboardPopup->miMiscData) {
     case 0xB: // password
-        if (Unknown6A4) {
-            maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
-            Unknown6A4->setAsciiString(Unknown05C);
+        if (KeyboardTarget) {
+            maskPassword(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
+            KeyboardTarget->setAsciiString(MaskedText);
         }
-        mpAccount->Password = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->Password = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
         break;
     case 0xC: // password, again
-        if (Unknown6A4) {
-            maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
-            Unknown6A4->setAsciiString(Unknown05C);
+        if (KeyboardTarget) {
+            maskPassword(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
+            KeyboardTarget->setAsciiString(MaskedText);
         }
-        mpAccount->ConfirmPassword = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->ConfirmPassword = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
         break;
     case 0xA: // account name
-        if (Unknown6A4) {
-            Unknown6A4->setAsciiString(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        if (KeyboardTarget) {
+            KeyboardTarget->setAsciiString(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         }
-        mpAccount->Name = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->Name = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
         break;
     case 0xD: // e-mail
-        mpAccount->Mail = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->Mail = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
         if (mpAccount->Mail.length()) {
-            setClippedText(Unknown6A4, mpAccount->Mail);
+            setClippedText(KeyboardTarget, mpAccount->Mail);
         }
         break;
     }
@@ -1158,7 +1158,7 @@ INCLUDE_ASM("fe/festatenetcreate", __19cFEStateCreateStep2P9cUIEngine);
 cFEStateCreateStep2::cFEStateCreateStep2(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     mHashName = 0x4E;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -1166,7 +1166,7 @@ INCLUDE_ASM("fe/festatenetcreate", onCreateScreen__19cFEStateCreateStep2);
 #ifdef SKIP_ASM
 void cFEStateCreateStep2::onCreateScreen()
 {
-    mpAccount = &LobbyMan::mLobbyMan->Unknown260;
+    mpAccount = &LobbyMan::mLobbyMan->newaccount;
     Unknown6D4 = 0;
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("211create_step2"), 0);
     if (mpScreen) {
@@ -1300,7 +1300,7 @@ void cFEStateCreateStep2::submitAccount(int unknown)
     if (unknown) {
         LobbyMan::mLobbyMan->connect(0);
     } else {
-        LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->Unknown260);
+        LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->newaccount);
     }
 }
 #endif
@@ -1358,7 +1358,7 @@ int cFEStateCreateStep2::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC9:
-        LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->Unknown260);
+        LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->newaccount);
         break;
     case 0xCB: {
         cScreenPopup* popup = createPopup();
@@ -1484,8 +1484,8 @@ void cFEStateCreateStep2::onAccountMemPopupEvent(cUIState* popup, unsigned int e
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
             showPopup(popup);
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Name);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Password);
+            LobbyMan::mLobbyMan->accountname = static_cast<const char*>(mpAccount->Name);
+            LobbyMan::mLobbyMan->password = static_cast<const char*>(mpAccount->Password);
             LobbyMan::mLobbyMan->authenticate();
         }
         Unknown6D8 = 0;
@@ -1546,8 +1546,8 @@ void cFEStateCreateStep2::onSaveAccountPopupEvent(cUIState* popup, unsigned int 
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
         showPopup(popup);
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Name);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Password);
+        LobbyMan::mLobbyMan->accountname = static_cast<const char*>(mpAccount->Name);
+        LobbyMan::mLobbyMan->password = static_cast<const char*>(mpAccount->Password);
         LobbyMan::mLobbyMan->authenticate();
         break;
     }
@@ -1826,7 +1826,7 @@ cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine* engine, tNetAccount*
 {
     mpAccount = account;
     mHashName = 0x4F;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -1834,7 +1834,7 @@ INCLUDE_ASM("fe/festatenetcreate", onCreateScreen__23cFEStateCreateDuplicate);
 #ifdef SKIP_ASM
 void cFEStateCreateDuplicate::onCreateScreen()
 {
-    Unknown6D8 = &LobbyMan::mLobbyMan->Unknown260;
+    Unknown6D8 = &LobbyMan::mLobbyMan->newaccount;
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("212create_duplicate"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
@@ -1886,14 +1886,14 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
             // The keyboard setup is written in both branches: retail merges the two calls.
             if (mpAccount) {
                 openKeyboard(0, GetHashValue32("kT_TITLEDuplicateAccount"), "", false, -1, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             } else {
                 openKeyboard(0, GetHashValue32("kT_TITLEDuplicateUser"), "", false, -1, 0xC);
-                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (mpAccount) {
             Unknown6D8->Name = Unknown6D8->NameOptions[widget->getMiscData()];
@@ -1916,10 +1916,10 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
         break;
     case cUIState::kONKEYBOARDEND:
         if (mpAccount) {
-            Unknown6D8->Name = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            Unknown6D8->Name = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
             showSubmitting();
         } else {
-            submitPersona(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+            submitPersona(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         }
         break;
     default:
@@ -1959,7 +1959,7 @@ void cFEStateCreateDuplicate::showSubmitting()
     popup->info.miMiscData = 0x820;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
-    LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->Unknown260);
+    LobbyMan::mLobbyMan->createAccount(&LobbyMan::mLobbyMan->newaccount);
 }
 #endif
 
@@ -2121,8 +2121,8 @@ void cFEStateCreateDuplicate::onSaveAccountPopupEvent(cUIState* popup, unsigned 
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
         showPopup(popup);
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Name);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Password);
+        LobbyMan::mLobbyMan->accountname = static_cast<const char*>(Unknown6D8->Name);
+        LobbyMan::mLobbyMan->password = static_cast<const char*>(Unknown6D8->Password);
         LobbyMan::mLobbyMan->authenticate();
         break;
     }
@@ -2225,8 +2225,8 @@ void cFEStateCreateDuplicate::onAccountMemPopupEvent(cUIState* popup, unsigned i
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
             showPopup(popup);
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Name);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Password);
+            LobbyMan::mLobbyMan->accountname = static_cast<const char*>(Unknown6D8->Name);
+            LobbyMan::mLobbyMan->password = static_cast<const char*>(Unknown6D8->Password);
             LobbyMan::mLobbyMan->authenticate();
         }
         Unknown6D4 = 0;
@@ -2541,8 +2541,8 @@ INCLUDE_ASM("fe/festatenetcreate", onKeyboardDone__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::onKeyboardDone()
 {
-    if (Unknown69C->miMiscData == 8) {
-        joinRoom(mJoinRoomName, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+    if (KeyboardPopup->miMiscData == 8) {
+        joinRoom(mJoinRoomName, static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
     }
 }
 #endif
@@ -2825,7 +2825,7 @@ void cFEStateLobbyMenu::onRoomPasswordPopupEvent(cUIState* popup, unsigned int e
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
         openKeyboard(0, GetHashValue32("kT_POPUP231EnterPassword"), "", 0, 8, 0x3F);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }
@@ -3131,11 +3131,11 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
         switch (widget->getMiscData()) {
         case 1:
             openKeyboard(static_cast<cUIText*>(mpRoomNameInput), GetHashValue32("kT_POPUP231NewRoom"), mRoomName, false, 1, 8);
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 2:
             openKeyboard(static_cast<cUIText*>(mpPasswordInput), GetHashValue32("kT_POPUP231AddPassword"), mPassword, false, 2, 8);
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 3:
             if (validateRoomName()) {
@@ -3166,13 +3166,13 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
         }
         break;
     case 0xD:
-        switch (Unknown69C->miMiscData) {
+        switch (KeyboardPopup->miMiscData) {
         case 1:
-            mRoomName = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            mRoomName = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
             static_cast<cUIText*>(mpRoomNameInput)->setAsciiString(mRoomName);
             break;
         case 2:
-            mPassword = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            mPassword = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
             static_cast<cUIText*>(mpPasswordInput)->setAsciiString(mPassword);
             break;
         }
@@ -3231,7 +3231,7 @@ cFEStateLogin::cFEStateLogin(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     mHashName = 0x33;
     Unknown6D0 = 0;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -3331,8 +3331,8 @@ int cFEStateLogin::onNetEvent(int event, void* data)
         break;
     }
     case 0xC9:
-        LobbyMan::mLobbyMan->Unknown48 = gLoginWorkBuffer;
-        LobbyMan::mLobbyMan->Unknown4C = gLoginWorkBuffer + 0x11;
+        LobbyMan::mLobbyMan->accountname = gLoginWorkBuffer;
+        LobbyMan::mLobbyMan->password = gLoginWorkBuffer + 0x11;
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
@@ -3465,8 +3465,8 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5:
         switch (widget->getMiscData()) {
         case 0:
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
+            LobbyMan::mLobbyMan->accountname = static_cast<const char*>(SSXApp->UserName);
+            LobbyMan::mLobbyMan->password = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->connect(0);
             break;
         case 2:

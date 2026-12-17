@@ -1198,7 +1198,7 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
             } else {
                 openKeyboard(0, GetHashValue32("kT_POPUP206EditQuickMessage"), message, false, index, 0x3F);
             }
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
         }
         break;
     }
@@ -1247,7 +1247,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onKeyboardDone__24cFEStateNetQuickMessages)
 // Stores the quick message the keyboard popup returned (the empty string resets it to the default).
 void cFEStateNetQuickMessages::onKeyboardDone()
 {
-    cUIState* keyboard = Unknown69C;
+    cUIState* keyboard = KeyboardPopup;
     unsigned int index = keyboard->miMiscData;
     const char* text = static_cast<cKeyboardPopup*>(keyboard)->mszEditString;
     if (index < 10) {
@@ -1261,7 +1261,7 @@ void cFEStateNetQuickMessages::onKeyboardDone()
             showPopup(popup);
             option->resetQuickKey(index);
         } else {
-            const char* src = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            const char* src = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
             strcpy(cBEOptionInterface::mOption.QuickKeyMessage[index], src);
         }
         Unknown6D0 = 1;

@@ -37,13 +37,13 @@ public:
     // Unnamed, with no callers (see docs/unnamed_symbols.md).
     static int getFEPath(); // July 17 name; returns the front end's path (gFEPath)
     void func_001DE890();       // sets Unknown6B0
-    void setPlayerOptionsShown(int value); // sets Unknown6C4
+    void setPlayerOptionsShown(int value); // sets PlayerOptionsShown
     cFEStateNet(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateNet();
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* state);
     virtual bool onGainTransition(bool firstTime); // returns false
-    virtual bool onInputBegin(cUIInput* input); // returns Unknown58
+    virtual bool onInputBegin(cUIInput* input); // returns IgnoreInput
     virtual void onUpdate();
     virtual void onPopupEvent(cUIState* state, unsigned int event);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
@@ -65,7 +65,7 @@ public:
     bool gotoState(cUIState* popup); // descriptive name
     // The state's popup (allocation tag "createPopup"): made on first use, otherwise its info is cleared.
     cScreenPopup* createPopup();
-    // onPopupEvent's handlers (unnamed): onStoredPopupEvent for the popup in Unknown69C, the others by popup id
+    // onPopupEvent's handlers (unnamed): onStoredPopupEvent for the popup in KeyboardPopup, the others by popup id
     // (miMiscData 0x832-0x83E), onDefaultPopupEvent for any other.
     void onStoredPopupEvent(cUIState* state, unsigned int event);
     void onLoginPopupEvent(cUIState* state, unsigned int event);
@@ -76,7 +76,7 @@ public:
     void onReloginPopupEvent(cUIState* state, unsigned int event);
     void onNetConfigPopupEvent(cUIState* state, unsigned int event);
     void onDefaultPopupEvent(cUIState* state, unsigned int event);
-    // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
+    // Writes one '*' per character of text (at least one space) into MaskedText (unnamed).
     void maskPassword(const char* text); // descriptive name
     void showConnectionLost(); // unnamed
     void onChallengeError(); // descriptive name; empty in retail (in the festatenetaccount unit)
@@ -100,7 +100,7 @@ public:
     void toggleBlocked(const char* name, int* result);
     void toggleBuddy(const char* name, int* result);
     void showMaxBuddiesPopup(); // descriptive name
-    // Open a keyboard popup (stored in Unknown69C) that edits input for target, under the given title (unnamed).
+    // Open a keyboard popup (stored in KeyboardPopup) that edits input for target, under the given title (unnamed).
     void openKeyboard(cUIText* target, const char* title, const char* input, bool password, int miscData,
                        int maxChars);
     void openKeyboard(cUIText* target, const unsigned short* title, const char* input, bool password, int miscData,
@@ -112,25 +112,26 @@ public:
     void showPopup(cScreenPopup* popup); // descriptive name
     // The message text of an error reply, or null (data as onNetEvent's).
 
-    /* 0x048 */ int Unknown48; // set to 1 by onGainFocus
-    /* 0x04C */ int Unknown4C;
-    /* 0x050 */ int Unknown50;
-    /* 0x054 */ int Unknown54;
-    /* 0x058 */ bool Unknown58; // set when the connection popups drop back to an earlier screen
-    /* 0x05C */ char Unknown05C[0x40]; // the last string maskPassword masked
-    /* 0x09C */ char Unknown09C[0x600];
-    /* 0x69C */ cUIState* Unknown69C; // a popup whose events go to onStoredPopupEvent
+    // Descriptive names (no PSP or prototype names).
+    /* 0x048 */ int GainedFocus; // set to 1 by onGainFocus; canProcessEvents waits for it
+    /* 0x04C */ int LastHintUpdate; // the frame updateNotifyHints last ran
+    /* 0x050 */ int MessageHintStart; // the frame messages started waiting (0: none), for blinkNotifyHints
+    /* 0x054 */ int ChallengeHintStart; // the frame challenges started waiting (0: none)
+    /* 0x058 */ bool IgnoreInput; // set when the connection popups drop back to an earlier screen; onInputBegin returns it
+    /* 0x05C */ char MaskedText[0x40]; // the last string maskPassword masked
+    /* 0x09C */ char MessageBuffer[0x600]; // message text built for popups (the account screens use 0x400 and 0x500)
+    /* 0x69C */ cUIState* KeyboardPopup; // the keyboard openKeyboard pushed; its events go to onStoredPopupEvent
     /* 0x6A0 */ cScreenPopup* mPopup; // made on first use by createPopup
-    /* 0x6A4 */ cUIText* Unknown6A4; // the text the account screens type into
-    /* 0x6A8 */ int Unknown6A8; // cleared by the derived screens' constructors
-    /* 0x6AC */ int Unknown6AC; // set while the connection-lost popup is up
+    /* 0x6A4 */ cUIText* KeyboardTarget; // the text the keyboard types into
+    /* 0x6A8 */ int CheckConnection; // checkConnection drops screens while set; cleared by the derived screens' constructors
+    /* 0x6AC */ int ConnectionLostShown; // set while the connection-lost popup is up
     /* 0x6B0 */ int Unknown6B0; // set by the login screen before it opens the network settings
-    /* 0x6B4 */ int Unknown6B4;
-    /* 0x6B8 */ unsigned short* Unknown6B8; // the account-locked popup text (tag "EC_LOCKED"); freed by the destructor
-    /* 0x6BC */ int Unknown6BC;
-    /* 0x6C0 */ cBXString Unknown6C0;
-    /* 0x6C4 */ int Unknown6C4; // set while the player-options popup follows the selection
-    /* 0x6C8 */ list<const online::Event*, BXAllocator<online::Event*> > Unknown6C8; // events held back
+    /* 0x6B4 */ int EventPending; // set while an online event waits for canProcessEvents
+    /* 0x6B8 */ unsigned short* LockedMessage; // the account-locked popup text (tag "EC_LOCKED"); freed by the destructor
+    /* 0x6BC */ int Unknown6BC; // 2 or 0 from the challenge popup's answers
+    /* 0x6C0 */ cBXString SelectedPlayer; // setSelectedPlayer / getSelectedPlayer
+    /* 0x6C4 */ int PlayerOptionsShown; // set while the player-options popup follows the selection
+    /* 0x6C8 */ list<const online::Event*, BXAllocator<online::Event*> > HeldEvents; // events held back (queueEvent)
 };
 
 // Stores the front-end path (gFEPath; getFEPath reads it); path 0 also resets the buddy connection.
@@ -167,7 +168,7 @@ extern tNetChallengeFlags gNetChallengePending;
 
 inline bool cFEStateNet::onInputBegin(cUIInput* input)
 {
-    return Unknown58;
+    return IgnoreInput;
 }
 
 inline void cFEStateNet::setupHelp(cUIState* popup)
@@ -198,14 +199,14 @@ inline void cFEStateNet::func_001DE890()
 
 inline void cFEStateNet::setPlayerOptionsShown(int value)
 {
-    Unknown6C4 = value;
+    PlayerOptionsShown = value;
 }
 
 inline int cFEStateNet::canProcessEvents()
 {
     int result = 0;
     if (mpScreen != 0) {
-        result = Unknown48 != 0;
+        result = GainedFocus != 0;
     }
     return result;
 }

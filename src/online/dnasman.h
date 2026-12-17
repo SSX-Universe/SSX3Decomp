@@ -16,17 +16,18 @@ extern tDNASKey gDNASAuthKey;
 // The parameters DirtyDnasStart starts the authentication with. Size 0xA0.
 struct tDNASParam {
     /* 0x00 */ char Unknown00[0x48];
-    /* 0x48 */ unsigned char* Unknown48; // CONFIG.DAT
-    /* 0x4C */ int Unknown4C;            // its size
+    // Descriptive names (Sony's DNAS parameter block; no source names).
+    /* 0x48 */ unsigned char* AuthData; // CONFIG.DAT
+    /* 0x4C */ int AuthDataSize;
     /* 0x50 */ tDNASKey Key;
     /* 0x58 */ char Unknown58[0x8];
-    /* 0x60 */ int Unknown60;            // its length
+    /* 0x60 */ int KeySize;
     /* 0x64 */ char Unknown64[0x4];
     /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ char Unknown70[0x4];
-    /* 0x74 */ char Unknown74[0x10];
-    /* 0x84 */ char Unknown84[0x10]; // the product code
+    /* 0x74 */ char MACAddress[0x10]; // NetConnMAC()
+    /* 0x84 */ char ProductCode[0x10]; // "SLUS_20772"
     /* 0x94 */ int Unknown94;
     /* 0x98 */ int Unknown98;
     /* 0x9C */ int Unknown9C;
@@ -35,9 +36,10 @@ struct tDNASParam {
 // What the DNAS library reports once authentication has finished. Size 0x38C.
 struct tDNASResult {
     /* 0x000 */ char Unknown000[0x8];
-    /* 0x008 */ unsigned short Unknown008[0x20];
-    /* 0x048 */ unsigned short Unknown048[0x80];
-    /* 0x148 */ unsigned short Unknown148[0x80];
+    // Descriptive names: the three parts of the message cFEStateAuthDNAS shows.
+    /* 0x008 */ unsigned short Body[0x20];
+    /* 0x048 */ unsigned short Footer[0x80];
+    /* 0x148 */ unsigned short Title[0x80];
     /* 0x248 */ char Unknown248[0x144];
 };
 
@@ -73,14 +75,15 @@ struct tDNASAuth {
     /* 0x00C */ unsigned char* AuthData; // CONFIG.DAT
     /* 0x010 */ int AuthDataSize;
     /* 0x014 */ int Unknown14; // passed to DirtyDnasUpdate
-    /* 0x018 */ int Unknown18; // the asyncfile request
-    /* 0x01C */ int Unknown1C; // set when authentication succeeded
+    /* 0x018 */ int FileRequest; // the asyncfile request (descriptive name)
+    /* 0x01C */ int Authenticated; // set when authentication succeeded (descriptive name)
     /* 0x020 */ int Unknown20;
     /* 0x024 */ tDNASParam Param;
-    /* 0x0C4 */ tDNASResult Unknown0C4;
-    /* 0x450 */ unsigned short Unknown450[0x100];
-    /* 0x650 */ unsigned short Unknown650[0x100];
-    /* 0x850 */ unsigned short Unknown850[0x100];
+    // Descriptive names: the library's result, and copies of its message.
+    /* 0x0C4 */ tDNASResult Result;
+    /* 0x450 */ unsigned short Body[0x100];
+    /* 0x650 */ unsigned short Footer[0x100];
+    /* 0x850 */ unsigned short Title[0x100];
 };
 
 #endif /* ONLINE_DNASMAN_H */

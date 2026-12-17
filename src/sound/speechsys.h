@@ -47,7 +47,7 @@ public:
     void AddBank(const char* name, int unknown, void* data); // adds a bank
     int IsPlaying(); // descriptive name
     void SetUnknown8C4(int value); // descriptive name
-    void SetUnknown8C8(int value); // descriptive name
+    void SetPriority(int value); // descriptive name
 
     /* 0x000 */ int mIndex;
     /* 0x004 */ int mStream;
@@ -62,14 +62,16 @@ public:
     /* 0x0F0 */ int mNumBanks;
     /* 0x0F4 */ cSpeechBank* mBanks[500];
     /* 0x8C4 */ int Unknown8C4;
-    /* 0x8C8 */ int Unknown8C8;
-    /* 0x8CC */ int Unknown8CC;
-    /* 0x8D0 */ int Unknown8D0;
+    // Descriptive names: what FindBank passes to cSpeechSys::PlayPositional (SPEECH_PlayEntry sets them from the
+    // queued entry).
+    /* 0x8C8 */ int mPriority; // the stream queue priority
+    /* 0x8CC */ int mPosition; // a const t4Vector*: the queued rider's position, or 0
+    /* 0x8D0 */ int mPtr; // the play options' ptr (OPTS_Ptr): the queued rider's identity
     /* 0x8D4 */ void* mSlotData[4][2]; // freed with MEM_free
-    /* 0x8F4 */ float Unknown8F4;
-    /* 0x8F8 */ int Unknown8F8; // the queued rider's isHuman()
-    /* 0x8FC */ int Unknown8FC; // the queued rider's ViewIndex, or -1
-    /* 0x900 */ int Unknown900;
+    /* 0x8F4 */ float mRadius; // 0 or less: the default radius
+    /* 0x8F8 */ int mTwoPlayerPan; // the queued rider's isHuman()
+    /* 0x8FC */ int mTwoPlayerSide; // the queued rider's ViewIndex, or -1
+    /* 0x900 */ int mChooseNext; // Update chooses the next sample while set, else plays it (descriptive name)
 };
 
 // The speech config file's name (small data).
@@ -86,10 +88,10 @@ struct tSpeechEntry {
     /* 0x00 */ int mActive;
     /* 0x04 */ int mTimer; // counted down by SPEECH_UpdateEntries; the entry ends at 0
     /* 0x08 */ int mChannel;
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int mEventID; // the speech event (SPCHType_SampleRequestData's eventSpec.eventID) (descriptive name)
     /* 0x10 */ class cRider* mRider; // the speaking rider, or 0
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ float Unknown18;
+    /* 0x14 */ int mPtr; // the channel's mPtr (descriptive name)
+    /* 0x18 */ float mRadius; // the channel's mRadius (descriptive name)
     /* 0x1C */ void (*mCallback)(int);
 };
 
@@ -133,7 +135,7 @@ public:
     int SPEECH_IsReady(int index); // descriptive name
     void SPEECH_LoadConfig(int index, int unknown); // descriptive name
     void SPEECH_SetUnknown8C4(int index, int value); // descriptive name
-    void SPEECH_SetUnknown8C8(int index, int value); // descriptive name
+    void SPEECH_SetPriority(int index, int value); // descriptive name
     int SPEECH_IsPlaying(int index); // descriptive name
     int SPEECH_GetStreamHandle(int index); // the channel's mStream, or -1
     int SPEECH_ReleaseHoldCallback(cMonitorInstance* instance); // forwards a monitor callback to cStreamSys::STREAM_ReleaseHoldCallback
@@ -149,9 +151,9 @@ public:
     int SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6, bool refresh); // descriptive name
 
     // virtual base pointer (cStreamSys) at 0x000
-    /* 0x004 */ cSpeechInstance** mChannels;
+    /* 0x004 */ cSpeechInstance** mSpeechInstance; // July 17 name (its allocation tag in the constructor)
     /* 0x008 */ void* mBankMem;
-    /* 0x00C */ void (*mCallback)(int);
+    /* 0x00C */ void (*mQueueSpeechCallback)(int); // July 17 name (assert in SPEECH_FindBank)
     /* 0x010 */ int mCallbackIndex;
     /* 0x014 */ char Unknown014[0x4];
     /* 0x018 */ tSpeechEntry mEntries[10];

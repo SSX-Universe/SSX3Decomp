@@ -455,7 +455,7 @@ public:
     // ("state == awaiting_game" is 0x16, "authenticated", "loggedin", "!disconnected", "lobbyapi",
     // "numpersonas < max_personas").
     /* 0x00 */ int state;
-    /* 0x04 */ unsigned int Unknown04; // server address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it)
+    /* 0x04 */ unsigned int serveraddr; // the lobby server's address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it) (descriptive name)
     /* 0x08 */ int authenticated;
     /* 0x0C */ int loggedin;
     /* 0x10 */ int disconnected; // set when the lobby disconnects
@@ -464,9 +464,10 @@ public:
     /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (sendRequest)
     /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
-    /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
-    /* 0x4C */ cBXString Unknown4C;
-    /* 0x50 */ int Unknown50; // the persona deletePersona logs in with (an index into personas)
+    // Descriptive names: the account the login sends (as NAME and PASS); the debug lobby and the account screens set them.
+    /* 0x48 */ cBXString accountname;
+    /* 0x4C */ cBXString password;
+    /* 0x50 */ int deleteindex; // the persona deletePersona deletes (an index into personas) (descriptive name)
     /* 0x54 */ LobbyApiRefT* lobbyapi;
     // Descriptive names in the class's own lower-case style: serverhost, roomlist, userlist, ranklist, personas,
     // currentpersona, servername, gameutil, rankindex, ranklists.
@@ -503,8 +504,9 @@ public:
     /* 0x104 */ unsigned int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
     /* 0x178 */ unsigned int Unknown178[29]; // the id of each list's last 'snap' request
     /* 0x1EC */ DispListT* ranklists[29]; // each list's update-callback handle (LobbyApiListAlloc)
-    /* 0x260 */ tNetAccount Unknown260;
-    /* 0x2B0 */ tNetAccount Unknown2B0; // size of the instance is 0x300
+    // Descriptive names.
+    /* 0x260 */ tNetAccount newaccount; // the account the create screens fill in (createAccount)
+    /* 0x2B0 */ tNetAccount account; // the logged-in account (the login reply's MAIL and SPAM, the NAME and PASS sent); size of the instance is 0x300
 };
 
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a

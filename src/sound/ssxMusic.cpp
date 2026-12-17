@@ -637,7 +637,7 @@ void cSSXAudio::ReactToWPMusicEvent(cRider* rider, tWPInGameData* data)
                     GetStreamSys()->MONITOR_Create(0x7D0, MUSIC_CALLBACK(MusicRequestCallback), 0, 0, mUseDJSpeech ? 1 : 0, 0,
                                                   0);
                     if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
-                        if (!Unknown5790) {
+                        if (!mFirstTimeOnPeak) {
                             GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(DJIntroCallback), 0, 0, 0, 0, 0);
                         } else {
                             GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(DJIntroCallback), 0, 1, 0, 0, 0);

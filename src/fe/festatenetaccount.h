@@ -19,13 +19,14 @@ class cFEStateNetHelpPopup;
 // has a vtable named cFEStateSelectPersona; the PSP build has neither class). Only what decompiled code uses is
 // declared.
 
-// What the buddy server answers a user search with (no source name).
+// What the buddy server answers a user search with (no source name). Laid out like online::FindPlayerEvent (event
+// type and vtable, then its Persona, Room and Online members), whose descriptive names it takes.
 struct tUserReply {
-    /* 0x00 */ int Unknown00; // an event code, passed on to the base
+    /* 0x00 */ int Type; // an event code, passed on to the base
     /* 0x04 */ char Unknown04[0x4];
-    /* 0x08 */ cBXString Unknown08; // the user found, or a four-character error code
+    /* 0x08 */ cBXString Persona; // the user found, or a four-character error code
     /* 0x0C */ char Unknown0C[0x4];
-    /* 0x10 */ int Unknown10;
+    /* 0x10 */ int Online;
 };
 
 // "cFEStateNetMessenger" (retail vtable 0x00467F28, constructor 0x001A3DC8), 0x6FC bytes; July 17 name.
@@ -81,14 +82,15 @@ public:
     void showPresence(const char* record, bool unknown); // shows a buddy's presence
     void setRow(int row, const char* name, int index); // descriptive name
 
-    /* 0x6D0 */ cBXString Unknown6D0; // the user found by a search
-    /* 0x6D4 */ cBXString Unknown6D4; // the name searched for
-    /* 0x6D8 */ int Unknown6D8; // the answer to the search
-    /* 0x6DC */ int Unknown6DC; // the frame the list was last refreshed
-    /* 0x6E0 */ cBXString Unknown6E0;
-    /* 0x6E4 */ vector<cBXString*, BXAllocator<cBXString*> > Unknown6E4; // the buddy names
-    /* 0x6F4 */ int Unknown6F4; // the list's scroll offset
-    /* 0x6F8 */ int Unknown6F8; // the buddy to select
+    // Descriptive names (no PSP or prototype names).
+    /* 0x6D0 */ cBXString FoundUser; // the user found by a search
+    /* 0x6D4 */ cBXString SearchName; // the name searched for
+    /* 0x6D8 */ int FoundOnline; // the search answer's Online flag
+    /* 0x6DC */ int LastRefresh; // the frame the list was last refreshed
+    /* 0x6E0 */ cBXString ShownBuddy; // the buddy showBuddyInfo last showed
+    /* 0x6E4 */ vector<cBXString*, BXAllocator<cBXString*> > Names; // the buddy names
+    /* 0x6F4 */ int ScrollOffset; // the list's scroll offset
+    /* 0x6F8 */ int PendingSelection; // the buddy to select
 };
 
 // "cFEStateReadMessagePopup" (retail vtable 0x00467E18, constructor 0x001A77A0), 0x6FC bytes; July 17 name.
@@ -113,12 +115,13 @@ public:
     void collectMessages();                         // takes this sender's messages from the buddy list
     void updateText();                         // shows the messages
 
-    /* 0x6D0 */ cBXString Unknown6D0; // the other player
-    /* 0x6D4 */ int Unknown6D4;
+    // Descriptive names (no PSP or prototype names).
+    /* 0x6D0 */ cBXString OtherPlayer; // the other player
+    /* 0x6D4 */ int ScrollItem; // the menu's scroll position (onWidgetMenu)
     // The July 17 prototype's element type is const cPrivateMessage* and its allocator's is cBXString*.
-    /* 0x6D8 */ vector<const cPrivateMessage*, BXAllocator<cBXString*> > Unknown6D8;
-    /* 0x6E8 */ int Unknown6E8; // set until the messages are first shown
-    /* 0x6EC */ tARGB Unknown6EC; // the chat text's colour
+    /* 0x6D8 */ vector<const cPrivateMessage*, BXAllocator<cBXString*> > Messages;
+    /* 0x6E8 */ int FirstShow; // set until the messages are first shown
+    /* 0x6EC */ tARGB TextColour; // the chat text's colour
 };
 
 // Scrolls the chat window after its text is rebuilt (unnamed).
@@ -153,9 +156,9 @@ public:
     void onKeyboardDone(); // descriptive name
 
     /* 0x6D0 */ int Unknown6D0;
-    /* 0x6D4 */ int Unknown6D4; // set while popup 0x82C is answered with 0x11
-    /* 0x6D8 */ int Unknown6D8; // the request in flight (2, 3 or 4)
-    /* 0x6DC */ cBXString Unknown6DC; // the e-mail address typed into popup 0x80F
+    /* 0x6D4 */ int AskSaveAccount; // set while popup 0x82C is answered with 0x11; then the save-account popup opens (descriptive name)
+    /* 0x6D8 */ int Request; // the request in flight (2, 3 or 4) (descriptive name)
+    /* 0x6DC */ cBXString Email; // the e-mail address typed into popup 0x80F (descriptive name)
     /* 0x6E0 */ cUIThing* mpTextForgotPassword;
 };
 
@@ -182,8 +185,8 @@ public:
     void onMessengerErrorPopupEvent(cUIState* popup, unsigned int event); // descriptive name
     void onPersonaError(void* data); // descriptive name
 
-    /* 0x6D0 */ int Unknown6D0; // set while a new persona's name is checked
-    /* 0x6D4 */ int Unknown6D4; // the index of the persona to delete
+    /* 0x6D0 */ int CheckingName; // set while a new persona's name is checked (descriptive name)
+    /* 0x6D4 */ int DeleteIndex; // the index of the persona to delete (descriptive name)
 };
 
 

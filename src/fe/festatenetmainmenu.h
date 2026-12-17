@@ -119,7 +119,7 @@ public:
     void onSaveQuickMessagePopupEvent(cUIState* popup, unsigned int event); // descriptive name
     void onResetKeysPopupEvent(cUIState* popup, unsigned int event);
     void fillMessage(int index); // unnamed; shows the index+1 label and the message text
-    void onKeyboardDone(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData
+    void onKeyboardDone(); // unnamed; stores the text the keyboard popup returned for message KeyboardPopup->miMiscData
     void setClippedText(cUIText* text, const char* string); // unnamed
     int func_001DF778() { return Unknown6D0; }              // unnamed
 

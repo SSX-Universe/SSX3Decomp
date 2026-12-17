@@ -42,9 +42,9 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", jitterPosition__15cDynamicSprayFXR8t4Vect
 #ifdef SKIP_ASM
 void cDynamicSprayFX::jitterPosition(t4Vector& pos)
 {
-    float spread = (1.0f - EA::Math::fAbs(Unknown12C)) * 55.0f;
-    pos += Unknown50 * (Unknown12C * 55.0f + FXRand(-spread, spread));
-    pos += Unknown40 * FXRand(-10.0f, 10.0f);
+    float spread = (1.0f - EA::Math::fAbs(PressSide)) * 55.0f;
+    pos += BoardXAxis * (PressSide * 55.0f + FXRand(-spread, spread));
+    pos += BoardZAxis * FXRand(-10.0f, 10.0f);
 }
 #endif
 
@@ -53,16 +53,16 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", __15cDynamicSprayFXi);
 // Fills in the ten emitters' particle profiles.
 cDynamicSprayFX::cDynamicSprayFX()
 {
-    Unknown10 = 0;
-    Unknown14 = 0;
-    Unknown18 = 0;
-    Unknown20 = 0;
-    Unknown24 = 0;
-    UnknownE0 = 0;
-    Unknown110 = 0;
+    SnowBuildup = 0;
+    BreathCount = 0;
+    BreathOn = 0;
+    BreathTimer = 0;
+    BreathPeriod = 0;
+    LandingStrength = 0;
+    LandingSurface = 0;
     Unknown08 = 50.0f;
     Unknown0C = 1;
-    Unknown60 = 1;
+    NeedSetup = 1;
     Emitters = new ("DynamicSprayEmitter", 0, 0) cDynamicColourEmitter[10];
     Profiles = new ("DynamicSprayData", 0, 0) tSprayProfile[10];
     Profiles[0].Data.NumParticles = 2;
@@ -645,7 +645,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[9].Unknown[1] = 0.0f;
     Profiles[9].Unknown[2] = 0.0f;
     Profiles[9].Unknown[3] = 0.0f;
-    Unknown7C = new ("BoneIndicies", 0, 0) int[30];
+    BoneIndices = new ("BoneIndicies", 0, 0) int[30];
     resizeForView();
     setupEmitters();
     reset();
@@ -658,7 +658,7 @@ cDynamicSprayFX::~cDynamicSprayFX()
 {
     delete[] Emitters;
     delete[] Profiles;
-    delete[] Unknown7C;
+    delete[] BoneIndices;
 }
 #endif
 
@@ -666,17 +666,17 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", reset__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 void cDynamicSprayFX::reset()
 {
-    Unknown90 = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
-    Unknown120 = 0.5f;
-    Unknown10 = 0;
-    Unknown74 = 0;
-    Unknown04 = 0;
-    Unknown1C = 0;
-    Unknown80 = 0;
-    Unknown78 = 0;
-    UnknownE0 = 0;
-    Unknown12C = 0;
-    if (Unknown124 != (ViewIndex >= 0)) {
+    SprayColour = t4Vector(1.0f, 1.0f, 1.0f, 1.0f);
+    ImpactAlpha = 0.5f;
+    SnowBuildup = 0;
+    LastSpeed = 0;
+    BodySnow = 0;
+    BreathStrength = 0;
+    BonesFound = 0;
+    CurrentBone = 0;
+    LandingStrength = 0;
+    PressSide = 0;
+    if (HasView != (ViewIndex >= 0)) {
         resizeForView();
     }
     updateLOD();
@@ -697,7 +697,7 @@ void cDynamicSprayFX::setupEmitters()
         emitter->setupEmitter(&Profiles[i].Data, emitter->m_emitter.SeedX0);
         i++;
     } while (i < 10);
-    Unknown60 = 0;
+    NeedSetup = 0;
 }
 #endif
 
@@ -706,40 +706,40 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", findBones__15cDynamicSprayFX);
 // Looks up the 30 bones emitter 9 cycles through (updateHipEmitter) and marks them found (0x80).
 void cDynamicSprayFX::findBones()
 {
-    Unknown7C[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
-    Unknown7C[1] = AnimModel->getBoneSkelIndex(0, "footleft");
-    Unknown7C[2] = AnimModel->getBoneSkelIndex(0, "shinright");
-    Unknown7C[3] = AnimModel->getBoneSkelIndex(0, "footright");
-    Unknown7C[4] = AnimModel->getBoneSkelIndex(0, "thighleft");
-    Unknown7C[5] = AnimModel->getBoneSkelIndex(0, "thighright");
-    Unknown7C[6] = AnimModel->getBoneSkelIndex(0, "hips");
-    Unknown7C[7] = AnimModel->getBoneSkelIndex(0, "lowerspine");
-    Unknown7C[8] = AnimModel->getBoneSkelIndex(0, "middlespine");
-    Unknown7C[9] = AnimModel->getBoneSkelIndex(0, "upperspine");
-    Unknown7C[10] = AnimModel->getBoneSkelIndex(0, "neck");
-    Unknown7C[11] = AnimModel->getBoneSkelIndex(0, "clavicleleft");
-    Unknown7C[12] = AnimModel->getBoneSkelIndex(0, "handright");
-    Unknown7C[13] = AnimModel->getBoneSkelIndex(0, "bicepleft");
-    Unknown7C[14] = AnimModel->getBoneSkelIndex(0, "biceptwistleft");
-    Unknown7C[15] = AnimModel->getBoneSkelIndex(0, "shinleft");
-    Unknown7C[16] = AnimModel->getBoneSkelIndex(0, "footleft");
-    Unknown7C[17] = AnimModel->getBoneSkelIndex(0, "shinright");
-    Unknown7C[18] = AnimModel->getBoneSkelIndex(0, "footright");
-    Unknown7C[19] = AnimModel->getBoneSkelIndex(0, "thighleft");
-    Unknown7C[20] = AnimModel->getBoneSkelIndex(0, "thighright");
-    Unknown7C[21] = AnimModel->getBoneSkelIndex(0, "hips");
-    Unknown7C[22] = AnimModel->getBoneSkelIndex(0, "lowerspine");
-    Unknown7C[23] = AnimModel->getBoneSkelIndex(0, "middlespine");
-    Unknown7C[24] = AnimModel->getBoneSkelIndex(0, "forearmleft");
-    Unknown7C[25] = AnimModel->getBoneSkelIndex(0, "handleft");
-    Unknown7C[26] = AnimModel->getBoneSkelIndex(0, "clavicleright");
-    Unknown7C[27] = AnimModel->getBoneSkelIndex(0, "bicepright");
-    Unknown7C[28] = AnimModel->getBoneSkelIndex(0, "biceptwistright");
-    Unknown7C[29] = AnimModel->getBoneSkelIndex(0, "forearmright");
+    BoneIndices[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
+    BoneIndices[1] = AnimModel->getBoneSkelIndex(0, "footleft");
+    BoneIndices[2] = AnimModel->getBoneSkelIndex(0, "shinright");
+    BoneIndices[3] = AnimModel->getBoneSkelIndex(0, "footright");
+    BoneIndices[4] = AnimModel->getBoneSkelIndex(0, "thighleft");
+    BoneIndices[5] = AnimModel->getBoneSkelIndex(0, "thighright");
+    BoneIndices[6] = AnimModel->getBoneSkelIndex(0, "hips");
+    BoneIndices[7] = AnimModel->getBoneSkelIndex(0, "lowerspine");
+    BoneIndices[8] = AnimModel->getBoneSkelIndex(0, "middlespine");
+    BoneIndices[9] = AnimModel->getBoneSkelIndex(0, "upperspine");
+    BoneIndices[10] = AnimModel->getBoneSkelIndex(0, "neck");
+    BoneIndices[11] = AnimModel->getBoneSkelIndex(0, "clavicleleft");
+    BoneIndices[12] = AnimModel->getBoneSkelIndex(0, "handright");
+    BoneIndices[13] = AnimModel->getBoneSkelIndex(0, "bicepleft");
+    BoneIndices[14] = AnimModel->getBoneSkelIndex(0, "biceptwistleft");
+    BoneIndices[15] = AnimModel->getBoneSkelIndex(0, "shinleft");
+    BoneIndices[16] = AnimModel->getBoneSkelIndex(0, "footleft");
+    BoneIndices[17] = AnimModel->getBoneSkelIndex(0, "shinright");
+    BoneIndices[18] = AnimModel->getBoneSkelIndex(0, "footright");
+    BoneIndices[19] = AnimModel->getBoneSkelIndex(0, "thighleft");
+    BoneIndices[20] = AnimModel->getBoneSkelIndex(0, "thighright");
+    BoneIndices[21] = AnimModel->getBoneSkelIndex(0, "hips");
+    BoneIndices[22] = AnimModel->getBoneSkelIndex(0, "lowerspine");
+    BoneIndices[23] = AnimModel->getBoneSkelIndex(0, "middlespine");
+    BoneIndices[24] = AnimModel->getBoneSkelIndex(0, "forearmleft");
+    BoneIndices[25] = AnimModel->getBoneSkelIndex(0, "handleft");
+    BoneIndices[26] = AnimModel->getBoneSkelIndex(0, "clavicleright");
+    BoneIndices[27] = AnimModel->getBoneSkelIndex(0, "bicepright");
+    BoneIndices[28] = AnimModel->getBoneSkelIndex(0, "biceptwistright");
+    BoneIndices[29] = AnimModel->getBoneSkelIndex(0, "forearmright");
     // An empty loop over the 30 indices: retail keeps it (its body was compiled out, likely an assert).
     for (int i = 0; i < 30; i++) {
     }
-    Unknown80 = 1;
+    BonesFound = 1;
 }
 #endif
 
@@ -749,61 +749,61 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", update__15cDynamicSprayFX);
 // update of every enabled emitter.
 void cDynamicSprayFX::update()
 {
-    if (Unknown60) {
+    if (NeedSetup) {
         setupEmitters();
     }
-    if (!Unknown80) {
+    if (!BonesFound) {
         findBones();
     }
-    Unknown12C = 0;
+    PressSide = 0;
     if (PressMode) {
         int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
         if ((anim >= 23 && anim <= 28) || anim == 37 || anim == 38) {
-            Unknown12C = IsRidingFakie ? -1.0f : 1.0f;
+            PressSide = IsRidingFakie ? -1.0f : 1.0f;
         } else {
-            Unknown12C = IsRidingFakie ? 1.0f : -1.0f;
+            PressSide = IsRidingFakie ? 1.0f : -1.0f;
         }
     }
-    UnknownB4 = -Lean.Value * (1.0f - EA::Math::fAbs(Brake.Value));
+    Carve = -Lean.Value * (1.0f - EA::Math::fAbs(Brake.Value));
     if (IsRidingFakie) {
-        UnknownB4 = -UnknownB4;
+        Carve = -Carve;
     }
     float speed = ~getVelocity();
-    UnknownB8 = speed;
-    UnknownBC = EA::Math::fAbs(speed);
-    UnknownC0 = Velocity;
+    Speed = speed;
+    AbsSpeed = EA::Math::fAbs(speed);
+    VelocityDir = Velocity;
     if (speed > 0.0f) {
-        UnknownC0 /= ~UnknownC0;
+        VelocityDir /= ~VelocityDir;
     }
-    UnknownB0 = 1;
-    UnknownD4 = getMotionState();
-    if (UnknownD4 == 1 || UnknownD4 == 2 || UnknownD4 == 4 || getControlState() == 9) {
-        UnknownB0 = 0;
+    CanSpray = 1;
+    RiderMotionState = getMotionState();
+    if (RiderMotionState == 1 || RiderMotionState == 2 || RiderMotionState == 4 || getControlState() == 9) {
+        CanSpray = 0;
     } else if (mPlayingNIS && !(DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
-        UnknownB0 = 0;
+        CanSpray = 0;
     }
     // The board bone's axes and position. Each row goes through its own reference: retail recomputes the matrix
     // address per row, and the plain SkelMatrices[i].getXAxis() form swaps the addu operands.
     {
         const t4Matrix& board = AnimModel->SkelMatrices[BoardChildSkelIndex];
-        Unknown50 = board.getXAxis();
+        BoardXAxis = board.getXAxis();
     }
-    float slowing = (Unknown74 - UnknownB8) * (1.0f / (1.0f / 60.0f));
+    float slowing = (LastSpeed - Speed) * (1.0f / (1.0f / 60.0f));
     {
         const t4Matrix& board = AnimModel->SkelMatrices[BoardChildSkelIndex];
-        Unknown30 = board.getYAxis();
-    }
-    {
-        const t4Matrix& board = AnimModel->SkelMatrices[BoardChildSkelIndex];
-        Unknown40 = board.getZAxis();
+        BoardYAxis = board.getYAxis();
     }
     {
         const t4Matrix& board = AnimModel->SkelMatrices[BoardChildSkelIndex];
-        UnknownA0 = board.getOffset();
+        BoardZAxis = board.getZAxis();
     }
-    UnknownD0 = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
+    {
+        const t4Matrix& board = AnimModel->SkelMatrices[BoardChildSkelIndex];
+        BoardPos = board.getOffset();
+    }
+    Surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
     bool landing = false;
-    if (slowing > kph2cps(20.0f) && UnknownB8 > kph2cps(20.0f)) {
+    if (slowing > kph2cps(20.0f) && Speed > kph2cps(20.0f)) {
         landing = getControlState() != 9;
     }
     float strength = slowing * 0.5f;
@@ -811,17 +811,17 @@ void cDynamicSprayFX::update()
         landing = slowing >= kph2cps(1.0f);
         strength = slowing;
     }
-    if (UnknownB0 && landing) {
-        addLanding(UnknownA0 + GroundNormal * 10.0f, GroundNormal, SurfaceType, strength, 1);
+    if (CanSpray && landing) {
+        addLanding(BoardPos + GroundNormal * 10.0f, GroundNormal, SurfaceType, strength, 1);
     }
-    Unknown74 = UnknownB8;
-    if (Unknown128 != mRiderLOD) {
+    LastSpeed = Speed;
+    if (LOD != mRiderLOD) {
         updateLOD();
     }
     const tARGB& colour = cRenderStateMan::m_state[getAIIndex()].m_colour;
-    Unknown90 = t4Vector(colour.R, colour.G, colour.B, colour.A);
-    Unknown90 *= 2.0f;
-    Unknown90.w = 1.0f;
+    SprayColour = t4Vector(colour.R, colour.G, colour.B, colour.A);
+    SprayColour *= 2.0f;
+    SprayColour.w = 1.0f;
     if (Emitters[1].m_enabled) {
         updateChunkySpray();
     }
@@ -857,27 +857,27 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateRockSpray__15cDynamicSprayFX);
 void cDynamicSprayFX::updateRockSpray()
 {
     cDynamicColourEmitter* emitter = &Emitters[3];
-    if (UnknownB0 && FXRand(1.0f) < UnknownD0->RockSprayChance) {
-        t4Vector position = UnknownA0 + Unknown30 * 15.0f;
+    if (CanSpray && FXRand(1.0f) < Surface->RockSprayChance) {
+        t4Vector position = BoardPos + BoardYAxis * 15.0f;
         jitterPosition(position);
-        float facing = EA::Math::fAbs(DigDir * UnknownC0) * 1.5f;
+        float facing = EA::Math::fAbs(DigDir * VelocityDir) * 1.5f;
         float across = facing < 1.0f ? facing : 1.0f;
         float brake = (EA::Math::fAbs(Brake.Value) - 0.2f) * 3.0f;
-        float carve = (EA::Math::fAbs(UnknownB4) - -0.2f) * 0.8f + across;
+        float carve = (EA::Math::fAbs(Carve) - -0.2f) * 0.8f + across;
         float braking = clampf(brake, 0.0f, 1.0f) * 0.3f;
         float chance = braking < clampf(carve, 0.0f, 1.0f) ? clampf(carve, 0.0f, 1.0f) : braking;
-        chance *= clampf((cps2kph(UnknownB8) - 20.0f) * (1.0f / 60.0f), 0.0f, 1.0f);
+        chance *= clampf((cps2kph(Speed) - 20.0f) * (1.0f / 60.0f), 0.0f, 1.0f);
         bool emit = FXRand(1.0f) < chance;
-        t4Vector side = Unknown50 % GroundNormal;
-        if (UnknownB4 < 0.0f) {
+        t4Vector side = BoardXAxis % GroundNormal;
+        if (Carve < 0.0f) {
             side = -side;
         }
         t4Vector velocity = getVelocity() * Profiles[3].Unknown[0] + GroundNormal * Profiles[3].Unknown[1] +
-                            GroundNormal * Profiles[3].Unknown[2] * UnknownBC + side * Profiles[3].Unknown[3] * UnknownBC;
-        emitter->update(&position, &velocity, &Unknown90, emit, 1.0f / 60.0f);
+                            GroundNormal * Profiles[3].Unknown[2] * AbsSpeed + side * Profiles[3].Unknown[3] * AbsSpeed;
+        emitter->update(&position, &velocity, &SprayColour, emit, 1.0f / 60.0f);
         return;
     }
-    emitter->update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
+    emitter->update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
 }
 #endif
 
@@ -891,13 +891,13 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateChunkySpray__15cDynamicSprayFX);
 void cDynamicSprayFX::updateChunkySpray()
 {
     int ids[2] = { 2, 1 };
-    float chances[2] = { UnknownD0->SmallChunkySprayChanceScale, UnknownD0->LargeChunkySprayChanceScale };
-    if (UnknownE0 > kph2cps(2.0f) && !Unknown114) {
+    float chances[2] = { Surface->SmallChunkySprayChanceScale, Surface->LargeChunkySprayChanceScale };
+    if (LandingStrength > kph2cps(2.0f) && !Unknown114) {
         for (int i = 0; i < 2; i++) {
             float maxScale = 1.0f; // the limit of both clamps below
             int id = ids[i];
-            t4Vector position = UnknownF0;
-            if (UnknownD4 == 2) {
+            t4Vector position = LandingPos;
+            if (RiderMotionState == 2) {
                 t4Vector jitter;
                 jitter.z = 0.0f;
                 jitter.w = 0.0f;
@@ -905,44 +905,44 @@ void cDynamicSprayFX::updateChunkySpray()
                 jitter.y = FXRand(-55.0f, 55.0f);
                 position += jitter;
             }
-            float ratio = UnknownB8 / 2.52f;
+            float ratio = Speed / 2.52f;
             float scale = ratio <= maxScale ? ratio : maxScale;
             scale *= scale;
-            if (!UnknownD0->ImpactLarge) {
+            if (!Surface->ImpactLarge) {
                 scale *= 0.4f;
             }
-            float strength = UnknownE0 / kph2cps(30.0f);
+            float strength = LandingStrength / kph2cps(30.0f);
             float push = strength <= maxScale ? strength : maxScale;
             scale *= push;
-            t4Vector velocity = Unknown100 * 1200.0f +
+            t4Vector velocity = LandingNormal * 1200.0f +
                                 t4Vector(FXRand(-500.0f, 500.0f), FXRand(-500.0f, 500.0f), FXRand(500.0f), 1.0f);
             velocity *= scale;
             velocity += Velocity * 0.75f;
-            Emitters[id].update(&position, &velocity, &Unknown90, true, 1.0f / 60.0f);
+            Emitters[id].update(&position, &velocity, &SprayColour, true, 1.0f / 60.0f);
         }
         return;
     }
-    bool chunky = UnknownD0->SmallChunkySprayChanceScale > 0.01f || UnknownD0->LargeChunkySprayChanceScale > 0.01f;
-    if (UnknownB0 && chunky) {
-        float facing = EA::Math::fAbs(DigDir * UnknownC0) * 1.5f;
+    bool chunky = Surface->SmallChunkySprayChanceScale > 0.01f || Surface->LargeChunkySprayChanceScale > 0.01f;
+    if (CanSpray && chunky) {
+        float facing = EA::Math::fAbs(DigDir * VelocityDir) * 1.5f;
         float across = facing < 1.0f ? facing : 1.0f;
-        float carve = clampf((EA::Math::fAbs(UnknownB4) - -0.2f) * 0.8f + across, 0.0f, 1.0f);
+        float carve = clampf((EA::Math::fAbs(Carve) - -0.2f) * 0.8f + across, 0.0f, 1.0f);
         float brake = (EA::Math::fAbs(Brake.Value) - 0.2f) * 3.0f;
         float press = EA::Math::fAbs(BoardPressBal.Value) - 0.4f;
         brake = brake <= press ? press : brake;
         float amount;
         if (brake < carve) {
-            amount = carve * clampf((UnknownB8 - kph2cps(20.0f)) / kph2cps(70.0f), 0.0f, 1.2f);
+            amount = carve * clampf((Speed - kph2cps(20.0f)) / kph2cps(70.0f), 0.0f, 1.2f);
         } else {
-            amount = brake * clampf((UnknownB8 - kph2cps(15.0f)) / kph2cps(30.0f), 0.0f, 1.2f);
+            amount = brake * clampf((Speed - kph2cps(15.0f)) / kph2cps(30.0f), 0.0f, 1.2f);
         }
         t4Vector velocity = t4Vector::Zero;
-        t4Vector side = Unknown50 % GroundNormal;
-        if (UnknownB4 < 0.0f) {
+        t4Vector side = BoardXAxis % GroundNormal;
+        if (Carve < 0.0f) {
             side = -side;
         }
         for (int i = 0; i < 2; i++) {
-            t4Vector position = UnknownA0;
+            t4Vector position = BoardPos;
             bool emit = false;
             jitterPosition(position);
             int id = ids[i];
@@ -951,30 +951,30 @@ void cDynamicSprayFX::updateChunkySpray()
             }
             if (brake < carve) {
                 // cBoardWakeFX::IsWakeActive and GetChunkySprayVelocity, expanded inline as retail does.
-                if (UnknownD0->ChunksUseWakeVelocity && RiderHandler->mNumWakeLines > 0) {
+                if (Surface->ChunksUseWakeVelocity && RiderHandler->mNumWakeLines > 0) {
                     cBoardWakeFX& wake = *RiderHandler;
                     t4Vector dir = wake.mWakeLines[wake.mCurrentWakeLine].mVel[wake.mWakeLineSegs - 1];
                     float len = ~dir;
-                    float mult = FXRand(UnknownD0->MinChunkWakeVelocityMult, UnknownD0->MaxChunkWakeVelocityMult);
+                    float mult = FXRand(Surface->MinChunkWakeVelocityMult, Surface->MaxChunkWakeVelocityMult);
                     float spread = FXRand(-0.3f, 0.5f);
                     velocity = dir * mult + side * len * mult * spread;
-                    velocity += Unknown50 * (FXRand(0.05f, -0.05f) * len) + GroundNormal * (~dir * 0.84f);
+                    velocity += BoardXAxis * (FXRand(0.05f, -0.05f) * len) + GroundNormal * (~dir * 0.84f);
                 } else {
                     velocity = getVelocity() * Profiles[ids[i]].Unknown[0] + GroundNormal * Profiles[ids[i]].Unknown[1] +
-                               GroundNormal * Profiles[ids[i]].Unknown[2] * UnknownBC +
-                               side * EA::Math::fAbs(UnknownB4) * Profiles[ids[i]].Unknown[3] * UnknownBC;
+                               GroundNormal * Profiles[ids[i]].Unknown[2] * AbsSpeed +
+                               side * EA::Math::fAbs(Carve) * Profiles[ids[i]].Unknown[3] * AbsSpeed;
                 }
             } else {
-                float ratio = UnknownB8 / 1250.0f;
+                float ratio = Speed / 1250.0f;
                 t4Vector jitter(FXRand(-200.0f, 200.0f), FXRand(-200.0f, 200.0f), FXRand(1.0f) * 200.0f, 1.0f);
                 float scale = ratio <= 1.0f ? ratio : 1.0f;
                 velocity = getVelocity() * 0.8f + GroundNormal * 1100.0f * scale + jitter * scale;
             }
-            Emitters[id].update(&position, &velocity, &Unknown90, emit, 1.0f / 60.0f);
+            Emitters[id].update(&position, &velocity, &SprayColour, emit, 1.0f / 60.0f);
         }
     } else {
         for (int i = 0; i < 2; i++) {
-            Emitters[ids[i]].update(&UnknownA0, &t4Vector::Zero, 0, false, 1.0f / 60.0f);
+            Emitters[ids[i]].update(&BoardPos, &t4Vector::Zero, 0, false, 1.0f / 60.0f);
         }
     }
 }
@@ -986,14 +986,14 @@ void cDynamicSprayFX::updateSnowTrail()
 {
     cDynamicColourEmitter* emitter = Emitters;
     int attached = Unknown88C->UnknownA0;
-    if (UnknownB0 && UnknownBC > kph2cps(8.0f) && UnknownD0->ParticleSnowTrailActive && !attached) {
-        t4Vector position = UnknownA0 + Unknown30 * 15.0f;
+    if (CanSpray && AbsSpeed > kph2cps(8.0f) && Surface->ParticleSnowTrailActive && !attached) {
+        t4Vector position = BoardPos + BoardYAxis * 15.0f;
         jitterPosition(position);
         t4Vector velocity = getVelocity() * Profiles[0].Unknown[0] + GroundNormal * Profiles[0].Unknown[1] +
-                            GroundNormal * Profiles[0].Unknown[2] * UnknownBC;
-        emitter->update(&position, &velocity, &Unknown90, true, 1.0f / 60.0f);
+                            GroundNormal * Profiles[0].Unknown[2] * AbsSpeed;
+        emitter->update(&position, &velocity, &SprayColour, true, 1.0f / 60.0f);
     } else {
-        emitter->update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
+        emitter->update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
     }
 }
 #endif
@@ -1002,9 +1002,9 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", resetBlink__15cDynamicSprayFX);
 #ifdef SKIP_ASM
 void cDynamicSprayFX::resetBlink()
 {
-    Unknown18 = 1;
-    Unknown20 = 0;
-    Unknown24 = FXRand(0.4f, 0.5f);
+    BreathOn = 1;
+    BreathTimer = 0;
+    BreathPeriod = FXRand(0.4f, 0.5f);
 }
 #endif
 
@@ -1017,8 +1017,8 @@ void cDynamicSprayFX::updateBreathPuffs()
     cDynamicColourEmitter* emitter = &Emitters[4];
     t4Matrix head = AnimModel->SkelMatrices[HeadSkelIndex];
     t4Vector position = head * t4Vector(-3.0f, 0.0f, 4.0f, 1.0f);
-    if (UnknownBC > kph2cps(40.0f)) {
-        Unknown14 = 0;
+    if (AbsSpeed > kph2cps(40.0f)) {
+        BreathCount = 0;
         emitter->update(&position, 0, 0, false, 1.0f / 60.0f);
         return;
     }
@@ -1026,39 +1026,39 @@ void cDynamicSprayFX::updateBreathPuffs()
     if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == 30) {
         target = 1.0f;
     }
-    if (Unknown1C <= target) {
-        Unknown1C = target;
+    if (BreathStrength <= target) {
+        BreathStrength = target;
     } else {
-        Unknown1C -= 0.1f * (1.0f / 60.0f);
+        BreathStrength -= 0.1f * (1.0f / 60.0f);
     }
-    Unknown20 += 1.0f / 60.0f;
-    if (Unknown20 >= Unknown24) {
-        Unknown20 = 0;
-        Unknown18 ^= 1;
-        if (Unknown18) {
-            Unknown24 = 0.4f;
+    BreathTimer += 1.0f / 60.0f;
+    if (BreathTimer >= BreathPeriod) {
+        BreathTimer = 0;
+        BreathOn ^= 1;
+        if (BreathOn) {
+            BreathPeriod = 0.4f;
         } else {
-            Unknown24 = (1.0f - Unknown1C) * 0.6f + 0.4f;
+            BreathPeriod = (1.0f - BreathStrength) * 0.6f + 0.4f;
         }
     }
     float temperature = cRenderStateMan::Temperature(static_cast<eRenderStateQueryId>(getAIIndex()));
-    float strength = (Unknown1C + 0.5f) * (1.0f - (temperature + 5.0f) * 0.04f);
+    float strength = (BreathStrength + 0.5f) * (1.0f - (temperature + 5.0f) * 0.04f);
     float alpha = clampf(strength, 0.0f, 2.0f);
     t4Vector colour(1.0f, 1.0f, 1.0f, alpha);
-    if (Unknown18 && alpha > 0.02f) {
-        Unknown14 += FXRand(18.0f, 24.0f) * (1.0f / 60.0f);
-        if (Unknown14 > 1.0f) {
-            Unknown14 -= 1.0f;
+    if (BreathOn && alpha > 0.02f) {
+        BreathCount += FXRand(18.0f, 24.0f) * (1.0f / 60.0f);
+        if (BreathCount > 1.0f) {
+            BreathCount -= 1.0f;
             head.setOffset(t4Vector::Origin);
             t4Vector velocity = getVelocity() * Profiles[4].Unknown[0] + GroundNormal * Profiles[4].Unknown[1] +
-                                GroundNormal * Profiles[4].Unknown[2] * UnknownBC;
+                                GroundNormal * Profiles[4].Unknown[2] * AbsSpeed;
             velocity += head * t4Vector(0.0f, 0.0f, 150.0f, 1.0f);
             emitter->update(&position, &velocity, &colour, true, 1.0f / 60.0f);
         } else {
             emitter->update(&position, 0, 0, false, 1.0f / 60.0f);
         }
     } else {
-        Unknown14 = 0;
+        BreathCount = 0;
         emitter->update(&position, 0, 0, false, 1.0f / 60.0f);
     }
 }
@@ -1071,43 +1071,43 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateImpact__15cDynamicSprayFX);
 // splash managers; emitter 6 the rest.
 void cDynamicSprayFX::updateImpact()
 {
-    const tSurfData* surf = UnknownD0;
-    if (UnknownE0 > kph2cps(1.0f) && surf->ImpactActive) {
+    const tSurfData* surf = Surface;
+    if (LandingStrength > kph2cps(1.0f) && surf->ImpactActive) {
         int active = 6;
         int other = 5;
-        if (surf->ImpactLarge && UnknownE0 > kph2cps(10.0f)) {
+        if (surf->ImpactLarge && LandingStrength > kph2cps(10.0f)) {
             active = 5;
             other = 6;
         }
         if (active == 5 && !mPlayingNIS) {
-            cSplashManager::ReportImpact(UnknownF0, UnknownE0);
+            cSplashManager::ReportImpact(LandingPos, LandingStrength);
         }
-        t4Vector position = UnknownF0;
+        t4Vector position = LandingPos;
         float rate = 1.0f;
         if (active == 6) {
-            position += Unknown100 * 20.0f;
+            position += LandingNormal * 20.0f;
             rate = 0.5f;
         } else {
-            position += Unknown100 * 45.0f;
+            position += LandingNormal * 45.0f;
         }
-        float strength = clampf(UnknownE0 / kph2cps(120.0f), 0.0f, 1.0f);
-        float level = Unknown04;
+        float strength = clampf(LandingStrength / kph2cps(120.0f), 0.0f, 1.0f);
+        float level = BodySnow;
         if (level < 1.0f || active == 5) {
-            if (UnknownD4 == 2) {
+            if (RiderMotionState == 2) {
                 if (level < 2.0f) {
                     float next = level + (strength + strength) * rate;
-                    Unknown04 = minf(next, 2.0f);
+                    BodySnow = minf(next, 2.0f);
                 }
             } else if (!Unknown114) {
                 if (level < 1.5f) {
-                    Unknown04 = (level + strength * (rate * 1.5f)) <? 2.0f;
+                    BodySnow = (level + strength * (rate * 1.5f)) <? 2.0f;
                 }
             } else if (level < 1.0f) {
-                Unknown04 = (level + strength * rate) <? 2.0f;
+                BodySnow = (level + strength * rate) <? 2.0f;
             }
         }
         float spread = 25.0f;
-        if (surf->ImpactLarge && Unknown124) {
+        if (surf->ImpactLarge && HasView) {
             spread = 60.0f;
         }
         {
@@ -1128,28 +1128,28 @@ void cDynamicSprayFX::updateImpact()
         if (!Unknown114) {
             alpha = 1.0f;
         }
-        if (Unknown120 < alpha) {
-            Unknown120 = alpha;
+        if (ImpactAlpha < alpha) {
+            ImpactAlpha = alpha;
         } else {
-            Unknown120 = Unknown120 * 0.8f + alpha * (1.0f - 0.8f);
+            ImpactAlpha = ImpactAlpha * 0.8f + alpha * (1.0f - 0.8f);
         }
-        t4Vector colour = Unknown90;
-        colour.w = Unknown120;
+        t4Vector colour = SprayColour;
+        colour.w = ImpactAlpha;
         Emitters[active].update(&position, &velocity, &colour, true, 1.0f / 60.0f);
-        Emitters[other].update(&UnknownF0, 0, 0, false, 1.0f / 60.0f);
-        if (UnknownE0 < kph2cps(3.0f)) {
-            UnknownE0 = 0;
+        Emitters[other].update(&LandingPos, 0, 0, false, 1.0f / 60.0f);
+        if (LandingStrength < kph2cps(3.0f)) {
+            LandingStrength = 0;
         } else {
             float decay = surf->ImpactMultiplier;
-            if (!Unknown124) {
+            if (!HasView) {
                 decay *= 0.4f;
             }
-            UnknownE0 = UnknownE0 * decay;
+            LandingStrength = LandingStrength * decay;
         }
     } else {
-        Emitters[6].update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
-        Emitters[5].update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
-        UnknownE0 = 0;
+        Emitters[6].update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
+        Emitters[5].update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
+        LandingStrength = 0;
     }
 }
 #endif
@@ -1160,11 +1160,11 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateCloudySpray__15cDynamicSprayFX);
 // digs across 0xC0 and the faster they go.
 void cDynamicSprayFX::updateCloudySpray()
 {
-    float facing = EA::Math::fAbs(DigDir * UnknownC0);
+    float facing = EA::Math::fAbs(DigDir * VelocityDir);
     facing = facing + facing;
     cDynamicColourEmitter* emitter = &Emitters[7];
     float across = EA::Math::fAbs(minf(facing, 1.0f));
-    float speed = (UnknownB8 - kph2cps(15.0f)) / kph2cps(45.0f);
+    float speed = (Speed - kph2cps(15.0f)) / kph2cps(45.0f);
     float lean = EA::Math::fAbs(Lean.Value) + across - 0.1f;
     float ramp = 1.0f;
     if (speed < 1.0f) {
@@ -1173,25 +1173,25 @@ void cDynamicSprayFX::updateCloudySpray()
     ramp *= ramp;
     float chance = lean * ramp;
     float roll = FXRand(0.4f);
-    if (UnknownB0 && roll <= chance && UnknownD0->CloudySprayActive && EA::Math::fAbs(Unknown12C) < 0.2f) {
-        t4Vector position = UnknownA0;
+    if (CanSpray && roll <= chance && Surface->CloudySprayActive && EA::Math::fAbs(PressSide) < 0.2f) {
+        t4Vector position = BoardPos;
         float lift = FXRand(0.5f, 1.5f);
-        position += GroundNormal * (lift * UnknownD0->CloudySprayMaxHeight) - Velocity * 3.0f * (1.0f / 60.0f) * lift;
-        t4Vector side = Unknown50 % GroundNormal;
-        if (UnknownB4 < 0.0f) {
+        position += GroundNormal * (lift * Surface->CloudySprayMaxHeight) - Velocity * 3.0f * (1.0f / 60.0f) * lift;
+        t4Vector side = BoardXAxis % GroundNormal;
+        if (Carve < 0.0f) {
             side = -side;
         }
-        t4Vector forward = IsRidingFakie ? -Unknown50 : Unknown50;
-        t4Vector board = -forward * UnknownB8;
+        t4Vector forward = IsRidingFakie ? -BoardXAxis : BoardXAxis;
+        t4Vector board = -forward * Speed;
         t4Vector rider = -Velocity;
         t4Vector push = (board - rider) * 0.3f;
         // The sideways part is scaled by 0 in retail.
-        t4Vector velocity = getVelocity() * Profiles[7].Unknown[0] + side * UnknownB8 * 0.0f +
-                            GroundNormal * Profiles[7].Unknown[1] + GroundNormal * Profiles[7].Unknown[2] * UnknownBC +
+        t4Vector velocity = getVelocity() * Profiles[7].Unknown[0] + side * Speed * 0.0f +
+                            GroundNormal * Profiles[7].Unknown[1] + GroundNormal * Profiles[7].Unknown[2] * AbsSpeed +
                             push;
-        emitter->update(&position, &velocity, &Unknown90, true, 1.0f / 60.0f);
+        emitter->update(&position, &velocity, &SprayColour, true, 1.0f / 60.0f);
     } else {
-        emitter->update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
+        emitter->update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
     }
 }
 #endif
@@ -1202,33 +1202,33 @@ void cDynamicSprayFX::updateSnowBuildup()
 {
     bool growing = false;
     cDynamicColourEmitter* emitter = &Emitters[8];
-    if (!UnknownB0 || UnknownD0->SnowBuildupAmount < 0.01f) {
-        Unknown10 = (Unknown10 - 1.0f / 60.0f) >? 0.0f;
+    if (!CanSpray || Surface->SnowBuildupAmount < 0.01f) {
+        SnowBuildup = (SnowBuildup - 1.0f / 60.0f) >? 0.0f;
     } else {
         growing = true;
-        Unknown10 = (Unknown10 + 0.6f / 60.0f) <? UnknownD0->SnowBuildupAmount;
+        SnowBuildup = (SnowBuildup + 0.6f / 60.0f) <? Surface->SnowBuildupAmount;
     }
-    if (!UnknownB0 && getVelocity().z < -kph2cps(120.0f)) {
-        Unknown10 = 0;
-    } else if (UnknownBC < kph2cps(10.0f)) {
-        Unknown10 = 0;
+    if (!CanSpray && getVelocity().z < -kph2cps(120.0f)) {
+        SnowBuildup = 0;
+    } else if (AbsSpeed < kph2cps(10.0f)) {
+        SnowBuildup = 0;
     }
-    t4Vector position = UnknownA0;
-    if (!growing && Unknown10 > 0.0f) {
-        float strength = Unknown10 * 1.25f;
+    t4Vector position = BoardPos;
+    if (!growing && SnowBuildup > 0.0f) {
+        float strength = SnowBuildup * 1.25f;
         float alpha = clampf(strength, 0.0f, 1.0f);
         if (getVelocity().z < 0.0f) {
             float fade = (getVelocity().z + kph2cps(120.0f)) / kph2cps(120.0f);
             alpha *= clampf(fade, 0.0f, 1.0f);
         }
-        t4Vector colour = Unknown90;
+        t4Vector colour = SprayColour;
         colour.w = alpha;
-        t4Vector velocity = getVelocity() * Profiles[8].Unknown[0] + Unknown30 * Profiles[8].Unknown[1] +
-                            Unknown30 * Profiles[8].Unknown[2] * UnknownBC;
+        t4Vector velocity = getVelocity() * Profiles[8].Unknown[0] + BoardYAxis * Profiles[8].Unknown[1] +
+                            BoardYAxis * Profiles[8].Unknown[2] * AbsSpeed;
         jitterPosition(position);
         emitter->update(&position, &velocity, &colour, true, 1.0f / 60.0f);
     } else {
-        emitter->update(&UnknownA0, 0, 0, false, 1.0f / 60.0f);
+        emitter->update(&BoardPos, 0, 0, false, 1.0f / 60.0f);
     }
 }
 #endif
@@ -1238,21 +1238,21 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateHipEmitter__15cDynamicSprayFX);
 void cDynamicSprayFX::updateHipEmitter()
 {
     cDynamicColourEmitter* emitter = &Emitters[9];
-    if (Unknown04 > 0.0f && UnknownB8 > kph2cps(3.0f)) {
-        float strength = Unknown04 * 1.5f;
+    if (BodySnow > 0.0f && Speed > kph2cps(3.0f)) {
+        float strength = BodySnow * 1.5f;
         float alpha = clampf(strength, 0.0f, 1.0f);
-        t4Vector colour = Unknown90;
+        t4Vector colour = SprayColour;
         colour.w = alpha;
-        t4Matrix& bone = AnimModel->SkelMatrices[Unknown7C[Unknown78]];
+        t4Matrix& bone = AnimModel->SkelMatrices[BoneIndices[CurrentBone]];
         t4Vector position = bone.getOffset();
         t4Vector velocity = Velocity * Profiles[9].Unknown[0];
         emitter->update(&position, &velocity, &colour, true, 1.0f / 60.0f);
-        Unknown78++;
-        if (Unknown78 >= 30) {
-            Unknown78 = 0;
+        CurrentBone++;
+        if (CurrentBone >= 30) {
+            CurrentBone = 0;
         }
-        if (UnknownD4 != 2) {
-            Unknown04 = (Unknown04 - 1.0f / 60.0f) >? 0.0f;
+        if (RiderMotionState != 2) {
+            BodySnow = (BodySnow - 1.0f / 60.0f) >? 0.0f;
         }
     } else {
         t4Matrix& hip = AnimModel->SkelMatrices[HipSkelIndex];
@@ -1266,23 +1266,23 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", addLanding__15cDynamicSprayFXRC8t4VectorT
 #ifdef SKIP_ASM
 void cDynamicSprayFX::addLanding(const t4Vector& pos, const t4Vector& normal, int surface, float speed, int unknown)
 {
-    t4Vector delta = UnknownF0 - pos;
+    t4Vector delta = LandingPos - pos;
     float speedAbs = EA::Math::fAbs(speed);
     float distance = EA::Math::fAbs(~delta);
     float limit = 180.0f;
-    if (Unknown124) {
+    if (HasView) {
         limit = 100.0f;
     }
-    if (UnknownE0 < speedAbs) {
+    if (LandingStrength < speedAbs) {
         if (limit < distance || (DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
             if (!unknown) {
-                UnknownE0 = speedAbs + speedAbs;
+                LandingStrength = speedAbs + speedAbs;
             } else {
-                UnknownE0 = speedAbs;
+                LandingStrength = speedAbs;
             }
-            UnknownF0 = pos;
-            Unknown100 = normal;
-            Unknown110 = surface;
+            LandingPos = pos;
+            LandingNormal = normal;
+            LandingSurface = surface;
             Unknown114 = unknown;
         }
     }
@@ -1311,36 +1311,36 @@ void cDynamicSprayFX::updateLOD()
 {
     int lod = mRiderLOD;
     bool nearOrNIS;
-    Unknown128 = lod;
+    LOD = lod;
     switch (lod) {
     case 0:
         Emitters[5].m_enabled = true;
         Emitters[6].m_enabled = true;
         Emitters[0].m_enabled = true;
-        nearOrNIS = Unknown124 || mPlayingNIS;
+        nearOrNIS = HasView || mPlayingNIS;
         Emitters[4].m_enabled = nearOrNIS;
-        Emitters[1].m_enabled = Unknown124;
-        Emitters[2].m_enabled = Unknown124;
-        Emitters[3].m_enabled = Unknown124;
-        Emitters[7].m_enabled = Unknown124;
-        Emitters[8].m_enabled = Unknown124;
-        Emitters[9].m_enabled = Unknown124;
+        Emitters[1].m_enabled = HasView;
+        Emitters[2].m_enabled = HasView;
+        Emitters[3].m_enabled = HasView;
+        Emitters[7].m_enabled = HasView;
+        Emitters[8].m_enabled = HasView;
+        Emitters[9].m_enabled = HasView;
         break;
     case 1:
         Emitters[5].m_enabled = lod;
         Emitters[6].m_enabled = lod;
         Emitters[0].m_enabled = lod;
-        Emitters[1].m_enabled = Unknown124;
-        Emitters[2].m_enabled = Unknown124;
-        Emitters[3].m_enabled = Unknown124;
-        Emitters[7].m_enabled = Unknown124;
-        Emitters[8].m_enabled = Unknown124;
+        Emitters[1].m_enabled = HasView;
+        Emitters[2].m_enabled = HasView;
+        Emitters[3].m_enabled = HasView;
+        Emitters[7].m_enabled = HasView;
+        Emitters[8].m_enabled = HasView;
         Emitters[4].m_enabled = false;
         Emitters[9].m_enabled = false;
         break;
     default:
         Emitters[5].m_enabled = true;
-        Emitters[6].m_enabled = Unknown124;
+        Emitters[6].m_enabled = HasView;
         Emitters[1].m_enabled = false;
         Emitters[0].m_enabled = false;
         Emitters[2].m_enabled = false;
@@ -1358,8 +1358,8 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", resizeForView__15cDynamicSprayFX);
 // Resizes the particle profiles of emitters 5 and 6 for the rider's view (set at 0x124), then restarts them.
 void cDynamicSprayFX::resizeForView()
 {
-    Unknown124 = ViewIndex >= 0;
-    if (Unknown124) {
+    HasView = ViewIndex >= 0;
+    if (HasView) {
         Profiles[5].Data.Size = 55.0f;
         Profiles[5].Data.SizeR = 25.0f;
         Profiles[5].Data.SizeFinal = 170.0f;

@@ -1292,8 +1292,8 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         break;
     case 0xC9:
         if (SSXApp->Unknown74) {
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
+            LobbyMan::mLobbyMan->accountname = static_cast<const char*>(SSXApp->UserName);
+            LobbyMan::mLobbyMan->password = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
             Unknown0004 = 5;
         } else {
@@ -1303,8 +1303,8 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         break;
     case 0xCB:
         Unknown0004 = 5;
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
+        LobbyMan::mLobbyMan->accountname = static_cast<const char*>(Unknown1C04);
+        LobbyMan::mLobbyMan->password = static_cast<const char*>(Unknown1C08);
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
@@ -1387,8 +1387,8 @@ void cDebugLobbyScreen::onLobbyResult(int result)
         break;
     case 5:
         if (SSXApp->Unknown74) {
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
+            LobbyMan::mLobbyMan->accountname = static_cast<const char*>(SSXApp->UserName);
+            LobbyMan::mLobbyMan->password = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
         } else {
             Unknown0004 = 0x15;
@@ -1594,7 +1594,7 @@ void cDebugLobbyScreen::createAccount(const char* first, const char* second)
     Unknown1C04 = first;
     Unknown1C08 = second;
     Unknown0004 = 4;
-    tNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
+    tNetAccount* account = &LobbyMan::mLobbyMan->newaccount;
     account->Name = first;
     account->Password = second;
     account->ConfirmPassword = second;
@@ -1620,8 +1620,8 @@ void cDebugLobbyScreen::login(const char* first, const char* second)
     Unknown1C04 = first;
     Unknown1C08 = second;
     Unknown0004 = 5;
-    LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
-    LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
+    LobbyMan::mLobbyMan->accountname = static_cast<const char*>(Unknown1C04);
+    LobbyMan::mLobbyMan->password = static_cast<const char*>(Unknown1C08);
     LobbyMan::mLobbyMan->authenticate();
 }
 #endif

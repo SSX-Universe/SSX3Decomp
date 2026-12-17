@@ -173,7 +173,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
       cController(maxBanks, numStreams, mode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
       Unknown5734(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
       Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
-      Unknown5784(0), Unknown5788(0), Unknown578C(0), Unknown5790(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
+      Unknown5784(0), Unknown5788(0), Unknown578C(0), mFirstTimeOnPeak(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
       mLastUberState(-1), mLastUberView(0), Unknown5828(0), mPlayHistory(200), mLastPatchRID(0xFFFFFFFF),
       mToneHandle(-1), mInBigChallenge(0), mBigChallengeStarting(0), mUberSpinHandle(-1), mAvalancheHitIndex(-1), mAvalancheInstanceCount(0),
       mRadioModeID(0), Unknown6090(0), mRadioPlayList(0), Unknown6254(0), Unknown627C(1), mTransportTrack(23),

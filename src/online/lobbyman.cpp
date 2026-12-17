@@ -237,7 +237,7 @@ int compareUserPing(void* ref, void* arg, void* reca, void* recb)
 INCLUDE_ASM("online/lobbyman", __8LobbyMan);
 #ifdef SKIP_ASM
 LobbyMan::LobbyMan()
-    : state(0), Unknown04(0), authenticated(0), loggedin(0), disconnected(0), Unknown14(0), Unknown18(0),
+    : state(0), serveraddr(0), authenticated(0), loggedin(0), disconnected(0), Unknown14(0), Unknown18(0),
       Unknown44(0), lobbyapi(0), serverhost(0), roomlist(0), userlist(0), ranklist(0), numpersonas(0),
       servername("ps2ssx04.ea.com"), gameutil(0), rankindex(0), UnknownFC(0), Unknown100(0)
 {
@@ -658,7 +658,7 @@ void LobbyMan::update()
                 int done = serverhost->Done(serverhost);
                 if (done > 0) {
                     unsigned int address = serverhost->addr;
-                    Unknown04 = address;
+                    serveraddr = address;
                     gLobbyServerAddress = address;
                     state = 3;
                     mRequestTimeout = 30.0f;
@@ -804,7 +804,7 @@ void LobbyMan::connect(int address)
     if (address) {
         state = 3;
         mRequestTimeout = 30.0f;
-        Unknown04 = gLobbyServerAddress;
+        serveraddr = gLobbyServerAddress;
         LobbyApiConnect(lobbyapi, gLobbyServerAddress, 11000, LobbyFunctor<&LobbyMan::onlobbyconnect>::invoke, this);
     } else {
         state = 2;
@@ -896,7 +896,7 @@ void LobbyMan::readNameOptions(LobbyApiMsgT* msg)
 
     TagFieldGetString(TagFieldFind(msg->Data, "OPTS"), options, sizeof(options), "");
     cursor = options;
-    Unknown260.NumNameOptions = 0;
+    newaccount.NumNameOptions = 0;
     if (options[0] != 0) {
         do {
             start = cursor;
@@ -908,8 +908,8 @@ void LobbyMan::readNameOptions(LobbyApiMsgT* msg)
                     *cursor++ = 0;
                 }
             }
-            Unknown260.NameOptions[Unknown260.NumNameOptions++] = start;
-        } while ((*cursor != 0) && (Unknown260.NumNameOptions < 4));
+            newaccount.NameOptions[newaccount.NumNameOptions++] = start;
+        } while ((*cursor != 0) && (newaccount.NumNameOptions < 4));
     }
 }
 #endif
@@ -945,9 +945,9 @@ void LobbyMan::editAccount(tNetAccount* account)
     char request[0x200];
     char spam[0x10];
     request[0] = 0;
-    TagFieldSetString(request, sizeof(request), "NAME", Unknown48);
+    TagFieldSetString(request, sizeof(request), "NAME", accountname);
     if (account->PasswordChanged) {
-        TagFieldSetString(request, sizeof(request), "PASS", Unknown4C);
+        TagFieldSetString(request, sizeof(request), "PASS", password);
         TagFieldSetString(request, sizeof(request), "CHNG", account->Password);
     }
     if (account->SpamChanged) {
@@ -1035,8 +1035,8 @@ void LobbyMan::authenticate()
     int hwFlag = 0;
     int hwMask = 0;
     request[0] = 0;
-    TagFieldSetString(request, sizeof(request), "NAME", Unknown48);
-    TagFieldSetString(request, sizeof(request), "PASS", Unknown4C);
+    TagFieldSetString(request, sizeof(request), "NAME", accountname);
+    TagFieldSetString(request, sizeof(request), "PASS", password);
     TagFieldSetNumber(request, sizeof(request), "TOS", 1);
     TagFieldSetString(request, sizeof(request), "MID", NetConnMAC());
     TagFieldSetString(request, sizeof(request), "PID", "SSX-PS2-2004");
@@ -1114,13 +1114,13 @@ inline void LobbyMan::onauthentication(LobbyApiMsgT* msg)
             personas[numpersonas++] = name;
         }
         TagFieldGetString(TagFieldFind(msg->Data, "MAIL"), mail, 256, "");
-        Unknown2B0.Mail = mail;
+        account.Mail = mail;
         TagFieldGetString(TagFieldFind(msg->Data, "SPAM"), spam, 3, "");
-        Unknown2B0.Inform = spam[0] == 'Y';
-        Unknown2B0.ShareInfo = spam[1] == 'Y';
-        Unknown2B0.Name = Unknown48;
-        Unknown2B0.Password = Unknown4C;
-        Unknown2B0.ConfirmPassword = Unknown4C;
+        account.Inform = spam[0] == 'Y';
+        account.ShareInfo = spam[1] == 'Y';
+        account.Name = accountname;
+        account.Password = password;
+        account.ConfirmPassword = password;
         const char* field = TagFieldFind(msg->Data, "CPAT");
         if (field != 0) {
             char text[256];
@@ -1267,7 +1267,7 @@ void LobbyMan::deletePersona(int index)
         int type = 0xD7;
         TagFieldSetString(request, sizeof(request), "PERS", static_cast<const char*>(personas[index]));
         sendRequest(11, 'dper', request, LobbyFunctor<&LobbyMan::onroomselected>::invoke, 20.0f);
-        Unknown50 = index;
+        deleteindex = index;
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
     }
 }
@@ -1275,13 +1275,13 @@ void LobbyMan::deletePersona(int index)
 
 INCLUDE_ASM("online/lobbyman", onroomselected__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// A persona reply: on success drops persona Unknown50 from the list and posts event 0xD8; else posts the error.
+// A persona reply: on success drops persona deleteindex from the list and posts event 0xD8; else posts the error.
 void LobbyMan::onroomselected(LobbyApiMsgT* msg)
 {
     state = 1;
     if (msg->Error == 0) {
         numpersonas--;
-        for (int i = Unknown50; i < numpersonas; i++) {
+        for (int i = deleteindex; i < numpersonas; i++) {
             personas[i] = personas[i + 1];
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD8));
@@ -1514,7 +1514,7 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
             int port = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYPORT"), 13505);
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYRESOURCE"), resource, 256, "SSX-PS2-2004");
             BuddyMan::mBuddyMan->UnknownA4 = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
-            BuddyMan::mBuddyMan->connect(server, port, currentpersona, Unknown4C, resource);
+            BuddyMan::mBuddyMan->connect(server, port, currentpersona, password, resource);
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x111));
     }
@@ -2132,7 +2132,7 @@ static inline int func_unknownRaceTime(int end)
 {
     int time = 0;
     if (end) {
-        time = end - cGameComm::mGameComm->Unknown034;
+        time = end - cGameComm::mGameComm->StartSec;
     }
     return time;
 }
@@ -2154,7 +2154,7 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     int localDropped = 0;
     int remoteDropped = 0;
     if (cGameComm::mGameComm->mCommErrorWasSignificant) {
-        if (cGameComm::mGameComm->Unknown09C == 0) {
+        if (cGameComm::mGameComm->mPingResult == 0) {
             localDropped = 1;
         } else {
             remoteDropped = 1;
@@ -2201,8 +2201,8 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
         hostCheats = cGameComm::mGameComm->mCheating[0];
         guestIndex = otherIndex;
         guestCharacter = network->getOpponentCharacterID();
-        guestQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
-        guestDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        guestQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
+        guestDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
         guestDisconnected = 0;
         if (cGameComm::mGameComm->mRemoteDisconnected) {
             guestDisconnected = 1;
@@ -2216,8 +2216,8 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     } else {
         hostIndex = otherIndex;
         reporter = Unknown88.Unknown0C.Str;
-        hostQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
-        hostDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->Unknown03C) : 0;
+        hostQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
+        hostDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
         hostDisconnected = 0;
         if (cGameComm::mGameComm->mRemoteDisconnected) {
             hostDisconnected = 1;
@@ -2251,8 +2251,8 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     }
     TagFieldSetNumber(record, sizeof(record), "COMMERR", cGameComm::mGameComm->mCommError);
     TagFieldSetNumber(record, sizeof(record), "SCOMERR", cGameComm::mGameComm->mCommErrorWasSignificant);
-    TagFieldSetNumber(record, sizeof(record), "PINGRSLT", cGameComm::mGameComm->Unknown09C);
-    TagFieldSetNumber(record, sizeof(record), "STALLCNT", cGameComm::mGameComm->Unknown0B4);
+    TagFieldSetNumber(record, sizeof(record), "PINGRSLT", cGameComm::mGameComm->mPingResult);
+    TagFieldSetNumber(record, sizeof(record), "STALLCNT", cGameComm::mGameComm->mStallCount);
     TagFieldSetNumber(record, sizeof(record), "CERRSTAT", cGameComm::mGameComm->mStateOnCommError);
     TagFieldSetNumber(record, sizeof(record), "CERRFLGS", cGameComm::mGameComm->mFlagsOnCommError);
     TagFieldSetNumber(record, sizeof(record), "DIDQUIT0", hostDisconnected);
@@ -2407,18 +2407,18 @@ INCLUDE_ASM("online/lobbyman", resetAccount__8LobbyMan);
 // Clears the account being entered and sets its defaults (born 1 January 1985).
 void LobbyMan::resetAccount()
 {
-    Unknown260.Name.release();
-    Unknown260.Password.release();
-    Unknown260.ConfirmPassword.release();
-    Unknown260.Mail.release();
-    Unknown260.ParentMail.release();
-    Unknown260.Inform = 1;
-    Unknown260.ShareInfo = 1;
-    Unknown260.BirthMonth = 1;
-    Unknown260.Gender = 0;
-    Unknown260.BirthDay = 1;
-    Unknown260.BirthYear = 1985;
-    Unknown260.Legal = 0;
+    newaccount.Name.release();
+    newaccount.Password.release();
+    newaccount.ConfirmPassword.release();
+    newaccount.Mail.release();
+    newaccount.ParentMail.release();
+    newaccount.Inform = 1;
+    newaccount.ShareInfo = 1;
+    newaccount.BirthMonth = 1;
+    newaccount.Gender = 0;
+    newaccount.BirthDay = 1;
+    newaccount.BirthYear = 1985;
+    newaccount.Legal = 0;
 }
 #endif
 

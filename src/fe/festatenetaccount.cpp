@@ -55,9 +55,9 @@ struct tPersonaReply {
 INCLUDE_ASM("fe/festatenetaccount", __11cFEStateNetP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateNet::cFEStateNet(cUIEngine* engine, cUIState* parentState)
-    : cUIState(engine, parentState), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(0), Unknown58(0),
-      Unknown69C(0), mPopup(0), Unknown6A4(0), Unknown6A8(1), Unknown6AC(0), Unknown6B0(0), Unknown6B4(0),
-      Unknown6B8(0), Unknown6BC(2), Unknown6C0(" "), Unknown6C4(0)
+    : cUIState(engine, parentState), GainedFocus(0), LastHintUpdate(0), MessageHintStart(0), ChallengeHintStart(0), IgnoreInput(0),
+      KeyboardPopup(0), mPopup(0), KeyboardTarget(0), CheckConnection(1), ConnectionLostShown(0), Unknown6B0(0), EventPending(0),
+      LockedMessage(0), Unknown6BC(2), SelectedPlayer(" "), PlayerOptionsShown(0)
 {
     mUserNum = 0;
 }
@@ -67,14 +67,14 @@ INCLUDE_ASM("fe/festatenetaccount", _$_11cFEStateNet);
 #ifdef SKIP_ASM
 cFEStateNet::~cFEStateNet()
 {
-    while (!Unknown6C8.empty()) {
-        const online::Event* event = Unknown6C8.front();
-        Unknown6C8.pop_front();
+    while (!HeldEvents.empty()) {
+        const online::Event* event = HeldEvents.front();
+        HeldEvents.pop_front();
         delete event;
     }
-    if (Unknown6B8) {
-        delete[] Unknown6B8;
-        Unknown6B8 = 0;
+    if (LockedMessage) {
+        delete[] LockedMessage;
+        LockedMessage = 0;
     }
 }
 #endif
@@ -125,7 +125,7 @@ void cFEStateNet::onGainFocus(cUIState* state)
 {
     updateSkip();
     cUIState::onGainFocus(state);
-    Unknown48 = 1;
+    GainedFocus = 1;
 }
 #endif
 
@@ -187,7 +187,7 @@ INCLUDE_ASM("fe/festatenetaccount", checkConnection__11cFEStateNetP8cUIState);
 cUIState* cFEStateNet::checkConnection(cUIState* state)
 {
     int name = state->getHashName();
-    if (Unknown6A8 && name != 0x31 && name != 0x33 && name != 0x4D && name != 0x4E
+    if (CheckConnection && name != 0x31 && name != 0x33 && name != 0x4D && name != 0x4E
         && LobbyMan::mLobbyMan->state == 0) {
         delete state;
         showConnectionLost();
@@ -225,7 +225,7 @@ void cFEStateNet::queueEvent(online::Event* event)
     if (event) {
         online::Event* copy = event->clone();
         if (copy) {
-            Unknown6C8.push_back(copy);
+            HeldEvents.push_back(copy);
         }
     }
 }
@@ -239,7 +239,7 @@ INCLUDE_ASM("fe/festatenetaccount", handleEvent__11cFEStateNetiPv);
 int cFEStateNet::handleEvent(int event, void* data)
 {
     if (static_cast<unsigned int>(event - 0xC8) < 0x4F) {
-        if (static_cast<unsigned int>(event - 0x115) < 2 || Unknown6B4) {
+        if (static_cast<unsigned int>(event - 0x115) < 2 || EventPending) {
             if (event == 0x115 && BuddyMan::mBuddyMan) {
                 BuddyMan::mBuddyMan->resetServer();
                 BuddyMan::mBuddyMan->disconnect();
@@ -250,16 +250,16 @@ int cFEStateNet::handleEvent(int event, void* data)
                 } else {
                     onNetEvent(0x115, 0);
                 }
-                Unknown6B4 = 0;
+                EventPending = 0;
             } else {
-                Unknown6B4 = 1;
+                EventPending = 1;
             }
             return 1;
         }
         if (event != 0x114) {
             queueEvent(static_cast<online::Event*>(data));
         }
-        if (!Unknown6C8.empty()) {
+        if (!HeldEvents.empty()) {
             if (!canProcessEvents()) {
                 return 0;
             }
@@ -269,9 +269,9 @@ int cFEStateNet::handleEvent(int event, void* data)
                     return 0;
                 }
             }
-            while (!Unknown6C8.empty()) {
-                const online::Event* next = Unknown6C8.front();
-                Unknown6C8.pop_front();
+            while (!HeldEvents.empty()) {
+                const online::Event* next = HeldEvents.front();
+                HeldEvents.pop_front();
                 onNetEvent(next->Type, const_cast<online::Event*>(next));
                 switch (next->Type) {
                 case 0xEC:
@@ -371,8 +371,8 @@ void cFEStateNet::openKeyboard(cUIText* target, const char* title, const char* i
                                 int maxChars)
 {
     openKeyboard(target, password, miscData, maxChars);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setStatic(title);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setInputText(input);
 }
 #endif
 
@@ -382,8 +382,8 @@ void cFEStateNet::openKeyboard(cUIText* target, const unsigned short* title, con
                                 int maxChars)
 {
     openKeyboard(target, password, miscData, maxChars);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(title);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setStatic(title);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setInputText(input);
 }
 #endif
 
@@ -393,8 +393,8 @@ void cFEStateNet::openKeyboard(cUIText* target, unsigned int titleID, const char
                                 int maxChars)
 {
     openKeyboard(target, password, miscData, maxChars);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setStatic(titleID);
-    static_cast<cKeyboardPopup*>(Unknown69C)->setInputText(input);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setStatic(titleID);
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setInputText(input);
 }
 #endif
 
@@ -403,11 +403,11 @@ INCLUDE_ASM("fe/festatenetaccount", openKeyboard__11cFEStateNetP7cUITextbii);
 void cFEStateNet::openKeyboard(cUIText* target, bool password, int miscData, int maxChars)
 {
     cKeyboardPopup* keyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(mpEngine, this, password, 0xF);
-    Unknown69C = keyboard;
+    KeyboardPopup = keyboard;
     mpScreen->getEngine()->getStateStack()->pushPopup(keyboard);
-    Unknown69C->miMiscData = miscData;
-    static_cast<cKeyboardPopup*>(Unknown69C)->setMaxCharacters(maxChars);
-    Unknown6A4 = target;
+    KeyboardPopup->miMiscData = miscData;
+    static_cast<cKeyboardPopup*>(KeyboardPopup)->setMaxCharacters(maxChars);
+    KeyboardTarget = target;
 }
 #endif
 
@@ -504,7 +504,7 @@ void cFEStateNet::onChallengeError() {}
 
 INCLUDE_ASM("fe/festatenetaccount", onStoredPopupEvent__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
-// The stored popup (Unknown69C): on 0x16 it is skipped and forgotten.
+// The stored popup (KeyboardPopup): on 0x16 it is skipped and forgotten.
 void cFEStateNet::onStoredPopupEvent(cUIState* state, unsigned int event)
 {
     switch (event) {
@@ -513,7 +513,7 @@ void cFEStateNet::onStoredPopupEvent(cUIState* state, unsigned int event)
         break;
     case 0x16:
         updateSkip();
-        Unknown69C = 0;
+        KeyboardPopup = 0;
         onDefaultPopupEvent(state, 0x16);
         break;
     default:
@@ -561,10 +561,10 @@ void cFEStateNet::onReloginPopupEvent(cUIState* state, unsigned int event)
     if (event == 0xF || event == 0x14) {
         onDefaultPopupEvent(state, event);
         mpEngine->getStateStack()->popToState();
-        Unknown58 = 1;
+        IgnoreInput = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
         gotoState(new ("cFEStateLogin", 0, 0) cFEStateLogin(mpEngine));
-        Unknown6AC = 0;
+        ConnectionLostShown = 0;
     } else {
         onDefaultPopupEvent(state, event);
     }
@@ -579,10 +579,10 @@ void cFEStateNet::onNetConfigPopupEvent(cUIState* state, unsigned int event)
     if (event == 0xF || event == 0x14) {
         onDefaultPopupEvent(state, event);
         mpEngine->getStateStack()->popToState();
-        Unknown58 = 1;
+        IgnoreInput = 1;
         mpEngine->getStateStack()->getCurrentState()->setPendingDelete(true);
         gotoState(new ("cFEStateNetConfig", 0, 0) cFEStateNetConfig(mpEngine));
-        Unknown6AC = 0;
+        ConnectionLostShown = 0;
     } else {
         onDefaultPopupEvent(state, event);
     }
@@ -599,7 +599,7 @@ INCLUDE_ASM("fe/festatenetaccount", onPopupEvent__11cFEStateNetP8cUIStateUi);
 #ifdef SKIP_ASM
 void cFEStateNet::onPopupEvent(cUIState* state, unsigned int event)
 {
-    if (state == Unknown69C) {
+    if (state == KeyboardPopup) {
         onStoredPopupEvent(state, event);
         return;
     }
@@ -636,7 +636,7 @@ INCLUDE_ASM("fe/festatenetaccount", setSelectedPlayer__11cFEStateNetPCc);
 #ifdef SKIP_ASM
 void cFEStateNet::setSelectedPlayer(const char* text)
 {
-    Unknown6C0 = text;
+    SelectedPlayer = text;
 }
 #endif
 
@@ -644,7 +644,7 @@ INCLUDE_ASM("fe/festatenetaccount", getSelectedPlayer__11cFEStateNet);
 #ifdef SKIP_ASM
 const char* cFEStateNet::getSelectedPlayer()
 {
-    return Unknown6C0;
+    return SelectedPlayer;
 }
 #endif
 
@@ -654,13 +654,13 @@ void cFEStateNet::maskPassword(const char* text)
 {
     int length = strlen(text);
     for (int i = 0; i < length && i < 0x3F; i++) {
-        Unknown05C[i] = '*';
+        MaskedText[i] = '*';
     }
     if (length == 0) {
-        Unknown05C[0] = ' ';
+        MaskedText[0] = ' ';
         length = 1;
     }
-    Unknown05C[length] = '\0';
+    MaskedText[length] = '\0';
 }
 #endif
 
@@ -669,8 +669,8 @@ INCLUDE_ASM("fe/festatenetaccount", showConnectionLost__11cFEStateNet);
 // Drops back and shows the connection-lost popup, once.
 void cFEStateNet::showConnectionLost()
 {
-    if (!Unknown6AC) {
-        Unknown6AC = 1;
+    if (!ConnectionLostShown) {
+        ConnectionLostShown = 1;
         mpEngine->getStateStack()->popToState();
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
@@ -881,18 +881,18 @@ void cFEStateNet::fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, voi
         {
         const char* format = "%s\\\\%S\\\\%S";
         const online::AcctLockedEvent* locked = static_cast<const online::AcctLockedEvent*>(error);
-        const char* text2 = locked->Unknown10;
+        const char* text2 = locked->Intro;
         cFELocale* locale = SSXApp->getFELocale();
-        const char* text1 = locked->Unknown0C;
+        const char* text1 = locked->Date;
         unsigned short* text = locale->getStringByHash(GetHashValue32("kT_POPUPCMNLocked"));
         int length = USTR_length(text) + strlen(text2) + strlen(text1) + 7;
-        if (Unknown6B8) {
-            delete[] Unknown6B8;
-            Unknown6B8 = 0;
+        if (LockedMessage) {
+            delete[] LockedMessage;
+            LockedMessage = 0;
         }
-        Unknown6B8 = new ("EC_LOCKED", 0, 0) unsigned short[length];
-        sprintf(Unknown6B8, format, text, text2, text1);
-        info->setPopupMessage(Unknown6B8);
+        LockedMessage = new ("EC_LOCKED", 0, 0) unsigned short[length];
+        sprintf(LockedMessage, format, text, text2, text1);
+        info->setPopupMessage(LockedMessage);
         break;
     }
     case 'rsrv':
@@ -1048,7 +1048,7 @@ void cFEStateNet::fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, voi
         break;
     case 'down':
         {
-        cBXString text(static_cast<const online::tDownEvent*>(error)->Unknown0C);
+        cBXString text(static_cast<const online::tDownEvent*>(error)->Text);
         int pos;
         while ((pos = text.find('\n', 0)) != -1) {
             int next = pos + 1;
@@ -1096,8 +1096,8 @@ void cFEStateNet::blinkNotifyHints()
     unsigned int frame = cAppMan::TheAppMan->TimerTick;
     cUIThing* icon = mpScreen->getObjectByHashName(GetHashValue32("IconChallengeHint"));
     if (icon) {
-        if (Unknown54) {
-            icon->setVisible((frame - Unknown54) % 60 > 30);
+        if (ChallengeHintStart) {
+            icon->setVisible((frame - ChallengeHintStart) % 60 > 30);
         } else {
             icon->setVisible(false);
         }
@@ -1105,10 +1105,10 @@ void cFEStateNet::blinkNotifyHints()
     cUIThing* count = mpScreen->getObjectByHashName(GetHashValue32("TextMessageCount"));
     icon = mpScreen->getObjectByHashName(GetHashValue32("IconMessageHint"));
     if (icon) {
-        if (Unknown50) {
-            icon->setVisible((frame - Unknown50) % 60 > 30);
+        if (MessageHintStart) {
+            icon->setVisible((frame - MessageHintStart) % 60 > 30);
             if (count) {
-                count->setVisible((frame - Unknown50) % 60 > 30);
+                count->setVisible((frame - MessageHintStart) % 60 > 30);
             }
         } else {
             icon->setVisible(false);
@@ -1127,23 +1127,23 @@ void cFEStateNet::updateNotifyHints()
 {
     if (mpScreen && needsBuddyConnection()) {
         int frame = cAppMan::TheAppMan->TimerTick;
-        if (static_cast<unsigned int>(frame - Unknown4C - 1) >= 59) {
-            Unknown4C = frame;
+        if (static_cast<unsigned int>(frame - LastHintUpdate - 1) >= 59) {
+            LastHintUpdate = frame;
             int messages = BuddyMan::func_unknownInstance()->getMessageCount();
-            if (Unknown50) {
+            if (MessageHintStart) {
                 if (messages <= 0) {
-                    Unknown50 = 0;
+                    MessageHintStart = 0;
                 }
             } else if (messages > 0) {
-                Unknown50 = frame;
+                MessageHintStart = frame;
             }
             bool challenged = BuddyMan::func_unknownInstance()->mChallengers.size() != 0;
-            if (Unknown54) {
+            if (ChallengeHintStart) {
                 if (!challenged) {
-                    Unknown54 = 0;
+                    ChallengeHintStart = 0;
                 }
             } else if (challenged) {
-                Unknown54 = frame;
+                ChallengeHintStart = frame;
             }
             cUIThing* count = mpScreen->getObjectByHashName(GetHashValue32("TextMessageCount"));
             if (count) {
@@ -1552,7 +1552,7 @@ INCLUDE_ASM("fe/festatenetaccount", showPlayerOptions__11cFEStateNetPCci);
 void cFEStateNet::showPlayerOptions(const char* name, int unknown)
 {
     cScreenPopup* popup = createPopup();
-    Unknown6C4 = 1;
+    PlayerOptionsShown = 1;
     fillPlayerOptions(popup, name, unknown, 0);
 }
 #endif
@@ -1562,7 +1562,7 @@ INCLUDE_ASM("fe/festatenetaccount", refreshPlayerOptions__11cFEStateNetPCci);
 // Rebuilds the player-options popup (0x80B or 0x80C) while it is up, keeping the selection.
 void cFEStateNet::refreshPlayerOptions(const char* name, int unknown)
 {
-    if (mAttrState.mHasPopup && mPopup && Unknown6C4
+    if (mAttrState.mHasPopup && mPopup && PlayerOptionsShown
         && (mPopup->getMiscData() == 0x80B || mPopup->getMiscData() == 0x80C) && mPopup->getMode() < 6) {
         int selected = mPopup->getCurrentlySelected();
         fillPlayerOptions(mPopup, name, unknown, selected);
@@ -1622,26 +1622,26 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
         info->setPopupOptionNames(option++, GetHashValue32("kT_POPUP235SendMessage"));
     }
     if (BuddyMan::func_unknownInstance()->isBuddy(name)) {
-        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
+        unsigned short* message = reinterpret_cast<unsigned short*>(&MessageBuffer[0x400]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmRemoveMessenger"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235RemoveMessenger"));
         option++;
     } else {
-        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x400]);
+        unsigned short* message = reinterpret_cast<unsigned short*>(&MessageBuffer[0x400]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP279ConfirmAddMessenger"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235AddMessenger"));
         option++;
     }
     if (BuddyMan::func_unknownInstance()->isBlocked(name)) {
-        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
+        unsigned short* message = reinterpret_cast<unsigned short*>(&MessageBuffer[0x500]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP235RemoveBlockConfirm"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235UnblockUser"));
         option++;
     } else {
-        unsigned short* message = reinterpret_cast<unsigned short*>(&Unknown09C[0x500]);
+        unsigned short* message = reinterpret_cast<unsigned short*>(&MessageBuffer[0x500]);
         sprintf(message, SSXApp->FELocale->getString("kT_POPUP235BlockAllConfirm"), name);
         info->setPopupConfirmation(option, message, cScreenPopup::eConfirmDefault_Yes);
         info->setPopupOptionNames(option, GetHashValue32("kT_POPUP235BlockUser"));
@@ -1662,7 +1662,7 @@ INCLUDE_ASM("fe/festatenetaccount", readOrSendMessage__11cFEStateNetPCcP8cUIStat
 // Reads the player's messages, or opens a keyboard popup to write one.
 void cFEStateNet::readOrSendMessage(const char* name, cUIState* popup, unsigned int event)
 {
-    Unknown6C4 = 0;
+    PlayerOptionsShown = 0;
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
@@ -1678,11 +1678,11 @@ void cFEStateNet::readOrSendMessage(const char* name, cUIState* popup, unsigned 
         mpScreen->getEngine()->getStateStack()->pushPopup(popup);
     } else {
         openKeyboard(0, name, "", false, 2, 0x3F);
-        static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true,
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->meType = 0;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true,
                                                                 eKeyStateType_Both);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
-        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeQuickKeyRow(true);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->mbReferEventsToParent = 1;
     }
 }
 #endif
@@ -1691,7 +1691,7 @@ INCLUDE_ASM("fe/festatenetaccount", toggleBlocked__11cFEStateNetPCcPi);
 #ifdef SKIP_ASM
 void cFEStateNet::toggleBlocked(const char* name, int* result)
 {
-    Unknown6C4 = 0;
+    PlayerOptionsShown = 0;
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
@@ -1710,7 +1710,7 @@ INCLUDE_ASM("fe/festatenetaccount", challengePlayer__11cFEStateNetPCcP8cUIStateU
 // Challenges name: shows their own challenge if they already sent one, else opens the challenge popup.
 void cFEStateNet::challengePlayer(const char* name, cUIState* popup, unsigned int event, int unknown)
 {
-    Unknown6C4 = 0;
+    PlayerOptionsShown = 0;
     cFEStateNet::onPopupEvent(popup, event);
     if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
         cFEStateChallengeReceivedPopup* received =
@@ -1745,7 +1745,7 @@ INCLUDE_ASM("fe/festatenetaccount", toggleBuddy__11cFEStateNetPCcPi);
 #ifdef SKIP_ASM
 void cFEStateNet::toggleBuddy(const char* name, int* result)
 {
-    Unknown6C4 = 0;
+    PlayerOptionsShown = 0;
     if (!BuddyMan::mBuddyMan) {
         BuddyMan::construct();
     }
@@ -1801,7 +1801,7 @@ cFEUseExistingAccount::cFEUseExistingAccount(cUIEngine* engine) : cFEStateNet(en
     setHashName(0x35);
     Unknown6D0 = 0;
     mpTextForgotPassword = 0;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -1821,8 +1821,8 @@ void cFEUseExistingAccount::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    LobbyMan::mLobbyMan->Unknown48 = "";
-    LobbyMan::mLobbyMan->Unknown4C = "";
+    LobbyMan::mLobbyMan->accountname = "";
+    LobbyMan::mLobbyMan->password = "";
     cFEStateNet::onCreateScreen();
 }
 #endif
@@ -1863,7 +1863,7 @@ INCLUDE_ASM("fe/festatenetaccount", validatePassword__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
 bool cFEUseExistingAccount::validatePassword()
 {
-    if (strlen(LobbyMan::mLobbyMan->Unknown4C) == 0) {
+    if (strlen(LobbyMan::mLobbyMan->password) == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
@@ -1880,7 +1880,7 @@ INCLUDE_ASM("fe/festatenetaccount", validateAccountName__21cFEUseExistingAccount
 #ifdef SKIP_ASM
 bool cFEUseExistingAccount::validateAccountName()
 {
-    if (strlen(LobbyMan::mLobbyMan->Unknown48) == 0) {
+    if (strlen(LobbyMan::mLobbyMan->accountname) == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
@@ -1914,7 +1914,7 @@ INCLUDE_ASM("fe/festatenetaccount", validateEmail__21cFEUseExistingAccount);
 #ifdef SKIP_ASM
 bool cFEUseExistingAccount::validateEmail()
 {
-    if (Unknown6DC.length() == 0) {
+    if (Email.length() == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
@@ -2043,7 +2043,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
                 popup->info.miMiscData = 0x80E;
                 showPopup(popup);
-                Unknown6D8 = 4;
+                Request = 4;
                 LobbyMan::mLobbyMan->connect(0);
             }
             break;
@@ -2056,7 +2056,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 popup->info.setReceivePrevCommand(false);
                 popup->info.miMiscData = 0x812;
                 showPopup(popup);
-                Unknown6D8 = 2;
+                Request = 2;
                 LobbyMan::mLobbyMan->connect(0);
             }
             break;
@@ -2074,12 +2074,12 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 0: {
             cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName"));
             if (text) {
-                const char* input = LobbyMan::mLobbyMan->Unknown48;
+                const char* input = LobbyMan::mLobbyMan->accountname;
                 openKeyboard(static_cast<cUIText*>(text), GetHashValue32("kT_204AccountName"),
                               input, false, 6, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS,
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS,
                                                                         false, eKeyStateType_Both);
             }
             break;
@@ -2087,10 +2087,10 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 1: {
             cUIThing* text = mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"));
             if (text) {
-                const char* input = LobbyMan::mLobbyMan->Unknown4C;
+                const char* input = LobbyMan::mLobbyMan->password;
                 openKeyboard(static_cast<cUIText*>(text), GetHashValue32("kT_210Password"), input,
                               true, 7, 0x10);
-                static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS,
+                static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS,
                                                                         false, eKeyStateType_Both);
             }
             break;
@@ -2145,7 +2145,7 @@ void cFEUseExistingAccount::onEmailPopupEvent(cUIState* popup, unsigned int even
 {
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        Unknown6DC = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
+        Email = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
         cScreenPopup* wait = createPopup();
         wait->info.setPopupType(0);
         wait->info.setPopupMessage(GetHashValue32("kT_POPUP204RequestAccount"));
@@ -2153,7 +2153,7 @@ void cFEUseExistingAccount::onEmailPopupEvent(cUIState* popup, unsigned int even
         wait->info.setReceivePrevCommand(false);
         showPopup(wait);
         if (validateEmail()) {
-            Unknown6D8 = 3;
+            Request = 3;
             LobbyMan::mLobbyMan->connect(0);
         }
     } else {
@@ -2194,16 +2194,16 @@ void cFEUseExistingAccount::onAccountMemPopupEvent(cUIState* popup, unsigned int
     switch (event) {
     case 0xF:
     case 0x10:
-        Unknown6D4 = 0;
+        AskSaveAccount = 0;
         cFEStateNet::onPopupEvent(popup, event);
         gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     case 0x11:
-        Unknown6D4 = 1;
+        AskSaveAccount = 1;
         cFEStateNet::onPopupEvent(popup, 0x11);
         break;
     case 0x16:
-        if (Unknown6D4) {
+        if (AskSaveAccount) {
             cScreenPopup* save = createPopup();
             save->info.setPopupType(2);
             save->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
@@ -2215,7 +2215,7 @@ void cFEUseExistingAccount::onAccountMemPopupEvent(cUIState* popup, unsigned int
             save->info.setReceivePrevCommand(false);
             showPopup(save);
         }
-        Unknown6D4 = 0;
+        AskSaveAccount = 0;
         cFEStateNet::onPopupEvent(popup, 0x16);
         break;
     default:
@@ -2234,7 +2234,7 @@ void cFEUseExistingAccount::onSaveAccountPopupEvent(cUIState* popup, unsigned in
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
-            cFEStateNetAccountMem(mpEngine, this, 1, LobbyMan::mLobbyMan->Unknown48, LobbyMan::mLobbyMan->Unknown4C);
+            cFEStateNetAccountMem(mpEngine, this, 1, LobbyMan::mLobbyMan->accountname, LobbyMan::mLobbyMan->password);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -2255,7 +2255,7 @@ INCLUDE_ASM("fe/festatenetaccount", onKeyboardDone__21cFEUseExistingAccount);
 // The keyboard popup's result: stores the account name or the password.
 void cFEUseExistingAccount::onKeyboardDone()
 {
-    cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(Unknown69C);
+    cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(KeyboardPopup);
     switch (keyboard->miMiscData) {
     case 6: {
         const char* text = keyboard->mszEditString;
@@ -2268,16 +2268,16 @@ void cFEUseExistingAccount::onKeyboardDone()
         } else {
             mpTextForgotPassword->setStatic(true);
         }
-        LobbyMan::mLobbyMan->Unknown48 = text;
+        LobbyMan::mLobbyMan->accountname = text;
         break;
     }
     case 7: {
         const char* text = keyboard->mszEditString;
         if (mpScreen->getObjectByHashName(GetHashValue32("EnterPassword"))) {
             maskPassword(text);
-            Unknown6A4->setAsciiString(Unknown05C);
+            KeyboardTarget->setAsciiString(MaskedText);
         }
-        LobbyMan::mLobbyMan->Unknown4C = text;
+        LobbyMan::mLobbyMan->password = text;
         break;
     }
     }
@@ -2290,12 +2290,12 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
 {
     switch (event) {
     case 0xC9:
-        switch (Unknown6D8) {
+        switch (Request) {
         case 2:
-            LobbyMan::mLobbyMan->requestLostPassword(LobbyMan::mLobbyMan->Unknown48);
+            LobbyMan::mLobbyMan->requestLostPassword(LobbyMan::mLobbyMan->accountname);
             break;
         case 3:
-            LobbyMan::mLobbyMan->requestLostAccount(Unknown6DC);
+            LobbyMan::mLobbyMan->requestLostAccount(Email);
             break;
         case 4:
             LobbyMan::mLobbyMan->authenticate();
@@ -2345,7 +2345,7 @@ INCLUDE_ASM("fe/festatenetaccount", __21cFEStateSelectPersonaP9cUIEngine);
 cFEStateSelectPersona::cFEStateSelectPersona(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     setHashName(0x38);
-    Unknown6D0 = 0;
+    CheckingName = 0;
 }
 #endif
 
@@ -2405,7 +2405,7 @@ void cFEStateSelectPersona::onWidgetCreate(cUIThing* widget)
     } else if (widget->getHashName() == GetHashValue32("EditAccount")) {
         widget->setMiscData(-1);
     } else if (widget->getHashName() == GetHashValue32("TextAccountName")) {
-        static_cast<cUIText*>(widget)->setAsciiString(lobby->Unknown48);
+        static_cast<cUIText*>(widget)->setAsciiString(lobby->accountname);
     } else if (widget->getHashName() == GetHashValue32("TextESRBNotice")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_220ESRBNotice"));
     }
@@ -2502,14 +2502,14 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
             gotoState(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
         } else if (widget->mMiscData >= LobbyMan::mLobbyMan->numpersonas) {
             openKeyboard(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
-            static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-            static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false,
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+            static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false,
                                                                     eKeyStateType_Both);
-            Unknown6D0 = 0;
+            CheckingName = 0;
         } else {
             LobbyMan::mLobbyMan->selectPersona(widget->mMiscData);
-            Unknown6D0 = 1;
+            CheckingName = 1;
         }
         break;
     case cUIState::kONPREV: {
@@ -2524,7 +2524,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONMISC: {
         int persona = widget->mMiscData;
         if (persona >= 0 && persona < LobbyMan::mLobbyMan->numpersonas) {
-            Unknown6D4 = persona;
+            DeleteIndex = persona;
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(2);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP220DeleteInitial"));
@@ -2538,7 +2538,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case cUIState::kONKEYBOARDEND:
-        submitPersona(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        submitPersona(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         break;
     default:
         cFEStateNet::onWidgetEvent(widget, event);
@@ -2590,7 +2590,7 @@ INCLUDE_ASM("fe/festatenetaccount", onDeletePersonaPopupEvent__21cFEStateSelectP
 void cFEStateSelectPersona::onDeletePersonaPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
-        LobbyMan::mLobbyMan->deletePersona(Unknown6D4);
+        LobbyMan::mLobbyMan->deletePersona(DeleteIndex);
         cFEStateNet::onPopupEvent(popup, 0xF);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -2681,7 +2681,7 @@ void cFEStateSelectPersona::onPersonaError(void* data)
         cScreenPopup* popup = createPopup();
         cPopupInfo& info = popup->info;
         info.setPopupType(1);
-        if (Unknown6D0 == 0) {
+        if (CheckingName == 0) {
             info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanityPersona");
             info.mtMessage.eType = 3;
             info.miMiscData = 0x818;

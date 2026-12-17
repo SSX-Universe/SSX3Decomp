@@ -173,15 +173,15 @@ public:
     /* 0x024 */ int mCheating[2];
     /* 0x02C */ int Unknown02C; // set when the Unknown094 countdown runs out
     /* 0x030 */ bool mCommError;
-    /* 0x034 */ int Unknown034; // seconds when the race started
+    /* 0x034 */ int StartSec; // when the race started, in seconds (descriptive name)
     /* 0x038 */ int LocalEndSec; // when this machine disconnected, in seconds (descriptive name)
-    /* 0x03C */ int Unknown03C; // when the other machine left, in seconds
+    /* 0x03C */ int RemoteEndSec; // when the other machine left, in seconds (descriptive name)
     /* 0x040 */ bool m_bInGame;
     /* 0x044 */ int mNumPlayers; // descriptive name
     /* 0x048 */ bool mAlone;
     // The next three are placed by the PSP statement order in sendPauseCmd (PSP per-player arrays).
     /* 0x04C */ int mPauseCount[2];
-    /* 0x054 */ int Unknown054[2]; // per player; checkErrors flags a player at 3
+    /* 0x054 */ int mUnplugCount[2]; // per player: the controller-unplugged commands sent and received; checkErrors flags a player at 3 (descriptive name)
     /* 0x05C */ int mSyncInputDelay;
     /* 0x060 */ int mWaitingTimer;
     /* 0x064 */ int mOverlayTimeout; // PSP 0x9C
@@ -196,17 +196,17 @@ public:
     /* 0x08C */ bool mRemoteEndGame;
     /* 0x090 */ int Unknown090; // bit 9 of mFlagsOnCommError
     /* 0x094 */ int Unknown094; // a countdown (see checkErrors); syncWait clears it after the wait
-    /* 0x098 */ int Unknown098;
-    /* 0x09C */ int Unknown09C; // cleared by cOVState_PAUSE_ONLINE_ERROR::onUpdate when the ping times out
+    /* 0x098 */ int mMessageDisplay; // PSP name (0xB4): 0 none, 1 other player paused, 2 waiting
+    /* 0x09C */ int mPingResult; // reported as PINGRSLT; cleared by cOVState_PAUSE_ONLINE_ERROR::onUpdate when the ping times out (descriptive name)
     /* 0x0A0 */ bool mLocalFinishedRace;
     /* 0x0A4 */ bool mRemoteFinishedRace;
-    /* 0x0A8 */ int Unknown0A8;
+    /* 0x0A8 */ int mStallThreshold; // PSP name (0xC4, per player there): frames without input from the other machine
     /* 0x0AC */ bool mLoading; // when set, updateDisplayError does nothing
-    /* 0x0B0 */ float Unknown0B0; // checkErrors reports an error at 3600.0f
-    /* 0x0B4 */ int Unknown0B4; // checkActive counts it each time Unknown0A8 reaches 10
+    /* 0x0B0 */ float mStallTimer; // PSP name (0xD8, per player there); checkErrors reports an error at 3600.0f
+    /* 0x0B4 */ int mStallCount; // PSP name (0xE8, per player there); checkActive counts it each time mStallThreshold reaches 10
     // The ping requests (descriptive names).
     /* 0x0B8 */ int mNumPings;
-    /* 0x0BC */ int Unknown0BC;
+    /* 0x0BC */ int mPingDelay; // frames until the next ping request (descriptive name)
     /* 0x0C0 */ unsigned int mPingAddress;
     /* 0x0C4 */ int mPingIDs[4];
     /* 0x0D4 */ unsigned int mAIRandSeed[6]; // the AI random seed that syncGame saves and restores
@@ -220,7 +220,7 @@ public:
     /* 0x130 */ int mAsyncWriteSize;
     /* 0x134 */ tGameCommPacket* mPacketCache; // placed by the PSP destructor order
     /* 0x138 */ int mPingTimer; // descriptive name
-    /* 0x13C */ int Unknown13C;
+    /* 0x13C */ int mPingReplied; // descriptive name
     /* 0x140 */ ProtoPingRefT* mPing; // descriptive name
     /* 0x144 */ tGameCommQueue mReadQueue[4]; // by packet type (the PSP has a player dimension too)
     /* 0x364 */ tGameCommQueue mWriteQueue;
@@ -229,12 +229,12 @@ public:
     /* 0x3F4 */ bool mSyncWaitComplete;
     /* 0x3F8 */ int mUnPauseFlag;
     /* 0x3FC */ int mUnPauseTimer; // PSP 0xC40
-    /* 0x400 */ int Unknown400; // set once this machine has sent its checksum, until the answer arrives
-    /* 0x404 */ int Unknown404; // set when a checksum arrives (command 4)
-    /* 0x408 */ int Unknown408; // the AI tick of the checksum last sent
-    /* 0x40C */ int Unknown40C; // the AI tick of that checksum
-    /* 0x410 */ unsigned int Unknown410[60]; // the checksums sent, one per second
-    /* 0x500 */ unsigned int Unknown500[60]; // the checksums received, one per second
+    // PSP names. The PSP's per-player arrays are [0] this machine, [1] the other one here; the checksum buffer's
+    // player index comes first on the PS2 (the PSP has mCheckSumBuffer[60][4]).
+    /* 0x400 */ int mCheckSumSent; // set once this machine has sent its checksum, until the answer arrives
+    /* 0x404 */ int mCheckSumReceived; // set when a checksum arrives (command 4)
+    /* 0x408 */ int mAITick[2]; // the AI tick of the checksum last sent, and of the one last received
+    /* 0x410 */ unsigned int mCheckSumBuffer[2][60]; // the checksums sent and received, one per second
 
     static cGameComm* mGameComm; // PSP name
 };

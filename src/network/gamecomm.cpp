@@ -75,18 +75,18 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mRemoteExitGame = false;
     mRemoteEndGame = false;
     Unknown090 = 0;
-    Unknown09C = 1;
+    mPingResult = 1;
     mPauseTimeout = -1;
     mLoading = true;
     mLocalFinishedRace = false;
     mRemoteFinishedRace = false;
-    Unknown0B0 = 0;
-    Unknown0A8 = 0;
-    Unknown098 = 0;
+    mStallTimer = 0;
+    mStallThreshold = 0;
+    mMessageDisplay = 0;
     mPauseCount[0] = 0;
     mPauseCount[1] = 0;
-    Unknown054[0] = 0;
-    Unknown054[1] = 0;
+    mUnplugCount[0] = 0;
+    mUnplugCount[1] = 0;
     mAsyncReadData = 0;
     mAsyncWriteData = 0;
     mAsyncReadSize = 0;
@@ -105,19 +105,19 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mDesync = false;
     mUnPauseFlag = 0;
     mUnPauseTimer = 0;
-    Unknown0B4 = 0;
+    mStallCount = 0;
     mNumPings = 0;
-    Unknown0BC = 0;
+    mPingDelay = 0;
     mPingAddress = 0;
     for (int i = 3; i >= 0; i--) {
         mPingIDs[i] = 0;
     }
-    Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
+    StartSec = SSXApp->TimerTick / SSXApp->TimerHz;
     LocalEndSec = 0;
-    Unknown03C = 0;
+    RemoteEndSec = 0;
     mPingTimer = 0;
     mPing = 0;
-    Unknown13C = 0;
+    mPingReplied = 0;
     for (int i = 0; i < 4; i++) {
         tGameCommQueue* queue = &mReadQueue[i];
         queue->mHead = 0;
@@ -127,12 +127,12 @@ cGameComm::cGameComm(int playerID, int numPlayers)
     mWriteQueue.mHead = 0;
     mWriteQueue.mTail = 0;
     MEM_fill(mWriteQueue.mQueue, 0, sizeof(mWriteQueue.mQueue));
-    Unknown400 = 0;
-    Unknown404 = 0;
-    Unknown408 = -1;
-    Unknown40C = -1;
-    MEM_fill(Unknown410, 0, sizeof(Unknown410));
-    MEM_fill(Unknown500, 0, sizeof(Unknown500));
+    mCheckSumSent = 0;
+    mCheckSumReceived = 0;
+    mAITick[0] = -1;
+    mAITick[1] = -1;
+    MEM_fill(mCheckSumBuffer[0], 0, sizeof(mCheckSumBuffer[0]));
+    MEM_fill(mCheckSumBuffer[1], 0, sizeof(mCheckSumBuffer[1]));
     mPing = ProtoPingCreate();
 }
 #endif
@@ -231,7 +231,7 @@ void cGameComm::update()
                 for (int i = 0; i < mNumPings; i++) {
                     if (mPingIDs[i] == response.Unknown08) {
                         mPingTimer = 0;
-                        Unknown13C = 1;
+                        mPingReplied = 1;
                         break;
                     }
                 }
@@ -241,17 +241,17 @@ void cGameComm::update()
             }
         }
         if (mPingTimer > 0 && mNumPings < 4) {
-            if (Unknown0BC > 0) {
-                Unknown0BC--;
+            if (mPingDelay > 0) {
+                mPingDelay--;
             } else {
                 mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, mPingAddress, D_00481380, 0xE);
-                Unknown0BC = 4;
+                mPingDelay = 4;
             }
         }
     }
-    Unknown0B0 -= 0.15f;
-    if (Unknown0B0 < 0.0f) {
-        Unknown0B0 = 0.0f;
+    mStallTimer -= 0.15f;
+    if (mStallTimer < 0.0f) {
+        mStallTimer = 0.0f;
     }
     if (mUnPauseTimer > 0) {
         mUnPauseTimer--;
@@ -493,7 +493,7 @@ bool cGameComm::checkErrors()
         displayError();
         return true;
     }
-    if (Unknown054[0] >= 3) {
+    if (mUnplugCount[0] >= 3) {
         mCheating[0] = 3;
         displayError();
         return true;
@@ -503,7 +503,7 @@ bool cGameComm::checkErrors()
         displayError();
         return true;
     }
-    if (Unknown054[1] >= 3) {
+    if (mUnplugCount[1] >= 3) {
         mCheating[1] = 3;
         displayError();
         return true;
@@ -513,7 +513,7 @@ bool cGameComm::checkErrors()
         displayError();
         return true;
     }
-    if (Unknown0B0 >= 3600.0f) {
+    if (mStallTimer >= 3600.0f) {
         setCommError();
         displayError();
         return true;
@@ -591,15 +591,15 @@ void cGameComm::checkActive()
     if (!mPauseMenu[0]) {
         if (mGameStartGate) {
             if (!mPauseMenu[1] && mUnPauseTimer <= 0) {
-                Unknown0A8++;
+                mStallThreshold++;
                 mWaitingTimer++;
                 tAIState state = SSXApp->getGame()->getAI()->getAIState();
                 if (state == AIS_Countdown || state == AIS_Race) {
-                    if (Unknown0A8 >= 10) {
-                        Unknown0B0 += 1.0f;
+                    if (mStallThreshold >= 10) {
+                        mStallTimer += 1.0f;
                     }
-                    if (Unknown0A8 == 10) {
-                        Unknown0B4++;
+                    if (mStallThreshold == 10) {
+                        mStallCount++;
                     }
                 }
             }
@@ -649,7 +649,7 @@ int cGameComm::readPacket(int type, void* pData, int size)
         if (type == 0) {
             mSyncInputDelay = 0;
             mWaitingTimer = 0;
-            Unknown0A8 = 0;
+            mStallThreshold = 0;
             mWaitingMessage = false;
         }
         if (Unknown094 > 0) {
@@ -769,9 +769,9 @@ void cGameComm::updateCmdQueue()
             break;
         case 5: // the other machine left
             mRemoteExitGame = true;
-            if (!Unknown03C) {
+            if (!RemoteEndSec) {
                 cAppMan* app = SSXApp; // retail reads -0x848(gp) = SSXApp, not cAppMan::TheAppMan
-                Unknown03C = app->TimerTick / app->TimerHz;
+                RemoteEndSec = app->TimerTick / app->TimerHz;
             }
             mPauseMenu[1] = false;
             mConnected = false;
@@ -781,12 +781,12 @@ void cGameComm::updateCmdQueue()
             }
             break;
         case 2:
-            Unknown054[1]++;
+            mUnplugCount[1]++;
             break;
         case 4: // a checksum to compare
-            Unknown404 = 1;
-            Unknown40C = packet.AITick;
-            Unknown500[(packet.AITick / 60) % 60] = packet.CheckSum;
+            mCheckSumReceived = 1;
+            mAITick[1] = packet.AITick;
+            mCheckSumBuffer[1][(packet.AITick / 60) % 60] = packet.CheckSum;
             break;
         }
     }
@@ -925,12 +925,12 @@ void cGameComm::pingServer(unsigned int address, int seconds)
         mNumPings = 0;
         mPingAddress = address;
         mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, address, D_00481380, 0xE);
-        Unknown0BC = 4;
+        mPingDelay = 4;
         mPingTimer = seconds * 60;
-        Unknown13C = 0;
+        mPingReplied = 0;
     }
     if (!cCommSystem::mCommSystem->mBroadBand) {
-        Unknown13C = 1;
+        mPingReplied = 1;
     }
 }
 #endif
@@ -1118,7 +1118,7 @@ void cGameComm::gameStartRace()
         if (buddy) {
             buddy->setPresence(1, 9, LobbyMan::mLobbyMan->Unknown98, 0, 0);
         }
-        Unknown034 = SSXApp->TimerTick / SSXApp->TimerHz;
+        StartSec = SSXApp->TimerTick / SSXApp->TimerHz;
         mRaceInProgress = true;
         Unknown094 = 0;
     }
@@ -1137,8 +1137,8 @@ void cGameComm::gameEnded()
     if (LocalEndSec == 0) {
         LocalEndSec = SSXApp->TimerTick / SSXApp->TimerHz;
     }
-    if (Unknown03C == 0) {
-        Unknown03C = SSXApp->TimerTick / SSXApp->TimerHz;
+    if (RemoteEndSec == 0) {
+        RemoteEndSec = SSXApp->TimerTick / SSXApp->TimerHz;
     }
 }
 #endif
@@ -1193,7 +1193,7 @@ void cGameComm::sendControllerUnpluggedCmd()
     if (!mError && mConnected) {
         tGameCmdPacket packet;
         packet.Cmd = 2;
-        Unknown054[0]++;
+        mUnplugCount[0]++;
         writePacket(3, &packet, sizeof(packet));
     }
 }
@@ -1213,7 +1213,7 @@ void cGameComm::sendChat(const char* text)
 INCLUDE_ASM("network/gamecomm", updateMessageDisplay__9cGameComm);
 #ifdef SKIP_ASM
 // Shows or hides the HUD's network message: "other player paused" while the other machine is in its pause
-// menu, "waiting for player" while this one waits. Unknown098 is the message shown (0 none, 1 paused, 2 waiting).
+// menu, "waiting for player" while this one waits. mMessageDisplay is the message shown (0 none, 1 paused, 2 waiting).
 void cGameComm::updateMessageDisplay()
 {
     unsigned short text[0x80];
@@ -1234,48 +1234,48 @@ void cGameComm::updateMessageDisplay()
     } else {
         strcpy(text, SSXApp->getFELocale()->getString("kT_OVRCMNWaitPlayer"));
     }
-    switch (Unknown098) {
+    switch (mMessageDisplay) {
     case 0:
         if (!mPauseMenu[0]) {
             if (mPauseMenu[1]) {
                 tAIState state = SSXApp->getGame()->getAI()->getAIState();
                 if (state == AIS_Countdown || state == AIS_Race || ScriptEngine->IsNISActive()) {
                     hud->handleEvent(0xE, text);
-                    Unknown098 = 1;
+                    mMessageDisplay = 1;
                 }
             } else if (mWaitingMessage) {
                 hud->handleEvent(0xE, text);
-                Unknown098 = 2;
+                mMessageDisplay = 2;
             }
         }
         break;
     case 2:
         if (mPauseMenu[0]) {
             hud->handleEvent(0xF, 0);
-            Unknown098 = 0;
+            mMessageDisplay = 0;
         } else if (mPauseMenu[1]) {
             hud->handleEvent(0xE, text);
-            Unknown098 = 1;
+            mMessageDisplay = 1;
         } else if (!mWaitingMessage) {
             hud->handleEvent(0xF, 0);
-            Unknown098 = 0;
+            mMessageDisplay = 0;
         } else if (mUnPauseTimer > 0) {
             hud->handleEvent(0xF, 0);
-            Unknown098 = 0;
+            mMessageDisplay = 0;
         }
         break;
     case 1:
         if (SSXApp->getGame()->getCurrentState() == kGFSM_PreEvent && !ScriptEngine->IsNISActive()) {
             hud->handleEvent(0xF, 0);
-            Unknown098 = 0;
+            mMessageDisplay = 0;
         } else if (!mPauseMenu[1] || mPauseMenu[0]) {
             hud->handleEvent(0xF, 0);
-            Unknown098 = 0;
+            mMessageDisplay = 0;
         }
         break;
     default:
         hud->handleEvent(0xF, 0);
-        Unknown098 = 0;
+        mMessageDisplay = 0;
         break;
     }
 }
@@ -1290,12 +1290,12 @@ void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
     tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
     if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == 3)) {
         if (m_bInGame && !mError && mConnected && !mDesync) {
-            Unknown410[(tick / 60) % 60] = checkSum;
-            Unknown408 = tick;
-            if (Unknown400) {
-                if (Unknown404) {
-                    Unknown404 = 0;
-                    Unknown400 = 0;
+            mCheckSumBuffer[0][(tick / 60) % 60] = checkSum;
+            mAITick[0] = tick;
+            if (mCheckSumSent) {
+                if (mCheckSumReceived) {
+                    mCheckSumReceived = 0;
+                    mCheckSumSent = 0;
                 }
             } else {
                 tGameCmdPacket packet;
@@ -1303,12 +1303,12 @@ void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
                 packet.AITick = tick;
                 packet.CheckSum = checkSum;
                 writePacket(3, &packet, sizeof(packet));
-                Unknown400 = 1;
+                mCheckSumSent = 1;
             }
-            if (Unknown408 >= 0) {
-                if (Unknown40C >= 0) {
-                    int compareTick = Unknown40C < Unknown408 ? Unknown40C : Unknown408;
-                    if (Unknown410[(compareTick / 60) % 60] != Unknown500[(compareTick / 60) % 60]) {
+            if (mAITick[0] >= 0) {
+                if (mAITick[1] >= 0) {
+                    int compareTick = mAITick[1] < mAITick[0] ? mAITick[1] : mAITick[0];
+                    if (mCheckSumBuffer[0][(compareTick / 60) % 60] != mCheckSumBuffer[1][(compareTick / 60) % 60]) {
                         mDesync = true;
                     }
                 }

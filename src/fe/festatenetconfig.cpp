@@ -156,7 +156,7 @@ cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)
     Unknown710 = 0;
     Unknown714 = 0;
     Unknown718 = 0;
-    Unknown6A8 = 0;
+    CheckConnection = 0;
     mHashName = 0x31;
     gpNetConfigMemCard = cMemCard::CreateInstance();
     gpNetConfigMemCard->Init();
@@ -983,7 +983,7 @@ int cFEStateNetConfig::onNetEvent(int event, void* data)
         case 0x115:
         case 0x116: {
             tUserReply* reply = static_cast<tUserReply*>(data);
-            int code = *reinterpret_cast<int*>(&reply->Unknown08);
+            int code = *reinterpret_cast<int*>(&reply->Persona);
             if (code == 0) {
                 break;
             }
@@ -1113,7 +1113,7 @@ cFEStateAuthDNAS::cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState)
         Unknown6FC = 0;
     }
     Unknown6FC = new ("cFEStateAuthDNAS", 0x100, 0) unsigned short[length + 5];
-    Unknown6A8 = 0;
+    CheckConnection = 0;
 }
 #endif
 
@@ -1254,11 +1254,11 @@ void cFEStateAuthDNAS::onUpdate()
     }
     case 3: {
         tDNASAuth* auth = mpAuth;
-        if (auth->Unknown1C) {
+        if (auth->Authenticated) {
             cFEStateNetConfig* config = static_cast<cFEStateNetConfig*>(mpParentState);
-            const unsigned short* body = auth->Unknown450;
-            const unsigned short* footer = auth->Unknown650;
-            const unsigned short* title = auth->Unknown850;
+            const unsigned short* body = auth->Body;
+            const unsigned short* footer = auth->Footer;
+            const unsigned short* title = auth->Title;
             if (config->Unknown710) {
                 delete[] config->Unknown710;
                 config->Unknown710 = 0;
@@ -1987,7 +1987,7 @@ INCLUDE_ASM("fe/festatenetconfig", onUpdate__21cFEStateNetAccountMem);
 void cFEStateNetAccountMem::onUpdate()
 {
     sharedLoginUpdate(SharedLoginMan);
-    Unknown6D4 = SharedLoginMan->Unknown4;
+    Unknown6D4 = SharedLoginMan->Error;
     if (sharedLoginCardChanged(SharedLoginMan)) {
         Unknown6D8 = 1;
         if (Unknown6D4 == 0) {
