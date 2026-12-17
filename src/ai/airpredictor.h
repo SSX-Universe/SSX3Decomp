@@ -10,6 +10,15 @@ class cReplayFramePtr;
 
 class cAirPredictor {
 public:
+    // The flight simulation's state (PSP names and values; July 17 asserts "SimState == kSS_Sim || SimState ==
+    // kSS_SimCheckObjects").
+    enum eSimState {
+        kSS_Sim = 0,
+        kSS_SimDone = 1,
+        kSS_SimCheckObjects = 2,
+        kSS_SimCheckObjectsDone = 3,
+    };
+
     cAirPredictor();
     ~cAirPredictor();
     void reset();
@@ -23,7 +32,7 @@ public:
     void debugRender(); // PSP name; empty in retail
     void writeToReplayFrame(cReplayFramePtr* data);
     void readFromReplayFrame(cReplayFramePtr* data);
-    bool isSimDone() const { return SimState == 1 || SimState == 3; }
+    bool isSimDone() const { return SimState == kSS_SimDone || SimState == kSS_SimCheckObjectsDone; }
     float getAirTimeLeft() const { return TotalAirTime - CurAirTime; }
     float getCurrentAirTime() const { return CurAirTime; } // PSP name
     const t4Vector& getLandNormal() const { return GuessLandNormal; }
