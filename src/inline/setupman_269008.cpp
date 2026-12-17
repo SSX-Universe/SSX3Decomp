@@ -201,12 +201,6 @@ INCLUDE_ASM("inline/setupman_269008", _$_16tSetupReadyEvent);
 #endif
 
 INCLUDE_ASM("inline/setupman_269008", clone__C16tSetupReadyEvent);
-#ifdef SKIP_ASM
-online::Event* tSetupReadyEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupReadyEvent(Unknown08);
-}
-#endif
 
 INCLUDE_ASM("inline/setupman_269008", _$_18tSetupUnreadyEvent);
 #ifdef SKIP_ASM
@@ -214,9 +208,3 @@ INCLUDE_ASM("inline/setupman_269008", _$_18tSetupUnreadyEvent);
 #endif
 
 INCLUDE_ASM("inline/setupman_269008", clone__C18tSetupUnreadyEvent);
-#ifdef SKIP_ASM
-online::Event* tSetupUnreadyEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupUnreadyEvent(Unknown08);
-}
-#endif
