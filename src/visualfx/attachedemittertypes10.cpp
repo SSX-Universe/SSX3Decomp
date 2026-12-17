@@ -11,7 +11,7 @@ INCLUDE_ASM("visualfx/attachedemittertypes10", fillEmitterTypes10To19__Fv);
 // cAttachedEmitterFX_fillEmitterTypes10To19).
 void fillEmitterTypes10To19()
 {
-    tAttachedEmitterType* types = gpAttachedEmitterTypes;
+    tAttachedEmitterType* types = mEmitterDataArray;
     types[10].Particle.NumParticles = 5;
     types[10].Particle.NumBlur = 0;
     types[10].Particle.Duration = -1.0f;

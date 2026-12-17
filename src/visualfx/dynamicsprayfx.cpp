@@ -645,7 +645,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[9].Unknown[1] = 0.0f;
     Profiles[9].Unknown[2] = 0.0f;
     Profiles[9].Unknown[3] = 0.0f;
-    BoneIndices = new ("BoneIndicies", 0, 0) int[30];
+    mBoneIndicies = new ("BoneIndicies", 0, 0) int[30];
     resizeForView();
     setupEmitters();
     reset();
@@ -658,7 +658,7 @@ cDynamicSprayFX::~cDynamicSprayFX()
 {
     delete[] Emitters;
     delete[] Profiles;
-    delete[] BoneIndices;
+    delete[] mBoneIndicies;
 }
 #endif
 
@@ -706,36 +706,36 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", findBones__15cDynamicSprayFX);
 // Looks up the 30 bones emitter 9 cycles through (updateHipEmitter) and marks them found (0x80).
 void cDynamicSprayFX::findBones()
 {
-    BoneIndices[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
-    BoneIndices[1] = AnimModel->getBoneSkelIndex(0, "footleft");
-    BoneIndices[2] = AnimModel->getBoneSkelIndex(0, "shinright");
-    BoneIndices[3] = AnimModel->getBoneSkelIndex(0, "footright");
-    BoneIndices[4] = AnimModel->getBoneSkelIndex(0, "thighleft");
-    BoneIndices[5] = AnimModel->getBoneSkelIndex(0, "thighright");
-    BoneIndices[6] = AnimModel->getBoneSkelIndex(0, "hips");
-    BoneIndices[7] = AnimModel->getBoneSkelIndex(0, "lowerspine");
-    BoneIndices[8] = AnimModel->getBoneSkelIndex(0, "middlespine");
-    BoneIndices[9] = AnimModel->getBoneSkelIndex(0, "upperspine");
-    BoneIndices[10] = AnimModel->getBoneSkelIndex(0, "neck");
-    BoneIndices[11] = AnimModel->getBoneSkelIndex(0, "clavicleleft");
-    BoneIndices[12] = AnimModel->getBoneSkelIndex(0, "handright");
-    BoneIndices[13] = AnimModel->getBoneSkelIndex(0, "bicepleft");
-    BoneIndices[14] = AnimModel->getBoneSkelIndex(0, "biceptwistleft");
-    BoneIndices[15] = AnimModel->getBoneSkelIndex(0, "shinleft");
-    BoneIndices[16] = AnimModel->getBoneSkelIndex(0, "footleft");
-    BoneIndices[17] = AnimModel->getBoneSkelIndex(0, "shinright");
-    BoneIndices[18] = AnimModel->getBoneSkelIndex(0, "footright");
-    BoneIndices[19] = AnimModel->getBoneSkelIndex(0, "thighleft");
-    BoneIndices[20] = AnimModel->getBoneSkelIndex(0, "thighright");
-    BoneIndices[21] = AnimModel->getBoneSkelIndex(0, "hips");
-    BoneIndices[22] = AnimModel->getBoneSkelIndex(0, "lowerspine");
-    BoneIndices[23] = AnimModel->getBoneSkelIndex(0, "middlespine");
-    BoneIndices[24] = AnimModel->getBoneSkelIndex(0, "forearmleft");
-    BoneIndices[25] = AnimModel->getBoneSkelIndex(0, "handleft");
-    BoneIndices[26] = AnimModel->getBoneSkelIndex(0, "clavicleright");
-    BoneIndices[27] = AnimModel->getBoneSkelIndex(0, "bicepright");
-    BoneIndices[28] = AnimModel->getBoneSkelIndex(0, "biceptwistright");
-    BoneIndices[29] = AnimModel->getBoneSkelIndex(0, "forearmright");
+    mBoneIndicies[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
+    mBoneIndicies[1] = AnimModel->getBoneSkelIndex(0, "footleft");
+    mBoneIndicies[2] = AnimModel->getBoneSkelIndex(0, "shinright");
+    mBoneIndicies[3] = AnimModel->getBoneSkelIndex(0, "footright");
+    mBoneIndicies[4] = AnimModel->getBoneSkelIndex(0, "thighleft");
+    mBoneIndicies[5] = AnimModel->getBoneSkelIndex(0, "thighright");
+    mBoneIndicies[6] = AnimModel->getBoneSkelIndex(0, "hips");
+    mBoneIndicies[7] = AnimModel->getBoneSkelIndex(0, "lowerspine");
+    mBoneIndicies[8] = AnimModel->getBoneSkelIndex(0, "middlespine");
+    mBoneIndicies[9] = AnimModel->getBoneSkelIndex(0, "upperspine");
+    mBoneIndicies[10] = AnimModel->getBoneSkelIndex(0, "neck");
+    mBoneIndicies[11] = AnimModel->getBoneSkelIndex(0, "clavicleleft");
+    mBoneIndicies[12] = AnimModel->getBoneSkelIndex(0, "handright");
+    mBoneIndicies[13] = AnimModel->getBoneSkelIndex(0, "bicepleft");
+    mBoneIndicies[14] = AnimModel->getBoneSkelIndex(0, "biceptwistleft");
+    mBoneIndicies[15] = AnimModel->getBoneSkelIndex(0, "shinleft");
+    mBoneIndicies[16] = AnimModel->getBoneSkelIndex(0, "footleft");
+    mBoneIndicies[17] = AnimModel->getBoneSkelIndex(0, "shinright");
+    mBoneIndicies[18] = AnimModel->getBoneSkelIndex(0, "footright");
+    mBoneIndicies[19] = AnimModel->getBoneSkelIndex(0, "thighleft");
+    mBoneIndicies[20] = AnimModel->getBoneSkelIndex(0, "thighright");
+    mBoneIndicies[21] = AnimModel->getBoneSkelIndex(0, "hips");
+    mBoneIndicies[22] = AnimModel->getBoneSkelIndex(0, "lowerspine");
+    mBoneIndicies[23] = AnimModel->getBoneSkelIndex(0, "middlespine");
+    mBoneIndicies[24] = AnimModel->getBoneSkelIndex(0, "forearmleft");
+    mBoneIndicies[25] = AnimModel->getBoneSkelIndex(0, "handleft");
+    mBoneIndicies[26] = AnimModel->getBoneSkelIndex(0, "clavicleright");
+    mBoneIndicies[27] = AnimModel->getBoneSkelIndex(0, "bicepright");
+    mBoneIndicies[28] = AnimModel->getBoneSkelIndex(0, "biceptwistright");
+    mBoneIndicies[29] = AnimModel->getBoneSkelIndex(0, "forearmright");
     // An empty loop over the 30 indices: retail keeps it (its body was compiled out, likely an assert).
     for (int i = 0; i < 30; i++) {
     }
@@ -1243,7 +1243,7 @@ void cDynamicSprayFX::updateHipEmitter()
         float alpha = clampf(strength, 0.0f, 1.0f);
         t4Vector colour = SprayColour;
         colour.w = alpha;
-        t4Matrix& bone = AnimModel->SkelMatrices[BoneIndices[CurrentBone]];
+        t4Matrix& bone = AnimModel->SkelMatrices[mBoneIndicies[CurrentBone]];
         t4Vector position = bone.getOffset();
         t4Vector velocity = Velocity * Profiles[9].Unknown[0];
         emitter->update(&position, &velocity, &colour, true, 1.0f / 60.0f);

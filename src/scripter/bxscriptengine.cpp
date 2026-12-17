@@ -33,10 +33,10 @@ cBXScriptEngine::~cBXScriptEngine()
 INCLUDE_ASM("scripter/bxscriptengine", SetupBXEngine__15cBXScriptEngineiii);
 #ifdef SKIP_ASM
 // Creates the sequencer (with its script heap) and the script database.
-void cBXScriptEngine::SetupBXEngine(int scriptDatabaseSize, int maxScripts, int heapSize)
+void cBXScriptEngine::SetupBXEngine(int scriptDatabaseSize, int maxUniqueAnimPlayers, int heapSize)
 {
     mpInSeqHeap = new ("InSeqHeap", 0, 0) char[heapSize];
-    mpInSeq = new ("InSeq", 0, 0) cInSeq(mpInSeqHeap, heapSize, maxScripts, this);
+    mpInSeq = new ("InSeq", 0, 0) cInSeq(mpInSeqHeap, heapSize, maxUniqueAnimPlayers, this);
     mScriptDatabaseSize = scriptDatabaseSize;
     mpScriptDatabase = new ("BXScriptDatabase", 0, 0) tBXScriptState[scriptDatabaseSize];
     for (int i = 0; i < mScriptDatabaseSize; i++) {

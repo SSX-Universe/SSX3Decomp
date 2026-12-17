@@ -7,7 +7,7 @@
 #include "ai/rideranim.h"
 #include "animation/animmodel.h"
 
-tAttachedEmitterType* gpAttachedEmitterTypes = 0;
+tAttachedEmitterType* mEmitterDataArray = 0;
 int gNumAttachedEmitters = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -33,7 +33,7 @@ INCLUDE_ASM("visualfx/attachedemitterfx", initAttachedEmitterTypes__Fv);
 #ifdef SKIP_ASM
 void initAttachedEmitterTypes()
 {
-    gpAttachedEmitterTypes = reinterpret_cast<tAttachedEmitterType*>(
+    mEmitterDataArray = reinterpret_cast<tAttachedEmitterType*>(
         new ("AttachedEmitterTypeData", 0, 0) char[20 * sizeof(tAttachedEmitterType)]);
     fillEmitterTypes0To9();
     fillEmitterTypes10To19();
@@ -46,8 +46,8 @@ void purgeAttachedEmitterTypes()
 {
     func_002F8FF8();
     func_002FA5F8();
-    delete[] gpAttachedEmitterTypes;
-    gpAttachedEmitterTypes = 0;
+    delete[] mEmitterDataArray;
+    mEmitterDataArray = 0;
 }
 #endif
 
@@ -250,7 +250,7 @@ int cAttachedEmitterFX::addEmitter(int type, int unknown)
             mEmitters[i] = new ("cAttachedDynamicEmitter", 0, 0) cAttachedDynamicEmitter;
             mEmitters[i]->Unknown200 = unknown;
             mEmitters[i]->Unknown204 = 0;
-            mEmitters[i]->mType = gpAttachedEmitterTypes + type;
+            mEmitters[i]->mType = mEmitterDataArray + type;
             mEmitters[i]->setupEmitter(reinterpret_cast<const tParticleData*>(mEmitters[i]->mType),
                                        mEmitters[i]->m_emitter.SeedX0);
             mEmitters[i]->reset();

@@ -1472,7 +1472,7 @@ cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine* engine, cUIState* parent
         UnknownB0C = 0xB;
         break;
     case 3: {
-        const char* account = gLoginWorkBuffer;
+        const char* account = AccountData.strAccountName;
         const char* accountPassword = account + 0x11;
         if (account) {
             strcpy(Unknown6E0, account);
@@ -1895,7 +1895,7 @@ void cFEStateNetAccountMem::updateLoadForDelete()
     int state = SharedLoginMan->State;
     bool done = state == 4;
     if (done) {
-        if (strcmp(gLoginWorkBuffer, Unknown6E0) == 0 && strcmp(gLoginWorkBuffer + 0x11, Unknown6F1) == 0) {
+        if (strcmp(AccountData.strAccountName, Unknown6E0) == 0 && strcmp(AccountData.strAccountPassword, Unknown6F1) == 0) {
             setStep(0x15);
         } else {
             Unknown6D4 = 0x18;

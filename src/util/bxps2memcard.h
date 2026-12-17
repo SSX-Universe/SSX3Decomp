@@ -190,21 +190,21 @@ public:
     /* 0x000C */ int Device; // the current device
     /* 0x0010 */ int InfoDevice; // the device CheckDevice asked about; the info result goes to its Devices entry
     /* 0x0014 */ int MaxFiles;
-    /* 0x0018 */ int FileHandle; // the open file (libmc), -1 for none
+    /* 0x0018 */ int mFileDescriptor; // the open file (libmc), -1 for none
     /* 0x001C */ int DeleteSlot;
     /* 0x0020 */ int TransferSize;
     /* 0x0024 */ int SaveDataSize;
     /* 0x0028 */ int FileSlot; // the Files entry being worked on
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ void* LoadBuffer; // the data of LoadHandle's file; the destructor frees it (MEM_free)
+    /* 0x0030 */ void* LoadBuffer; // the data of mIconFileHandle's file; the destructor frees it (MEM_free)
     /* 0x0034 */ int LoadSize;
-    /* 0x0038 */ int LoadHandle; // an ASYNCFILE load, -1 for none
+    /* 0x0038 */ int mIconFileHandle; // an ASYNCFILE load, -1 for none
     /* 0x003C */ int Unknown003C;
     /* 0x0040 */ int InfoPending; // non-zero while a card info request is running
     /* 0x0044 */ int ReadFailed;
     /* 0x0048 */ int WriteFailed;
     /* 0x004C */ int Unknown004C;
-    /* 0x0050 */ int NumDirEntries; // the DirEntries to look through
+    /* 0x0050 */ int mNumDirTable; // the DirEntries to look through
     /* 0x0054 */ int NumDirFound; // the entries the last directory read found (libmc sync result)
     /* 0x0058 */ char TitleString[0x21];
     /* 0x0079 */ char IconPath[0x40]; // the path of the icon file being read or written
@@ -219,7 +219,7 @@ public:
     /* 0x0490 */ int FileSize;           // its FileSizeByte
     /* 0x0494 */ char Unknown0494[0x2C];
     /* 0x04C0 */ sceMcTblGetDir DirEntries[0x40];
-    /* 0x14C0 */ char ProductCode[0x20];
+    /* 0x14C0 */ char mSourceIconPath[0x20];
     /* 0x14E0 */ int OpenMode; // the libmc open mode
     /* 0x14E4 */ int SeekOffset;
     /* 0x14E8 */ int SeekOrigin;

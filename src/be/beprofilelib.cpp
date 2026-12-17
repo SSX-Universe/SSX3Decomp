@@ -28,9 +28,9 @@ void cBEProfileLib::copy(const cBEProfileLib* source)
 {
     for (int i = 0; i < 10; i++) {
         cBEProfileLib* record = &this[i];
-        short* map = record->mpSlotIndex;
+        short* map = record->mpBoltsMap;
         MEM_copy(record, &source[i], sizeof(cBEProfileLib));
-        record->mpSlotIndex = map;
+        record->mpBoltsMap = map;
         for (int j = 0; j < gTotalNumBolts; j++) {
             map[j] = -1;
         }

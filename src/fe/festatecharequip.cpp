@@ -884,7 +884,7 @@ void cFEStateCharEquip::updateHelpText()
                     cBEProfileLib* career =
                         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                             ->getCareer(mUserNum, mCharID);
-                    int slot = career->mpSlotIndex[item->mId];
+                    int slot = career->mpBoltsMap[item->mId];
                     tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
                     if (!(mCurrentPolyCount + mRowWidth[index - mpMenu->mScrollItemOffset] > gMaxRowWidth)) {
                         // Both sides use the same string; retail still tests the flag.
@@ -1043,7 +1043,7 @@ int cFEStateCharEquip::hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int 
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
         if (bolt->Flags & 4) {
-            int slot = profile->mpSlotIndex[bolt->BoltID];
+            int slot = profile->mpBoltsMap[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->mSlots[slot] : 0;
             if ((entry->Flags & 2) && !(bolt->Flags & 0x20))
                 return 1;
@@ -1062,7 +1062,7 @@ int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, in
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
         if (bolt->Flags & 4) {
-            int slot = profile->mpSlotIndex[bolt->BoltID];
+            int slot = profile->mpBoltsMap[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->mSlots[slot] : 0;
             if (!(entry->Flags & 2) && bolt->StoreID == mStoreNum && !(bolt->Flags & 0x20))
                 return 0;
@@ -1240,7 +1240,7 @@ void cFEStateCharEquip::drawEquipRow(int row)
         cBEBoltInterface* bolts =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
         cBEProfileLib* career = bolts->getCareer(mUserNum, mCharID);
-        int slot = career->mpSlotIndex[item->mId];
+        int slot = career->mpBoltsMap[item->mId];
         tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
         tEmptySlot saved[525];
         MEM_copy(saved, career->mSlots, sizeof(saved));
@@ -1391,7 +1391,7 @@ bool cFEStateCharEquip::equipSelectedItem()
     cBEBoltInterface* bolts =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEProfileLib* career = bolts->getCareer(mUserNum, mCharID);
-    int slot = career->mpSlotIndex[item->mId];
+    int slot = career->mpBoltsMap[item->mId];
     tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
     int flags = entry->Flags & 4;
     if (bolts->setEquipped(mUserNum, mCharID, item->mId, flags == 0)) {

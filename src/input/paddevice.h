@@ -10,8 +10,8 @@
 class cPadDevice {
 public:
     virtual ~cPadDevice() {}
-    // Fills buttons with up to maxButtons values and returns how many.
-    virtual int sampleButtons(float* buttons, int maxButtons) = 0;
+    // Fills buttons with up to maxbuttons values and returns how many.
+    virtual int sampleButtons(float* buttons, int maxbuttons) = 0;
     virtual int numActuators();
     virtual void setActuator(int actuator, float strength);
     void clearAllVibrations();

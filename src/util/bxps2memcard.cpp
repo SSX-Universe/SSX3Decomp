@@ -63,11 +63,11 @@ void cPS2MemCard::Init()
     gMcInfoType = 0;
     gMcInfoFree = 0;
     gLastMcSyncResult = 0;
-    FileHandle = -1;
+    mFileDescriptor = -1;
     DeleteSlot = -1;
-    LoadHandle = -1;
+    mIconFileHandle = -1;
     MaxFiles = 6;
-    NumDirEntries = 0;
+    mNumDirTable = 0;
     NumDirFound = 0;
     TransferSize = 0;
     SaveDataSize = 0;
@@ -96,7 +96,7 @@ void cPS2MemCard::Init()
     MEM_fill(Unknown0480, 0, 0x40);
     MEM_fill(Files, 0, sizeof(Files));
     MEM_fill(DirEntries, 0, sizeof(DirEntries));
-    MEM_fill(ProductCode, 0, sizeof(ProductCode));
+    MEM_fill(mSourceIconPath, 0, sizeof(mSourceIconPath));
 }
 #endif
 
@@ -436,13 +436,13 @@ void cPS2MemCard::SetState(int state)
             MEM_free(LoadBuffer);
             LoadBuffer = 0;
         }
-        if (FileHandle >= 0) {
-            int result = func_00409E70(FileHandle);
+        if (mFileDescriptor >= 0) {
+            int result = func_00409E70(mFileDescriptor);
             gLastMcSyncResult = result;
             if (result >= 0) {
                 SetState(2);
             }
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         TransferData = 0;
         DeleteSlot = -1;
@@ -466,7 +466,7 @@ void cPS2MemCard::SetState(int state)
         sprintf(path, "%s/%s", FilePath, "icon.sys");
         int result = func_00409D10(Device, 0, path, 0x203);
         gLastMcSyncResult = result;
-        FileHandle = -1;
+        mFileDescriptor = -1;
         if (result < 0) {
             SetState(1);
         }
@@ -490,7 +490,7 @@ void cPS2MemCard::SetState(int state)
         strcpy(gMemCardIconSys.ListIcon, kMemCardIconFiles[0]);
         strcpy(gMemCardIconSys.CopyIcon, kMemCardIconFiles[1]);
         strcpy(gMemCardIconSys.DeleteIcon, kMemCardIconFiles[2]);
-        int result = func_0040A1A8(FileHandle, &gMemCardIconSys, 0x3C4);
+        int result = func_0040A1A8(mFileDescriptor, &gMemCardIconSys, 0x3C4);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
@@ -498,13 +498,13 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 39: {
-        int result = func_00409E70(FileHandle);
+        int result = func_00409E70(mFileDescriptor);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetState(1);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
@@ -517,8 +517,8 @@ void cPS2MemCard::SetState(int state)
             LoadBuffer = 0;
         }
         int icon = func_unknownIconIndex(State, 44, 48);
-        sprintf(path, "%s/%s", ProductCode, kMemCardIconFiles[icon]);
-        LoadHandle = (int)ASYNCFILE_load(path, 0x100);
+        sprintf(path, "%s/%s", mSourceIconPath, kMemCardIconFiles[icon]);
+        mIconFileHandle = (int)ASYNCFILE_load(path, 0x100);
         break;
     }
     case 41:
@@ -530,17 +530,17 @@ void cPS2MemCard::SetState(int state)
         int result = func_00409D10(Device, 0, path, 0x203);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetState(1);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
     case 42:
     case 46:
     case 50: {
-        int result = func_0040A1A8(FileHandle, LoadBuffer, LoadSize);
+        int result = func_0040A1A8(mFileDescriptor, LoadBuffer, LoadSize);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
@@ -554,13 +554,13 @@ void cPS2MemCard::SetState(int state)
             MEM_free(LoadBuffer);
             LoadBuffer = 0;
         }
-        int result = func_00409E70(FileHandle);
+        int result = func_00409E70(mFileDescriptor);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetState(1);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
@@ -568,15 +568,15 @@ void cPS2MemCard::SetState(int state)
         int result = func_00409D10(Device, 0, FilePath, 0x203);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetState(1);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
     case 23: {
-        int result = func_0040A1A8(FileHandle, TransferData, TransferSize);
+        int result = func_0040A1A8(mFileDescriptor, TransferData, TransferSize);
         gLastMcSyncResult = result;
         TransferData = 0;
         TransferSize = 0;
@@ -586,14 +586,14 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 24:
-        if (FileHandle >= 0) {
-            int result = func_00409E70(FileHandle);
+        if (mFileDescriptor >= 0) {
+            int result = func_00409E70(mFileDescriptor);
             gLastMcSyncResult = result;
             if (result < 0) {
-                FileHandle = -1;
+                mFileDescriptor = -1;
                 SetState(1);
             } else {
-                FileHandle = -1;
+                mFileDescriptor = -1;
             }
         } else {
             SetState(25);
@@ -603,14 +603,14 @@ void cPS2MemCard::SetState(int state)
         ReadFailed = 0;
         int result = func_00409D10(Device, 0, FilePath, 1);
         gLastMcSyncResult = result;
-        FileHandle = -1;
+        mFileDescriptor = -1;
         if (result != 0) {
             SetState(1);
         }
         break;
     }
     case 29: {
-        int result = func_0040A090(FileHandle, TransferData, TransferSize);
+        int result = func_0040A090(mFileDescriptor, TransferData, TransferSize);
         gLastMcSyncResult = result;
         if (result != 0) {
             SetState(1);
@@ -618,14 +618,14 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 30:
-        if (FileHandle >= 0) {
-            int result = func_00409E70(FileHandle);
+        if (mFileDescriptor >= 0) {
+            int result = func_00409E70(mFileDescriptor);
             gLastMcSyncResult = result;
             if (result < 0) {
-                FileHandle = -1;
+                mFileDescriptor = -1;
                 SetState(1);
             } else {
-                FileHandle = -1;
+                mFileDescriptor = -1;
             }
         } else {
             SetState(31);
@@ -684,16 +684,16 @@ void cPS2MemCard::SetState(int state)
         int result = func_00409D10(Device, 0, IconPath, 1);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetBadFile(FileSlot);
             SetState(16);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
     case 10: {
-        int result = func_0040A090(FileHandle, &gMemCardIconSys, 0x3C4);
+        int result = func_0040A090(mFileDescriptor, &gMemCardIconSys, 0x3C4);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetBadFile(FileSlot);
@@ -702,12 +702,12 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 9: {
-        int result = func_00409E70(FileHandle);
+        int result = func_00409E70(mFileDescriptor);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
@@ -741,13 +741,13 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 15: {
-        int result = func_00409E70(FileHandle);
+        int result = func_00409E70(mFileDescriptor);
         gLastMcSyncResult = result;
         if (result < 0) {
-            FileHandle = -1;
+            mFileDescriptor = -1;
             SetState(16);
         } else {
-            FileHandle = -1;
+            mFileDescriptor = -1;
         }
         break;
     }
@@ -863,7 +863,7 @@ INCLUDE_ASM("util/bxps2memcard", ClearFiles__11cPS2MemCard);
 #ifdef SKIP_ASM
 void cPS2MemCard::ClearFiles()
 {
-    NumDirEntries = 0;
+    mNumDirTable = 0;
     NumDirFound = 0;
     MEM_fill(Unknown0480, 0, 0x40);
     MEM_fill(Files, 0, sizeof(Files));
@@ -1038,7 +1038,7 @@ void ShiftJISToAscii(void* self, char* dst, const short* src);
 void cPS2MemCard::Update()
 {
     if (Devices[Device].Formatted == 0) {
-        NumDirEntries = 0;
+        mNumDirTable = 0;
         NumDirFound = 0;
         MEM_fill(Files, 0, sizeof(Files));
     }
@@ -1157,12 +1157,12 @@ void cPS2MemCard::Update()
         break;
     case 6: {
         int i;
-        NumDirEntries = MaxFiles;
+        mNumDirTable = MaxFiles;
         MEM_fill(Files, 0, sizeof(Files));
         for (i = 0; i < MaxFiles; i++) {
             unsigned char digit = i + '1';
             int j;
-            for (j = 0; j < NumDirEntries; j++) {
+            for (j = 0; j < mNumDirTable; j++) {
                 int length = strlen(DirEntries[j].EntryName);
                 if (length != 0 && static_cast<unsigned char>(DirEntries[j].EntryName[length - 1]) == digit) {
                     strcpy(Files[i].Name, DirEntries[j].EntryName);
@@ -1175,7 +1175,7 @@ void cPS2MemCard::Update()
         return;
     }
     case 8:
-        FileHandle = gLastMcSyncResult;
+        mFileDescriptor = gLastMcSyncResult;
         SetState(10);
         return;
     case 10:
@@ -1242,12 +1242,12 @@ void cPS2MemCard::Update()
     case 40:
     case 44:
     case 48:
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) {
+        if (ASYNCFILE_getstatus(mIconFileHandle) != 1) {
             return;
         }
         LoadBuffer = 0;
         LoadSize = 0;
-        ASYNCFILE_release(LoadHandle, &LoadBuffer, &LoadSize);
+        ASYNCFILE_release(mIconFileHandle, &LoadBuffer, &LoadSize);
         SetState(State + 1);
         return;
     case 22:
@@ -1256,7 +1256,7 @@ void cPS2MemCard::Update()
     case 41:
     case 45:
     case 49:
-        FileHandle = gLastMcSyncResult;
+        mFileDescriptor = gLastMcSyncResult;
         SetState(State + 1);
         return;
     case 20:
@@ -1327,31 +1327,31 @@ void cPS2MemCard::Update()
         StartOpen();
         return;
     case 73:
-        if (DidErrorOccur() || FileHandle < 0) {
+        if (DidErrorOccur() || mFileDescriptor < 0) {
             break;
         }
         StartClose();
         return;
     case 65:
-        if (DidErrorOccur() || FileHandle < 0) {
+        if (DidErrorOccur() || mFileDescriptor < 0) {
             break;
         }
         StartSeek();
         return;
     case 71:
-        if (DidErrorOccur() || FileHandle < 0) {
+        if (DidErrorOccur() || mFileDescriptor < 0) {
             break;
         }
         StartFlush();
         return;
     case 67:
-        if (DidErrorOccur() || FileHandle < 0) {
+        if (DidErrorOccur() || mFileDescriptor < 0) {
             break;
         }
         StartRead();
         return;
     case 69:
-        if (DidErrorOccur() || FileHandle < 0) {
+        if (DidErrorOccur() || mFileDescriptor < 0) {
             break;
         }
         StartWrite();
@@ -1371,12 +1371,12 @@ void cPS2MemCard::Update()
     case 64: {
         int result = gLastMcSyncResult;
         State = 0;
-        FileHandle = result;
+        mFileDescriptor = result;
         break;
     }
     case 74:
         State = 0;
-        FileHandle = -1;
+        mFileDescriptor = -1;
         break;
     case 52:
     case 53:
@@ -1580,7 +1580,7 @@ INCLUDE_ASM("util/bxps2memcard", SetFileSlotInfo__11cPS2MemCardPCci);
 void cPS2MemCard::SetFileSlotInfo(const char* name, int unknown)
 {
     if (unknown == 0) {
-        strcpy(ProductCode, name);
+        strcpy(mSourceIconPath, name);
     }
 }
 #endif
@@ -1753,7 +1753,7 @@ INCLUDE_ASM("util/bxps2memcard", StartOpen__11cPS2MemCard);
 // Starts opening the file.
 void cPS2MemCard::StartOpen()
 {
-    FileHandle = -1;
+    mFileDescriptor = -1;
     gLastMcSyncResult = func_00409D10(Device, 0, FilePath, OpenMode);
     if (gLastMcSyncResult < 0) {
         SetState(1);
@@ -1776,7 +1776,7 @@ INCLUDE_ASM("util/bxps2memcard", StartClose__11cPS2MemCard);
 // Starts closing the file.
 void cPS2MemCard::StartClose()
 {
-    gLastMcSyncResult = func_00409E70(FileHandle);
+    gLastMcSyncResult = func_00409E70(mFileDescriptor);
     SetState(0x4A);
 }
 #endif
@@ -1796,7 +1796,7 @@ INCLUDE_ASM("util/bxps2memcard", StartSeek__11cPS2MemCard);
 // Starts seeking in the file.
 void cPS2MemCard::StartSeek()
 {
-    gLastMcSyncResult = func_00409F28(FileHandle, SeekOffset, SeekOrigin);
+    gLastMcSyncResult = func_00409F28(mFileDescriptor, SeekOffset, SeekOrigin);
     if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
@@ -1818,7 +1818,7 @@ INCLUDE_ASM("util/bxps2memcard", StartFlush__11cPS2MemCard);
 // Starts flushing the file.
 void cPS2MemCard::StartFlush()
 {
-    gLastMcSyncResult = func_0040AB80(FileHandle);
+    gLastMcSyncResult = func_0040AB80(mFileDescriptor);
     if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
@@ -1842,7 +1842,7 @@ INCLUDE_ASM("util/bxps2memcard", StartRead__11cPS2MemCard);
 // Starts reading the file.
 void cPS2MemCard::StartRead()
 {
-    gLastMcSyncResult = func_0040A090(FileHandle, TransferData, SaveDataSize);
+    gLastMcSyncResult = func_0040A090(mFileDescriptor, TransferData, SaveDataSize);
     if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {
@@ -1866,7 +1866,7 @@ INCLUDE_ASM("util/bxps2memcard", StartWrite__11cPS2MemCard);
 // Starts writing the file.
 void cPS2MemCard::StartWrite()
 {
-    gLastMcSyncResult = func_0040A1A8(FileHandle, TransferData, SaveDataSize);
+    gLastMcSyncResult = func_0040A1A8(mFileDescriptor, TransferData, SaveDataSize);
     if (gLastMcSyncResult < 0) {
         SetState(1);
     } else {

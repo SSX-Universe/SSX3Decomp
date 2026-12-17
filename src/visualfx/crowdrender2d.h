@@ -46,7 +46,7 @@ struct tCrowdAnim {
 };
 
 // The texture sets in .data (one).
-extern tCrowdAnim gCrowdTexSets[1];
+extern tCrowdAnim mAnimTable[1];
 // The shape file's name.
 extern const char D_004875C0[];
 

@@ -315,7 +315,7 @@ int cRider::getEquippedBolts(tCharBolt** bolts)
     int total = db->getNumCharBolts(character);
     tCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < total; i++, bolt++) {
-        int index = career->mpSlotIndex[bolt->BoltID];
+        int index = career->mpBoltsMap[bolt->BoltID];
         tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
         if (item->isEquipped()) {
             bolts[count++] = bolt;
