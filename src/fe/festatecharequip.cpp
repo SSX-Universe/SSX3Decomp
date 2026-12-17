@@ -152,56 +152,56 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-    mCategory = players->getPlayerCharID(mUserNum);
+    mCharID = players->getPlayerCharID(mUserNum);
     if (equip)
-        mMode = 1;
+        mEquipMode = 1;
     else
-        mMode = 0;
+        mEquipMode = 0;
     mNumItems = 0;
-    Unknown960[0] = 0;
-    mLoaded = 0;
+    mLargePreviewFileName[0] = 0;
+    mIconsLoaded = 0;
     mpTitleText = 0;
     mpHelpText = 0;
-    mpBuyText = 0;
-    mpButtonIcon = 0;
-    mpHeadingText = 0;
+    mpButtonHelpText = 0;
+    mpButtonHelpIcon = 0;
+    mpHeading = 0;
     mpMenu = 0;
     mpMoneyGroup = 0;
-    mpPriceText = 0;
-    mpItemCostText = 0;
+    mpBank = 0;
+    mpCost = 0;
     mpPointsGroup = 0;
-    mpScrollThumb = 0;
+    mpPointsBar = 0;
     mpPointsBarValue = 0;
     mpPointsCost = 0;
     mBoardRotation = 0;
-    Unknown95C = -1;
-    mFileSlot = -1;
-    mIconTexture = -1;
-    mPreviewSlot = -1;
-    mPreviewTexture = -1;
-    mOldPreviewTexture = -1;
+    mLargePreviewDelay = -1;
+    mIconsFileIndex = -1;
+    mIconTextureID = -1;
+    mPreviewTextureFileIndex = -1;
+    mPreviewTextureID = -1;
+    mOldPreviewTextureID = -1;
     mCameraState = 1;
     MEM_fill(mFolderStack, gRootBoltFolder, 0x50);
     mCurrentStackPos = 0;
     for (int i = 0; i < 6; i++) {
-        mpRowText[i] = 0;
-        mpRowIcon[i] = 0;
+        mpBoltNameWidgets[i] = 0;
+        mpBoltCheckWidgets[i] = 0;
         mRowWidth[i] = 0xFFFE7961;
     }
     mpSmallIconPreviewGroup = 0;
-    mpIcon = 0;
-    mpPreviewIcon = 0;
-    mpAffordElement = getEngine()->getElement(GetHashValue32("dollargreen"));
-    mpTooDearElement = getEngine()->getElement(GetHashValue32("dollarred"));
-    UnknownA98 = getEngine()->getElement(GetHashValue32("checkbox"));
-    UnknownA9C = getEngine()->getElement(GetHashValue32("empty box"));
-    mpFolderElement = 0;
-    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, mCategory, 1);
-    mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
-                 ->getMoney(mUserNum, static_cast<eBECharacters>(mCategory));
+    mpSmallBoltIcon = 0;
+    mpLargePreview = 0;
+    mpGreenDollarSignElem = getEngine()->getElement(GetHashValue32("dollargreen"));
+    mpRedDollarSignElem = getEngine()->getElement(GetHashValue32("dollarred"));
+    mpCheckMarkElem = getEngine()->getElement(GetHashValue32("checkbox"));
+    mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
+    mpPlusElem = 0;
+    SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, mCharID, 1);
+    mMoneyAvailable = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
+                 ->getMoney(mUserNum, static_cast<eBECharacters>(mCharID));
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    bolts->markEquippedSlots(mUserNum, mCategory);
-    mScrollValue = bolts->getEquippedBoltTotal(mUserNum, mCategory);
+    bolts->markEquippedSlots(mUserNum, mCharID);
+    mCurrentPolyCount = bolts->getEquippedBoltTotal(mUserNum, mCharID);
     mCanSwitchMode = canSwitch;
     if (equip || canSwitch) {
         switch (players->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
@@ -228,8 +228,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
         mStoreNum = -1;
     }
     buildItemList(gRootBoltFolder);
-    const char* iconFile = bolts->getIconFile(mCategory);
-    mFileSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, iconFile, 9, 1, 0);
+    const char* iconFile = bolts->getIconFile(mCharID);
+    mIconsFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCharID, iconFile, 9, 1, 0);
 }
 #endif
 
@@ -237,19 +237,19 @@ INCLUDE_ASM("fe/festatecharequip", _$_17cFEStateCharEquip);
 #ifdef SKIP_ASM
 cFEStateCharEquip::~cFEStateCharEquip()
 {
-    if (mFileSlot >= 0) {
-        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCategory, mFileSlot);
-        mFileSlot = -1;
+    if (mIconsFileIndex >= 0) {
+        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCharID, mIconsFileIndex);
+        mIconsFileIndex = -1;
     }
-    if (mIconTexture >= 0)
-        cGraphicsMan::TheGraphicsMan->RemoveTexture(mIconTexture);
-    mIconTexture = -1;
+    if (mIconTextureID >= 0)
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mIconTextureID);
+    mIconTextureID = -1;
     cancelLargePreviewLoad();
-    if (mPreviewTexture >= 0)
-        cGraphicsMan::TheGraphicsMan->RemoveTexture(mPreviewTexture);
-    if (mOldPreviewTexture >= 0)
-        cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTexture);
-    mOldPreviewTexture = mPreviewTexture = -1;
+    if (mPreviewTextureID >= 0)
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mPreviewTextureID);
+    if (mOldPreviewTextureID >= 0)
+        cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTextureID);
+    mOldPreviewTextureID = mPreviewTextureID = -1;
 }
 #endif
 
@@ -296,7 +296,7 @@ INCLUDE_ASM("fe/festatecharequip", onGainFocus__17cFEStateCharEquipP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::onGainFocus(cUIState* previous)
 {
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (equipping)
         initStorePreview();
     else
@@ -323,7 +323,7 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("title equip character")) {
         mpTitleText = static_cast<cUIText*>(widget);
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping)
             mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
         else
@@ -332,48 +332,48 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpHelpText = static_cast<cUIText*>(widget);
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("btext5")) {
-        mpBuyText = static_cast<cUIText*>(widget);
+        mpButtonHelpText = static_cast<cUIText*>(widget);
         if (mCanSwitchMode) {
-            bool equipping = mMode == 1;
+            bool equipping = mEquipMode == 1;
             if (equipping)
-                mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
+                mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
             else
-                mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
+                mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
         } else {
             widget->setVisible(false);
         }
     } else if (hashName == GetHashValue32("ps2sq") || hashName == GetHashValue32("xby")
                || hashName == GetHashValue32("ngcy")) {
-        mpButtonIcon = widget;
+        mpButtonHelpIcon = widget;
         if (!mCanSwitchMode)
             widget->setVisible(false);
     } else if (hashName == GetHashValue32("heading")) {
-        mpHeadingText = static_cast<cUIText*>(widget);
+        mpHeading = static_cast<cUIText*>(widget);
         updateHeading(gRootBoltFolder);
     } else if (hashName == GetHashValue32("MnuGroups")) {
         mpMenu = static_cast<cUIMenu*>(widget);
         mpMenu->setScrollableMenu(mNumItems);
     } else if (hashName == GetHashValue32("buytotals")) {
         mpMoneyGroup = widget;
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (!equipping)
             widget->setVisible(false);
     } else if (hashName == GetHashValue32("1right")) {
-        mpPriceText = static_cast<cUIText*>(widget);
+        mpBank = static_cast<cUIText*>(widget);
         updateBankWidget();
     } else if (hashName == GetHashValue32("2right")) {
-        mpItemCostText = static_cast<cUIText*>(widget);
-        mpItemCostText->setAsciiString("");
+        mpCost = static_cast<cUIText*>(widget);
+        mpCost->setAsciiString("");
     } else if (hashName == GetHashValue32("bolt01")) {
-        mpIcon = static_cast<cUIIcon*>(widget);
+        mpSmallBoltIcon = static_cast<cUIIcon*>(widget);
     } else if (hashName == GetHashValue32("barandpoints")) {
         mpPointsGroup = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("overbar")) {
-        mpScrollThumb = widget;
+        mpPointsBar = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("overbar2")) {
-        mpOutfitBar = widget;
+        mpPointsEquipBar = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("equip points")) {
         mpPointsBarValue = widget;
@@ -384,28 +384,28 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpPointsCost = widget;
         static_cast<cUIText*>(widget)->setAsciiString("");
     } else if (hashName == GetHashValue32("largeshape")) {
-        mpPreviewIcon = static_cast<cUIIcon*>(widget);
+        mpLargePreview = static_cast<cUIIcon*>(widget);
         widget->setVisible(false);
     } else {
         for (int i = 0; i < 6; i++) {
             if (hashName == GetHashValue32(kEquipCheckWidgetNames[i])) {
-                mpRowText[i] = static_cast<cUIText*>(widget);
+                mpBoltNameWidgets[i] = static_cast<cUIText*>(widget);
                 widget->setMiscData(i);
                 if (i < mNumItems) {
-                    bool equipping = mMode == 1;
+                    bool equipping = mEquipMode == 1;
                     if (equipping)
                         drawBuyRow(i);
                     else
                         drawEquipRow(i);
                 } else {
-                    mpRowText[i]->setVisible(false);
+                    mpBoltNameWidgets[i]->setVisible(false);
                 }
                 return;
             }
             if (hashName == GetHashValue32(kEquipCheckIconNames[i])) {
-                mpRowIcon[i] = static_cast<cUIIcon*>(widget);
+                mpBoltCheckWidgets[i] = static_cast<cUIIcon*>(widget);
                 if (i < mNumItems) {
-                    bool equipping = mMode == 1;
+                    bool equipping = mEquipMode == 1;
                     if (equipping)
                         drawBuyRow(i);
                     else
@@ -448,8 +448,8 @@ INCLUDE_ASM("fe/festatecharequip", onUpdate__17cFEStateCharEquip);
 void cFEStateCharEquip::onUpdate()
 {
     cUIState::onUpdate();
-    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCategory, mFileSlot)) {
-        mLoaded = 1;
+    if (!mIconsLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCharID, mIconsFileIndex)) {
+        mIconsLoaded = 1;
         updateItemInfo();
     }
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
@@ -457,9 +457,9 @@ void cFEStateCharEquip::onUpdate()
     if (loadingText) {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         bool show = false;
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping) {
-            if (mPreviewSlot >= 0 || Unknown95C > 0)
+            if (mPreviewTextureFileIndex >= 0 || mLargePreviewDelay > 0)
                 show = true;
         } else {
             show = rider->mVisible;
@@ -477,7 +477,7 @@ INCLUDE_ASM("fe/festatecharequip", onInputBegin__17cFEStateCharEquipP8cUIInput);
 bool cFEStateCharEquip::onInputBegin(cUIInput* input)
 {
     bool handled = false;
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (!equipping && (mCameraState == 1 || mCameraState == 4)) {
         if (input->isCamRotate()) {
             mPlayerRotation += input->getCamRotate() * 3.0f;
@@ -529,22 +529,22 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         if (!(item->mFlags & 4))
             return;
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping) {
             int cost = item->mCost;
             if (cost > 0)
                 cost *= 10;
-            if (mPrice < cost)
+            if (mMoneyAvailable < cost)
                 return;
             openBuyPopup(item);
             return;
         }
         cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        if (gMaxRowWidth < mRowWidth[widget->getMiscData()] + mScrollValue)
+        if (gMaxRowWidth < mRowWidth[widget->getMiscData()] + mCurrentPolyCount)
             return;
         if (!equipSelectedItem())
             return;
-        mScrollValue = bolts->getEquippedBoltTotal(mUserNum, mCategory);
+        mCurrentPolyCount = bolts->getEquippedBoltTotal(mUserNum, mCharID);
         refreshMenu(0, 1);
         updatePolyBar();
         updatePolyEquipPreviewBar(mRowWidth[widget->getMiscData()]);
@@ -568,7 +568,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONGAINFOCUS: {
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping)
             startLargePreviewLoad(true);
         updateItemInfo();
@@ -631,17 +631,17 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
             tEquipItem* entry = mItems[selected];
             if (entry->mFlags & 0x20)
                 return cUIThing::kDODEFAULT;
-            bool equipping = mMode == 1;
+            bool equipping = mEquipMode == 1;
             if (equipping) {
                 int cost = entry->mCost;
                 if (cost > 0)
                     cost *= 10;
                 // Both outcomes are accepted; retail still compares the price.
-                if (cost < mPrice)
+                if (cost < mMoneyAvailable)
                     return cUIThing::kDODEFAULT;
                 break;
             }
-            if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= gMaxRowWidth)
+            if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mCurrentPolyCount <= gMaxRowWidth)
                 break;
         }
         return 0x110;
@@ -669,8 +669,8 @@ INCLUDE_ASM("fe/festatecharequip", getIconID__17cFEStateCharEquipPCc);
 #ifdef SKIP_ASM
 int cFEStateCharEquip::getIconID(const char* name)
 {
-    if (mLoaded) {
-        void* file = SSXApp->m_pAptFE->mBoltFiles.getData(mCategory, mFileSlot);
+    if (mIconsLoaded) {
+        void* file = SSXApp->m_pAptFE->mBoltFiles.getData(mCharID, mIconsFileIndex);
         if (file) {
             int count = INLINESHAPE_count(file);
             for (int i = 0; i < count; i++) {
@@ -679,12 +679,12 @@ int cFEStateCharEquip::getIconID(const char* name)
                 shapeName[4] = 0;
                 if (strcmp(shapeName, name) == 0) {
                     SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, i));
-                    if (mIconTexture == -1)
-                        mIconTexture = cGraphicsMan::TheGraphicsMan->AddTexture(shape, "icon",
+                    if (mIconTextureID == -1)
+                        mIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(shape, "icon",
                             GM_TEXTYPE_DYNAMIC, true, -1);
                     else
-                        cGraphicsMan::TheGraphicsMan->SetNewTextureData(mIconTexture, shape, true);
-                    return mIconTexture;
+                        cGraphicsMan::TheGraphicsMan->SetNewTextureData(mIconTextureID, shape, true);
+                    return mIconTextureID;
                 }
             }
         }
@@ -697,8 +697,8 @@ INCLUDE_ASM("fe/festatecharequip", updateIconTexturesLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updateIconTexturesLoad()
 {
-    if (!mLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCategory, mFileSlot)) {
-        mLoaded = 1;
+    if (!mIconsLoaded && SSXApp->m_pAptFE->mBoltFiles.isLoaded(mCharID, mIconsFileIndex)) {
+        mIconsLoaded = 1;
         updateItemInfo();
     }
 }
@@ -712,8 +712,8 @@ void cFEStateCharEquip::initInventoryPreview()
         mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
     if (mpMoneyGroup)
         mpMoneyGroup->setVisible(false);
-    if (mpPreviewIcon)
-        mpPreviewIcon->setVisible(false);
+    if (mpLargePreview)
+        mpLargePreview->setVisible(false);
     if (mpSmallIconPreviewGroup)
         mpSmallIconPreviewGroup->setVisible(true);
     SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(true);
@@ -741,17 +741,17 @@ INCLUDE_ASM("fe/festatecharequip", switchEquipMode__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::switchEquipMode()
 {
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (equipping) {
-        mMode = 0;
+        mEquipMode = 0;
         initInventoryPreview();
-        if (mpBuyText)
-            mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
+        if (mpButtonHelpText)
+            mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
     } else {
-        mMode = 1;
+        mEquipMode = 1;
         initStorePreview();
-        if (mpBuyText)
-            mpBuyText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
+        if (mpButtonHelpText)
+            mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
     }
     mCurrentStackPos = 0;
     MEM_fill(mFolderStack, gRootBoltFolder, sizeof(mFolderStack));
@@ -765,11 +765,11 @@ INCLUDE_ASM("fe/festatecharequip", cancelLargePreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::cancelLargePreviewLoad()
 {
-    if (mPreviewSlot >= 0)
-        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCategory, mPreviewSlot);
-    Unknown960[0] = 0;
-    mPreviewSlot = -1;
-    Unknown95C = -1;
+    if (mPreviewTextureFileIndex >= 0)
+        SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCharID, mPreviewTextureFileIndex);
+    mLargePreviewFileName[0] = 0;
+    mPreviewTextureFileIndex = -1;
+    mLargePreviewDelay = -1;
 }
 #endif
 
@@ -779,30 +779,30 @@ void cFEStateCharEquip::startLargePreviewLoad(bool delay)
 {
     if (mpMenu) {
         cancelLargePreviewLoad();
-        if (mOldPreviewTexture >= 0)
-            cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTexture);
-        mOldPreviewTexture = mPreviewTexture;
-        mPreviewTexture = -1;
+        if (mOldPreviewTextureID >= 0)
+            cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTextureID);
+        mOldPreviewTextureID = mPreviewTextureID;
+        mPreviewTextureID = -1;
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (index >= 0 && index < mNumItems) {
             const char* name = mItems[index]->mpPreviewName;
             if (name) {
                 if (delay)
-                    Unknown95C = 0x14;
+                    mLargePreviewDelay = 0x14;
                 else
-                    Unknown95C = 1;
+                    mLargePreviewDelay = 1;
                 const char* file = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                                       ->getIconFile(mCategory);
+                                       ->getIconFile(mCharID);
                 char* extension = strrchr(file, '.');
                 int length = extension - file - 1;
-                strncpy(Unknown960, file, length);
-                Unknown960[length] = 0;
+                strncpy(mLargePreviewFileName, file, length);
+                mLargePreviewFileName[length] = 0;
                 while (*name) {
                     if (*name >= '0' && *name <= '9')
                         break;
                     name++;
                 }
-                sprintf(Unknown960, "%s_%s%s", Unknown960, name, extension);
+                sprintf(mLargePreviewFileName, "%s_%s%s", mLargePreviewFileName, name, extension);
             }
         }
     }
@@ -813,25 +813,25 @@ INCLUDE_ASM("fe/festatecharequip", updatePreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updatePreviewLoad()
 {
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (equipping) {
-        if (Unknown95C > 0) {
-            if (--Unknown95C == 0) {
-                mPreviewSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, Unknown960, 9, 1, 0);
-                Unknown95C = -1;
+        if (mLargePreviewDelay > 0) {
+            if (--mLargePreviewDelay == 0) {
+                mPreviewTextureFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCharID, mLargePreviewFileName, 9, 1, 0);
+                mLargePreviewDelay = -1;
             }
-        } else if (mPreviewSlot >= 0) {
+        } else if (mPreviewTextureFileIndex >= 0) {
             cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
-            if (files->isLoaded(mCategory, mPreviewSlot)) {
-                void* file = files->getData(mCategory, mPreviewSlot);
+            if (files->isLoaded(mCharID, mPreviewTextureFileIndex)) {
+                void* file = files->getData(mCharID, mPreviewTextureFileIndex);
                 if (file)
-                    mPreviewTexture = cGraphicsMan::TheGraphicsMan->AddTexture(
+                    mPreviewTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
                         static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0)), "preview",
                         GM_TEXTYPE_DYNAMIC, true, -1);
                 else
-                    mPreviewTexture = -1;
-                files->releaseFile(mCategory, mPreviewSlot);
-                mPreviewSlot = -1;
+                    mPreviewTextureID = -1;
+                files->releaseFile(mCharID, mPreviewTextureFileIndex);
+                mPreviewTextureFileIndex = -1;
                 updateItemInfo();
             }
         }
@@ -857,7 +857,7 @@ void cFEStateCharEquip::updateHelpText()
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (index < 0 || index >= mNumItems) {
             mpHelpText->setVisible(true);
-            bool equipping = mMode == 1;
+            bool equipping = mEquipMode == 1;
             if (!equipping) {
                 if (mCanSwitchMode)
                     mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPNoItemsCTM"));
@@ -871,22 +871,22 @@ void cFEStateCharEquip::updateHelpText()
             if (item->mFlags & 0x20) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEHELPChooseCatContinue"));
             } else {
-                bool equipping = mMode == 1;
+                bool equipping = mEquipMode == 1;
                 if (equipping) {
                     int cost = item->mCost;
                     if (cost > 0)
                         cost *= 10;
-                    if (mPrice >= cost)
+                    if (mMoneyAvailable >= cost)
                         mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEHELPItemAvailBuy"));
                     else
                         mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSaveCashItem"));
                 } else {
                     cBEProfileLib* career =
                         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                            ->getCareer(mUserNum, mCategory);
+                            ->getCareer(mUserNum, mCharID);
                     int slot = career->mpSlotIndex[item->mId];
                     tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
-                    if (!(mScrollValue + mRowWidth[index - mpMenu->mScrollItemOffset] > gMaxRowWidth)) {
+                    if (!(mCurrentPolyCount + mRowWidth[index - mpMenu->mScrollItemOffset] > gMaxRowWidth)) {
                         // Both sides use the same string; retail still tests the flag.
                         if (entry->Flags & 4)
                             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEYourCurrentOutfit"));
@@ -907,7 +907,7 @@ INCLUDE_ASM("fe/festatecharequip", updateItemInfo__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updateItemInfo()
 {
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (equipping)
         updateBuyInfo();
     else
@@ -923,8 +923,8 @@ void cFEStateCharEquip::updateEquipInfo()
     if (mpMenu) {
         if (mpPointsGroup)
             mpPointsGroup->setVisible(false);
-        if (mpIcon)
-            mpIcon->setVisible(false);
+        if (mpSmallBoltIcon)
+            mpSmallBoltIcon->setVisible(false);
         if (mpPointsCost)
             mpPointsCost->setVisible(false);
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
@@ -935,9 +935,9 @@ void cFEStateCharEquip::updateEquipInfo()
                 if (!(item->mFlags & 0x20)) {
                     mpPointsGroup->setVisible(true);
                     width = mRowWidth[index - mpMenu->mScrollItemOffset];
-                    if (mpIcon && item->mpPreviewName && mLoaded) {
-                        mpIcon->setVisible(true);
-                        mpIcon->setTexture(getIconID(item->mpPreviewName));
+                    if (mpSmallBoltIcon && item->mpPreviewName && mIconsLoaded) {
+                        mpSmallBoltIcon->setVisible(true);
+                        mpSmallBoltIcon->setTexture(getIconID(item->mpPreviewName));
                     }
                 }
             }
@@ -956,21 +956,21 @@ void cFEStateCharEquip::updateBuyInfo()
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (index >= 0 && index < mNumItems)
             item = mItems[index];
-        if (mpPreviewIcon) {
-            mpPreviewIcon->setVisible(false);
-            if (item && mPreviewTexture >= 0) {
-                mpPreviewIcon->setTexture(mPreviewTexture);
-                mpPreviewIcon->setVisible(true);
+        if (mpLargePreview) {
+            mpLargePreview->setVisible(false);
+            if (item && mPreviewTextureID >= 0) {
+                mpLargePreview->setTexture(mPreviewTextureID);
+                mpLargePreview->setVisible(true);
             }
         }
-        if (mpItemCostText) {
-            mpItemCostText->setVisible(false);
+        if (mpCost) {
+            mpCost->setVisible(false);
             if (item && !(item->mFlags & 0x20)) {
                 int cost = item->mCost;
                 if (cost > 0)
                     cost *= 10;
-                mpItemCostText->setAsciiString(getDollarString(cost));
-                mpItemCostText->setVisible(true);
+                mpCost->setAsciiString(getDollarString(cost));
+                mpCost->setVisible(true);
             }
         }
     }
@@ -983,7 +983,7 @@ void cFEStateCharEquip::updateCharacterModel()
 {
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                                ->getCareer(mUserNum, mCategory);
+                                ->getCareer(mUserNum, mCharID);
     rider->loadTextures(career, 0, 1);
 }
 #endif
@@ -995,7 +995,7 @@ void cFEStateCharEquip::scrollMenu(int delta)
     if (!mpMenu)
         return;
     if (delta < -6 || delta > 6) {
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping)
             drawBuyRows();
         else
@@ -1004,11 +1004,11 @@ void cFEStateCharEquip::scrollMenu(int delta)
     }
     if (delta < 0) {
         for (int i = 5; i >= -delta; i--) {
-            mpRowText[i]->setColour(mpRowText[i + delta]->mColour);
-            mpRowText[i]->setUnicodeString(mpRowText[i + delta]->getUnicodeString());
-            mpRowIcon[i]->setVisible(mpRowIcon[i + delta]->isVisible());
+            mpBoltNameWidgets[i]->setColour(mpBoltNameWidgets[i + delta]->mColour);
+            mpBoltNameWidgets[i]->setUnicodeString(mpBoltNameWidgets[i + delta]->getUnicodeString());
+            mpBoltCheckWidgets[i]->setVisible(mpBoltCheckWidgets[i + delta]->isVisible());
         }
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping) {
             for (int i = 0; i < -delta; i++)
                 drawBuyRow(i);
@@ -1018,11 +1018,11 @@ void cFEStateCharEquip::scrollMenu(int delta)
         }
     } else if (delta > 0) {
         for (int i = delta; i < 6; i++) {
-            mpRowText[i - delta]->setColour(mpRowText[i]->mColour);
-            mpRowText[i - delta]->setUnicodeString(mpRowText[i]->getUnicodeString());
-            mpRowIcon[i - delta]->setVisible(mpRowIcon[i]->isVisible());
+            mpBoltNameWidgets[i - delta]->setColour(mpBoltNameWidgets[i]->mColour);
+            mpBoltNameWidgets[i - delta]->setUnicodeString(mpBoltNameWidgets[i]->getUnicodeString());
+            mpBoltCheckWidgets[i - delta]->setVisible(mpBoltCheckWidgets[i]->isVisible());
         }
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         if (equipping) {
             for (int i = 6 - delta; i < 6; i++)
                 drawBuyRow(i);
@@ -1039,7 +1039,7 @@ INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP9cBEBoltDB
 int cFEStateCharEquip::hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tCharBolt* list[525];
-    int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
+    int count = db->listGroupBolts(mCharID, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
         if (bolt->Flags & 4) {
@@ -1058,7 +1058,7 @@ INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP9cBEBolt
 int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tCharBolt* list[525];
-    int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
+    int count = db->listGroupBolts(mCharID, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
         if (bolt->Flags & 4) {
@@ -1079,11 +1079,11 @@ int cFEStateCharEquip::buildItemList(int folder)
     tCharBolt* list[525];
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-    cBEProfileLib* profile = bolts->getCareer(mUserNum, mCategory);
-    int count = db->listGroupBolts(mCategory, folder, list, -1, 0);
+    cBEProfileLib* profile = bolts->getCareer(mUserNum, mCharID);
+    int count = db->listGroupBolts(mCharID, folder, list, -1, 0);
     mNumItems = 0;
     MEM_fill(mItems, 0, sizeof(mItems));
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     if (equipping) {
         for (int i = 0; i < count; i++) {
             tCharBolt* bolt = list[i];
@@ -1176,8 +1176,8 @@ void cFEStateCharEquip::refreshMenu(int reset, int select)
 {
     if (mpMenu) {
         for (int i = 0; i < 6; i++) {
-            mpRowText[i]->setVisible(false);
-            mpRowIcon[i]->setVisible(false);
+            mpBoltNameWidgets[i]->setVisible(false);
+            mpBoltCheckWidgets[i]->setVisible(false);
         }
         if (reset) {
             if (mNumItems == 0)
@@ -1185,7 +1185,7 @@ void cFEStateCharEquip::refreshMenu(int reset, int select)
             else
                 mpMenu->setScrollableMenu(mNumItems);
         }
-        bool equipping = mMode == 1;
+        bool equipping = mEquipMode == 1;
         int rows;
         if (equipping)
             rows = drawBuyRows();
@@ -1193,9 +1193,9 @@ void cFEStateCharEquip::refreshMenu(int reset, int select)
             rows = drawEquipRows();
         int row;
         if (rows == 0) {
-            mpRowText[0]->setVisible(true);
-            mpRowText[0]->setColour(kColourEnabled);
-            mpRowText[0]->setUnicodeStringByID(GetHashValue32("kT_FEEmpty"));
+            mpBoltNameWidgets[0]->setVisible(true);
+            mpBoltNameWidgets[0]->setColour(kColourEnabled);
+            mpBoltNameWidgets[0]->setUnicodeStringByID(GetHashValue32("kT_FEEmpty"));
             mpMenu->mScrollItemNum = 1;
             mpMenu->mScrollItemOffset = 0;
             row = 0;
@@ -1230,30 +1230,30 @@ void cFEStateCharEquip::drawEquipRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
     tEquipItem* item = mItems[offset + row];
-    cUIText* text = mpRowText[row];
-    cUIIcon* icon = mpRowIcon[row];
+    cUIText* text = mpBoltNameWidgets[row];
+    cUIIcon* icon = mpBoltCheckWidgets[row];
     mRowWidth[row] = 0xFFFE7961;
     const cTextureElement* element = 0;
     if (item->mFlags & 0x20) {
-        element = mpFolderElement;
+        element = mpPlusElem;
     } else {
         cBEBoltInterface* bolts =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
+        cBEProfileLib* career = bolts->getCareer(mUserNum, mCharID);
         int slot = career->mpSlotIndex[item->mId];
         tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
         tEmptySlot saved[525];
         MEM_copy(saved, career->mSlots, sizeof(saved));
-        int before = bolts->getEquippedBoltTotal(mUserNum, mCategory);
+        int before = bolts->getEquippedBoltTotal(mUserNum, mCharID);
         int owned = entry->Flags & 4;
-        if (bolts->setEquipped(mUserNum, mCategory, item->mId, owned == 0)) {
-            mRowWidth[row] = bolts->getEquippedBoltTotal(mUserNum, mCategory) - before;
+        if (bolts->setEquipped(mUserNum, mCharID, item->mId, owned == 0)) {
+            mRowWidth[row] = bolts->getEquippedBoltTotal(mUserNum, mCharID) - before;
             if (entry->Flags & 4)
-                element = UnknownA98;
+                element = mpCheckMarkElem;
             else
-                element = UnknownA9C;
+                element = mpEmptyBoxElem;
         }
-        bolts->setSlots(mUserNum, mCategory, saved);
+        bolts->setSlots(mUserNum, mCharID, saved);
     }
     if (text) {
         if (item->mFlags & 0x20)
@@ -1278,20 +1278,20 @@ INCLUDE_ASM("fe/festatecharequip", drawBuyRow__17cFEStateCharEquipi);
 void cFEStateCharEquip::drawBuyRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
-    cUIText* text = mpRowText[row];
+    cUIText* text = mpBoltNameWidgets[row];
     tEquipItem* item = mItems[offset + row];
-    cUIIcon* icon = mpRowIcon[row];
+    cUIIcon* icon = mpBoltCheckWidgets[row];
     const cTextureElement* element;
     if (item->mFlags & 0x20) {
-        element = mpFolderElement;
+        element = mpPlusElem;
     } else {
         int cost = item->mCost;
         if (cost > 0)
             cost *= 10;
-        if (mPrice < cost)
-            element = mpTooDearElement;
+        if (mMoneyAvailable < cost)
+            element = mpRedDollarSignElem;
         else
-            element = mpAffordElement;
+            element = mpGreenDollarSignElem;
     }
     if (text) {
         if (item->mFlags & 0x20)
@@ -1315,8 +1315,8 @@ INCLUDE_ASM("fe/festatecharequip", updateBankWidget__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updateBankWidget()
 {
-    if (mpPriceText)
-        mpPriceText->setAsciiString(getDollarString(mPrice));
+    if (mpBank)
+        mpBank->setAsciiString(getDollarString(mMoneyAvailable));
 }
 #endif
 
@@ -1324,12 +1324,12 @@ INCLUDE_ASM("fe/festatecharequip", updateHeading__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updateHeading(int folder)
 {
-    if (mpHeadingText) {
+    if (mpHeading) {
         if (folder == gRootBoltFolder) {
-            mpHeadingText->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
+            mpHeading->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
         } else {
-            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCategory, folder);
-            mpHeadingText->setUnicodeStringByID(GetHashValue32(bolt->mName));
+            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCharID, folder);
+            mpHeading->setUnicodeStringByID(GetHashValue32(bolt->mName));
         }
     }
 }
@@ -1339,12 +1339,12 @@ INCLUDE_ASM("fe/festatecharequip", updatePolyBar__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updatePolyBar()
 {
-    if (mpScrollThumb) {
-        float position = static_cast<float>(mScrollValue - 1500) / static_cast<float>(gMaxRowWidth - 1500);
+    if (mpPointsBar) {
+        float position = static_cast<float>(mCurrentPolyCount - 1500) / static_cast<float>(gMaxRowWidth - 1500);
         if (position < 0.0f)
             position = 0.0f;
-        mpScrollThumb->setVisible(true);
-        mpScrollThumb->mScale = t3Vector(1.0f, -position, 1.0f);
+        mpPointsBar->setVisible(true);
+        mpPointsBar->mScale = t3Vector(1.0f, -position, 1.0f);
     }
 }
 #endif
@@ -1353,18 +1353,18 @@ INCLUDE_ASM("fe/festatecharequip", updatePolyEquipPreviewBar__17cFEStateCharEqui
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updatePolyEquipPreviewBar(int width)
 {
-    if (mpOutfitBar) {
-        float fraction = static_cast<float>(mScrollValue + width - 1500) / static_cast<float>(gMaxRowWidth - 1500);
+    if (mpPointsEquipBar) {
+        float fraction = static_cast<float>(mCurrentPolyCount + width - 1500) / static_cast<float>(gMaxRowWidth - 1500);
         if (fraction > 1.0f)
             fraction = 1.0f;
         else if (fraction < 0.0f)
             fraction = 0.0f;
-        if (mScrollValue + width > gMaxRowWidth)
-            mpOutfitBar->setColour(kInvalidColour);
+        if (mCurrentPolyCount + width > gMaxRowWidth)
+            mpPointsEquipBar->setColour(kInvalidColour);
         else
-            mpOutfitBar->setColour(kOriginalColour);
-        mpOutfitBar->setVisible(true);
-        mpOutfitBar->mScale = t3Vector(1.0f, -fraction, 1.0f);
+            mpPointsEquipBar->setColour(kOriginalColour);
+        mpPointsEquipBar->setVisible(true);
+        mpPointsEquipBar->mScale = t3Vector(1.0f, -fraction, 1.0f);
     }
 }
 #endif
@@ -1374,8 +1374,8 @@ INCLUDE_ASM("fe/festatecharequip", updatePrice__17cFEStateCharEquip);
 void cFEStateCharEquip::updatePrice()
 {
     tEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
-    mPrice = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
-                 ->buyBolt(mUserNum, mCategory, item->mId, 1);
+    mMoneyAvailable = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
+                 ->buyBolt(mUserNum, mCharID, item->mId, 1);
 }
 #endif
 
@@ -1390,12 +1390,12 @@ bool cFEStateCharEquip::equipSelectedItem()
         return 0;
     cBEBoltInterface* bolts =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
+    cBEProfileLib* career = bolts->getCareer(mUserNum, mCharID);
     int slot = career->mpSlotIndex[item->mId];
     tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
     int flags = entry->Flags & 4;
-    if (bolts->setEquipped(mUserNum, mCategory, item->mId, flags == 0)) {
-        bolts->markEquippedSlots(mUserNum, mCategory);
+    if (bolts->setEquipped(mUserNum, mCharID, item->mId, flags == 0)) {
+        bolts->markEquippedSlots(mUserNum, mCharID);
         return 1;
     } else {
         return 0;
@@ -1493,7 +1493,7 @@ void cFEStateCharEquip::openBuyPopup(tEquipItem* item)
     int cost = item->mCost;
     if (cost > 0)
         cost *= 10;
-    popup->mInfo.initBuyBolt(name, cost, mPrice);
+    popup->mInfo.initBuyBolt(name, cost, mMoneyAvailable);
     mpEngine->getStateStack()->pushPopup(popup);
 }
 #endif
@@ -1521,7 +1521,7 @@ INCLUDE_RODATA("fe/festatecharequip", D_004609B0);
 
 #ifdef SKIP_ASM
 // const, and defined after its uses, so they read it from memory as unchanging: the constructor's load of it is
-// scheduled ahead of the Unknown960 byte store, which a non-const read would have to follow.
+// scheduled ahead of the mLargePreviewFileName byte store, which a non-const read would have to follow.
 const int gRootBoltFolder = -1;
 int gEquipCameraFolder = 3;
 #endif

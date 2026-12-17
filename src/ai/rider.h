@@ -251,7 +251,7 @@ public:
     /* 0x0F4 */ int LastPunchTick;
     /* 0x0F8 */ int PissedAIIndex; // the rider this one is angry with
     /* 0x0FC */ int PissedOffType; // the PSP's eBEAggLevel
-    /* 0x100 */ int Unknown100; // cFinishLineControl reacts positively when it's 1 (PSP ShouldCelebrateAtFinish?)
+    /* 0x100 */ int ShouldCelebrateAtFinish; // PSP name (a bool there; PSP cFinishLineControl::update reads it the same way)
     /* 0x104 */ char Unknown104[0xC];
     /* 0x110 */ tPose Orientation; // P is the rider position (PSP 0xB0)
     /* 0x130 */ tPose BoardOrientation; // PSP 0xD0
@@ -340,7 +340,7 @@ public:
     /* 0x478 */ int FinishTick; // PSP 0x1088
     /* 0x47C */ int PenaltyTick; // PSP 0x108C
     /* 0x480 */ bool DidNotFinish;
-    /* 0x484 */ int Unknown484; // frames in a row with over 15 s of air left; the computer resets at 31
+    /* 0x484 */ int mEndOfTheWorldTimer; // PSP name (same use in getSpinCmd): frames with over 15 s of air left; reset at 31
     /* 0x488 */ char Unknown488[0x8];
     /* 0x490 */ t4Vector PathPos; // PSP 0x10A0; where cResetControl puts the rider back
     /* 0x4A0 */ t4Vector IntersectPos; // PSP 0x10B0
@@ -717,7 +717,7 @@ public:
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by renderMiscFX
-    /* 0x890 */ cBoltOnFXInterface* Unknown890; // its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
+    /* 0x890 */ cBoltOnFXInterface* BoltOnFX; // descriptive name; its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
@@ -742,7 +742,7 @@ public:
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
-    /* 0xAA4 */ int UnknownAA4; // PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
+    /* 0xAA4 */ int ShadowDrawn; // descriptive name; PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
     /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
     /* 0xAAC */ t2Vector PatchUV; // PSP 0x15C8: the ground patch's u and v at the hit (from tIntersectInfo u and v)
     /* 0xAB4 */ cTrackPath* TrackPath; // PSP 0x15D0

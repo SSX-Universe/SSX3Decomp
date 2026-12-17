@@ -260,7 +260,7 @@ INCLUDE_ASM("visualfx/avalanche", getColour__10cAvalancheP15tInstanceRecord);
 #ifdef SKIP_ASM
 t4Vector cAvalanche::getColour(tInstanceRecord* instance)
 {
-    tAvalancheNode* node = m_nodeList[instance->Unknown92 >> 8];
+    tAvalancheNode* node = m_nodeList[instance->m_sRenderFlags >> 8];
     tActiveAvalancheNode* activeNode = node->m_activeNode;
     if (activeNode) {
         return t4Vector(activeNode->m_colour.w, activeNode->m_colour.x, activeNode->m_colour.y,
@@ -1028,8 +1028,8 @@ void cAvalanche::addAvalancheNode(int id, tInstanceRecord* instance, float life,
     int index = m_numNodes;
     m_nodeList[index] = node;
     // The high byte of the instance's flags indexes m_nodeList.
-    node->m_instance->Unknown92 = static_cast<unsigned char>(node->m_instance->Unknown92);
-    node->m_instance->Unknown92 |= (index << 8) | 2;
+    node->m_instance->m_sRenderFlags = static_cast<unsigned char>(node->m_instance->m_sRenderFlags);
+    node->m_instance->m_sRenderFlags |= (index << 8) | 2;
     m_numNodes = index + 1;
     m_resolved = false;
 }

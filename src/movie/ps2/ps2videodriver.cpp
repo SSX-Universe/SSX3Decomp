@@ -35,9 +35,9 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", SetPosition__25SSX_VD_PS2_SINGLE_BUFFERD
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::SetPosition(float x, float y, float z)
 {
-    Unknown40 = x;
-    Unknown44 = y;
-    Unknown48 = z;
+    m_x = x;
+    m_y = y;
+    m_z = z;
 }
 #endif
 
@@ -45,8 +45,8 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", SetScale__25SSX_VD_PS2_SINGLE_BUFFERDff)
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float x, float y)
 {
-    Unknown4C = x;
-    Unknown50 = y;
+    m_sx = x;
+    m_sy = y;
 }
 #endif
 
@@ -74,34 +74,34 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
 {
     mDecoder = decoder;
     m_pGrMan = graphics;
-    Unknown10 = frame->m_Shp;
-    const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(Unknown10));
-    int width = Unknown10->width;
-    int height = Unknown10->height;
-    Unknown20 = 0;
-    Unknown1C = width / 16;
+    m_pShp = frame->m_Shp;
+    const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(m_pShp));
+    int width = m_pShp->width;
+    int height = m_pShp->height;
+    mNumRows = 0;
+    mNumColumns = width / 16;
     int remaining = height;
     for (;;) {
         int size = 1 << log2(remaining);
         if (remaining == size) {
-            Unknown24[Unknown20] = remaining;
-            Unknown20++;
+            mRowHeights[mNumRows] = remaining;
+            mNumRows++;
             break;
         }
-        Unknown24[Unknown20] = size;
-        remaining -= Unknown24[Unknown20++];
+        mRowHeights[mNumRows] = size;
+        remaining -= mRowHeights[mNumRows++];
     }
-    mNumTextures = Unknown1C * Unknown20;
+    mNumTextures = mNumColumns * mNumRows;
     float imageHeight = height;
     float imageWidth = width;
     m_ppTex = static_cast<tVDTexture**>(RCMP::rcmp_sys.Alloc(
         "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tVDTexture), 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
     int index = 0;
-    for (int row = 0; row < Unknown1C; row++) {
+    for (int row = 0; row < mNumColumns; row++) {
         int x = 0;
-        for (int col = 0; col < Unknown20; col++) {
-            m_ppTex[index++] = new tVDTexture(data + ((x << 6) + height * (row << 6)), Unknown24[col]);
-            x += Unknown24[col];
+        for (int col = 0; col < mNumRows; col++) {
+            m_ppTex[index++] = new tVDTexture(data + ((x << 6) + height * (row << 6)), mRowHeights[col]);
+            x += mRowHeights[col];
         }
     }
     mFrame = 0;
@@ -109,7 +109,7 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     float screenHeight = m_pGrMan->GetScreenHeight();
     SetPosition((screenWidth - imageWidth) * 0.5f, (screenHeight - imageHeight) * 0.5f, -0.0f);
     SetScale(1.0f, 1.0f);
-    Unknown3C = layer;
+    mDrawLayer = layer;
 }
 #endif
 
@@ -149,7 +149,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
     float screenHeight = m_pGrMan->GetScreenHeight();
     m_pGrMan->SetViewportOrthographic(0.0f, 0.0f, screenWidth, screenHeight, 0.0f, 1.0f, false, false);
     m_pGrMan->SetView(t4Matrix::Identity);
-    m_pGrMan->m_pCurrentDrawState->setDrawLayer(Unknown3C);
+    m_pGrMan->m_pCurrentDrawState->setDrawLayer(mDrawLayer);
 
     tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
@@ -159,8 +159,8 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
         vertices[i].b = 128;
         vertices[i].one = 1.0f;
     }
-    float width = Unknown4C * 16.0f;
-    float left = Unknown40 + 0.5f;
+    float width = m_sx * 16.0f;
+    float left = m_x + 0.5f;
     vertices[0].u = 0.0f;
     vertices[0].v = 0.0f;
     float right = left + width;
@@ -172,16 +172,16 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
     vertices[3].v = 1.0f;
 
     int tile = 0;
-    for (int row = 0; row < Unknown1C; row++) {
+    for (int row = 0; row < mNumColumns; row++) {
         float offset = 0.0f;
-        for (int j = 0; j < Unknown20; j++) {
-            float top = Unknown44 + 0.5f + offset;
-            float height = Unknown24[j] * Unknown50;
+        for (int j = 0; j < mNumRows; j++) {
+            float top = m_y + 0.5f + offset;
+            float height = mRowHeights[j] * m_sy;
             GrMan->SetTexture(m_ppTex[tile]->m_iTexID, 0);
-            vertices[0].p = t4Vector(left, top, Unknown48, 1.0f);
-            vertices[1].p = t4Vector(right, top, Unknown48, 1.0f);
-            vertices[2].p = t4Vector(left, top + height, Unknown48, 1.0f);
-            vertices[3].p = t4Vector(right, top + height, Unknown48, 1.0f);
+            vertices[0].p = t4Vector(left, top, m_z, 1.0f);
+            vertices[1].p = t4Vector(right, top, m_z, 1.0f);
+            vertices[2].p = t4Vector(left, top + height, m_z, 1.0f);
+            vertices[3].p = t4Vector(right, top + height, m_z, 1.0f);
             offset += height;
             m_pGrMan->DrawMenuStrip(4, vertices, 0);
             tile++;
@@ -201,23 +201,23 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
         mFrame = frame;
     }
     SHAPE* image = frame->m_Shp;
-    Unknown10 = image;
-    // INLINESHAPE_data written out: its if-without-else form does not reload Unknown10 below (93.9%).
+    m_pShp = image;
+    // INLINESHAPE_data written out: its if-without-else form does not reload m_pShp below (93.9%).
     const char* data;
     if (image->Unknown0C & 0x1000) { // referenced: the pixels are at the offset stored after the header
         data = (const char*)image + *(const int*)(image + 1);
     } else {
         data = (const char*)(image + 1);
     }
-    int stride = Unknown10->height; // the tiles run down the image, 16 pixels wide
+    int stride = m_pShp->height; // the tiles run down the image, 16 pixels wide
     int index = 0;
-    for (int row = 0; row < Unknown1C; row++) {
+    for (int row = 0; row < mNumColumns; row++) {
         int x = 0;
-        for (int col = 0; col < Unknown20; col++) {
+        for (int col = 0; col < mNumRows; col++) {
             tVDTexture* texture = m_ppTex[index++];
             GrMan->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
                                           texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
-            x += Unknown24[col];
+            x += mRowHeights[col];
         }
     }
     DrawFrame();

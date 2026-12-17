@@ -82,54 +82,56 @@ public:
     void update3DPositions(); // PSP name
     void openBuyPopup(tEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
-    bool isInStore(); // mMode == 1, the store (buy) mode
+    bool isInStore(); // mEquipMode == 1, the store (buy) mode
     // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.
     int isIconsLoaded();
     void setCanSwitchEquipMode(int canSwitch);
     int canSwitchEquipMode();
 
+    // PSP names (PSP cFEStateCharEquip, same order) except mFolderStack, mItems, mNumItems and mRowWidth, which
+    // the PSP build doesn't have, and the types, which follow the PS2 code.
     /* 0x048 */ cUIText* mpTitleText;
     /* 0x04C */ cUIText* mpHelpText;
-    /* 0x050 */ cUIText* mpBuyText;
-    /* 0x054 */ cUIThing* mpButtonIcon; // the switch-mode button's icon
-    /* 0x058 */ cUIText* mpHeadingText;
+    /* 0x050 */ cUIText* mpButtonHelpText;
+    /* 0x054 */ cUIThing* mpButtonHelpIcon; // the switch-mode button's icon
+    /* 0x058 */ cUIText* mpHeading;
     /* 0x05C */ cUIMenu* mpMenu;
     /* 0x060 */ cUIThing* mpMoneyGroup;
-    /* 0x064 */ cUIText* mpPriceText;
-    /* 0x068 */ cUIText* mpItemCostText;
+    /* 0x064 */ cUIText* mpBank;
+    /* 0x068 */ cUIText* mpCost;
     /* 0x06C */ cUIThing* mpPointsGroup;
-    /* 0x070 */ cUIThing* mpScrollThumb;
-    /* 0x074 */ cUIThing* mpOutfitBar;
+    /* 0x070 */ cUIThing* mpPointsBar;
+    /* 0x074 */ cUIThing* mpPointsEquipBar;
     /* 0x078 */ cUIThing* mpPointsBarValue;
     /* 0x07C */ cUIThing* mpPointsCost;
     /* 0x080 */ cUIThing* mpSmallIconPreviewGroup;
-    /* 0x084 */ cUIIcon* mpIcon;
-    /* 0x088 */ cUIIcon* mpPreviewIcon;
-    /* 0x08C */ cUIText* mpRowText[6];
-    /* 0x0A4 */ cUIIcon* mpRowIcon[6];
-    /* 0x0BC */ int mCategory;
-    /* 0x0C0 */ int mPrice;
-    /* 0x0C4 */ int mScrollValue;
-    /* 0x0C8 */ int mMode; // 1 while equipping
+    /* 0x084 */ cUIIcon* mpSmallBoltIcon;
+    /* 0x088 */ cUIIcon* mpLargePreview;
+    /* 0x08C */ cUIText* mpBoltNameWidgets[6];
+    /* 0x0A4 */ cUIIcon* mpBoltCheckWidgets[6];
+    /* 0x0BC */ int mCharID; // the bolt file group and economy character
+    /* 0x0C0 */ int mMoneyAvailable; // cBEEconInterface::getMoney
+    /* 0x0C4 */ int mCurrentPolyCount; // getEquippedBoltTotal, checked against gMaxRowWidth
+    /* 0x0C8 */ int mEquipMode; // 1 while equipping
     /* 0x0CC */ int mStoreNum; // -1, or the value an item's byte 2 must have
     /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (gRootBoltFolder)
     /* 0x120 */ int mCurrentStackPos; // PSP name
     /* 0x124 */ tEquipItem* mItems[525];
     /* 0x958 */ int mNumItems;
-    /* 0x95C */ int Unknown95C;
-    /* 0x960 */ char Unknown960[0x100];
-    /* 0xA60 */ int mLoaded;
-    /* 0xA64 */ int mFileSlot;
-    /* 0xA68 */ int mIconTexture;
-    /* 0xA6C */ int mPreviewSlot;
-    /* 0xA70 */ int mPreviewTexture;
-    /* 0xA74 */ int mOldPreviewTexture;
+    /* 0x95C */ int mLargePreviewDelay; // PSP name: frames until the preview file is requested (-1 for none)
+    /* 0x960 */ char mLargePreviewFileName[0x100]; // PSP name (255 bytes there)
+    /* 0xA60 */ int mIconsLoaded;
+    /* 0xA64 */ int mIconsFileIndex;
+    /* 0xA68 */ int mIconTextureID;
+    /* 0xA6C */ int mPreviewTextureFileIndex;
+    /* 0xA70 */ int mPreviewTextureID;
+    /* 0xA74 */ int mOldPreviewTextureID;
     /* 0xA78 */ int mRowWidth[6];
-    /* 0xA90 */ const cTextureElement* mpAffordElement;
-    /* 0xA94 */ const cTextureElement* mpTooDearElement;
-    /* 0xA98 */ const cTextureElement* UnknownA98;
-    /* 0xA9C */ const cTextureElement* UnknownA9C;
-    /* 0xAA0 */ const cTextureElement* mpFolderElement;
+    /* 0xA90 */ const cTextureElement* mpGreenDollarSignElem; // "dollargreen"
+    /* 0xA94 */ const cTextureElement* mpRedDollarSignElem;
+    /* 0xA98 */ const cTextureElement* mpCheckMarkElem; // PSP name: "checkbox"
+    /* 0xA9C */ const cTextureElement* mpEmptyBoxElem; // PSP name: "empty box"
+    /* 0xAA0 */ const cTextureElement* mpPlusElem;
     /* 0xAA4 */ float mZoom;           // the PSP build's names for these camera members
     /* 0xAA8 */ float mPan;
     /* 0xAAC */ float mPlayerRotation; // degrees
@@ -163,13 +165,13 @@ const char* getDollarString(int amount);
 
 inline bool cFEStateCharEquip::isInStore()
 {
-    bool equipping = mMode == 1;
+    bool equipping = mEquipMode == 1;
     return equipping;
 }
 
 inline int cFEStateCharEquip::isIconsLoaded()
 {
-    return mLoaded;
+    return mIconsLoaded;
 }
 
 inline void cFEStateCharEquip::setCanSwitchEquipMode(int canSwitch)

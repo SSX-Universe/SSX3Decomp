@@ -201,7 +201,7 @@ cRider::cRider()
     AIPathIntersect = new ("AI path intersect info", 0, 0) tPathIntersectInfo;
     OverlapList = new ("OverlapList", 0, 0) cOverlapList(SSXApp->getGame()->getNash());
     Unknown88C = new ("AttachedEmitterFX", 0, 0) cAttachedEmitterFX(this);
-    Unknown890 = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, Unknown88C);
+    BoltOnFX = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, Unknown88C);
     LineHint = new ("Line Intersect Hint", 0, 0) tIntHint;
     WallHint = new ("Wall Intersect Hint", 0, 0) tIntHint;
     MEM_fill(ActiveLights, 0, sizeof(ActiveLights));
@@ -222,7 +222,7 @@ cRider::cRider()
     }
     mBoarderShadow = new ("BoaderShadow", 0, 0) cPlayerShadow;
     TestSurfaceType = -1;
-    UnknownAA4 = 0;
+    ShadowDrawn = 0;
     mIsRiderOnScreen = false;
     mUpdateMinAnimOnly = false;
     InitScriptObject();
@@ -263,7 +263,7 @@ cRider::~cRider()
     delete OverlapList;
     delete WallHint;
     delete LineHint;
-    delete Unknown890;
+    delete BoltOnFX;
     delete Unknown88C;
     delete mBoarderShadow;
 }
@@ -871,7 +871,7 @@ void cRider::initAlways()
     PissedOff = false;
     LastPunchTick = 0;
     PissedAIIndex = -1;
-    Unknown100 = 1;
+    ShouldCelebrateAtFinish = 1;
     cancelRiderTransitions();
     DangerLevel = 0;
 }
@@ -1625,7 +1625,7 @@ INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 void cRider::updateSplitMiscFX()
 {
     updateAttachedEmitters(Unknown88C);
-    func_002ECF78(Unknown890);
+    func_002ECF78(BoltOnFX);
 }
 #endif
 
@@ -1658,7 +1658,7 @@ INCLUDE_ASM("ai/rider", updateSplit1__6cRider);
 void cRider::updateSplit1()
 {
     InTunnel = false;
-    UnknownAA4 = 0;
+    ShadowDrawn = 0;
     if (AITick() % 3 == AIIndex % 3 ||
         OverlapList->getdeletecount() != SSXApp->getGame()->getNash()->getdeletecount() ||
         SSXApp->getGame()->getPlaybackMan()->isActive()) {
@@ -2110,12 +2110,12 @@ static inline const t4Matrix& SkelMatrix(const cAnimModel* model, int index)
     return model->SkelMatrices[index];
 }
 
-// Once a frame (UnknownAA4), projects the rider into the shadow's lock texture from between the feet, then adds
+// Once a frame (ShadowDrawn), projects the rider into the shadow's lock texture from between the feet, then adds
 // the shadow to the world.
 void cRider::RenderShadow()
 {
-    if (UnknownAA4 == 0) {
-        UnknownAA4 = 1;
+    if (ShadowDrawn == 0) {
+        ShadowDrawn = 1;
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         t3Vector pos(
             (SkelMatrix(AnimModel, LeftLeg.FootSkelIndex).getOffset() +
@@ -2955,7 +2955,7 @@ void cRider::doFinishEvent()
     }
     cAudioInterface::bxAudio()->OnFinishEvent(this);
     if (DidNotFinish == true) {
-        Unknown100 = 0;
+        ShouldCelebrateAtFinish = 0;
     }
 }
 #endif

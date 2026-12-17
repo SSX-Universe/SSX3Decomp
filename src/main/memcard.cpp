@@ -3073,7 +3073,7 @@ cMCOverlayManager::cMCOverlayManager()
     mSize = 0;
     mLoadedSize = 0;
     mSavedSize = 0;
-    Unknown0F4 = 0;
+    mCheckSize = 0;
     mSaved = false;
     mMaxFiles = 0;
     mMaxDevices = -1;

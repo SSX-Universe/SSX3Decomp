@@ -3145,7 +3145,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     (*scaleV) = t4Vector(model->m_fvVertexScale.x * instance->m_fScale, model->m_fvVertexScale.y * instance->m_fScale,
                          model->m_fvVertexScale.z * instance->m_fScale, 1.0f);
     (*xform) = transform;
-    if (instance->Unknown92 & 1) {
+    if (instance->m_sRenderFlags & 1) {
         DeformMeshMatrix((*xform));
     }
     (*world) = (*xform);
@@ -3176,7 +3176,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     (*view) = GetView();
     int reflectFlags = 0;
-    if (model->Unknown10 & 2) {
+    if (model->m_iFlags & 2) {
         t4Vector toModel =
             t4Vector(0.0f, 0.0f, 0.0f, 1.0f) -
             (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
@@ -3190,7 +3190,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         (*reflectTex) = (*reflect) * gModelViewMatrix;
         reflectFlags = 0x100;
     }
-    if (model->Unknown10 & 8) {
+    if (model->m_iFlags & 8) {
         PushDrawState();
         m_pCurrentDrawState->setDrawLayer(7);
         m_pCurrentDrawState->depthMaskMode(1);
@@ -3203,7 +3203,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         }
         if (bones != 0) {
             (*world) = bones[i] * (*xform);
-            if (model->Unknown10 & 2) {
+            if (model->m_iFlags & 2) {
                 (*reflect) = (*world) * (*view);
                 (*reflect).setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
                 (*reflectTex) = (*reflect) * gModelViewMatrix;
@@ -3254,7 +3254,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 m_pCurrentDrawState->textureClampMode(0);
                 break;
             }
-            if (model->Unknown10 & 8) {
+            if (model->m_iFlags & 8) {
                 m_pCurrentDrawState->blendMode(7);
                 m_pCurrentDrawState->blendMode(3, 1);
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
@@ -3444,7 +3444,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             }
         }
     }
-    if (model->Unknown10 & 8) {
+    if (model->m_iFlags & 8) {
         PopDrawState();
     }
 }
@@ -4861,17 +4861,17 @@ cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int f
     } else {
         char* cursor = mem + size;
         int rowCount = m_iNumStrip;
-        Unknown1AC[1] = cursor;
+        Packets[1] = cursor;
         cursor += size;
-        Unknown1B4[0] = reinterpret_cast<tGridStrip*>(cursor);
+        Strips[0] = reinterpret_cast<tGridStrip*>(cursor);
         mbOK = true;
         cursor += rowCount * 16;
-        Unknown1B4[1] = reinterpret_cast<tGridStrip*>(cursor);
-        Unknown1AC[0] = mem;
-        BuildPacket(rowCount, m_iStripLen, Unknown1B4[0], mem);
-        BuildPacket(m_iNumStrip, m_iStripLen, Unknown1B4[1], Unknown1AC[1]);
+        Strips[1] = reinterpret_cast<tGridStrip*>(cursor);
+        Packets[0] = mem;
+        BuildPacket(rowCount, m_iStripLen, Strips[0], mem);
+        BuildPacket(m_iNumStrip, m_iStripLen, Strips[1], Packets[1]);
         m_bUpdate = 0;
-        Unknown1A0 = -1;
+        ActiveBuffer = -1;
     }
 }
 #endif
@@ -4896,10 +4896,10 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3Vector);
 // Packs each strip's two rows of vertices, interleaved, into the buffer not in use.
 void cPS2GridMesh::Update(t3Vector* verts)
 {
-    int buffer = Unknown1A0 == 0;
+    int buffer = ActiveBuffer == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Strips[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4926,10 +4926,10 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t2Vector);
 // As Update(t3Vector*), for the UVs.
 void cPS2GridMesh::Update(t2Vector* uvs)
 {
-    int buffer = Unknown1A0 == 0;
+    int buffer = ActiveBuffer == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Strips[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4956,9 +4956,9 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorP5tARGB);
 // As Update(t3Vector*), packing each vertex's colour too.
 void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
 {
-    int buffer = Unknown1A0 == 0;
+    int buffer = ActiveBuffer == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
-        tGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Strips[buffer][strip];
         int width = m_iWidth;
         int row = strip * width;
         int nextRow = row + width;
@@ -4997,14 +4997,14 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorP5tARGBP8t2
 void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
 {
     int first = 0;
-    if (Unknown1A0 < 0) {
-        Unknown1A0 = 0;
+    if (ActiveBuffer < 0) {
+        ActiveBuffer = 0;
         first = 1;
     }
-    int buffer = Unknown1A0 == 0;
+    int buffer = ActiveBuffer == 0;
     int strip;
     for (strip = 0; strip < m_iNumStrip; strip++) {
-        tGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Strips[buffer][strip];
         int row = strip * m_iWidth;
         int nextRow = row + m_iWidth;
         int k = 0;
@@ -5024,7 +5024,7 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
     if (first) {
         buffer = 0;
         for (strip = 0; strip < m_iNumStrip; strip++) {
-            tGridStrip* dest = &Unknown1B4[buffer][strip];
+            tGridStrip* dest = &Strips[buffer][strip];
             int row = strip * m_iWidth;
             int nextRow = row + m_iWidth;
             int k = 0;
@@ -5113,7 +5113,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
 {
     if (m_bUpdate) {
         m_bUpdate = 0;
-        Unknown1A0 = (Unknown1A0 + 1) & 1;
+        ActiveBuffer = (ActiveBuffer + 1) & 1;
     }
     if (m_pGfxMan->NetMatrixValid == 0) {
         m_pGfxMan->ComputeNetMatrix();
@@ -5129,7 +5129,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
         reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(cursor), -1, 0));
     m_pGfxMan->WriteModelHeader(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
-    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | DMA_TAG_CALL;
+    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Packets[ActiveBuffer])) << 32 | DMA_TAG_CALL;
     packet[1] = 0;
     packet += 2;
     cursor = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
@@ -5159,48 +5159,48 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
     int step = stripLen * 3 + 1;
     int nextHeader = 2;
     int firstHeader = 0x1D;
-    Unknown18C = 0;
-    Unknown00C[0].NumStrips = 0;
-    Unknown00C[0].NumVertices = 0;
+    NumChunks = 0;
+    Chunks[0].NumStrips = 0;
+    Chunks[0].NumVertices = 0;
     do {
-        if (Unknown18C == 0) {
-            Unknown00C[Unknown18C].Size = firstHeader;
+        if (NumChunks == 0) {
+            Chunks[NumChunks].Size = firstHeader;
         } else {
-            Unknown00C[Unknown18C].Size = nextHeader;
+            Chunks[NumChunks].Size = nextHeader;
         }
-        Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumStrips;
-        Unknown00C[Unknown18C].Size += Unknown00C[Unknown18C].NumVertices * 3;
-        int size = Unknown00C[Unknown18C].Size + step;
+        Chunks[NumChunks].Size += Chunks[NumChunks].NumStrips;
+        Chunks[NumChunks].Size += Chunks[NumChunks].NumVertices * 3;
+        int size = Chunks[NumChunks].Size + step;
         if (size < 0xDB) {
-            Unknown00C[Unknown18C].Size = size;
+            Chunks[NumChunks].Size = size;
             numStrip--;
-            Unknown00C[Unknown18C].NumStrips++;
-            Unknown00C[Unknown18C].NumVertices += stripLen;
+            Chunks[NumChunks].NumStrips++;
+            Chunks[NumChunks].NumVertices += stripLen;
             if (numStrip == 0) {
-                Unknown18C++;
+                NumChunks++;
             }
         } else {
-            Unknown18C++;
-            Unknown00C[Unknown18C].NumStrips = 0;
-            Unknown00C[Unknown18C].NumVertices = 0;
+            NumChunks++;
+            Chunks[NumChunks].NumStrips = 0;
+            Chunks[NumChunks].NumVertices = 0;
         }
     } while (numStrip > 0);
-    Unknown1A8 = 1;
-    for (int i = 0; i < Unknown18C; i++) {
+    BufferQwc = 1;
+    for (int i = 0; i < NumChunks; i++) {
         // Each array's size in quadwords, rounded up (bytes / 16 plus one for a remainder).
         int total = 6;
-        total += ((Unknown00C[i].NumStrips * 2) & 15 ? 1 : 0) + (Unknown00C[i].NumStrips * 2) / 16;
+        total += ((Chunks[i].NumStrips * 2) & 15 ? 1 : 0) + (Chunks[i].NumStrips * 2) / 16;
         total += 1;
-        total += ((Unknown00C[i].NumVertices * 4) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 4) / 16;
+        total += ((Chunks[i].NumVertices * 4) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 4) / 16;
         total += 1;
-        total += ((Unknown00C[i].NumVertices * 2) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 2) / 16;
+        total += ((Chunks[i].NumVertices * 2) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 2) / 16;
         total += 1;
-        total += ((Unknown00C[i].NumVertices * 6) & 15 ? 1 : 0) + (Unknown00C[i].NumVertices * 6) / 16;
+        total += ((Chunks[i].NumVertices * 6) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 6) / 16;
         total += 1;
-        Unknown1A8 += total;
+        BufferQwc += total;
     }
-    Unknown1A8 += 2;
-    return Unknown1A8 << 4;
+    BufferQwc += 2;
+    return BufferQwc << 4;
 }
 #endif
 
@@ -5224,9 +5224,9 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
 {
     unsigned int first = reinterpret_cast<unsigned int>(D_2320) >> 3;
     unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
-    MEM_fill(mem, 0, Unknown1A8 << 4);
+    MEM_fill(mem, 0, BufferQwc << 4);
     unsigned long* p = reinterpret_cast<unsigned long*>(mem);
-    p[0] = (Unknown1A8 - 3) | DMA_TAG_CNT;
+    p[0] = (BufferQwc - 3) | DMA_TAG_CNT;
     p[1] = 0;
     int strip = 0;
     unsigned long nreg = 3;
@@ -5234,7 +5234,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     p += 2;
     // Each chunk: the row/mode set-up, a GIF tag, the strip lengths, then the UVs, vertices and colours
     // (each padded to a quadword), then the program call.
-    for (int i = 0; i < Unknown18C; i++) {
+    for (int i = 0; i < NumChunks; i++) {
         int base = 0x1B;
         if (i != 0) {
             base = 0;
@@ -5246,41 +5246,41 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p += 4;
         p[0] = 0x0400000000000000;
         p[1] = static_cast<unsigned long>(base | 0x6C028000) << 32;
-        p[2] = SCE_GIF_SET_TAG(Unknown00C[i].NumVertices, 1, 1, 0x5C, SCE_GIF_PACKED, 0);
+        p[2] = SCE_GIF_SET_TAG(Chunks[i].NumVertices, 1, 1, 0x5C, SCE_GIF_PACKED, 0);
         p[2] |= nreg << 60;
         p[3] = regs;
-        p[4] = Unknown00C[i].NumStrips;
-        p[5] = Unknown00C[i].NumVertices;
+        p[4] = Chunks[i].NumStrips;
+        p[5] = Chunks[i].NumVertices;
         p[6] = 0;
-        p[7] = static_cast<unsigned long>(VifUnpackCode(base + 2, Unknown00C[i].NumStrips, 1, 0x66000000)) << 32;
+        p[7] = static_cast<unsigned long>(VifUnpackCode(base + 2, Chunks[i].NumStrips, 1, 0x66000000)) << 32;
         p += 8;
         short* lengths = reinterpret_cast<short*>(p);
-        for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
+        for (int j = 0; j < Chunks[i].NumStrips; j++) {
             lengths[j] = stripLen;
         }
-        int lengthQwords = (Unknown00C[i].NumStrips * 2) / 16;
-        p += (((Unknown00C[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
-        int vertAddr = base + 2 + Unknown00C[i].NumStrips;
+        int lengthQwords = (Chunks[i].NumStrips * 2) / 16;
+        p += (((Chunks[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
+        int vertAddr = base + 2 + Chunks[i].NumStrips;
         p[0] = 0x5050505020000000;
-        int uvAddr = vertAddr + Unknown00C[i].NumVertices;
-        int colourAddr = uvAddr + Unknown00C[i].NumVertices;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(uvAddr, Unknown00C[i].NumVertices, 1, 0x75000000)) << 32;
+        int uvAddr = vertAddr + Chunks[i].NumVertices;
+        int colourAddr = uvAddr + Chunks[i].NumVertices;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(uvAddr, Chunks[i].NumVertices, 1, 0x75000000)) << 32;
         p += 2;
         short* uvs = reinterpret_cast<short*>(p);
-        int uvQwords = (Unknown00C[i].NumVertices * 4) / 16;
-        p += (((Unknown00C[i].NumVertices * 4) & 15) ? uvQwords + 1 : uvQwords) * 2;
+        int uvQwords = (Chunks[i].NumVertices * 4) / 16;
+        p += (((Chunks[i].NumVertices * 4) & 15) ? uvQwords + 1 : uvQwords) * 2;
         p[0] = 0x4040404020000000;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Unknown00C[i].NumVertices, 1, 0x79000000)) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Chunks[i].NumVertices, 1, 0x79000000)) << 32;
         p += 2;
         short* verts = reinterpret_cast<short*>(p);
-        int vertQwords = (Unknown00C[i].NumVertices * 6) / 16;
-        p += (((Unknown00C[i].NumVertices * 6) & 15) ? vertQwords + 1 : vertQwords) * 2;
+        int vertQwords = (Chunks[i].NumVertices * 6) / 16;
+        p += (((Chunks[i].NumVertices * 6) & 15) ? vertQwords + 1 : vertQwords) * 2;
         p[0] = 0x0100010100000000;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(colourAddr, Unknown00C[i].NumVertices, 1, 0x6F000000)) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(colourAddr, Chunks[i].NumVertices, 1, 0x6F000000)) << 32;
         p += 2;
         short* colours = reinterpret_cast<short*>(p);
-        int colourQwords = (Unknown00C[i].NumVertices * 2) / 16;
-        p += (((Unknown00C[i].NumVertices * 2) & 15) ? colourQwords + 1 : colourQwords) * 2;
+        int colourQwords = (Chunks[i].NumVertices * 2) / 16;
+        p += (((Chunks[i].NumVertices * 2) & 15) ? colourQwords + 1 : colourQwords) * 2;
         if (i == 0) {
             p[0] = 0;
             p[1] = static_cast<unsigned long>(first | VIF_MSCAL) << 32;
@@ -5289,7 +5289,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             p[1] = static_cast<unsigned long>(next | VIF_MSCAL) << 32;
         }
         p += 2;
-        for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
+        for (int j = 0; j < Chunks[i].NumStrips; j++) {
             int vertex = j * stripLen;
             strips[strip].Uvs = uvs + vertex * 2;
             strips[strip].Colours = colours + vertex;

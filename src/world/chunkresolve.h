@@ -410,8 +410,8 @@ public:
     tDmaTagVif* resolveChain(tInstanceRecord* instance, tModelRecord* model, tDmaTagVif* chain);
     tDmaTagVif* resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model, tDmaTagVif* chain);
 
-    /* 0xC */ nash::Nash* UnknownC; // set by init
-    /* 0x10 */ int Unknown10; // set by init: the world's resource count of stream data type 9
+    /* 0xC */ nash::Nash* mp_Nash; // PSP name (cPspChunkResolve); set by init
+    /* 0x10 */ int m_iNumImages; // PSP name (cPspChunkResolve); set by init: the world's count of image resources
 };
 
 #endif /* WORLD_CHUNKRESOLVE_H */

@@ -359,7 +359,7 @@ struct HANDLE_def {
     } info;
     /* 0x004 */ int length;
     /* 0x008 */ int bigoffset; // 0 for a file on the device
-    /* 0x00C */ int Unknown0C;  // FILEDEV_getstartsector's result at open
+    /* 0x00C */ int DVDstartsector; // PSP name: FILEDEV_getstartsector's result at open
     /* 0x010 */ char name[0x100];
 };
 

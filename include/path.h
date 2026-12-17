@@ -9,17 +9,18 @@
 // PATH_numevents, ...) are not in their tables.
 
 // What PATH_status fills in. Official name (PATH_status__FiP10PATHSTATUS); this older version's block is 0x2C bytes,
-// not the later 0x38, so the fields are by offset.
+// not the later 0x38. Field names from the later PATHSTATUS (NFS Most Wanted's DWARF, PathFinder 5.01.04), matched
+// by what PATH_status stores; the PS2 order differs from that version's.
 struct PATHSTATUS {
-    /* 0x00 */ int Unknown00;          // the node
+    /* 0x00 */ int playingnode; // the node playing
     /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;          // the part
-    /* 0x0C */ unsigned int Unknown0C; // the position
-    /* 0x10 */ unsigned int Unknown10;
-    /* 0x14 */ unsigned int Unknown14;
-    /* 0x18 */ unsigned int Unknown18; // the length
-    /* 0x1C */ unsigned int Unknown1C;
-    /* 0x20 */ unsigned int Unknown20;
+    /* 0x08 */ int playingpart; // descriptive name: the part (the later version has playingbeat here)
+    /* 0x0C */ unsigned int nodeduration; // the node's length
+    /* 0x10 */ unsigned int barduration; // nodeduration / bars
+    /* 0x14 */ unsigned int beatduration; // barduration / beats per bar
+    /* 0x18 */ unsigned int timeleftinnode; // time left in the node
+    /* 0x1C */ unsigned int timeleftinbar; // timeleftinnode % barduration
+    /* 0x20 */ unsigned int timeleftinbeat; // timeleftinnode % beatduration
     /* 0x24 */ int Unknown24;
     /* 0x28 */ int Unknown28;
 };

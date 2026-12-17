@@ -161,51 +161,51 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
     if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
-    psps->Unknown00 = -1;
+    psps->playingnode = -1;
     psps->Unknown04 = -1;
-    psps->Unknown08 = -1;
-    psps->Unknown0C = 0;
-    psps->Unknown10 = 0;
-    psps->Unknown14 = 0;
-    psps->Unknown18 = 0;
-    psps->Unknown20 = 0;
-    psps->Unknown1C = 0;
+    psps->playingpart = -1;
+    psps->nodeduration = 0;
+    psps->barduration = 0;
+    psps->beatduration = 0;
+    psps->timeleftinnode = 0;
+    psps->timeleftinbeat = 0;
+    psps->timeleftinbar = 0;
     psps->Unknown24 = -1;
     psps->Unknown28 = -1;
     track = PATHI_gettrackptr(trackhandle);
     if (track != 0 && PATHI_switchvoice(trackhandle & 0xFF000000) != 0) {
         ret = pathxSND_status(track->Sound, &off, &len, 0);
         if (ret >= 0) {
-            psps->Unknown18 = len;
-            psps->Unknown0C = off + len;
+            psps->timeleftinnode = len;
+            psps->nodeduration = off + len;
             psps->Unknown24 = track->Node;
             for (i = 0; i < track->NumRequests; i++) {
                 if (track->Requests[i].Request == ret) {
                     project = pfstate;
-                    psps->Unknown00 = track->Requests[i].Node;
-                    total = psps->Unknown0C;
-                    psps->Unknown08 = track->Requests[i].Part;
-                    node = (PATHFINDNODE*)((char*)project->Map + project->NodeOffsets[psps->Unknown00] * 4);
+                    psps->playingnode = track->Requests[i].Node;
+                    total = psps->nodeduration;
+                    psps->playingpart = track->Requests[i].Part;
+                    node = (PATHFINDNODE*)((char*)project->Map + project->NodeOffsets[psps->playingnode] * 4);
                     perBeat = total;
                     if (node->TimingAndBranches & 0xF00000) {
-                        psps->Unknown10 = total / ((node->TimingAndBranches >> 20) & 0xF);
+                        psps->barduration = total / ((node->TimingAndBranches >> 20) & 0xF);
                         perBeat = total / ((node->TimingAndBranches >> 20) & 0xF);
                         if (node->TimingAndBranches & 0xF000000) {
-                            psps->Unknown14 = total / (((node->TimingAndBranches >> 24) & 0xF) *
+                            psps->beatduration = total / (((node->TimingAndBranches >> 24) & 0xF) *
                                                        ((node->TimingAndBranches >> 20) & 0xF));
                             total = total / (((node->TimingAndBranches >> 24) & 0xF) *
                                              ((node->TimingAndBranches >> 20) & 0xF));
                         }
                     }
                     if (perBeat != 0) {
-                        psps->Unknown1C = psps->Unknown18 % perBeat;
+                        psps->timeleftinbar = psps->timeleftinnode % perBeat;
                     } else {
-                        psps->Unknown1C = 0;
+                        psps->timeleftinbar = 0;
                     }
                     if (total != 0) {
-                        psps->Unknown20 = psps->Unknown18 % total;
+                        psps->timeleftinbeat = psps->timeleftinnode % total;
                     } else {
-                        psps->Unknown20 = 0;
+                        psps->timeleftinbeat = 0;
                     }
                     goto done;
                 }

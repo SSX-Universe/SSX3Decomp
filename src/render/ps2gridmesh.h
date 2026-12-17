@@ -43,18 +43,18 @@ public:
         int Size;
         int NumStrips;
         int NumVertices;
-    } Unknown00C[32];
-    /* 0x18C */ int Unknown18C; // the number of chunks
+    } Chunks[32]; // descriptive name
+    /* 0x18C */ int NumChunks; // descriptive name
     /* 0x190 */ unsigned short m_iWidth;  // PSP name (an int there)
     /* 0x192 */ unsigned short m_iHeight; // PSP name (an int there)
     /* 0x194 */ float Scale;
     /* 0x198 */ float PackScale; // 32767 / Scale: the factor to 16-bit fixed point
     /* 0x19C */ char* m_pMem; // PSP name; freed by the destructor
-    /* 0x1A0 */ int Unknown1A0;  // the strip buffer last handed to the GS (-1 at first); the other one is updated
+    /* 0x1A0 */ int ActiveBuffer; // descriptive name: the strip buffer last handed to the GS (-1 at first); the other one is updated
     /* 0x1A4 */ int m_bUpdate;   // PSP name: set once a buffer has new data
-    /* 0x1A8 */ int Unknown1A8; // the quadwords of one buffer
-    /* 0x1AC */ char* Unknown1AC[2]; // the two packed vertex buffers in m_pMem
-    /* 0x1B4 */ tGridStrip* Unknown1B4[2]; // the two strip buffers
+    /* 0x1A8 */ int BufferQwc; // descriptive name: the quadwords of one buffer
+    /* 0x1AC */ char* Packets[2]; // descriptive name: the two packed vertex buffers in m_pMem
+    /* 0x1B4 */ tGridStrip* Strips[2]; // descriptive name: the two strip buffers
     /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1
     /* 0x1C0 */ int m_iStripLen; // PSP name: width * 2
     /* 0x1C4 */ cPS2GraphicsMan* m_pGfxMan; // PSP name

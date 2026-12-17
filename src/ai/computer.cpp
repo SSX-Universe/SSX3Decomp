@@ -339,16 +339,16 @@ void cComputer::getSpinCmd(tSpinCmd& cmd)
     if (predictor->isSimDone()) {
         airTime = predictor->getAirTimeLeft();
         if (airTime > 15.0f) {
-            Unknown484++;
+            mEndOfTheWorldTimer++;
         } else {
-            Unknown484 = 0;
+            mEndOfTheWorldTimer = 0;
         }
     } else {
         airTime = 100.0f;
-        Unknown484 = 0;
+        mEndOfTheWorldTimer = 0;
     }
-    if (Unknown484 >= 31) {
-        Unknown484 = 0;
+    if (mEndOfTheWorldTimer >= 31) {
+        mEndOfTheWorldTimer = 0;
         cmd.Reset = 1;
         return;
     }

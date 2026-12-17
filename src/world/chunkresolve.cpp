@@ -424,9 +424,9 @@ INCLUDE_ASM("world/chunkresolve", init__16cPS2ChunkResolvePQ24nash4Nash);
 void cPS2ChunkResolve::init(nash::Nash* nash)
 {
     cWorld* world = cWorld::m_pTheWorld;
-    UnknownC = nash;
+    mp_Nash = nash;
     mp_World = world;
-    Unknown10 = world->m_pWorldCache->mp_DataHeader->m_iTable[9];
+    m_iNumImages = world->m_pWorldCache->mp_DataHeader->m_iTable[9];
 }
 #endif
 
@@ -450,9 +450,9 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
     switch (type) {
     case kBxStreamData_Patch: {
         tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
-        patch->m_sTextures[1] += Unknown10;
+        patch->m_sTextures[1] += m_iNumImages;
         tBoundBox box(patch->m_fvMin, patch->m_fvMax);
-        UnknownC->addnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
+        mp_Nash->addnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
         break;
     }
     case kBxStreamData_Image:
@@ -461,13 +461,13 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         break;
     case kBxStreamData_LightPage:
         GrMan->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
-                               id.m_Index + Unknown10);
+                               id.m_Index + m_iNumImages);
         break;
     case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
         resolveInstance(instance);
         tBoundBox box(instance->m_fvMin, instance->m_fvMax);
-        UnknownC->addnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
+        mp_Nash->addnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
         break;
     }
     case kBxStreamData_Model:
@@ -481,7 +481,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         if (resolveLight(light)) {
             light->m_iIntersect[2] = 6;
             tBoundBox box(light->m_fvMin, light->m_fvMax);
-            UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
+            mp_Nash->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
         }
         break;
     }
@@ -490,7 +490,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         resolveHalo(halo);
         halo->m_iIntersect[2] = 8;
         tBoundBox box(halo->m_fvMin, halo->m_fvMax);
-        UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
+        mp_Nash->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
         break;
     }
     case kBxStreamData_Spline: {
@@ -500,7 +500,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         for (int i = 0; i < spline->mNumSegments; i++) {
             reinterpret_cast<tSplineSegmentRecord*>(segment)->m_iIntersect[2] = 1;
             tBoundBox box(segment->mBoxMin, segment->mBoxMax);
-            UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+            mp_Nash->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
             segment = segment->mpNext;
         }
         break;
@@ -510,7 +510,7 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         resolveParticleInstance(particle);
         particle->m_iIntersect[2] = 7;
         tBoundBox box(particle->m_fvMin, particle->m_fvMax);
-        UnknownC->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
+        mp_Nash->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
         break;
     }
     case kBxStreamData_ParticleModel:
@@ -575,19 +575,19 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
     case kBxStreamData_Patch: {
         tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(data);
         tBoundBox box(patch->m_fvMin, patch->m_fvMax);
-        UnknownC->remnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
+        mp_Nash->remnode(nash::kNodeType1, reinterpret_cast<nash::Node*>(patch), box);
         break;
     }
     case kBxStreamData_Image:
         GrMan->RemoveTexture(id.m_Index);
         break;
     case kBxStreamData_LightPage:
-        GrMan->RemoveTexture(id.m_Index + Unknown10);
+        GrMan->RemoveTexture(id.m_Index + m_iNumImages);
         break;
     case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
         tBoundBox box(instance->m_fvMin, instance->m_fvMax);
-        UnknownC->remnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
+        mp_Nash->remnode(nash::instance, reinterpret_cast<nash::Node*>(instance), box);
         break;
     }
     case kBxStreamData_Spline: {
@@ -597,7 +597,7 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
             int kind = 1; // the octree object kind of a spline segment
             reinterpret_cast<tSplineSegmentRecord*>(segment)->m_iIntersect[2] = kind;
             tBoundBox box(segment->mBoxMin, segment->mBoxMax);
-            UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
+            mp_Nash->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
             segment = segment->mpNext;
         }
         break;
@@ -607,7 +607,7 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         if (unresolveLight(light)) {
             light->m_iIntersect[2] = 6;
             tBoundBox box(light->m_fvMin, light->m_fvMax);
-            UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
+            mp_Nash->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(light), box);
         }
         break;
     }
@@ -615,14 +615,14 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         tHaloRecord* halo = reinterpret_cast<tHaloRecord*>(data);
         halo->m_iIntersect[2] = 8;
         tBoundBox box(halo->m_fvMin, halo->m_fvMax);
-        UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
+        mp_Nash->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(halo), box);
         break;
     }
     case kBxStreamData_ParticleInstance: {
         tParticleInstanceRecord* particle = reinterpret_cast<tParticleInstanceRecord*>(data);
         particle->m_iIntersect[2] = 7;
         tBoundBox box(particle->m_fvMin, particle->m_fvMax);
-        UnknownC->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
+        mp_Nash->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(particle), box);
         break;
     }
     case kBxStreamData_IcePick:
