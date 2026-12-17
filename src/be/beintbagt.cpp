@@ -99,7 +99,7 @@ INCLUDE_ASM("be/beintbagt", getUberVariants__C16cBEBAGTInterfaceiiPi);
 #ifdef SKIP_ASM
 tBEUber* cBEBAGTInterface::getUberVariants(int rider, int grab, int* count) const
 {
-    tBEUber* vars = kGrabDB[grab].UberVars;
+    tBEUber* vars = kGrabDB[grab].ubers;
     unsigned short num;
     num = kGrabDB[grab].numUbers;
     *count = num;
@@ -134,7 +134,7 @@ INCLUDE_ASM("be/beintbagt", getGrabAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 tAIAnimID cBEBAGTInterface::getGrabAnim(int aiIndex, int grab) const
 {
-    return (tAIAnimID)kGrabDB[grab].Anim;
+    return (tAIAnimID)kGrabDB[grab].grabAnim;
 }
 #endif
 
@@ -142,7 +142,7 @@ INCLUDE_ASM("be/beintbagt", getGrabCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getGrabCycleAnim(int aiIndex, int grab) const
 {
-    return kGrabDB[grab].Unknown02;
+    return kGrabDB[grab].grabCycleAnim;
 }
 #endif
 
@@ -150,7 +150,7 @@ INCLUDE_ASM("be/beintbagt", getGrabName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getGrabName(int aiIndex, int grab) const
 {
-    return kGrabDB[grab].Unknown04;
+    return kGrabDB[grab].grabID;
 }
 #endif
 
@@ -158,7 +158,7 @@ INCLUDE_ASM("be/beintbagt", getTweakAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 tAIAnimID cBEBAGTInterface::getTweakAnim(int aiIndex, int grab) const
 {
-    return static_cast<tAIAnimID>(kGrabDB[grab].TweakAnim);
+    return static_cast<tAIAnimID>(kGrabDB[grab].tweakAnim);
 }
 #endif
 
@@ -166,7 +166,7 @@ INCLUDE_ASM("be/beintbagt", getTweakCycleAnim__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getTweakCycleAnim(int aiIndex, int grab) const
 {
-    return kGrabDB[grab].Unknown08;
+    return kGrabDB[grab].tweakCycleAnim;
 }
 #endif
 
@@ -174,7 +174,7 @@ INCLUDE_ASM("be/beintbagt", getTweakName__C16cBEBAGTInterfaceii);
 #ifdef SKIP_ASM
 int cBEBAGTInterface::getTweakName(int aiIndex, int grab) const
 {
-    return kGrabDB[grab].Unknown0A;
+    return kGrabDB[grab].tweakID;
 }
 #endif
 
@@ -205,7 +205,7 @@ tAIAnimID cBEBAGTInterface::getUberAnim(int isBoard, int iInput, bool var) const
         }
     }
     int variant = chooseUberVar(isBoard, iInput, var);
-    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[iInput].UberVars[variant].Anim) : kAID_Invalid;
+    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[iInput].ubers[variant].Anim) : kAID_Invalid;
 }
 #endif
 
@@ -236,7 +236,7 @@ tAIAnimID cBEBAGTInterface::getUberCycleAnim(int isBoard, int iInput, bool var) 
         }
     }
     int variant = chooseUberVar(isBoard, iInput, var);
-    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[iInput].UberVars[variant].CycleAnim) : kAID_Invalid;
+    return variant >= 0 ? static_cast<tAIAnimID>(kGrabDB[iInput].ubers[variant].CycleAnim) : kAID_Invalid;
 }
 #endif
 
@@ -267,7 +267,7 @@ eTrickNameGrab cBEBAGTInterface::getUberName(int isBoard, int iInput, bool var) 
         }
     }
     int variant = chooseUberVar(isBoard, iInput, var);
-    return variant >= 0 ? static_cast<eTrickNameGrab>(kGrabDB[iInput].UberVars[variant].Name) : kGrab_None;
+    return variant >= 0 ? static_cast<eTrickNameGrab>(kGrabDB[iInput].ubers[variant].Name) : kGrab_None;
 }
 #endif
 

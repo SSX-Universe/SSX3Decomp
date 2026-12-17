@@ -42,7 +42,7 @@ public:
     virtual void onLoseFocus(cUIState* pPrevState); // empty in retail
     virtual bool onGainTransition(bool);
 
-    /* 0x9C */ int Unknown9C; // 1 once the screen is up; onGainTransition clears it
+    /* 0x9C */ int doInit; // PSP name and place (a bool there): set once the screen is up; onGainTransition fills the screen and clears it
 };
 
 // Overlay states with no confirmed class name (neither the PSP build nor the July 17 prototype ties one to these

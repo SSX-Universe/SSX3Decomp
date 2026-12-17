@@ -138,18 +138,18 @@ void cOVTemplate_PauseMenu::onCreateScreen()
     mNewMailAlpha = 0.0f;
     mScreenExiting = false;
     for (int i = 0; i < 14; i++) {
-        UnknownD8[i] = true;
+        mPauseOptionUnlocked[i] = true;
     }
     if (SSXApp->getGame()->getCurrentState() == 0xB) {
-        UnknownD8[6] = false;
+        mPauseOptionUnlocked[6] = false;
     }
     SSXApp->getBE()->getInterface(kInt_Network);
     if (!cBENetworkInterface::networkOpt.bIsNetworkGame
         && (!SSXApp->getGame()->canUserActivatePauseMenu() || SSXApp->getGame()->getControllerUnplugged())) {
         for (int i = 0; i < 14; i++) {
-            UnknownD8[i] = false;
+            mPauseOptionUnlocked[i] = false;
             if (i == 1) {
-                UnknownD8[1] = true;
+                mPauseOptionUnlocked[1] = true;
             }
         }
     }
@@ -234,9 +234,9 @@ void cOVTemplate_PauseMenu::onGainFocus(cUIState* pPrevState)
         }
         if (text) {
             if (i == cOVTemplate_PauseMenu::mSelectedMenuIndex) {
-                setWidgetHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
+                setWidgetHiliteColor(text, mPauseOptionUnlocked[mPauseMenuOptions[i]]);
             } else {
-                setWidgetUnHiliteColor(text, UnknownD8[mPauseMenuOptions[i]]);
+                setWidgetUnHiliteColor(text, mPauseOptionUnlocked[mPauseMenuOptions[i]]);
             }
         }
     }
@@ -335,7 +335,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
             sound = engineSound;
         }
         cUIMenu* menu = static_cast<cUIMenu*>(UnknownC0->getObjectByHashName(GetHashValue32("Menu")));
-        if (!UnknownD8[pWidget->mMiscData]) {
+        if (!mPauseOptionUnlocked[pWidget->mMiscData]) {
             sound->playSound(4);
             return;
         }
@@ -410,7 +410,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         break;
     case 1:
         if (!mScreenExiting) {
-            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), UnknownD8[pWidget->mMiscData]);
+            setWidgetHiliteColor(static_cast<cUIText*>(pWidget), mPauseOptionUnlocked[pWidget->mMiscData]);
             if (!mScreenExiting) {
                 setPDAIconColor(pWidget->mMiscData, true);
             }
@@ -426,7 +426,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         if (mScreenExiting) {
             return;
         }
-        setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), UnknownD8[pWidget->mMiscData]);
+        setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), mPauseOptionUnlocked[pWidget->mMiscData]);
         if (!mScreenExiting) {
             setPDAIconColor(pWidget->mMiscData, false);
         }

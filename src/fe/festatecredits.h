@@ -39,12 +39,15 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned int index);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
 
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ char Unknown4C[0xC];
-    /* 0x58 */ cUIIcon* Unknown58;       // shown on the "~" line, hidden when no line asks for it
-    /* 0x5C */ cUITextScroll* Unknown5C; // the credits lines
-    /* 0x60 */ int mScrollPos;   // advanced by mScrollSpeed every update; starts at -100
-    /* 0x64 */ int mScrollSpeed; // up and down change it within -8..8
+    // PSP names and layout (cFEStateCredits there).
+    /* 0x48 */ cUIThing* mpWidget;
+    /* 0x4C */ float mYpos;
+    /* 0x50 */ float mDeltaY;
+    /* 0x54 */ int mMaxLines;
+    /* 0x58 */ cUIIcon* mpDolbyIcon;         // shown on the "~" line, hidden when no line asks for it
+    /* 0x5C */ cUITextScroll* mpTextScroll;  // the credits lines
+    /* 0x60 */ int mPixelOffset; // advanced by mPixelDelta every update; starts at -100
+    /* 0x64 */ int mPixelDelta;  // up and down change it within -8..8
 };
 
 #endif /* FE_FESTATECREDITS_H */

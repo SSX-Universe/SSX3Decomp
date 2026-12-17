@@ -37,7 +37,7 @@ public:
     /* 0x0CC */ float mNewMailAlphaDiff;
     /* 0x0D0 */ bool mScreenExiting;
     /* 0x0D4 */ bool mMoveIcons; // the menu icons still have to be shown and stacked
-    /* 0x0D8 */ bool UnknownD8[14]; // per option; a set one is drawn in the second pair of colours
+    /* 0x0D8 */ bool mPauseOptionUnlocked[14]; // PSP name (13 there); per option; a set one is drawn in the second pair of colours
     /* 0x110 */ int mPauseMenuType; // tOVStateEnum
 };
 

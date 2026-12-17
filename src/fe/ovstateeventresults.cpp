@@ -316,7 +316,7 @@ void cOVState_FINAL_STANDINGS::onCreateScreen()
     }
 
     cOVState::onCreateScreen();
-    Unknown9C = 1;
+    doInit = 1;
 }
 #endif
 
@@ -433,8 +433,8 @@ extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the resul
 // and the overlay menu options (only the leave option in a network game).
 bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
 {
-    if (Unknown9C != 0) {
-        Unknown9C = 0;
+    if (doInit != 0) {
+        doInit = 0;
         cBENewPlayerInterface* players =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));

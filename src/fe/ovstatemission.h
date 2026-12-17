@@ -38,7 +38,7 @@ public:
     virtual ~cOVState_BIGCHALLENGE_FAIL();
 
     /* 0x9C */ unsigned int mMissionId;
-    /* 0xA0 */ char UnknownA0[4];
+    /* 0xA0 */ int mRider; // PSP name and place; no decompiled code uses it yet
 };
 
 
