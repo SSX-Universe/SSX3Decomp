@@ -74,10 +74,10 @@ bool cAvalanche::m_fileDataDeleteable = false;
 bool cAvalanche::m_resolved = false;
 int cAvalanche::m_numNodes = 0;
 bool cAvalanche::m_badCookie = false;
-// Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
-int kAvalancheNodeSteps = 2;
-// Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
-int gAvalancheBounceStatic = 0;
+// Sub-steps per frame (2). PSP name: a static of tAvalancheNode::calculate there, computed on first use.
+int subIterations = 2;
+// Whether static-object hits bounce the node (0). PSP name: a bool static of tAvalancheNode::calculate there.
+int bounceOffObjects = 0;
 #ifndef SKIP_ASM
 char D_004A3AD0[] = "xav";
 char D_004A3AD8[] = "sav";
@@ -407,7 +407,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
         tIntersectInfo info;
         float hit = -1.0f;
 
-        for (int j = 0; j < kAvalancheNodeSteps; j++) {
+        for (int j = 0; j < subIterations; j++) {
             velocity -= gravityVector;
             position = position + velocity;
             fixVelocity(velocity);
@@ -431,7 +431,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
                         avalanche->m_numCollisions++;
                     }
                 }
-                if (gAvalancheBounceStatic) {
+                if (bounceOffObjects) {
                     t4Vector normal = -(info.Inorm * (info.Inorm * velocity));
                     t4Vector along = velocity + normal;
                     t4Vector push = !along * (~normal * cAvalanche::m_NormalToForwardScale);

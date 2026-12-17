@@ -336,7 +336,7 @@ const char* func_003A3F08(const char* format, ...)
 // The UI globals this initialiser sets up after cfm_sav.h colours (DevvyDont: the end of all_in_one_ui). No
 // source names; the placeholders are the ones the ui units already declare.
 cUISoundInterface gUISoundNull;       // the silent default sound interface
-t2Vector gTextShadowOffset(2.0f, 2.0f);    // the text shadow offset (cUIText::render2D)
+t2Vector kDefaultShadowOffset(2.0f, 2.0f); // the text shadow offset (cUIText::render2D, PSP name)
 #endif
 
 INCLUDE_ASM("ui/uivector", func_003A3F48__Fii);

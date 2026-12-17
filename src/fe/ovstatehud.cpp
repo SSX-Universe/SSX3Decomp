@@ -235,8 +235,8 @@ cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine),
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 const char* kpUberSuperLetters = "UBERSUPER";
 #endif
-const char* kpUberHelpLines[2] = {"UBER TRICK = @l1 + @square", "UBER TRICK = @r1 + @square"};
-const char* kpRecoverHelpLine = "RECOVER = @square";
+const char* kpHelpTextUber[2] = {"UBER TRICK = @l1 + @square", "UBER TRICK = @r1 + @square"};
+const char* kpHelpTextRecover = "RECOVER = @square";
 const char* kpMinuteSeparator = ":";
 const char* kpSecondMark = "'";
 #endif
@@ -253,8 +253,8 @@ extern const cOVStateHUD1P::tHUDDef D_00477B40;
 extern const cOVStateHUD1P::tHUDDef D_00477B88;
 extern unsigned int kHUDTextureNames[26];   // hash names of mpGenTexElem
 extern unsigned int kBoostGaugePieceNames[5][3]; // hash names of the boost gauge sets (top, middle, bottom)
-extern const char* kpUberHelpLines[2];     // the two uber help lines (L1 or R1 + square)
-extern const char* kpRecoverHelpLine;        // the RECOVER help line
+extern const char* kpHelpTextUber[2];     // the two uber help lines (L1 or R1 + square)
+extern const char* kpHelpTextRecover;        // the RECOVER help line
 extern const char* kpMinuteSeparator;        // ":"
 extern const char* kpSecondMark;        // "'"
 extern t2Vector gHelpLineFontScale;           // font scale of the help lines
@@ -467,9 +467,9 @@ void cOVStateHUD1P::onCreateScreen()
     mTimeSecFrac = 0;
     mLastMissionID = 0xFFFFFFFF;
     mTextUberIndexLast = BXrand() & 1;
-    makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], mpFEFont, gHelpLineFontScale);
-    makeTextPictLine(&mTextRecoverHelp, kpRecoverHelpLine, mpFEFont, gHelpLineFontScale);
-    makeTextPictLine(&mTextRecoverHelpAlt, kpRecoverHelpLine, mpFEFont, gHelpLineFontScale);
+    makeTextPictLine(&mTextUberHelp, kpHelpTextUber[mTextUberIndexLast], mpFEFont, gHelpLineFontScale);
+    makeTextPictLine(&mTextRecoverHelp, kpHelpTextRecover, mpFEFont, gHelpLineFontScale);
+    makeTextPictLine(&mTextRecoverHelpAlt, kpHelpTextRecover, mpFEFont, gHelpLineFontScale);
     {
     unsigned short format[32];
     USTR_strcpyA(format, D_0046EAB8);
@@ -912,7 +912,7 @@ void cOVStateHUD1P::onUpdate()
             if (percent == 1.0f) {
                 info.uberGlowFrame = -1.0f;
                 mTextUberIndexLast = (mTextUberIndexLast + 1) % 2;
-                makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], mpFEFont, gHelpLineFontScale);
+                makeTextPictLine(&mTextUberHelp, kpHelpTextUber[mTextUberIndexLast], mpFEFont, gHelpLineFontScale);
             } else {
                 if (info.uberGlowFrame < 0.0f) {
                     info.uberGlowFrame = 1.0f;

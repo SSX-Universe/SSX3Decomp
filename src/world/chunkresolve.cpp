@@ -24,7 +24,7 @@
 #include "ai/ai.h"
 #include "visualfx/avalanche.h"
 
-extern unsigned int D_00508F58[]; // dummy.Collide.InstanceScriptId (unnamed split of the shared record)
+extern unsigned int D_00508F58[]; // colliderecord.Collide.InstanceScriptId (unnamed split of the shared record)
 
 INCLUDE_ASM("world/chunkresolve", __13cChunkResolve);
 #ifdef SKIP_ASM
@@ -33,23 +33,23 @@ cChunkResolve::cChunkResolve()
 {
     mp_World = 0;
 
-    static tInstCollideRecord dummy;
-    m_pDummyCollideRecord = &dummy.Collide;
-    MEM_fill(&dummy, 0, sizeof(dummy));
-    // The shared record's script id is a data symbol of its own in retail (dummy + 8); the store goes through it.
+    static tInstCollideRecord colliderecord; // PSP name
+    m_pDummyCollideRecord = &colliderecord.Collide;
+    MEM_fill(&colliderecord, 0, sizeof(colliderecord));
+    // The shared record's script id is a data symbol of its own in retail (colliderecord + 8); the store uses it.
     D_00508F58[0] = 0xFFFFFFFF;
-    *reinterpret_cast<int*>(&dummy.Collide.CollideModel) = -1;
-    dummy.Collide.Method = 0;
+    *reinterpret_cast<int*>(&colliderecord.Collide.CollideModel) = -1;
+    colliderecord.Collide.Method = 0;
     for (int i = 0; i < 24; i++) {
-        dummy.Mesh[i].Mass = 1000.0f;
-        dummy.Mesh[i].Elasticity = 0.5f;
-        dummy.Mesh[i].Flags = 0;
-        dummy.Mesh[i].SurfaceType = -1;
+        colliderecord.Mesh[i].Mass = 1000.0f;
+        colliderecord.Mesh[i].Elasticity = 0.5f;
+        colliderecord.Mesh[i].Flags = 0;
+        colliderecord.Mesh[i].SurfaceType = -1;
     }
-    dummy.Collide.InitFlags |= 1;
-    dummy.Collide.InitFlags &= ~4u;
-    dummy.Collide.InitFlags |= 2;
-    dummy.Collide.InitFlags <<= 16;
+    colliderecord.Collide.InitFlags |= 1;
+    colliderecord.Collide.InitFlags &= ~4u;
+    colliderecord.Collide.InitFlags |= 2;
+    colliderecord.Collide.InitFlags <<= 16;
 }
 #endif
 

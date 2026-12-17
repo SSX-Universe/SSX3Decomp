@@ -125,6 +125,7 @@ const char* func_00393008(const char* format, ...)
 #include "animation/animsequencer.h"
 #include "render/tube.h"
 #include "bx/bxvertex.h"
+#include "visualfx/avalanche.h"
 
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
@@ -183,15 +184,10 @@ int DS_YUVENABLE_MASKf = DS_YUVENABLE_MASK(-1);
 sTextureState sTextureState::s_defaultTextureState;
 sDrawState sDrawState::s_defaultDrawState;
 
-// A record of the unnamed class render/tube builds (no source name); the constructor does nothing.
-struct tPathArrowRecord {
-    tPathArrowRecord() {}
-    char Unknown00[0x30];
-};
 // cSimpleTube::m_vertices (PSP map: 0x3120 bytes; 0x501440 here): its implicit constructor's loop leaves only
 // the counter (0x105) in retail.
 tBxVertex cSimpleTube::m_vertices[262];
-tPathArrowRecord gTubeRecords[8];
+tBxVertex cPathArrow::m_vertices[8];
 
 tARGB cSplashToggles::m_DropTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_DropTintMax(0.8f, 0.8f, 0.85f, 1.0f);

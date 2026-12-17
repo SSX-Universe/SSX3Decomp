@@ -134,32 +134,18 @@ void cSimpleTube::render()
 
 INCLUDE_ASM("render/tube", __10cPathArrow);
 #ifdef SKIP_ASM
-// A set of eight records the path arrows share, filled in the first time an object is made (unnamed).
-struct tPathArrowRecord {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18;
-    /* 0x1C */ int Unknown1C;
-    char Unknown20[0x10];
-};
-extern tPathArrowRecord gTubeRecords[8];
-
 cPathArrow::cPathArrow()
 {
     if (!m_initialized) {
         for (int i = 0; i < 8; i++) {
-            gTubeRecords[i].Unknown1C = m_A;
-            gTubeRecords[i].Unknown10 = m_R;
-            gTubeRecords[i].Unknown14 = m_G;
-            gTubeRecords[i].Unknown18 = m_B;
-            gTubeRecords[i].Unknown08 = 1.0f;
-            gTubeRecords[i].Unknown0C = 0;
-            gTubeRecords[i].Unknown00 = 0;
-            gTubeRecords[i].Unknown04 = 0;
+            m_vertices[i].a = m_A;
+            m_vertices[i].r = m_R;
+            m_vertices[i].g = m_G;
+            m_vertices[i].b = m_B;
+            m_vertices[i].one = 1.0f;
+            m_vertices[i].pad = 0.0f;
+            m_vertices[i].u = 0.0f;
+            m_vertices[i].v = 0.0f;
         }
         m_initialized = 1;
     }
