@@ -118,7 +118,7 @@ enum eMovementDirection {
 
 class cKeyboardPopup : public cUIState {
 public:
-    cKeyboardPopup() : cUIState(0, 0) { miMaxCharacters = 63; } // never called; only #pragma implementation emits it
+    cKeyboardPopup() : cUIState(0, 0), miMaxCharacters(63) {} // never called; only #pragma implementation emits it
     cKeyboardPopup(cUIEngine* pEngine, cUIState* pParentState, bool Password, unsigned char CtrlBits);
     void fillSelectableKeys();
     void setClearOnFirstCharacter(bool bClearOnFirst) { mbClearOnFirst = bClearOnFirst; } // PSP name

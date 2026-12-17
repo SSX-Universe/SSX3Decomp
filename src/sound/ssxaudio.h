@@ -316,8 +316,8 @@ public:
     void func_002BAD30()
     {
         mFirstTimeOnPeak = 0;
-        Unknown6254 = 1;
         Unknown578C = 1;
+        Unknown6254 = 1;
     }
     int func_002BAD48() { return Unknown578C; }
     int GetFirstTimeOnPeak() { return mFirstTimeOnPeak; }
