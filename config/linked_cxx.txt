@@ -54,6 +54,7 @@ input/input
 input/inputmap
 input/inputpad
 input/inputparse
+intersect/bxtree
 intersect/nash
 intersect/runpacki
 intersect/tree

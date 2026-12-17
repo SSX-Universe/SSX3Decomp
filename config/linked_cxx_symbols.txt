@@ -19,6 +19,7 @@ _vt$29cFEStateSelectMultiplayerMode = 0x00469248; // fe/festateselectmultiplayer
 _vt$20cFEStateAudioOptions = 0x00469448; // fe/festatebigradio: retail __20cFEStateAudioOptionsP9cUIEnginecb uses D_00469448
 _vt$19cFEStateRewardsRoom = 0x004695E8; // fe/festaterewards: retail __19cFEStateRewardsRoomP9cUIEngineci uses D_004695E8
 _vt$16cFEStatePeakRoom = 0x00469788; // fe/festaterewards: retail __16cFEStatePeakRoomP9cUIEngineci uses D_00469788
+_vt$25cFEStateRewardGalleryBase = 0x0046A3C8; // fe/festaterewards: retail __25cFEStateRewardGalleryBaseP9cUIEnginecbi uses D_0046A3C8
 _vt$18cFEStateRuleSelect = 0x0046B090; // fe/festateruleselect: retail __18cFEStateRuleSelectP9cUIEngine uses D_0046B090
 _vt$16cFEStateRiderBio = 0x0046B160; // fe/festateriderbio: retail __16cFEStateRiderBioP9cUIEnginec uses D_0046B160
 _vt$21cFEStateBonusMaterial = 0x0046B918; // fe/festatebonusmaterial: retail __21cFEStateBonusMaterialP9cUIEngine uses D_0046B918
