@@ -2591,7 +2591,7 @@ void cOVStateHUD1P::renderTime(int hour, int min, int sec, int frac, int flags, 
         at.x += valueStep;
     }
     if (flags & 1) {
-        mpHUDFont->textf(at.x, at.y, ".%02d", frac);
+        mpHUDFont->func_001DC990(at.x, at.y, ".%02d", frac);
     }
 }
 #endif

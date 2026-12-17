@@ -127,7 +127,7 @@ void bxSphereTree::drawLeaves(int depth, const t4Vector& center, int level, int 
             }
         }
     } else {
-        cGraphicsMan::getGraphicsMan()->DrawSphere(center, treeInfo->levels[level].radius * scale, tARGB(1.0f, 0.0f, 1.0f, 0.0f), 4);
+        GrMan->DrawSphere(center, treeInfo->levels[level].radius * scale, tARGB(1.0f, 0.0f, 1.0f, 0.0f), 4);
     }
 }
 #endif

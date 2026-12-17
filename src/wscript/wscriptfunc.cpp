@@ -1467,7 +1467,12 @@ INCLUDE_ASM("wscript/wscriptfunc", CollectInstFunc__FiPQ24luno9cLunoCArg);
 luno::cLunoVar CollectInstFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tCollectInstData init = tCollectInstData(WScriptNullType());
-    static const luno::eLunoVarType types[] = {luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex, luno::kLunoVarIndex};
+    static const luno::eLunoVarType types[] = {
+        luno::kLunoVarIndex, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+        luno::kLunoVarInt};
     tCollectInstData data;
     tCollectInstData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
@@ -1568,7 +1573,7 @@ INCLUDE_ASM("wscript/wscriptfunc", AnimFrameFunc__FiPQ24luno9cLunoCArg);
 luno::cLunoVar AnimFrameFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tAnimFrameData init = tAnimFrameData(WScriptNullType());
-    static const luno::eLunoVarType types[] = {luno::kLunoVarIndex};
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tAnimFrameData data;
     tAnimFrameData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
@@ -1588,7 +1593,7 @@ INCLUDE_ASM("wscript/wscriptfunc", AnimDirFunc__FiPQ24luno9cLunoCArg);
 luno::cLunoVar AnimDirFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tAnimDirData init = tAnimDirData(WScriptNullType());
-    static const luno::eLunoVarType types[] = {luno::kLunoVarIndex};
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tAnimDirData data;
     tAnimDirData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
@@ -1661,7 +1666,7 @@ INCLUDE_ASM("wscript/wscriptfunc", RiderInVolumeFunc__FiPQ24luno9cLunoCArg);
 luno::cLunoVar RiderInVolumeFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tRiderInVolumeData init = tRiderInVolumeData(WScriptNullType());
-    static const luno::eLunoVarType types[] = {luno::kLunoVarIndex};
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tRiderInVolumeData data;
     tRiderInVolumeData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
@@ -1943,62 +1948,64 @@ luno::cLunoVar RiderActionFunc(int numArgs, luno::cLunoCArg* args)
 
     cRider* rider = GetScriptRider();
     int value;
+    // The script's numbering is not eMissionQuery's (the PSP getRiderInt has the same table): 0 ground, 1 air,
+    // 2 railslide, 3 wipeout, 4 reset, 8 total style points, 9-17 total points to last-second landings.
     switch (params->Type) {
-    case kMQ_Wipeout:
+    case 3:
         value = rider->getMissionInt(kMQ_Wipeout);
         break;
-    case kMQ_Reset:
+    case 4:
         value = rider->getMissionInt(kMQ_Reset);
         break;
-    case kMQ_Air:
+    case 1:
         value = rider->getMissionInt(kMQ_Air);
         break;
-    case kMQ_Ground:
+    case 0:
         value = rider->getMissionInt(kMQ_Ground);
         break;
-    case kMQ_Railslide:
+    case 2:
         value = rider->getMissionInt(kMQ_Railslide);
         break;
-    case kMQ_GrabHeld:
+    case 5:
         value = rider->getMissionInt(kMQ_GrabHeld);
         break;
-    case kMQ_TweakHeld:
+    case 6:
         value = rider->getMissionInt(kMQ_TweakHeld);
         break;
-    case kMQ_UberHeld:
+    case 7:
         value = rider->getMissionInt(kMQ_UberHeld);
         break;
-    case kMQ_TotalPoints:
+    case 9:
         value = rider->getMissionInt(kMQ_TotalPoints);
         break;
-    case kMQ_NosePress:
+    case 10:
         value = rider->getMissionInt(kMQ_NosePress);
         break;
-    case kMQ_TailPress:
+    case 11:
         value = rider->getMissionInt(kMQ_TailPress);
         break;
-    case kMQ_Boosting:
+    case 12:
         value = rider->getMissionInt(kMQ_Boosting);
         break;
-    case kMQ_Stall:
+    case 13:
         value = rider->getMissionInt(kMQ_Stall);
         break;
-    case kMQ_OffAxis:
+    case 14:
         value = rider->getMissionInt(kMQ_OffAxis);
         break;
-    case kMQ_Inverted:
+    case 15:
         value = rider->getMissionInt(kMQ_Inverted);
         break;
-    case kMQ_NumPerfectLanding:
+    case 16:
         value = rider->getMissionInt(kMQ_NumPerfectLanding);
         break;
-    case kMQ_NumLastSecondLanding:
+    case 17:
         value = rider->getMissionInt(kMQ_NumLastSecondLanding);
         break;
-    case kMQ_TotalStylePoints:
+    case 8:
         value = rider->getMissionInt(kMQ_TotalStylePoints);
         break;
-    case kMQ_Punching:
+    case 18:
         value = rider->getMissionInt(kMQ_Punching);
         break;
     default:
@@ -2132,62 +2139,64 @@ luno::cLunoVar RiderMetricFunc(int numArgs, luno::cLunoCArg* args)
 
     cRider* rider = GetScriptRider();
     int value;
+    // The script's numbering is not eMissionQuery's (the PSP getRiderInt has the same table): 0 ground, 1 air,
+    // 2 railslide, 3 wipeout, 4 reset, 8 total style points, 9-17 total points to last-second landings.
     switch (params->Cmd) {
-    case kMQ_Wipeout:
+    case 3:
         value = rider->getMissionInt(kMQ_Wipeout);
         break;
-    case kMQ_Reset:
+    case 4:
         value = rider->getMissionInt(kMQ_Reset);
         break;
-    case kMQ_Air:
+    case 1:
         value = rider->getMissionInt(kMQ_Air);
         break;
-    case kMQ_Ground:
+    case 0:
         value = rider->getMissionInt(kMQ_Ground);
         break;
-    case kMQ_Railslide:
+    case 2:
         value = rider->getMissionInt(kMQ_Railslide);
         break;
-    case kMQ_GrabHeld:
+    case 5:
         value = rider->getMissionInt(kMQ_GrabHeld);
         break;
-    case kMQ_TweakHeld:
+    case 6:
         value = rider->getMissionInt(kMQ_TweakHeld);
         break;
-    case kMQ_UberHeld:
+    case 7:
         value = rider->getMissionInt(kMQ_UberHeld);
         break;
-    case kMQ_TotalPoints:
+    case 9:
         value = rider->getMissionInt(kMQ_TotalPoints);
         break;
-    case kMQ_NosePress:
+    case 10:
         value = rider->getMissionInt(kMQ_NosePress);
         break;
-    case kMQ_TailPress:
+    case 11:
         value = rider->getMissionInt(kMQ_TailPress);
         break;
-    case kMQ_Boosting:
+    case 12:
         value = rider->getMissionInt(kMQ_Boosting);
         break;
-    case kMQ_Stall:
+    case 13:
         value = rider->getMissionInt(kMQ_Stall);
         break;
-    case kMQ_OffAxis:
+    case 14:
         value = rider->getMissionInt(kMQ_OffAxis);
         break;
-    case kMQ_Inverted:
+    case 15:
         value = rider->getMissionInt(kMQ_Inverted);
         break;
-    case kMQ_NumPerfectLanding:
+    case 16:
         value = rider->getMissionInt(kMQ_NumPerfectLanding);
         break;
-    case kMQ_NumLastSecondLanding:
+    case 17:
         value = rider->getMissionInt(kMQ_NumLastSecondLanding);
         break;
-    case kMQ_TotalStylePoints:
+    case 8:
         value = rider->getMissionInt(kMQ_TotalStylePoints);
         break;
-    case kMQ_Punching:
+    case 18:
         value = rider->getMissionInt(kMQ_Punching);
         break;
     default:
@@ -3021,7 +3030,7 @@ INCLUDE_ASM("wscript/wscriptfunc", ShowMessageIconFunc__FiPQ24luno9cLunoCArg);
 luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tShowMessageIconData init = tShowMessageIconData(WScriptNullType());
-    static const luno::eLunoVarType types[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    static const luno::eLunoVarType types[] = {luno::kLunoVarIndex, luno::kLunoVarIndex};
     tShowMessageIconData data;
     tShowMessageIconData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);

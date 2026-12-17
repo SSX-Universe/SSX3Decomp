@@ -92,7 +92,7 @@ void cBEPostRaceState::onExit()
     cBEOptionInterface::instance->bIsActive = false;
     cBESaveInterface::instance->bIsActive = false;
     cBENetworkInterface::instance->bIsActive = false;
-    cBEScoreInterface::instance->bIsActive = false;
+    cBEBoltInterface::instance->bIsActive = false;
     cBEBAGTInterface::instance->bIsActive = false;
     cBEEconInterface::instance->bIsActive = false;
     cBEAggressionInterface::instance->bIsActive = false;
@@ -111,7 +111,7 @@ void cBEPostRaceState::onEnter()
     cBEOptionInterface::instance->bIsActive = true;
     cBESaveInterface::instance->bIsActive = true;
     cBENetworkInterface::instance->bIsActive = true;
-    cBEScoreInterface::instance->bIsActive = true;
+    cBEBoltInterface::instance->bIsActive = true;
     cBEBAGTInterface::instance->bIsActive = true;
     cBEEconInterface::instance->bIsActive = true;
     cBEAggressionInterface::instance->bIsActive = true;
@@ -182,7 +182,7 @@ void cBEPreRaceState::onExit()
     cBEOptionInterface::instance->bIsActive = false;
     cBESaveInterface::instance->bIsActive = false;
     cBENetworkInterface::instance->bIsActive = false;
-    cBEScoreInterface::instance->bIsActive = false;
+    cBEBoltInterface::instance->bIsActive = false;
     cBEBAGTInterface::instance->bIsActive = false;
     cBEEconInterface::instance->bIsActive = false;
     cBEAggressionInterface::instance->bIsActive = false;
@@ -202,7 +202,7 @@ void cBEPreRaceState::onEnter()
     cBEOptionInterface::instance->bIsActive = true;
     cBESaveInterface::instance->bIsActive = true;
     cBENetworkInterface::instance->bIsActive = true;
-    cBEScoreInterface::instance->bIsActive = true;
+    cBEBoltInterface::instance->bIsActive = true;
     cBEBAGTInterface::instance->bIsActive = true;
     cBEEconInterface::instance->bIsActive = true;
     cBEAggressionInterface::instance->bIsActive = true;

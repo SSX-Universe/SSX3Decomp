@@ -23,8 +23,11 @@ extern const char* kpMusicConfigFilename; // "data/config/music.inf", the song l
 
 // The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail
 // member-pointer constants have that delta.
-#define MUSIC_CALLBACK(method) \
-    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
+#define MUSIC_CALLBACK(method) static_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
+// The same for a callback that takes only the monitor instance.
+#define MUSIC_CALLBACK1(method)                                                                                    \
+    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(                                       \
+        static_cast<int (cController::*)(cMonitorInstance*)>(&cMusicSys::method))
 
 INCLUDE_ASM("sound/musicsys", CreateMusicStream__FP11SNDPLAYOPTSiiPci);
 #ifdef SKIP_ASM
@@ -692,7 +695,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_Stop__9cMusicSys);
 void cMusicSys::MUSIC_Stop()
 {
     GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_BeatMonitorCallback));
-    GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_BeatCallback));
+    GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK1(MUSIC_BeatCallback));
     GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_LoopBankFreeCallback));
     if (mSongInstance) {
         GetStreamSys()->ASYNCSYS_Cancel(mSongInstance->Unknown34);
@@ -1050,7 +1053,7 @@ void cMusicSys::MUSIC_StopBeatMonitor()
 {
     if (mSongInstance) {
         GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_BeatMonitorCallback));
-        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_BeatCallback));
+        GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK1(MUSIC_BeatCallback));
         MUSIC_ClearBeatMonitor();
     }
 }
@@ -1073,7 +1076,7 @@ void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
         float timeLeft = stream->GetTimeToNextBeat();
         int beat = stream->GetCurrentBeat() + 1;
         int offset = stream->GetRandomPhraseOffset();
-        GetStreamSys()->MONITOR_Create(static_cast<int>(timeLeft), MUSIC_CALLBACK(MUSIC_BeatCallback), mSongInstance, offset, beat,
+        GetStreamSys()->MONITOR_Create(static_cast<int>(timeLeft), MUSIC_CALLBACK1(MUSIC_BeatCallback), mSongInstance, offset, beat,
                                       static_cast<int>(beatLength), 0);
     }
 }

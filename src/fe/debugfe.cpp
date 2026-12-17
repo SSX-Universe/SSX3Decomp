@@ -1071,7 +1071,7 @@ void cDebugMenuScreen::draw()
         } else {
             font->setColor(SelectedItem == 12 ? selected : disabled);
         }
-        font->textf(60.0f, y, "Network: %s", ip);
+        font->func_001DC990(60.0f, y, "Network: %s", ip);
         font->righttextf(580.0f, y, "%s", netModes[CurrentNetMode]);
         y += lineHeight;
         y += 5.0f;

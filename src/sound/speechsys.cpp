@@ -15,6 +15,12 @@
 extern const char D_004A3590[]; // "data/"
 extern const char D_004832F8[]; // "%s%s%s.dat"
 
+// A cSpeechSys monitor callback as the cController member pointer MONITOR_Create takes: converting it adds the
+// offset of cSpeechSys in cController (0x5560) to the pointer's delta, as retail's constants have.
+#define SPEECH_CALLBACK(method)                                                                                    \
+    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(                                       \
+        static_cast<int (cController::*)(cMonitorInstance*)>(&cSpeechSys::method))
+
 INCLUDE_ASM("sound/speechsys", findSpeechBank__Fi);
 #ifdef SKIP_ASM
 int findSpeechBank(int request)
@@ -365,7 +371,7 @@ int cSpeechInstance::FindBank(int unknown)
                 if (handle >= 0) {
                     gpSpeechSys->MONITOR_Create(
                         delay,
-                        reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::SPEECH_SampleChangeCallback),
+                        SPEECH_CALLBACK(SPEECH_SampleChangeCallback),
                         this, handle, identifier, 0, 0);
                 }
                 return handle;
@@ -376,7 +382,7 @@ int cSpeechInstance::FindBank(int unknown)
                 if (handle >= 0) {
                     gpSpeechSys->MONITOR_Create(
                         200,
-                        reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::SPEECH_StreamEndCallback),
+                        SPEECH_CALLBACK(SPEECH_StreamEndCallback),
                         this, handle, identifier, 0, 0);
                 }
             }
@@ -634,7 +640,7 @@ int cSpeechSys::SPEECH_SampleChangeCallback(cMonitorInstance* instance)
     cSpeechInstance* channel = static_cast<cSpeechInstance*>(instance->mPtr);
     if (STREAM_GetCurrActiveSampleHandle(gpSpeechSys->SPEECH_GetStreamHandle(channel->mIndex)) != instance->mData1) {
         gpSpeechSys->MONITOR_Create(
-            200, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::SPEECH_StreamEndCallback),
+            200, SPEECH_CALLBACK(SPEECH_StreamEndCallback),
             instance->mPtr, instance->mData1, instance->mData2, 0, 0);
         return 1;
     }
@@ -658,7 +664,7 @@ int cSpeechSys::SPEECH_StreamEndCallback(cMonitorInstance* instance)
             cBankMonitor& monitor = *gpSpeechSys;
             monitor.MONITOR_Create(
                 static_cast<int>(remaining),
-                reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSpeechSys::SPEECH_SampleChangeCallback),
+                SPEECH_CALLBACK(SPEECH_SampleChangeCallback),
                 channel, instance->mData1, instance->mData2, 0, 0);
             return 1;
         }

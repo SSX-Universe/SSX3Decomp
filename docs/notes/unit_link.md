@@ -40,7 +40,9 @@ With an empty list nothing changes: the default build is the same as before.
 1. Every function of the unit is `Matching` in MATCHING.md, and it isn't a member of a unity file
    (`src/ai/unity_ai.cpp`, `src/be/unity_be.cpp`).
 2. Dual build (`python3 configure.py -a && ninja`), then `python3 scripts/unit_link_check.py <unit>`: it compares
-   the compiled sections with the unit's yaml ranges and lists what doesn't fit.
+   the compiled sections with the unit's yaml ranges and lists what doesn't fit. `python3 scripts/data_reloc_check.py
+   <unit>` must report no mismatch: it compares the address every relocation of each function resolves to with
+   retail's (check_func doesn't), and the contents of the strings, jump tables and constants the code points at.
 3. `python3 scripts/unit_link_fix_lit4.py <unit>` (then `--write`): moves the unit's `lit4` entry onto its compiled
    literals, or gives it one when they sit inside an unnamed `lit4` entry. Many lit4 entries were cut at 8-byte
    boundaries and start or end one word off. Byte-neutral for the INCLUDE_ASM build.
@@ -59,8 +61,9 @@ differing byte, or that a link error names, and repeat.
 ## Switched units
 
 `config/linked_cxx.txt` is the record: 337 units on 2026-12-17 (input/inputpad from the pilot, 300 units whose
-sections fit their yaml ranges, then 36 after the lit4/sdata entry fixes and the vtable names). Each batch was
-linked as a whole and gave the retail SHA-1.
+sections fit their yaml ranges, then 36 after the lit4/sdata entry fixes and the vtable names), 338 after
+intersect/bxtree (its wrong global fixed with data_reloc_check.py). Each batch was linked as a whole and gave the
+retail SHA-1.
 
 Of the 953 units that were fully Matching in MATCHING.md, the rest are blocked for the reasons below. Inline units
 (src/inline, about 280) and unity members weren't tried. The other ~320 were each linked alone (trial links), and
@@ -95,11 +98,17 @@ Linking them would need the script to place only the unit's own `.gnu.linkonce.t
   `kpLevel*`, `kLobbyTimeout*`, `gpSnd*Hook`, `_NetConn_*` globals.
 - A unit with both a dotted and an undotted entry of one section (bx/ps2main: `.sdata` and `sdata`).
 
-### Wrong data symbol in a Matching function
+### Wrong data symbol in a Matching function (solved)
 
 check_func counts a function whose only difference is a data symbol's name as Matching, but the link resolves the
-name. intersect/bxtree: `drawLeaves` loads `cGraphicsMan::TheGraphicsMan` (0x004A289C) where retail loads `GrMan`
-(0x004A5B80).
+name. `scripts/data_reloc_check.py` finds these over the whole build (2026-12-17: drawLeaves's `GrMan`, the
+cBEBoltInterface switch in be/bestate, gpMidiSys in sound/midisys, the store order in visualfx/renderstateman,
+cSSXScriptEngine::mpScriptEngine, switch cases in wscriptfunc/festatenetchallenge/fefullkeyboard, luno argument
+types, the cController member-pointer deltas in sound/speechsys and sound/musicsys, the second textf copy). Left:
+the "StlBlock" tag (fe/festatenetaccount and inline/festatenetbase use retail's copy at 0x0045CDE8, the code the
+one at 0x004804A8 that `gStlBlockTag` names; bx/bxlist.h and bx/bxvector.h would need a per-unit literal) and the
+out-of-line copy at 0x00394690 in inline/graphicsman_393FA8, which returns `GrMan` and so isn't
+`cGraphicsMan::getGraphicsMan` (needs a name).
 
 ### Symbols only the INCLUDE_ASM build had a name for (solved)
 
@@ -109,8 +118,9 @@ INCLUDE_RODATA or splat data), so nothing defines it: `_vt$19cGenericStreamPause
 definition in lunovar.cpp is `const`, so internal), and libgcc's `__pure_virtual` (0x00411530, inside
 `__muldi3`'s asm) for every vtable with a pure virtual. `config/linked_cxx_symbols.txt` names them for the link
 (108 lines from `scripts/unit_link_names.py`); they can move to symbol_addrs.txt once the asm and the
-INCLUDE_RODATA lines use those names. `D_` names whose retail operand is another `D_` address (the source names
-the wrong label, which check_func tolerates) are left out: fe/festaterewards, fe/debugfe.
+INCLUDE_RODATA lines use those names. unit_link_names.py also prints `D_` names whose retail operand looks like
+another `D_` address (fe/festaterewards, fe/debugfe); data_reloc_check.py shows those operands are the same address,
+so those lines are misreads, not wrong labels.
 
 ### Jump tables in another unit's rodata
 
@@ -171,5 +181,7 @@ addresses (the binary doesn't contain bss, only the code that addresses it).
 
 ### Same placement, different bytes
 
-camera/cameracontroller: every section fits but its code and `.rodata` differ in 600+ bytes, so something the
-objdiff compare doesn't see (data symbol names, jump table contents) differs.
+camera/cameracontroller: every section fits and every reference resolves to the right data, but the string
+literals of `createChaseAlgorithmBlend` come out in a different order: retail has "DEFAULT_3", "DEFAULT_2" and
+"DEFAULT_4 Chase Camera Algorithm" right after "Spline Camera Algorithm", the compiled `.rodata` after "Relative
+Chase Camera Algorithm" (where their case blocks are, in both). Moving those cases up in the source moves the code too.
