@@ -228,6 +228,31 @@ def sti_elsewhere() -> Dict[str, str]:
 
 STI_ELSEWHERE = sti_elsewhere()
 
+
+def sdata_split() -> Dict[str, Dict[str, List[str]]]:
+    """{unit: {"sdata": [offset...], "rodata": [offset...]}} for the linked units whose small data retail has in
+    several places, or whose jump tables retail has in another unit's range: the items config/linked_cxx_sections.txt
+    places one by one (`.sdata.0x<offset>`, `.rodata.0x<offset>`). Their link copy moves those items into sections of
+    their own (scripts/split_sdata.py)."""
+    table = ROOT / "config" / "linked_cxx_sections.txt"
+    out: Dict[str, Dict[str, List[str]]] = {}
+    if not LINKED_CXX_UNITS or not table.exists():
+        return {}
+    for line in table.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 3 and fields[0] in LINKED_CXX_UNITS:
+            m = re.fullmatch(r"\.(sdata|rodata)\.(0x[0-9a-f]+)", fields[1])
+            if m:
+                out.setdefault(fields[0], {"sdata": [], "rodata": []})[m.group(1)].append(m.group(2))
+    # a unit with an sdata entry of its own keeps its other items there (split_sdata.py --only)
+    own = set(re.findall(r"- \[0x[0-9A-Fa-f]+, \.?sdata, ([^\]]+)\]", (ROOT / YAML_FILE).read_text(encoding="utf-8")))
+    for unit, items in out.items():
+        items["only"] = ["--only"] if unit.strip() in own else []
+    return out
+
+
+SDATA_SPLIT = sdata_split()
+
 # $gp of the retail executable. Compiled code reaches small data through %gp_rel relocations (INCLUDE_ASM code has
 # the offsets built in), so a link with LINKED_CXX_UNITS defines _gp in the linker script. Not splat's gp_value.
 GP_VALUE = 0x004A30F0
@@ -497,7 +522,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
         unit = src_unit(entry.src_paths)
-        if compiled and (unit in ABS_ALIGN_BASES or unit in STI_ELSEWHERE):
+        if compiled and (unit in ABS_ALIGN_BASES or unit in STI_ELSEWHERE or unit in SDATA_SPLIT):
             # Assembled again from the compiler's output, with .rodata's 16-byte alignment made absolute and the
             # static initialiser stubs retail has elsewhere in sections of their own (scripts/abs_align.py). Depends
             # on the obj/current object, so it follows its header dependencies.
@@ -510,13 +535,31 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                 compile_cmd, driver = COMPILE_C_RULE, f"{CC_DIR}/bin/ee-gcc2953.exe -c {DRIVER_PATH_FLAG}"
             if sys.platform in ("linux", "linux2"):
                 driver = f"{WINE} {driver}"
+            split = {}
+            if unit in SDATA_SPLIT:
+                # small data retail has in several places: the items go to a second object (scripts/split_sdata.py)
+                # (build variables don't see $out, so the paths are spelled out)
+                items = SDATA_SPLIT[unit]
+                split = {"split": f" && python3 scripts/split_sdata.py {obj}.s {obj}.data.s {Path(src).stem}"
+                                  f" {','.join(items['sdata']) or '-'}"
+                                  + (f" --rodata {','.join(items['rodata'])}" if items["rodata"] else "")
+                                  + "".join(f" {o}" for o in items["only"])}
+                if items["sdata"]:
+                    split["split"] += f" && {driver} {obj}.data.s -o {obj}.data.o"
+                    # joined with ld -r, whose gp0 makes a symbol localized afterwards wrong: splat's labels are
+                    # weakened instead (the "final" variable), the moved items' names stay global
+                    split["join"] = f" && mips-linux-gnu-ld -EL -r {obj}.fix.o {obj}.data.o -o {obj}"
+                    split["final"] = "--weaken-symbols"
             ninja.build(outputs=[str(obj)], rule="link_obj_abs", inputs=[src],
                         implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py",
-                                  SPLAT_DATA_LABELS],
+                                  "scripts/split_sdata.py", SPLAT_DATA_LABELS],
                         variables={"compile": compile_cmd.replace("$in", src),
                                    "cflags": "-DSKIP_ASM" + unit_cflags(entry.src_paths),
                                    "base": hex(ABS_ALIGN_BASES.get(unit, 0)), "driver": driver,
-                                   "sti": f"--sti {STI_ELSEWHERE[unit]}" if unit in STI_ELSEWHERE else ""})
+                                   "sti": f"--sti {STI_ELSEWHERE[unit]}" if unit in STI_ELSEWHERE else "",
+                                   "split": split.get("split", ""),
+                                   "join": split.get("join", f" && cp {obj}.fix.o {obj}"),
+                                   "final": split.get("final", "--localize-symbols")})
             link_objects.add(obj)
             built_objects.add(obj)
             return
@@ -610,11 +653,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "link_obj_abs",
         description="link_obj_abs $out",
-        command=f"$compile $cflags -S -o $out.s && python3 scripts/abs_align.py $out.s $base $sti"
+        command=f"$compile $cflags -S -o $out.s$split && python3 scripts/abs_align.py $out.s $base $sti"
         f" && $driver $cflags $out.s -o $out.raw.o && {cross}strip $out.raw.o -N dummy-symbol-name"
         " && python3 scripts/rename_static_init.py $in $out.raw.o"
-        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out"
-        f" && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
+        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out.fix.o$join"
+        f" && {cross}objcopy $final={SPLAT_DATA_LABELS} $out",
     )
 
     ninja.rule(
@@ -959,8 +1002,11 @@ def place_linked_cxx_sections():
         # (unloaded) output section at the address, ahead of .main so that it takes the input section before the
         # unit's .gnu.linkonce globs do. splat's .main_bss loses the object's .bss line.
         for section, addr in placed.get(unit, {}).items():
-            if any(start <= addr < end and owner != unit for start, end, owner in ranges):
+            if any(start <= addr < end and owner != unit for start, end, owner in ranges) \
+                    and not re.match(r"\.sdata|\.rodata\.0x", section):
                 continue    # in the range of another linked unit, which places its own copy (loaded first, below)
+            # (small data and moved .rodata items are not linkonce: retail kept one copy of a string two units
+            # define, in the other unit's range, so the INFO section overlaps that unit's own)
             text = text.replace(f"{indent}{obj}({section});\n", "", 1)
             fixed.append(f"    .lcxx.{len(fixed)} 0x{addr:08X} (INFO) : {{ {obj}({section}); }}\n")
     anchor = "\n    main_ROM_START = __romPos;"
@@ -1049,7 +1095,9 @@ def linked_cxx_asm_symbols() -> Dict[str, int]:
             lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
             for i, line in enumerate(lines):
                 m = label.match(line)
-                if not m or m.group(1).startswith("."):
+                # .L labels are local, except the case labels (jlabel) of a jump table that retail has in another
+                # unit's data (the ai/control units' tables are in ai/player's range): that asm still needs them
+                if not m or (m.group(1).startswith(".") and not line.lstrip().startswith("jlabel")):
                     continue
                 for nxt in lines[i + 1:i + 6]:
                     w = where.match(nxt)

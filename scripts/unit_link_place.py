@@ -19,6 +19,10 @@ kinds of section go there:
     python3 scripts/unit_link_place.py <unit> [...]     print the lines for these units
     python3 scripts/unit_link_place.py                  every unit with such a section
     option --write: merge the lines that were found into config/linked_cxx_sections.txt
+    option --sdata-items: a unit with no sdata entry whose small data retail has in several places gets one line
+           per item (`.sdata.0x<offset>`, see scripts/split_sdata.py)
+    option --rodata-items: .rodata items (jump tables) that retail's code finds outside the unit's own .rodata
+           range get one line each (`.rodata.0x<offset>`)
 
 Run after a dual build (`python3 configure.py -a && ninja`). Problems (no reference, references that disagree,
 COMMON symbols, a vtable with no known address) go to stderr.
@@ -40,6 +44,7 @@ def section_bases(unit, tobj, cobj, linked):
     """{section: Counter(base address)} for the unit's .sbss/.bss, and COMMON symbol names."""
     bases = collections.defaultdict(collections.Counter)
     offsets.clear()
+    item_refs.clear()
     common = [s.name for s in cobj.syms if s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON")]
     for name, (tsec, toff, tsize) in tobj.funcs.items():
         if name not in cobj.funcs or not tobj.secname(tsec).startswith(".text"):
@@ -60,7 +65,7 @@ def section_bases(unit, tobj, cobj, linked):
                     bases[cobj.secname(shndx)][next(iter(addrs)) - off] += 1
                 continue
             if not isinstance(shndx, int) or typ == D.R_MIPS_HI16 or not (
-                    cobj.secname(shndx) in BSS + (".lit4", ".sdata")
+                    cobj.secname(shndx) in BSS + (".lit4", ".sdata", ".rodata")
                     or cobj.secname(shndx).startswith((".gnu.linkonce.d.", ".gnu.linkonce.r."))):
                 continue
             if typ not in (D.R_MIPS_LO16, D.R_MIPS_GPREL16, D.R_MIPS_LITERAL, D.R_MIPS_32):
@@ -81,6 +86,8 @@ def section_bases(unit, tobj, cobj, linked):
             # ldl/sdl, lwl/swl address the high byte of the unaligned unit in both objects
             bases[cobj.secname(shndx)][ta - off] += 1
             offsets[cobj.secname(shndx)].add(off)
+            if cobj.secname(shndx) in (".sdata", ".rodata"):
+                item_refs[cobj.secname(shndx)][off].add(ta)
     return bases, common
 
 
@@ -116,6 +123,57 @@ def find_in_retail(cobj, idx, linked, retail):
     if not data or not any(w for w in words.values()):
         return []
     return [m.start() + FILE_DELTA for m in re.finditer(pattern, retail) if (m.start() + FILE_DELTA) % 4 == 0]
+
+
+def sdata_items(cobj, idx, retail, name=".sdata", own=None):
+    """Small data that retail has in several places: one line per item (`.sdata.0x<offset>`, the section
+    scripts/split_sdata.py moves it to in the link copy), each where retail's code finds it. Items start at the
+    section's symbols and at the offsets the code refers to; every reference into an item must give the same base
+    and retail must hold the item's bytes there (relocated words aside). Returns (lines, problem)."""
+    data = cobj.data[idx]
+    starts = {0} | {y["st_value"] for y in cobj.syms if y["st_shndx"] == idx and y["st_info"]["type"] != "STT_SECTION"}
+    refs = item_refs[name]
+    # a reference into the middle of a string (its tail, shared as a shorter string) isn't an item: EE GCC aligns
+    # every small-data and read-only item to 4 at least
+    starts |= {o for o in refs if 0 <= o < len(data) and o % 4 == 0}
+    starts = sorted(starts)
+    reloc = {r["r_offset"] + i for r in cobj.relocs.get(idx, []) for i in range(4)}
+    lines = []
+    lead = []
+    for k, start in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else len(data)
+        bases = {ta - (o - start) for o, tas in refs.items() if start <= o < end for ta in tas}
+        if own is not None:
+            # only the items retail has outside the unit's own range move (the others stay in the section)
+            if len(bases) != 1 or any(a <= next(iter(bases)) < a + n for a, n in own):
+                continue
+        elif not bases:
+            # unreferenced (a header-inline literal the unit's code doesn't use): it follows the item before it
+            # (the first one goes right before the next placed item); the section is unloaded, nothing addresses it
+            if lines:
+                sec, at0, size, b0, s0 = lines[-1]
+                lines[-1] = (sec, at0, size + end - start, b0, s0)
+            else:
+                lead.append((start, end))
+            continue
+        elif len(bases) != 1:
+            return [], f"{name} item at {start:#x}: {len(bases)} bases from the references"
+        base = next(iter(bases))
+        at = retail[base - FILE_DELTA:base - FILE_DELTA + end - start]
+        # trailing alignment padding of the item isn't compared
+        if any(data[start + i] != at[i] for i in range(end - start) if start + i not in reloc and data[start + i:end].strip(b"\0")):
+            return [], f"{name} item at {start:#x}: retail's bytes at 0x{base:08X} differ"
+        if lead and not lines:
+            first = lead[0][0]
+            lines.append((f"{name}.{first:#x}", base - (start - first), start - first, base - (start - first), first))
+        lines.append((f"{name}.{start:#x}", base, end - start, base, start))
+    if lead and not lines:
+        return [], f"{name}: no item is referenced"
+    return [line[:3] for line in lines], None
+
+
+# section (.sdata, .rodata) -> offset -> retail addresses the code's references give
+item_refs = collections.defaultdict(lambda: collections.defaultdict(set))
 
 
 def main():
@@ -210,8 +268,27 @@ def main():
                     found.append((unit, ".sdata", base, sdata[0]["sh_size"]))
                 elif args:
                     problems.append((unit, ".sdata: retail's bytes at the referenced address differ"))
+            elif b and "--sdata-items" in sys.argv:
+                lines, why = sdata_items(cobj, idx, retail)
+                found.extend((unit, sec, addr, size) for sec, addr, size in lines)
+                if why:
+                    problems.append((unit, why))
             elif args:
                 problems.append((unit, f".sdata with no sdata entry: {len(b or ())} bases from the references"))
+        # small data of a unit with an sdata entry, of which retail has some items elsewhere (a string another unit
+        # uses too, which retail keeps once: mem/memclass and memlink's "%s HIGH")
+        if sdata and ranges.get(unit, {}).get(".sdata") and "--sdata-items" in sys.argv:
+            own_sd = [(a + FILE_DELTA, n) for a, n, _d in ranges[unit][".sdata"]]
+            lines, why = sdata_items(cobj, cobj.secs.index(sdata[0]), retail, ".sdata", own_sd)
+            found.extend((unit, sec, addr, size) for sec, addr, size in lines)
+        # jump tables retail has in another unit's range (the ai/control units' in ai/player's): one line per item
+        rod = [s for s in cobj.secs if s.name == ".rodata" and s["sh_size"]]
+        if rod and "--rodata-items" in sys.argv:
+            own_ro = [(a + FILE_DELTA, n) for a, n, _d in ranges.get(unit, {}).get(".rodata", [])]
+            lines, why = sdata_items(cobj, cobj.secs.index(rod[0]), retail, ".rodata", own_ro)
+            found.extend((unit, sec, addr, size) for sec, addr, size in lines)
+            if why:
+                problems.append((unit, why))
         if not sizes and not has_common:
             cobj.fh.close()
             tobj.fh.close()

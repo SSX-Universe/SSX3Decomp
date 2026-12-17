@@ -88,6 +88,26 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
   uses when the unit has no sdata entry, all references agree on one base and retail has the same bytes there (the
   `" "` header literal of the fe inline units, be/bestaterace's "BERace", dirtysock/lobbyapi's 0x1FE bytes).
 
+- **Small data and read-only items placed one by one** (round 6): a unit's compiled `.sdata` whose items retail has
+  in several places (header strings retail kept once, in another unit's range; globals in unnamed sdata entries), or
+  `.rodata` items (jump tables, strings) that retail has outside the unit's own `.rodata` range (the ai/control
+  units' tables are in ai/player's range, the dirtysock C units' strings in unnamed entries). `unit_link_place.py
+  --sdata-items --rodata-items` gives one line per item, `<unit> .sdata.0x<offset> <address>` (`.rodata.0x<offset>`),
+  where the offset is the item's in the compiled section: items start at the section's symbols and at the 4-aligned
+  offsets the code refers to (a reference to an odd offset is a string's tail), each item where retail's code finds
+  it. For a unit with an sdata (or rodata) entry of its own only the items outside it get lines; for one without,
+  an unreferenced item follows the one before it. The rule `link_obj_abs` then runs `scripts/split_sdata.py` on the
+  compiler output (before abs_align.py): `.rodata` items move to `.rodata.0x<offset>` sections in the same file
+  (`.previous` state kept); `.sdata` items move to a second file, because EE GCC's assembler only makes `lw $2,sym`
+  $gp-relative for a symbol in a section named `.sdata` (or an undefined one declared `.extern sym,size`): the code
+  file declares the moved labels `.extern`, local labels that cross get a global name (`sdata$<stem>$LC4`), and the
+  two objects are joined with `ld -r`. Those names stay global, and the joined object's splat labels are weakened
+  instead of made local: localized after `ld -r`, a $gp-relative relocation would be off by the gp0 `ld -r` writes.
+  Every line becomes an INFO section; small data and moved `.rodata` items may overlap another linked unit's range
+  (retail kept one copy of a string two units define: mem/memclass and mem/memlink's "%s HIGH").
+- **Jump-table case labels** (round 6): `linked_cxx_asm_symbols()` PROVIDEs the `jlabel .L<address>` labels of
+  linked units' asm too: a jump table retail has in another unit's range (still asm) names them.
+
 With an empty list nothing changes: the default build is the same as before.
 
 ## Switching a unit
