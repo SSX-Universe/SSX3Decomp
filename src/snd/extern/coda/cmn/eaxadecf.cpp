@@ -2,10 +2,12 @@
 #include "sndblkdecf.h"
 
 // The decoder's filter coefficient pairs, indexed by each block's filter nibble: the first coefficients, then the
-// second ones.
-float sndxafilter[8] = {
+// second ones (PSP name).
+namespace Snd {
+float xafilterf[8] = {
     0.0f, 0.9375f, 1.796875f, 1.53125f, 0.0f, 0.0f, -0.8125f, -0.859375f,
 };
+} // namespace Snd
 
 INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", process_raw_block__3SndPQ23Snd10MXAPACKETF);
 #ifdef SKIP_ASM
@@ -364,7 +366,7 @@ void Snd::decodexac(MXAPACKETF* xap)
                      "addi $29, $29, 0x10\n\t"
                      ".set pop\n"
                      :
-                     : "r"(xap), "r"(sndxafilter)
+                     : "r"(xap), "r"(Snd::xafilterf)
                      : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14",
                        "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f10", "$f11", "memory");
 }

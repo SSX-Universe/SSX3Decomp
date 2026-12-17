@@ -9,6 +9,7 @@
 #include "render/particle.h"
 #include "object/particlenode.h"
 #include "render/visualeffect.h"
+#include "bx/bxvertex.h"
 
 struct tAvalanche;
 class cReplayFramePtr;
@@ -136,6 +137,7 @@ public:
     static int m_PathId;
     static int m_MaxTick;
     static int m_initialized; // set once the arrow's vertices are built (PSP name)
+    static tBxVertex m_vertices[8]; // the arrow's vertices, set up by the first constructor (PSP name)
 };
 
 // A playing avalanche (PSP layout). Only the members used by decompiled code are declared.
