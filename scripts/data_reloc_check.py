@@ -22,10 +22,13 @@ what `Matching` means to check_func, plus the alignment nop it ignores). Others 
 
     python3 scripts/data_reloc_check.py                 every unit in objdiff.json
     python3 scripts/data_reloc_check.py <unit> [...]    only these units (e.g. intersect/bxtree)
-    options: --linked (only units in config/linked_cxx.txt), --tsv <file> (one row per mismatch)
+    options: --linked (only units in config/linked_cxx.txt), --tsv <file> (one row per mismatch),
+             --verbose (also list the skipped functions and the retail names with no address)
 
 Run after a dual build (`python3 configure.py -a && ninja`). Prints one line per mismatch (unit, function,
-instruction offset, ours vs retail) and exits non-zero if there is any.
+instruction offset, ours vs retail) and exits non-zero if there is any. A compiled name the link has no
+address for (mostly vtables retail only has as a `D_` label, see config/linked_cxx_symbols.txt) can't be
+compared: those are summed per name (`unresolved`) and don't count as mismatches.
 """
 import bisect, collections, json, os, re, struct, sys
 
@@ -37,6 +40,7 @@ LINKED_ELF = os.path.join(ROOT, "out", "SLUS_207.72.elf")
 MAP = os.path.join(ROOT, "out", "SLUS_207.72.map")
 RETAIL = os.path.join(ROOT, "disc", "SLUS_207.72")
 LINKED_LIST = os.path.join(ROOT, "config", "linked_cxx.txt")
+COPY_NAMES = os.path.join(ROOT, "config", "copy_names.txt")
 SYMBOL_FILES = [os.path.join(ROOT, "config", f) for f in (
     "symbol_addrs.txt", "lib_symbol_addrs.txt", "linked_cxx_symbols.txt", "undefined_syms_auto.txt",
     "undefined_funcs_auto.txt")]
@@ -44,7 +48,8 @@ SYM_LINE = re.compile(r"^\s*([^\s=;/]+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;")
 GP = 0x004A30F0
 FILE_DELTA = 0x00100000 - 0x1000
 
-R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL = 2, 4, 5, 6, 7, 8
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL, R_MIPS_PC16 = 2, 4, 5, 6, 7, 8, 10
+DATA_TYPES = (R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL)
 ADDR_NAME = re.compile(r"^(?:D|func|jtbl|lbl|L)_([0-9A-Fa-f]{8})$")
 UNALIGNED_LEFT = {0x1A: 7, 0x2C: 7, 0x22: 3, 0x2A: 3}     # ldl, sdl, lwl, swl
 # I-type opcodes whose base register + 16-bit offset is an address (loads, stores, addiu/daddiu)
@@ -159,10 +164,13 @@ class Obj:
                         lo = sext16(self.word(sec, r2["r_offset"]))
                         break
                 add = ((ins & 0xFFFF) << 16) + lo
-                pending_hi[r["r_info_sym"]].append(ins & 0xFFFF)
+                pending_hi[r["r_info_sym"]].append(((ins >> 16) & 31, ins & 0xFFFF))
             elif typ == R_MIPS_LO16:
-                his = pending_hi.get(r["r_info_sym"])
-                hi = his[-1] if his else 0
+                # the %hi whose lui loaded this instruction's base register (several can be pending)
+                his = pending_hi.get(r["r_info_sym"], [])
+                base = (ins >> 21) & 31
+                same = [h for reg, h in his if reg == base]
+                hi = same[-1] if same else (his[-1][1] if his else 0)
                 add = (hi << 16) + sext16(ins)
             elif typ in (R_MIPS_GPREL16, R_MIPS_LITERAL):
                 add = sext16(ins)
@@ -174,9 +182,8 @@ class Obj:
                 add = ins
             else:
                 add = 0
-            if start <= off < start + size and typ in (R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16,
-                                                       R_MIPS_GPREL16, R_MIPS_LITERAL):
-                out[off - start] = (sym, add, typ)      # (R_MIPS_PC16: branches, not data)
+            if start <= off < start + size:
+                out[off - start] = (sym, add, typ)
         return out
 
     def containing_func(self, sec, off):
@@ -229,7 +236,7 @@ class Resolver:
 def mask(ins, typ):
     if typ == R_MIPS_26:
         return ins & ~0x3FFFFFF
-    if typ in (R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL):
+    if typ in (R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16, R_MIPS_LITERAL, R_MIPS_PC16):
         return ins & ~0xFFFF
     return ins
 
@@ -261,10 +268,18 @@ def main():
     if "--linked" in sys.argv:
         units = [u for u in units if u["name"] in linked_units]
     linked = Linked()
+    copies = {}             # (unit, retail name of a compiled copy) -> its compiled name
+    if os.path.exists(COPY_NAMES):
+        for line in open(COPY_NAMES):
+            f = line.split("#")[0].split()
+            if len(f) == 3:
+                copies[(f[0], f[2])] = f[1]
     retail = open(RETAIL, "rb").read()
 
     rows = []
     stats = collections.Counter()
+    skipped = []
+    unresolved_retail = collections.Counter()
     for unit in units:
         tp, cp = unit.get("target_path"), unit.get("base_path")
         if not tp or not cp or not os.path.exists(tp) or not os.path.exists(cp):
@@ -284,6 +299,7 @@ def main():
             size = min(tsize, csize)
             if tsize != csize and not (tsize - csize == 4 and tobj.word(tsec, toff + csize) == 0):
                 stats["skipped (size differs)"] += 1
+                skipped.append((unit["name"], name, "size differs"))
                 continue
             trefs = tobj.refs(tsec, toff, size)
             crefs = cobj.refs(csec, coff, size)
@@ -301,8 +317,12 @@ def main():
                     break
             if not same:
                 stats["skipped (instructions differ)"] += 1
+                skipped.append((unit["name"], name, f"instruction +0x{o:X} differs"))
                 continue
             stats["functions checked"] += 1
+            # branches (R_MIPS_PC16: retail asm branches to global labels) only mattered for the compare above
+            trefs = {o: r for o, r in trefs.items() if r[2] in DATA_TYPES}
+            crefs = {o: r for o, r in crefs.items() if r[2] in DATA_TYPES}
             for o in sorted(set(trefs) | set(crefs)):
                 if o in crefs:
                     caddrs, cdesc, clocal = cres.resolve(*crefs[o])
@@ -315,8 +335,23 @@ def main():
                     g = gp_operand(tobj.word(tsec, toff + o))
                     taddrs, tdesc = ({g}, f"0x{g:08X}") if g is not None else (None, "no reloc")
                 stats["references"] += 1
+                if taddrs is None and o in crefs and caddrs is not None and crefs[o][2] in (R_MIPS_HI16, R_MIPS_LO16):
+                    # retail has a raw constant (splat didn't make it a symbol): compare that half of the address
+                    imm, typ = tobj.word(tsec, toff + o) & 0xFFFF, crefs[o][2]
+                    if typ == R_MIPS_HI16:
+                        halves = {((x + 0x8000) >> 16) & 0xFFFF for x in caddrs}
+                    else:
+                        halves = {x & 0xFFFF for x in caddrs}
+                    if imm in halves:
+                        stats["retail raw constants (address half equal)"] += 1
+                        continue
+                    rows.append((unit["name"], name, o, "address",
+                                 f"{cdesc} = " + ",".join(f"0x{x:08X}" for x in sorted(caddrs)),
+                                 f"raw constant 0x{imm:04X} in the {'%hi' if typ == R_MIPS_HI16 else '%lo'}"))
+                    continue
                 if taddrs is None:
                     stats["retail unresolved"] += 1
+                    unresolved_retail[(tdesc, cdesc.split("+")[0])] += 1
                     continue
                 if len(taddrs) > 1:
                     stats["retail ambiguous"] += 1
@@ -349,6 +384,12 @@ def main():
                 if caddrs is None:
                     rows.append((unit["name"], name, o, "unresolved", cdesc, f"{tdesc} = 0x{ta:08X}"))
                     continue
+                if ta not in caddrs and copies.get((unit["name"], cdesc.split("+")[0])) is not None and \
+                        ta in linked.lookup(copies[(unit["name"], cdesc.split("+")[0])]):
+                    # a call of a header inline that the compiled unit has as its own renamed copy
+                    # (config/copy_names.txt) where retail calls the named copy: same body
+                    stats["calls of a renamed inline copy"] += 1
+                    continue
                 if ta not in caddrs:
                     cs = ",".join(f"0x{x:08X}" for x in sorted(caddrs))
                     rows.append((unit["name"], name, o, "address", f"{cdesc} = {cs}", f"{tdesc} = 0x{ta:08X}"))
@@ -356,18 +397,32 @@ def main():
         tobj.fh.close()
         cobj.fh.close()
 
+    verbose = "--verbose" in sys.argv
     out = open(tsv, "w") if tsv else None
+    unresolved = collections.Counter()
     for u, f, o, kind, ours, theirs in rows:
-        print(f"{u}  {f}  +0x{o:X}  {kind}: ours {ours}  retail {theirs}")
         if out:
             out.write(f"{u}\t{f}\t0x{o:X}\t{kind}\t{ours}\t{theirs}\n")
+        if kind == "unresolved" and not verbose:
+            unresolved[(u, ours.split(" ")[0].split("+")[0], theirs.split(" ")[0])] += 1
+            continue
+        print(f"{u}  {f}  +0x{o:X}  {kind}: ours {ours}  retail {theirs}")
+    for (u, ours, theirs), n in sorted(unresolved.items()):
+        print(f"{u}  unresolved: ours {ours} has no address in the link (retail {theirs}) x{n}")
+    if verbose:
+        for u, f, why in skipped:
+            print(f"skipped: {u}  {f}  {why}")
+        for (tname, cname), n in unresolved_retail.most_common():
+            print(f"retail operand not resolved: {tname} (ours {cname}) x{n}")
     print("--")
     for k, v in sorted(stats.items()):
         print(f"{k}: {v}")
-    kinds = collections.Counter(r[3] for r in rows)
-    print(f"mismatches: {len(rows)} in {len({(r[0], r[1]) for r in rows})} functions of "
-          f"{len({r[0] for r in rows})} units ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))})")
-    sys.exit(1 if rows else 0)
+    real = [r for r in rows if r[3] != "unresolved"]
+    kinds = collections.Counter(r[3] for r in real)
+    print(f"mismatches: {len(real)} in {len({(r[0], r[1]) for r in real})} functions of "
+          f"{len({r[0] for r in real})} units ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))})")
+    print(f"unresolved (compiled name with no address, not compared): {len(rows) - len(real)} references")
+    sys.exit(1 if real else 0)
 
 
 def check_local(unit, cobj, cres, refs, retail, stats):
