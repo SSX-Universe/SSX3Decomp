@@ -137,21 +137,21 @@ public:
     // Sub-emitter i counted from the newest; updateBASE fills the ring backwards from m_subEmitterId.
     t4Vector getSubEmitterPosition(int i) const
     {
-        return m_positions[(i + m_subEmitterId + 1) % m_numSubEmitters];
+        return m_positions[(i + 1 + m_subEmitterId) % m_numSubEmitters];
     }
     t4Vector getSubEmitterVelocity(int i) const
     {
-        return m_velocities[(i + m_subEmitterId + 1) % m_numSubEmitters];
+        return m_velocities[(i + 1 + m_subEmitterId) % m_numSubEmitters];
     }
-    void getSubEmitterPositionVelocity(int id, const t4Vector*& position, const t4Vector*& velocity) const
+    void getSubEmitterPositionVelocity(int i, const t4Vector*& position, const t4Vector*& velocity) const
     {
-        int index = (id + m_subEmitterId + 1) % m_numSubEmitters;
+        int index = (i + 1 + m_subEmitterId) % m_numSubEmitters;
         position = &m_positions[index];
         velocity = &m_velocities[index];
     }
     void getSubEmitterPositionVelocity(int i, t4Vector& position, t4Vector& velocity) const
     {
-        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        int index = (i + 1 + m_subEmitterId) % m_numSubEmitters;
         position = m_positions[index];
         velocity = m_velocities[index];
     }
@@ -236,21 +236,21 @@ public:
     void getSubEmitterPositionVelocityColour(int i, const t4Vector*& position, const t4Vector*& velocity,
                                              const tByteColour*& colour) const
     {
-        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        int index = (i + 1 + m_subEmitterId) % m_numSubEmitters;
         position = &m_positions[index];
         velocity = &m_velocities[index];
         colour = &m_colours[index];
     }
     void getSubEmitterPositionVelocityColour(int i, t4Vector& position, t4Vector& velocity, tByteColour& colour) const
     {
-        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        int index = (i + 1 + m_subEmitterId) % m_numSubEmitters;
         position = m_positions[index];
         velocity = m_velocities[index];
         colour = m_colours[index];
     }
     tByteColour getSubEmitterColour(int i) const
     {
-        return m_colours[(i + m_subEmitterId + 1) % m_numSubEmitters];
+        return m_colours[(i + 1 + m_subEmitterId) % m_numSubEmitters];
     }
 
     /* 0x200 */ bool m_IsAvalanche;
