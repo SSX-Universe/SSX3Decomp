@@ -2213,7 +2213,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CreateAudio(RCMP::Ps2AudioPlayer*, int, int)` | Matching | 100.00% | 240 |
 | `DestroyAudio(RCMP::Ps2AudioPlayer*, int)` | Matching | 100.00% | 104 |
 | `SetAudioPitch(void*, unsigned int)` | Matching | 100.00% | 96 |
-| `func_003AEEF8(void*)` | Matching | 100.00% | 80 |
+| `StartAudio(void*)` | Matching | 100.00% | 80 |
 | `SetAudioVolume(void*, int)` | Matching | 100.00% | 96 |
 | `RCMP::Ps2AudioPlayer::IsAudioFinished` | Matching | 100.00% | 104 |
 
@@ -2290,9 +2290,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBoltDB::countTableBRecords` | Matching | 100.00% | 168 |
 | `cBEBoltDB::countTableCRecords` | Matching | 100.00% | 192 |
 | `cBEBoltDB::countTableDRecords` | Matching | 100.00% | 192 |
-| `cBEBoltDB::func_0014C548(int, int, int)` | Matching | 100.00% | 72 |
-| `cBEBoltDB::func_0014C590(int, int, int)` | Matching | 100.00% | 72 |
-| `cBEBoltDB::func_0014C5D8(int, int, int)` | Matching | 100.00% | 72 |
+| `cBEBoltDB::setPartSlot(int, int, int)` | Matching | 100.00% | 72 |
+| `cBEBoltDB::setVariant(int, int, int)` | Matching | 100.00% | 72 |
+| `cBEBoltDB::setItemLimitWeight(int, int, int)` | Matching | 100.00% | 72 |
 | `cBEBoltDB::cBEBoltDB(void)` | Matching | 100.00% | 56 |
 | `cBEBoltDB::~cBEBoltDB(void)` | Matching | 100.00% | 72 |
 | `cBEBoltDB::load` | Matching | 100.00% | 256 |
@@ -2337,8 +2337,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEProfileLib::setBoltOwned(int, bool)` | Matching | 100.00% | 72 |
 | `cBEProfileLib::setBoltEquipped(int, bool)` | Matching | 100.00% | 608 |
 | `cBEProfileLib::checkBoltRules(int, int)` | Matching | 100.00% | 504 |
-| `cBEProfileLib::func_001520E8(int *)` | Matching | 100.00% | 264 |
-| `cBEProfileLib::func_001521F0` | Matching | 100.00% | 336 |
+| `cBEProfileLib::checkRuleBolts(int *)` | Matching | 100.00% | 264 |
+| `cBEProfileLib::equipMissingDefaults` | Matching | 100.00% | 336 |
 | `cBEProfileLib::isBoltEquipped(int)` | Matching | 100.00% | 40 |
 | `cBEProfileLib::hasSlotFlags(int, int)` | Matching | 100.00% | 48 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 100.00% | 80 |
@@ -2454,9 +2454,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBoltInterface::loadBoltDB` | Matching | 100.00% | 32 |
 | `cBEBoltInterface::equipFlaggedBolts` | Matching | 100.00% | 32 |
 | `cBEBoltInterface::getBoltDB` | Matching | 100.00% | 16 |
-| `cBEBoltInterface::func_0014BDC8(int, int, int)` | Matching | 100.00% | 56 |
-| `cBEBoltInterface::func_0014BE00(int, int, int)` | Matching | 100.00% | 56 |
-| `cBEBoltInterface::func_0014BE38(int, int, int)` | Matching | 100.00% | 56 |
+| `cBEBoltInterface::setPartSlot(int, int, int)` | Matching | 100.00% | 56 |
+| `cBEBoltInterface::setVariant(int, int, int)` | Matching | 100.00% | 56 |
+| `cBEBoltInterface::setItemLimitWeight(int, int, int)` | Matching | 100.00% | 56 |
 
 ### `be/beintcharacter`
 
@@ -2628,7 +2628,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::getRival(void) const` | Matching | 100.00% | 200 |
 | `cBENewRaceInterface::getLocationPeak(int)` | Matching | 100.00% | 88 |
 | `cBENewRaceInterface::getLocationPeakSlot(int)` | Matching | 100.00% | 88 |
-| `func_001458C8(int, unsigned int)` | Matching | 100.00% | 104 |
+| `cBENewRaceInterface::getDefaultGameMode(eBEGameEvent) const` | Matching | 100.00% | 104 |
 
 ### `be/beintoption`
 
@@ -4824,7 +4824,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFELocale::deleteAllFiles` | Matching | 100.00% | 96 |
 | `cFELocale::addFile(char)` | Matching | 100.00% | 168 |
 | `cFELocale::deleteFile(char)` | Matching | 100.00% | 72 |
-| `func_00195A98()` | Matching | 100.00% | 8 |
+| `cFELocale::loadAllLanguages(bool)` | Matching | 100.00% | 8 |
 | `cFELocale::setLanguage(char)` | Matching | 100.00% | 208 |
 | `cFELocale::loadCommon` | Matching | 100.00% | 112 |
 | `cFELocale::loadFE` | Matching | 100.00% | 368 |
@@ -5205,7 +5205,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::updatePolyEquipPreviewBar(int)` | Matching | 100.00% | 312 |
 | `cFEStateCharEquip::updatePrice` | Matching | 100.00% | 104 |
 | `cFEStateCharEquip::equipSelectedItem` | Matching | 100.00% | 248 |
-| `func_0019BFE0()` | Matching | 100.00% | 8 |
+| `cFEStateCharEquip::printProfile(char const *)` | Matching | 100.00% | 8 |
 | `cFEStateCharEquip::update3DPositions` | Matching | 100.00% | 2048 |
 | `cFEStateCharEquip::openBuyPopup(tEquipItem *)` | Matching | 100.00% | 152 |
 
@@ -6303,7 +6303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `updateRadarRiders()` | Matching | 100.00% | 128 |
 | `cHUDRiderPart::renderProgress(cRider *)` | Matching | 100.00% | 3488 |
 | `cHUDRiderPart::renderTracker(cRider *, int)` | Matching | 100.00% | 2672 |
-| `func_002105B0(int)` | Matching | 100.00% | 32 |
+| `resetRadarRider(int)` | Matching | 100.00% | 32 |
 | `loadRadarCourse(char*)` | Matching | 100.00% | 56 |
 | `unloadRadarCourse(char*)` | Matching | 100.00% | 16 |
 | `updateRadarRider(int)` | Matching | 100.00% | 520 |
@@ -6382,8 +6382,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MESSAGECENTER::showWidgetSafe(cUIThing *)` | Matching | 100.00% | 56 |
 | `cOVState_MESSAGECENTER::updateMessageCount` | Matching | 100.00% | 720 |
 | `cOVState_MESSAGECENTER::getSeriesPosition(int)` | Matching | 100.00% | 248 |
-| `cOVState_MESSAGECENTER::func_001E4C78(int, int, int, unsigned char)` | Matching | 100.00% | 760 |
-| `cOVState_MESSAGECENTER::func_001E4F70(int, int, unsigned char)` | Matching | 100.00% | 344 |
+| `cOVState_MESSAGECENTER::updateMessageRow(int, int, int, unsigned char)` | Matching | 100.00% | 760 |
+| `cOVState_MESSAGECENTER::setSeriesSubject(int, int, unsigned char)` | Matching | 100.00% | 344 |
 | `cOVState_MESSAGECENTER::openViewPopup(int, int)` | Matching | 100.00% | 128 |
 | `cOVState_MESSAGECENTER::deleteMessage(int)` | Matching | 100.00% | 136 |
 | `cOVState_ViewPopup::cOVState_ViewPopup(cUIEngine *, cUIState *, int, int)` | Matching | 100.00% | 120 |
@@ -6540,7 +6540,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateBuyAttrib::updateTotalCost` | Matching | 100.00% | 96 |
 | `cFEStateBuyAttrib::updateBank` | Matching | 100.00% | 96 |
 | `cFEStateBuyAttrib::buyExperience` | Matching | 100.00% | 424 |
-| `func_001F54A8()` | Matching | 100.00% | 8 |
+| `cFEStateBuyAttrib::promptBuyExperience` | Matching | 100.00% | 8 |
 | `cFEStateCareerStats::cFEStateCareerStats(cUIEngine *)` | Matching | 100.00% | 88 |
 | `cFEStateCareerStats::onCreateScreen` | Matching | 100.00% | 184 |
 | `cFEStateCareerStats::onGainTransition(bool)` | Matching | 100.00% | 40 |
@@ -7850,7 +7850,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFECustom::cFECustom(void)` | Matching | 100.00% | 24 |
 | `cFECustom::~cFECustom(void)` | Matching | 100.00% | 48 |
 | `cFECustom::onUpdate` | Matching | 100.00% | 8 |
-| `func_001DCCB0(char*, int)` | Matching | 100.00% | 8 |
+| `cFECustom::setProfileLaunchScreen(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `inline/fefullkeyboard_1DE288`
 
@@ -8993,7 +8993,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::SetDepthMask(int)` | Matching | 100.00% | 48 |
 | `cGraphicsMan::SetDrawLayer(int)` | Matching | 100.00% | 40 |
 | `cGraphicsMan::SetConstantColour(tARGB, int)` | Matching | 100.00% | 88 |
-| `cGraphicsMan::func_00394418(tARGB, int)` | Matching | 100.00% | 88 |
+| `cGraphicsMan::GetConstantColour(tARGB, int)` | Matching | 100.00% | 88 |
 | `cGraphicsMan::SetBlendMode(int, unsigned int)` | Matching | 100.00% | 56 |
 | `cGraphicsMan::SetAlphaSort(int, unsigned int)` | Matching | 100.00% | 80 |
 | `cGraphicsMan::SetTextureClamp(int, unsigned int)` | Matching | 100.00% | 56 |
@@ -13331,8 +13331,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_MEM_allocalign` | Matching | 100.00% | 32 |
 | `MEM_alloc` | Matching | 100.00% | 40 |
 | `_MEM_alloc` | Matching | 100.00% | 40 |
-| `func_00252FF0` | Matching | 100.00% | 40 |
-| `func_00253018` | Matching | 100.00% | 40 |
+| `MEM_allocz` | Matching | 100.00% | 40 |
+| `_MEM_allocz` | Matching | 100.00% | 40 |
 | `MEM_allocsize` | Matching | 100.00% | 48 |
 | `_MEM_allocsize` | Matching | 100.00% | 48 |
 | `func_002530A0` | Matching | 100.00% | 48 |
@@ -13391,7 +13391,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MEM_free` | Matching | 100.00% | 40 |
-| `func_002523D0` | Matching | 100.00% | 552 |
+| `_MEM_free` | Matching | 100.00% | 552 |
 
 ### `mem/meminit`
 
@@ -14676,8 +14676,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::hasChallenged(cBXString const &)` | Matching | 100.00% | 144 |
 | `BuddyMan::getChallenger(char const *)` | Matching | 100.00% | 152 |
 | `BuddyMan::getChallengerName(int)` | Matching | 100.00% | 48 |
-| `BuddyMan::func_00263338(int)` | Matching | 100.00% | 144 |
-| `BuddyMan::func_002633C8(char const *)` | Matching | 100.00% | 48 |
+| `BuddyMan::isOnline(int)` | Matching | 100.00% | 144 |
+| `BuddyMan::isOnline(char const *)` | Matching | 100.00% | 48 |
 | `BuddyMan::isUsingSameResource(int)` | Matching | 100.00% | 152 |
 | `BuddyMan::isUsingSameResource(char const *)` | Matching | 100.00% | 48 |
 | `compareBuddyNames(void *, void *, void *, void *)` | Matching | 100.00% | 64 |
@@ -14809,7 +14809,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `voipStop(void*)` | Matching | 100.00% | 56 |
 | `voipStartSession(void*)` | Matching | 100.00% | 88 |
 | `voipStopSession(void*)` | Matching | 100.00% | 72 |
-| `func_00266ED0(void*)` | Matching | 100.00% | 56 |
+| `voipToggleSession(void*)` | Matching | 100.00% | 56 |
 | `voipIsActive(void*)` | Matching | 100.00% | 48 |
 | `voipGetStatus(void*)` | Matching | 100.00% | 32 |
 | `voipSetLevel(void*, int, int)` | Matching | 100.00% | 56 |
@@ -14842,8 +14842,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPath::intersectPath(t4Vector const &, t4Vector &, float &, bool) const` | Matching | 100.00% | 528 |
 | `cPath::intersectPath(t4Vector const &, t4Vector &, float &, tPathIntersectInfo &, bool) const` | Matching | 100.00% | 640 |
 | `cPath::getPathHeading(float)` | Matching | 100.00% | 104 |
-| `func_0026A920(tKeyedRecordList*, int, int)` | Matching | 100.00% | 80 |
-| `func_0026A970(tKeyedRecordList*, int)` | Matching | 100.00% | 64 |
+| `findKeyedRecord(tKeyedRecordList*, int, int)` | Matching | 100.00% | 80 |
+| `findKeyedRecord(tKeyedRecordList*, int)` | Matching | 100.00% | 64 |
 
 ### `path/patheditmenu`
 
@@ -15345,7 +15345,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SORT_shell` | Matching | 100.00% | 256 |
-| `func_003E6428(int, const char*)` | Matching | 100.00% | 32 |
+| `PRINT_debuggerfunc(PRINTCHANNEL, const char*)` | Matching | 100.00% | 32 |
 
 ### `realcore/system/cmn/systask`
 
@@ -18600,7 +18600,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAsyncSys::ASYNCSYS_QueueLoad(int, char *, int, int)` | Matching | 100.00% | 464 |
 | `cAsyncSys::ASYNCSYS_Cancel(int)` | Matching | 100.00% | 976 |
 | `cAsyncSys::ASYNCSYS_Update` | Matching | 100.00% | 1528 |
-| `func_0028B0F0(cAsyncSys*, int)` | Matching | 100.00% | 144 |
+| `cAsyncSys::ASYNCSYS_OnCurAsyncMainMemAlloc(int)` | Matching | 100.00% | 144 |
 
 ### `sound/audiointerface`
 
@@ -19071,17 +19071,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `pathxSND_setstreammem` | Matching | 100.00% | 64 |
 | `pathxSND_play` | Matching | 100.00% | 592 |
 | `pathxSND_releasehold` | Matching | 100.00% | 64 |
-| `func_002AEA38(int)` | Matching | 100.00% | 112 |
-| `func_002AEAA8` | Matching | 100.00% | 152 |
-| `func_002AEB40(int, int)` | Matching | 100.00% | 144 |
+| `PATHI_getplayerposition(int)` | Matching | 100.00% | 112 |
+| `pathxSND_getrequestposition` | Matching | 100.00% | 152 |
+| `PATHI_gethandleposition(int, int)` | Matching | 100.00% | 144 |
 | `PATHI_getplayerstatus(int)` | Matching | 100.00% | 88 |
-| `func_002AEC28` | Matching | 100.00% | 48 |
+| `pathxSND_invalidate` | Matching | 100.00% | 48 |
 | `pathxSND_getposition` | Matching | 100.00% | 848 |
 | `PATHI_serviceplayers(int)` | Matching | 100.00% | 840 |
 | `pathxSND_status` | Matching | 100.00% | 128 |
 | `PATH_milliseconds()` | Matching | 100.00% | 72 |
-| `func_002AF3B8(int)` | Matching | 100.00% | 56 |
-| `func_002AF3F0(int)` | Matching | 100.00% | 56 |
+| `PATHI_getplayerbank(int)` | Matching | 100.00% | 56 |
+| `PATHI_getplayerstream(int)` | Matching | 100.00% | 56 |
 | `PATHI_getplayervolume(int)` | Matching | 100.00% | 88 |
 | `pathxSND_getdrylevel` | Matching | 100.00% | 48 |
 | `pathxSND_getfxlevel` | Matching | 100.00% | 48 |
@@ -19348,7 +19348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::PlayHistoryTimeout(int)` | Matching | 100.00% | 960 |
 | `cSSXAudio::CollisionSound(cRider const *, tInstanceRecord *, int)` | Matching | 100.00% | 360 |
 | `cSSXAudio::Wipeout(cRider *, float)` | Matching | 100.00% | 280 |
-| `func_00296308()` | Matching | 100.00% | 8 |
+| `cSSXAudio::WipeoutStart(cRider *)` | Matching | 100.00% | 8 |
 | `cSSXAudio::WipeoutHit(cRider *)` | Matching | 100.00% | 1368 |
 | `cSSXAudio::WipeoutSlideStart(cWipeoutControl *)` | Matching | 100.00% | 1456 |
 | `cSSXAudio::HandleWipeoutSlide(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
@@ -19356,7 +19356,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::WipeoutTumbleStart(cWipeoutControl *)` | Matching | 100.00% | 1456 |
 | `cSSXAudio::HandleWipeoutTumble(cBankMonitorInstance *, float)` | Matching | 100.00% | 8 |
 | `cSSXAudio::WipeoutTumbleEnd(cRider *)` | Matching | 100.00% | 96 |
-| `func_00297498()` | Matching | 100.00% | 8 |
+| `cSSXAudio::WipeoutEnd(cRider *)` | Matching | 100.00% | 8 |
 | `cSSXAudio::WorldSound(tInstanceRecord *, int)` | Matching | 100.00% | 1200 |
 | `cSSXAudio::AttachSound(tInstanceRecord *, int, int)` | Matching | 100.00% | 1384 |
 | `cSSXAudio::DetachSound(tInstanceRecord *, int, int)` | Matching | 100.00% | 184 |
@@ -19410,8 +19410,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 100.00% | 104 |
 | `cSSXAudio::HandleAvalanche(cBankMonitorInstance *, float)` | Matching | 100.00% | 192 |
 | `cSSXAudio::AvalancheGroundHit(t4Vector const &)` | Matching | 100.00% | 8 |
-| `func_0029E568()` | Matching | 100.00% | 8 |
-| `func_0029E570()` | Matching | 100.00% | 8 |
+| `cSSXAudio::AvalancheObjectHit(t4Vector const &)` | Matching | 100.00% | 8 |
+| `cSSXAudio::BonusSFX` | Matching | 100.00% | 8 |
 | `cSSXAudio::ResetWipeoutRecoverHit(cRider *)` | Matching | 100.00% | 24 |
 | `cSSXAudio::PlayWipeoutRecoverHit(cRider *, float)` | Matching | 100.00% | 992 |
 | `cSSXAudio::PlayWipeoutRecoverFull(cRider *)` | Matching | 100.00% | 936 |
