@@ -124,7 +124,7 @@ int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* ins
             info[num].HitType = kHITTYPE_MODEL;
             info[num].Inst = inst;
             info[num].Mesh = i;
-            info[num].Stype = eST_Undefined;
+            info[num].Stype = -1;
             info[num].SphTree = tree;
             info[num].Ivel = t4Vector::Zero;
             info[num].Iangvel = t4Vector::Zero;

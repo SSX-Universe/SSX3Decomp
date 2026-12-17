@@ -273,7 +273,7 @@ void cFlexRailNode::splineIntersect(const t4Vector& minBpos, const t4Vector& max
                 }
                 const tMeshCollideRecord& collide = Instance->m_pCollideRecord->meshCollide(mesh);
                 if (collide.SurfaceType == -1) {
-                    intInfo->Stype = eST_Default;
+                    intInfo->Stype = 0;
                 } else {
                     intInfo->Stype = collide.SurfaceType;
                 }

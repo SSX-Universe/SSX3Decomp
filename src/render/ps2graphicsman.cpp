@@ -2991,7 +2991,7 @@ unsigned int cPS2GraphicsMan::CheckProjectiveTexturesHits(const t4Vector& min, c
 {
     unsigned int mask = 0;
     for (unsigned int i = 0; i < mNumShdw; i++) {
-        if (ClipBoundBox(min, max, mShdwRend[i].mShdwClipMat) != GM_CLIPCODE_OUTSIDE) {
+        if (ClipBoundBox(min, max, mShdwRend[i].mShdwClipMat) != 1) {
             mask |= 1 << i;
         }
     }
@@ -3217,7 +3217,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             t4Matrix clip = (*world) * CurrentNetMatrix;
             t4Vector min(mesh->m_fvMin, 1.0f);
             t4Vector max(mesh->m_fvMax, 1.0f);
-            if (ClipBoundBox(min, max, clip) == GM_CLIPCODE_OUTSIDE) {
+            if (ClipBoundBox(min, max, clip) == 1) {
                 continue;
             }
         }
