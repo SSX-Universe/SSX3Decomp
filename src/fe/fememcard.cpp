@@ -274,7 +274,7 @@ bool cFEMemCard::callbackReadUpdate(int size)
             int crc = MEM_crc16(mInstance->mpReadBuffer, cBE::getBE()->getDataSize() - 4, 0xFBEA);
             mInstance->mpReadBuffer += cBE::getBE()->getDataSize() - 4;
             int savedCrc = 0;
-            memcpy(&savedCrc, mInstance->mpReadBuffer, 4);
+            memcpy(&savedCrc, mInstance->mpReadBuffer, sizeof(savedCrc));
             mInstance->mpReadBuffer += 4;
             if (crc != savedCrc) {
                 cBESaveInterface* save = static_cast<cBESaveInterface*>(cBE::getBE()->getInterface(kInt_Save));

@@ -239,7 +239,7 @@ INCLUDE_ASM("ai/player", getControlCmd__7cPlayerR11tControlCmd);
 // scaled by 31), and passes it to the replay recorder when there is one.
 void cPlayer::getControlCmd(tControlCmd& _cmd)
 {
-    MEM_fill(&_cmd, 0, 8);
+    MEM_fill(&_cmd, 0, sizeof(_cmd));
     switch (getControlState()) {
     case CS_Cruise: {
         tCruiseCmd& cruise = _cmd.CruiseCmd;

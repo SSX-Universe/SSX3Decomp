@@ -149,7 +149,7 @@ void cPS2GraphicsMan::Init()
     sema.initCount = 1;
     FrameSemaId = CreateSema(&sema);
     struct ThreadParam thread;
-    memset(&thread, 0, 0x30);
+    memset(&thread, 0, sizeof(thread));
     thread.stackSize = 0x1000;
     thread.status = 0x10;
     thread.entry = RenderThreadEntry;

@@ -182,7 +182,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* pEngine, char userNum, bool inSt
     mPreviewTextureID = -1;
     mOldPreviewTextureID = -1;
     mCameraState = 1;
-    MEM_fill(mFolderStack, gRootBoltFolder, 0x50);
+    MEM_fill(mFolderStack, gRootBoltFolder, sizeof(mFolderStack));
     mCurrentStackPos = 0;
     for (int i = 0; i < 6; i++) {
         mpBoltNameWidgets[i] = 0;

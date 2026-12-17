@@ -52,7 +52,7 @@ extern signed char gBackupCharacter; // which character it is
 void cBEProfileLib::backupCharProfile(int character)
 {
     gBackupCharacter = character;
-    MEM_copy(&BackupCharProfile, this + character, 0xF88);
+    MEM_copy(&BackupCharProfile, this + character, sizeof(BackupCharProfile));
 }
 #endif
 

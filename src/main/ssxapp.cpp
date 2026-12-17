@@ -148,9 +148,9 @@ cSSXApp::cSSXApp()
     Unknown70 = 0;
     UseRealFE = true;
     ShowHUD = 1;
-    MEM_fill(InputPads, 0, 8);
-    MEM_fill(InputMaps, 0, 8);
-    MEM_fill(Inputs, 0, 8);
+    MEM_fill(InputPads, 0, sizeof(InputPads));
+    MEM_fill(InputMaps, 0, sizeof(InputMaps));
+    MEM_fill(Inputs, 0, sizeof(Inputs));
 }
 #endif
 

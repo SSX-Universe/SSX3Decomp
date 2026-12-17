@@ -862,7 +862,7 @@ void cKeyboardPopup::pressKey(bool bScreenUpdateOnly)
                 redrawScreen();
                 break;
             case eKeyboard_CLEAR:
-                memset(mszEditString, 0, 0x40);
+                memset(mszEditString, 0, sizeof(mszEditString));
                 mszEditString[0] = 0;
                 miCursorPos = 0;
                 miViewableEndIndex = 0;

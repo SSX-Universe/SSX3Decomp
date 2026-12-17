@@ -82,10 +82,10 @@ void cPS2MemCard::Init()
     SeekOrigin = 0;
     SeekOffset = 0;
     Unknown003C = 0;
-    MEM_fill(FileName, 0, 0x40);
-    MEM_fill(FilePath, 0, 0x40);
-    MEM_fill(IconPath, 0, 0x40);
-    MEM_fill(DirName, 0, 0x40);
+    MEM_fill(FileName, 0, sizeof(FileName));
+    MEM_fill(FilePath, 0, sizeof(FilePath));
+    MEM_fill(IconPath, 0, sizeof(IconPath));
+    MEM_fill(DirName, 0, sizeof(DirName));
     for (int i = 0; i < 2; i++) {
         Devices[i].Unknown00 = 0;
         Devices[i].Unknown04 = 0;
@@ -474,7 +474,7 @@ void cPS2MemCard::SetState(int state)
     }
     case 38: {
         char* title = TitleString;
-        MEM_fill(&gMemCardIconSys, 0, 0x3C4);
+        MEM_fill(&gMemCardIconSys, 0, sizeof(gMemCardIconSys));
         memcpy(&gMemCardIconSys, "PS2D", 5);
         AsciiToShiftJIS(this, gMemCardIconSys.Title, title);
         if (TitleLineFeed > 0) {
@@ -483,10 +483,10 @@ void cPS2MemCard::SetState(int state)
             gMemCardIconSys.LineFeed = strlen(title) * 2;
         }
         gMemCardIconSys.Transparency = 0x60;
-        MEM_copy(gMemCardIconSys.Background, kMemCardIconBgColour, 0x40);
-        MEM_copy(gMemCardIconSys.LightDirection, kMemCardIconLightDir, 0x30);
-        MEM_copy(gMemCardIconSys.LightColor, kMemCardIconLightColour, 0x30);
-        MEM_copy(gMemCardIconSys.Ambient, kMemCardIconAmbient, 0x10);
+        MEM_copy(gMemCardIconSys.Background, kMemCardIconBgColour, sizeof(gMemCardIconSys.Background));
+        MEM_copy(gMemCardIconSys.LightDirection, kMemCardIconLightDir, sizeof(gMemCardIconSys.LightDirection));
+        MEM_copy(gMemCardIconSys.LightColor, kMemCardIconLightColour, sizeof(gMemCardIconSys.LightColor));
+        MEM_copy(gMemCardIconSys.Ambient, kMemCardIconAmbient, sizeof(gMemCardIconSys.Ambient));
         strcpy(gMemCardIconSys.ListIcon, kMemCardIconFiles[0]);
         strcpy(gMemCardIconSys.CopyIcon, kMemCardIconFiles[1]);
         strcpy(gMemCardIconSys.DeleteIcon, kMemCardIconFiles[2]);

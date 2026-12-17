@@ -34,7 +34,7 @@ void md5_process(md5_state_t* pms, const md5_byte_t* data)
     if (!((data - (const md5_byte_t*)0) & 3)) {
         X = (const md5_word_t*)data;
     } else {
-        memcpy(xbuf, data, 64);
+        memcpy(xbuf, data, sizeof(xbuf));
         X = xbuf;
     }
 

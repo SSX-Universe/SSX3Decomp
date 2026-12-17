@@ -110,8 +110,8 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     int blocksY = height / 16;
     int srcPitch = 0x40;
     int dstPitch = 0x100;
-    memset(block, 0, 0x100);
-    memset(out, 0, 0x100);
+    memset(block, 0, sizeof(block));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
             int id = kSwizzleBlockOrderA[i * blocksX + j];
@@ -167,8 +167,8 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     int blocksY = height / 16;
     int srcPitch = 0x80;
     int dstPitch = 0x100;
-    memset(block, 0, 0x100);
-    memset(out, 0, 0x100);
+    memset(block, 0, sizeof(block));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
             int id = kSwizzleBlockOrderB[i * blocksX + j];
@@ -216,8 +216,8 @@ int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned cha
     if (i == 11) {
         return -1;
     }
-    memset(tile, 0, 0x2000);
-    memset(out, 0, 0x2000);
+    memset(tile, 0, sizeof(tile));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < 11; i++) {
         if (height == (0x400 >> i)) {
             break;
@@ -303,8 +303,8 @@ int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
     if (i == 11) {
         return -1;
     }
-    memset(tile, 0, 0x2000);
-    memset(out, 0, 0x2000);
+    memset(tile, 0, sizeof(tile));
+    memset(out, 0, sizeof(out));
     int lastX = (width - 1) / 128;
     int tilesY = (height - 1) / 64 + 1;
     int tilesX = lastX + 1;
