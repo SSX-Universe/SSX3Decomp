@@ -165,6 +165,10 @@ public:
     {
         return getSource(anim.SourceID)->getFramePartID(anim.AnimID, part);
     }
+    void getFramePartData(float* out, const tAnimSourceFrame* frame, int part, int unknown, int maxChannels) const
+    {
+        getSource(frame->AnimID.SourceID)->getFramePartData(out, frame, part, unknown, maxChannels);
+    }
     unsigned short getTagID(tAnimID anim, int tag) const
     {
         return DataSources[anim.SourceID]->getTagID(anim.AnimID, tag);

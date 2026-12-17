@@ -581,20 +581,17 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
 
         tPose pose;
         float pos[3];
-        cAnimDataBase::TheAnimDataBase->DataSources[sf.AnimID.SourceID]->getFramePartData(
-            pos, &sf, i, chan, 3);
+        cAnimDataBase::getAnimDataBase()->getFramePartData(pos, &sf, i, chan, 3);
         pose.P = t4Vector(pos[0], pos[1], pos[2], 1.0f);
         if (frame.IsFlipped) {
-            const float* scale = bone->mFlipOffsetScale;
-            pose.P = t4Vector(pose.P.x * scale[0], pose.P.y * scale[1], pose.P.z * scale[2], pose.P.w * scale[3]);
+            pose.P = pose.P.scale(as4Vector(bone->mFlipOffsetScale));
         }
         if (bone->mParentPartId == -1) {
             pose.P = frame.OrientationOffset.xform(pose.P);
         }
 
         float rot[3];
-        cAnimDataBase::TheAnimDataBase->DataSources[sf.AnimID.SourceID]->getFramePartData(
-            rot, &sf, i, chan + 3, 3);
+        cAnimDataBase::getAnimDataBase()->getFramePartData(rot, &sf, i, chan + 3, 3);
         DecodeQuat(static_cast<tQuaternion*>(&pose.Q), rot);
         if (frame.IsFlipped) {
             pose.Q = tQuaternion(FLIP_QUAT_COMPONENT(pose.Q, bone->mFlipQuat[3]),
@@ -674,7 +671,7 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 99.10%: same logic and calls; a few registers, the flip-morph base copy and DecodeQuat's input copy order differ
+// 99.86%: same logic and calls; a few registers and DecodeQuat's input copy order differ
 // (see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
@@ -803,12 +800,12 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                         morph = &morphs[morphOffset];
                     }
                     if (frame.IsFlipped) {
-                        db->DataSources[sf.AnimID.SourceID]->getFramePartData(flipMorphs, &sf, p, 0, numMorphs);
+                        db->getFramePartData(flipMorphs, &sf, p, 0, numMorphs);
                         for (int k = 0; k < numMorphs; k++) {
                             morph[k] = flipMorphs[reinterpret_cast<const int*>(ref->Unknown40)[k]];
                         }
                     } else {
-                        db->DataSources[sf.AnimID.SourceID]->getFramePartData(morph, &sf, p, 0, numMorphs);
+                        db->getFramePartData(morph, &sf, p, 0, numMorphs);
                     }
                     if (w == 1.0f) {
                         morphSet[morphIndex] = 1;
@@ -822,7 +819,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                 }
 
                 if (ref->NumBones > 0) {
-                    db->DataSources[sf.AnimID.SourceID]->getFramePartData(channels, &sf, p, 0, 128);
+                    db->getFramePartData(channels, &sf, p, 0, 128);
                 }
                 int first = ref->PartBoneOffset;
                 tMdfBone* bone = ref->Bones;
@@ -858,7 +855,8 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                     }
                     if (bone->mChanMask & 2) {
                         tQuaternion* target = (w == 1.0f) ? &reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] : &rotation;
-                        DecodeQuat(target, &channels[chan]);
+                        const float* rot = &channels[chan];
+                        DecodeQuat(target, rot);
                         if (frame.IsFlipped) {
                             *target = tQuaternion(FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[3]),
                                                   FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[0]),
@@ -866,7 +864,9 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                                                   FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[2]));
                         }
                         if (bone->mParentPartId == -1) {
-                            *target = static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
+                            // Assigned as a tquat, as the PSP does: no tQuaternion(const tquat&) copy.
+                            static_cast<tquat&>(*target) =
+                                static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
                         }
                         if (w == 1.0f) {
                             rotationSet[b] = 1;
