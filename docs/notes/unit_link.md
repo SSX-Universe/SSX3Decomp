@@ -64,7 +64,7 @@ differing byte, or that a link error names, and repeat.
 
 `config/linked_cxx.txt` is the record: 386 units on 2026-12-17 (input/inputpad from the pilot, 300 units whose
 sections fit their yaml ranges, then 36 after the lit4/sdata entry fixes and the vtable names, then 48 after the
-rodata fixes below), 386 with intersect/bxtree (its wrong global fixed with data_reloc_check.py). Each batch was linked as a whole and gave the retail SHA-1.
+rodata fixes below), plus intersect/bxtree (its wrong global fixed with data_reloc_check.py). Each batch was linked as a whole and gave the retail SHA-1.
 
 ### The rodata fixes (48 units)
 
