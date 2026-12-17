@@ -11,12 +11,12 @@ Snapshot as of 2026-12-18.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,002 | 99.59% |
-| Partial | 57 | 0.41% |
+| Matching | 14,004 | 99.61% |
+| Partial | 55 | 0.39% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,975,324 of 3,135,756 bytes (94.88%).
+Code matched: 2,977,148 of 3,135,756 bytes (94.94%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -242,7 +242,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
-| `realcore/file/ps2/cdvd` | 16 | 2 | 0 | 18 |
+| `realcore/file/ps2/cdvd` | 17 | 1 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 18 | 0 | 0 | 18 |
 | `ui/uilistbox` | 18 | 0 | 0 | 18 |
@@ -356,7 +356,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexbridgenode` | 11 | 1 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `render/dmautil` | 12 | 0 | 0 | 12 |
-| `render/ps2glow` | 10 | 2 | 0 | 12 |
+| `render/ps2glow` | 11 | 1 | 0 | 12 |
 | `render/ps2scratchpad` | 12 | 0 | 0 | 12 |
 | `sound/ps2soundman` | 12 | 0 | 0 | 12 |
 | `ui/uianimation` | 12 | 0 | 0 | 12 |
@@ -15118,7 +15118,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/cdvd`
 
-16 matching, 2 partial, 0 not started (18 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15136,10 +15136,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CDVD_checkread` | Matching | 100.00% | 64 |
 | `CDVD_init` | Matching | 100.00% | 1136 |
 | `CDVD_restore` | Matching | 100.00% | 88 |
+| `CDVD_readstep` | Matching | 100.00% | 656 |
 | `CDVD_getentry` | Matching | 100.00% | 144 |
 | `CDVD_findentry` | Matching | 100.00% | 80 |
 | `CDVD_findfile` | Partial | 99.75% | 320 |
-| `CDVD_readstep` | Partial | 98.78% | 656 |
 
 ### `realcore/file/ps2/filedev`
 
@@ -15829,7 +15829,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2glow`
 
-10 matching, 2 partial, 0 not started (12 total)
+11 matching, 1 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15837,6 +15837,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 100.00% | 96 |
 | `cPS2GraphicsMan::QueueDepthFogPass(int, unsigned long **, char **)` | Matching | 100.00% | 544 |
 | `cPS2GraphicsMan::WriteZToFrameCopy(int, int, int, int, char **)` | Matching | 100.00% | 824 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Matching | 100.00% | 1168 |
 | `cPS2GraphicsMan::WriteFogBlend(int, char **)` | Matching | 100.00% | 1008 |
 | `cPS2GraphicsMan::QueueOffsetBlur(int, int, int, int, int, int, int, float, int, int, int, int, char **)` | Matching | 100.00% | 1968 |
 | `cPS2GraphicsMan::QueueGreySubtract(int, int, int, int, int, char **)` | Matching | 100.00% | 528 |
@@ -15844,7 +15845,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::QueueGlowPass(int, unsigned long **, char **)` | Matching | 100.00% | 1128 |
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 96.58% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -16040,7 +16040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle8(int, int, char *, char *)` | Matching | 100.00% | 704 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 100.00% | 328 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 83.42% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 83.47% | 1592 |
 
 ### `render/renderToggles`
 
