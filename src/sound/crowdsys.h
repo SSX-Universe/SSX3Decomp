@@ -75,7 +75,7 @@ struct tCrowdInstance {
     // Starts a sound with the current play options; returns its slot, or -1.
     int AddSound(cSndPlayOpts& opts, int sound); // descriptive name
     void SetSlotVolume(int slot, int value); // sets an active slot's mVolume
-    void StopSlot(int slot, float fadeTime); // stops one slot
+    void StopSlot(int crowdObjectHandle, float fadeTime); // stops one slot
     void StopAll(float fadeTime);           // stops every active slot
     void PlayTrick(int intensity); // descriptive name
     void PlayFall(int intensity); // descriptive name

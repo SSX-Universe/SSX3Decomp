@@ -560,7 +560,7 @@ INCLUDE_ASM("render/bxps2tex", UploadMipLevels__10cPS2TexManP11tPS2TexInfo);
 // Uploads each mip level through a temporary buffer.
 void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
 {
-    char* buffer = new ("TempTex", Unknown1F58 ^ 0x100, 0) char[info->mDataSize];
+    char* buffer = new ("TempTex", Unknown1F58 ^ 0x100, 0) char[info->mSize];
     int width = 1 << info->mTex0.TW;
     int height = 1 << info->mTex0.TH;
     int bits = info->mClutBits;
@@ -576,7 +576,7 @@ void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
         height >>= 1;
     }
     delete[] buffer;
-    info->Unknown0C = 10;
+    info->mType = 10;
 }
 #endif
 
@@ -804,7 +804,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     strncpy(info->mName, name, 8);
     info->mMemAlloc = copy;
-    info->Unknown0C = texelFormat;
+    info->mType = texelFormat;
     info->mTexAddr = -1;
     info->mTexBlock = -1;
     info->mCLUTAddr = -1;
@@ -849,7 +849,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
             memSize += texLevelSize(levelWidth, levelHeight, depth);
         }
         info->Unknown14 = memSize;
-        info->mDataSize = dataSize;
+        info->mSize = dataSize;
         if (info->mMemAlloc) {
             info->mData = new (name, Unknown1F58 | 0x5000000, 0) char[dataSize];
             MEM_copy(info->mData, data, dataSize);
@@ -858,14 +858,14 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         }
     } else {
         info->mData = 0;
-        info->mDataSize = 0;
+        info->mSize = 0;
         info->Unknown14 = texLevelSize(width, height, depth);
     }
 
     int entrySize;
     if (clut && (entrySize = clutEntrySize(clutFormat)) != 0) {
         {
-            int entries = info->Unknown0C == 11 || info->Unknown0C == 12 ? 0x10 : 0x100;
+            int entries = info->mType == 11 || info->mType == 12 ? 0x10 : 0x100;
             if (info->mMemAlloc) {
                 info->mCLUTData = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
                 MEM_copy(info->mCLUTData, clut, entries * entrySize);
@@ -926,13 +926,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
 
     if (info->mMemAlloc) {
-        if (info->Unknown0C == 9) {
+        if (info->mType == 9) {
             if (mTexMem2.mSize < info->Unknown14 && lock == GM_TEXTYPE_DYNAMIC)
                 UploadMipLevels(info);
             else
                 info->mTex0.PSM = 0x1B; // PSMT8H
         }
-    } else if (info->Unknown0C == 9) {
+    } else if (info->mType == 9) {
         info->mTex0.PSM = 0x1B; // PSMT8H
     }
     return id;
@@ -945,7 +945,7 @@ void cPS2TexMan::UnlockTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        tTexMemMan* memory = info->Unknown0C != 9 ? &mTexMem : &mTexMem2;
+        tTexMemMan* memory = info->mType != 9 ? &mTexMem : &mTexMem2;
         memory->GetBlock(info->mTexBlock)->mBlockAddr &= ~2;
     }
 }
@@ -957,7 +957,7 @@ void cPS2TexMan::RemoveTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        tTexMemMan* memory = info->Unknown0C != 9 ? &mTexMem : &mTexMem2;
+        tTexMemMan* memory = info->mType != 9 ? &mTexMem : &mTexMem2;
         memory->freeBlock(info->mTexBlock);
     }
     if (info->mCLUTAddr != -1)
@@ -997,7 +997,7 @@ void cPS2TexMan::SetNewTextureData(int id, const char* data, unsigned int width,
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (copy) {
         if (data)
-            MEM_copy(info->mData, data, info->mDataSize);
+            MEM_copy(info->mData, data, info->mSize);
         if (clut)
             MEM_copy(info->mCLUTData, clut, 4 << info->mClutBits);
     }
@@ -1097,7 +1097,7 @@ static inline int maxInt(int a, int b)
 void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& packet)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
-    int format = info->Unknown0C;
+    int format = info->mType;
     unsigned long* c = chain;
     int width = 1 << info->mTex0.TW;
     int height = 1 << info->mTex0.TH;
@@ -1184,7 +1184,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     int width;
     int height;
     int qwords;
-    if (info->Unknown0C == 11 || info->Unknown0C == 12) {
+    if (info->mType == 11 || info->mType == 12) {
         width = 8;
         height = 2;
         qwords = 0x10;
@@ -1253,7 +1253,7 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         tPS2TexInfo* info = m_pTexInfo[slot].pTexInfo;
         tTexMemMan* mem;
         int shift;
-        if (info->Unknown0C == 9) {
+        if (info->mType == 9) {
             mem = &mTexMem2;
             shift = 2;
         } else {
@@ -1275,7 +1275,7 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         }
         if (info->mCLUTData != 0 && info->mCLUTAddr < 0) {
             Unknown1F54 = -1;
-            int block = mTexMem.allocBlock(static_cast<unsigned int>(info->Unknown0C - 11) < 2 ? 0x100 : 0x400,
+            int block = mTexMem.allocBlock(static_cast<unsigned int>(info->mType - 11) < 2 ? 0x100 : 0x400,
                                               slot, other, level, false);
             int* nodeFlags = &mTexMem.mBlocks[block].mBlockAddr;
             int flags = *nodeFlags | 4;
@@ -1336,7 +1336,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
             mipTbp1Reg = 0x35;
             mipTbp2Reg = 0x37;
         }
-        int shift = info->Unknown0C == 9 ? 6 : 8;
+        int shift = info->mType == 9 ? 6 : 8;
         // TEX1 and TEX0, plus MIPTBP1 for levels 1-3 and MIPTBP2 for levels 4-6.
         int count;
         if (info->Unknown24 >= 4) {
@@ -1413,7 +1413,7 @@ void cPS2TexMan::EvictTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        if (info->Unknown0C != 9)
+        if (info->mType != 9)
             mTexMem.freeTexture(id);
         else
             mTexMem2.freeTexture(id);

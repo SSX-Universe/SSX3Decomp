@@ -6209,10 +6209,10 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
         int x = coords[i >> 1];
         int y = coords[(i & 1) + 2];
         int bit;
-        if (info->Unknown0C == 0) {
+        if (info->mType == 0) {
             int width = 1 << info->mTex0.TW;
             colour = static_cast<int*>(data)[y * width + x];
-        } else if (info->Unknown0C == 10) {
+        } else if (info->mType == 10) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
@@ -6223,7 +6223,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             index = (index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0);
             colour = static_cast<int*>(info->mCLUTData)[index];
-        } else if (info->Unknown0C == 12) {
+        } else if (info->mType == 12) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
