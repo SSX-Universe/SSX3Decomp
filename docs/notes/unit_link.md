@@ -102,7 +102,7 @@ intersect/bxtree (its wrong global fixed with data_reloc_check.py). Each batch w
 retail SHA-1.
 
 2026-12-17 (second pass), with the fixed-address sections, the inline-unit placement and the linkonce addend fix:
-+214 units linked together with the retail SHA-1 (552):
++221 units linked together with the retail SHA-1 (559):
 - 196 `src/inline` units (of 291 fully Matching; 4 of them with their `.lit4` placed at retail's literals, they
   have no lit4 entry: commchannel_267D88, animnode_361060, monitor_2B9D88, dangerman_1441A0);
 - bss / vtables in another unit's data: sound/midisys, sound/ps2soundman, intersect/worldrider, intersect/worldsphere,
@@ -110,7 +110,9 @@ retail SHA-1.
 - visualfx/visualeffectsman (`cLightGlow::m_Texture` moved to render/ps2glow.cpp, after `m_IntensityScale`, where
   retail has it);
 - realcore/file/cmn/stream, render/font, visualfx/splashfx, render/bxps2deferman, intersect/worldline,
-  snd/cmn/satospkr, snd/cmn/slib, snd/mix/smixlowp, worldpainter/worldpainterlayer, render/tube.
+  snd/cmn/satospkr, snd/cmn/slib, snd/mix/smixlowp, worldpainter/worldpainterlayer, render/tube;
+- `.lit4` with no lit4 entry, placed at retail's literals: sound/icepick/worldsound, ai/control/gatecontrol,
+  ai/control/railslidecontrol, object/meshanimnode, scripter/scriptobjrider, camera/camerastatics, render/plants.
 
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
@@ -130,7 +132,7 @@ a unity-aware placement (one object for several yaml entries) first.
 
 ### Out-of-line inline units (`src/inline/`)
 
-Placement solved (see Mechanism): 190 linked. The other ~100 fail for the reasons of the other categories, mostly:
+Placement solved (see Mechanism): 196 linked. The other ~100 fail for the reasons of the other categories, mostly:
 - a vtable the unit emits references a virtual function that has no address in the link (no retail copy under that
   name, e.g. `OnInSeqLoop__10cInSeqCommP17cScriptPlayerMain`, `GetCustom__20cScriptPlayerChannel`,
   `Render__9cGridMesh...`, `__rtti_user`): the vtable is placed (INFO) but its relocations must still resolve. Needs
@@ -187,9 +189,10 @@ camera/trigger/cameratriggerman, network/dsockchannel (their tables are in a nei
 
 ### Float literals that don't fit
 
-- Compiled `.lit4` with no lit4 entry and no single place for one (the literals occur more than once nearby):
-  the `all_in_one_*_stubs` units and others with the same 0x114-byte block (cfm_sav colours), render/plants,
-  ai/control/gatecontrol, ai/control/railslidecontrol, ai/control/spincontrol.
+- Compiled `.lit4` with no lit4 entry: placed (INFO) where retail's code finds the literals when those bytes are
+  the same (render/plants, gatecontrol, railslidecontrol and 4 more linked). Left: the `all_in_one_*_stubs` units
+  (no reference from a comparable function) and units blocked by other sections (ai/control/spincontrol's jump
+  tables).
 - Compiled `.lit4` not found near its entry (literal order or dedup differs): camera/race/idlechasealgo,
   camera/script/scriptalgorithms, camera/trigger/triggeralgorithms, intersect/intersect_init.
 - Compiled `.lit4` larger than its slot (would swallow the next entry): camera/race/allspinchasealgo,

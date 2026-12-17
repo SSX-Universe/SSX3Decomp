@@ -5,9 +5,11 @@ ai/control/boardpresscontrol
 ai/control/bumpcontrol
 ai/control/cruisecontrol
 ai/control/finishlinecontrol
+ai/control/gatecontrol
 ai/control/handplantcontrol
 ai/control/naturalaircontrol
 ai/control/prewindcontrol
+ai/control/railslidecontrol
 ai/control/resetcontrol
 ai/motion/airmotion
 ai/motion/handplantmotion
@@ -31,6 +33,7 @@ bx/math3d
 bx/md5
 bx/meminfoman
 bx/vu0state
+camera/camerastatics
 camera/race/midslightsidechasealgo
 camera/race/racecontroller
 decoder/cmn/rcmpbase
@@ -299,6 +302,7 @@ object/counternode
 object/crowdman3d
 object/effectmodifier
 object/floatingnode
+object/meshanimnode
 object/modifierblock
 object/objnode
 object/particlenode
@@ -348,6 +352,7 @@ render/bxps2intc
 render/detailSystem
 render/font
 render/lightman
+render/plants
 render/playerlights
 render/renderToggles
 render/screentint
@@ -361,6 +366,7 @@ scripter/scriptentitycam
 scripter/scriptobjcam
 scripter/scriptobjevent
 scripter/scriptobjgs
+scripter/scriptobjrider
 scripter/ssxinseq
 shape/cmn/creates
 shape/cmn/locatshp
@@ -515,6 +521,7 @@ snd/mix/supxapf
 snd/ps2/snddrv_tail
 sound/audiointerface
 sound/fileparser
+sound/icepick/worldsound
 sound/midisys
 sound/ps2soundman
 sound/sndplayopts
