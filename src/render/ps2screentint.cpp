@@ -409,7 +409,7 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
-// 81.73%: same behaviour, register allocation differs (docs/problematic_functions.md).
+// 83.42%: the loops share the scaled bottom coordinate and registers differ (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &ScreenTintStates[index];
@@ -464,15 +464,16 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             | (static_cast<unsigned long>(static_cast<int>(tint->ColourB * 127.5f)) << 16) | 0x3F80000080000000;
     p[21] = SCE_GS_RGBAQ;
     p += 22;
+    int bottom16 = bottom << 4;
     for (int i = 0; i < columns; i++) {
         p[0] = ((u << 4) + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
         p[1] = SCE_GS_UV;
         p[2] = ((left << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = SCE_GS_XYZ2;
-        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
+        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>(bottom16 + 8) << 16);
         p[5] = 3;
-        p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+        p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[7] = 5;
         p += 8;
@@ -493,7 +494,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             p[0] = ((u << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[1] = SCE_GS_XYZ2;
-            p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+            p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[3] = 5;
             p += 4;

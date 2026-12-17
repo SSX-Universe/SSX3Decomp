@@ -3095,7 +3095,7 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 95.77%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
+// 95.82%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
 // behaviour; register allocation and the stack frame differ (docs/problematic_functions.md).
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
@@ -3387,11 +3387,11 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             packet += 2;
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
             if (alpha == 1.0f) {
+                tTexKeyPair pair;
+                // Through a pointer and as unsigned halfwords: July 17 stores both ids through a hoisted &pair
+                // and reads them with lhu.
+                tTexKeyPair* keyPair = &pair;
                 if (slot != 0) {
-                    tTexKeyPair pair;
-                    // Through a pointer and as unsigned halfwords: July 17 stores both ids through a hoisted &pair
-                    // and reads them with lhu.
-                    tTexKeyPair* keyPair = &pair;
                     keyPair->Ids.U = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[0]);
                     keyPair->Ids.V = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[1]);
                     slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (mpDeferMan->mActivePortIndex & 0x1F);
