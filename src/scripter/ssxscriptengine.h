@@ -327,6 +327,26 @@ public:
     bool mIsFull;
 };
 
+// A NIS list's load state (PSP names and values): ReadyList moves an idle list to loading or ready, Play a ready
+// list to playing.
+enum eNISListState {
+    keNISListState_Idle = 0,
+    keNISListState_Loading = 1,
+    keNISListState_Ready = 2,
+    keNISListState_Playing = 3,
+};
+
+// A playing NIS list's state, from tNISList::GetPlayState (PSP names and values): PlayLoop while it holds on an
+// entry with control bit 8, GoingToNext/GoingToStop while the current script ends with/without a next one pending.
+enum eNISListStatePlay {
+    keNISListStatePlay_Stopped = 0,
+    keNISListStatePlay_PlayOnce = 1,
+    keNISListStatePlay_PlayLoop = 2,
+    keNISListStatePlay_Paused = 3,
+    keNISListStatePlay_GoingToNext = 4,
+    keNISListStatePlay_GoingToStop = 5,
+};
+
 // A queue of scripted sequences (NIS). Size 0xCC; the PSP layout up to mState.
 struct tNISList {
     enum ePlayOnReady {

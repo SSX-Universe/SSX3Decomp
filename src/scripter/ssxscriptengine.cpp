@@ -110,7 +110,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
 tNISList::tNISList()
 {
     mList.Reset();
-    mState = 0;
+    mState = keNISListState_Idle;
     mPausedOnNextScriptLoading = 0;
     mDoSkip = 0;
     mInScriptTransition = false;
@@ -151,9 +151,9 @@ int tNISList::AddByVideoCategory(int category, int controlBits)
     entry.aiCharIndexSupport0 = -1;
     entry.aiCharIndexSupport1 = -1;
     mList.AddToTail(entry);
-    if (mState != 0 && mNextPendingScriptIndex < 0) {
+    if (mState != keNISListState_Idle && mNextPendingScriptIndex < 0) {
         mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
-        if (mState == 3) {
+        if (mState == keNISListState_Playing) {
             if (mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping()) {
                 WaitOnPendingNextScript();
             }
@@ -188,9 +188,9 @@ int tNISList::AddByScriptCategory(eSSXScriptCategory scriptCategory, int scriptC
         listEntry.scriptIndex = scriptIndex;
     }
     mList.AddToTail(listEntry);
-    if (mState != 0 && mNextPendingScriptIndex < 0) {
+    if (mState != keNISListState_Idle && mNextPendingScriptIndex < 0) {
         mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
-        if (mState == 3) {
+        if (mState == keNISListState_Playing) {
             bool ending;
             if (!IsVideo(&mList[0])) {
                 ending = mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping();
@@ -222,9 +222,9 @@ int tNISList::AddByScriptIndex(int scriptIndex, int scriptControlBits, int aiCha
     listEntry.aiCharIndexSupport1 = aiCharIndexSupport1;
     listEntry.scriptHandle = -1;
     mList.AddToTail(listEntry);
-    if (mState != 0 && mNextPendingScriptIndex < 0) {
+    if (mState != keNISListState_Idle && mNextPendingScriptIndex < 0) {
         mNextPendingScriptIndex = SetupNextScript(mList.GetNumEntries() - 1, false);
-        if (mState == 3) {
+        if (mState == keNISListState_Playing) {
             bool ending;
             if (!IsVideo(&mList[0])) {
                 ending = mpNISEngine->GetRequestPlayerByReqHandle(mList[0].scriptHandle)->IsStopping();
@@ -246,7 +246,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", TransferFromNISList__8tNISListP8tNISList
 int tNISList::TransferFromNISList(tNISList* from)
 {
     int count = mList.GetNumEntries();
-    if (from->mState == 3) {
+    if (from->mState == keNISListState_Playing) {
         return 0;
     }
     if (from->mList.GetNumEntries() != 0) {
@@ -255,7 +255,7 @@ int tNISList::TransferFromNISList(tNISList* from)
             mList.AddToTail(entry);
         }
         from->Reset(true);
-        if (mState != 0 && mNextPendingScriptIndex < 0) {
+        if (mState != keNISListState_Idle && mNextPendingScriptIndex < 0) {
             mNextPendingScriptIndex = SetupNextScript(count, false);
         }
     }
@@ -269,10 +269,10 @@ INCLUDE_ASM("scripter/ssxscriptengine", ReadyList__8tNISListQ28tNISList12ePlayOn
 // waits for it to load (state 1) or marks the list ready (state 2). Returns the list state.
 int tNISList::ReadyList(ePlayOnReady playOnReady)
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         CheckOnLoading();
     }
-    if (mState != 0) {
+    if (mState != keNISListState_Idle) {
         return mState;
     }
     mPlayOnReady = playOnReady;
@@ -288,15 +288,15 @@ int tNISList::ReadyList(ePlayOnReady playOnReady)
     tNISListEntry* entry = &mList[0];
     if (!IsVideo(entry)) {
         if (mpNISEngine->GetRequestState(entry->scriptHandle) == 1) {
-            mState = 1;
+            mState = keNISListState_Loading;
         } else {
-            mState = 2;
+            mState = keNISListState_Ready;
         }
     } else {
         if (entry->scriptHandle < 0) {
-            mState = 1;
+            mState = keNISListState_Loading;
         } else {
-            mState = 2;
+            mState = keNISListState_Ready;
         }
     }
     mNextPendingScriptIndex = SetupNextScript(next + 1, false);
@@ -311,14 +311,14 @@ INCLUDE_ASM("scripter/ssxscriptengine", Play__8tNISListbT1);
 // cut-scene mode. forceUpdate runs the started script or video once straight away. Returns the list state.
 int tNISList::Play(bool startWithTransitionIn, bool forceUpdate)
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         CheckOnLoading();
     }
-    if (mState != 2) {
+    if (mState != keNISListState_Ready) {
         return mState;
     }
     tNISListEntry* entry = &mList[0];
-    mState = 3;
+    mState = keNISListState_Playing;
     cUIState* hud = SSXApp->Game->UI->mStateStack.findState(GetHashValue32("hud"));
     if (hud != 0) {
         hud->handleEvent(0, 0);
@@ -410,13 +410,13 @@ int tNISList::SkipForward(int numScriptsToSkip, bool doTransition)
         target = mNextPendingScriptIndex;
     }
     int numEntries = mList.GetNumEntries();
-    if (mState != 3) {
+    if (mState != keNISListState_Playing) {
         mNumScriptsToSkipInProgress = 0;
         if (target < numEntries) {
             RemoveFromHead(target);
             int state = mState;
             mNextPendingScriptIndex = -1;
-            mState = 0;
+            mState = keNISListState_Idle;
             if (state != 0) {
                 ReadyList(static_cast<ePlayOnReady>(mPlayOnReady));
             }
@@ -467,7 +467,7 @@ void tNISList::Reset(bool resetTransition)
         mNumPause = 1;
         DoPause(false, false);
     }
-    if (mIsCutSceneHandler && mState == 3) {
+    if (mIsCutSceneHandler && mState == keNISListState_Playing) {
         cCutSceneTransitionMan* cutScene = SSXApp->Game->CutSceneTransitionMan;
         if (resetTransition) {
             cutScene->ForceToRegularMode();
@@ -482,7 +482,7 @@ void tNISList::Reset(bool resetTransition)
     }
     RemoveFromHead(5);
     mNextPendingScriptIndex = -1;
-    mState = 0;
+    mState = keNISListState_Idle;
     mDoSkip = 0;
     mInScriptTransition = false;
     mTransitionWaitFrames = 0;
@@ -567,7 +567,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", GetState__8tNISList);
 #ifdef SKIP_ASM
 int tNISList::GetState()
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         CheckOnLoading();
     }
     return mState;
@@ -576,27 +576,26 @@ int tNISList::GetState()
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetPlayState__8tNISList);
 #ifdef SKIP_ASM
-// The list's play state: 0 not playing, 1 playing, 2 holding on a held entry, 3 paused, and 4/5 when the
-// current script is finishing (4 if a next script is pending, 5 if not).
+// The list's play state (eNISListStatePlay).
 int tNISList::GetPlayState()
 {
-    if (mState != 3) {
-        return 0;
+    if (mState != keNISListState_Playing) {
+        return keNISListStatePlay_Stopped;
     }
     if (mNumPause != 0) {
-        return 3;
+        return keNISListStatePlay_Paused;
     }
     if (mDoSkip == 0) {
         if (mList[0].controlBits & 8) {
             if (!mInScriptTransition || mTransitionWaitFrames - 1 > 0) {
-                return 2;
+                return keNISListStatePlay_PlayLoop;
             }
         } else if (!mpNISEngine->IsRequestPlaybackEnding(mList[0].scriptHandle)) {
-            return 1;
+            return keNISListStatePlay_PlayOnce;
         }
     }
     int noScript = -1;
-    return mNextPendingScriptIndex <= noScript ? 5 : 4;
+    return mNextPendingScriptIndex <= noScript ? keNISListStatePlay_GoingToStop : keNISListStatePlay_GoingToNext;
 }
 #endif
 
@@ -612,17 +611,17 @@ INCLUDE_ASM("scripter/ssxscriptengine", Update__8tNISList);
 #ifdef SKIP_ASM
 void tNISList::Update()
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         CheckOnLoading();
         return;
     }
-    if (mState == 2) {
+    if (mState == keNISListState_Ready) {
         if (mPlayOnReady != kePlayOnReady_No) {
             Play(mPlayOnReady == kePlayOnReady_YesWithTransitionIn, false);
             mPlayOnReady = kePlayOnReady_No;
         }
     }
-    if (mState != 3 || mNumPause != 0) {
+    if (mState != keNISListState_Playing || mNumPause != 0) {
         return;
     }
     if (mInScriptTransition) {
@@ -695,7 +694,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", DoSkip__8tNISList);
 // request or video that was pending for it.
 void tNISList::DoSkip()
 {
-    if (mState != 3 || mDoSkip != 0) {
+    if (mState != keNISListState_Playing || mDoSkip != 0) {
         return;
     }
     if (!(mList[0].controlBits & 1)) {
@@ -728,7 +727,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsSkipAllowed__8tNISList);
 // Only a playing sequence that allows it (bit 0 of its control bits), and not while waiting for the next one.
 bool tNISList::IsSkipAllowed()
 {
-    if (mState != 3) {
+    if (mState != keNISListState_Playing) {
         return false;
     }
     int allowed = 0;
@@ -744,7 +743,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPauseMenuAllowed__8tNISList);
 // Only a playing sequence can forbid the pause menu (bit 2 of its control bits).
 bool tNISList::IsPauseMenuAllowed()
 {
-    if (mState != 3) {
+    if (mState != keNISListState_Playing) {
         return true;
     }
     return (mList[0].controlBits >> 2) & 1;
@@ -755,7 +754,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPendingScriptReady__8tNISList);
 #ifdef SKIP_ASM
 bool tNISList::IsPendingScriptReady()
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         return false;
     }
     if (mNextPendingScriptIndex < 0) {
@@ -782,7 +781,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingScriptOwner__8tNISListP17cScrip
 // Whether player runs the script now playing at the head of the list.
 bool tNISList::IsPlayingScriptOwner(cScriptPlayerMain* pPlayer)
 {
-    if (mState != 3) {
+    if (mState != keNISListState_Playing) {
         return false;
     }
     tNISListEntry* entry = &mList[0];
@@ -798,7 +797,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPlayingVideo__8tNISList);
 // Whether a video is playing at the head of the list.
 int tNISList::IsPlayingVideo()
 {
-    return mState == 3 ? IsVideo(&mList[0]) : 0;
+    return mState == keNISListState_Playing ? IsVideo(&mList[0]) : 0;
 }
 #endif
 
@@ -807,7 +806,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", IsPausedPendingNextScript__8tNISList);
 bool tNISList::IsPausedPendingNextScript()
 {
     bool paused = false;
-    if (mState == 3) {
+    if (mState == keNISListState_Playing) {
         paused = mPausedOnNextScriptLoading != 0;
     }
     return paused;
@@ -983,7 +982,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", CheckOnLoading__8tNISList);
 // While loading: a video is ready at once, a script once its request reaches state 2.
 void tNISList::CheckOnLoading()
 {
-    if (mState == 1) {
+    if (mState == keNISListState_Loading) {
         tNISListEntry* entry = &mList[0];
         if (!IsVideo(entry)) {
             int requestState = mpNISEngine->GetRequestState(entry->scriptHandle);
@@ -991,7 +990,7 @@ void tNISList::CheckOnLoading()
                 mState = requestState;
             }
         } else {
-            mState = 2;
+            mState = keNISListState_Ready;
         }
     }
 }
@@ -1122,7 +1121,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", DoPause__8tNISListbT1);
 // next script that is still loading, which is a flag of its own.
 void tNISList::DoPause(bool pauseList, bool isPauseOnLoading)
 {
-    if (mState != 3) {
+    if (mState != keNISListState_Playing) {
         return;
     }
     if (!isPauseOnLoading) {
@@ -1424,7 +1423,7 @@ void cSSXScriptEngine::Update()
         if (list->IsSkipAllowed()) {
             skipIfPressed(this, list);
         }
-        if (list->GetState() != 3) {
+        if (list->GetState() != keNISListState_Playing) {
             ClearNISPlayListState();
         }
         if (SSXApp->Game->UI->mStateStack.findState(GetHashValue32("hud")) != 0) {
@@ -1790,7 +1789,7 @@ bool cSSXScriptEngine::IsActiveNISSkippable()
     }
     bool skippable = false;
     if (mNumFramesNoSkip == 0 && mpNISLists[mPlayingNISList].IsSkipAllowed()) {
-        skippable = mpNISLists[mPlayingNISList].GetPlayState() != 3;
+        skippable = mpNISLists[mPlayingNISList].GetPlayState() != keNISListStatePlay_Paused;
     }
     return skippable;
 }
