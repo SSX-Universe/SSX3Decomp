@@ -86,8 +86,13 @@ enum eTrickNameGrab {
     kGrab_FirstUber = 0x23,
 };
 
+// The uber grinds (PSP names; the PSP adds four ski ones after these). kUberGrindAnim gives one per grind.
 enum eTrickNameUberGrind {
-    kUberGrind_None = 0,
+    kTN_UBERGRIND_NULL = 0,
+    kTN_UBERGRIND_1 = 1,
+    kTN_UBERGRIND_2 = 2,
+    kTN_UBERGRIND_3 = 3,
+    kTN_UBERGRIND_4 = 4,
 };
 
 // PSP names: cHandplantControl starts BAL when it balances and TRANS when it transitions.

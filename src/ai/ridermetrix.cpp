@@ -625,7 +625,7 @@ void cRiderMetrix::resetCurTrick()
     CurTrickNumUbers = 0;
     CurTrickNumSuperUbers = 0;
     CurTrickIsUber = false;
-    CurTrickUberGrind = kUberGrind_None;
+    CurTrickUberGrind = kTN_UBERGRIND_NULL;
     CurTrickUberGrindHoldSec = -1.0f;
     CurTrickNumUberGrinds = 0;
     CurTrickHandplantHoldSec = -1.0f;
