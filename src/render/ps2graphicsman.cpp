@@ -3094,7 +3094,7 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 95.37%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
+// 95.77%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
 // behaviour; register allocation and the stack frame differ (docs/problematic_functions.md).
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
