@@ -25,7 +25,7 @@ void cFogParticleMan::render()
         qsort(mSortKey, miNumSphere, sizeof(tFogSortKey), _FogSortFuc);
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         int texture = cGraphicsMan::TheGraphicsMan->getEffectTexMap(4);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
         cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0x3FF);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture, 0);
         cGraphicsMan::TheGraphicsMan->SetTextureClamp(3);

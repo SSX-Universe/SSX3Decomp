@@ -152,7 +152,7 @@ int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, 
         for (int i = 0; i < count; i++) {
             tIntersectInfo& hit = info[i];
             hit.Init();
-            hit.HitType = 1;
+            hit.HitType = kHITTYPE_MODEL;
             hit.Inst = Instance;
             hit.Mesh = 0;
             hit.SphTree = 0;

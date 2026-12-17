@@ -19,6 +19,13 @@ struct tCollideInfo {
     /* 0x30 */ float Vel;
 };
 
+// What an intersection hit (PSP names).
+enum tHitType {
+    kHITTYPE_TERRAIN = 0,
+    kHITTYPE_MODEL = 1,
+    kHITTYPE_NONE = 2,
+};
+
 struct tIntersectInfo {
     /* 0x00 */ t4Vector Ipos;
     /* 0x10 */ t4Vector Inorm;
@@ -63,7 +70,7 @@ struct tIntersectInfo {
         Mesh = -1;
         Face = -1;
         Seg = -1;
-        HitType = 2;
+        HitType = kHITTYPE_NONE;
         Stype = -1;
         Ivel = t4Vector::Zero;
         Iangvel = t4Vector::Zero;

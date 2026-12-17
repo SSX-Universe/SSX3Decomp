@@ -51,9 +51,9 @@ void cPunchFX::update()
         }
     }
     // Unnamed punch animations: 0x146 and 0x147 whole-body, 0x143 and 0x144 on the punch sequencer.
-    if (bodyAnim == 0x146 || (punchAnim == 0x143 && hit)) {
+    if (bodyAnim == kAID_PunchTSCycle || (punchAnim == kAID_PunchTS && hit)) {
         bone = IsRidingFakie ? LHandSkelIndex : RHandSkelIndex;
-    } else if (bodyAnim == 0x147 || (punchAnim == 0x144 && hit)) {
+    } else if (bodyAnim == kAID_PunchHSCycle || (punchAnim == kAID_PunchHS && hit)) {
         bone = IsRidingFakie ? RHandSkelIndex : LHandSkelIndex;
     } else {
         mActive = 0;
@@ -96,7 +96,7 @@ void cPunchFX::render()
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(0x14);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
     for (int i = 0; i < 4; i++) {

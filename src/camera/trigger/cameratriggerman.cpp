@@ -320,7 +320,7 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", setInGameTriggers__17cCameraTrigg
 #ifdef SKIP_ASM
 void cCameraTriggerMan::setInGameTriggers()
 {
-    setTriggers(2);
+    setTriggers(eCTGameModeGameplay);
 }
 #endif
 
@@ -328,7 +328,7 @@ INCLUDE_ASM("camera/trigger/cameratriggerman", setReplayTriggers__17cCameraTrigg
 #ifdef SKIP_ASM
 void cCameraTriggerMan::setReplayTriggers()
 {
-    setTriggers(1);
+    setTriggers(eCTGameModeReplay);
 }
 #endif
 

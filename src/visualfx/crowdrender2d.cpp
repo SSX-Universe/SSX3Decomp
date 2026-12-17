@@ -88,7 +88,7 @@ void* initCrowdAnim(void* memory, void* data)
 {
     cCrowdAnim2D* anim = static_cast<cCrowdAnim2D*>(memory);
     anim->Data = data;
-    anim->m_CurrentPlayType = 4;
+    anim->m_CurrentPlayType = kAT_CycLoop;
     anim->m_CurrentAnimation = 0;
     anim->m_iCurrentFrame = 0;
     anim->m_iCurrentFrameTexID = gCrowdTexSets[0].iTexID[0];

@@ -122,7 +122,7 @@ void cAirStreamerFX::render()
     cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
     cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
     cGraphicsMan::TheGraphicsMan->SetAlphaSort(0, 0);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(8);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRAIL);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(7);
 
     tBxVertex left[52];

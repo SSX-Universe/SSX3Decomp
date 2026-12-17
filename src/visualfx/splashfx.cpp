@@ -395,7 +395,7 @@ void cSplashManager::render()
             graphics->SetView(t4Matrix::Identity);
             graphics->PushDrawState();
             graphics->SetDefaultDrawState();
-            graphics->SetDrawLayer(8);
+            graphics->SetDrawLayer(GM_DRAWLAYER_TRAIL);
             graphics->SetPixelTest(2, 0, 0);
             graphics->SetAlphaSort(0, 0);
             graphics->SetDepthMask(1);

@@ -336,7 +336,7 @@ void cSnowFall::render()
     graphics->PushDrawState();
     graphics->SetDefaultDrawState();
     graphics->SetDepthMask(1);
-    graphics->SetDrawLayer(7);
+    graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
     if (cSnowfallToggles::TestAdditive()) {
         graphics->SetBlendMode(7);
     } else {

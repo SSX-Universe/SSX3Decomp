@@ -10,6 +10,21 @@ class cCTVolume;
 class cCTBoundObj;
 class cCTSpline;
 
+// What a bounded camera looks at (PSP names).
+enum eCTTargetType {
+    eCTTargetRider = 0,
+    eCTTargetPoint = 1,
+    eCTTargetInstance = 2,
+};
+
+// Which triggers are live (PSP names; flags, cCameraTriggerMan::setTriggers takes one).
+enum eCTGameMode {
+    eCTGameModeReplay = 1,
+    eCTGameModeGameplay = 2,
+    eCTEnterActionMandatory = 4,
+    eCTExitActionMandatory = 8,
+};
+
 // Names from the PSP build.
 // The cameras a switch action can ask for (PSP enum).
 enum eCTSwitchType {
@@ -119,7 +134,7 @@ public:
     {
         BlendTime = 1.0f;
         Type = eCTActionSwitchCam;
-        SwitchType = 0;
+        SwitchType = eCTSwitchMid;
     }
 
     /* 0x8 */ int SwitchType; // the PSP's eCTSwitchType
@@ -138,7 +153,7 @@ public:
         PitchOffset = 25.0f;
         HeightOffset = 70.0f;
         BoundObj = 0;
-        TargetType = 0;
+        TargetType = eCTTargetRider;
         TargetPoint = t3Vector::Zero;
         LeadDistance = 0.0f;
     }

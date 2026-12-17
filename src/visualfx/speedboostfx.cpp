@@ -196,7 +196,7 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
             t4Vector tailNeg = boardPos - boardFwd * 75.0f - boardSide * 17.5f;
             t4Vector tailPos = boardPos - boardFwd * 75.0f + boardSide * 17.5f;
             float lean = 0.0f;
-            if (PressMode != 0) {
+            if (PressMode != kPM_None) {
                 tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
                 if ((anim >= kAID_NoseChangeFakie && anim <= kAID_NoseBalance) || anim == kAID_TailPivotL ||
                     anim == kAID_TailPivotR) {
@@ -306,7 +306,7 @@ void cSpeedBoostFX::render()
     cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
     cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
     cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(7);
     // The streamers: a strip per hand. The trail below reuses their stack.
     {

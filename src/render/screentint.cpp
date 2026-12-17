@@ -176,7 +176,7 @@ void cScreenTint::render()
         }
         graphics->SetViewportOrthographic(left, 0.0f, width, 480.0f, 0.0f, 1.0f, false, false);
         graphics->SetDrawState(sDrawState::s_defaultDrawState);
-        graphics->CurrentDrawState()->setDrawLayer(5);
+        graphics->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRACK_HIDETAIL_PATCHES);
         graphics->CurrentDrawState()->depthMaskMode(1);
         graphics->CurrentDrawState()->depthTestMode(2);
         graphics->CurrentDrawState()->alphaTestMode(0);

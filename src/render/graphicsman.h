@@ -187,7 +187,7 @@ struct sDrawState {
         s_defaultDrawState.alphaTestMode(3);
         s_defaultDrawState.alphaTestRef(0);
         s_defaultDrawState.alphaSortMode(0);
-        s_defaultDrawState.setDrawLayer(4); // the game layer (9 in the PSP's eGMDrawLayer)
+        s_defaultDrawState.setDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES); // the game layer (9 in the PSP's eGMDrawLayer)
         s_defaultDrawState.viewport(0);
         s_defaultDrawState.clearUnknown0Bits0();
         s_defaultDrawState.clearUnknown0Bits10();

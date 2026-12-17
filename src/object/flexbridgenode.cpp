@@ -227,7 +227,7 @@ int cFlexBridgeNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, 
         float scale = Instance->m_fScale;
         info[i].Ipos = *xform * info[i].Ipos.scale(t4Vector(scale, scale, scale, 1.0f));
         info[i].Inorm = *xform * info[i].Inorm;
-        info[i].HitType = 1;
+        info[i].HitType = kHITTYPE_MODEL;
         info[i].Inst = Instance;
         info[i].Mesh = Instance->m_pModel->m_iNumMeshes - 1;
         info[i].SphTree = 0;

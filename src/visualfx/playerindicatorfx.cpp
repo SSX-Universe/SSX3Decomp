@@ -107,7 +107,7 @@ void cPlayerIndicatorFX::render()
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(43), 0);
     const t4Matrix* view = &cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector right(view->Matrix.M[0][0], view->Matrix.M[1][0], view->Matrix.M[2][0], 0.0f);

@@ -1023,7 +1023,7 @@ void cDynamicSprayFX::updateBreathPuffs()
         return;
     }
     float target = 0.0f;
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == 30) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WRecover) {
         target = 1.0f;
     }
     if (BreathStrength <= target) {

@@ -456,7 +456,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
 
             cWorldSphere groundSphere(position, radius, false);
             hit = nash->terrainIntersect(groundSphere, info, 0);
-            if (hit >= 0.0f && info.Stype != -1) {
+            if (hit >= 0.0f && info.Stype != eST_Undefined) {
                 if (EA::Math::fAbs(info.Inorm * velocity) > cAvalanche::m_MinImpactVelocity) {
                     avalanche->addGroundCollision(i, this);
                 }
@@ -962,7 +962,7 @@ void cAvalanche::render()
         cCamera* camera = SSXApp->getGame()->ViewMan->getCurrentView();
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();
-        graphics->SetDrawLayer(7);
+        graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
         // SetTexture written through a plain short pointer: retail keeps the view manager loads below the store.
         short* texid = &graphics->CurrentDrawState()->m_textureState.m_texid[0];
         *texid = -1;

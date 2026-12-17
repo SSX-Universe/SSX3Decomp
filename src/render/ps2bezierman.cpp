@@ -278,7 +278,7 @@ void cPS2BezierMan::DrawPatches()
     mSparkleSize[2] = cDetailSystem::PS2MaxSparkleSize();
 
     graphics->PushDrawState();
-    graphics->SetDrawLayer(2);
+    graphics->SetDrawLayer(GM_DRAWLAYER_TRACK);
     graphics->SetAlphaSort(0, 0);
     graphics->SetPixelTest(1, 0, 0x14);
     graphics->SetBlendMode(1);
@@ -894,7 +894,7 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
         graphics->PushDrawState();
         graphics->SetTexture(graphics->getEffectTexMap(graphics->m_SnowSparkleTextureId[eRSCamera0]), 0);
         graphics->SetBlendMode(0x15);
-        graphics->SetDrawLayer(4);
+        graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
         graphics->SetPixelTest(1, 3, 0x5C);
         graphics->SetDepthMask(1);
         if (graphics->NetMatrixValid == 0) {
