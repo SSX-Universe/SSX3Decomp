@@ -132,7 +132,6 @@ inline/crowdsys_2BAD18 .gnu.linkonce.d._vt$9cCrowdSys$9cSoundSys 0x00483818
 inline/cruisecontrol_1415C8 .gnu.linkonce.d._vt$14cCruiseControl$13cScriptObject 0x004594C8
 inline/cruisecontrol_1415C8 .gnu.linkonce.d._vt$14cCruiseControl$6cRider 0x00459510
 inline/cutscenetransitionman_2F81B8 .gnu.linkonce.d._vt$22cCutSceneTransitionMan 0x00487F30
-inline/dangerman_1441A0 .lit4 0x0049C2CC
 inline/datamanager_2847A8 .gnu.linkonce.d._vt$12cDataManager 0x004825A0
 inline/debouncenode_3614D0 .gnu.linkonce.d._vt$13cDebounceNode 0x004906F0
 inline/depthfog_2F8220 .gnu.linkonce.d._vt$9cDepthFog 0x00487E88
@@ -800,14 +799,12 @@ intersect/worldline .sbss 0x004A5978
 intersect/worldrider .gnu.linkonce.d._vt$11cWorldRider 0x0048E590
 intersect/worldsphere .gnu.linkonce.d._vt$12cWorldSphere 0x0048E650
 object/meshanimnode .gnu.linkonce.d._vt$13cMeshAnimNode 0x0048F6D8
-object/meshanimnode .lit4 0x004A0664
 path/aipath .gnu.linkonce.d._vt$7cAIPath 0x00481478
 path/trackpath .gnu.linkonce.d._vt$10cTrackPath 0x00481448
 realcore/file/cmn/stream .bss 0x00519C18
 render/bxps2deferman .bss 0x004FFB80
 render/bxps2deferman .sbss 0x004A5990
 render/font .bss 0x00500CA0
-render/plants .lit4 0x004A0A44
 render/tube .gnu.linkonce.d._vt$11cSimpleTube 0x00493068
 render/tube .gnu.linkonce.d._vt$5cTube 0x004930A0
 scripter/scriptobjrider .lit4 0x0049E964

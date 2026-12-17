@@ -1,6 +1,7 @@
 #include "common.h"
 #include "eamath.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/race/allspinchasealgo.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "ai/ai.h"
@@ -324,6 +325,3 @@ INCLUDE_ASM("camera/race/allspinchasealgo", func_00179738);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$I$ stub for the static initialiser above (named through config/static_inits.txt).
 #endif
-
-INCLUDE_RODATA("camera/race/allspinchasealgo", D_0045CDE8);
-

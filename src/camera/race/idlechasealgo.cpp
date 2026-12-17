@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/race/idlechasealgo.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "eamath.h"

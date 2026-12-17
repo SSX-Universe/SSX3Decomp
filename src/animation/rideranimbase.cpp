@@ -924,16 +924,8 @@ tAnimProbVariant cAIAnimEventMap::AnimProbVar[] = {
     { kGAD_FE_CHARSEL_NATE, 100, 0x80 },
 };
 
-// The sequencers' names (four are this unit's .rodata, two are small data strings).
-extern char D_0048A4F0[];
-extern char D_004A3E00[];
-extern char D_004A3E08[];
-extern char D_0048A500[];
-extern char D_0048A510[];
-extern char D_0048A520[];
-const char* kRiderSequencerNames[kSEQR_Num] = {
-    D_0048A4F0, D_004A3E00, D_004A3E08, D_0048A500, D_0048A510, D_0048A520,
-};
+// The sequencers' names, by tAIAnimSequencerID (defined at the end of the file, where retail has its strings).
+extern const char* kRiderSequencerNames[kSEQR_Num];
 
 INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
 #ifdef SKIP_ASM
@@ -945,13 +937,112 @@ tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
 
 INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
 #ifdef SKIP_ASM
-extern const tAnimVariantList D_00489D60;
-
 // Records where each AI animation's variants start and how many there are. The list keeps one animation's
-// variants together.
+// variants together: the AI animation of each entry of AnimProbVar, in its order (the values with no PSP name are
+// written as numbers).
 void cAIAnimEventMap::initMaps()
 {
-    tAnimVariantList variants = D_00489D60;
+    tAnimVariantList variants = { {
+        kAID_GateRock, kAID_SitCycle, kAID_SitToCruiseFwd, kAID_FinishStand, kAID_FinishCruiseToStand,
+        kAID_CruiseFwd, kAID_CruiseCrouch, kAID_CruiseCrouchSlow, kAID_CruiseFast, kAID_CruiseAirFwd,
+        kAID_CruiseAirCrouch, kAID_CruiseBrake, kAID_CruiseBrakeStopTS, kAID_CruiseBrakeStopHS,
+        kAID_CruiseIce, kAID_CruiseCrouchIce, kAID_CruiseBuckleBindings, kAID_CruiseBobbleHS,
+        kAID_CruiseBobbleTS, kAID_RSBalance, kAID_RSFSBalance, kAID_RSBSBalance, kAID_ChangeFakie,
+        kAID_GetGoing, kAID_NoseChangeFakie, kAID_NoseInto, kAID_NoseOutof, kAID_NoseLand,
+        kAID_NoseOllie, kAID_NoseBalance, kAID_NosePivotL, kAID_NosePivotR, kAID_TailChangeFakie,
+        kAID_TailInto, kAID_TailOutof, kAID_TailLand, kAID_TailOllie, kAID_TailBalance, kAID_TailPivotL,
+        kAID_TailPivotR, kAID_HPTS_Into, kAID_HPTS_Balance, kAID_HPTS_TransReflect, kAID_HPTS_ExitBalanceThrough,
+        kAID_HPTS_ExitBalanceReflect, kAID_HPHS_Into, kAID_HPHS_Balance, kAID_HPHS_TransReflect,
+        kAID_HPHS_ExitBalanceThrough, kAID_HPHS_ExitBalanceReflect, kAID_RSReg2FS, kAID_RSReg2BS,
+        kAID_RSFS2Reg, kAID_RSFakie2FS, kAID_RSFakie2BS, kAID_RSBS2Reg, kAID_BumpFromBehind,
+        kAID_BumpFromFront, kAID_BumpFromTS, kAID_BumpHardFromTS, kAID_BumpFromHS, kAID_BumpHardFromHS,
+        kAID_LandNormal, kAID_LandMedium, kAID_LandMedium, kAID_LandMedium, kAID_LandHard,
+        kAID_LandChangeFakie, kAID_LandChangeFakieHard, kAID_LandSpin180CCW, kAID_LandSpin180CW,
+        kAID_RSLandNormal, kAID_RSBSLandNormal, kAID_RSFSLandNormal, 71, kAID_GrabIndy, 73,
+        74, kAID_GrabMethod, kAID_GrabMute, kAID_GrabNoseGrab, 78, kAID_GrabShifty,
+        80, kAID_GrabStalefish, 82, 83, 84, kAID_GrabTailGrab,
+        kAID_GrabIndyCycle, kAID_GrabMethodCycle, kAID_GrabMuteCycle, kAID_GrabStalefishCycle,
+        kAID_GrabNoseGrabCycle, kAID_GrabTailGrabCycle, 92, kAID_TweakIndy, 94, 95,
+        kAID_TweakMethod, kAID_TweakMute, kAID_TweakNoseGrab, 99, kAID_TweakShifty, 101,
+        kAID_TweakStalefish, 103, 104, 105, kAID_TweakTailGrab, kAID_TweakIndyCycle,
+        kAID_TweakMethodCycle, kAID_TweakMuteCycle, kAID_TweakStalefishCycle, kAID_TweakNoseGrabCycle,
+        kAID_TweakTailGrabCycle, kAID_UberIndy_1L1, kAID_UberIndy_1L2, 115, kAID_UberIndy_2L1,
+        kAID_UberIndy_2L2, 118, kAID_UberMethod_1L1, kAID_UberMethod_1L2, 121, kAID_UberMethod_2L1,
+        kAID_UberMethod_2L2, 124, kAID_UberMute_1L1, kAID_UberMute_1L2, 127, kAID_UberMute_2L1,
+        kAID_UberMute_2L2, 130, kAID_UberStalefish_1L1, kAID_UberStalefish_1L2, 133, kAID_UberStalefish_2L1,
+        kAID_UberStalefish_2L2, 136, kAID_UberNoseGrab_1L1, kAID_UberNoseGrab_1L2, 139, kAID_UberNoseGrab_2L1,
+        kAID_UberNoseGrab_2L2, 142, kAID_UberTailGrab_1L1, kAID_UberTailGrab_1L2, 145, kAID_UberTailGrab_2L1,
+        kAID_UberTailGrab_2L2, 148, 149, 150, 151, 152,
+        153, 154, 155, 156, 157, 158,
+        159, 160, 161, 162, kAID_UberIndy_1L1_Cycle, kAID_UberIndy_1L2_Cycle,
+        165, kAID_UberIndy_2L1_Cycle, kAID_UberIndy_2L2_Cycle, 168, kAID_UberMethod_1L1_Cycle,
+        kAID_UberMethod_1L2_Cycle, 171, kAID_UberMethod_2L1_Cycle, kAID_UberMethod_2L2_Cycle,
+        174, kAID_UberMute_1L1_Cycle, kAID_UberMute_1L2_Cycle, 177, kAID_UberMute_2L1_Cycle,
+        kAID_UberMute_2L2_Cycle, 180, kAID_UberStalefish_1L1_Cycle, kAID_UberStalefish_1L2_Cycle,
+        183, kAID_UberStalefish_2L1_Cycle, kAID_UberStalefish_2L2_Cycle, 186, kAID_UberNoseGrab_1L1_Cycle,
+        kAID_UberNoseGrab_1L2_Cycle, 189, kAID_UberNoseGrab_2L1_Cycle, kAID_UberNoseGrab_2L2_Cycle,
+        192, kAID_UberTailGrab_1L1_Cycle, kAID_UberTailGrab_1L2_Cycle, 195, kAID_UberTailGrab_2L1_Cycle,
+        kAID_UberTailGrab_2L2_Cycle, 198, 199, 200, 201, 202,
+        203, 204, 205, 206, 207, 208,
+        209, 210, 211, 212, kAID_RSBS2FSGrind1, kAID_RSReg2FSGrind1,
+        kAID_RSFakie2FSGrind1, kAID_RSFS2FSGrind1, kAID_RSFSGrind1Cycle, kAID_RSFSGrind1Bal,
+        kAID_RSFSGrind1Land, kAID_RSFSOutofGrind1, kAID_RSBS2FSGrind2, kAID_RSReg2FSGrind2,
+        kAID_RSFakie2FSGrind2, kAID_RSFS2FSGrind2, kAID_RSFSGrind2Cycle, kAID_RSFSGrind2Bal,
+        kAID_RSFSGrind2Land, kAID_RSFSOutofGrind2, kAID_RSBS2FSGrind3, kAID_RSReg2FSGrind3,
+        kAID_RSFakie2FSGrind3, kAID_RSFS2FSGrind3, kAID_RSFSGrind3Cycle, kAID_RSFSGrind3Bal,
+        kAID_RSFSGrind3Land, kAID_RSFSOutofGrind3, kAID_RSBS2FSGrind4, kAID_RSReg2FSGrind4,
+        kAID_RSFakie2FSGrind4, kAID_RSFS2FSGrind4, kAID_RSFSGrind4Cycle, kAID_RSFSGrind4Bal,
+        kAID_RSFSGrind4Land, kAID_RSFSOutofGrind4, kAID_PrewindJump, kAID_PrewindSpinBS, kAID_PrewindSpinFS,
+        kAID_PrewindFlipBwd, kAID_PrewindFlipFwd, kAID_PrewindMistyBS, kAID_PrewindMistyFS,
+        kAID_PrewindRodeoBS, kAID_PrewindRodeoFS, kAID_RSPrewindSpinBS, kAID_RSPrewindSpinFS,
+        kAID_RSPrewindFlipBwd, kAID_RSPrewindFlipFwd, kAID_RSBSPrewindJump, kAID_RSBSPrewindSpinBS,
+        kAID_RSBSPrewindSpinFS, kAID_RSBSPrewindFlipBwd, kAID_RSBSPrewindFlipFwd, kAID_RSFSPrewindJump,
+        kAID_RSFSPrewindSpinBS, kAID_RSFSPrewindSpinFS, kAID_RSFSPrewindFlipBwd, kAID_RSFSPrewindFlipFwd,
+        kAID_IntoAir, kAID_IntoSpinBS, kAID_IntoSpinFS, kAID_IntoFlipBwd, kAID_IntoFlipFwd,
+        kAID_IntoMistyBS, kAID_IntoMistyFS, kAID_IntoRodeoBS, kAID_IntoRodeoFS, kAID_RSBSIntoAir,
+        kAID_RSBSIntoSpinBS, kAID_RSBSIntoSpinFS, kAID_RSBSIntoFlipBwd, kAID_RSBSIntoFlipFwd,
+        kAID_RSFSIntoAir, kAID_RSFSIntoSpinBS, kAID_RSFSIntoSpinFS, kAID_RSFSIntoFlipBwd, kAID_RSFSIntoFlipFwd,
+        kAID_AirCycle, kAID_ChangeFakieAir, kAID_SpinBSCycle, kAID_SpinFSCycle, kAID_FlipBwdCycle,
+        kAID_FlipFwdCycle, kAID_MistyBSCycle, kAID_MistyFSCycle, kAID_RodeoBSCycle, kAID_RodeoFSCycle,
+        kAID_IntoAirAdjL, kAID_IntoAirAdjFwdL, kAID_IntoAirAdjFwd, kAID_IntoAirAdjFwdR, kAID_IntoAirAdjR,
+        kAID_IntoAirAdjBwdR, kAID_IntoAirAdjBwd, kAID_IntoAirAdjBwdL, kAID_OutOfAir, kAID_OutOfSpinBS,
+        kAID_OutOfSpinFS, kAID_OutOfFlipBwd, kAID_OutOfFlipFwd, kAID_OutOfMistyBS, kAID_OutOfMistyFS,
+        kAID_OutOfRodeoBS, kAID_OutOfRodeoFS, kAID_ReactNegative, kAID_ReactNegative, kAID_ReactNegative, kAID_ReactNegative,
+        kAID_ReactNegative, kAID_ReactPositive, kAID_ReactPositive, kAID_ReactPositive, kAID_ReactPositive, kAID_ReactPositive,
+        kAID_HeadCheckTS, kAID_HeadCheckHS, kAID_TauntBwd, kAID_TauntBwd, kAID_TauntBwd, kAID_TauntBwd,
+        kAID_TauntTS, kAID_TauntTS, kAID_TauntTS, kAID_TauntTS, kAID_TauntHS, kAID_TauntHS,
+        kAID_TauntHS, kAID_TauntHS, kAID_Block, kAID_PunchTS, kAID_PunchHS, kAID_BlockCycle,
+        kAID_PunchTSCycle, kAID_PunchHSCycle, kAID_WH_GrndFromLeft2RollRight, kAID_WH_GrndFromRight2RollLeft,
+        kAID_WH_GrndFromBack2RollFwd, kAID_WH_GrndFromBack2FwdFaceDown, kAID_WH_GrndFromFrontLow2CartFwd,
+        kAID_WH_GrndFromFront2CartBwd, kAID_WH_GrndFromFront2FwdFaceUp, kAID_WH_GrndFromFront2BwdFaceUp,
+        kAID_WH_GrndFromFront2RollBwd, kAID_WH_GrndFromFront2BwdFaceDown, kAID_WH_AirFromLeft2RollRight,
+        kAID_WH_AirFromRight2RollLeft, kAID_WH_AirFromBack2RollFwd, kAID_WH_AirFromBack2FwdFaceDown,
+        kAID_WH_AirFromFrontLow2CartFwd, kAID_WH_AirFromFront2BwdFaceUp, kAID_WH_AirFromFront2BwdFaceDown,
+        kAID_WH_AirFromFront2RollBwd, kAID_WH_AirFromFront2CartBwd, kAID_WH_AirFromFront2FwdFaceUp,
+        kAID_WH_LandTiltFwd2FwdFaceDown, kAID_WH_LandTiltBwd2BwdFaceDown, kAID_WH_LandOnHead2RollFwd,
+        kAID_WH_LandOnFeet2CartFwd, kAID_WH_LandOnFeet2BwdFaceUp, kAID_WH_LandOnFeet2FwdFaceDown,
+        kAID_WH_LandOnFace2FwdFaceDown, kAID_WH_LandOnBack2FwdFaceUp, kAID_WH_LandOnLeft2RollLeft,
+        kAID_WH_LandOnRight2RollRight, kAID_WH_NoseFwd2FwdFaceDown, kAID_WH_TailBwd2FwdFaceUp,
+        kAID_WH_LB_FromFront2FwdFaceDown, kAID_WH_NB_LandOnFace2FwdFaceDown, kAID_WG_RollRight,
+        kAID_WG_RollLeft, kAID_WG_RollFwd, kAID_WG_RollBwd, kAID_WG_CartFwd, kAID_WG_CartBwd,
+        kAID_WG_FwdFaceDown, kAID_WG_BwdFaceDown, kAID_WG_FwdFaceUp, kAID_WG_BwdFaceUp, kAID_WG_NB_FwdFaceDown,
+        kAID_WGI_FwdFaceDown, kAID_WGI_BwdFaceDown, kAID_WGI_FwdFaceUp, kAID_WGI_BwdFaceUp,
+        kAID_WGI_NB_FwdFaceDown, kAID_WA_RollRight, kAID_WA_RollLeft, kAID_WA_RollFwd, kAID_WA_RollBwd,
+        kAID_WA_CartFwd, kAID_WA_CartBwd, kAID_WA_FwdFaceDown, kAID_WA_BwdFaceDown, kAID_WA_FwdFaceUp,
+        kAID_WA_BwdFaceUp, kAID_WA_NB_FwdFaceDown, kAID_WGR_FromRollRight, kAID_WGR_FromRollLeft,
+        kAID_WGR_FromRollFwd, kAID_WGR_FromRollBwd, kAID_WGR_FromCartFwd, kAID_WGR_FromCartBwd,
+        kAID_WGR_FromFwdFaceDown, kAID_WGR_FromBwdFaceDown, kAID_WGR_FromFwdFaceUp, kAID_WGR_FromBwdFaceUp,
+        kAID_WAR_FromRollRight, kAID_WAR_FromRollLeft, kAID_WAR_FromRollFwd, kAID_WAR_FromRollBwd,
+        kAID_WAR_FromCartFwd, kAID_WAR_FromCartBwd, kAID_WAR_FromFwdFaceDown, kAID_WAR_FromBwdFaceDown,
+        kAID_WAR_FromFwdFaceUp, kAID_WAR_FromBwdFaceUp, kAID_WS_NB_FwdFaceDown, kAID_WS_FwdFaceDown,
+        411, 412, 413, 414, 415, 416,
+        417, 418, 419, 420, 421, 422,
+        423, 424, 425, 426, 427, 428,
+        429, 430, 431, 434, 434, 434,
+        434, 434, 434, 434, 434, 434,
+        434, 436, 435, 435, 435, 435,
+        435, 435, 435, 435, 435, 435,
+    } };
     for (int i = 0; i < kAID_Num; i++) {
         AIDProbVarIndex[i].NumVar = 0;
     }
@@ -1462,15 +1553,6 @@ tAIAnimID cRiderAnimBase::playBlendIn(cAnimSequencer* pSeqr, cAnimSequence* pSeq
 }
 #endif
 
-INCLUDE_RODATA("animation/rideranimbase", D_0048A4F0);
-
-INCLUDE_RODATA("animation/rideranimbase", D_0048A500);
-
-INCLUDE_RODATA("animation/rideranimbase", D_0048A510);
-
-INCLUDE_RODATA("animation/rideranimbase", D_0048A520);
-
-#ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-cAIAnimEventMap* cRiderAnimBase::AIAnimEventMap = 0;
-#endif
+const char* kRiderSequencerNames[kSEQR_Num] = {
+    "GraftCycle", "Graft", "Body", "HeadRel2nd", "TorsoRel2nd", "LegsRel2nd",
+};

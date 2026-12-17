@@ -2,6 +2,7 @@
 #include "ai/rider.h"
 #include "camera/cameratarget.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/race/directionchasealgo.h"
 #include "confman/cfm_sav.h"
 #include "confman/cmcamera.h"
 

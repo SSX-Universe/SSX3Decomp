@@ -603,27 +603,8 @@ public:
     /* 0x340 */ cPIDFilter TurningPIDFilter;
 };
 
-// Chase camera variants (PSP names). Only the methods used by decompiled code are declared.
-class cLazyChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cLazyChaseAlgorithm();
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cLazyChaseAlgorithm();
-    virtual float getRestDrop();
-};
-
-class cLookBackChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cLookBackChaseAlgorithm();
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cLookBackChaseAlgorithm();
-    virtual float getRestDrop();
-};
-
+// Chase camera variants (PSP names). Only the methods used by decompiled code are declared. The ones whose vtable
+// retail keeps in their own unit are declared in camera/race/<unit>.h, outside this #pragma interface header.
 class cMidRightChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cMidRightChaseAlgorithm();
@@ -642,32 +623,6 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cMidLeftChaseAlgorithm();
     virtual float getRestDrop();
-};
-
-// The camera's facing in a direction chase (PSP enum; its values are not known yet).
-class cDirectionChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    // PSP names: the direction the camera looks from, 45 degrees apart (the constructor adds it to
-    // CAMERA_ALGORITHM_CHASE_DIRECTION_N and multiplies it by pi/4).
-    enum eCamDirection {
-        DIR_N = 0,
-        DIR_NW = 1,
-        DIR_W = 2,
-        DIR_SW = 3,
-        DIR_S = 4,
-        DIR_SE = 5,
-        DIR_E = 6,
-        DIR_NE = 7,
-        DIR_NUM = 8,
-    };
-    cDirectionChaseAlgorithm(eCamDirection dir);
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cDirectionChaseAlgorithm();
-    virtual float getRestDrop();
-
-    /* 0x390 */ float Angle; // PSP name
 };
 
 class cRelativeChaseAlgorithm : public cLookAtChaseAlgorithm {
@@ -706,79 +661,6 @@ public:
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
     virtual ~cManualChaseAlgorithm();
     virtual float getRestDrop();
-};
-
-class cIdleChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cIdleChaseAlgorithm();
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cIdleChaseAlgorithm();
-    virtual float getRestDrop();
-};
-
-class cDEFAULT_2ChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cDEFAULT_2ChaseAlgorithm();
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cDEFAULT_2ChaseAlgorithm();
-    virtual float getRestDrop();
-};
-
-class cDEFAULT_4ChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cDEFAULT_4ChaseAlgorithm();
-    virtual void snap(int subjectID); // 0x1772E0: only this class's vtable points at it
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cDEFAULT_4ChaseAlgorithm();
-    virtual float getRestDrop();
-};
-
-class cPOST_RACE_1ChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget* target);
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cPOST_RACE_1ChaseAlgorithm();
-    virtual float getRestDrop();
-
-    /* 0x390 */ t4Vector StartDir; // PSP names
-    /* 0x3A0 */ int AgeInFrames;
-};
-
-// PSP name and methods (virtuals in the PSP order). Only the members used by decompiled code are declared.
-class cSPOKEChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cSPOKEChaseAlgorithm();
-    virtual ~cSPOKEChaseAlgorithm();
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual float getRestDrop();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    t4Vector getDesiredPosition(const t4Vector& vel);
-    t4Vector getRiderPosition();
-
-    /* 0x390 */ t4Vector LastLookDir; // PSP name (0x380 in the PSP build)
-};
-
-class cSUPERPIPEChaseAlgorithm : public cLookAtChaseAlgorithm {
-public:
-    cSUPERPIPEChaseAlgorithm(const t4Vector& point1, const t4Vector& point2);
-    virtual void snap(int subjectID);
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
-    virtual ~cSUPERPIPEChaseAlgorithm();
-    virtual float getRestDrop();
-    t4Vector getIdealPosition(); // PSP names
-    t4Vector getIdealTargetPos();
-
-    /* 0x390 */ t4Vector Point1; // PSP names; the pipe's axis runs from Point2 to Point1
-    /* 0x3A0 */ t4Vector Point2;
 };
 
 // A camera on a spline (PSP name; derives from cLookAtChaseAlgorithm on the PS2, by its vtable).

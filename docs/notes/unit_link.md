@@ -147,6 +147,44 @@ INCLUDE_RODATA line, and data after it must come after that INCLUDE_ASM (wscript
 - `.lit4` with no lit4 entry, placed at retail's literals: sound/icepick/worldsound, ai/control/gatecontrol,
   ai/control/railslidecontrol, object/meshanimnode, scripter/scriptobjrider, camera/camerastatics, render/plants.
 
+2026-12-18 (round 4), 607 -> 622:
+- the chase camera classes whose vtable retail keeps in their own unit moved out of the `#pragma interface` header
+  camera/cameraalgorithms.h into one header per unit, with no `#pragma interface` (camera/race/lazychasealgo.h,
+  lookbackchasealgo.h, idlechasealgo.h, directionchasealgo.h, allspinchasealgo.h; DEFAULT_2 and DEFAULT_4 joined
+  DEFAULT_3 in fromfrontchasealgo.h). Their first non-inline virtual is defined in that unit, so GCC emits the
+  vtable there, in reverse declaration order like retail (DEFAULT_4, 3, 2; POST_RACE_1, SUPERPIPE, SPOKE). Linked:
+  camera/race/lazychasealgo, lookbackchasealgo, idlechasealgo (its lit4 entry now starts at 0x39d594, where its
+  code's first literal is), fromfrontchasealgo (lit4 entries of fromfront, direction and allspin moved onto their
+  literals: fromfront's getRestDrop loads 0x0049CF04, which the yaml had in triggeralgorithms' entry);
+- animation/rideranimbase: `initMaps`'s variant list is a local initializer (472 tAIAnimIDs, GCC emits it as the
+  first .rodata literal, where retail's D_00489D60 is), `kRiderSequencerNames` holds its string literals and is
+  defined at the end of the file (retail has those strings after the others, the two short ones in a new `.sdata`
+  entry at 0x3a4e00); `cRiderAnimBase::AIAnimEventMap` is defined in animation/animdatabase.cpp, after
+  `TheAnimDataBase`: retail has it at 0x004A3DFC, in 4-aligned small data before rideranimbase's 8-aligned strings,
+  which one object can't give;
+- bx/memman and bx/memblockman: "dev9" (0x004A3EB0) is bx/ioploader's string (its startPowerOffThread uses it), so
+  memman's `.sdata` starts at 0x3a4eb8, and `cMemBlockMan::m_initialized` (0x004A3EC8) has its own `sdata` entry
+  instead of being the start of bx/ps2main's. memblockman's TMemContainer template copies are dropped in favour of
+  inline/memblockman_3200E8's (linked, loaded first).
+
+- lit4 entries one word too long, whose last word is the next unit's first literal (`scripts/unit_link_fix_lit4.py`
+  reports "-> start/end" 4 bytes off; the retail code that loads the word says whose it is): the next unit in code
+  order gets its own lit4 entry there. object/keyframeanim (its last word is object/meshanimnode's, which had an
+  INFO line instead), scripter/scriptobjcammgr (scripter/bxscriptengine's literal), visualfx/punchfx
+  (visualfx/attachedemitterfx's five), render/ps2lightman (render/plants', which had an INFO line), and the other
+  way round ai/motion/groundmotion (its entry's first word is railslidemotion's) and fe/festatecredits (its first
+  word is festatecharsetup's). All six linked. Same for two inline units: inline/focusbox_144368 (its entry's first
+  word is inline/dangerman_1441A0's, which now has an entry instead of its INFO line) and inline/nash_328360 (first
+  word intersect/aifwddiff's). The lit4 entries of visualfx/attachedemittertypes0, boardtrailfx, object/fencenode
+  and rollermodifier now cover all their literals (the unnamed entries after them were theirs); those units are
+  blocked by other sections.
+
+Byte-neutral yaml fixes made on the way, for units still blocked: online/voipman (`.rodata` cut after "cVoipMan",
+the vtables after it are network's; `sdata` starts at 0x3a43f4, where VoipMan is, so usbkeyboard's is 4 bytes),
+camera/race/directionchasealgo and allspinchasealgo (`.rodata` cut after their vtables: what follows is the
+header-inline literal block `bad_alloc` / `{1, 2, 3, 0}` / "BxStream SHAREDMEM" and other units' strings, a REVISIT
+stopgap like the cuts above).
+
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
 says why.
@@ -154,6 +192,21 @@ says why.
 ## Blockers, by category
 
 Units that are fully Matching but don't link identically yet. The reason is the useful part.
+
+### Leads from the round 4 sweep (every fully Matching unit trial-linked alone, 2026-12-18)
+
+None of the ~310 left links alone. Most stop at `.rodata` (jump-table alignment, header-inline literals, shared
+strings), then `.text`, then `.sdata`. Leads not followed up:
+- util/consoleconfig: its compiled `_$_17cPS2ConsoleConfig` calls `_$_14cConsoleConfig`, which retail doesn't have.
+  Retail's cPS2ConsoleConfig vtable (0x00486798) points at func_002D3FD8 (inline/menu_2D39F8), which stores
+  `_vt$14cOpaqueVirtual` at 0x34 and deletes: cOpaqueVirtual (visualfx/opaquevirtual.h: 0x34 bytes of members, then
+  the vptr, only an inline virtual destructor) has cConsoleConfig's layout, so it is probably cConsoleConfig with an
+  inline `virtual ~cConsoleConfig() {}`, and func_002D3FD8 the implicit `_$_17cPS2ConsoleConfig`. Needs the class
+  merge (names) before consoleconfig, opaquevirtual and menu_2D39F8's copy can link;
+- main/ssxapp: retail has PadCache, ScriptEngine, SSXApp and G2D at 0x004A28A0-0x004A28AC, the start of the unit's
+  small data (in an unnamed entry before its `.sdata` one), so they are defined before the code that uses the
+  strings; the compiled unit defines them after. Also .rodata 0x1242 against 0x1a08;
+- movie/movieplayer: the `""` its asm uses (D_004A2E98) is its only small datum; the compiled unit has no `.sdata`.
 
 ### Unity build members
 
@@ -227,16 +280,11 @@ camera/trigger/cameratriggerman, network/dsockchannel (their tables are in a nei
 ### Float literals that don't fit
 
 - Compiled `.lit4` with no lit4 entry: placed (INFO) where retail's code finds the literals when those bytes are
-  the same (render/plants, gatecontrol, railslidecontrol and 4 more linked). Left: the `all_in_one_*_stubs` units
+  the same (gatecontrol, railslidecontrol and 3 more linked; render/plants and object/meshanimnode have lit4 entries
+  since round 4). Left: the `all_in_one_*_stubs` units
   (no reference from a comparable function) and units blocked by other sections (ai/control/spincontrol's jump
   tables).
-- Compiled `.lit4` not found near its entry (literal order or dedup differs): camera/race/idlechasealgo,
-  camera/script/scriptalgorithms, camera/trigger/triggeralgorithms, intersect/intersect_init.
-- Compiled `.lit4` larger than its slot (would swallow the next entry): camera/race/allspinchasealgo,
-  directionchasealgo, fromfrontchasealgo, visualfx/attachedemittertypes0, boardtrailfx, object/fencenode,
-  rollermodifier.
-- A unit whose literals sit after the previous unit's in a way the entries don't show yet: ai/motion/groundmotion
-  (its .lit4 ends 4 bytes before all_in_one_ai's), fe/festatecredits.
+- Compiled `.lit4` not found near its entry (literal order or dedup differs): camera/script/scriptalgorithms, camera/trigger/triggeralgorithms, intersect/intersect_init.
 
 ### .rodata that doesn't fit the unit's range (~50 units left)
 
@@ -251,9 +299,8 @@ The 48 units above are fixed. What is left, by cause:
   intersect/worldsphtree, main/crowdman2d (`LightInst`), be/bedbprofile (`CircFIFOBuff` after a 3-word table).
 - **Dead assert strings retail kept** (`n < this->size()` from gamelink.h, gamelink_real.cpp paths): util/bxmemcard,
   util/gamelink_real.
-- **Vtables under `#pragma interface`**: the camera headers keep cLazyChaseAlgorithm's and the others' vtables out
-  of camera/cameraalgorithms, camera/race/lazychasealgo, lookbackchasealgo; wscript/wscriptmission and
-  scripter/scriptobj have their vtables as INCLUDE_RODATA.
+- **Vtables under `#pragma interface`**: camera/cameraalgorithms and camera/script/scriptalgorithms (see "Vtables in
+  another unit's data"); wscript/wscriptmission and scripter/scriptobj have their vtables as INCLUDE_RODATA.
 - **Linkonce vtables placed elsewhere** (compiled `.gnu.linkonce.d` follows the unit's `.rodata`, retail's copy is
   in another unit's range): scripter/scsndmgr, scripter/scanimmgr, sound/midisys, sound/ps2soundman,
   intersect/worldsphere, intersect/worldrider, path/aipath, path/trackpath, sound/controller, visualfx/cheatfx,
@@ -270,13 +317,23 @@ The 48 units above are fixed. What is left, by cause:
 
 ### .sdata that doesn't fit
 
-Same as .rodata for small data, ~10 units: bx/memman, fe/ferider, fe/festateeventselect, fe/festatememcard,
+Same as .rodata for small data, ~10 units: fe/ferider, fe/festateeventselect, fe/festatememcard,
 main/loadscreens, mem/memclass, mem/memlink, movie/movieplayer, sound/banksys, sound/crowdsys, visualfx/lensfx. Also
 static members defined in a different unit than retail's (`_10cLightGlow$m_Texture` is defined in
 visualfx/visualeffectsman.cpp, retail has it among render's `.sdata`), and C++ definitions under `#ifdef SKIP_ASM`
 whose retail bytes sit in an unnamed entry far from the unit's other data ("multiple definition" or "defined in
 discarded section .sdata": render/ps2scratchpad, world/wscriptcache, bx/bxstring, wscript/wscriptman,
 online/setupman, sharedfileio/llsharedfileio, the `kpLevel*` globals).
+
+Also (round 4): fe/festatememcard: retail's `mProfileFile` (0x004A14B4) sits in the 8-byte slot of
+festateeventselect's "Map", before `mInstance`/`mStage`, and the compiled unit's `.sdata` starts with ovstates.h's
+`" "` (fe was built as unity units in retail, see the `" "` notes in fe/ovstates.h): a unity problem, not a
+boundary. visualfx/renderstateman: its kWPR_* copies of worldpainterquery.h's statics (0x004A5560-0x004A55A0) are
+set up by the static initialiser in visualfx/cheatfx_init (0x002F6B88), and the compiled unit adds its own
+initialiser and `$I` stub (.text 0x2560 against 0x2410): visualfx looks like a unity build too. online/voipman:
+retail has a second copy of the STL `lexicographical_compare` / `__lexicographical_compare_3way` instances in the
+middle of the unit's `.text` (func_00267000, func_00267068, before func_002670C8); the compiled copies are
+`.gnu.linkonce.t` sections, which can only go after the unit's `.text`.
 
 ### .text size differs
 
@@ -300,11 +357,28 @@ the splat file carved there.
 Solved where the unit emits a vtable retail has elsewhere (linkonce, or a `#pragma interface` header implemented in
 another unit): INFO placement at the retail address. Still blocked:
 - the reverse: retail has the vtable *in this unit's range* but the compiled unit doesn't emit it, because the class
-  is declared in a `#pragma interface` header implemented elsewhere (camera/cameraalgorithms .rodata 0 against
-  0x298, camera/race/lazychasealgo and lookbackchasealgo 0x78 each, wscript/wscriptmission 0xB0, scripter/scriptobj
-  0x48, visualfx/opaquevirtual). cameraalgorithms.h has `#pragma interface` and two `#pragma implementation`
-  units (triggeralgorithms, racealgorithms); retail's layout says each chase algorithm class had its own header,
-  implemented in its own unit. Needs the header split;
+  is declared in a `#pragma interface` header implemented elsewhere (wscript/wscriptmission 0xB0, scripter/scriptobj
+  0x48, visualfx/opaquevirtual). The chase algorithms with their own unit are split out (round 4). Left in camera:
+  - camera/cameraalgorithms (.rodata 0 against 0x298): retail's range holds, in this order, the vtables of
+    cSimpleCamera, cManualCameraController, cChaseCameraController, cCameraController (camera.h / cameracontroller.h)
+    and then cSplineCamAlgorithm, cRelativeChaseAlgorithm, cMatrixChaseAlgorithm, cManualChaseAlgorithm (this unit's
+    own classes: moving them into a non-interface header would give those four). But not cScriptCameraController's
+    or cCamera's, and none of the controllers' inline copies (`update__17cCameraController`, `_$_13cSimpleCamera`,
+    ...), which retail has in racealgorithms' range. In this compiler `#pragma implementation` emits both the
+    vtables and every inline of the header as `.gnu.linkonce`, and the first object loaded keeps them, so
+    cameraalgorithms can't have implemented camera.h / cameracontroller.h; a class whose key method is in
+    another unit gets no vtable here at all. No header arrangement found that gives exactly these eight; the
+    declaration order they imply (cCameraController, cChaseCameraController, cManualCameraController,
+    cSimpleCamera) doesn't match the current headers either;
+  - camera/script/scriptalgorithms (.rodata 0 against 0x2a8): six vtables, the four script algorithms,
+    cScriptAlgorithm, then a second cCameraAlgorithm-shaped one (`_$_16cCameraAlgorithm`, `__pure_virtual` slots;
+    racealgorithms has `_vt$16cCameraAlgorithm` too), then the header-inline literal block. Two copies of one
+    linkonce vtable can't come from GNU ld, so one of them is something else; not worked out;
+  - camera/race/directionchasealgo and allspinchasealgo: everything fits now except `.text`: retail has an
+    unreferenced empty function (`func_00177E28`, `func_00179730`) *between* the static initialiser and its `$I`
+    stub; the compiled unit emits the C++ stand-in before the static initialiser (GCC writes the initialiser at
+    the end of the file). Something GCC emits at end of file between those two; not the `$D` stub (that comes
+    after `$I` and isn't empty);
 - other sections of the unit: sound/scsndmgr (.text 0x348 with no range: its code is in a neighbour's range),
   scripter/scanimmgr (.rodata strings 0x55 with no range), sound/controller (same size, its code differs: order).
 
