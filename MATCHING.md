@@ -6860,7 +6860,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAIStateHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
+| `cAIStateHandler::OnLoseState(cAI &)` | Matching | 0.00% | 8 |
 | `cAI::getDangerMan(void) const` | Matching | 0.00% | 8 |
 | `cAI::getNumRiders(void) const` | Matching | 0.00% | 8 |
 | `cAI::getNumPlayers` | Matching | 0.00% | 8 |
@@ -6937,8 +6937,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cAnimComboNode::getAnimDir(void) const` | Matching | 95.00% | 80 |
 | `cAnimComboNode::getNodeState` | Matching | 0.00% | 8 |
+| `cAnimComboNode::getAnimDir(void) const` | Matching | 0.00% | 80 |
 
 ### `inline/animdelta_361DE0`
 
@@ -7083,9 +7083,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPathArrow::update` | Matching | 100.00% | 8 |
-| `cPathArrow::render` | Matching | 100.00% | 8 |
 | `cPathArrow::~cPathArrow(void)` | Matching | 0.00% | 48 |
+| `cPathArrow::update` | Matching | 0.00% | 8 |
+| `cPathArrow::render` | Matching | 0.00% | 8 |
 
 ### `inline/avasplinemodifier_361AA8`
 
@@ -7132,13 +7132,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cBankSys::SFX_Begin` | Matching | 100.00% | 528 |
-| `cBankSys::SFX_Begin(int)` | Matching | 100.00% | 576 |
-| `cBankSys::SFX_Play2DVol(int, int, int)` | Matching | 100.00% | 784 |
-| `cBankSys::SFX_Play2D(int, int)` | Matching | 99.36% | 624 |
 | `cBankSys::SFX_Bank(int)` | Matching | 0.00% | 32 |
 | `cBankSys::SFX_Patch(int)` | Matching | 0.00% | 32 |
+| `cBankSys::SFX_Begin` | Matching | 0.00% | 528 |
+| `cBankSys::SFX_Begin(int)` | Matching | 0.00% | 576 |
 | `cBankSys::SFX_Begin(int, int)` | Matching | 0.00% | 616 |
+| `cBankSys::SFX_Play2D(int, int)` | Matching | 0.00% | 624 |
+| `cBankSys::SFX_Play2DVol(int, int, int)` | Matching | 0.00% | 784 |
 
 ### `inline/being_140680`
 
@@ -8930,57 +8930,57 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGraphicsMan::SetDTV(bool)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::GetDTV(void) const` | Matching | 100.00% | 8 |
-| `cGraphicsMan::SetAIUpdatesPerRender(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::IsRenderReady` | Matching | 100.00% | 8 |
-| `cGraphicsMan::IsRenderIdle` | Matching | 100.00% | 8 |
-| `cGraphicsMan::SetNumViews(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::GetNumViews(void) const` | Matching | 100.00% | 8 |
-| `cGraphicsMan::SetViewIndex(int)` | Matching | 100.00% | 8 |
-| `cGraphicsMan::GetViewIndex(void) const` | Matching | 100.00% | 8 |
-| `cGraphicsMan::setSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setPatchSpecularTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setSnowSparkleTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setRimTextureId(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getRimTextureId(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setisInNIS(int, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getisInNIS(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setSnowSparkleDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setDrawDistance(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getDrawDistance(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogDensity(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogDensity(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogColourB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogColourB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogNear(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogNear(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setFogFar(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getFogFar(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintScaleB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetR(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetG(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 100.00% | 16 |
-| `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 100.00% | 16 |
-| `cGraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 100.00% | 32 |
-| `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 87.50% | 32 |
-| `cGraphicsMan::GetScreenXOffset` | Matching | 83.33% | 24 |
-| `cGraphicsMan::GetScreenYOffset` | Matching | 83.33% | 24 |
+| `cGraphicsMan::SetDTV(bool)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetDTV(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetScreenOffset(int, int)` | Matching | 0.00% | 32 |
+| `cGraphicsMan::GetScreenXOffset` | Matching | 0.00% | 24 |
+| `cGraphicsMan::GetScreenYOffset` | Matching | 0.00% | 24 |
+| `cGraphicsMan::SetAIUpdatesPerRender(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::IsRenderReady` | Matching | 0.00% | 8 |
+| `cGraphicsMan::IsRenderIdle` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetNumViews(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetNumViews(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::SetViewIndex(int)` | Matching | 0.00% | 8 |
+| `cGraphicsMan::GetViewIndex(void) const` | Matching | 0.00% | 8 |
+| `cGraphicsMan::setSpecularTextureId(int, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getSpecularTextureId(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setPatchSpecularTextureId(int, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setSnowSparkleTextureId(int, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setRimTextureId(int, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getRimTextureId(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setisInNIS(int, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getisInNIS(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setSnowSparkleDensity(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setDrawDistance(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getDrawDistance(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogDensity(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogDensity(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogColourR(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogColourR(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogColourG(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogColourG(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogColourB(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogColourB(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogNear(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogNear(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setFogFar(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getFogFar(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleR(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleG(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintScaleB(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetR(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetG(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::setScreenTintOffsetB(float, eRenderStateQueryId)` | Matching | 0.00% | 16 |
+| `cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId) const` | Matching | 0.00% | 16 |
+| `cGraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 0.00% | 32 |
 | `cGraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 0.00% | 8 |
 | `cGraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Matching | 0.00% | 8 |
 | `cGraphicsMan::SetActiveDrawState(sDrawState const &)` | Matching | 0.00% | 8 |
@@ -9609,12 +9609,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS(void)` | Matching | 100.00% | 40 |
-| `cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS(void)` | Matching | 100.00% | 40 |
-| `cOVState_PEAKCHALLENGE_RESULTS::~cOVState_PEAKCHALLENGE_RESULTS(void)` | Matching | 100.00% | 40 |
-| `cOVState_RACE_FINISHOV::~cOVState_RACE_FINISHOV(void)` | Matching | 100.00% | 40 |
-| `cOVState_BASSSP_QUAL_FINISHOV::~cOVState_BASSSP_QUAL_FINISHOV(void)` | Matching | 100.00% | 40 |
-| `cOVState_MULTIPLAYER_STANDINGS::~cOVState_MULTIPLAYER_STANDINGS(void)` | Matching | 100.00% | 40 |
 | `cOVStateHiScoreList::~cOVStateHiScoreList(void)` | Matching | 100.00% | 40 |
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int)` | Matching | 100.00% | 88 |
@@ -9636,11 +9630,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::~cOVStateHUD1P(void)` | Matching | 97.06% | 136 |
 | `cOVStateHUD1P::calcElemPosY(float, float, float, int)` | Matching | 92.86% | 56 |
 | `cUIIcon::tAttrIcon::tAttrIcon(void)` | Matching | 83.33% | 24 |
+| `cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS(void)` | Matching | 0.00% | 40 |
 | `cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS(void)` | Matching | 0.00% | 40 |
 | `cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cOVState_PEAKCHALLENGE_RESULTS::~cOVState_PEAKCHALLENGE_RESULTS(void)` | Matching | 0.00% | 40 |
 | `cOVState_PEAKCHALLENGE_RESULTS::cOVState_PEAKCHALLENGE_RESULTS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
+| `cOVState_RACE_FINISHOV::~cOVState_RACE_FINISHOV(void)` | Matching | 0.00% | 40 |
 | `cOVState_RACE_FINISHOV::cOVState_RACE_FINISHOV(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
+| `cOVState_BASSSP_QUAL_FINISHOV::~cOVState_BASSSP_QUAL_FINISHOV(void)` | Matching | 0.00% | 40 |
 | `cOVState_BASSSP_QUAL_FINISHOV::cOVState_BASSSP_QUAL_FINISHOV(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 128 |
+| `cOVState_MULTIPLAYER_STANDINGS::~cOVState_MULTIPLAYER_STANDINGS(void)` | Matching | 0.00% | 40 |
 | `cOVState_MULTIPLAYER_STANDINGS::cOVState_MULTIPLAYER_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
 | `cOVStateHUD1P::renderGlow(tARGB, t2Vector, t2Vector, float, float, float, float, float)` | Matching | 0.00% | 544 |
 
@@ -9908,12 +9908,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPhysicsModifier::update` | Matching | 100.00% | 8 |
-| `cPhysicsModifier::signal(int, float)` | Matching | 100.00% | 8 |
-| `cPhysicsModifier::isActive(void) const` | Matching | 100.00% | 8 |
-| `cPhysicsModifier::getPhysicsType(void) const` | Matching | 100.00% | 8 |
 | `cPhysicsModifier::cPhysicsModifier(void)` | Matching | 0.00% | 32 |
 | `cPhysicsModifier::~cPhysicsModifier(void)` | Matching | 0.00% | 48 |
+| `cPhysicsModifier::update` | Matching | 0.00% | 8 |
+| `cPhysicsModifier::signal(int, float)` | Matching | 0.00% | 8 |
+| `cPhysicsModifier::isActive(void) const` | Matching | 0.00% | 8 |
+| `cPhysicsModifier::getPhysicsType(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/physicsmodifier_361488`
 
@@ -10038,65 +10038,65 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2GraphicsMan::sViewportStack::operator=(cPS2GraphicsMan::sViewportStack const &)` | Matching | 100.00% | 424 |
-| `cPS2GraphicsMan::GetNumDisplayModes` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetDTV(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetDisplayMode` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::SetViewportWindow(tRect const &, bool)` | Matching | 100.00% | 64 |
-| `cPS2GraphicsMan::GetTVDisplayFormat` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetGuardBandMatrix` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::ClearProjTextures` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetNumProjTextures(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::SetFixAlpha(int, unsigned int)` | Matching | 100.00% | 56 |
-| `cPS2GraphicsMan::GetIrradiance` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader *, int, tMdfBlendedMatrix *, t4Matrix const *)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::getCurrentFrameCount` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetCurrentFrameBufferPage(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetCurrentZBufferPage(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetCurrentFBFormat(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetCurrentZBFormat(void) const` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetTextureMan` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::SetMinFlipWait(int)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetDisplayBufferAddress` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetFrameBufferHeight` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetFrameBufferWidth` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetPSMFormat` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::DisableFilter` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::GetFilterBrightness` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long *, unsigned long *, bool)` | Matching | 100.00% | 168 |
-| `cPS2GraphicsMan::GetDeferMan(void) const` | Matching | 100.00% | 8 |
 | `cPS2GraphicsMan::updateNetMat` | Matching | 100.00% | 40 |
-| `cPS2GraphicsMan::GetNumPathEvents` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::SetShinyBoarder(bool)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::PopView` | Matching | 100.00% | 32 |
-| `cPS2GraphicsMan::GetView` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::RotateView(float, t4Vector const &)` | Matching | 100.00% | 376 |
-| `cPS2GraphicsMan::CalcSortZ(t4Vector const &)` | Matching | 100.00% | 136 |
-| `cPS2GraphicsMan::SetLightMats(tLightMats const &)` | Matching | 100.00% | 8 |
-| `cPS2GraphicsMan::WaitVSync` | Matching | 100.00% | 104 |
-| `cPS2GraphicsMan::SetView(float, float, float, t4Vector const &)` | Matching | 99.68% | 1256 |
-| `cPS2GraphicsMan::projOutCode(t4Vector const &)` | Matching | 97.73% | 176 |
 | `cPS2GraphicsMan::cPS2GraphicsMan(void)` | Matching | 97.22% | 144 |
-| `cPS2GraphicsMan::AppendView(t4Matrix const &)` | Matching | 96.88% | 128 |
-| `cPS2GraphicsMan::GetNetMatrix` | Matching | 95.83% | 96 |
-| `cPS2GraphicsMan::PushView` | Matching | 94.44% | 72 |
-| `cPS2GraphicsMan::IdentityView` | Matching | 92.86% | 56 |
-| `cPS2GraphicsMan::TranslateView(t4Vector const &)` | Matching | 92.86% | 56 |
-| `cPS2GraphicsMan::SetIrradiance(cIrradiance const &, int)` | Matching | 91.67% | 48 |
-| `cPS2GraphicsMan::SetView(t4Matrix const &)` | Matching | 91.67% | 48 |
-| `cPS2GraphicsMan::SetVifCodeState(VifCodeState)` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType)` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::SetFilterBrightness(float)` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::GS_Revision` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::GS_ID` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::GetCurrentField` | Matching | 90.00% | 40 |
-| `cPS2GraphicsMan::GetScreenWidth` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::GetScreenHeight` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::IsRenderReady` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::IsRenderIdle` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::PageFlip(bool)` | Matching | 87.50% | 32 |
-| `cPS2GraphicsMan::GetProjTexInfo(unsigned int) const` | Matching | 83.33% | 24 |
-| `cPS2GraphicsMan::EnableFilter` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::~cPS2GraphicsMan(void)` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::GetNumDisplayModes` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetDTV(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetDisplayMode` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetScreenWidth` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::GetScreenHeight` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::SetViewportWindow(tRect const &, bool)` | Matching | 0.00% | 64 |
+| `cPS2GraphicsMan::GetTVDisplayFormat` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetNetMatrix` | Matching | 0.00% | 96 |
+| `cPS2GraphicsMan::GetGuardBandMatrix` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::ClearProjTextures` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetNumProjTextures(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetProjTexInfo(unsigned int) const` | Matching | 0.00% | 24 |
+| `cPS2GraphicsMan::SetVifCodeState(VifCodeState)` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType)` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::SetFixAlpha(int, unsigned int)` | Matching | 0.00% | 56 |
+| `cPS2GraphicsMan::SetIrradiance(cIrradiance const &, int)` | Matching | 0.00% | 48 |
+| `cPS2GraphicsMan::GetIrradiance` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader *, int, tMdfBlendedMatrix *, t4Matrix const *)` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::getCurrentFrameCount` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetCurrentFrameBufferPage(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetCurrentZBufferPage(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetCurrentFBFormat(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetCurrentZBFormat(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetTextureMan` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::SetMinFlipWait(int)` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetDisplayBufferAddress` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetFrameBufferHeight` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetFrameBufferWidth` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GetPSMFormat` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::EnableFilter` | Matching | 0.00% | 16 |
+| `cPS2GraphicsMan::DisableFilter` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::SetFilterBrightness(float)` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::GetFilterBrightness` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long *, unsigned long *, bool)` | Matching | 0.00% | 168 |
+| `cPS2GraphicsMan::GetDeferMan(void) const` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::GS_Revision` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::GS_ID` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::GetNumPathEvents` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::SetShinyBoarder(bool)` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::PushView` | Matching | 0.00% | 72 |
+| `cPS2GraphicsMan::PopView` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::SetView(float, float, float, t4Vector const &)` | Matching | 0.00% | 1256 |
+| `cPS2GraphicsMan::SetView(t4Matrix const &)` | Matching | 0.00% | 48 |
+| `cPS2GraphicsMan::GetView` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::AppendView(t4Matrix const &)` | Matching | 0.00% | 128 |
+| `cPS2GraphicsMan::IdentityView` | Matching | 0.00% | 56 |
+| `cPS2GraphicsMan::TranslateView(t4Vector const &)` | Matching | 0.00% | 56 |
+| `cPS2GraphicsMan::RotateView(float, t4Vector const &)` | Matching | 0.00% | 376 |
+| `cPS2GraphicsMan::CalcSortZ(t4Vector const &)` | Matching | 0.00% | 136 |
+| `cPS2GraphicsMan::IsRenderReady` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::IsRenderIdle` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::SetLightMats(tLightMats const &)` | Matching | 0.00% | 8 |
+| `cPS2GraphicsMan::projOutCode(t4Vector const &)` | Matching | 0.00% | 176 |
+| `cPS2GraphicsMan::GetCurrentField` | Matching | 0.00% | 40 |
+| `cPS2GraphicsMan::WaitVSync` | Matching | 0.00% | 104 |
+| `cPS2GraphicsMan::PageFlip(bool)` | Matching | 0.00% | 32 |
 
 ### `inline/ps2graphicsman_396B40`
 
@@ -10127,12 +10127,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2LightMan::GetLightObj(int)` | Matching | 100.00% | 16 |
-| `cPS2LightMan::Purge` | Matching | 100.00% | 40 |
-| `cPS2LightMan::ResetDynamicLights` | Matching | 100.00% | 8 |
-| `cPS2LightMan::GetDynamicLight` | Matching | 100.00% | 24 |
 | `cPS2LightMan::Init(int)` | Matching | 99.50% | 80 |
 | `cPS2LightMan::~cPS2LightMan(void)` | Matching | 0.00% | 32 |
+| `cPS2LightMan::GetLightObj(int)` | Matching | 0.00% | 16 |
+| `cPS2LightMan::Purge` | Matching | 0.00% | 40 |
+| `cPS2LightMan::ResetDynamicLights` | Matching | 0.00% | 8 |
+| `cPS2LightMan::GetDynamicLight` | Matching | 0.00% | 24 |
 | `cPS2LightMan::SetAmbient(tARGB const &)` | Matching | 0.00% | 8 |
 | `cPS2LightMan::LoadLight(int, int)` | Matching | 0.00% | 8 |
 | `cPS2LightMan::SetChannel(int, int)` | Matching | 0.00% | 8 |
@@ -10200,8 +10200,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cRailLink::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 8 |
 | `cRailLink::~cRailLink(void)` | Matching | 0.00% | 80 |
+| `cRailLink::writeToReplayFrame(cBxReplayFrame *)` | Matching | 0.00% | 8 |
 
 ### `inline/railslidecontrol_141F68`
 
@@ -11226,18 +11226,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIScrollBar::getType` | Matching | 100.00% | 8 |
-| `cUIScrollBar::setUpArrow(cUIThing *)` | Matching | 100.00% | 8 |
-| `cUIScrollBar::setDownArrow(cUIThing *)` | Matching | 100.00% | 8 |
-| `cUIScrollBar::setHideOnEmpty(cUIThing *)` | Matching | 100.00% | 8 |
-| `cUIScrollBar::setHideState(int)` | Matching | 100.00% | 8 |
 | `setUpHighlight(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
 | `setDownHighlight(cUIScrollBar*, char*)` | Matching | 100.00% | 80 |
-| `cUIScrollBar::getValue` | Matching | 100.00% | 8 |
-| `cUIScrollBar::cUIScrollBar(void)` | Matching | 93.75% | 64 |
+| `cUIScrollBar::cUIScrollBar(void)` | Matching | 0.00% | 64 |
 | `cUIScrollBar::cUIScrollBar(cUIScreen *, cUIThing *)` | Matching | 0.00% | 96 |
+| `cUIScrollBar::getType` | Matching | 0.00% | 8 |
 | `cUIScrollBar::setBackgroundObject(cUIThing *)` | Matching | 0.00% | 8 |
 | `cUIScrollBar::setKnobObject(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUIScrollBar::setUpArrow(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUIScrollBar::setDownArrow(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUIScrollBar::setHideOnEmpty(cUIThing *)` | Matching | 0.00% | 8 |
+| `cUIScrollBar::setHideState(int)` | Matching | 0.00% | 8 |
+| `cUIScrollBar::getValue` | Matching | 0.00% | 8 |
 
 ### `inline/uislider_3A6190`
 
@@ -11393,7 +11393,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUIText::cUIText(void)` | Matching | 94.44% | 72 |
+| `cUIText::cUIText(void)` | Matching | 0.00% | 72 |
 | `cUIText::~cUIText(void)` | Matching | 0.00% | 72 |
 | `cUIText::getType` | Matching | 0.00% | 8 |
 | `cUIText::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
@@ -11416,7 +11416,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cUITextScroll::cUITextScroll(void)` | Matching | 95.00% | 80 |
+| `cUITextScroll::cUITextScroll(void)` | Matching | 0.00% | 80 |
 | `cUITextScroll::~cUITextScroll(void)` | Matching | 0.00% | 144 |
 | `cUITextScroll::getType` | Matching | 0.00% | 8 |
 | `cUITextScroll::setFontIndex(unsigned char)` | Matching | 0.00% | 32 |
@@ -11612,7 +11612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float &, float &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 8 |
+| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float &, float &, t4Vector &, t4Vector &, float &) const` | Matching | 0.00% | 8 |
 | `cWorldLine::GetIdealParam(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/wscriptcache_3ADC50`
@@ -11699,8 +11699,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWScriptTask::~cWScriptTask(void)` | Matching | 100.00% | 48 |
 | `func_0030D478` | Matching | 100.00% | 8 |
+| `cWScriptTask::~cWScriptTask(void)` | Matching | 0.00% | 48 |
 | `cWScriptTask::getLocalTable` | Matching | 0.00% | 16 |
 | `cWScriptTask::getTaskId(void) const` | Matching | 0.00% | 8 |
 | `cWScriptTask::abortTask` | Matching | 0.00% | 16 |
