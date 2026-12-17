@@ -822,4 +822,5 @@ float cLightGlow::m_IntensityG = 0.587f;
 float cLightGlow::m_IntensityB = 0.114f;
 float cLightGlow::m_IntensityA = 0.0f;
 float cLightGlow::m_IntensityScale = 0.3333f;
+int cLightGlow::m_Texture = 0;
 #endif

@@ -452,11 +452,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
 
     link_objects: Set[Path] = set()
 
-    def link_copy(entry, target_objects):
+    def link_copy(entry, target_objects, compiled=False):
         # The link wants each unit's object at splat's path; it's the same compile as obj/target, so copy it.
+        # A config/linked_cxx.txt unit's compiled object gets its .gnu.linkonce label addends corrected on the way
+        # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
-        ninja.build(outputs=[str(obj)], rule="copy", inputs=[str(target_objects[0])])
+        ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
+                    implicit=["scripts/fix_linkonce_rel.py"] if compiled else [])
         link_objects.add(obj)
+        built_objects.add(obj)
 
     ninja = ninja_syntax.Writer(open(str(ROOT / NINJA_FILE), "w", encoding="utf-8"), width=9999)
 
@@ -535,6 +539,12 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     )
 
     ninja.rule(
+        "link_obj",
+        description="link_obj $out",
+        command="python3 scripts/fix_linkonce_rel.py $in $out",
+    )
+
+    ninja.rule(
         "elf",
         description="elf $out",
         command=f"{cross}objcopy $in $out -O binary",
@@ -579,10 +589,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                     c = build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
                               out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+                    link_copy(entry, c, compiled=True) if src_unit(entry.src_paths) in LINKED_CXX_UNITS else link_copy(entry, t)
             elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
-                build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
-                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                c = build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                link_copy(entry, c, compiled=True)
             else:
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
@@ -593,10 +604,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                           out_dir=f"{BUILD_DIR}obj/current",
                           extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+                    link_copy(entry, c, compiled=True) if src_unit(entry.src_paths) in LINKED_CXX_UNITS else link_copy(entry, t)
             elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
-                build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
-                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                c = build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
+                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                link_copy(entry, c, compiled=True)
             else:
                 build(entry.object_path, entry.src_paths, "cc", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
@@ -748,7 +760,7 @@ def pad_owned_data():
     out = []
     pending = None     # the ALIGN line waiting for the end of its object's .gnu.linkonce lines
     for line in lines:
-        if pending and not re.match(r"\s*" + re.escape(pending[1]) + r"\(\.gnu\.linkonce\.", line):
+        if pending and not re.match(r"\s*(?:(?:" + re.escape(pending[1]) + r"|\*)\(\.gnu\.linkonce\.|\. = ALIGN\(\., 8\);$)", line):
             out.append(pending[0])
             pending = None
         out.append(line)
@@ -771,6 +783,9 @@ def place_linked_cxx_sections():
     - GCC puts vtables and out-of-line inline copies in .gnu.linkonce sections, which splat's script doesn't name, so
       its closing /DISCARD/ would drop them. Retail has them in the unit's own code and data: .gnu.linkonce.t.* goes
       right after the unit's .text, .gnu.linkonce.r.* / .d.* right after its .rodata.
+    - An out-of-line inline unit (src/inline/) places only the copies its INCLUDE_ASM lines name, in that order.
+    - Sections with a fixed retail address elsewhere (config/linked_cxx_sections.txt) get INFO output sections, and a
+      first statement fixes the order ld loads the linked objects in (which copy of a .gnu.linkonce section it keeps).
     - _gp gets retail's value (GP_VALUE)."""
     if not LINKED_CXX_UNITS:
         return
@@ -781,6 +796,24 @@ def place_linked_cxx_sections():
         m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.\w+), ([^\]]+)\]", line)
         if m:
             dotted.setdefault(m.group(2).strip(), set()).add(m.group(1))
+    placed = {}        # unit -> {input section: retail address} (config/linked_cxx_sections.txt)
+    table = ROOT / "config" / "linked_cxx_sections.txt"
+    if table.exists():
+        for line in table.read_text(encoding="utf-8").split("\n"):
+            f = line.split("#")[0].split()
+            if len(f) == 3:
+                placed.setdefault(f[0], {})[f[1]] = int(f[2], 16)
+    fixed = []         # the output sections of those
+    ranges = []                                   # (start, end, unit) of the yaml entries of linked units
+    entries = []
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+)(?:, *[.\w]+)?(?:, *([^\]]+))?\]", line)
+        if m:
+            entries.append((int(m.group(1), 16), (m.group(2) or "").strip()))
+    for (start, u), (end, _n) in zip(entries, entries[1:]):
+        if u in LINKED_CXX_UNITS:
+            ranges.append((start - 0x1000 + 0x100000, end - 0x1000 + 0x100000, u))
+    has_undotted = {m.group(1) for m in re.finditer(r"^\s*\S*obj/asm/data/(\S+)\.\w+\.s\.o\(\.\w+\);$", text, re.M)}
     for unit in LINKED_CXX_UNITS:
         u = re.escape(unit)
         m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
@@ -792,23 +825,94 @@ def place_linked_cxx_sections():
         # the compiled section takes. Splat also lists every object's .data/.rodata/.bss (auto_link_sections), which
         # holds nothing for a section the unit has no dotted entry of: that line goes, the undotted entry's stays.
         undotted = re.compile(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", re.M)
-        for section in sorted(set(undotted.findall(text))):
+        for section in sorted(set(undotted.findall(text))) if unit in has_undotted else ():
             line = f"{indent}{obj}({section});\n"
             if line in text:
                 if section in dotted.get(unit, ()):
                     sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted {section[1:]} one")
                 text = text.replace(line, "", 1)
-        text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
-        for section, extra in ((".text", (".gnu.linkonce.t.*",)),
+        if unit in has_undotted:
+            text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
+        # An out-of-line inline unit (src/inline/) emits every inline of its header (`#pragma implementation`), where
+        # retail has only the copies its INCLUDE_ASM lines name at this address: those go here in that order. The
+        # others are either at their retail address elsewhere (config/linked_cxx_sections.txt) or not linked.
+        text_extra = (".gnu.linkonce.t.*",)
+        if unit.startswith("inline/"):
+            text_extra = tuple(".gnu.linkonce.t." + name for name in include_asm_names(unit))
+        for section, extra in ((".text", text_extra),
                                (".rodata", (".gnu.linkonce.r.*", ".gnu.linkonce.d.*"))):
             line = f"{indent}{obj}({section});\n"
             if line not in text:
                 sys.exit(f"config/linked_cxx.txt: {unit} has no {section} line in {LD_PATH}")
-            text = text.replace(line, line + "".join(f"{indent}{obj}({s});\n" for s in extra), 1)
+            # the inline copies keep their 8-byte alignment, which the output section's SUBALIGN(4) would drop
+            # (any object's copy: of two linked units with the same inline copies, ld keeps the first one loaded)
+            inline_text = section == ".text" and unit.startswith("inline/")
+            align = f"{indent}. = ALIGN(., 8);\n" if inline_text else ""
+            text = text.replace(line, line + "".join(f"{align}{indent}{'*' if inline_text else obj}({s});\n"
+                                                     for s in extra), 1)
+
+        # Sections at a fixed retail address, whose bytes the binary doesn't take from this object: .sbss/.bss (the
+        # binary holds no bss, only the code that addresses it), vtables, switch tables, inline copies and float
+        # literals that retail has in another unit, whose bytes that unit's object supplies. Each gets an INFO
+        # (unloaded) output section at the address, ahead of .main so that it takes the input section before the
+        # unit's .gnu.linkonce globs do. splat's .main_bss loses the object's .bss line.
+        for section, addr in placed.get(unit, {}).items():
+            if any(start <= addr < end and owner != unit for start, end, owner in ranges):
+                continue    # in the range of another linked unit, which places its own copy (loaded first, below)
+            text = text.replace(f"{indent}{obj}({section});\n", "", 1)
+            fixed.append(f"    .lcxx.{len(fixed)} 0x{addr:08X} (INFO) : {{ {obj}({section}); }}\n")
+    anchor = "\n    main_ROM_START = __romPos;"
+    if anchor not in text:
+        sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
+    # ld loads the objects in the order the script first names them, and of two copies of a .gnu.linkonce
+    # section it keeps the one loaded first. The fixed sections come before .main, so a first statement names
+    # every linked object: the inline units first (their INCLUDE_ASM copies must win over the copies other
+    # units emit), then the others, each in .main's order, except that a unit whose range holds a fixed
+    # section of another object comes before it (that copy of the section is the one retail's bytes are in).
+    order = []
+    for m in re.finditer(r"^\s*(\S*obj/src/\S+\.(?:cpp|c)\.o)\(\.text\);$", text, re.M):
+        u = src_unit([m.group(1)[m.group(1).index("obj/src/") + 4:-2]])
+        if u in LINKED_CXX_UNITS:
+            order.append((u, m.group(1)))
+    order.sort(key=lambda uo: not uo[0].startswith("inline/"))
+    before = {}                                   # unit -> units that must be loaded before it
+    for u, sections in placed.items():
+        if u not in LINKED_CXX_UNITS:
+            continue
+        for addr in sections.values():
+            for start, end, owner in ranges:
+                if start <= addr < end and owner != u:
+                    before.setdefault(u, set()).add(owner)
+    done, sorted_order = set(), []
+    path = dict(order)
+
+    def visit(u, stack=()):
+        if u in done or u in stack:
+            return
+        for b in sorted(before.get(u, ()), key=[x for x, _o in order].index):
+            visit(b, stack + (u,))
+        done.add(u)
+        sorted_order.append(path[u])
+    for u, _o in order:
+        visit(u)
+    order = sorted_order
+    prelude = "    .lcxx.order 0 (INFO) : {\n" + "".join(f"        {o}(.lcxx.none);\n" for o in order) + "    }\n"
+    text = text.replace(anchor, "\n" + prelude + "".join(fixed) + anchor, 1)
     provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
     if "_gp = " not in text:
         text = f"_gp = 0x{GP_VALUE:08X};\n{provides}" + text
     ld.write_text(text)
+
+
+def include_asm_names(unit: str) -> List[str]:
+    """The function names of a unit's INCLUDE_ASM / INCLUDE_ASM_FILE lines, in source order (retail's order)."""
+    for ext in (".cpp", ".c"):
+        src = ROOT / "src" / (unit + ext)
+        if src.exists():
+            body = src.read_text(encoding="utf-8", errors="replace")
+            return [m.group(2) or m.group(1) for m in re.finditer(
+                r"^INCLUDE_ASM(?:_FILE)?\(\s*\"[^\"]*\"\s*,\s*([^,)\s]+)\s*(?:,\s*([^,)\s]+)\s*)?\)", body, re.M)]
+    return []
 
 
 def linked_cxx_asm_symbols() -> Dict[str, int]:
