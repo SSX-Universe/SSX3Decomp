@@ -12504,7 +12504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_InitSentencePickInfo` | Matching | 100.00% | 56 |
 | `iSPCH_CheckFrequency` | Matching | 100.00% | 56 |
 | `iSPCH_ChooseSamples` | Partial | 98.28% | 1000 |
-| `iSPCH_ChooseSentence` | Partial | 87.54% | 1016 |
+| `iSPCH_ChooseSentence` | Partial | 92.15% | 1016 |
 
 ### `lib/spch/spchrand`
 
