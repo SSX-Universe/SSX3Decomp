@@ -19,9 +19,9 @@ public:
     void loadBoltDB(); // descriptive name
     void equipFlaggedBolts(); // cGame::load calls it on the interface
     static cBEBoltDB* getBoltDB(); // descriptive name
-    static void func_0014BDC8(int charID, int boltID, int value);
-    static void func_0014BE00(int charID, int boltID, int value);
-    static void func_0014BE38(int charID, int boltID, int value);
+    static void setPartSlot(int charID, int boltID, int value); // descriptive name
+    static void setVariant(int charID, int boltID, int value); // descriptive name
+    static void setItemLimitWeight(int charID, int boltID, int value); // descriptive name
     // Members that work on a career's bolt-on slots (first declared on a placeholder class, tBEInterface9).
     cBEProfileLib* getCareer(int profile, int character); // the career record
     int getEquippedBoltTotal(int profile, int character);

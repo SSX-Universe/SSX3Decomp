@@ -237,17 +237,17 @@ void* _MEM_alloc(const char* name, int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_00252FF0);
+INCLUDE_ASM("mem/memalloc", MEM_allocz);
 #ifdef SKIP_ASM
-void* func_00252FF0(const char* name, int size, int flags)
+void* MEM_allocz(const char* name, int size, int flags)
 {
     return MEM_allocaligna(name, size, 0, 0, flags, false);
 }
 #endif
 
-INCLUDE_ASM("mem/memalloc", func_00253018);
+INCLUDE_ASM("mem/memalloc", _MEM_allocz);
 #ifdef SKIP_ASM
-void* func_00253018(const char* name, int size, int flags)
+void* _MEM_allocz(const char* name, int size, int flags)
 {
     return _MEM_allocaligna(name, size, 0, 0, flags, false);
 }

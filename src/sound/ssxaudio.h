@@ -225,6 +225,8 @@ public:
     void Avalanche(bool active);
     // Empty in retail (PSP name; the PSP tActiveAvalanche::update calls it).
     void AvalancheGroundHit(const t4Vector& pos);
+    void AvalancheObjectHit(const t4Vector& pos); // PSP name; empty
+    void BonusSFX(); // PSP name; empty
     bool GetSFXPaused() const { return mSFXPaused; }
     void SwapBankStopped(char* swapString); // does nothing on the PS2
     void Land(cRider* rider, float speed);
@@ -352,6 +354,8 @@ public:
     void TurboOn(cRider* rider, bool on); // PSP name
     void TurboDeny(cRider* rider); // PSP name
     void Wipeout(cRider* rider, float boost); // PSP name
+    void WipeoutStart(cRider* rider); // PSP name; empty
+    void WipeoutEnd(cRider* rider); // PSP name; empty
     void ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2); // PSP name
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
     float MixIntToFloat(int control, int value);

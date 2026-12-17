@@ -52,7 +52,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             break;
         case 3: { // wait for a point in the track
             unsigned int mode;
-            func_002AEC28(track->Sound);
+            pathxSND_invalidate(track->Sound);
             if (PATHI_beatinfo(track, &info) < 0) {
                 break;
             }

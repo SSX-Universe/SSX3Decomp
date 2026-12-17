@@ -428,7 +428,7 @@ int PATHI_queuenode(PATHTRACK* self)
     if (self->Node >= 0) {
         total = 0;
         for (i = 0; i < self->NumRequests; i++) {
-            int size = func_002AEAA8(self->Sound, i);
+            int size = pathxSND_getrequestposition(self->Sound, i);
             if (size >= 0) {
                 total += size;
             }
@@ -610,7 +610,7 @@ int PATHI_queuedrequests(PATHTRACK* track)
     int total = 0;
     unsigned int i;
     for (i = 0; i < track->NumRequests; i++) {
-        int size = func_002AEAA8(track->Sound, i);
+        int size = pathxSND_getrequestposition(track->Sound, i);
         if (size >= 0) {
             total += size;
         }

@@ -133,7 +133,7 @@ INCLUDE_ASM("inline/graphicsman_393FA8", SetDrawLayer__12cGraphicsMani);
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetConstantColour__12cGraphicsManG5tARGBi);
 
-INCLUDE_ASM("inline/graphicsman_393FA8", func_00394418__12cGraphicsManG5tARGBi);
+INCLUDE_ASM("inline/graphicsman_393FA8", GetConstantColour__12cGraphicsManG5tARGBi);
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetBlendMode__12cGraphicsManiUi);
 

@@ -840,7 +840,7 @@ cCubicSplineInterpolant* getLastHalfpipeAngleCSI()
 
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 #ifdef SKIP_ASM
-// Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see func_001635F8 above).
+// Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see cLookAtChaseAlgorithm::updateAirCam above).
 extern int halfpipeSplineReady;
 
 // Swings the eye around the rider through a half pipe air, then blends it back to the chase pose over blendOutTime

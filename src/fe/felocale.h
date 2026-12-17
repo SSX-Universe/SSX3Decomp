@@ -20,6 +20,7 @@ public:
     void loadOV();
     void unloadOV(); // unnamed; cRealFE::gainFocus calls it
     void deleteFile(char file);
+    void loadAllLanguages(bool load); // PSP name; empty
     void deleteAllFiles();
     void addFile(char file);
     // Loads the common string file of the current language.

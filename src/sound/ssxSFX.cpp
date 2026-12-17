@@ -1357,9 +1357,10 @@ void cSSXAudio::Wipeout(cRider* rider, float boost)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00296308__Fv);
+INCLUDE_ASM("sound/ssxSFX", WipeoutStart__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void func_00296308() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cSSXAudio::WipeoutStart(cRider* rider) {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", WipeoutHit__9cSSXAudioP6cRider);
@@ -1555,9 +1556,10 @@ void cSSXAudio::WipeoutTumbleEnd(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_00297498__Fv);
+INCLUDE_ASM("sound/ssxSFX", WipeoutEnd__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void func_00297498() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cSSXAudio::WipeoutEnd(cRider* rider) {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", WorldSound__9cSSXAudioP15tInstanceRecordi);
@@ -2801,14 +2803,16 @@ INCLUDE_ASM("sound/ssxSFX", AvalancheGroundHit__9cSSXAudioRC8t4Vector);
 void cSSXAudio::AvalancheGroundHit(const t4Vector& pos) {}
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029E568__Fv);
+INCLUDE_ASM("sound/ssxSFX", AvalancheObjectHit__9cSSXAudioRC8t4Vector);
 #ifdef SKIP_ASM
-void func_0029E568() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cSSXAudio::AvalancheObjectHit(const t4Vector& pos) {}
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", func_0029E570__Fv);
+INCLUDE_ASM("sound/ssxSFX", BonusSFX__9cSSXAudio);
 #ifdef SKIP_ASM
-void func_0029E570() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cSSXAudio::BonusSFX() {}
 #endif
 
 INCLUDE_ASM("sound/ssxSFX", ResetWipeoutRecoverHit__9cSSXAudioP6cRider);

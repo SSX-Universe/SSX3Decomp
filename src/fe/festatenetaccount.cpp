@@ -1580,7 +1580,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
         return;
     }
     bool flag = BuddyMan::func_unknownInstance()->isUsingSameResource(name);
-    int state = BuddyMan::func_unknownInstance()->func_002633C8(name);
+    int state = BuddyMan::func_unknownInstance()->isOnline(name);
     {
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         cBXString player(name);

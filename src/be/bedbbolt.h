@@ -76,9 +76,9 @@ public:
     void countTableBRecords();
     void countTableCRecords();
     void countTableDRecords();
-    void func_0014C548(int charID, int boltID, int value);
-    void func_0014C590(int charID, int boltID, int value);
-    void func_0014C5D8(int charID, int boltID, int value);
+    void setPartSlot(int charID, int boltID, int value); // descriptive name
+    void setVariant(int charID, int boltID, int value); // descriptive name
+    void setItemLimitWeight(int charID, int boltID, int value); // descriptive name
     void load(); // loads the tables
     void compactTables(); // compacts the tables to the bolts in use
     void equipFlaggedBolts();

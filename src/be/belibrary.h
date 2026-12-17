@@ -574,8 +574,8 @@ public:
     void initSlots(int character); // builds the slot table from the character's bolts
     int setBoltEquipped(int boltID, bool equip); // equips or removes a bolt; 0 on failure
     int checkBoltRules(int boltID, int equip); // applies the bolt's equip rules
-    int func_001520E8(int* found);
-    int func_001521F0();
+    int checkRuleBolts(int* found); // descriptive name
+    int equipMissingDefaults(); // descriptive name
 };
 
 // The points a grab trick earns.

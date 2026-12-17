@@ -1972,7 +1972,7 @@ void cOVState_MESSAGECENTER::updateMessageCount()
             int index = total - mFirstRow - next;
             if (index >= 0) {
                 int record = getMessageRecord(index);
-                func_001E4C78(index, row, record, getMessageVariant(index));
+                updateMessageRow(index, row, record, getMessageVariant(index));
             } else if (index + extra >= 0) {
                 int inverse = ~index;
                 int record;
@@ -1982,7 +1982,7 @@ void cOVState_MESSAGECENTER::updateMessageCount()
                     record = getSlotRecord(4, inverse, true);
                 }
                 int variant = getSeriesPosition(record);
-                func_001E4C78(-1, row, record, variant);
+                updateMessageRow(-1, row, record, variant);
             } else {
                 hideWidgetSafe(mUnreadMail[row]);
                 hideWidgetSafe(mFAQIcon[row]);
@@ -2035,9 +2035,9 @@ unsigned char cOVState_MESSAGECENTER::getSeriesPosition(int record)
 }
 #endif
 
-INCLUDE_ASM("fe/messagecenter", func_001E4C78__22cOVState_MESSAGECENTERiiiUc);
+INCLUDE_ASM("fe/messagecenter", updateMessageRow__22cOVState_MESSAGECENTERiiiUc);
 #ifdef SKIP_ASM
-void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsigned char variant)
+void cOVState_MESSAGECENTER::updateMessageRow(int item, int row, int record, unsigned char variant)
 {
     char text[16];
     tMessageRecord* entry = &gCareerMessageRecords[record];
@@ -2090,7 +2090,7 @@ void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsign
         mFrom[row]->setMiscData(record);
     }
     if (entry->Flag == 1) {
-        func_001E4F70(row, record, variant);
+        setSeriesSubject(row, record, variant);
     } else if (mSubject[row] != 0) {
         mSubject[row]->setUnicodeStringByID(entry->SubjectKey);
         mSubject[row]->setVisible(true);
@@ -2124,9 +2124,9 @@ INCLUDE_RODATA("fe/messagecenter", D_0046E1A0);
 
 INCLUDE_RODATA("fe/messagecenter", D_0046E1C0);
 
-INCLUDE_ASM("fe/messagecenter", func_001E4F70__22cOVState_MESSAGECENTERiiUc);
+INCLUDE_ASM("fe/messagecenter", setSeriesSubject__22cOVState_MESSAGECENTERiiUc);
 #ifdef SKIP_ASM
-void cOVState_MESSAGECENTER::func_001E4F70(int row, int record, unsigned char variant)
+void cOVState_MESSAGECENTER::setSeriesSubject(int row, int record, unsigned char variant)
 {
     char name[48];
     if (isRecordOfKind(3, record)) {

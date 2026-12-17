@@ -831,10 +831,10 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
 }
 #endif
 
-INCLUDE_ASM("fe/hudradar", func_002105B0__Fi);
+INCLUDE_ASM("fe/hudradar", resetRadarRider__Fi);
 #ifdef SKIP_ASM
 
-void func_002105B0(int aiIndex)
+void resetRadarRider(int aiIndex) // descriptive name
 {
     gRadarRiderInfo[aiIndex].NeedsReset = 1;
 }

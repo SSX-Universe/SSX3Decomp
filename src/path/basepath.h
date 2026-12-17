@@ -97,7 +97,7 @@ public:
     /* 0x34 */ // vtable pointer
 };
 
-// A 16-byte record found by its first word, or its first two (func_0026A970, func_0026A920). The real name isn't
+// A 16-byte record found by its first word, or its first two (the two findKeyedRecord overloads in basepath.cpp). The real name isn't
 // known.
 struct tKeyedRecord {
     /* 0x0 */ int Key0;

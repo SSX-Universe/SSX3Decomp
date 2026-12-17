@@ -567,29 +567,29 @@ int cBENewRaceInterface::getLocationPeakSlot(int gameEvent)
 }
 #endif
 
-INCLUDE_ASM("be/beintnewrace", func_001458C8__FiUi);
+INCLUDE_ASM("be/beintnewrace", getDefaultGameMode__C19cBENewRaceInterface12eBEGameEvent);
 #ifdef SKIP_ASM
-// Maps a value from 0 to 13 to a small index (unnamed); 0 for the values in between and out of range.
-int func_001458C8(int unused, unsigned int value)
+// The game mode an event is played in (PSP name; the same switch as the PSP's, which asserts on a bad event).
+eBEGameMode cBENewRaceInterface::getDefaultGameMode(eBEGameEvent gameEvent) const
 {
-    switch (value) {
-    case 0:
-        return 0;
-    case 1:
-        return 1;
-    case 2:
-        return 3;
-    case 3:
-        return 2;
-    case 4:
-        return 5;
-    case 5:
-        return 6;
-    case 12:
-    case 13:
-        return 4;
+    switch (gameEvent) {
+    case kGAMEEVENT_RACE:
+        return kGAMEMODE_RACE;
+    case kGAMEEVENT_SLOPESTYLE:
+        return kGAMEMODE_SLOPESTYLE;
+    case kGAMEEVENT_SUPERPIPE:
+        return kGAMEMODE_HALFPIPE;
+    case kGAMEEVENT_BIGAIR:
+        return kGAMEMODE_BIGAIR;
+    case kGAMEEVENT_RIVALTIME:
+        return kGAMEMODE_TIMECHALLENGE;
+    case kGAMEEVENT_RIVALPOINTS:
+        return kGAMEMODE_PNTSCHALLENGE;
+    case kGAMEEVENT_FREERIDE:
+    case kGAMEEVENT_MISSION:
+        return kGAMEMODE_FREERIDE;
     }
-    return 0;
+    return kGAMEMODE_RACE;
 }
 #endif
 

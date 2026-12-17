@@ -2796,7 +2796,7 @@ void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx, const 
 
 INCLUDE_ASM("fe/ovstatehud", renderText__13cOVStateHUD1PP5cFontPCQ213cOVStateHUD1P7tHUDDefiifPCUsiPC8t2VectorT8PC5tARGBP5tRectii);
 #ifdef SKIP_ASM
-// The 16-bit string form of renderText above (func_001F1E28; the PSP has the wide overload of the one-element
+// The 16-bit string form of renderText above (the PSP has the wide overload of the one-element
 // renderText only): the same blend between elements idx1 and idx2, measured and drawn with the wide cFont calls.
 // Nothing in retail calls it.
 void cOVStateHUD1P::renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend,

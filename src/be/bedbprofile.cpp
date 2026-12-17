@@ -338,9 +338,9 @@ int cBEProfileLib::checkBoltRules(int boltID, int equip)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001520E8__13cBEProfileLibPi);
+INCLUDE_ASM("be/bedbprofile", checkRuleBolts__13cBEProfileLibPi);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_001520E8(int* found)
+int cBEProfileLib::checkRuleBolts(int* found)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int numBolts = db->getNumCharBolts(mCharacterID);
@@ -360,9 +360,9 @@ int cBEProfileLib::func_001520E8(int* found)
 }
 #endif
 
-INCLUDE_ASM("be/bedbprofile", func_001521F0__13cBEProfileLib);
+INCLUDE_ASM("be/bedbprofile", equipMissingDefaults__13cBEProfileLib);
 #ifdef SKIP_ASM
-int cBEProfileLib::func_001521F0()
+int cBEProfileLib::equipMissingDefaults()
 {
     int result = 1;
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
