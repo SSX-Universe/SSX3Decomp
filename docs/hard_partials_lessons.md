@@ -513,6 +513,8 @@ submission.
 | cInstanceNode::buildMeshMat | 99.48% → MATCH | PSP `animscalemult(child, scale, parent)` inline returning `child * scaled` with `scaledOffset` before `offset` + block-scoped first-mesh `scaledOffset` (`0x160` frame, 5.8) |
 | be/all_in_one_be `func_0015B028` | 50.02% → MATCH | `tBEProfileRow profileLib[3]` (`charProfile[10]`, direct member access in 13 `be/` users, 0 regressions) + `#include "worldpainter/worldpainterquery.h"` in retail position (5.11) |
 | util/all_in_one_util `func_002D2988` | 46.14% → 76.61% | `#include "worldpainter/worldpainterquery.h"` moved after curves & menu colours (5.11) |
+| CDVD_readstep | 98.78% → MATCH | clamp the `size` parameter in place instead of a separate `length` (the movz then frees one register less, so sched1 issues the earlier store first) |
+| cPS2GraphicsMan::WriteFogDraw | 96.58% → 99.86% | `bottom = y + height` after the first call: an add in a call's delay slot that is spilled right after the call was computed after the call (reorg fills from the fall-through); a call kept inside the TEX0 expression instead of a width local |
 
 ## Using the GameCube build (2026-12-14)
 
