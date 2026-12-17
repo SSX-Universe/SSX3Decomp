@@ -10,7 +10,11 @@ kinds of section go there:
   retail address; the section's base is that address minus the offset. All references of a section must agree.
 - .gnu.linkonce.r/d vtables that retail has in another unit's data (the class's key function or `#pragma
   implementation` is there): the symbol's retail address comes from the symbol files (symbol_addrs.txt,
-  linked_cxx_symbols.txt); the bytes stay those of the unit that holds them.
+  linked_cxx_symbols.txt), else from retail's code references, else from the one place retail holds its contents;
+  the bytes stay those of the unit that holds them. Switch tables of inline copies (.gnu.linkonce.r.<function>)
+  likewise, from the code references.
+- an inline unit's (src/inline/) .gnu.linkonce.t copies of inlines its INCLUDE_ASM lines don't name: retail has
+  them in another unit, at the function's address in the link.
 
     python3 scripts/unit_link_place.py <unit> [...]     print the lines for these units
     python3 scripts/unit_link_place.py                  every unit with such a section
@@ -45,6 +49,14 @@ def section_bases(unit, tobj, cobj, linked):
         crefs = cobj.refs(csec, coff, csize)
         for o, (sym, add, typ) in crefs.items():
             shndx = sym["st_shndx"]
+            if typ == D.R_MIPS_26 and isinstance(shndx, int) and cobj.secname(shndx).startswith(".gnu.linkonce.t.") \
+                    and o in trefs and trefs[o][0].name:
+                # a call of an inline copy: retail's call goes to its address
+                addrs = linked.lookup(trefs[o][0].name)
+                if len(addrs) == 1:
+                    off = sym["st_value"] if sym["st_info"]["type"] != "STT_SECTION" else add
+                    bases[cobj.secname(shndx)][next(iter(addrs)) - off] += 1
+                continue
             if not isinstance(shndx, int) or typ == D.R_MIPS_HI16 or not (
                     cobj.secname(shndx) in BSS or cobj.secname(shndx).startswith((".gnu.linkonce.d.", ".gnu.linkonce.r."))):
                 continue
@@ -66,6 +78,17 @@ def section_bases(unit, tobj, cobj, linked):
             # ldl/sdl, lwl/swl address the high byte of the unaligned unit in both objects
             bases[cobj.secname(shndx)][ta - off] += 1
     return bases, common
+
+
+def include_asm_names(unit):
+    """The function names of a unit's INCLUDE_ASM / INCLUDE_ASM_FILE lines (as configure.py reads them)."""
+    for ext in (".cpp", ".c"):
+        src = os.path.join(ROOT, "src", unit + ext)
+        if os.path.exists(src):
+            body = open(src, encoding="utf-8", errors="replace").read()
+            return [m.group(2) or m.group(1) for m in re.finditer(
+                r'^INCLUDE_ASM(?:_FILE)?\(\s*"[^"]*"\s*,\s*([^,)\s]+)\s*(?:,\s*([^,)\s]+)\s*)?\)', body, re.M)]
+    return []
 
 
 def find_in_retail(cobj, idx, linked, retail):
@@ -111,14 +134,36 @@ def main():
         has_common = any(s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON") for s in cobj.syms)
         tobj = D.Obj(u["target_path"])
         bases, common = section_bases(unit, tobj, cobj, linked)
+        owned = set(include_asm_names(unit)) if unit.startswith("inline/") else None
+        own = [(a + FILE_DELTA, n) for sec in (".rodata", ".data") for a, n, _d in ranges.get(unit, {}).get(sec, [])]
         for s in cobj.secs:
-            m = re.match(r"\.gnu\.linkonce\.[rd]\.(.+)$", s.name)
+            m = re.match(r"\.gnu\.linkonce\.([trd])\.(.+)$", s.name)
             if not m or not s["sh_size"]:
                 continue
+            kind, name = m.groups()
             idx = cobj.secs.index(s)
-            if not any(y.name == m.group(1) and y["st_shndx"] == idx for y in cobj.syms):
-                continue        # not a vtable or other data object of that name (a switch table of an inline copy)
-            addr = linked.files.get(m.group(1))
+            if kind == "t":
+                # an inline unit's copy of an inline that retail has elsewhere: its address in the link
+                if owned is None or name in owned:
+                    continue
+                addrs = linked.lookup(name)
+                if len(addrs) != 1 and len(bases.get(s.name, ())) == 1:
+                    addrs = set(bases[s.name])                  # where retail's calls go
+                if len(addrs) == 1:
+                    found.append((unit, s.name, next(iter(addrs)), s["sh_size"]))
+                elif args:
+                    problems.append((unit, f"{s.name}: {len(addrs)} addresses in the link"))
+                continue
+            if not any(y.name == name and y["st_shndx"] == idx for y in cobj.syms):
+                # the switch table of an inline copy: where retail's code refers to it
+                if len(bases.get(s.name, ())) == 1:
+                    addr = next(iter(bases[s.name]))
+                    if not any(a <= addr < a + n for a, n in own):
+                        found.append((unit, s.name, addr, s["sh_size"]))
+                elif args:
+                    problems.append((unit, f"{s.name}: no single reference from retail code"))
+                continue
+            addr = linked.files.get(name)
             if addr is None and len(bases.get(s.name, ())) == 1:
                 addr = next(iter(bases[s.name]))            # where retail's code refers to it
             if addr is None:
@@ -130,7 +175,6 @@ def main():
                         problems.append((unit, f"{s.name}: no retail address in the symbol files, "
                                                f"{len(hits)} places in retail with its contents"))
                     continue
-            own = [(a + FILE_DELTA, n) for sec in (".rodata", ".data") for a, n, _d in ranges.get(unit, {}).get(sec, [])]
             if not any(a <= addr < a + n for a, n in own):
                 found.append((unit, s.name, addr, s["sh_size"]))
         if not sizes and not has_common:
