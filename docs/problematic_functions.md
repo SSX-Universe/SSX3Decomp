@@ -1515,3 +1515,11 @@ before `p[0] = call`. Built before the texture stores, the 0x50000000 constant h
 order, so local-alloc gave it v0 ahead of the draw-state pointer (retail has the pointer in v0, the constant in v1).
 Other placements: before `if (queued)` 91.51%, at the top 90.79%, after the texture stores but before `start`
 98.61%, `call = 0x50000000; call |= ...` 98.57% (worker C).
+
+## REVISIT: $f4 inline asm in the sound core (user-approved exception, 2026-12-17)
+
+`SNDI_precalcaztospkrvol__Fv` (snd/cmn/satospkr), `MIX_setlowpass` (snd/mix/smixlowp) and `iSNDcalcvol__Fi` (snd/cmn/slib)
+match through `SNDI_ftoifast`/`SNDI_ftoiround` in include/snd.h, which convert in inline asm through a hard-coded `$f4`.
+Retail uses `$f4` as the conversion scratch only in these units. The asm sits between the library-code rule (EA code may use
+inline asm) and the ban on register pins, so the user accepted it as a REVISIT exception: review at the final cleanup, and
+replace it if a plain C form is found that gives `$f4`.

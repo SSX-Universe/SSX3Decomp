@@ -1148,6 +1148,8 @@ float SNDI_cos(float angle);
 // The PS2 code converts in inline asm through a fixed $f4: retail uses $f4 as the scratch only in the units
 // that convert this way (satospkr, slib, smixlowp), which the compiler never picks itself, and the asm is a
 // scheduling barrier and can't fill a delay slot, as retail's code shows.
+// REVISIT (user-approved exception, 2026-12-17): the asm hard-codes $f4, close to a register pin; review at the
+// final cleanup (docs/problematic_functions.md, "$f4 inline asm").
 // Truncates.
 static inline int SNDI_ftoifast(float value)
 {
