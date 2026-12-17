@@ -38,7 +38,7 @@ t4Matrix CamAxisFlip(0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f
 
 // Sets up camera.cpp's shake table before main (PSP name and type).
 struct cCamShakeValuesTableStaticInitializer {
-    cCamShakeValuesTableStaticInitializer() { initCamShakeValues(); }
+    cCamShakeValuesTableStaticInitializer() { InitCamShakeValuesTable(); }
 };
 static cCamShakeValuesTableStaticInitializer camShakeValuesTableStaticInitializer;
 
@@ -524,7 +524,7 @@ bool doRenderAirTargetGraph()
 
 INCLUDE_ASM("camera/race/racealgorithms", getAirPositionCamCSI__Fv);
 #ifdef SKIP_ASM
-// The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters).
+// The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters; PSP names).
 extern cCubicSplineInterpolant* positionCSI;
 extern cCubicSplineInterpolant* targetCSI;
 extern cCubicSplineInterpolant* halfpipeAngleCSI;

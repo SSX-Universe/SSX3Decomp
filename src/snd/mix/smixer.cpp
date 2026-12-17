@@ -387,9 +387,9 @@ void SNDMIX_setdrygain(int voice, int channel, float gain)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", MIX_setfxsendlevel__Fiif);
+INCLUDE_ASM("snd/mix/smixer", SNDMIX_setwetgain);
 #ifdef SKIP_ASM
-void MIX_setfxsendlevel(int voice, int bus, float gain)
+void SNDMIX_setwetgain(int voice, int bus, float gain)
 {
     sndmix.smv[voice].wetbusgain[bus] = gain;
     sndmix.smv[voice].gainchanged = 1;

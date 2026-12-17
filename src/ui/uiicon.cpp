@@ -20,14 +20,14 @@ void cUIIcon::setUIData(tUIBaseObject* data)
 }
 #endif
 
-INCLUDE_ASM("ui/uiicon", swapFloats__FRfT0);
+INCLUDE_ASM("ui/uiicon", SwapFloats__FPfT0);
 #ifdef SKIP_ASM
-// Swaps two floats.
-void swapFloats(float& a, float& b)
+// Swaps two floats (PSP name and signature).
+void SwapFloats(float* pA, float* pB)
 {
-    float t = a;
-    a = b;
-    b = t;
+    float temp = *pA;
+    *pA = *pB;
+    *pB = temp;
 }
 #endif
 
@@ -79,10 +79,10 @@ void cUIIcon::render2D(float x, float y)
     }
 
     if (mAttrIcon.mIconFlip) {
-        swapFloats(vertices[0].u, vertices[1].u);
-        swapFloats(vertices[0].v, vertices[1].v);
-        swapFloats(vertices[2].u, vertices[3].u);
-        swapFloats(vertices[2].v, vertices[3].v);
+        SwapFloats(&vertices[0].u, &vertices[1].u);
+        SwapFloats(&vertices[0].v, &vertices[1].v);
+        SwapFloats(&vertices[2].u, &vertices[3].u);
+        SwapFloats(&vertices[2].v, &vertices[3].v);
     }
 
     for (char i = 0; i < mAttrIcon.mIconRotate; i++) {

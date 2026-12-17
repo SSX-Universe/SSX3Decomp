@@ -1263,7 +1263,7 @@ void cFEStateCareerStats::setupRacePlatinumMedalsList()
             }
             sprintf(text, "time%d", i);
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(text)));
-            widget->setAsciiString(formatTime(goal));
+            widget->setAsciiString(getTimeString(goal));
             sprintf(medalName, "race_medal%d", i);
             if (mbitOwnedRaceMedal & (1 << event)) {
                 showObjSafe(medalName);

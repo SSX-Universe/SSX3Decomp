@@ -138,7 +138,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topTime")));
-    text->setAsciiString(formatTime(score->getCurrentHighScore(0)));
+    text->setAsciiString(getTimeString(score->getCurrentHighScore(0)));
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
     cAudioInterface::bxAudio()->PlayPreEventSpeech();
 }
@@ -524,7 +524,7 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordTime"));
         int best = score->getCurrentHighScore(0);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));
-        text->setAsciiString(formatTime(best));
+        text->setAsciiString(getTimeString(best));
     } else {
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordScore"));
         int best = score->getCurrentHighScore(0);
@@ -868,7 +868,7 @@ bool cOVState_RIVAL_PREEVENT::onGainTransition(bool gained)
         case kGAMEEVENT_TIME_PEAK3: {
             thing = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("timescoretobeat")));
             int seconds = gameMode->getTimeLimitSec();
-            strcpy(number, formatTime(seconds));
+            strcpy(number, getTimeString(seconds));
             unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
             strcpy(title, "%s %s");
             sprintf(text, title, label, number);

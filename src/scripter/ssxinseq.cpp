@@ -76,7 +76,7 @@ tSSXHeaderCameraManual* GetSSXCameraManualHeader(cScriptPlayerEntity* entity)
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManualHeader__FP19cScriptPlayerEntityi);
 #ifdef SKIP_ASM
-// The header of one variation, for one of the typed header getters (unnamed).
+// The header of one variation, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraManualHeader(cScriptPlayerEntity* entity, int variation)
 {
     return entity->GetHeader(variation);
@@ -85,10 +85,10 @@ const char* GetSSXCameraManualHeader(cScriptPlayerEntity* entity, int variation)
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManualHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraManualHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 
@@ -127,10 +127,10 @@ const char* GetSSXCameraTargetHeader(cScriptPlayerEntity* entity, int variation)
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraTargetHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraTargetHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 
@@ -169,10 +169,10 @@ const char* GetSSXCameraSubjectHeader(cScriptPlayerEntity* entity, int variation
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraSubjectHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraSubjectHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 
@@ -211,10 +211,10 @@ const char* GetSSXCameraAlgorithmicHeader(cScriptPlayerEntity* entity, int varia
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraAlgorithmicHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraAlgorithmicHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 
@@ -252,10 +252,10 @@ const char* GetSSXCameraManagerHeader(cScriptPlayerEntity* entity, int variation
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManagerHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXCameraManagerHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 
@@ -287,10 +287,10 @@ tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* entity, int variation)
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXActorHeader__FPCcii);
 #ifdef SKIP_ASM
-// The header of an entity's variation in raw script data, for one of the typed header getters (unnamed).
+// The header of an entity's variation in raw script data, for one of the typed header getters (PSP DWARF declares this overload).
 const char* GetSSXActorHeader(const char* data, int entity, int variation)
 {
-    return getEntityHeader(getEntity(data, entity), variation);
+    return cScriptPlayerEntity::GetHeader(cScriptPlayerMain::GetEntityScriptData(data, entity), variation);
 }
 #endif
 

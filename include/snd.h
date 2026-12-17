@@ -249,7 +249,7 @@ int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its bu
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
 // outstanding frames, and its outstanding frames.
 int SNDPKTPLAY_framesoutstanding(int chan);
-int SNDPKTPLAYI_outstandingframes(int chan);
+int SNDPKTPLAY_hardwareframesoutstanding(int chan);
 int SNDPKTPLAY_purge(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
 int SNDPKTPLAY_submit(int chan, struct SNDPACKET* packet); // returns the packet handle, or -13 when full
 int SNDPKTPLAY_submitspace(int chan);
@@ -394,6 +394,7 @@ void MIXI_initunpackxa(void);
 void MIXI_initunpackmt(void);
 void SNDMIX_setmasterlowpass(float leakage);
 void SNDMIX_setdrygain(int voice, int channel, float gain);
+void SNDMIX_setwetgain(int voice, int bus, float gain); // FIFA 2005 and PSP name
 // Links a node into a filter chain by its priority.
 void SFILTER_add(SFILTERNODE** phead, SFILTERNODE* psfn);
 void SFILTER_remove(SFILTERNODE** phead, SFILTERNODE* psfn);
@@ -421,8 +422,8 @@ void SNDMIXI_sendfxtoiop(int n); // PS2-only; SNDDRV_setupiopfx installs it
 void MIX_setclip(int voice, int level); // PS2-only (snd/mix/smixclip)
 void MIX_filteradd(int voice, int channel, struct SNDFILTERDEF* desc); // MOH: plain
 void MIX_filterremove(int voice, int order); // SNDPLATFORM_filterremove calls it
-int SFILTER_release(SFILTERNODE* node); // snd/mix/sfilter.c
-void SFILTER_releasegraph(SFILTERNODE* node);
+int SFILTER_destroy(SFILTERNODE* node); // snd/mix/sfilter.c (PSP DWARF names, inlined there)
+void SFILTER_cleanup(SFILTERNODE* node);
 int SFILTER_disconnect(SFILTERNODE* source, SFILTERNODE* target, int output, int input);
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
 void SNDDRV_freegroupvoice(void* voice); // frees a mixer voice, given as its index (the mixer's voice-done callback)
@@ -950,7 +951,6 @@ float SNDI_rootof1plusx(float x);
 int SNDI_findmult16(int value1, int value2);
 int SNDI_cheapsqrt(int value);
 int SNDI_findprime(int rate, int time);
-void MIX_setfxsendlevel(int voice, int bus, float gain);
 void SFILTER_unpackfinit(void* pupsin, UNPACKINITPARAMS* pupip);
 void SFILTER_unpacklfinit(void* pstate, UNPACKINITPARAMS* pupip);
 void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip);

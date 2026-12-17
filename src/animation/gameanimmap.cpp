@@ -530,9 +530,9 @@ INCLUDE_RODATA("animation/gameanimmap", D_0048CF80);
 INCLUDE_RODATA("animation/gameanimmap", D_0048CF98);
 INCLUDE_RODATA("animation/gameanimmap", D_0048CFB0);
 
-INCLUDE_ASM("animation/gameanimmap", compareAnimSlots__FPCvT0);
+INCLUDE_ASM("animation/gameanimmap", gameanimcmp__FPCvT0);
 #ifdef SKIP_ASM
-int compareAnimSlots(const void* a, const void* b)
+int gameanimcmp(const void* a, const void* b)
 {
     int slotA = *static_cast<const int*>(a);
     int slotB = *static_cast<const int*>(b);
@@ -565,7 +565,7 @@ void cGameAnimMap::initMap()
         GameAnimSort[i] = i;
     }
     gameanimcmphack = GameAnimHashes;
-    qsort(GameAnimSort, kGAD_Num, sizeof(GameAnimSort[0]), compareAnimSlots);
+    qsort(GameAnimSort, kGAD_Num, sizeof(GameAnimSort[0]), gameanimcmp);
     gameanimcmphack = 0;
     memset(GameAnimMap, -1, sizeof(GameAnimMap));
 }

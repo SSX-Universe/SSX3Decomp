@@ -47,7 +47,7 @@ public:
 #include "ui/uiicon.h"
 #include <stdio.h>
 
-char* formatTime(int time); // fe/ovstates.h: a time in seconds as "m:ss" (unnamed); not included for its .sdata literal
+char* getTimeString(int time); // fe/ovstates.h: a time in seconds as "m:ss" (PSP name); not included for its .sdata literal
 
 inline cFELoadState::~cFELoadState() {}
 
@@ -217,7 +217,7 @@ inline void cFELoadState::InitwidgetMultiP(char player)
             if (label) {
                 label->setVisible(true);
             }
-            strcpy(text, formatTime(seconds)); // descriptive name
+            strcpy(text, getTimeString(seconds));
         } else {
             unsigned int points = cGameModeMan::uiFinalScores[newPlayer->getHumanRider(player != 0)];
             cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("Score"));

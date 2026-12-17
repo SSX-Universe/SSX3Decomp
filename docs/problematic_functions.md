@@ -608,7 +608,7 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 
 `Quit`, `Halting` and `LoadModule` are declared `volatile`. The timer thread, the load thread, the interrupt
 handler and the main thread share them, so this is probably what the original did. Without it, `halt` and
-`init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `loadThread`
+`init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `_loadThreadFunc`
 uses `beqzl` (88.97%).
 
 ## ai/motion/groundmotion: setupGroundVectors__13cGroundMotionR14tIntersectInfoRf (97.68%)

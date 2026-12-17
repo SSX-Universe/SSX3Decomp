@@ -65,13 +65,13 @@ extern const char* kOverlayOptionLabelNames[];
 // less is small data, which gives retail's gp-relative access. The real size isn't known.
 extern int kSimpleOverlayOptions[2];
 
-// The text formatTime returns, and a flag the pause menu clears (unnamed globals).
+// The text getTimeString returns, and a flag the pause menu clears (unnamed globals).
 extern char gTimeString[];
 
-INCLUDE_ASM("fe/ovstates", formatTime__Fi);
+INCLUDE_ASM("fe/ovstates", getTimeString__Fi);
 #ifdef SKIP_ASM
-// A time in seconds as text: minutes and seconds, punctuated for the language option.
-char* formatTime(int time)
+// A time in seconds as text: minutes and seconds, punctuated for the language option (PSP name).
+char* getTimeString(int time)
 {
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     int minutes = time / 60;
