@@ -9890,9 +9890,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | Matching | 100.00% | 64 |
 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | Matching | 100.00% | 64 |
 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | Matching | 100.00% | 72 |
-| `GetRingRecord(tHistoryRing *, int, char **, char **, char **)` | Matching | 100.00% | 80 |
-| `ReadRingEntry(tHistoryRing *, int, t4Vector *, t4Vector *, tPackedWord *)` | Matching | 100.00% | 104 |
-| `ReadRingWord(tPackedWord*, tHistoryRing*, int)` | Matching | 100.00% | 72 |
+| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector const *&, t4Vector const *&, tByteColour const *&) const` | Matching | 100.00% | 80 |
+| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector &, t4Vector &, tByteColour &) const` | Matching | 100.00% | 104 |
+| `cDynamicColourEmitter::getSubEmitterColour(int) const` | Matching | 100.00% | 72 |
 
 ### `inline/particlenode_361D50`
 
@@ -16089,8 +16089,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `buildSinTable(float*)` | Matching | 100.00% | 112 |
-| `tVifPacket::openUnpack(int, int, int, int)` | Matching | 100.00% | 56 |
-| `tVifPacket::closeUnpack(int)` | Matching | 100.00% | 368 |
+| `cDMABuffer::openUnpack(int, int, int, int)` | Matching | 100.00% | 56 |
+| `cDMABuffer::closeUnpack(int)` | Matching | 100.00% | 368 |
 | `func_00393008(const char*, ...)` | Matching | 100.00% | 64 |
 | `func_00393048(int, int)` | Partial | 98.11% | 3936 |
 
