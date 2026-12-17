@@ -138,7 +138,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 101 | `D_0045A628` | 0x0045A628 | `cBEBoltDB::compactTables` | "Game Bolts" allocation label for the compacted tables. |
 | 102 | `D_004A3570` | 0x004A3570 | `cMusicSys::cMusicSys` | "GLOBAL" section of music.inf. |
 | 103 | `D_004A35A8` | 0x004A35A8 | `cMusicSys::cMusicSys` | Empty string used to initialise display names, artists and albums. |
-| 104 | `D_00478078` | 0x00478078 | `cOVStateHUD1P::onUpdate` | Per-event HUD display flags indexed by cGameEvent. |
 | 105 | `D_00477120` | 0x00477120 | `cOVStateHUD1P::onUpdate` | 1P HUD definition 56 for the large radio text. |
 | 106 | `D_00476BEC` | 0x00476BEC | `cOVStateHUD1P::onUpdate` | 1P HUD definition 19 for slopestyle places. |
 | 107 | `D_004A2138` | 0x004A2138 | `cOVStateHUD1P::onUpdate` | Shared "%d" score format string. |
@@ -254,8 +253,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   are in use (zero in the data; the PSP asserts there, then loads a global too).
 - `0x001567B8` `cBEProfileLib::initAll(int)`: calls init(record, index, argument) on each of the ten character records of a profile row (cBELibrary::newProfile passes 1; loadData calls it too).
 - `ReplayMusicStop` (cSSXAudio member, sound/ssxMusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
-- ai/control/handplantcontrol: `D_00459FC8` is [eHandplantMode][eHandplantType] pairs of (tAIAnimID, int unknown); gainFocus reads
-  the animation id.
 - replay/playbackman: `kPlaybackPath` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
@@ -953,7 +950,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `D_00442998` (main/loadscreens .data, after kLoadScreenLocationPictureNames) and `D_00445E60` (wscript/wscriptfunc .data, after GetScriptSectionMode's sModes `D_00445E40`): int tables that no code references (32 entries of 0..6 and -1; {0x3C, 0x3D, 0x3E, 0}). Defined in their units as data; no PSP or July 17 name found.
 - `D_004A0FD8` (ai/ridermetrix .sdata): the string "Air", gStrTrickNameLand[1]. It is a named char array, not a literal, because ai/ai's `D_00459D70` (.rodata, next to ControlStateNames, unreferenced by code) points at it too: both units were one ai unity unit in retail, sharing the literal. Name it with D_00459D70 once that table is known.
 - `D_00450D78` (realcore/system/cmn/realexit .data, `int[10]`): ten zero words after exitfunctions; nothing in the game reads them.
-- `D_00450DA4` (realcore/system/cmn/realexit .data): the flag DEBUG_break traps on.
 - `D_00450C40` (realcore/file/ps2/filedev .data, -1): the host file descriptor FILEDEV_readexec last read (with hostreadpos); FILEDEV_close resets it.
 - `D_00450C54` (realcore/file/ps2/filedev .data): the word after hostdevice; nothing reads it.
 - `D_00450DF0`, `D_00450DF4` (realcore/system/cmn/timer .data): two zero words after timerlastelapsed; nothing reads them.

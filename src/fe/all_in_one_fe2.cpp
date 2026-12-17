@@ -1254,7 +1254,7 @@ INCLUDE_RODATA("fe/all_in_one_fe2", D_00476890);
 
 INCLUDE_RODATA("fe/all_in_one_fe2", D_004768A0);
 
-INCLUDE_RODATA("fe/all_in_one_fe2", D_004768B0);
+INCLUDE_RODATA("fe/all_in_one_fe2", gHUD1P);
 
 INCLUDE_RODATA("fe/all_in_one_fe2", D_00476940);
 

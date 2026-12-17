@@ -22,12 +22,12 @@ int MEMSYS_validaddress(const void* address, int size, int flags)
 #endif
 INCLUDE_ASM("realcore/system/cmn/validadr", DEBUG_break__Fv);
 #ifdef SKIP_ASM
-extern int D_00450DA4;
+extern int debugexit;
 
-// Unnamed: traps (break) when the flag D_00450DA4 is set.
+// Traps (break) when the flag debugexit is set.
 void DEBUG_break()
 {
-    if (D_00450DA4 != 0) {
+    if (debugexit != 0) {
         __asm__ volatile("break 0, 6");
     }
 }

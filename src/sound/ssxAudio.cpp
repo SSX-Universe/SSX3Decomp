@@ -1010,7 +1010,7 @@ INCLUDE_RODATA("sound/ssxAudio", kRoleToFilterEnumMappingTable);
 const int kRoleToFilterEnumMappingTable[22] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 0, 0, 0, 0, 0};
 #endif
 
-INCLUDE_RODATA("sound/ssxAudio", D_00482660);
+INCLUDE_RODATA("sound/ssxAudio", kLocationToSectionConvTable);
 
 INCLUDE_RODATA("sound/ssxAudio", D_004826C0);
 

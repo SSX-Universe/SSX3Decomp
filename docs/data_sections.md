@@ -232,7 +232,7 @@ On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,
   the table is defined in sfxrevc by position (between sdefaultspeakers' layouts and sndchannelmap).
 
 Later the same afternoon (to 344,096): decoder/ps2/gethdr (the reference decoder's tables: `scan` as `[2][64]`, the
-unreferenced colour conversion table `D_0044C2F8` (store.c's Inverse_Table_6_9) and the temporal reference words;
+unreferenced colour conversion table `Inverse_Table_6_9` (store.c's name) and the temporal reference words;
 the last 8 bytes stay asm, as they are Update_Temporal_Reference_Tacking_Data's function statics),
 cWorldCache::m_SectionLoadPriority (world/worldcache), snd/cmn/stpparse, spantoaz, srandom (SNDIrandseedorig only:
 the 88 zero bytes after it stay asm), shape/cmn/shpmemalloc and snd/cmn/ssysinit, ssysreal, sserver, smidi and

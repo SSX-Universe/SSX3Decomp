@@ -576,7 +576,7 @@ extern const char* kpScriptMasterTableDebugFilename;
 extern const char* kScriptMainDataBankFilename;
 
 // The world section of each race location (unnamed table in .rodata).
-extern const eBESectionID D_00482660[23];
+extern const eBESectionID kLocationToSectionConvTable[23];
 
 // The AI index of the rider in each place of the last race (unnamed; cGameModeMan::iCharRank in the PSP build).
 

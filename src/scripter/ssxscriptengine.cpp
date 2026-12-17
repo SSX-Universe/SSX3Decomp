@@ -59,12 +59,12 @@ struct tNISSequenceStep {
     /* 0x0 */ eSSXScriptCategory category;
     /* 0x4 */ int viewIndex;
 };
-extern const tNISSequenceStep D_00481E48[];
-extern const tNISSequenceStep D_00481E68[];
-extern const tNISSequenceStep D_00481E80[]; // the network game's start sequence
+extern const tNISSequenceStep kTrackStartSequenceWC[];
+extern const tNISSequenceStep kTrackStartSequenceSE[];
+extern const tNISSequenceStep kTrackStartSequenceMPNet[]; // the network game's start sequence
 
 // One start sequence per game path.
-const tNISSequenceStep* kNISStartSequences[4] = {D_00481E48, D_00481E68, D_00481E68, 0};
+const tNISSequenceStep* kpFlyInScriptSequenceTable[4] = {kTrackStartSequenceWC, kTrackStartSequenceSE, kTrackStartSequenceSE, 0};
 // A table of 256 ints that no decompiled code reads.
 int D_00445498[256] = {
     0x23, 0x25, 0x26, 0x28, 0x29, 0x29, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x31, 0x32, 0x33,
@@ -2611,11 +2611,11 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
     case 0: {
         cBE::getBE()->getInterface(kInt_Newrace);
         // Pairs of script category and view, ending with a negative category.
-        const tNISSequenceStep* sequence = kNISStartSequences[cBENewRaceInterface::newRace.cGamePath];
+        const tNISSequenceStep* sequence = kpFlyInScriptSequenceTable[cBENewRaceInterface::newRace.cGamePath];
         cBENetworkInterface* network =
             static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
         if (network->getIsNetworkGame()) {
-            sequence = D_00481E80;
+            sequence = kTrackStartSequenceMPNet;
         }
         if (sequence) {
             for (int i = 0; sequence[i].category >= 0; i++) {
@@ -2999,7 +2999,7 @@ void cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int anchorIndex,
     if (section == 50) {
         eBELocationID location =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
-        section = D_00482660[location];
+        section = kLocationToSectionConvTable[location];
     }
     tResourceID* anchorTable = mpAnchorTableDB[section];
     if (anchorTable == 0) {
@@ -3050,11 +3050,11 @@ void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info)
 }
 #endif
 
-INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E48);
+INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceWC);
 
-INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E68);
+INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceSE);
 
-INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E80);
+INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceMPNet);
 
 INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E90);
 

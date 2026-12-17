@@ -507,7 +507,7 @@ static inline bool updateAnimPlayOnce(float& frame, float rate, float max)
 
 INCLUDE_ASM("fe/ovstatehud", onUpdate__13cOVStateHUD1P);
 #ifdef SKIP_ASM
-extern const unsigned int D_00478078[]; // the HUD parts each game event shows (mRenderFlags bits), by event
+extern const unsigned int kGameEventHUDElem[]; // the HUD parts each game event shows (mRenderFlags bits), by event
 extern const cOVStateHUD1P::tHUDDef D_00477120; // HUD element 56 (1P table): the big radio text
 extern const cOVStateHUD1P::tHUDDef D_00476BEC; // HUD element 19 (1P table): the slopestyle places
 extern const char* kpBigRadioFirstLine; // the big radio box's first line
@@ -529,7 +529,7 @@ void cOVStateHUD1P::onUpdate()
     t2Vector scale;
     t2Vector small;
     cBE::getBE()->getInterface(kInt_Newrace);
-    mRenderFlags = D_00478078[cBENewRaceInterface::newRace.cGameEvent] | (mRenderFlags & 0x70000);
+    mRenderFlags = kGameEventHUDElem[cBENewRaceInterface::newRace.cGameEvent] | (mRenderFlags & 0x70000);
     cGameModeMan* gameModeMan = SSXApp->getGameManager();
     int mode = cBENewRaceInterface::newRace.cGameMode;
     int heatScores = false;
@@ -1195,7 +1195,7 @@ extern const tARGB kRiderStatusValueMsgColour; // the time bonus
 extern const tARGB kOppPointDiffBehindColour; // red, amber and green for the point and time differences
 extern const tARGB kOppPointDiffJustBehindColour;
 extern const tARGB kOppPointDiffAheadColour;
-extern const cOVStateHUD1P::tHUDDef D_004768B0[kHUD_Num]; // the one player HUD layout
+extern const cOVStateHUD1P::tHUDDef gHUD1P[kHUD_Num]; // the one player HUD layout
 extern const cOVStateHUD1P::tHUDDef D_004773F0[kHUD_Num]; // the split screen HUD layout
 
 // The race's AI (PSP name; a file-local helper there too).
@@ -1255,7 +1255,7 @@ void cOVStateHUD1P::onRender2D()
     const tBarConfig* wipeoutBar;
     if (numViews == 1) {
         uberBar = &mBoostMeterConfig[0];
-        defs = D_004768B0;
+        defs = gHUD1P;
         wipeoutBar = &mWipeoutMeterConfig1P;
     } else {
         uberBar = &mBoostMeterConfig[1];

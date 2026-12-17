@@ -66,7 +66,7 @@ unsigned int calcChecksum(const unsigned char* bytes, int count)
 }
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478078);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kGameEventHUDElem);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780B0);
 #ifdef SKIP_ASM
@@ -85,15 +85,15 @@ INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478110);
 extern const int D_00478110[12] = {14, 5, 8, 11, 15, 6, 9, 12, 16, 7, 10, 13};
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478140);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseFreerideMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478160);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseCompeteMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478178);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseBigChallengeMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478190);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseSpokeMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781A8);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gQuickPlayMenu);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781C0);
 
