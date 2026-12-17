@@ -81,13 +81,14 @@ char D_004A10F0[] = "Grass";
 char D_004A10F8[] = "%d:%d%d";
 #endif
 
-INCLUDE_ASM("ai/rider", initTerminalVelocityTable__Fv);
+INCLUDE_ASM("ai/rider", InitTerminalVelocityTable__Fv);
 #ifdef SKIP_ASM
 // The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:
-// updateTerminalVelocity interpolates it. No PSP name.
+// updateTerminalVelocity interpolates it.
 extern float gTerminalVelocityTable[2][3][4][2];
 
-void initTerminalVelocityTable()
+// PSP name (ai/topspeed.cpp, called by cTerminalVelocityTableStaticInitializer there too).
+void InitTerminalVelocityTable()
 {
     for (int attrib = 0; attrib < 2; attrib++) {
         for (int surface = 0; surface < 3; surface++) {
@@ -168,12 +169,13 @@ void cRider::updateTerminalVelocity()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", compareLoadNames__FPCcT0);
+INCLUDE_ASM("ai/rider", riderLoaderCmp__FPCvT0);
 #ifdef SKIP_ASM
-// Case-insensitive name compare used by the rider part loaders (populateMdlLoadList, populateTexLoadList).
-int compareLoadNames(const char* a, const char* b)
+// qsort comparator for the rider part loaders' tRiderLoader lists (populateMdlLoadList, populateTexLoadList):
+// a case-insensitive compare of the file names they start with (PSP name).
+int riderLoaderCmp(const void* a, const void* b)
 {
-    return strcasecmp(a, b);
+    return strcasecmp(static_cast<const char*>(a), static_cast<const char*>(b));
 }
 #endif
 
@@ -331,7 +333,7 @@ void cRider::populateMdlLoadList(tCharBolt** bolts, int count)
         MdlTexLoader->addMdlFile((*bolts)->ModelPath);
     }
     qsort(MdlTexLoader->LoadList, MdlTexLoader->MdlLoadNum, sizeof(tRiderLoader),
-          reinterpret_cast<int (*)(const void*, const void*)>(compareLoadNames));
+          riderLoaderCmp);
 }
 #endif
 
@@ -359,7 +361,7 @@ void cRider::populateTexLoadList(tCharBolt** bolts, int count)
         }
     }
     qsort(&MdlTexLoader->LoadList[MdlTexLoader->MdlLoadNum], MdlTexLoader->TexLoadNum, sizeof(tRiderLoader),
-          reinterpret_cast<int (*)(const void*, const void*)>(compareLoadNames));
+          riderLoaderCmp);
 }
 #endif
 

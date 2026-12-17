@@ -75,7 +75,7 @@ enum tOVStateEnum {
 class cKeyboardPopup;
 
 // A time in seconds as text (unnamed).
-char* formatTime(int time); // descriptive name
+char* getTimeString(int time); // PSP name
 
 // Manages the overlay states. Its unit isn't split yet; only what decompiled code uses is declared.
 class cOVStateManager {

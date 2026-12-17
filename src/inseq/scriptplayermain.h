@@ -31,6 +31,8 @@ public:
     int GetNumEntities() { return mpSystemHeader->numEntities; }
     static unsigned int GetProjectID(const char* pData);
     static unsigned int GetDataSize(const char* pData);
+    // The raw data of entity entityIndex in a script block (PSP DWARF name, inlined there).
+    static const char* GetEntityScriptData(const char* pScriptData, int entityIndex);
     void SetLoop(bool loopScript);
     // Plays the script from the start up to its jump frame with comm as the temporary interface.
     void Preview(cInSeqComm* comm);

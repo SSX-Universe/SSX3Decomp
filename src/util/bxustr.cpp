@@ -163,10 +163,10 @@ void sprintf(unsigned short* dest, const char* format, ...)
 }
 #endif
 
-INCLUDE_ASM("util/bxustr", strToLower__FPc);
+INCLUDE_ASM("util/bxustr", strtolower__FPc);
 #ifdef SKIP_ASM
-// Makes the string's ASCII letters lower case.
-void strToLower(char* string)
+// Makes the string's ASCII letters lower case (PSP name: the PSP DWARF declares strtolower(char*) in bxustr).
+void strtolower(char* string)
 {
     while (*string) {
         if (*string >= 'A' && *string <= 'Z') {

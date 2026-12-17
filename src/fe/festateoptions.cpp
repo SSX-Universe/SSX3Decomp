@@ -46,8 +46,8 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include <string.h>
 #include "argb.h"
 
-// Lower-cases a string in place (src/util/bxustr).
-void strToLower(char* string);
+// Lower-cases a string in place (src/util/bxustr; PSP name).
+void strtolower(char* string);
 
 extern const char D_0045DE00[];
 extern const char D_0045DE10[];
@@ -141,7 +141,7 @@ int CheatToggle(const char* code)
     cBEBoltInterface* bolt = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     char buffer[0x80];
     strcpy(buffer, code);
-    strToLower(buffer);
+    strtolower(buffer);
 
     if (GetHashValue32(buffer) == 0x7E68D) { // "worm"
         for (int i = 0; i < 10; i++) {

@@ -3002,7 +3002,7 @@ void cUITemplate_MAP::setupLocationInfo()
         if (mSelectedEvent == kMAPEVENT_RACE) {
             label->setUnicodeStringByID(GetHashValue32("kT_CMNTopTime"));
             int best = score->getHighScore(0, location.location, location.gameEvent);
-            value->setAsciiString(formatTime(best));
+            value->setAsciiString(getTimeString(best));
             if (best == 0) {
                 value->setAsciiString("-");
             }

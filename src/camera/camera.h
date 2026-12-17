@@ -25,9 +25,9 @@ enum eCamShakeType {
 extern float kCamShakeValues[eCST_Num][4];
 // Per shake type, passed to updateCameraShake (PSP name kCamShakeDependsOnDistance).
 extern bool kCamShakeDependsOnDistance[eCST_Num];
-// Sets kCamShakeValues and kCamShakeDependsOnDistance for every shake type (unnamed; the race chase algorithm
-// calls it).
-void initCamShakeValues();
+// Sets kCamShakeValues and kCamShakeDependsOnDistance for every shake type (PSP name; the race chase algorithm's
+// cCamShakeValuesTableStaticInitializer calls it).
+void InitCamShakeValuesTable();
 class cManualCameraController;
 class cChaseCameraController;
 class cScriptCameraController;

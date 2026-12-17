@@ -309,9 +309,9 @@ void cFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
 }
 #endif
 
-INCLUDE_ASM("camera/camera", initCamShakeValues__Fv);
+INCLUDE_ASM("camera/camera", InitCamShakeValuesTable__Fv);
 #ifdef SKIP_ASM
-void initCamShakeValues()
+void InitCamShakeValuesTable()
 {
     kCamShakeValues[eCST_Avalanche][0] = 0.05f;
     kCamShakeValues[eCST_Avalanche][1] = 0.01f;

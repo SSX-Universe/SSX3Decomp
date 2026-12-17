@@ -116,9 +116,11 @@ public:
     void* SetUserData(void* userData);
     int GetCurrVariation();
     int GetNumVariations();
-    // These two read raw entity data.
+    // These read raw entity data (GetHeader and GetDataSize: PSP DWARF names, inlined there).
     static int GetNumVariations(const char* pData);
     static int GetType(const char* pData);
+    static const char* GetHeader(const char* pScriptData, int varIndex);
+    static unsigned int GetDataSize(const char* pScriptData);
     unsigned int GetDataSize();
     int GetNumFrames(); // descriptive name
     int GetScriptLength();

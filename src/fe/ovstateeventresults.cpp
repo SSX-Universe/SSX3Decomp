@@ -565,7 +565,7 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
                     gaveUp = true;
                 } else if (gameMode == kGAMEMODE_RACE || gameMode == kGAMEMODE_TIMECHALLENGE) {
                     text->setAsciiString(
-                        formatTime(static_cast<unsigned int>(modes->getScore(rider) * (1.0f / 60.0f))));
+                        getTimeString(static_cast<unsigned int>(modes->getScore(rider) * (1.0f / 60.0f))));
                 } else {
                     unsigned int points = modes->getScore(rider);
                     sprintf(text2.ascii, "%d", points);
@@ -913,7 +913,7 @@ void cOVState_RACE_FINISHOV::onCreateScreen()
 
     cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("pointstotal"));
     static_cast<cUIText*>(widget)->setAsciiString(
-        formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[human] * (1.0f / 60.0f))));
+        getTimeString(static_cast<unsigned int>(cGameModeMan::uiFinalScores[human] * (1.0f / 60.0f))));
     char name[0x20];
     for (int place = 1; place < 7; place++) {
         sprintf(name, "place%d", place);
@@ -1266,12 +1266,12 @@ void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
     if (static_cast<unsigned int>(kind) < 3) {
         targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNTimeToBeatColon"));
         label->setUnicodeStringByID(GetHashValue32("kT_OVRCMNYourTimeColon"));
-        target->setAsciiString(formatTime(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
+        target->setAsciiString(getTimeString(static_cast<unsigned int>(modes->uiTimeLimit * (1.0f / 60.0f))));
         if (cGameModeMan::bDidNotFinish[0]) {
             result->setAsciiString("DNF");
         } else {
             result->setAsciiString(
-                formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[0] * (1.0f / 60.0f))));
+                getTimeString(static_cast<unsigned int>(cGameModeMan::uiFinalScores[0] * (1.0f / 60.0f))));
         }
     } else {
         targetLabel->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreToBeatColon"));

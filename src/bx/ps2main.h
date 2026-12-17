@@ -84,12 +84,13 @@ public:
     virtual void halt();
     virtual void signalHalt();
     void waitHalt();
-    // The interrupt handler's callback; signals the timer thread.
-    static void timerTick(); // descriptive name
-    // The timer thread (PSP name).
-    static void _timerFunction(void* arg);
-    // The load thread.
-    static void loadThread(void* arg); // descriptive name
+    // The interrupt handler's callback; signals the timer thread (PSP name: the PSP's static
+    // cPSPExecutionMan::_timerFunction does the same).
+    static void _timerFunction();
+    // The timer thread and the load thread. PSP names; the PSP has them as free functions
+    // (_timerThreadFunc, _loadThreadFunc in bx/pspmain.cpp, after _timerFunction).
+    static void _timerThreadFunc(void* arg);
+    static void _loadThreadFunc(void* arg);
 
     /* 0x0000C */ int HaltSema;
     /* 0x00010 */ int MainThreadId;

@@ -116,7 +116,7 @@ void cPS2ExecutionMan::init(int)
     ThreadParam thread;
     memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
-    thread.entry = loadThread;
+    thread.entry = _loadThreadFunc;
     thread.stack = LoadStack;
     thread.stackSize = sizeof(LoadStack);
     thread.initPriority = MainThreadPriority + 1;
@@ -135,7 +135,7 @@ void cPS2ExecutionMan::init(int)
     TimerSema = CreateSema(&sema);
     memset(&thread, 0, sizeof(thread));
     thread.status = 0x10;
-    thread.entry = _timerFunction;
+    thread.entry = _timerThreadFunc;
     thread.stack = TimerStack;
     thread.stackSize = sizeof(TimerStack);
     thread.initPriority = MainThreadPriority - 1;
@@ -147,7 +147,7 @@ void cPS2ExecutionMan::init(int)
     StartThread(TimerThreadId, this);
 
     DisableIntc(3);
-    IntcHandlerId = AddIntcHandler2(3, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(timerTick)));
+    IntcHandlerId = AddIntcHandler2(3, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(_timerFunction)));
     EnableIntc(3);
 }
 #endif
@@ -271,9 +271,9 @@ int cPS2ExecutionMan::getTimerHz()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", timerTick__16cPS2ExecutionMan);
+INCLUDE_ASM("bx/ps2main", _timerFunction__16cPS2ExecutionMan);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::timerTick()
+void cPS2ExecutionMan::_timerFunction()
 {
     cPS2ExecutionMan* execMan = static_cast<cPS2ExecutionMan*>(getTheExecutionMan());
     if (!execMan->Halting) {
@@ -282,9 +282,9 @@ void cPS2ExecutionMan::timerTick()
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", _timerFunction__16cPS2ExecutionManPv);
+INCLUDE_ASM("bx/ps2main", _timerThreadFunc__16cPS2ExecutionManPv);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::_timerFunction(void* arg)
+void cPS2ExecutionMan::_timerThreadFunc(void* arg)
 {
     cPS2ExecutionMan* execMan = static_cast<cPS2ExecutionMan*>(arg);
     while (true) {
@@ -299,9 +299,9 @@ void cPS2ExecutionMan::_timerFunction(void* arg)
 }
 #endif
 
-INCLUDE_ASM("bx/ps2main", loadThread__16cPS2ExecutionManPv);
+INCLUDE_ASM("bx/ps2main", _loadThreadFunc__16cPS2ExecutionManPv);
 #ifdef SKIP_ASM
-void cPS2ExecutionMan::loadThread(void* arg)
+void cPS2ExecutionMan::_loadThreadFunc(void* arg)
 {
     cPS2ExecutionMan* execMan = static_cast<cPS2ExecutionMan*>(arg);
     while (true) {
