@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,997 | 99.56% |
-| Partial | 62 | 0.44% |
+| Matching | 14,000 | 99.58% |
+| Partial | 59 | 0.42% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,972,892 of 3,135,756 bytes (94.81%).
+Code matched: 2,974,444 of 3,135,756 bytes (94.86%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -645,7 +645,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentitycam` | 4 | 0 | 0 | 4 |
 | `scripter/scriptobjgs` | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` | 4 | 0 | 0 | 4 |
-| `snd/cmn/satospkr` | 3 | 1 | 0 | 4 |
+| `snd/cmn/satospkr` | 4 | 0 | 0 | 4 |
 | `snd/mix/sfecho` | 4 | 0 | 0 | 4 |
 | `snd/mix/sfreson` | 4 | 0 | 0 | 4 |
 | `snd/mix/supmutf` | 4 | 0 | 0 | 4 |
@@ -957,7 +957,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sgetpvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgettag` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgparse` | 1 | 0 | 0 | 1 |
-| `snd/cmn/slib` | 0 | 1 | 0 | 1 |
+| `snd/cmn/slib` | 1 | 0 | 0 | 1 |
 | `snd/cmn/slowpass` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smemhigh` | 1 | 0 | 0 | 1 |
@@ -1014,7 +1014,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/mix/smixclip` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixfram` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixhip` | 1 | 0 | 0 | 1 |
-| `snd/mix/smixlowp` | 0 | 1 | 0 | 1 |
+| `snd/mix/smixlowp` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixptch` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixtmul` | 1 | 0 | 0 | 1 |
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
@@ -17143,14 +17143,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/satospkr`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_equalpower(SNDGAINPAIR*, int, int, int)` | Matching | 100.00% | 176 |
+| `SNDI_precalcaztospkrvol()` | Matching | 100.00% | 1040 |
 | `SNDI_aztospkrvol(int, float*)` | Matching | 100.00% | 112 |
 | `SNDI_freespkrtable()` | Matching | 100.00% | 64 |
-| `SNDI_precalcaztospkrvol()` | Partial | 72.86% | 1040 |
 
 ### `snd/cmn/sattrdef`
 
@@ -17363,11 +17363,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/slib`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `iSNDcalcvol(int)` | Partial | 99.81% | 216 |
+| `iSNDcalcvol(int)` | Matching | 100.00% | 216 |
 
 ### `snd/cmn/slinklst`
 
@@ -18310,11 +18310,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/mix/smixlowp`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MIX_setlowpass` | Partial | 98.38% | 296 |
+| `MIX_setlowpass` | Matching | 100.00% | 296 |
 
 ### `snd/mix/smixptch`
 
