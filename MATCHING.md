@@ -2013,8 +2013,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.96% | 1496 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.86% | 3696 |
 | `cAnimModel::compile(bool)` | Partial | 99.62% | 3600 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.10% | 3696 |
 
 ### `animation/animsequencer`
 
