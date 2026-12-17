@@ -34,13 +34,13 @@ INCLUDE_ASM("ai/cmpturn", calcTurn__9cComputerRC8t4Vector);
 float cComputer::calcTurn(const t4Vector& desiredPos)
 {
     t4Vector up = getUp();
-    if (up.z <= 0.0f) {
+    if (up.Vector.Z <= 0.0f) {
         up = t4Vector::ZAxis;
     }
     t4Vector velocity = getVelocity();
     t4Vector right = velocity % up;
     t4Vector dir = desiredPos - getPosition();
-    dir.z = 0.0f;
+    dir.Vector.Z = 0.0f;
     dir = !dir;
     dir = !(dir - up * (dir * up));
     float forward = dir * velocity;

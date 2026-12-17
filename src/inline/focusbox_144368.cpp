@@ -23,9 +23,9 @@ void FocusCallback::operator()(const nash::Cell& cell, const nash::CellKey& key)
         // reordered).
         const tBoundBox& box = *reinterpret_cast<const tBoundBox*>(i * sizeof(tBoundBox) + reinterpret_cast<unsigned int>(boxes));
         near = false;
-        if ((key.x - 0.2f) * size <= box.MaxPoint.x && (key.y - 0.2f) * size <= box.MaxPoint.y
-            && (key.z - 0.2f) * size <= box.MaxPoint.z && box.MinPoint.x <= (key.x + 1 + 0.2f) * size
-            && box.MinPoint.y <= (key.y + 1 + 0.2f) * size && box.MinPoint.z <= (key.z + 1 + 0.2f) * size) {
+        if ((key.x - 0.2f) * size <= box.MaxPoint.Vector.X && (key.y - 0.2f) * size <= box.MaxPoint.Vector.Y
+            && (key.z - 0.2f) * size <= box.MaxPoint.Vector.Z && box.MinPoint.Vector.X <= (key.x + 1 + 0.2f) * size
+            && box.MinPoint.Vector.Y <= (key.y + 1 + 0.2f) * size && box.MinPoint.Vector.Z <= (key.z + 1 + 0.2f) * size) {
             near = true;
         }
         i++;

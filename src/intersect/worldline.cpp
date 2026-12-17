@@ -12,10 +12,10 @@ cWorldLine::cWorldLine(const t4Vector& ap0, const t4Vector& ap1, float aIdealPar
     p0 = origP0 = ap0;
     dp = origDp = ap1 - ap0;
     idealParam = aIdealParam;
-    boxMax = t4Vector(ap1.x < ap0.x ? ap0.x : ap1.x, ap1.y < ap0.y ? ap0.y : ap1.y,
-                      ap1.z < ap0.z ? ap0.z : ap1.z, 1.0f);
-    boxMin = t4Vector(ap0.x < ap1.x ? ap0.x : ap1.x, ap0.y < ap1.y ? ap0.y : ap1.y,
-                      ap0.z < ap1.z ? ap0.z : ap1.z, 1.0f);
+    boxMax = t4Vector(ap1.Vector.X < ap0.Vector.X ? ap0.Vector.X : ap1.Vector.X, ap1.Vector.Y < ap0.Vector.Y ? ap0.Vector.Y : ap1.Vector.Y,
+                      ap1.Vector.Z < ap0.Vector.Z ? ap0.Vector.Z : ap1.Vector.Z, 1.0f);
+    boxMin = t4Vector(ap0.Vector.X < ap1.Vector.X ? ap0.Vector.X : ap1.Vector.X, ap0.Vector.Y < ap1.Vector.Y ? ap0.Vector.Y : ap1.Vector.Y,
+                      ap0.Vector.Z < ap1.Vector.Z ? ap0.Vector.Z : ap1.Vector.Z, 1.0f);
     boxCenter = (boxMin + boxMax) / 2.0f;
 }
 #endif
@@ -25,13 +25,13 @@ INCLUDE_ASM("intersect/worldline", IsInBoxTransformed__C10cWorldLineRC8t3VectorT
 bool cWorldLine::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
 {
     t4Vector p1 = p0 + dp;
-    if ((p0.x < bMin.x && p1.x < bMin.x) || (p0.x > bMax.x && p1.x > bMax.x)) {
+    if ((p0.Vector.X < bMin.Vector.X && p1.Vector.X < bMin.Vector.X) || (p0.Vector.X > bMax.Vector.X && p1.Vector.X > bMax.Vector.X)) {
         return false;
     }
-    if ((p0.y < bMin.y && p1.y < bMin.y) || (p0.y > bMax.y && p1.y > bMax.y)) {
+    if ((p0.Vector.Y < bMin.Vector.Y && p1.Vector.Y < bMin.Vector.Y) || (p0.Vector.Y > bMax.Vector.Y && p1.Vector.Y > bMax.Vector.Y)) {
         return false;
     }
-    if ((p0.z < bMin.z && p1.z < bMin.z) || (p0.z > bMax.z && p1.z > bMax.z)) {
+    if ((p0.Vector.Z < bMin.Vector.Z && p1.Vector.Z < bMin.Vector.Z) || (p0.Vector.Z > bMax.Vector.Z && p1.Vector.Z > bMax.Vector.Z)) {
         return false;
     }
     return true;
@@ -105,10 +105,10 @@ INCLUDE_ASM("intersect/worldline", IsBoxInt__C10cWorldLineRC8t3VectorT1P14tInter
 // each with the face's axis normal.
 int cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, tIntersectInfo* ti, int num) const
 {
-    const float* pMin = &bMin.x;
-    const float* pMax = &bMax.x;
-    const float* pdp = &dp.x;
-    const float* pp0 = &p0.x;
+    const float* pMin = &bMin.Vector.X;
+    const float* pMax = &bMax.Vector.X;
+    const float* pdp = &dp.Vector.X;
+    const float* pp0 = &p0.Vector.X;
     int nmin = -1;
     int nmax = -1;
     float tmin = -1.0f;
@@ -209,17 +209,17 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* pPatch, float& s, float& 
         t3Matrix jacobian;
         jacobian.Matrix.M[0][0] = dux;
         jacobian.Matrix.M[1][0] = dvx;
-        jacobian.Matrix.M[2][0] = -dp.x;
+        jacobian.Matrix.M[2][0] = -dp.Vector.X;
         jacobian.Matrix.M[0][1] = duy;
         jacobian.Matrix.M[1][1] = dvy;
-        jacobian.Matrix.M[2][1] = -dp.y;
+        jacobian.Matrix.M[2][1] = -dp.Vector.Y;
         jacobian.Matrix.M[0][2] = duz;
         jacobian.Matrix.M[1][2] = dvz;
-        jacobian.Matrix.M[2][2] = -dp.z;
+        jacobian.Matrix.M[2][2] = -dp.Vector.Z;
         jacobian.invert();
         t3Vector delta = jacobian * offset;
-        s += delta.x;
-        t += delta.y;
+        s += delta.Vector.X;
+        t += delta.Vector.Y;
         if (s < 0.0f || 1.0f < s || t < 0.0f || 1.0f < t) {
             return;
         }

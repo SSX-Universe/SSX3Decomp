@@ -102,13 +102,13 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", updateLaunch__15cWipeoutControl);
 static inline tquat conjugate(const t4Vector& q)
 {
     tquat result;
-    result.w = q.w;
-    result.x = q.x;
-    result.y = q.y;
-    result.z = q.z;
-    result.x = -result.x;
-    result.y = -result.y;
-    result.z = -result.z;
+    result.Vector.W = q.Vector.W;
+    result.Vector.X = q.Vector.X;
+    result.Vector.Y = q.Vector.Y;
+    result.Vector.Z = q.Vector.Z;
+    result.Vector.X = -result.Vector.X;
+    result.Vector.Y = -result.Vector.Y;
+    result.Vector.Z = -result.Vector.Z;
     return result;
 }
 
@@ -129,13 +129,13 @@ void cWipeoutControl::updateLaunch()
         t4Vector vel = (riderPose->P - RiderPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
         t4Vector diff = riderPose->Q - RiderPrevPose.Q;
         tquat spin = static_cast<const tquat&>(diff) * conjugate(riderPose->Q);
-        t4Vector angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
+        t4Vector angVel = t4Vector(spin.Vector.X, spin.Vector.Y, spin.Vector.Z, 0.0f) * (invDt * 2.0f);
         RiderHandler->throwRider(Velocity, angVel);
         if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WHitLoseBoard) {
             vel = (boardPose->P - BoardPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
             diff = boardPose->Q - BoardPrevPose.Q;
             spin = static_cast<const tquat&>(diff) * conjugate(boardPose->Q);
-            angVel = t4Vector(spin.x, spin.y, spin.z, 0.0f) * (invDt * 2.0f);
+            angVel = t4Vector(spin.Vector.X, spin.Vector.Y, spin.Vector.Z, 0.0f) * (invDt * 2.0f);
             RiderHandler->throwItem(vel, angVel, *boardPose);
         }
         if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
@@ -241,7 +241,7 @@ void cWipeoutControl::updateAir()
     chooseTumbleAnimRate();
     if (IsNewImpact) {
         if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Ground) {
-            if (GroundNormal.z > 0.9f && LatestImpact * GroundNormal < ~LatestImpact * -0.9f) {
+            if (GroundNormal.Vector.Z > 0.9f && LatestImpact * GroundNormal < ~LatestImpact * -0.9f) {
                 playWipeoutStuckAnim();
                 Velocity = GroundNormal * (GroundNormal * Velocity);
                 RiderState = kRS_Stuck;

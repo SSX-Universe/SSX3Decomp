@@ -190,35 +190,35 @@ void cPS2GraphicsMan::Init()
     IdentityView();
     mShinyBoarder = 0;
 
-    gLightSetup[0].x = 1.73f;
-    gLightSetup[0].y = 0.5f;
-    gLightSetup[0].z = 6.0f;
-    gLightSetup[0].w = 0.0f;
-    gLightSetup[1].x = -0.948683f;
-    gLightSetup[1].y = 0.316228f;
-    gLightSetup[1].z = -1.73f;
-    gLightSetup[1].w = 0.5f;
-    gLightSetup[2].x = -6.0f;
-    gLightDirs[0].x = 1.0f;
-    gLightDirs[0].y = 1.0f;
-    gLightDirs[0].z = 0.85f;
-    gLightDirs[0].w = 1.0f;
-    gLightDirs[1].x = 0.6f;
-    gLightDirs[1].y = 0.6f;
-    gLightDirs[1].z = 0.7f;
-    gLightDirs[1].w = 1.0f;
-    gLightDirs[2].x = 0.3f;
-    gLightDirs[2].y = 0.5f;
-    gLightDirs[2].z = 0.3f;
-    gLightDirs[2].w = 1.0f;
-    gLightDirs[3].x = 0.15f;
-    gLightDirs[3].y = 0.15f;
-    gLightDirs[3].z = 0.15f;
-    gLightDirs[3].w = 128.0f;
-    gLightAmbient.x = 1.0f;
-    gLightAmbient.y = 1.0f;
-    gLightAmbient.z = 1.0f;
-    gLightAmbient.w = 1.0f;
+    gLightSetup[0].Vector.X = 1.73f;
+    gLightSetup[0].Vector.Y = 0.5f;
+    gLightSetup[0].Vector.Z = 6.0f;
+    gLightSetup[0].Vector.W = 0.0f;
+    gLightSetup[1].Vector.X = -0.948683f;
+    gLightSetup[1].Vector.Y = 0.316228f;
+    gLightSetup[1].Vector.Z = -1.73f;
+    gLightSetup[1].Vector.W = 0.5f;
+    gLightSetup[2].Vector.X = -6.0f;
+    gLightDirs[0].Vector.X = 1.0f;
+    gLightDirs[0].Vector.Y = 1.0f;
+    gLightDirs[0].Vector.Z = 0.85f;
+    gLightDirs[0].Vector.W = 1.0f;
+    gLightDirs[1].Vector.X = 0.6f;
+    gLightDirs[1].Vector.Y = 0.6f;
+    gLightDirs[1].Vector.Z = 0.7f;
+    gLightDirs[1].Vector.W = 1.0f;
+    gLightDirs[2].Vector.X = 0.3f;
+    gLightDirs[2].Vector.Y = 0.5f;
+    gLightDirs[2].Vector.Z = 0.3f;
+    gLightDirs[2].Vector.W = 1.0f;
+    gLightDirs[3].Vector.X = 0.15f;
+    gLightDirs[3].Vector.Y = 0.15f;
+    gLightDirs[3].Vector.Z = 0.15f;
+    gLightDirs[3].Vector.W = 128.0f;
+    gLightAmbient.Vector.X = 1.0f;
+    gLightAmbient.Vector.Y = 1.0f;
+    gLightAmbient.Vector.Z = 1.0f;
+    gLightAmbient.Vector.W = 1.0f;
 
     Unknown6C50 = 0;
     for (int i = 0; i < 4; i++) {
@@ -597,14 +597,14 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     ScreenMatrix.Matrix.M[1][3] = 0.0f;
     ScreenMatrix.Matrix.M[2][3] = 1.0f;
     ScreenMatrix.Matrix.M[3][3] = 0.0f;
-    ScreenMin.x = x * 16.0f + offX;
-    ScreenMin.y = y * 16.0f + offY;
-    ScreenMin.z = zz * nearZ + zOffset;
-    ScreenMax.x = (x + w) * 16.0f + offX;
-    ScreenMax.y = (y + h) * 16.0f + offY;
-    ScreenMax.z = zz * farZ + zOffset;
-    ScreenMin.w = 1.0f / nearZ;
-    ScreenMax.w = 1.0f / farZ;
+    ScreenMin.Vector.X = x * 16.0f + offX;
+    ScreenMin.Vector.Y = y * 16.0f + offY;
+    ScreenMin.Vector.Z = zz * nearZ + zOffset;
+    ScreenMax.Vector.X = (x + w) * 16.0f + offX;
+    ScreenMax.Vector.Y = (y + h) * 16.0f + offY;
+    ScreenMax.Vector.Z = zz * farZ + zOffset;
+    ScreenMin.Vector.W = 1.0f / nearZ;
+    ScreenMax.Vector.W = 1.0f / farZ;
     NetMatrixValid = 0;
     float aspect2 = aspect * (w / h);
     float px = 1.0f / tanf(fov);
@@ -638,14 +638,14 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     ProjMatrix.Matrix.M[3][1] = 0.0f;
     ProjMatrix.Matrix.M[3][2] = zB;
     ProjMatrix.Matrix.M[3][3] = 0.0f;
-    ScreenScale.x = w * 0.5f;
-    ScreenScale.y = -(h * 0.5f);
-    ScreenScale.z = zScale;
-    ScreenScale.w = 0.0f;
-    ScreenOffset.x = cx + 2047.5f;
-    ScreenOffset.y = cy + 2047.5f;
-    ScreenOffset.z = zCentre + viewport->ZBias;
-    ScreenOffset.w = 0.0f;
+    ScreenScale.Vector.X = w * 0.5f;
+    ScreenScale.Vector.Y = -(h * 0.5f);
+    ScreenScale.Vector.Z = zScale;
+    ScreenScale.Vector.W = 0.0f;
+    ScreenOffset.Vector.X = cx + 2047.5f;
+    ScreenOffset.Vector.Y = cy + 2047.5f;
+    ScreenOffset.Vector.Z = zCentre + viewport->ZBias;
+    ScreenOffset.Vector.W = 0.0f;
     float gw = 2048.0f - 2.0f * EA::Math::fAbs(cx);
     float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
     GuardBandProjMatrix.Matrix.M[0][0] = w / gw * px;
@@ -664,20 +664,20 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     GuardBandProjMatrix.Matrix.M[3][1] = 0.0f;
     GuardBandProjMatrix.Matrix.M[3][2] = zB;
     GuardBandProjMatrix.Matrix.M[3][3] = 0.0f;
-    GuardBandScale.x = gw * 0.5f;
-    GuardBandScale.y = -(gh * 0.5f);
-    GuardBandScale.z = zScale;
-    GuardBandScale.w = 0.0f;
-    GuardBandOffset.x = cx + 2047.5f;
-    GuardBandOffset.y = cy + 2047.5f;
-    GuardBandOffset.z = zCentre + viewport->ZBias;
-    GuardBandOffset.w = 0.0f;
+    GuardBandScale.Vector.X = gw * 0.5f;
+    GuardBandScale.Vector.Y = -(gh * 0.5f);
+    GuardBandScale.Vector.Z = zScale;
+    GuardBandScale.Vector.W = 0.0f;
+    GuardBandOffset.Vector.X = cx + 2047.5f;
+    GuardBandOffset.Vector.Y = cy + 2047.5f;
+    GuardBandOffset.Vector.Z = zCentre + viewport->ZBias;
+    GuardBandOffset.Vector.W = 0.0f;
     SetScissorFromWindow(x, y, w, h);
     SortZRange = 40000.0f;
-    SortZScale.x = 1023.0f;
-    SortZScale.y = 0.0f;
-    SortZScale.z = 0.0f;
-    SortZScale.w = 1023.0f / 40000.0f;
+    SortZScale.Vector.X = 1023.0f;
+    SortZScale.Vector.Y = 0.0f;
+    SortZScale.Vector.Z = 0.0f;
+    SortZScale.Vector.W = 1023.0f / 40000.0f;
 }
 #endif
 
@@ -695,10 +695,10 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
         t4Vector axis(CurrentView->Matrix.M[0][2], CurrentView->Matrix.M[1][2], CurrentView->Matrix.M[2][2], 0.0f);
         t4Vector nearPos = CurrentNetMatrix * pos;
         t4Vector farPos = CurrentNetMatrix * (pos + axis * bias);
-        float nearZ = nearPos.z / nearPos.w;
-        float farZ = farPos.z / farPos.w;
+        float nearZ = nearPos.Vector.Z / nearPos.Vector.W;
+        float farZ = farPos.Vector.Z / farPos.Vector.W;
         if (nearZ >= -1.0f && nearZ <= 1.0f && farZ >= -1.0f && farZ <= 1.0f) {
-            zBias = ScreenScale.z * (farZ - nearZ);
+            zBias = ScreenScale.Vector.Z * (farZ - nearZ);
         } else {
             zBias = 0.0f;
         }
@@ -711,8 +711,8 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
         if (mZPSM == 0x31) {
             zCentre = 8388467.5f;
         }
-        ScreenOffset.z = zCentre + zBias;
-        GuardBandOffset.z = zCentre + viewport->ZBias;
+        ScreenOffset.Vector.Z = zCentre + zBias;
+        GuardBandOffset.Vector.Z = zCentre + viewport->ZBias;
         NetMatrixValid = 0;
     }
 }
@@ -769,14 +769,14 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ScreenMatrix.Matrix.M[1][3] = 0.0f;
     ScreenMatrix.Matrix.M[2][3] = 0.0f;
     ScreenMatrix.Matrix.M[3][3] = 1.0f;
-    ScreenMin.x = x * 16.0f + offX;
-    ScreenMin.y = y * 16.0f + offY;
-    ScreenMin.z = zz * nearZ + zOffset;
-    ScreenMin.w = 1.0f;
-    ScreenMax.x = (x + w) * 16.0f + offX;
-    ScreenMax.y = (y + h) * 16.0f + offY;
-    ScreenMax.z = zz * farZ + zOffset;
-    ScreenMax.w = 1.0f;
+    ScreenMin.Vector.X = x * 16.0f + offX;
+    ScreenMin.Vector.Y = y * 16.0f + offY;
+    ScreenMin.Vector.Z = zz * nearZ + zOffset;
+    ScreenMin.Vector.W = 1.0f;
+    ScreenMax.Vector.X = (x + w) * 16.0f + offX;
+    ScreenMax.Vector.Y = (y + h) * 16.0f + offY;
+    ScreenMax.Vector.Z = zz * farZ + zOffset;
+    ScreenMax.Vector.W = 1.0f;
     NetMatrixValid = 0;
     float zScale;
     float zCentre;
@@ -811,16 +811,16 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ProjMatrix.Matrix.M[3][1] = -1.0f;
     ProjMatrix.Matrix.M[3][2] = zB;
     ProjMatrix.Matrix.M[3][3] = 1.0f;
-    ScreenScale.x = w * 0.5f;
-    ScreenScale.y = h * 0.5f;
-    ScreenScale.z = zScale;
-    ScreenScale.w = 0.0f;
+    ScreenScale.Vector.X = w * 0.5f;
+    ScreenScale.Vector.Y = h * 0.5f;
+    ScreenScale.Vector.Z = zScale;
+    ScreenScale.Vector.W = 0.0f;
     float tx = (cx + 2047.5f) - left * w / right;
     float ty = (cy + 2047.5f) - top * h / bottom;
-    ScreenOffset.x = tx;
-    ScreenOffset.y = ty;
-    ScreenOffset.z = zCentre;
-    ScreenOffset.w = 0.0f;
+    ScreenOffset.Vector.X = tx;
+    ScreenOffset.Vector.Y = ty;
+    ScreenOffset.Vector.Z = zCentre;
+    ScreenOffset.Vector.W = 0.0f;
     float gw = 2048.0f - 2.0f * EA::Math::fAbs(cx);
     float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
     float gx = w / gw;
@@ -841,20 +841,20 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     GuardBandProjMatrix.Matrix.M[3][1] = -gy;
     GuardBandProjMatrix.Matrix.M[3][2] = zB;
     GuardBandProjMatrix.Matrix.M[3][3] = 1.0f;
-    GuardBandScale.x = gw * 0.5f;
-    GuardBandScale.y = gh * 0.5f;
-    GuardBandScale.z = zScale;
-    GuardBandScale.w = 0.0f;
-    GuardBandOffset.x = tx;
-    GuardBandOffset.y = ty;
-    GuardBandOffset.z = zCentre;
-    GuardBandOffset.w = 0.0f;
+    GuardBandScale.Vector.X = gw * 0.5f;
+    GuardBandScale.Vector.Y = gh * 0.5f;
+    GuardBandScale.Vector.Z = zScale;
+    GuardBandScale.Vector.W = 0.0f;
+    GuardBandOffset.Vector.X = tx;
+    GuardBandOffset.Vector.Y = ty;
+    GuardBandOffset.Vector.Z = zCentre;
+    GuardBandOffset.Vector.W = 0.0f;
     SetScissorFromWindow(x, y, w, h);
     SortZRange = 40000.0f;
-    SortZScale.x = 1023.0f;
-    SortZScale.y = 0.0f;
-    SortZScale.z = 0.0f;
-    SortZScale.w = 1023.0f / 40000.0f;
+    SortZScale.Vector.X = 1023.0f;
+    SortZScale.Vector.Y = 0.0f;
+    SortZScale.Vector.Z = 0.0f;
+    SortZScale.Vector.W = 1023.0f / 40000.0f;
 }
 #endif
 
@@ -938,25 +938,25 @@ INCLUDE_ASM("render/ps2graphicsman", DrawSprite__15cPS2GraphicsManRC8t4VectorRC8
 static inline int DrawSprite_outCode(const cPS2GraphicsMan& gm, const t4Vector& v)
 {
     int code = 0;
-    if (v.x < gm.ScreenMin.x) {
+    if (v.Vector.X < gm.ScreenMin.Vector.X) {
         code |= 2;
     }
-    if (gm.ScreenMax.x < v.x) {
+    if (gm.ScreenMax.Vector.X < v.Vector.X) {
         code |= 1;
     }
-    if (v.y < gm.ScreenMin.y) {
+    if (v.Vector.Y < gm.ScreenMin.Vector.Y) {
         code |= 8;
     }
-    if (gm.ScreenMax.y < v.y) {
+    if (gm.ScreenMax.Vector.Y < v.Vector.Y) {
         code |= 4;
     }
-    if (v.w < 0.0f) {
+    if (v.Vector.W < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (v.z > gm.ScreenMin.z) {
+        if (v.Vector.Z > gm.ScreenMin.Vector.Z) {
             code |= 0x20;
         }
-        if (v.z < gm.ScreenMax.z) {
+        if (v.Vector.Z < gm.ScreenMax.Vector.Z) {
             code |= 0x10;
         }
     }
@@ -972,19 +972,19 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
         ComputeNetMatrix();
     }
     t4Vector centre = ScreenNetMatrix * position;
-    float width = size.x;
-    float height = size.y;
-    float invw = 1.0f / centre.w;
+    float width = size.Vector.X;
+    float height = size.Vector.Y;
+    float invw = 1.0f / centre.Vector.W;
     float halfX = ScreenMatrix.Matrix.M[0][0] * width;
     float halfY = ScreenMatrix.Matrix.M[1][1] * height;
-    centre.x *= invw;
-    centre.y *= invw;
-    centre.w = invw;
+    centre.Vector.X *= invw;
+    centre.Vector.Y *= invw;
+    centre.Vector.W = invw;
     t4Vector half;
-    half.x = halfX * invw;
-    half.y = halfY * invw;
-    half.z = 0.0f;
-    half.w = 0.0f;
+    half.Vector.X = halfX * invw;
+    half.Vector.Y = halfY * invw;
+    half.Vector.Z = 0.0f;
+    half.Vector.W = 0.0f;
     t4Vector lo = centre - half;
     t4Vector hi = centre + half;
     if (DrawSprite_outCode(*this, lo) & DrawSprite_outCode(*this, hi)) {
@@ -998,8 +998,8 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
     p[4] = 0x6400000000008001;                                // GIF tag: 6 registers, end of packet
     p[5] = 0x525120;                                          // PRIM, ST, RGBAQ, XYZ2, ST, XYZ2
     p[6] = 0x5E;                                              // PRIM: textured sprite
-    p[7] = *reinterpret_cast<const int*>(&uv0.x) |
-           (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+    p[7] = *reinterpret_cast<const int*>(&uv0.Vector.X) |
+           (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.Vector.Y)) << 32);
     {
         float q = 1.0f;
         p[8] = static_cast<unsigned long>((int)(colour.R * 128.0f)) |
@@ -1008,12 +1008,12 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
                (static_cast<unsigned long>((int)(colour.A * 128.0f)) << 24) |
                (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32);
     }
-    p[9] = static_cast<unsigned long>((int)lo.x) | (static_cast<unsigned long>((int)lo.y) << 16) |
-           (static_cast<unsigned long>((int)(lo.z * lo.w)) << 32);
-    p[10] = *reinterpret_cast<const int*>(&uv1.x) |
-            (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
-    p[11] = static_cast<unsigned long>((int)hi.x) | (static_cast<unsigned long>((int)hi.y) << 16) |
-            (static_cast<unsigned long>((int)(hi.z * hi.w)) << 32);
+    p[9] = static_cast<unsigned long>((int)lo.Vector.X) | (static_cast<unsigned long>((int)lo.Vector.Y) << 16) |
+           (static_cast<unsigned long>((int)(lo.Vector.Z * lo.Vector.W)) << 32);
+    p[10] = *reinterpret_cast<const int*>(&uv1.Vector.X) |
+            (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.Vector.Y)) << 32);
+    p[11] = static_cast<unsigned long>((int)hi.Vector.X) | (static_cast<unsigned long>((int)hi.Vector.Y) << 16) |
+            (static_cast<unsigned long>((int)(hi.Vector.Z * hi.Vector.W)) << 32);
     p += 12;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
@@ -1023,18 +1023,18 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
 
 INCLUDE_ASM("render/ps2graphicsman", DrawRotatedSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGBfi);
 #ifdef SKIP_ASM
-// out's rows are v's x and y through the first two columns of m (v.x * m[i][0] + v.y * m[i][1]). No PSP
+// out's rows are v's x and y through the first two columns of m (v.Vector.X * m[i][0] + v.Vector.Y * m[i][1]). No PSP
 // counterpart; retail builds the sprite's rotated axes this way (bulletin 388).
 static inline void DrawRotatedSprite_rotate(t4Vector& out, const t4Matrix& m, const t4Vector& v)
 {
-    float x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1];
-    float y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1];
-    float z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1];
-    float w = v.x * m.Matrix.M[3][0] + v.y * m.Matrix.M[3][1];
-    out.x = x;
-    out.y = y;
-    out.z = z;
-    out.w = w;
+    float x = v.Vector.X * m.Matrix.M[0][0] + v.Vector.Y * m.Matrix.M[0][1];
+    float y = v.Vector.X * m.Matrix.M[1][0] + v.Vector.Y * m.Matrix.M[1][1];
+    float z = v.Vector.X * m.Matrix.M[2][0] + v.Vector.Y * m.Matrix.M[2][1];
+    float w = v.Vector.X * m.Matrix.M[3][0] + v.Vector.Y * m.Matrix.M[3][1];
+    out.Vector.X = x;
+    out.Vector.Y = y;
+    out.Vector.Z = z;
+    out.Vector.W = w;
 }
 
 // A textured quad of size around position, turned by rotation in the view plane, queued count times as GS
@@ -1053,11 +1053,11 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
     t4Vector axisU;
     t4Vector axisV(cosine, sine, 0.0f, 0.0f);
     DrawRotatedSprite_rotate(axisU, *CurrentView, axisV);
-    DrawRotatedSprite_rotate(axisV, *CurrentView, t4Vector(-axisV.y, axisV.x, axisV.z, axisV.w));
-    t4Vector edgeU = position + axisU * size.x;
-    t4Vector edgeV = position + axisV * size.y;
-    edgeU.w = q;
-    edgeV.w = q;
+    DrawRotatedSprite_rotate(axisV, *CurrentView, t4Vector(-axisV.Vector.Y, axisV.Vector.X, axisV.Vector.Z, axisV.Vector.W));
+    t4Vector edgeU = position + axisU * size.Vector.X;
+    t4Vector edgeV = position + axisV * size.Vector.Y;
+    edgeU.Vector.W = q;
+    edgeV.Vector.W = q;
     t4Vector halfU = GetScreenCoord(edgeU) - centre;
     t4Vector halfV = GetScreenCoord(edgeV) - centre;
     t4Vector corner0 = centre - halfU - halfV;
@@ -1068,15 +1068,15 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
     unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     int offsetX = (0x800 - (FrameWidth >> 1)) << 4;
     int offsetY = (0x800 - (FrameHeight >> 1)) << 4;
-    int x0 = offsetX + static_cast<int>(corner0.x * 16.0f);
-    int y0 = offsetY + static_cast<int>(corner0.y * 16.0f);
-    int x1 = offsetX + static_cast<int>(corner1.x * 16.0f);
-    int y1 = offsetY + static_cast<int>(corner1.y * 16.0f);
-    int x2 = offsetX + static_cast<int>(corner2.x * 16.0f);
-    int y2 = offsetY + static_cast<int>(corner2.y * 16.0f);
-    int x3 = offsetX + static_cast<int>(corner3.x * 16.0f);
-    int y3 = offsetY + static_cast<int>(corner3.y * 16.0f);
-    int z = static_cast<int>(centre.z);
+    int x0 = offsetX + static_cast<int>(corner0.Vector.X * 16.0f);
+    int y0 = offsetY + static_cast<int>(corner0.Vector.Y * 16.0f);
+    int x1 = offsetX + static_cast<int>(corner1.Vector.X * 16.0f);
+    int y1 = offsetY + static_cast<int>(corner1.Vector.Y * 16.0f);
+    int x2 = offsetX + static_cast<int>(corner2.Vector.X * 16.0f);
+    int y2 = offsetY + static_cast<int>(corner2.Vector.Y * 16.0f);
+    int x3 = offsetX + static_cast<int>(corner3.Vector.X * 16.0f);
+    int y3 = offsetY + static_cast<int>(corner3.Vector.Y * 16.0f);
+    int z = static_cast<int>(centre.Vector.Z);
     int r = static_cast<int>(colour.R * 128.0f);
     int g = static_cast<int>(colour.G * 128.0f);
     int b = static_cast<int>(colour.B * 128.0f);
@@ -1092,20 +1092,20 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
         p[7] = static_cast<unsigned long>(r) | (static_cast<unsigned long>(g) << 8) |
                (static_cast<unsigned long>(b) << 16) | (static_cast<unsigned long>(a) << 24) |
                (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32);
-        p[8] = *reinterpret_cast<const int*>(&uv0.x) |
-               (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+        p[8] = *reinterpret_cast<const int*>(&uv0.Vector.X) |
+               (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.Vector.Y)) << 32);
         p[9] = static_cast<unsigned long>(x0) | (static_cast<unsigned long>(y0) << 16) |
                (static_cast<unsigned long>(z) << 32);
-        p[10] = *reinterpret_cast<const int*>(&uv1.x) |
-                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.y)) << 32);
+        p[10] = *reinterpret_cast<const int*>(&uv1.Vector.X) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv0.Vector.Y)) << 32);
         p[11] = static_cast<unsigned long>(x1) | (static_cast<unsigned long>(y1) << 16) |
                 (static_cast<unsigned long>(z) << 32);
-        p[12] = *reinterpret_cast<const int*>(&uv0.x) |
-                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
+        p[12] = *reinterpret_cast<const int*>(&uv0.Vector.X) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.Vector.Y)) << 32);
         p[13] = static_cast<unsigned long>(x2) | (static_cast<unsigned long>(y2) << 16) |
                 (static_cast<unsigned long>(z) << 32);
-        p[14] = *reinterpret_cast<const int*>(&uv1.x) |
-                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.y)) << 32);
+        p[14] = *reinterpret_cast<const int*>(&uv1.Vector.X) |
+                (static_cast<unsigned long>(*reinterpret_cast<const int*>(&uv1.Vector.Y)) << 32);
         p[15] = static_cast<unsigned long>(x3) | (static_cast<unsigned long>(y3) << 16) |
                 (static_cast<unsigned long>(z) << 32);
         p += 16;
@@ -1157,10 +1157,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
         float depth = ScreenMatrix.Matrix.M[2][2] * z + ScreenMatrix.Matrix.M[3][2];
         t4Vector topLeft;
         t4Vector bottomRight;
-        topLeft.z = depth;
-        topLeft.w = 1.0f;
-        bottomRight.z = depth;
-        bottomRight.w = 1.0f;
+        topLeft.Vector.Z = depth;
+        topLeft.Vector.W = 1.0f;
+        bottomRight.Vector.Z = depth;
+        bottomRight.Vector.W = 1.0f;
         for (; *text; text++) {
             const tGlyph* glyph = font.findChar(static_cast<unsigned char>(*text));
             if (glyph) {
@@ -1169,19 +1169,19 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
                 float uv1[2];
                 DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
                 DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
-                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
-                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
-                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
-                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
+                topLeft.Vector.X = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
+                topLeft.Vector.Y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
+                bottomRight.Vector.X = topLeft.Vector.X + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
+                bottomRight.Vector.Y = topLeft.Vector.Y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
-                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[1] = static_cast<int>(topLeft.Vector.X) | (static_cast<long>(static_cast<int>(topLeft.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.Vector.Z)) << 32);
                 out[2] = DrawString3D_bits(uv1[0]) |
                          (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
-                out[3] = static_cast<int>(bottomRight.x) |
-                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out[3] = static_cast<int>(bottomRight.Vector.X) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Z)) << 32);
                 out += 4;
                 x += glyph->advance * scaleX;
             }
@@ -1199,24 +1199,24 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
                 DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
                 t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
                 t4Vector projected = ScreenNetMatrix * centre;
-                float inverseW = 1.0f / projected.w;
-                projected.x *= inverseW;
-                projected.y *= inverseW;
+                float inverseW = 1.0f / projected.Vector.W;
+                projected.Vector.X *= inverseW;
+                projected.Vector.Y *= inverseW;
                 float dx = ScreenMatrix.Matrix.M[0][0] * half[0] * inverseW;
-                projected.w = inverseW;
+                projected.Vector.W = inverseW;
                 float dy = ScreenMatrix.Matrix.M[1][1] * half[1] * inverseW;
                 t4Vector extent(dx, dy, 0.0f, 0.0f);
                 t4Vector topLeft = projected - extent;
                 t4Vector bottomRight = projected + extent;
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
-                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[1] = static_cast<int>(topLeft.Vector.X) | (static_cast<long>(static_cast<int>(topLeft.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.Vector.Z * topLeft.Vector.W)) << 32);
                 out[2] = DrawString3D_bits(uv1[0]) |
                          (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
-                out[3] = static_cast<int>(bottomRight.x) |
-                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out[3] = static_cast<int>(bottomRight.Vector.X) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Z * bottomRight.Vector.W)) << 32);
                 out += 4;
                 x += glyph->advance * scaleX;
             }
@@ -1275,10 +1275,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
         float depth = ScreenMatrix.Matrix.M[2][2] * z + ScreenMatrix.Matrix.M[3][2];
         t4Vector topLeft;
         t4Vector bottomRight;
-        topLeft.z = depth;
-        topLeft.w = 1.0f;
-        bottomRight.z = depth;
-        bottomRight.w = 1.0f;
+        topLeft.Vector.Z = depth;
+        topLeft.Vector.W = 1.0f;
+        bottomRight.Vector.Z = depth;
+        bottomRight.Vector.W = 1.0f;
         for (; *text; text++) {
             const tGlyph* glyph = font.findChar(*text);
             if (glyph) {
@@ -1287,19 +1287,19 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
                 float uv1[2];
                 DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
                 DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
-                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
-                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
-                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
-                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
+                topLeft.Vector.X = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
+                topLeft.Vector.Y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
+                bottomRight.Vector.X = topLeft.Vector.X + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
+                bottomRight.Vector.Y = topLeft.Vector.Y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
-                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(topLeft.z)) << 32);
+                out[1] = static_cast<int>(topLeft.Vector.X) | (static_cast<long>(static_cast<int>(topLeft.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.Vector.Z)) << 32);
                 out[2] = DrawString3D_bits(uv1[0]) |
                          (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
-                out[3] = static_cast<int>(bottomRight.x) |
-                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(bottomRight.z)) << 32);
+                out[3] = static_cast<int>(bottomRight.Vector.X) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Z)) << 32);
                 out += 4;
                 x += glyph->advance * scaleX;
             }
@@ -1317,24 +1317,24 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
                 DrawString3D_setPair(half, glyph->width * scaleX * 0.5f, glyph->height * scaleY * 0.5f);
                 t4Vector centre(x + glyph->xoffset * scaleX + half[0], y + glyph->yoffset * scaleY + half[1], z, 1.0f);
                 t4Vector projected = ScreenNetMatrix * centre;
-                float inverseW = 1.0f / projected.w;
-                projected.x *= inverseW;
-                projected.y *= inverseW;
+                float inverseW = 1.0f / projected.Vector.W;
+                projected.Vector.X *= inverseW;
+                projected.Vector.Y *= inverseW;
                 float dx = ScreenMatrix.Matrix.M[0][0] * half[0] * inverseW;
-                projected.w = inverseW;
+                projected.Vector.W = inverseW;
                 float dy = ScreenMatrix.Matrix.M[1][1] * half[1] * inverseW;
                 t4Vector extent(dx, dy, 0.0f, 0.0f);
                 t4Vector topLeft = projected - extent;
                 t4Vector bottomRight = projected + extent;
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
-                out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(topLeft.z * topLeft.w)) << 32);
+                out[1] = static_cast<int>(topLeft.Vector.X) | (static_cast<long>(static_cast<int>(topLeft.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(topLeft.Vector.Z * topLeft.Vector.W)) << 32);
                 out[2] = DrawString3D_bits(uv1[0]) |
                          (static_cast<long>(DrawString3D_bits(uv1[1])) << 32);
-                out[3] = static_cast<int>(bottomRight.x) |
-                         (static_cast<long>(static_cast<int>(bottomRight.y)) << 16) |
-                         (static_cast<long>(static_cast<int>(bottomRight.z * bottomRight.w)) << 32);
+                out[3] = static_cast<int>(bottomRight.Vector.X) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Y)) << 16) |
+                         (static_cast<long>(static_cast<int>(bottomRight.Vector.Z * bottomRight.Vector.W)) << 32);
                 out += 4;
                 x += glyph->advance * scaleX;
             }
@@ -1467,7 +1467,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     t4Matrix* matrix = static_cast<t4Matrix*>(gpScratchpadWork);
     matrix->setIdentity();
     float one = 1.0f;
-    matrix->translate(t4Vector(offset.x, offset.y, offset.z, one));
+    matrix->translate(t4Vector(offset.Vector.X, offset.Vector.Y, offset.Vector.Z, one));
     *matrix = *matrix * ScreenNetMatrix;
     unsigned long* start = VifPtr;
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
@@ -1487,7 +1487,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         for (int i = 0; i < numTriangles; i++) {
             int index = triangles[i];
             t4Vector screen = *matrix * t4Vector(positions[index], 1.0f);
-            screen /= screen.w;
+            screen /= screen.Vector.W;
             const int* uv = reinterpret_cast<const int*>(&uvs[index]);
             packet[0] = static_cast<long>(uv[0]) | static_cast<long>(uv[1]) << 32;
             const tARGB& colour = colours[index];
@@ -1496,9 +1496,9 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
                         static_cast<long>(static_cast<int>(colour.B * 0.5f)) << 16 |
                         static_cast<long>(static_cast<int>(colour.A * 0.5f)) << 24 |
                         static_cast<unsigned long>(DrawString3D_bits(one)) << 32;
-            packet[2] = static_cast<long>(static_cast<int>(screen.x)) |
-                        static_cast<long>(static_cast<int>(screen.y)) << 16 |
-                        static_cast<unsigned long>(static_cast<int>(screen.z)) << 32;
+            packet[2] = static_cast<long>(static_cast<int>(screen.Vector.X)) |
+                        static_cast<long>(static_cast<int>(screen.Vector.Y)) << 16 |
+                        static_cast<unsigned long>(static_cast<int>(screen.Vector.Z)) << 32;
             packet += 3;
         }
         if (numTriangles & 1) {
@@ -1521,15 +1521,15 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         for (int i = 0; i < qwords; i++) {
             int index = triangles[i];
             t4Vector screen = *matrix * t4Vector(positions[index], 1.0f);
-            screen /= screen.w;
+            screen /= screen.Vector.W;
             const tARGB& colour = colours[index];
             packet[0] = static_cast<long>(static_cast<int>(colour.R)) | static_cast<long>(static_cast<int>(colour.G)) << 8 |
                         static_cast<long>(static_cast<int>(colour.B)) << 16 |
                         static_cast<long>(static_cast<int>(colour.A * 0.5f)) << 24 |
                         static_cast<unsigned long>(DrawString3D_bits(one)) << 32;
-            packet[1] = static_cast<long>(static_cast<int>(screen.x)) |
-                        static_cast<long>(static_cast<int>(screen.y)) << 16 |
-                        static_cast<unsigned long>(static_cast<int>(screen.z)) << 32;
+            packet[1] = static_cast<long>(static_cast<int>(screen.Vector.X)) |
+                        static_cast<long>(static_cast<int>(screen.Vector.Y)) << 16 |
+                        static_cast<unsigned long>(static_cast<int>(screen.Vector.Z)) << 32;
             packet += 2;
         }
     }
@@ -2852,29 +2852,29 @@ int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
     }
     t4Vector p = ScreenNetMatrix * pos;
     int code = 0;
-    p.w = 1.0f / p.w;
-    p.x *= p.w;
-    p.y *= p.w;
-    if (p.x < ScreenMin.x) {
+    p.Vector.W = 1.0f / p.Vector.W;
+    p.Vector.X *= p.Vector.W;
+    p.Vector.Y *= p.Vector.W;
+    if (p.Vector.X < ScreenMin.Vector.X) {
         code |= 2;
     }
-    if (ScreenMax.x < p.x) {
+    if (ScreenMax.Vector.X < p.Vector.X) {
         code |= 1;
     }
-    if (p.y < ScreenMin.y) {
+    if (p.Vector.Y < ScreenMin.Vector.Y) {
         code |= 8;
     }
-    if (ScreenMax.y < p.y) {
+    if (ScreenMax.Vector.Y < p.Vector.Y) {
         code |= 4;
     }
-    float z = p.z;
-    if (p.w < 0.0f) {
+    float z = p.Vector.Z;
+    if (p.Vector.W < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (ScreenMin.z < z) {
+        if (ScreenMin.Vector.Z < z) {
             code |= 0x20;
         }
-        if (z < ScreenMax.z) {
+        if (z < ScreenMax.Vector.Z) {
             code |= 0x10;
         }
     }
@@ -2894,12 +2894,12 @@ t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
     t4Vector p = ProjectToScreen(pos);
     // The references stand in for the PSP build's t4vect::x()/y()/z() accessors (float&), which retail
     // reads and writes through.
-    float& rx = p.x;
-    float& wx = p.x;
+    float& rx = p.Vector.X;
+    float& wx = p.Vector.X;
     wx = (float)(int)(rx - (2048.0f - (float)(FrameWidth >> 1)));
-    float& y = p.y;
+    float& y = p.Vector.Y;
     y = (float)(int)(y - (2048.0f - (float)(FrameHeight >> 1)));
-    float& z = p.z;
+    float& z = p.Vector.Z;
     int depth = (int)z;
     // A separate clamped value and the limit held in a variable keep retail's registers (the limit is loaded
     // before the sign test).
@@ -3143,8 +3143,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     t4Matrix* reflectTex = rows + 5;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->clearUnknownC();
-    (*scaleV) = t4Vector(model->m_fvVertexScale.x * instance->m_fScale, model->m_fvVertexScale.y * instance->m_fScale,
-                         model->m_fvVertexScale.z * instance->m_fScale, 1.0f);
+    (*scaleV) = t4Vector(model->m_fvVertexScale.Vector.X * instance->m_fScale, model->m_fvVertexScale.Vector.Y * instance->m_fScale,
+                         model->m_fvVertexScale.Vector.Z * instance->m_fScale, 1.0f);
     (*xform) = transform;
     if (instance->m_sRenderFlags & 1) {
         DeformMeshMatrix((*xform));
@@ -3164,10 +3164,10 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 } else {
                     *bone = *hier->m_MeshMatrix.m_pMatrix;
                     t4Vector offset = bone->getOffset();
-                    offset.x *= scale.x;
-                    offset.y *= scale.y;
-                    offset.z *= scale.z;
-                    offset.w *= scale.w;
+                    offset.Vector.X *= scale.Vector.X;
+                    offset.Vector.Y *= scale.Vector.Y;
+                    offset.Vector.Z *= scale.Vector.Z;
+                    offset.Vector.W *= scale.Vector.W;
                     bone->setOffset(offset);
                 }
             }
@@ -3181,9 +3181,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         t4Vector toModel =
             t4Vector(0.0f, 0.0f, 0.0f, 1.0f) -
             (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
-        t4Vector a = !t4Vector(0.0f, toModel.y, toModel.z, 0.0f);
-        t4Vector b = !t4Vector(toModel.x, 0.0f, toModel.z, 0.0f);
-        t4Matrix turn(b.z, a.y * b.x, a.z * b.x, 0.0f, 0.0f, a.z, -a.y, 0.0f, -b.x, a.y * b.z, a.z * b.z, 0.0f,
+        t4Vector a = !t4Vector(0.0f, toModel.Vector.Y, toModel.Vector.Z, 0.0f);
+        t4Vector b = !t4Vector(toModel.Vector.X, 0.0f, toModel.Vector.Z, 0.0f);
+        t4Matrix turn(b.Vector.Z, a.Vector.Y * b.Vector.X, a.Vector.Z * b.Vector.X, 0.0f, 0.0f, a.Vector.Z, -a.Vector.Y, 0.0f, -b.Vector.X, a.Vector.Y * b.Vector.Z, a.Vector.Z * b.Vector.Z, 0.0f,
                       0.0f, 0.0f, 0.0f, 1.0f);
         (*view) = (*view) * turn;
         (*reflect) = (*world) * (*view);
@@ -3468,12 +3468,12 @@ void cPS2GraphicsMan::GetMeshQuad(const tInstanceRecord* instance, int mesh, t3V
     short* verts = reinterpret_cast<short*>(data + 0xA0);
     t3Vector scale = t3Vector(model->m_fvVertexScale) * (1.0f / 32767.0f);
     for (int i = 0; i < 4; i++) {
-        pos[i].x = verts[0] * scale.x;
-        pos[i].y = verts[1] * scale.y;
-        pos[i].z = verts[2] * scale.z;
+        pos[i].Vector.X = verts[0] * scale.Vector.X;
+        pos[i].Vector.Y = verts[1] * scale.Vector.Y;
+        pos[i].Vector.Z = verts[2] * scale.Vector.Z;
         verts += 3;
-        uv[i].x = uvs[0] * (1.0f / 4096.0f);
-        uv[i].y = uvs[1] * (1.0f / 4096.0f);
+        uv[i].Vector.X = uvs[0] * (1.0f / 4096.0f);
+        uv[i].Vector.Y = uvs[1] * (1.0f / 4096.0f);
         uvs += 2;
         rgb[i].R = (*colours & 0x1F) * (1.0f / 31.0f);
         rgb[i].G = ((*colours >> 5) & 0x1F) * (1.0f / 31.0f);
@@ -3840,28 +3840,28 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
     for (i = 0; i < numVertices; i++, vertex++) {
         t4Vector cur = ScreenNetMatrix * vertex->p;
         int code = 0;
-        cur.w = 1.0f / cur.w;
-        cur.x *= cur.w;
-        cur.y *= cur.w;
-        if (cur.x < ScreenMin.x) {
+        cur.Vector.W = 1.0f / cur.Vector.W;
+        cur.Vector.X *= cur.Vector.W;
+        cur.Vector.Y *= cur.Vector.W;
+        if (cur.Vector.X < ScreenMin.Vector.X) {
             code |= 2;
         }
-        if (ScreenMax.x < cur.x) {
+        if (ScreenMax.Vector.X < cur.Vector.X) {
             code |= 1;
         }
-        if (cur.y < ScreenMin.y) {
+        if (cur.Vector.Y < ScreenMin.Vector.Y) {
             code |= 8;
         }
-        if (ScreenMax.y < cur.y) {
+        if (ScreenMax.Vector.Y < cur.Vector.Y) {
             code |= 4;
         }
-        if (cur.w < 0.0f) {
+        if (cur.Vector.W < 0.0f) {
             code ^= 0x2F;
         } else {
-            if (cur.z > ScreenMin.z) {
+            if (cur.Vector.Z > ScreenMin.Vector.Z) {
                 code |= 0x20;
             }
-            if (cur.z < ScreenMax.z) {
+            if (cur.Vector.Z < ScreenMax.Vector.Z) {
                 code |= 0x10;
             }
         }
@@ -3963,15 +3963,15 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
 {
     t4Matrix view = GetView();
     t4Vector viewCentre = view * center;
-    if (3000.0f < viewCentre.z) {
+    if (3000.0f < viewCentre.Vector.Z) {
         return;
     }
     int step;
     if (detail > 0) {
         step = detail;
-    } else if (2000.0f < viewCentre.z) {
+    } else if (2000.0f < viewCentre.Vector.Z) {
         step = 4;
-    } else if (750.0f < viewCentre.z) {
+    } else if (750.0f < viewCentre.Vector.Z) {
         step = 2;
     } else {
         step = 1;
@@ -4224,8 +4224,8 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
         int width = DisplayWidth;
         int height = DisplayHeight;
         *reinterpret_cast<volatile unsigned long*>(0x12000080) =
-            static_cast<unsigned long>(static_cast<int>(m_screenOffset.x * 4.0f + -43.0f) + 344) |
-            (static_cast<unsigned long>(static_cast<int>(12.0f - m_screenOffset.y * 2.0f) + 35) << 12) |
+            static_cast<unsigned long>(static_cast<int>(m_screenOffset.Vector.X * 4.0f + -43.0f) + 344) |
+            (static_cast<unsigned long>(static_cast<int>(12.0f - m_screenOffset.Vector.Y * 2.0f) + 35) << 12) |
             (static_cast<unsigned long>(1550 / width - 1) << 23) |
             (static_cast<unsigned long>(width * (1550 / width) - 1) << 32) |
             (static_cast<unsigned long>(height - 1) << 44);
@@ -4235,8 +4235,8 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
             fieldScale = FieldMode == 1 ? 2 : 1;
         }
         *reinterpret_cast<volatile unsigned long*>(0x12000080) =
-            static_cast<unsigned long>(m_screenOffset.x * 8.0f + 5.0f + 636.0f) |
-            (static_cast<unsigned long>(50.0f - m_screenOffset.y * 2.0f) << 12) |
+            static_cast<unsigned long>(m_screenOffset.Vector.X * 8.0f + 5.0f + 636.0f) |
+            (static_cast<unsigned long>(50.0f - m_screenOffset.Vector.Y * 2.0f) << 12) |
             (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagH)) << 23) |
             (static_cast<unsigned long>(static_cast<unsigned int>(DisplayMagV)) << 27) | (2560UL << 32) |
             (static_cast<unsigned long>((FrameHeight - 1) * fieldScale) << 44);
@@ -4528,17 +4528,17 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
 {
     int outside = codes[0] | codes[1];
     if (outside & 0x20) {
-        float w0 = points[0].w;
-        float plane = ScreenMin.w;
-        float t = (w0 - plane) / (w0 - points[1].w);
+        float w0 = points[0].Vector.W;
+        float plane = ScreenMin.Vector.W;
+        float t = (w0 - plane) / (w0 - points[1].Vector.W);
         int k = (codes[0] & 0x20) == 0;
-        float dx = t * (points[0].x - points[1].x);
-        float dy = t * (points[0].y - points[1].y);
-        float tv = t * points[1].w / plane;
-        points[k].x = points[0].x - dx;
-        points[k].y = points[0].y - dy;
-        points[k].z = ScreenMin.z;
-        points[k].w = ScreenMin.w;
+        float dx = t * (points[0].Vector.X - points[1].Vector.X);
+        float dy = t * (points[0].Vector.Y - points[1].Vector.Y);
+        float tv = t * points[1].Vector.W / plane;
+        points[k].Vector.X = points[0].Vector.X - dx;
+        points[k].Vector.Y = points[0].Vector.Y - dy;
+        points[k].Vector.Z = ScreenMin.Vector.Z;
+        points[k].Vector.W = ScreenMin.Vector.W;
         vertices[k].u = vertices[0].u + tv * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + tv * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4554,16 +4554,16 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
                                          tv * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
                                                                    static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
-        if (points[k].x < ScreenMin.x) {
+        if (points[k].Vector.X < ScreenMin.Vector.X) {
             codes[k] |= 2;
         }
-        if (points[k].x > ScreenMax.x) {
+        if (points[k].Vector.X > ScreenMax.Vector.X) {
             codes[k] |= 1;
         }
-        if (points[k].y < ScreenMin.y) {
+        if (points[k].Vector.Y < ScreenMin.Vector.Y) {
             codes[k] |= 8;
         }
-        if (points[k].y > ScreenMax.y) {
+        if (points[k].Vector.Y > ScreenMax.Vector.Y) {
             codes[k] |= 4;
         }
         if (codes[0] & codes[1]) {
@@ -4572,17 +4572,17 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
         outside = codes[0] | codes[1];
     }
     if (outside & 0x10) {
-        float w0 = points[0].w;
-        float plane = ScreenMax.w;
-        float t = (w0 - plane) / (w0 - points[1].w);
+        float w0 = points[0].Vector.W;
+        float plane = ScreenMax.Vector.W;
+        float t = (w0 - plane) / (w0 - points[1].Vector.W);
         int k = (codes[0] & 0x10) == 0;
-        float dx = t * (points[0].x - points[1].x);
-        float dy = t * (points[0].y - points[1].y);
-        float tv = t * points[1].w / plane;
-        points[k].x = points[0].x - dx;
-        points[k].y = points[0].y - dy;
-        points[k].z = ScreenMax.z;
-        points[k].w = ScreenMax.w;
+        float dx = t * (points[0].Vector.X - points[1].Vector.X);
+        float dy = t * (points[0].Vector.Y - points[1].Vector.Y);
+        float tv = t * points[1].Vector.W / plane;
+        points[k].Vector.X = points[0].Vector.X - dx;
+        points[k].Vector.Y = points[0].Vector.Y - dy;
+        points[k].Vector.Z = ScreenMax.Vector.Z;
+        points[k].Vector.W = ScreenMax.Vector.W;
         vertices[k].u = vertices[0].u + tv * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + tv * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4598,16 +4598,16 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
                                          tv * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
                                                                    static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
-        if (points[k].x < ScreenMin.x) {
+        if (points[k].Vector.X < ScreenMin.Vector.X) {
             codes[k] |= 2;
         }
-        if (points[k].x > ScreenMax.x) {
+        if (points[k].Vector.X > ScreenMax.Vector.X) {
             codes[k] |= 1;
         }
-        if (points[k].y < ScreenMin.y) {
+        if (points[k].Vector.Y < ScreenMin.Vector.Y) {
             codes[k] |= 8;
         }
-        if (points[k].y > ScreenMax.y) {
+        if (points[k].Vector.Y > ScreenMax.Vector.Y) {
             codes[k] |= 4;
         }
         if (codes[0] & codes[1]) {
@@ -4616,15 +4616,15 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
         outside = codes[0] | codes[1];
     }
     if (outside & 8) {
-        float t = (points[0].y - ScreenMin.y) / (points[0].y - points[1].y);
+        float t = (points[0].Vector.Y - ScreenMin.Vector.Y) / (points[0].Vector.Y - points[1].Vector.Y);
         int k = (codes[0] & 8) == 0;
-        float dx = t * (points[0].x - points[1].x);
-        float dz = t * (points[0].z - points[1].z);
-        float dw = t * (points[0].w - points[1].w);
-        points[k].x = points[0].x - dx;
-        points[k].y = ScreenMin.y;
-        points[k].z = points[0].z - dz;
-        points[k].w = points[0].w - dw;
+        float dx = t * (points[0].Vector.X - points[1].Vector.X);
+        float dz = t * (points[0].Vector.Z - points[1].Vector.Z);
+        float dw = t * (points[0].Vector.W - points[1].Vector.W);
+        points[k].Vector.X = points[0].Vector.X - dx;
+        points[k].Vector.Y = ScreenMin.Vector.Y;
+        points[k].Vector.Z = points[0].Vector.Z - dz;
+        points[k].Vector.W = points[0].Vector.W - dw;
         vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4640,10 +4640,10 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
                                          t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
                                                                    static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
-        if (points[k].x < ScreenMin.x) {
+        if (points[k].Vector.X < ScreenMin.Vector.X) {
             codes[k] |= 2;
         }
-        if (points[k].x > ScreenMax.x) {
+        if (points[k].Vector.X > ScreenMax.Vector.X) {
             codes[k] |= 1;
         }
         if (codes[0] & codes[1]) {
@@ -4652,15 +4652,15 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
         outside = codes[0] | codes[1];
     }
     if (outside & 4) {
-        float t = (points[0].y - ScreenMax.y) / (points[0].y - points[1].y);
+        float t = (points[0].Vector.Y - ScreenMax.Vector.Y) / (points[0].Vector.Y - points[1].Vector.Y);
         int k = (codes[0] & 4) == 0;
-        float dx = t * (points[0].x - points[1].x);
-        float dz = t * (points[0].z - points[1].z);
-        float dw = t * (points[0].w - points[1].w);
-        points[k].x = points[0].x - dx;
-        points[k].y = ScreenMax.y;
-        points[k].z = points[0].z - dz;
-        points[k].w = points[0].w - dw;
+        float dx = t * (points[0].Vector.X - points[1].Vector.X);
+        float dz = t * (points[0].Vector.Z - points[1].Vector.Z);
+        float dw = t * (points[0].Vector.W - points[1].Vector.W);
+        points[k].Vector.X = points[0].Vector.X - dx;
+        points[k].Vector.Y = ScreenMax.Vector.Y;
+        points[k].Vector.Z = points[0].Vector.Z - dz;
+        points[k].Vector.W = points[0].Vector.W - dw;
         vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4676,10 +4676,10 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
                                          t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
                                                                    static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
-        if (points[k].x < ScreenMin.x) {
+        if (points[k].Vector.X < ScreenMin.Vector.X) {
             codes[k] |= 2;
         }
-        if (points[k].x > ScreenMax.x) {
+        if (points[k].Vector.X > ScreenMax.Vector.X) {
             codes[k] |= 1;
         }
         if (codes[0] & codes[1]) {
@@ -4688,16 +4688,16 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
         outside = codes[0] | codes[1];
     }
     if (outside & 2) {
-        float plane = ScreenMin.x;
-        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        float plane = ScreenMin.Vector.X;
+        float t = (points[0].Vector.X - plane) / (points[0].Vector.X - points[1].Vector.X);
         int k = (codes[0] & 2) == 0;
-        float dy = t * (points[0].y - points[1].y);
-        float dz = t * (points[0].z - points[1].z);
-        float dw = t * (points[0].w - points[1].w);
-        points[k].x = plane;
-        points[k].y = points[0].y - dy;
-        points[k].z = points[0].z - dz;
-        points[k].w = points[0].w - dw;
+        float dy = t * (points[0].Vector.Y - points[1].Vector.Y);
+        float dz = t * (points[0].Vector.Z - points[1].Vector.Z);
+        float dw = t * (points[0].Vector.W - points[1].Vector.W);
+        points[k].Vector.X = plane;
+        points[k].Vector.Y = points[0].Vector.Y - dy;
+        points[k].Vector.Z = points[0].Vector.Z - dz;
+        points[k].Vector.W = points[0].Vector.W - dw;
         vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4715,16 +4715,16 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* poin
         codes[k] = 0;
     }
     if (outside & 1) {
-        float plane = ScreenMax.x;
-        float t = (points[0].x - plane) / (points[0].x - points[1].x);
+        float plane = ScreenMax.Vector.X;
+        float t = (points[0].Vector.X - plane) / (points[0].Vector.X - points[1].Vector.X);
         int k = (codes[0] & 1) == 0;
-        float dy = t * (points[0].y - points[1].y);
-        float dz = t * (points[0].z - points[1].z);
-        float dw = t * (points[0].w - points[1].w);
-        points[k].x = plane;
-        points[k].y = points[0].y - dy;
-        points[k].z = points[0].z - dz;
-        points[k].w = points[0].w - dw;
+        float dy = t * (points[0].Vector.Y - points[1].Vector.Y);
+        float dz = t * (points[0].Vector.Z - points[1].Vector.Z);
+        float dw = t * (points[0].Vector.W - points[1].Vector.W);
+        points[k].Vector.X = plane;
+        points[k].Vector.Y = points[0].Vector.Y - dy;
+        points[k].Vector.Z = points[0].Vector.Z - dz;
+        points[k].Vector.W = points[0].Vector.W - dw;
         vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
         vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
         vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
@@ -4805,19 +4805,19 @@ cLineBuilder::~cLineBuilder()
 
 INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC9tBxVertexRC8t4Vector);
 #ifdef SKIP_ASM
-// RGBAQ, ST and XYZ for one vertex (pos.w is Q).
+// RGBAQ, ST and XYZ for one vertex (pos.Vector.W is Q).
 void cLineBuilder::AddVertex(const tBxVertex& vertex, const t4Vector& pos)
 {
     VifPtr[0] = vertex.r | (unsigned long)vertex.g << 8 | (unsigned long)vertex.b << 16 |
-                    (unsigned long)vertex.a << 24 | (unsigned long)*(const int*)&pos.w << 32;
+                    (unsigned long)vertex.a << 24 | (unsigned long)*(const int*)&pos.Vector.W << 32;
     union {
         float f;
         int i;
     } us, ut;
-    us.f = vertex.u * pos.w;
-    ut.f = vertex.v * pos.w;
+    us.f = vertex.u * pos.Vector.W;
+    ut.f = vertex.v * pos.Vector.W;
     VifPtr[1] = (unsigned long)us.i | ((unsigned long)ut.i << 32);
-    VifPtr[2] = (int)pos.x | (unsigned long)(int)pos.y << 16 | (unsigned long)(int)(pos.z * pos.w) << 32;
+    VifPtr[2] = (int)pos.Vector.X | (unsigned long)(int)pos.Vector.Y << 16 | (unsigned long)(int)(pos.Vector.Z * pos.Vector.W) << 32;
     VifPtr += 3;
     StripLen++;
 }
@@ -5052,13 +5052,13 @@ void cPS2GridMesh::PackVertex(short* verts, int index, const t3Vector& pos)
 {
     float scale = PackScale;
     t3Vector p;
-    p.x = pos.x * scale;
-    p.y = pos.y * scale;
-    p.z = pos.z * scale;
+    p.Vector.X = pos.Vector.X * scale;
+    p.Vector.Y = pos.Vector.Y * scale;
+    p.Vector.Z = pos.Vector.Z * scale;
     int i = index * 3;
-    verts[i] = (short)p.x;
-    verts[i + 1] = (short)p.y;
-    verts[i + 2] = (short)p.z;
+    verts[i] = (short)p.Vector.X;
+    verts[i + 1] = (short)p.Vector.Y;
+    verts[i + 2] = (short)p.Vector.Z;
 }
 #endif
 
@@ -5092,8 +5092,8 @@ INCLUDE_ASM("render/ps2graphicsman", PackUv__12cPS2GridMeshPsiRC8t2Vector);
 #ifdef SKIP_ASM
 void cPS2GridMesh::PackUv(short* uvs, int index, const t2Vector& uv)
 {
-    uvs[index * 2 + 0] = (int)(uv.x * 4096.0f);
-    uvs[index * 2 + 1] = (int)(uv.y * 4096.0f);
+    uvs[index * 2 + 0] = (int)(uv.Vector.X * 4096.0f);
+    uvs[index * 2 + 1] = (int)(uv.Vector.Y * 4096.0f);
 }
 #endif
 
@@ -5734,14 +5734,14 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     {
         t4Vector flatScale;
         t4Vector flatOffset;
-        flatScale.x = GuardBandScale.x;
-        flatScale.y = GuardBandScale.y;
-        flatScale.z = 0.0f;
-        flatScale.w = GuardBandScale.w;
-        flatOffset.x = GuardBandOffset.x;
-        flatOffset.y = GuardBandOffset.y;
-        flatOffset.z = 0.0f;
-        flatOffset.w = GuardBandOffset.w;
+        flatScale.Vector.X = GuardBandScale.Vector.X;
+        flatScale.Vector.Y = GuardBandScale.Vector.Y;
+        flatScale.Vector.Z = 0.0f;
+        flatScale.Vector.W = GuardBandScale.Vector.W;
+        flatOffset.Vector.X = GuardBandOffset.Vector.X;
+        flatOffset.Vector.Y = GuardBandOffset.Vector.Y;
+        flatOffset.Vector.Z = 0.0f;
+        flatOffset.Vector.W = GuardBandOffset.Vector.W;
         PacketBuilder_addQuad(pkt, flatScale);
         PacketBuilder_addQuad(pkt, flatOffset);
     }
@@ -6241,18 +6241,18 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             }
             colour = static_cast<int*>(info->mCLUTData)[index];
         }
-        sample->w = static_cast<int>(static_cast<unsigned int>(colour) >> 24);
-        sample->x = (colour >> 16) & 0xFF;
-        sample->y = (colour >> 8) & 0xFF;
-        sample->z = colour & 0xFF;
+        sample->Vector.W = static_cast<int>(static_cast<unsigned int>(colour) >> 24);
+        sample->Vector.X = (colour >> 16) & 0xFF;
+        sample->Vector.Y = (colour >> 8) & 0xFF;
+        sample->Vector.Z = colour & 0xFF;
     }
 
     float fracU = u0 - static_cast<int>(u0);
     float fracV = v0 - static_cast<int>(v0);
     samples[0] = samples[0] * ((1.0f - fracU) * (1.0f - fracV)) + samples[1] * ((1.0f - fracU) * fracV) +
                    samples[2] * (fracU * (1.0f - fracV)) + samples[3] * (fracU * fracV);
-    tARGB result(samples[0].w * (1.0f / 255.0f), samples[0].z * (1.0f / 255.0f), samples[0].y * (1.0f / 255.0f),
-                 samples[0].x * (1.0f / 255.0f));
+    tARGB result(samples[0].Vector.W * (1.0f / 255.0f), samples[0].Vector.Z * (1.0f / 255.0f), samples[0].Vector.Y * (1.0f / 255.0f),
+                 samples[0].Vector.X * (1.0f / 255.0f));
     return result;
 }
 #endif

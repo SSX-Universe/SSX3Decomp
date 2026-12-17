@@ -178,7 +178,7 @@ void cBoardSparkFX::update()
             tARGB ground = cRenderStateMan::m_state[getAIIndex()].m_colour;
             colour = t4Vector(ground.R, ground.G, ground.B, ground.A);
             colour *= 2.0f;
-            colour.w = 1.0f;
+            colour.Vector.W = 1.0f;
         }
         t4Vector along = Transform.getXAxis() * speed * 0.25f;
         t4Vector velocity = Velocity * 1.2f + along - along * FXRand(2.0f);

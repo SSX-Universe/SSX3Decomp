@@ -209,16 +209,16 @@ struct VerticalLineProximityTest {
     nash::ProximityResult operator()(const nash::CellKey& key) const
     {
         float size = ipow2f(key.level);
-        if (position.x < (key.x - 0.2f) * size) {
+        if (position.Vector.X < (key.x - 0.2f) * size) {
             return nash::outside;
         }
-        if (position.x > (key.x + 1 + 0.2f) * size) {
+        if (position.Vector.X > (key.x + 1 + 0.2f) * size) {
             return nash::outside;
         }
-        if (position.y < (key.y - 0.2f) * size) {
+        if (position.Vector.Y < (key.y - 0.2f) * size) {
             return nash::outside;
         }
-        if (position.y > (key.y + 1 + 0.2f) * size) {
+        if (position.Vector.Y > (key.y + 1 + 0.2f) * size) {
             return nash::outside;
         }
         return nash::crossing;

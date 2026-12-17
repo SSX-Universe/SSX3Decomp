@@ -143,11 +143,11 @@ tquat matrixToQuat(const t4Matrix& m) return q
     float tr = m.Matrix.M[0][0] + m.Matrix.M[1][1] + m.Matrix.M[2][2];
     if (0.0f < tr) {
         float scale = EA::Math::fSqrt(tr + 1.0f);
-        q.w = scale * 0.5f;
+        q.Vector.W = scale * 0.5f;
         scale = 0.5f / scale;
-        q.x = (m.Matrix.M[1][2] - m.Matrix.M[2][1]) * scale;
-        q.y = (m.Matrix.M[2][0] - m.Matrix.M[0][2]) * scale;
-        q.z = (m.Matrix.M[0][1] - m.Matrix.M[1][0]) * scale;
+        q.Vector.X = (m.Matrix.M[1][2] - m.Matrix.M[2][1]) * scale;
+        q.Vector.Y = (m.Matrix.M[2][0] - m.Matrix.M[0][2]) * scale;
+        q.Vector.Z = (m.Matrix.M[0][1] - m.Matrix.M[1][0]) * scale;
     } else {
         float quat[4];
         int i = 0;
@@ -167,10 +167,10 @@ tquat matrixToQuat(const t4Matrix& m) return q
         quat[3] = (m.Matrix.M[j][k] - m.Matrix.M[k][j]) * scale;
         quat[j] = (m.Matrix.M[i][j] + m.Matrix.M[j][i]) * scale;
         quat[k] = (m.Matrix.M[i][k] + m.Matrix.M[k][i]) * scale;
-        q.x = quat[0];
-        q.y = quat[1];
-        q.z = quat[2];
-        q.w = quat[3];
+        q.Vector.X = quat[0];
+        q.Vector.Y = quat[1];
+        q.Vector.Z = quat[2];
+        q.Vector.W = quat[3];
     }
 }
 #endif
@@ -229,19 +229,19 @@ INCLUDE_ASM("bx/math3d", slerp__C5tquatfRC5tquat);
 // range assert). Nearly parallel quaternions fall back to a linear blend.
 tquat tquat::slerp(float t, const tquat& other) const
 {
-    float dot = x * other.x + y * other.y + z * other.z + w * other.w;
+    float dot = Vector.X * other.Vector.X + Vector.Y * other.Vector.Y + Vector.Z * other.Vector.Z + Vector.W * other.Vector.W;
     tquat target;
     if (dot < 0.0f) {
-        target.x = -other.x;
-        target.y = -other.y;
-        target.z = -other.z;
-        target.w = -other.w;
+        target.Vector.X = -other.Vector.X;
+        target.Vector.Y = -other.Vector.Y;
+        target.Vector.Z = -other.Vector.Z;
+        target.Vector.W = -other.Vector.W;
         dot = -dot;
     } else {
-        target.x = other.x;
-        target.y = other.y;
-        target.z = other.z;
-        target.w = other.w;
+        target.Vector.X = other.Vector.X;
+        target.Vector.Y = other.Vector.Y;
+        target.Vector.Z = other.Vector.Z;
+        target.Vector.W = other.Vector.W;
     }
     float a;
     float b;
@@ -255,10 +255,10 @@ tquat tquat::slerp(float t, const tquat& other) const
         b = t;
     }
     tquat result;
-    result.x = a * x + b * target.x;
-    result.y = a * y + b * target.y;
-    result.z = a * z + b * target.z;
-    result.w = a * w + b * target.w;
+    result.Vector.X = a * Vector.X + b * target.Vector.X;
+    result.Vector.Y = a * Vector.Y + b * target.Vector.Y;
+    result.Vector.Z = a * Vector.Z + b * target.Vector.Z;
+    result.Vector.W = a * Vector.W + b * target.Vector.W;
     return result;
 }
 #endif

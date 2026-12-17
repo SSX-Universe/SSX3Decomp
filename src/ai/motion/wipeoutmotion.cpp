@@ -133,7 +133,7 @@ void cWipeoutMotion::stepItemMotion()
     }
     float timeStep = TimeWarp * (1.0f / 60.0f);
     BoardOrientation.P += BoardVelocity * timeStep;
-    BoardVelocity += t4Vector(BoardVelocity.x * -0.2f, BoardVelocity.y * -0.2f, -1800.0f, 0.0f) * timeStep;
+    BoardVelocity += t4Vector(BoardVelocity.Vector.X * -0.2f, BoardVelocity.Vector.Y * -0.2f, -1800.0f, 0.0f) * timeStep;
     float speed = ~BoardVelocity;
     if (speed > 3333.3335f) { // kph2cps(120)
         BoardVelocity *= 3333.3335f / speed;
@@ -141,10 +141,10 @@ void cWipeoutMotion::stepItemMotion()
     BoardAngVelocity *= 1.0f - timeStep * 0.5f;
     t4Vector step = reinterpret_cast<const tquat&>(BoardOrientation.Q).deriv(BoardAngVelocity) * timeStep;
     t4Vector& q = BoardOrientation.Q; // tquat::operator+= in the PSP build
-    q.x += step.x;
-    q.y += step.y;
-    q.z += step.z;
-    q.w += step.w;
+    q.Vector.X += step.Vector.X;
+    q.Vector.Y += step.Vector.Y;
+    q.Vector.Z += step.Vector.Z;
+    q.Vector.W += step.Vector.W;
     reinterpret_cast<tquat&>(BoardOrientation.Q).normalize();
 }
 #endif
@@ -175,7 +175,7 @@ void cWipeoutMotion::resolveItemMotion()
     BoardIntersectBox.MinPoint += push;
     BoardIntersectBox.MaxPoint += push;
     float into = -info.Inorm * BoardVelocity;
-    if (into >= 555.55554f || info.Inorm.z < 0.8f) { // kph2cps(20) in the PSP build
+    if (into >= 555.55554f || info.Inorm.Vector.Z < 0.8f) { // kph2cps(20) in the PSP build
         // At least kph2cps(1); the PSP build evaluates the half twice, as here.
         float extra = into * 0.5f < 27.777779f ? 27.777779f : into * 0.5f;
         t4Vector bounce = info.Inorm * (into + extra);
@@ -218,13 +218,13 @@ void cWipeoutMotion::updateBoardSphereTree()
     t4Vector points[4];
     float radii[4] = {20.0f, 20.0f, 20.0f, 20.0f};
     const tPose& pose = AnimModel->SkelPoses[BoardChildSkelIndex];
-    float scale = AnimModel->ScaleVect.x;
+    float scale = AnimModel->ScaleVect.Vector.X;
     t4Vector axis = reinterpret_cast<const tquat&>(pose.Q).getXAxis() * scale;
     points[0] = pose.P + axis * 70.0f;
     points[1] = pose.P + axis * 30.0f;
     points[2] = pose.P - axis * 30.0f;
     points[3] = pose.P - axis * 70.0f;
-    BoardSphereTree->Update(4, points, radii, pose.P, AnimModel->ScaleVect.x * 90.0f);
+    BoardSphereTree->Update(4, points, radii, pose.P, AnimModel->ScaleVect.Vector.X * 90.0f);
 }
 #endif
 
@@ -339,7 +339,7 @@ void cWipeoutMotion::stepGroundMotion()
             friction = t * 40.0f + (1.0f - t) * friction;
         }
     }
-    friction *= bracket(0.0f, GroundNormal.z + 0.3f, 1.0f);
+    friction *= bracket(0.0f, GroundNormal.Vector.Z + 0.3f, 1.0f);
     if (friction > 1.0f / timeStep) {
         friction = 1.0f / timeStep;
     }
@@ -363,7 +363,7 @@ void cWipeoutMotion::stepGroundMotion()
         SurfaceType = static_cast<eSurfaceType>(info.Stype);
         SurfacePos = info.Ipos;
         SnowOffset = (Orientation.P - info.Ipos) * GroundNormal;
-        float depth = AnimModel->ScaleVect.x * surf->PowderDepth3G;
+        float depth = AnimModel->ScaleVect.Vector.X * surf->PowderDepth3G;
         float dist = (Orientation.P - info.Ipos) * info.Inorm;
         if (dist < -depth) {
             // Too deep: take out the speed into the ground and lift the rider to the powder depth.
@@ -462,8 +462,8 @@ float cWipeoutMotion::intersectGround(tIntersectInfo& ti, const t4Vector& ground
     if (depth >= 0.0f) {
         if (ti.Patch) {
             PatchRID = ti.Patch->m_RID;
-            PatchUV.x = ti.u;
-            PatchUV.y = ti.v;
+            PatchUV.Vector.X = ti.u;
+            PatchUV.Vector.Y = ti.v;
             SurfaceFlags = ti.Patch->m_sSurfaceFlags;
         } else {
             PatchRID.m_uiRID = 0xFFFFFFFF;

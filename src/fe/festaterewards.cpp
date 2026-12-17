@@ -530,8 +530,8 @@ void cFEStateRewardGalleryBase::onGainFocus(cUIState* pPrevState)
         if (mpHilighter) {
             t3Vector hilighterPos;
             mpHilighter->getAbsPosition(hilighterPos);
-            mVertHilighterOffset = hilighterPos.y - iconPos.y;
-            mHorizHilighterOffset = hilighterPos.x - iconPos.x;
+            mVertHilighterOffset = hilighterPos.Vector.Y - iconPos.Vector.Y;
+            mHorizHilighterOffset = hilighterPos.Vector.X - iconPos.Vector.X;
         }
     }
     mFirstVisibleRow = 0;
@@ -1286,8 +1286,8 @@ void cFEStateRewardGalleryBase::updateHighlither()
             t3Vector position;
             mpSelected->getAbsPosition(iconPos);
             mpHilighter->getAbsPosition(position);
-            position.y = iconPos.y + mVertHilighterOffset;
-            position.x = iconPos.x + mHorizHilighterOffset;
+            position.Vector.Y = iconPos.Vector.Y + mVertHilighterOffset;
+            position.Vector.X = iconPos.Vector.X + mHorizHilighterOffset;
             mpHilighter->setPosition(position);
             mpHilighter->setVisible(true);
         } else {

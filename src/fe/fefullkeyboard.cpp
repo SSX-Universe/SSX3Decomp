@@ -1052,12 +1052,12 @@ void cKeyboardPopup::updateViewable(bool bDropFromRight)
         setScale(text);
         text->getFont()->textExtent(mszViewableString, &rect, false);
 
-        float width = mvSizeEnter.x;
+        float width = mvSizeEnter.Vector.X;
         if (miCursorPos == strlen(mszEditString)) {
-            width -= mvSizeCursor.x;
+            width -= mvSizeCursor.Vector.X;
             if (width < rect.W) {
                 if (bDropFromRight) {
-                    width += mvSizeCursor.x;
+                    width += mvSizeCursor.Vector.X;
                 }
             }
         }
@@ -1073,7 +1073,7 @@ void cKeyboardPopup::updateViewable(bool bDropFromRight)
             setScale(text);
             text->getFont()->textExtent(mszViewableString, &rect, false);
         }
-        while (rect.W < mvSizeEnter.x - mvSizeCursor.x) {
+        while (rect.W < mvSizeEnter.Vector.X - mvSizeCursor.Vector.X) {
             if (miViewableEndIndex >= miMaxCharacters) {
                 break;
             }
@@ -1109,7 +1109,7 @@ void cKeyboardPopup::updateCursor()
         enter->getSize(mvSizeEnter);
         enter->getPosition(mvPosEnter);
     }
-    mvPosCursor.y = mvSizeEnter.y + mvPosEnter.y - mvSizeCursor.y - 2.0f;
+    mvPosCursor.Vector.Y = mvSizeEnter.Vector.Y + mvPosEnter.Vector.Y - mvSizeCursor.Vector.Y - 2.0f;
 
     t3Vector size = mvSizeCursor;
     tRect rect;
@@ -1123,7 +1123,7 @@ void cKeyboardPopup::updateCursor()
         }
         setScale(text);
         text->getFont()->textExtent(character, &rect, character[0] == ' ');
-        size.x = rect.W;
+        size.Vector.X = rect.W;
     }
     cUIThing* cursor = mpScreen->getObjectByHashName(GetHashValue32("CharacterCursor"));
     cursor->setSize(size);
@@ -1139,7 +1139,7 @@ void cKeyboardPopup::updateCursor()
     setScale(text);
     text->getFont()->textExtent(beforeCursor, &rect, true);
     t3Vector position = mvPosCursor;
-    position.x = rect.W + mvPosEnter.x;
+    position.Vector.X = rect.W + mvPosEnter.Vector.X;
     cursor->setPosition(position);
 }
 #endif
@@ -1398,14 +1398,14 @@ bool cKeyboardPopup::onGainTransition(bool bFirstTime)
         if (enter) {
             enter->getSize(mvSizeEnter);
             mvPosEnter = enter->mPosition;
-            mvPosCursor.y = mvSizeEnter.y + mvPosEnter.y;
+            mvPosCursor.Vector.Y = mvSizeEnter.Vector.Y + mvPosEnter.Vector.Y;
         }
         cUIThing* nameBar = mpScreen->getObjectByHashName(GetHashValue32("Name bar"));
         if (nameBar) {
             t3Vector offset = nameBar->mPosition;
-            mvPosEnter.x += offset.x;
-            mvPosEnter.y += offset.y;
-            mvPosEnter.z += offset.z;
+            mvPosEnter.Vector.X += offset.Vector.X;
+            mvPosEnter.Vector.Y += offset.Vector.Y;
+            mvPosEnter.Vector.Z += offset.Vector.Z;
         }
         cUIThing* extendLeft = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorLeft"));
         if (extendLeft) {
@@ -1879,7 +1879,7 @@ void cKeyboardPopup::setScale(cUIText* pText)
 {
     t3Vector vScale;
     pText->getScale(vScale);
-    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->setScale(vScale.Vector.X, vScale.Vector.Y);
 }
 #endif
 

@@ -64,7 +64,7 @@ public:
     // At the current x scale (a PSP inline).
     const char* textSmartLimit(const char* str, float maxWidth, char* pTextLimited, int textLimitedCharsMax) const
     {
-        return textSmartLimit(Scale.x, str, maxWidth, pTextLimited, textLimitedCharsMax);
+        return textSmartLimit(Scale.Vector.X, str, maxWidth, pTextLimited, textLimitedCharsMax);
     }
     void vcentertextf(float x, float y, const char* fmt, char* va);
     void centertextf(float x, float y, const char* fmt, ...);
@@ -77,16 +77,16 @@ public:
     float textExtent(float sx, float sy, const unsigned short* str, tRect* rect, bool addCharAdvanceOnEnd) const;
     float textExtent(const char* str, tRect* rect, bool shadow) const
     {
-        return textExtent(Scale.x, Scale.y, str, rect, shadow);
+        return textExtent(Scale.Vector.X, Scale.Vector.Y, str, rect, shadow);
     }
     float textExtent(const unsigned short* str, tRect* rect, bool shadow) const
     {
-        return textExtent(Scale.x, Scale.y, str, rect, shadow);
+        return textExtent(Scale.Vector.X, Scale.Vector.Y, str, rect, shadow);
     }
     void setShadowOffset(const t2Vector& offset) { ShadowOffset = offset; }
     void clearShadowOffset() { setShadowOffset(t2Vector(0.0f, 0.0f)); }
     int getTextureID() const { return TextureID; }
-    float getMaxCharHeight() const { return MaxCharHeight * BaseScale.y; }
+    float getMaxCharHeight() const { return MaxCharHeight * BaseScale.Vector.Y; }
     float charAdvance(char c) const;
     float charAdvance(unsigned short c) const;
     // Codes up to LastLinearCode index Glyphs directly; the rest are sorted and binary searched.
@@ -115,18 +115,18 @@ public:
         return MissingGlyph;
     }
     // The scale set on top of the font's own (PSP name; out of line in the PSP build).
-    t2Vector getScale() const { return t2Vector(Scale.x / BaseScale.x, Scale.y / BaseScale.y); }
+    t2Vector getScale() const { return t2Vector(Scale.Vector.X / BaseScale.Vector.X, Scale.Vector.Y / BaseScale.Vector.Y); }
     void setColor(const tARGB& colour) { Color = colour; }
     void clearScale() { Scale = BaseScale; } // PSP name
     void setScale(float x, float y)
     {
-        Scale.x = BaseScale.x * x;
-        Scale.y = BaseScale.y * y;
+        Scale.Vector.X = BaseScale.Vector.X * x;
+        Scale.Vector.Y = BaseScale.Vector.Y * y;
     }
     void setScale(const t2Vector& scale)
     {
-        Scale.x = BaseScale.x * scale.x;
-        Scale.y = BaseScale.y * scale.y;
+        Scale.Vector.X = BaseScale.Vector.X * scale.Vector.X;
+        Scale.Vector.Y = BaseScale.Vector.Y * scale.Vector.Y;
     }
 
     /* 0x00 */ int NumGlyphs;
@@ -158,8 +158,8 @@ inline void cFont::textf(float x, float y, float sx, float sy, const char* fmt, 
 {
     va_list args;
     va_start(args, fmt);
-    Scale.x = BaseScale.x * sx;
-    Scale.y = BaseScale.y * sy;
+    Scale.Vector.X = BaseScale.Vector.X * sx;
+    Scale.Vector.Y = BaseScale.Vector.Y * sy;
     vtextf(x, y, fmt, args);
     Scale = BaseScale;
 }

@@ -184,9 +184,9 @@ bool cOVTemplate_PauseMenu::onGainTransition(bool bFirstTime)
                 if (icon) {
                     icon->setVisible(true);
                     t3Vector position;
-                    position.x = 0.0f;
-                    position.y = i * 40.0f;
-                    position.z = 0.0f;
+                    position.Vector.X = 0.0f;
+                    position.Vector.Y = i * 40.0f;
+                    position.Vector.Z = 0.0f;
                     icon->setPosition(position);
                 }
             }

@@ -78,7 +78,7 @@ void cAirMotion::step()
             float maxAngle = TimeWarp * deg2rad(80.0f);
             if (getControlState() == CS_Spin && isAirAdjusting(RiderHandler->AirAdjSpin)) {
                 alignRiderAxis(AirPredictor->getLandNormal(), t4Vector::Zero, blend, maxAngle);
-            } else if (AirPredictor->getLandNormal().z < 0.3f || IsLandVelAlign) {
+            } else if (AirPredictor->getLandNormal().Vector.Z < 0.3f || IsLandVelAlign) {
                 t4Vector direction = AirPredictor->getLandVelocity();
                 t4Vector front = static_cast<const t4Vector&>(Transform.Rows.YAxis);
                 if (direction * front < 0.0f) {
@@ -130,8 +130,8 @@ void cAirMotion::resolve()
             LastGroundNormal = GroundNormal;
             if (info.Patch) {
                 PatchRID = info.Patch->m_RID;
-                PatchUV.x = info.u;
-                PatchUV.y = info.v;
+                PatchUV.Vector.X = info.u;
+                PatchUV.Vector.Y = info.v;
             } else {
                 PatchRID = tInvalidResourceID();
             }
@@ -223,7 +223,7 @@ void cAirMotion::resolve()
                 collide.Vel = EA::Math::fAbs(closing);
                 flagEventWipeout(anim, false, SurfaceType, collide);
             } else {
-                flagEventLand(GroundNormal.z < 0.6999999881f, kRSM_None, PressMode, info, speed);
+                flagEventLand(GroundNormal.Vector.Z < 0.6999999881f, kRSM_None, PressMode, info, speed);
                 setMotionState(MS_Ground);
                 if (getControlState() != CS_UberGrind) {
                     if (getControlState() == CS_Prewind) {

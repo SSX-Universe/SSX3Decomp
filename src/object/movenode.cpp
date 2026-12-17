@@ -596,14 +596,14 @@ void cMoveNode::restoreOverlapSystem()
         tBoundBox box;
         tBoundBox oldBox = *ModifierBlock->getBoundBox();
         t4Vector point;
-        point.x = Instance->m_fvMin.x;
-        point.y = Instance->m_fvMin.y;
-        point.z = Instance->m_fvMin.z;
-        point.w = 1.0f;
+        point.Vector.X = Instance->m_fvMin.Vector.X;
+        point.Vector.Y = Instance->m_fvMin.Vector.Y;
+        point.Vector.Z = Instance->m_fvMin.Vector.Z;
+        point.Vector.W = 1.0f;
         box.MinPoint = point;
-        point.x = Instance->m_fvMax.x;
-        point.y = Instance->m_fvMax.y;
-        point.z = Instance->m_fvMax.z;
+        point.Vector.X = Instance->m_fvMax.Vector.X;
+        point.Vector.Y = Instance->m_fvMax.Vector.Y;
+        point.Vector.Z = Instance->m_fvMax.Vector.Z;
         box.MaxPoint = point;
         ModifierBlock->setBoundBox(box);
         nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
@@ -624,10 +624,10 @@ void cMoveNode::updateOverlapSystem()
         tBoundBox oldBox = *ModifierBlock->getBoundBox();
         float radius = ModifierBlock->getRadius();
         t4Vector extent;
-        extent.x = radius;
-        extent.y = radius;
-        extent.z = radius;
-        extent.w = 0.0f;
+        extent.Vector.X = radius;
+        extent.Vector.Y = radius;
+        extent.Vector.Z = radius;
+        extent.Vector.W = 0.0f;
         box.MinPoint = getRootTransform()->getOffset() - extent;
         box.MaxPoint = getRootTransform()->getOffset() + extent;
         ModifierBlock->setBoundBox(box);

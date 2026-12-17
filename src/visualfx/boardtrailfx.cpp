@@ -184,7 +184,7 @@ void cBoardTrailFX::update()
             BufVerts[5][prev].Position = BufVerts[4][prev].Position = BufVerts[1][prev].Position;
             for (int i = 0; i < 6; i++) {
                 BufVerts[i][BufHead].Position = BufVerts[1][prev].Position;
-                BufVerts[i][BufHead].Position.w = 1.0f;
+                BufVerts[i][BufHead].Position.Vector.W = 1.0f;
                 BufVerts[i][BufHead].A = BufVerts[1][prev].A = 0;
                 BufVerts[i][BufHead].R = BufVerts[1][prev].R;
                 BufVerts[i][BufHead].G = BufVerts[1][prev].G;
@@ -350,7 +350,7 @@ void cBoardTrailFX::update()
         BufVerts[i][BufHead].B = BufVerts[i][prev].B = static_cast<int>(bracket(0.0f, colour.B * 255.0f, 255.0f));
     }
     for (int i = 0; i < 6; i++) {
-        BufVerts[i][BufHead].Position.w = 1.0f;
+        BufVerts[i][BufHead].Position.Vector.W = 1.0f;
     }
 
     // Never let the inner edges step backwards.

@@ -75,7 +75,7 @@ void cPS2LightMan::CreateLights(tLightRecord* lights, int count, int first)
     for (i = 0; i < count; i++) {
         cLightInst* light = GetLightObj(first + i);
         light->Unknown0 = reinterpret_cast<int>(&lights[i]);
-        tARGB colour(1.0f, lights[i].m_fvColor.x, lights[i].m_fvColor.y, lights[i].m_fvColor.z);
+        tARGB colour(1.0f, lights[i].m_fvColor.Vector.X, lights[i].m_fvColor.Vector.Y, lights[i].m_fvColor.Vector.Z);
         switch (lights[i].m_eLightType) {
         case eNEWLight_Directional: {
             t3Vector direction = !lights[i].m_fvDirection;

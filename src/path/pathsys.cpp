@@ -50,20 +50,20 @@ float cPath::getProximity(const t4Vector& pos) const
     float dx = 0.0f;
     float dy = 0.0f;
     float dz = 0.0f;
-    if (pos.x < MinBound.x) {
-        dx = MinBound.x - pos.x;
-    } else if (pos.x > MaxBound.x) {
-        dx = pos.x - MaxBound.x;
+    if (pos.Vector.X < MinBound.Vector.X) {
+        dx = MinBound.Vector.X - pos.Vector.X;
+    } else if (pos.Vector.X > MaxBound.Vector.X) {
+        dx = pos.Vector.X - MaxBound.Vector.X;
     }
-    if (pos.y < MinBound.y) {
-        dy = MinBound.y - pos.y;
-    } else if (pos.y > MaxBound.y) {
-        dy = pos.y - MaxBound.y;
+    if (pos.Vector.Y < MinBound.Vector.Y) {
+        dy = MinBound.Vector.Y - pos.Vector.Y;
+    } else if (pos.Vector.Y > MaxBound.Vector.Y) {
+        dy = pos.Vector.Y - MaxBound.Vector.Y;
     }
-    if (pos.z < MinBound.z) {
-        dz = MinBound.z - pos.z;
-    } else if (pos.z > MaxBound.z) {
-        dz = pos.z - MaxBound.z;
+    if (pos.Vector.Z < MinBound.Vector.Z) {
+        dz = MinBound.Vector.Z - pos.Vector.Z;
+    } else if (pos.Vector.Z > MaxBound.Vector.Z) {
+        dz = pos.Vector.Z - MaxBound.Vector.Z;
     }
     if (dx > dy) {
         if (dx < dz) {
@@ -157,16 +157,16 @@ INCLUDE_ASM("path/pathsys", isPathInBox__C5cPathRC8t3VectorT1);
 #ifdef SKIP_ASM
 bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 {
-    if (boxMax.x < MinBound.x) {
+    if (boxMax.Vector.X < MinBound.Vector.X) {
         return false;
     }
-    if (boxMax.y < MinBound.y) {
+    if (boxMax.Vector.Y < MinBound.Vector.Y) {
         return false;
     }
-    if (boxMin.x > MaxBound.x) {
+    if (boxMin.Vector.X > MaxBound.Vector.X) {
         return false;
     }
-    if (boxMin.y > MaxBound.y) {
+    if (boxMin.Vector.Y > MaxBound.Vector.Y) {
         return false;
     }
     return true;
@@ -500,8 +500,8 @@ int cPathSys::getNearestSessionPoint(t3Vector& pos) const
             if (mission->isSessionPoint(Startpoints[i].Arg,
                     SSXApp->getGame()->getSectionMan()->mBELocationID)) {
                 t3Vector difference = Startpoints[i].Pos - pos;
-                float distance = EA::Math::fSqrt(difference.x * difference.x + difference.y * difference.y
-                    + difference.z * difference.z);
+                float distance = EA::Math::fSqrt(difference.Vector.X * difference.Vector.X + difference.Vector.Y * difference.Vector.Y
+                    + difference.Vector.Z * difference.Vector.Z);
                 if (distance < nearest) {
                     nearest = distance;
                     sessionPoint = Startpoints[i].Arg;
@@ -634,10 +634,10 @@ INCLUDE_ASM("path/pathsys", getStart__C5cPath);
 #ifdef SKIP_ASM
 t4Vector cPath::getStart() const return pos
 {
-    pos.x = Start.x;
-    pos.y = Start.y;
-    pos.z = Start.z;
-    pos.w = 1.0f;
+    pos.Vector.X = Start.Vector.X;
+    pos.Vector.Y = Start.Vector.Y;
+    pos.Vector.Z = Start.Vector.Z;
+    pos.Vector.W = 1.0f;
 }
 #endif
 

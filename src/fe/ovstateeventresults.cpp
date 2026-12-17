@@ -450,9 +450,9 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
             data->setVisible(true);
             t3Vector pos = data->mPosition;
             t3Vector raised;
-            raised.x = pos.x;
-            raised.y = 200.0f;
-            raised.z = pos.z;
+            raised.Vector.X = pos.Vector.X;
+            raised.Vector.Y = 200.0f;
+            raised.Vector.Z = pos.Vector.Z;
             data->mPosition = raised;
         }
 

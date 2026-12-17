@@ -217,7 +217,7 @@ void cRider::doObjectCollision(tInstanceRecord* pMRef, const tCollideInfo& ci, c
     float upDot = RiderRoot.getZAxis() * ii.Inorm;
     if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air)) {
         if (~Velocity < kph2cps(30.0f)) {
-            AirBounceyFactor += (2.5f - upDot) * (ii.Inorm.z >= 0.2f ? ii.Inorm.z : 0.2f);
+            AirBounceyFactor += (2.5f - upDot) * (ii.Inorm.Vector.Z >= 0.2f ? ii.Inorm.Vector.Z : 0.2f);
         }
     }
     int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
@@ -290,7 +290,7 @@ void cRider::reactToCollision(const tCollideInfo& ci, eSurfaceType surf)
     int category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
     int anim = 0x1B6;
     if (getControlState() != CS_Handplant) {
-        if (getMotionState() == MS_Air && ci.Reflect.z > 0.8f) {
+        if (getMotionState() == MS_Air && ci.Reflect.Vector.Z > 0.8f) {
             if (static_cast<unsigned int>(category - 0x14) < 2) {
                 anim = 0x169;
             } else if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
@@ -351,7 +351,7 @@ void cRider::reactToCollision(const tCollideInfo& ci, eSurfaceType surf)
                 anim = 0x169;
             }
         } else {
-            float scale = bracket(0.2f, getUp().z + 1.0f - EA::Math::fAbs(ci.Reflect.z), 1.4f);
+            float scale = bracket(0.2f, getUp().Vector.Z + 1.0f - EA::Math::fAbs(ci.Reflect.Vector.Z), 1.4f);
             if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
                 if (scale * 1388.8809f < ci.Vel) {
                     if (front < 0.0f) {
@@ -459,7 +459,7 @@ bool cRider::checkRailBoardCollisions()
     float speed = len <= vel ? len : vel;
     t4Vector delta = Velocity;
     Velocity = info.Inorm * speed;
-    Velocity.z *= 0.1f;
+    Velocity.Vector.Z *= 0.1f;
     delta = Velocity - delta;
     if (info.Inst && info.Inst->m_pActiveNode) {
         info.Inst->m_pActiveNode->applyForce(info, delta * -1.0f);
@@ -487,7 +487,7 @@ bool cRider::checkRailBoardCollisions()
         RailslideMode = kRSM_FS;
     } else {
         t4Vector yAxis = static_cast<const tquat&>(board.Q).getYAxis();
-        if (yAxis.z < 0.0f) {
+        if (yAxis.Vector.Z < 0.0f) {
             if (y < 0.0f) {
                 RailslideMode = kRSM_BS;
             } else {
@@ -628,10 +628,10 @@ bool cRider::checkHandplantCollisions(bool isTransThrough)
 {
     RiderHandler->setCheatInput(2);
     if (getMotionState() == MS_Air) {
-        if (Velocity.z < kph2cps(-20.0f)) {
+        if (Velocity.Vector.Z < kph2cps(-20.0f)) {
             return false;
         }
-        if (RiderRoot.getZAxis().z < 0.0f) {
+        if (RiderRoot.getZAxis().Vector.Z < 0.0f) {
             return false;
         }
         tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
@@ -652,7 +652,7 @@ bool cRider::checkHandplantCollisions(bool isTransThrough)
     if (!OverlapList->splineIntersect(point, &info, 2, 300.0f)) {
         return false;
     }
-    if (EA::Math::fAbs(info.Inorm.z) > 0.9f) {
+    if (EA::Math::fAbs(info.Inorm.Vector.Z) > 0.9f) {
         return false;
     }
     t4Vector toHit = info.Ipos - point;

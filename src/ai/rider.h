@@ -818,7 +818,7 @@ public:
 
 inline float cRider::getHeading()
 {
-    return EA::Math::fATan2(getFront().y, getFront().x);
+    return EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X);
 }
 
 inline bool cRider::isComputer() const

@@ -170,8 +170,8 @@ void cFont::downloadTexture(const SHAPE* shape)
     } while (!(shape->height < height));
 
     t2Vector uvScale;
-    uvScale.x = 1.0f / shape->width;
-    uvScale.y = 1.0f / height;
+    uvScale.Vector.X = 1.0f / shape->width;
+    uvScale.Vector.Y = 1.0f / height;
     UVScale = uvScale;
 
     char* pixels = new ("FontTemp", 0x100, 0) char[shape->width * height >> 1];
@@ -211,21 +211,21 @@ void cFont::text(float x, float y, const char* str)
 {
     cGraphicsMan* grMan = GrMan;
     grMan->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
-    t4Vector pos(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
+    t4Vector pos(x + Offset.Vector.X * Scale.Vector.X, y + Offset.Vector.Y * Scale.Vector.Y, 0.0f, 0.0f);
 
-    if (ShadowOffset.x != 0.0f || ShadowOffset.y != 0.0f) {
+    if (ShadowOffset.Vector.X != 0.0f || ShadowOffset.Vector.Y != 0.0f) {
         int layer = grMan->m_pCurrentDrawState->getDrawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
         grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
-        grMan->DrawString3D(*this, pos.x + ShadowOffset.x, pos.y + ShadowOffset.y, str, Scale.x,
-            Scale.y, UVScale.x, UVScale.y, ShadowColor, pos.z);
+        grMan->DrawString3D(*this, pos.Vector.X + ShadowOffset.Vector.X, pos.Vector.Y + ShadowOffset.Vector.Y, str, Scale.Vector.X,
+            Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, ShadowColor, pos.Vector.Z);
         grMan->m_pCurrentDrawState->setDrawLayer(layer);
     }
-    grMan->DrawString3D(*this, pos.x, pos.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
-        pos.z);
+    grMan->DrawString3D(*this, pos.Vector.X, pos.Vector.Y, str, Scale.Vector.X, Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, Color,
+        pos.Vector.Z);
 }
 #endif
 
@@ -235,21 +235,21 @@ void cFont::text(float x, float y, const unsigned short* str)
 {
     cGraphicsMan* grMan = GrMan;
     grMan->m_pCurrentDrawState->m_textureState.m_texid[0] = getTextureID();
-    t4Vector pos(x + Offset.x * Scale.x, y + Offset.y * Scale.y, 0.0f, 0.0f);
+    t4Vector pos(x + Offset.Vector.X * Scale.Vector.X, y + Offset.Vector.Y * Scale.Vector.Y, 0.0f, 0.0f);
 
-    if (ShadowOffset.x != 0.0f || ShadowOffset.y != 0.0f) {
+    if (ShadowOffset.Vector.X != 0.0f || ShadowOffset.Vector.Y != 0.0f) {
         int layer = grMan->m_pCurrentDrawState->getDrawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
         grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
-        grMan->DrawString3D(*this, pos.x + ShadowOffset.x, pos.y + ShadowOffset.y, str, Scale.x,
-            Scale.y, UVScale.x, UVScale.y, ShadowColor, pos.z);
+        grMan->DrawString3D(*this, pos.Vector.X + ShadowOffset.Vector.X, pos.Vector.Y + ShadowOffset.Vector.Y, str, Scale.Vector.X,
+            Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, ShadowColor, pos.Vector.Z);
         grMan->m_pCurrentDrawState->setDrawLayer(layer);
     }
-    grMan->DrawString3D(*this, pos.x, pos.y, str, Scale.x, Scale.y, UVScale.x, UVScale.y, Color,
-        pos.z);
+    grMan->DrawString3D(*this, pos.Vector.X, pos.Vector.Y, str, Scale.Vector.X, Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, Color,
+        pos.Vector.Z);
 }
 #endif
 
@@ -287,17 +287,17 @@ float cFont::textExtent(float sx, float sy, const char* str, tRect* rect, bool a
     }
     box->W += box->X;
     box->H += box->Y;
-    if (ShadowOffset.x < 0.0f) {
-        box->X -= ShadowOffset.x;
-        box->W -= ShadowOffset.x;
+    if (ShadowOffset.Vector.X < 0.0f) {
+        box->X -= ShadowOffset.Vector.X;
+        box->W -= ShadowOffset.Vector.X;
     } else {
-        box->W += ShadowOffset.x;
+        box->W += ShadowOffset.Vector.X;
     }
-    if (ShadowOffset.y < 0.0f) {
-        box->Y -= ShadowOffset.y;
-        box->H -= ShadowOffset.y;
+    if (ShadowOffset.Vector.Y < 0.0f) {
+        box->Y -= ShadowOffset.Vector.Y;
+        box->H -= ShadowOffset.Vector.Y;
     } else {
-        box->H += ShadowOffset.y;
+        box->H += ShadowOffset.Vector.Y;
     }
     return box->W;
 }
@@ -337,17 +337,17 @@ float cFont::textExtent(float sx, float sy, const unsigned short* str, tRect* re
     }
     box->W += box->X;
     box->H += box->Y;
-    if (ShadowOffset.x < 0.0f) {
-        box->X -= ShadowOffset.x;
-        box->W -= ShadowOffset.x;
+    if (ShadowOffset.Vector.X < 0.0f) {
+        box->X -= ShadowOffset.Vector.X;
+        box->W -= ShadowOffset.Vector.X;
     } else {
-        box->W += ShadowOffset.x;
+        box->W += ShadowOffset.Vector.X;
     }
-    if (ShadowOffset.y < 0.0f) {
-        box->Y -= ShadowOffset.y;
-        box->H -= ShadowOffset.y;
+    if (ShadowOffset.Vector.Y < 0.0f) {
+        box->Y -= ShadowOffset.Vector.Y;
+        box->H -= ShadowOffset.Vector.Y;
     } else {
-        box->H += ShadowOffset.y;
+        box->H += ShadowOffset.Vector.Y;
     }
     return box->W;
 }
@@ -359,7 +359,7 @@ INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCcfPci);
 // returns where the rest starts, or 0 when it all fits.
 const char* cFont::textSmartLimit(float sx, const char* str, float maxWidth, char* pTextLimited, int textLimitedCharsMax) const
 {
-    maxWidth -= EA::Math::fAbs(ShadowOffset.x);
+    maxWidth -= EA::Math::fAbs(ShadowOffset.Vector.X);
     if (maxWidth < 0.0f)
         maxWidth = 0.0f;
     const char* start = str;
@@ -418,7 +418,7 @@ INCLUDE_ASM("render/font", textSmartLimit__C5cFontfPCUsfPUsi);
 const unsigned short* cFont::textSmartLimit(float sx, const unsigned short* str, float maxWidth, unsigned short* pTextLimited,
                                             int textLimitedCharsMax) const
 {
-    maxWidth -= EA::Math::fAbs(ShadowOffset.x);
+    maxWidth -= EA::Math::fAbs(ShadowOffset.Vector.X);
     if (maxWidth < 0.0f)
         maxWidth = 0.0f;
     const unsigned short* start = str;

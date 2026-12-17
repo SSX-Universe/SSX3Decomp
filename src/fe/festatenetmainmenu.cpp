@@ -1123,7 +1123,7 @@ void cFEStateNetQuickMessages::fillMessage(int index)
 static inline void measureText(cUIText* text, const char* str, tRect* rect)
 {
     cFont* font = text->getFont();
-    font->textExtent(font->Scale.x, font->Scale.y, str, rect, false);
+    font->textExtent(font->Scale.Vector.X, font->Scale.Vector.Y, str, rect, false);
 }
 
 INCLUDE_ASM("fe/festatenetmainmenu", setClippedText__24cFEStateNetQuickMessagesP7cUITextPCc);
@@ -1136,7 +1136,7 @@ void cFEStateNetQuickMessages::setClippedText(cUIText* text, const char* string)
     text->getScale(scale);
     t3Vector size;
     text->getSize(size);
-    text->getFont()->setScale(scale.x, scale.y);
+    text->getFont()->setScale(scale.Vector.X, scale.Vector.Y);
     int last = strlen(string) - 1;
     char buffer[0x50];
     strcpy(buffer, string);
@@ -1145,7 +1145,7 @@ void cFEStateNetQuickMessages::setClippedText(cUIText* text, const char* string)
     tRect ellipsis;
     measureText(text, dots, &ellipsis);
     measureText(text, buffer, &rect);
-    while (size.x - ellipsis.W < rect.W) {
+    while (size.Vector.X - ellipsis.W < rect.W) {
         truncated = 1;
         buffer[last--] = 0;
         measureText(text, buffer, &rect);
@@ -1659,8 +1659,8 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                             t3Vector size;
                             widget->getAbsPosition(pos);
                             widget->getSize(size);
-                            pos.y = (pos.y - size.y) + 14.0f;
-                            pos.x = pos.x + -40.0f;
+                            pos.Vector.Y = (pos.Vector.Y - size.Vector.Y) + 14.0f;
+                            pos.Vector.X = pos.Vector.X + -40.0f;
                             rank->mPosition = pos;
                             rank->setVisible(true);
                             setSlider(i + Unknown6E8, LobbyMan::mLobbyMan->getRankCount());
@@ -1751,9 +1751,9 @@ void cFEStateStats::setSlider(int index, int count)
     if (count >= 2) {
         count--;
     }
-    float step = (size.y + -17.0f) / count;
+    float step = (size.Vector.Y + -17.0f) / count;
     t3Vector pos = slider->mPosition;
-    pos.y = boxPos.y + row * step + 20.0f;
+    pos.Vector.Y = boxPos.Vector.Y + row * step + 20.0f;
     slider->mPosition = pos;
     slider->setVisible(true);
     box->setVisible(true);

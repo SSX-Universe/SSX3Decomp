@@ -271,10 +271,10 @@ void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVer
 {
     if (node->isSubNode()) {
         t4Vector mid = (mincorner + maxcorner) / 2.0f;
-        t4Vector left(mincorner.x, mid.y, 0.0f, 1.0f);
-        t4Vector right(maxcorner.x, mid.y, 0.0f, 1.0f);
-        t4Vector bottom(mid.x, mincorner.y, 0.0f, 1.0f);
-        t4Vector top(mid.x, maxcorner.y, 0.0f, 1.0f);
+        t4Vector left(mincorner.Vector.X, mid.Vector.Y, 0.0f, 1.0f);
+        t4Vector right(maxcorner.Vector.X, mid.Vector.Y, 0.0f, 1.0f);
+        t4Vector bottom(mid.Vector.X, mincorner.Vector.Y, 0.0f, 1.0f);
+        t4Vector top(mid.Vector.X, maxcorner.Vector.Y, 0.0f, 1.0f);
         render(tree, &tree->m_nodes[node->getSubNode(0)], vertlist, mincorner, mid);
         render(tree, &tree->m_nodes[node->getSubNode(1)], vertlist, left, top);
         render(tree, &tree->m_nodes[node->getSubNode(2)], vertlist, bottom, right);
@@ -282,11 +282,11 @@ void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVer
     } else {
         cGraphicsMan* graphics = GrMan;
         t4Vector pos = SSXApp->getGame()->getAI()->getPlayer(0)->getPosition();
-        vertlist[0].p = t4Vector(mincorner.x, mincorner.y, pos.z, 1.0f);
-        vertlist[1].p = t4Vector(maxcorner.x, mincorner.y, pos.z, 1.0f);
-        vertlist[2].p = t4Vector(maxcorner.x, maxcorner.y, pos.z, 1.0f);
-        vertlist[3].p = t4Vector(mincorner.x, maxcorner.y, pos.z, 1.0f);
-        vertlist[4].p = t4Vector(mincorner.x, mincorner.y, pos.z, 1.0f);
+        vertlist[0].p = t4Vector(mincorner.Vector.X, mincorner.Vector.Y, pos.Vector.Z, 1.0f);
+        vertlist[1].p = t4Vector(maxcorner.Vector.X, mincorner.Vector.Y, pos.Vector.Z, 1.0f);
+        vertlist[2].p = t4Vector(maxcorner.Vector.X, maxcorner.Vector.Y, pos.Vector.Z, 1.0f);
+        vertlist[3].p = t4Vector(mincorner.Vector.X, maxcorner.Vector.Y, pos.Vector.Z, 1.0f);
+        vertlist[4].p = t4Vector(mincorner.Vector.X, mincorner.Vector.Y, pos.Vector.Z, 1.0f);
         graphics->RenderLineStrip(5, reinterpret_cast<const tBxVertex*>(vertlist), 0);
     }
 }

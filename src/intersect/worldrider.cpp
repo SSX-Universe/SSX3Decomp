@@ -31,7 +31,7 @@ bool cWorldRider::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax)
     t4Vector r(st->boundRad, st->boundRad, st->boundRad, 0.0f);
     t4Vector lo = st->boundCen - r;
     t4Vector hi = st->boundCen + r;
-    return bMax.x >= lo.x && bMin.x <= hi.x && bMax.y >= lo.y && bMin.y <= hi.y && bMax.z >= lo.z && bMin.z <= hi.z;
+    return bMax.Vector.X >= lo.Vector.X && bMin.Vector.X <= hi.Vector.X && bMax.Vector.Y >= lo.Vector.Y && bMin.Vector.Y <= hi.Vector.Y && bMax.Vector.Z >= lo.Vector.Z && bMin.Vector.Z <= hi.Vector.Z;
 }
 #endif
 

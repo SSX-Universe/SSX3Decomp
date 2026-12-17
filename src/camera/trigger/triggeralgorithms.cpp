@@ -74,15 +74,15 @@ void cTriggerAlgorithm::snap(int subjectID)
         dir = Target->getFront();
         pos += t4Vector::ZAxis * HeightOffset;
         pos += dir * LeadDistance;
-        Heading = minradian(EA::Math::fATan2(dir.y, dir.x));
-        Pitch = minradian(EA::Math::fATan2(dir.z, ~t2Vector(dir)) * -PitchMultiplier + deg2rad(-PitchOffset));
+        Heading = minradian(EA::Math::fATan2(dir.Vector.Y, dir.Vector.X));
+        Pitch = minradian(EA::Math::fATan2(dir.Vector.Z, ~t2Vector(dir)) * -PitchMultiplier + deg2rad(-PitchOffset));
         float sinH, cosH, sinP, cosP;
         EA::Math::fSinCos(Heading, sinH, cosH);
         EA::Math::fSinCos(-Pitch, sinP, cosP);
-        look.x = cosP * cosH;
-        look.y = cosP * sinH;
-        look.z = -sinP;
-        look.w = 0.0f;
+        look.Vector.X = cosP * cosH;
+        look.Vector.Y = cosP * sinH;
+        look.Vector.Z = -sinP;
+        look.Vector.W = 0.0f;
         Position = pos - look * IdealDist;
         update();
     }
@@ -109,8 +109,8 @@ void cTriggerAlgorithm::update()
     CamTargetPos = focus;
 
     t4Vector toFocus = focus - Position;
-    float heading = EA::Math::fATan2(toFocus.y, toFocus.x);
-    float wantHeading = EA::Math::fATan2(front.y, front.x);
+    float heading = EA::Math::fATan2(toFocus.Vector.Y, toFocus.Vector.X);
+    float wantHeading = EA::Math::fATan2(front.Vector.Y, front.Vector.X);
     float newHeading = heading + minradian(minradian(wantHeading) - heading) * HeadingAdjustRate * (1.0f / 60.0f);
 
     float length = ~toFocus;
@@ -128,8 +128,8 @@ void cTriggerAlgorithm::update()
         }
     }
 
-    float pitch = EA::Math::fATan2(-toFocus.z, ~t2Vector(toFocus));
-    float wantPitch = EA::Math::fATan2(front.z, ~t2Vector(front));
+    float pitch = EA::Math::fATan2(-toFocus.Vector.Z, ~t2Vector(toFocus));
+    float wantPitch = EA::Math::fATan2(front.Vector.Z, ~t2Vector(front));
     float newPitch = pitch + (minradian(wantPitch * -PitchMultiplier + deg2rad(PitchOffset)) - pitch) * PitchAdjustRate *
                                  (1.0f / 60.0f);
 
@@ -137,15 +137,15 @@ void cTriggerAlgorithm::update()
     EA::Math::fSinCos(newHeading, sinH, cosH);
     EA::Math::fSinCos(newPitch, sinP, cosP);
     t4Vector look;
-    look.x = cosP * cosH;
-    look.y = cosP * sinH;
-    look.z = -sinP;
-    look.w = 0.0f;
+    look.Vector.X = cosP * cosH;
+    look.Vector.Y = cosP * sinH;
+    look.Vector.Z = -sinP;
+    look.Vector.W = 0.0f;
     Position = focus - look * dist;
 
     t4Vector toTarget = focus - Position;
-    Heading += minradian(EA::Math::fATan2(toTarget.y, toTarget.x) - Heading) * HeadingLookRate * (1.0f / 60.0f);
-    Pitch += (EA::Math::fATan2(toTarget.z, ~t2Vector(toTarget)) - Pitch) * PitchLookRate * (1.0f / 60.0f);
+    Heading += minradian(EA::Math::fATan2(toTarget.Vector.Y, toTarget.Vector.X) - Heading) * HeadingLookRate * (1.0f / 60.0f);
+    Pitch += (EA::Math::fATan2(toTarget.Vector.Z, ~t2Vector(toTarget)) - Pitch) * PitchLookRate * (1.0f / 60.0f);
 }
 #endif
 
@@ -193,8 +193,8 @@ void cBoundedAlgorithm::update()
     CamTargetPos = target;
     BoundAction->BoundObj->limitPoint(Position);
     t4Vector dir = target - Position;
-    Heading = EA::Math::fATan2(dir.y, dir.x);
-    Pitch = EA::Math::fATan2(dir.z, ~t2Vector(dir));
+    Heading = EA::Math::fATan2(dir.Vector.Y, dir.Vector.X);
+    Pitch = EA::Math::fATan2(dir.Vector.Z, ~t2Vector(dir));
 }
 #endif
 
@@ -215,8 +215,8 @@ void cBoundedAlgorithm::snap(int subjectID)
         cTriggerAlgorithm::snap(subjectID);
         BoundAction->BoundObj->limitPoint(Position);
         t4Vector dir = target - Position;
-        Heading = EA::Math::fATan2(dir.y, dir.x);
-        Pitch = EA::Math::fATan2(dir.z, ~t2Vector(dir));
+        Heading = EA::Math::fATan2(dir.Vector.Y, dir.Vector.X);
+        Pitch = EA::Math::fATan2(dir.Vector.Z, ~t2Vector(dir));
     }
 }
 #endif
@@ -461,7 +461,7 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", limitPoint__16cCTBoundObjPointR8
 #ifdef SKIP_ASM
 void cCTBoundObjPoint::limitPoint(t4Vector& worldP)
 {
-    worldP = t4Vector(Pos.x, Pos.y, Pos.z, 1.0f);
+    worldP = t4Vector(Pos.Vector.X, Pos.Vector.Y, Pos.Vector.Z, 1.0f);
 }
 #endif
 

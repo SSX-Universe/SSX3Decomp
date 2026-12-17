@@ -167,8 +167,8 @@ public:
     void getColour(tARGB& col) { col = mColour; }
     // PSP names.
     const tARGB& getColour() const { return mColour; }
-    void setRadAngle(float angle) { mAngle.z = angle; }
-    float getRadAngle() const { return mAngle.z; }
+    void setRadAngle(float angle) { mAngle.Vector.Z = angle; }
+    float getRadAngle() const { return mAngle.Vector.Z; }
     void setParent(cUIThing* pParent) { mpParent = pParent; }
     cUIThing* getParent() { return mpParent; }
     cUIAnimation* getAnimation() { return mpAnim; }

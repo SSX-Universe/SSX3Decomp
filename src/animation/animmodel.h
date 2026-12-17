@@ -18,19 +18,19 @@ inline void tquat::setAxisAngle(const t4Vector& axis, float angle)
     float s;
     float c;
     EA::Math::fSinCos(angle * 0.5f, s, c);
-    w = c;
-    x = s * axis.x;
-    y = s * axis.y;
-    z = s * axis.z;
+    Vector.W = c;
+    Vector.X = s * axis.Vector.X;
+    Vector.Y = s * axis.Vector.Y;
+    Vector.Z = s * axis.Vector.Z;
 }
 
-// Turns the quaternion by angle about axis (PSP tquat::rotate, which asserts axis.w == 0 first).
+// Turns the quaternion by angle about axis (PSP tquat::rotate, which asserts axis.Vector.W == 0 first).
 inline void tquat::rotate(const t4Vector& axis, float angle)
 {
     float s;
     float c;
     EA::Math::fSinCos(angle * 0.5f, s, c);
-    *this = *this * tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
+    *this = *this * tQuaternion(c, s * axis.Vector.X, s * axis.Vector.Y, s * axis.Vector.Z);
 }
 
 // The same turn applied on the left (PSP tquat::prerotate).
@@ -39,7 +39,7 @@ inline void tquat::prerotate(const t4Vector& axis, float angle)
     float s;
     float c;
     EA::Math::fSinCos(angle * 0.5f, s, c);
-    *this = tQuaternion(c, s * axis.x, s * axis.y, s * axis.z) * *this;
+    *this = tQuaternion(c, s * axis.Vector.X, s * axis.Vector.Y, s * axis.Vector.Z) * *this;
 }
 
 // Turns the pose by angle about axis (PSP tPose::rotate). The two quaternion locals give retail copies.
@@ -49,7 +49,7 @@ inline void tPose::rotate(const t4Vector& r, float a)
     float c;
     EA::Math::fSinCos(a * 0.5f, s, c);
     tquat q;
-    tQuaternion turn(c, s * r.x, s * r.y, s * r.z);
+    tQuaternion turn(c, s * r.Vector.X, s * r.Vector.Y, s * r.Vector.Z);
     q = turn;
     static_cast<tquat&>(Q) = static_cast<tquat&>(Q) * q;
 }
@@ -143,12 +143,12 @@ public:
     // The PSP's setModelPartVariant, by what it does; it also turns on all the part's levels of detail.
     void setModelPartVariant(int partID, int variant);
     t4Vector transformHotSpot(int partID, int hotSpot);
-    float getLengthScale() const { return ScaleVect.x; } // PSP name (out of line there)
+    float getLengthScale() const { return ScaleVect.Vector.X; } // PSP name (out of line there)
     // A bone offset, scaled by ScaleVect (PSP inline).
     t4Vector getBoneOffset(int bone) const
     {
-        return t4Vector(BoneOffset[bone].x * ScaleVect.x, BoneOffset[bone].y * ScaleVect.y,
-                        BoneOffset[bone].z * ScaleVect.z, BoneOffset[bone].w * ScaleVect.w);
+        return t4Vector(BoneOffset[bone].Vector.X * ScaleVect.Vector.X, BoneOffset[bone].Vector.Y * ScaleVect.Vector.Y,
+                        BoneOffset[bone].Vector.Z * ScaleVect.Vector.Z, BoneOffset[bone].Vector.W * ScaleVect.Vector.W);
     }
     // A bone's rest rotation (PSP name; out of line there).
     const t4Vector& getBoneQuaternion(int boneidx) const { return reinterpret_cast<const t4Vector*>(BoneQuaternion)[boneidx]; }

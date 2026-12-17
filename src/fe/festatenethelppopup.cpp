@@ -204,7 +204,7 @@ bool cFEStateNetHelpPopup::onGainTransition(bool firstTime)
                 mpObject[meObject[i]]->setVisible(true);
                 t3Vector pos;
                 mpObject[meObject[i]]->getPosition(pos);
-                pos.y += i * 22.0f;
+                pos.Vector.Y += i * 22.0f;
                 mpObject[meObject[i]]->setPosition(pos);
                 if (muiOptions[i] != 0) {
                     mpOptions[i]->setUnicodeStringByID(muiOptions[i]);

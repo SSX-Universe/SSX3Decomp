@@ -118,7 +118,7 @@ void cUIText::render2D(float x, float y)
         if (!widthFont) {
             return;
         }
-        int count = static_cast<int>(mSize.x / (widthFont->charAdvance(static_cast<char>('W')) * mScale.x));
+        int count = static_cast<int>(mSize.Vector.X / (widthFont->charAdvance(static_cast<char>('W')) * mScale.Vector.X));
         int i = 0;
         if (count < 0x400) {
             for (; i < count; i++) {
@@ -134,7 +134,7 @@ void cUIText::render2D(float x, float y)
     if (!font) {
         return;
     }
-    t2Vector scale(mScale.x, mScale.y);
+    t2Vector scale(mScale.Vector.X, mScale.Vector.Y);
     font->setScale(scale);
     if (isStatic() && getUseStaticColour()) {
         font->Color = mStaticColour;
@@ -153,9 +153,9 @@ void cUIText::render2D(float x, float y)
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
     t3Vector position;
-    position.z = 0.0f;
-    position.x = mPosition.x + x;
-    position.y = mPosition.y + y;
+    position.Vector.Z = 0.0f;
+    position.Vector.X = mPosition.Vector.X + x;
+    position.Vector.Y = mPosition.Vector.Y + y;
     int line = 0;
     if (mNumLines > 0) do {
         unsigned short* string = line ? mpLineOffset[line] : mpString;
@@ -166,25 +166,25 @@ void cUIText::render2D(float x, float y)
             unsigned short* buffer = new ("UITEXTTEMP", 0x100, 0) unsigned short[USTR_length(string) + 5];
             usprintf(buffer, "%s...", string);
             tRect bounds;
-            font->textExtent(scale.x, scale.y, buffer, &bounds, false);
-            t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
+            font->textExtent(scale.Vector.X, scale.Vector.Y, buffer, &bounds, false);
+            t3Vector size(bounds.W, mScale.Vector.Y * font->getMaxCharHeight(), 0.0f);
             t3Vector textPosition = position;
             applyPivot(&textPosition, size);
-            position.y += font->getMaxCharHeight() * scale.y + 3.0f;
-            font->text(textPosition.x, textPosition.y, buffer);
+            position.Vector.Y += font->getMaxCharHeight() * scale.Vector.Y + 3.0f;
+            font->text(textPosition.Vector.X, textPosition.Vector.Y, buffer);
             if (buffer) {
                 delete[] buffer;
             }
             return;
         }
         tRect bounds;
-        font->textExtent(scale.x, scale.y, string, &bounds, false);
+        font->textExtent(scale.Vector.X, scale.Vector.Y, string, &bounds, false);
         line++;
-        t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
+        t3Vector size(bounds.W, mScale.Vector.Y * font->getMaxCharHeight(), 0.0f);
         t3Vector textPosition = position;
         applyPivot(&textPosition, size);
-        position.y += font->getMaxCharHeight() * scale.y + 3.0f;
-        font->text(textPosition.x, textPosition.y, string);
+        position.Vector.Y += font->getMaxCharHeight() * scale.Vector.Y + 3.0f;
+        font->text(textPosition.Vector.X, textPosition.Vector.Y, string);
     } while (line < mNumLines);
 }
 #endif
@@ -309,11 +309,11 @@ void cUIText::setUnicodeStringWrap(const unsigned short* pString)
                 width = 0.0f;
                 i += 2;
             } else {
-                width += font->charAdvance(text[i]) * mScale.x;
+                width += font->charAdvance(text[i]) * mScale.Vector.X;
                 if (text[i] == ' ') {
                     lastSpace = i;
                 }
-                if (mSize.x < width && lastSpace >= 0) {
+                if (mSize.Vector.X < width && lastSpace >= 0) {
                     text[lastSpace] = '\r';
                     i = lastSpace;
                     width = 0.0f;
@@ -407,9 +407,9 @@ void cUIText::getTextExtent(t3Vector& size)
     cFont* font = getFont();
     if (mpString && font) {
         tRect rect;
-        font->textExtent(mScale.x, mScale.y, mpString, &rect, false);
-        size.x = rect.W;
-        size.y = rect.H;
+        font->textExtent(mScale.Vector.X, mScale.Vector.Y, mpString, &rect, false);
+        size.Vector.X = rect.W;
+        size.Vector.Y = rect.H;
     } else {
         size = t3Vector::Zero;
     }

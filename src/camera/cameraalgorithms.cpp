@@ -313,15 +313,15 @@ void cMatrixChaseAlgorithm::update()
     setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     float epsilon = 0.001f;
     t4Vector front;
-    if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
+    if (EA::Math::fAbs(setup.TVel.Vector.X) > epsilon || EA::Math::fAbs(setup.TVel.Vector.Y) > epsilon) {
         front = setup.TVel;
     } else {
         front = Target->getFront();
-        if (EA::Math::fAbs(front.x) < epsilon && EA::Math::fAbs(front.y) < epsilon) {
+        if (EA::Math::fAbs(front.Vector.X) < epsilon && EA::Math::fAbs(front.Vector.Y) < epsilon) {
             front = t4Vector::XAxis;
         }
     }
-    front.z = 0.0f;
+    front.Vector.Z = 0.0f;
     t4Vector side = t4Vector::ZAxis % front;
     front /= ~front;
     side /= ~side;
@@ -388,15 +388,15 @@ void cRelativeChaseAlgorithm::update()
     setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     float epsilon = 0.001f;
     t4Vector front;
-    if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
+    if (EA::Math::fAbs(setup.TVel.Vector.X) > epsilon || EA::Math::fAbs(setup.TVel.Vector.Y) > epsilon) {
         front = setup.TVel;
     } else {
         front = Target->getFront();
-        if (EA::Math::fAbs(front.x) < epsilon && EA::Math::fAbs(front.y) < epsilon) {
+        if (EA::Math::fAbs(front.Vector.X) < epsilon && EA::Math::fAbs(front.Vector.Y) < epsilon) {
             front = t4Vector::XAxis;
         }
     }
-    front.z = 0.0f;
+    front.Vector.Z = 0.0f;
     t4Vector side = t4Vector::ZAxis % front;
     front /= ~front;
     side /= ~side;
@@ -446,18 +446,18 @@ cSplineCamAlgorithm::cSplineCamAlgorithm(const t4Vector& point1, const t4Vector&
     ZOfT.initAsNatural(4);
     float time1 = totalTime * 0.333333f;
     float time2 = totalTime * 0.666667f;
-    XOfT.addPoint(0.0f, point1.x);
-    XOfT.addPoint(time1, point2.x);
-    XOfT.addPoint(time2, point3.x);
-    XOfT.addPoint(totalTime, point4.x);
-    YOfT.addPoint(0.0f, point1.y);
-    YOfT.addPoint(time1, point2.y);
-    YOfT.addPoint(time2, point3.y);
-    YOfT.addPoint(totalTime, point4.y);
-    ZOfT.addPoint(0.0f, point1.z);
-    ZOfT.addPoint(time1, point2.z);
-    ZOfT.addPoint(time2, point3.z);
-    ZOfT.addPoint(totalTime, point4.z);
+    XOfT.addPoint(0.0f, point1.Vector.X);
+    XOfT.addPoint(time1, point2.Vector.X);
+    XOfT.addPoint(time2, point3.Vector.X);
+    XOfT.addPoint(totalTime, point4.Vector.X);
+    YOfT.addPoint(0.0f, point1.Vector.Y);
+    YOfT.addPoint(time1, point2.Vector.Y);
+    YOfT.addPoint(time2, point3.Vector.Y);
+    YOfT.addPoint(totalTime, point4.Vector.Y);
+    ZOfT.addPoint(0.0f, point1.Vector.Z);
+    ZOfT.addPoint(time1, point2.Vector.Z);
+    ZOfT.addPoint(time2, point3.Vector.Z);
+    ZOfT.addPoint(totalTime, point4.Vector.Z);
     TotalTime = totalTime;
     LastEvaluatedTime = 0.0f;
     float length = 0.0f;

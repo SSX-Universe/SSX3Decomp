@@ -23,13 +23,13 @@ INCLUDE_ASM("ai/motion/handplantmotion", init__16cHandplantMotionfRC14tIntersect
 static inline tquat conjugate(const t4Vector& q)
 {
     tquat result;
-    result.w = q.w;
-    result.x = q.x;
-    result.y = q.y;
-    result.z = q.z;
-    result.x = -result.x;
-    result.y = -result.y;
-    result.z = -result.z;
+    result.Vector.W = q.Vector.W;
+    result.Vector.X = q.Vector.X;
+    result.Vector.Y = q.Vector.Y;
+    result.Vector.Z = q.Vector.Z;
+    result.Vector.X = -result.Vector.X;
+    result.Vector.Y = -result.Vector.Y;
+    result.Vector.Z = -result.Vector.Z;
     return result;
 }
 
@@ -60,14 +60,14 @@ void cHandplantMotion::init(float enterSec, const tIntersectInfo& ti)
         float sine;
         float cosine;
         EA::Math::fSinCos(EA::Math::fASin(len <? 1.0f) * 0.5f, sine, cosine); // <?: EA::Math::fMin does not match
-        rotation = tQuaternion(cosine, sine * axis.x, sine * axis.y, sine * axis.z);
+        rotation = tQuaternion(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z);
         target = rotation * target;
     }
 
     // Turn the board across the spline.
     t4Vector side = target.getXAxis();
     t4Vector flatDir = SplineDir;
-    flatDir.z = 0.0f;
+    flatDir.Vector.Z = 0.0f;
     t4Vector dir = !flatDir;
     IsToeside = dir * side < 0.0f;
     if (IsToeside) {
@@ -83,7 +83,7 @@ void cHandplantMotion::init(float enterSec, const tIntersectInfo& ti)
         float sine;
         float cosine;
         EA::Math::fSinCos(EA::Math::fASin(len <? 1.0f) * 0.5f, sine, cosine); // <?: EA::Math::fMin does not match
-        rotation = tQuaternion(cosine, sine * axis.x, sine * axis.y, sine * axis.z);
+        rotation = tQuaternion(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z);
         target = rotation * target;
     }
 
@@ -115,14 +115,14 @@ void cHandplantMotion::step()
         float t = ElapsedSec / EnterSec;
         t = t * (t - 2.0f);
         Orientation.P = t * (InitPos - SplinePos) + InitPos;
-        Orientation.P.w = 1.0f;
+        Orientation.P.Vector.W = 1.0f;
         // The PSP calls tquat::setAxisAngle; retail builds the quaternion with the w-first constructor and
         // copies it.
         float sine;
         float cosine;
         EA::Math::fSinCos(SnapRotationRate * dt * 0.5f, sine, cosine);
         tquat rotation;
-        rotation = tQuaternion(cosine, sine * SnapRotationAxis.x, sine * SnapRotationAxis.y, sine * SnapRotationAxis.z);
+        rotation = tQuaternion(cosine, sine * SnapRotationAxis.Vector.X, sine * SnapRotationAxis.Vector.Y, sine * SnapRotationAxis.Vector.Z);
         Orientation.Q = rotation * Orientation.Q;
     } else {
         Orientation.P = SplinePos;
@@ -174,7 +174,7 @@ bool cHandplantMotion::calcExitVel()
             sideSpeed = -sideSpeed;
         }
         ExitVel = tangentSpeed * SplineDir - sideSpeed * side;
-        ExitVel.z = kph2cps(IsRailSpline ? 10.0f : 0.0f);
+        ExitVel.Vector.Z = kph2cps(IsRailSpline ? 10.0f : 0.0f);
         return true;
     } else if (HandplantMode == kHM_ExitBalanceThrough) {
         t4Vector side = !(SplineDir % t4Vector::ZAxis);
@@ -182,7 +182,7 @@ bool cHandplantMotion::calcExitVel()
             side *= -1.0f;
         }
         ExitVel = kph2cps(IsRailSpline ? 15.0f : 5.0f) * side;
-        ExitVel.z = kph2cps(IsRailSpline ? 5.0f : 0.0f);
+        ExitVel.Vector.Z = kph2cps(IsRailSpline ? 5.0f : 0.0f);
         return true;
     } else if (HandplantMode == kHM_ExitBalanceReflect) {
         t4Vector side = !(SplineDir % t4Vector::ZAxis);
@@ -190,11 +190,11 @@ bool cHandplantMotion::calcExitVel()
             side *= -1.0f;
         }
         ExitVel = kph2cps(IsRailSpline ? 15.0f : 5.0f) * side;
-        ExitVel.z = kph2cps(IsRailSpline ? 5.0f : 0.0f);
+        ExitVel.Vector.Z = kph2cps(IsRailSpline ? 5.0f : 0.0f);
         return true;
     } else if (HandplantMode == kHM_ExitBalanceCenter) {
         ExitVel = kph2cps(30.0f) * SplineDir;
-        ExitVel.z += kph2cps(15.0f);
+        ExitVel.Vector.Z += kph2cps(15.0f);
         return true;
     }
     return false;

@@ -13,18 +13,18 @@ void cCTBoundObjEllipse::limitPoint(t4Vector& pt)
 {
     t4Matrix m;
     m.setIdentity();
-    m = m.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
+    m = m.scale(t4Vector(1.0f / Scale.Vector.X, 1.0f / Scale.Vector.Y, 1.0f / Scale.Vector.Z, 1.0f));
     m.rotate(t4Vector::ZAxis, -Heading);
     m.rotate(t4Vector::YAxis, -Roll);
     m.rotate(t4Vector::XAxis, -Pitch);
     m.translate(t4Vector(-Pos, 1.0f));
     t4Vector local = m * pt;
-    local.w = 0.0f;
-    if (local.x * local.x + local.y * local.y + local.z * local.z < 1.0f) {
+    local.Vector.W = 0.0f;
+    if (local.Vector.X * local.Vector.X + local.Vector.Y * local.Vector.Y + local.Vector.Z * local.Vector.Z < 1.0f) {
         return;
     }
     local = !local;
-    local.w = 1.0f;
+    local.Vector.W = 1.0f;
     m.setIdentity();
     m.translate(t4Vector(Pos, 1.0f));
     m.rotate(t4Vector::XAxis, Pitch);
@@ -32,7 +32,7 @@ void cCTBoundObjEllipse::limitPoint(t4Vector& pt)
     m.rotate(t4Vector::ZAxis, Heading);
     m = m.scale(t4Vector(Scale, 1.0f));
     pt = m * local;
-    pt.w = 1.0f;
+    pt.Vector.W = 1.0f;
 }
 #endif
 
@@ -47,10 +47,10 @@ void cCTBoundObjBox::limitPoint(t4Vector& pt)
     m.rotate(t4Vector::ZAxis, -Heading);
     m.rotate(t4Vector::YAxis, -Roll);
     m.rotate(t4Vector::XAxis, -Pitch);
-    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    m.translate(t4Vector(t3Vector(-Pos.Vector.X, -Pos.Vector.Y, -Pos.Vector.Z), 1.0f));
     t4Vector local = m * pt;
-    local.w = 1.0f;
-    t4Vector low = local - t4Vector(t3Vector(-Scale.x, -Scale.y, -Scale.z), 1.0f);
+    local.Vector.W = 1.0f;
+    t4Vector low = local - t4Vector(t3Vector(-Scale.Vector.X, -Scale.Vector.Y, -Scale.Vector.Z), 1.0f);
     t4Vector high = local - t4Vector(Scale, 1.0f);
     static t4Vector axes[3] = { t4Vector::XAxis, t4Vector::YAxis, t4Vector::ZAxis };
     for (int i = 0; i < 3; i++) {
@@ -70,7 +70,7 @@ void cCTBoundObjBox::limitPoint(t4Vector& pt)
     m.rotate(t4Vector::YAxis, Roll);
     m.rotate(t4Vector::ZAxis, Heading);
     pt = m * local;
-    pt.w = 1.0f;
+    pt.Vector.W = 1.0f;
 }
 #endif
 

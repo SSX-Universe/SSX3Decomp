@@ -166,7 +166,7 @@ void cLookAtChaseAlgorithm::setupChaseData(cChaseSetup& chaseSetup_outArg, float
     }
     LastOriginalVel = velocity;
     t4Vector horizontal = velocity;
-    horizontal.z = 0.0f;
+    horizontal.Vector.Z = 0.0f;
     t4Vector vertical = velocity - horizontal;
     t4Vector direction = velocity * velocity > 0.0f ? !velocity : t4Vector::Zero;
     float lo;
@@ -185,7 +185,7 @@ void cLookAtChaseAlgorithm::setupChaseData(cChaseSetup& chaseSetup_outArg, float
         start = normalVelStartSlope;
         end = normalVelEndSlope;
     }
-    float smoothness = lo + (hi - lo) * rampStep(start, end, EA::Math::fAbs(direction.z));
+    float smoothness = lo + (hi - lo) * rampStep(start, end, EA::Math::fAbs(direction.Vector.Z));
     if (motionState == MS_Air) {
         if (~horizontal < kph2cps(1.0f)) {
             horizontal = LastHorizontalVel;
@@ -255,9 +255,9 @@ void cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup& setup_outArg)
         t4Vector velocity = setup_outArg.TVel;
         if (setup_outArg.TargetSpeed > 0.0f) {
             velocity.normalizeInPlace();
-            if (velocity.z > 0.85f) {
+            if (velocity.Vector.Z > 0.85f) {
                 t4Vector groundNormal = Target->getLastGroundNormal();
-                if (groundNormal.z < 0.1f) {
+                if (groundNormal.Vector.Z < 0.1f) {
                     HalfPipeInitWait = 0.0f;
                     DoingHalfPipeCam = true;
                 }
@@ -487,7 +487,7 @@ void cLookAtChaseAlgorithm::updateHandplant(const cChaseSetup& setup, float dist
         handplantRise = riseExitSmoothness * LastHandplantRise;
     }
     LastHandplantRise = handplantRise;
-    Position.z += handplantRise;
+    Position.Vector.Z += handplantRise;
     verify();
 }
 #endif
@@ -744,7 +744,7 @@ void cLookAtChaseAlgorithm::updateViewCam(const cChaseSetup& setup, float sideDi
     float target = onFlexRail ? 1.0f : 0.0f;
     float factor = asymptote(ViewCamLastFactor, target, smoothness);
     t4Vector move = factor * back * !look;
-    move.z += factor * up;
+    move.Vector.Z += factor * up;
     const t4Vector& zAxis = t4Vector::ZAxis;
     t4Vector side = zAxis % move;
     if (side * side > 0.0f) {
@@ -873,7 +873,7 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
                 }
                 side.makeLength(dist);
                 HalfPipeExitLook = HalfPipeInboundLook - 2.0f * HalfPipeInboundLook.projectedOnto(normal);
-                HalfPipeExitLook.z = -HalfPipeExitLook.z;
+                HalfPipeExitLook.Vector.Z = -HalfPipeExitLook.Vector.Z;
                 if (HalfPipeExitLook * HalfPipeExitLook <= 0.0f) {
                     HalfPipeExitLook = side;
                 }
@@ -883,7 +883,7 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
                 HalfPipeFullOut = HalfPipeExitLook.projectedOnto(normal);
                 t4Vector lateral = HalfPipeExitLook - HalfPipeFullOut;
                 if (lateral * lateral < 40000.0f) {
-                    lateral.z = 0.0f;
+                    lateral.Vector.Z = 0.0f;
                     float length = ~lateral;
                     if (1.0f < length) {
                         lateral *= 200.0f / length;
@@ -974,12 +974,12 @@ void cLookAtChaseAlgorithm::updateRotation(float angle)
     const t4Vector& xAxis = t4Vector::XAxis;
     t4Vector offset = CamTargetPos - Position;
     t4Vector direction = xAxis;
-    float height = offset.z;
-    offset.z = 0.0f;
+    float height = offset.Vector.Z;
+    offset.Vector.Z = 0.0f;
     float distance = ~offset;
-    if (offset.z < distance) {
+    if (offset.Vector.Z < distance) {
         direction *= distance;
-        direction.z = height;
+        direction.Vector.Z = height;
         tquat rotation;
         {
             tquat turn;
@@ -1223,8 +1223,8 @@ void cLookAtChaseAlgorithm::calcPitchHeading(bool skipHeadingTest)
     float& heading = Heading;
     t4Vector toTarget = CamTargetPos - Position;
     t4Vector look = toTarget;
-    float height = look.z;
-    look.z = 0.0f;
+    float height = look.Vector.Z;
+    look.Vector.Z = 0.0f;
     float length = ~look;
     Pitch = -EA::Math::fATan(height / length);
     if (0.0f < length) {
@@ -1310,7 +1310,7 @@ void cLookAtChaseAlgorithm::snap(int subjectID)
     TurningPIDFilter.reset(0.0f);
     LastDirectionVel = 2.0f * Target->getFront();
     LastHorizontalVel = velocity;
-    LastHorizontalVel.z = 0.0f; // setz in the PSP build
+    LastHorizontalVel.Vector.Z = 0.0f; // setz in the PSP build
     update();
     doRaceCamFinalPhase(true);
 }
@@ -1335,14 +1335,14 @@ void cLookAtChaseAlgorithm::calcPose()
     // The reference is taken before setIdentity: retail forms &Position first and reads it through that
     // register in translate (combine cannot merge the address back across the volatile asm of setIdentity).
     t4Vector& position = Position;
-    position.w = 1.0f;
+    position.Vector.W = 1.0f;
     m.setIdentity();
     m.translate(position);
     m.preRotate(t4Vector::YAxis, -Pitch);
     m.preRotate(t4Vector::ZAxis, -Heading);
     CalculatedPose = tPose(m);
     tquat q;
-    q = tQuaternion(CalculatedPose.Q.w, -CalculatedPose.Q.x, -CalculatedPose.Q.y, -CalculatedPose.Q.z);
+    q = tQuaternion(CalculatedPose.Q.Vector.W, -CalculatedPose.Q.Vector.X, -CalculatedPose.Q.Vector.Y, -CalculatedPose.Q.Vector.Z);
     CalculatedPose.Q = q;
 }
 #endif

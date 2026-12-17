@@ -553,9 +553,9 @@ float cWScriptMan::getHeightCurr()
     if (MissionHeightEnable) {
         tInstanceRecord* instance = World->getInstanceResource(MissionHeightInstId);
         cRider* rider = SSXApp->getGame()->getAI()->getRider(MissionHeightBeing);
-        float riderHeight = rider->getPosition().z;
+        float riderHeight = rider->getPosition().Vector.Z;
         t4Vector instancePosition = instance->m_fmTransform.getOffset();
-        float height = riderHeight - instancePosition.z;
+        float height = riderHeight - instancePosition.Vector.Z;
         if (height >= 0.0f) {
             return height;
         }

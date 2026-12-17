@@ -300,12 +300,12 @@ float cSSXAudio::Calc3DPos(const cBankMonitorInstance* Inst, SNDPLAYOPTS* Opts)
     }
     cGame* game = cAudioInterface::getGame();
     const t4Vector* pos = Inst->mPosition;
-    t3Vector rel(game->getGameView(Inst->mViewport)->CamMat * t4Vector(pos->x, pos->y, pos->z, 1.0f));
-    rel.z += -100.0f;
-    rel.y += 25.0f;
-    rel.x *= 0.01f;
-    rel.y *= 0.01f;
-    rel.z *= 0.01f;
+    t3Vector rel(game->getGameView(Inst->mViewport)->CamMat * t4Vector(pos->Vector.X, pos->Vector.Y, pos->Vector.Z, 1.0f));
+    rel.Vector.Z += -100.0f;
+    rel.Vector.Y += 25.0f;
+    rel.Vector.X *= 0.01f;
+    rel.Vector.Y *= 0.01f;
+    rel.Vector.Z *= 0.01f;
     if (mAudioMode == 0) {
         Opts->azimuth = 0;
         Opts->elevation = 0;
@@ -317,12 +317,12 @@ float cSSXAudio::Calc3DPos(const cBankMonitorInstance* Inst, SNDPLAYOPTS* Opts)
                 Opts->azimuth = 0xC000;
             }
         } else {
-            Opts->azimuth = static_cast<int>(EA::Math::fATan2(rel.x, rel.z) * (32768.0f / EA::Math::kPi));
+            Opts->azimuth = static_cast<int>(EA::Math::fATan2(rel.Vector.X, rel.Vector.Z) * (32768.0f / EA::Math::kPi));
         }
         Opts->elevation = static_cast<int>(
-            EA::Math::fATan2(rel.y, EA::Math::fSqrt(rel.x * rel.x + rel.z * rel.z)) * (32768.0f / EA::Math::kPi));
+            EA::Math::fATan2(rel.Vector.Y, EA::Math::fSqrt(rel.Vector.X * rel.Vector.X + rel.Vector.Z * rel.Vector.Z)) * (32768.0f / EA::Math::kPi));
     }
-    return rel.x * rel.x + rel.y * rel.y + rel.z * rel.z;
+    return rel.Vector.X * rel.Vector.X + rel.Vector.Y * rel.Vector.Y + rel.Vector.Z * rel.Vector.Z;
 }
 #endif
 
@@ -1596,7 +1596,7 @@ bool cSSXAudio::InCameraView(const t4Vector& Pos, float Dist)
     rangeSq *= rangeSq;
     for (int view = 0; view < GetNumViews(); view++) {
         t4Vector offset = GetCameraPos(view) - Pos;
-        if (offset * offset < rangeSq && offset.z > 0.0f) {
+        if (offset * offset < rangeSq && offset.Vector.Z > 0.0f) {
             return true;
         }
     }
@@ -1988,11 +1988,11 @@ void cSSXAudio::UpdateAudioWorldPainter(cRider* pRider)
         t4Vector position = pRider->getPosition();
         if (IsMusicModeOn()) {
             float travel = -99999.0f;
-            ReactToWPMusicEvent(pRider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
-            ReactToWPMixEvent(pRider, mpMixQuery[view]->queryPosition(position.x, position.y, travel));
+            ReactToWPMusicEvent(pRider, Unknown625C[view]->queryPosition(position.Vector.X, position.Vector.Y, travel));
+            ReactToWPMixEvent(pRider, mpMixQuery[view]->queryPosition(position.Vector.X, position.Vector.Y, travel));
         }
         if (NeedWPAmbience()) {
-            ReactToWPAmbienceEvent(pRider, mpAmbienceQuery[view]->queryPosition(position.x, position.y, -99999.0f));
+            ReactToWPAmbienceEvent(pRider, mpAmbienceQuery[view]->queryPosition(position.Vector.X, position.Vector.Y, -99999.0f));
         }
     }
 }

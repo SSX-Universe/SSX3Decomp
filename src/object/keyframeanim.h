@@ -51,10 +51,10 @@ public:
         float y = -Vals[4];
         float z = -Vals[5];
         t4Vector result;
-        result.x = x;
-        result.y = y;
-        result.z = z;
-        result.w = 0.0f;
+        result.Vector.X = x;
+        result.Vector.Y = y;
+        result.Vector.Z = z;
+        result.Vector.W = 0.0f;
         Ang = result;
     }
     float getStartTime() const;

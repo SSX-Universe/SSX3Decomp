@@ -88,7 +88,7 @@ void cCheatFX::update()
             if (~SlipDir > 0.001f && ~Velocity > 0.0001f) {
                 Velocity = !SlipDir * (speed * mUltraTightTurningRate)
                            + !Velocity * (speed * (1.0f - mUltraTightTurningRate));
-                if (Velocity.x < 0.0f && Velocity.x >= 0.0f) {
+                if (Velocity.Vector.X < 0.0f && Velocity.Vector.X >= 0.0f) {
                     Velocity = t4Vector::Origin;
                 }
             }

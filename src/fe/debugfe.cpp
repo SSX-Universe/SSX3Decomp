@@ -1979,19 +1979,19 @@ INCLUDE_ASM("fe/debugfe", update__10cHeartBeat);
 void cHeartBeat::update()
 {
     for (int i = 0; i < 2; i++) {
-        t2Vector step(EA::Math::fSin(Phase.x), EA::Math::fSin(Phase.y));
-        step.x += 1.9f;
-        step.y += 1.9f;
-        step.x *= 0.032f;
-        step.y *= 0.032f;
+        t2Vector step(EA::Math::fSin(Phase.Vector.X), EA::Math::fSin(Phase.Vector.Y));
+        step.Vector.X += 1.9f;
+        step.Vector.Y += 1.9f;
+        step.Vector.X *= 0.032f;
+        step.Vector.Y *= 0.032f;
         Phase += t2Vector(0.005f, 0.009f);
         Angle += step;
-        Phase.x = minradian(Phase.x);
-        Phase.y = minradian(Phase.y);
-        Angle.x = minradian(Angle.x);
-        Angle.y = minradian(Angle.y);
+        Phase.Vector.X = minradian(Phase.Vector.X);
+        Phase.Vector.Y = minradian(Phase.Vector.Y);
+        Angle.Vector.X = minradian(Angle.Vector.X);
+        Angle.Vector.Y = minradian(Angle.Vector.Y);
         HistoryIdx = (HistoryIdx + 1) % 64;
-        t2Vector point(EA::Math::fSin(Angle.x) * 20.0f + 550.0f, EA::Math::fSin(Angle.y) * 20.0f + 420.0f);
+        t2Vector point(EA::Math::fSin(Angle.Vector.X) * 20.0f + 550.0f, EA::Math::fSin(Angle.Vector.Y) * 20.0f + 420.0f);
         History[HistoryIdx] = point;
     }
 }

@@ -11,13 +11,13 @@ INCLUDE_ASM("render/2drender", transformPoint__FPC8t2VectorPC8t3Matrix);
 // (unnamed; returns the vector through a hidden pointer).
 t4Vector transformPoint(const t2Vector* point, const t3Matrix* m)
 {
-    float x = point->x;
-    float y = point->y;
+    float x = point->Vector.X;
+    float y = point->Vector.Y;
     t4Vector result;
-    result.x = (*m)[0][0] * x + (*m)[1][0] * y + (*m)[2][0];
-    result.y = (*m)[0][1] * x + (*m)[1][1] * y + (*m)[2][1];
-    result.z = 0.0f;
-    result.w = 1.0f;
+    result.Vector.X = (*m)[0][0] * x + (*m)[1][0] * y + (*m)[2][0];
+    result.Vector.Y = (*m)[0][1] * x + (*m)[1][1] * y + (*m)[2][1];
+    result.Vector.Z = 0.0f;
+    result.Vector.W = 1.0f;
     return result;
 }
 #endif
@@ -68,10 +68,10 @@ void c2DRender::drawRect(tBxVertex* verts, const float* rect, const t3Matrix* ma
     *corner1 = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
     *corner2 = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
     *corner3 = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
-    *corner0 = transformPoint(reinterpret_cast<const t2Vector*>(&corner0->x), mat);
-    *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->x), mat);
-    *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->x), mat);
-    *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->x), mat);
+    *corner0 = transformPoint(reinterpret_cast<const t2Vector*>(&corner0->Vector.X), mat);
+    *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->Vector.X), mat);
+    *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->Vector.X), mat);
+    *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->Vector.X), mat);
     cGraphicsMan* graphics = GrMan;
     graphics->DrawMenuStrip(4, verts, 0);
 }
@@ -202,10 +202,10 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
     *corner3 = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
     verts[3].u = uv.X;
     verts[3].v = uv.Y + uv.H;
-    *corner0 = transformPoint(reinterpret_cast<const t2Vector*>(&corner0->x), &transform);
-    *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->x), &transform);
-    *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->x), &transform);
-    *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->x), &transform);
+    *corner0 = transformPoint(reinterpret_cast<const t2Vector*>(&corner0->Vector.X), &transform);
+    *corner1 = transformPoint(reinterpret_cast<const t2Vector*>(&corner1->Vector.X), &transform);
+    *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->Vector.X), &transform);
+    *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->Vector.X), &transform);
     cGraphicsMan* graphics = GrMan;
     graphics->DrawMenuStrip(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
@@ -226,10 +226,10 @@ void c2DRender::drawRect(const t2Vector& topleft, const t2Vector& bottomright, c
     vertices[3] = vertices[0];
     vertices[2] = vertices[0];
     vertices[1] = vertices[0];
-    vertices[3].p.x = bottomright.x;
-    vertices[1].p.x = bottomright.x;
-    vertices[3].p.y = bottomright.y;
-    vertices[2].p.y = bottomright.y;
+    vertices[3].p.Vector.X = bottomright.Vector.X;
+    vertices[1].p.Vector.X = bottomright.Vector.X;
+    vertices[3].p.Vector.Y = bottomright.Vector.Y;
+    vertices[2].p.Vector.Y = bottomright.Vector.Y;
     float u0 = 0.0f;
     float u1 = 1.0f;
     vertices[0].v = u0;

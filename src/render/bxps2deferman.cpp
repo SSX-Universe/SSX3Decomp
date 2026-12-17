@@ -54,7 +54,7 @@ static inline bool isSameMatrix(const t4Matrix& a, const t4Matrix& b)
 
 static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 {
-    return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
+    return a.Vector.X == b.Vector.X && a.Vector.Y == b.Vector.Y && a.Vector.Z == b.Vector.Z && a.Vector.W == b.Vector.W;
 }
 
 // Finds the cached view state with the same projection, clip matrix and screen scale and offset as the one given
@@ -315,16 +315,16 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet += 6;
             DeferPutQuads(packet, &view->WorldView, 4);
             t4Vector scale = view->GuardScale;
-            scale.z *= 0.0625f;
+            scale.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &scale, 1);
             t4Vector offset = view->GuardOffset;
-            offset.z *= 0.0625f;
+            offset.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->View.Matrix.M[0][0];
-            projection.y = view->View.Matrix.M[1][1];
-            projection.z = 0;
-            projection.w = 0;
+            projection.Vector.X = view->View.Matrix.M[0][0];
+            projection.Vector.Y = view->View.Matrix.M[1][1];
+            projection.Vector.Z = 0;
+            projection.Vector.W = 0;
             DeferPutQuads(packet, &projection, 1);
             break;
         }
@@ -336,16 +336,16 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet += 4;
             DeferPutQuads(packet, &view->WorldClip, 4);
             t4Vector scale = view->ScreenScale;
-            scale.z *= 0.0625f;
+            scale.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &scale, 1);
             t4Vector offset = view->ScreenOffset;
-            offset.z *= 0.0625f;
+            offset.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Matrix.M[0][0];
-            projection.y = view->ViewProj.Matrix.M[1][1];
-            projection.z = 0;
-            projection.w = 0;
+            projection.Vector.X = view->ViewProj.Matrix.M[0][0];
+            projection.Vector.Y = view->ViewProj.Matrix.M[1][1];
+            projection.Vector.Z = 0;
+            projection.Vector.W = 0;
             DeferPutQuads(packet, &projection, 1);
             break;
         }
@@ -364,16 +364,16 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[5] = 0x6C03000000000000;
             packet += 6;
             t4Vector scale = view->ScreenScale;
-            scale.z *= 0.0625f;
+            scale.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &scale, 1);
             t4Vector offset = view->ScreenOffset;
-            offset.z *= 0.0625f;
+            offset.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Matrix.M[0][0];
-            projection.y = view->ViewProj.Matrix.M[1][1];
-            projection.z = 0;
-            projection.w = 0;
+            projection.Vector.X = view->ViewProj.Matrix.M[0][0];
+            projection.Vector.Y = view->ViewProj.Matrix.M[1][1];
+            projection.Vector.Z = 0;
+            projection.Vector.W = 0;
             DeferPutQuads(packet, &projection, 1);
             break;
         }
@@ -384,16 +384,16 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[3] = 0x6C03000000000000;
             packet += 4;
             t4Vector scale = view->ScreenScale;
-            scale.z *= 0.0625f;
+            scale.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &scale, 1);
             t4Vector offset = view->ScreenOffset;
-            offset.z *= 0.0625f;
+            offset.Vector.Z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Matrix.M[0][0];
-            projection.y = view->ViewProj.Matrix.M[1][1];
-            projection.z = 0;
-            projection.w = 0;
+            projection.Vector.X = view->ViewProj.Matrix.M[0][0];
+            projection.Vector.Y = view->ViewProj.Matrix.M[1][1];
+            projection.Vector.Z = 0;
+            projection.Vector.W = 0;
             DeferPutQuads(packet, &projection, 1);
             break;
         }

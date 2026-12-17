@@ -94,29 +94,29 @@ void cOcclusionMan::updateView(const tBoundBox& camerabox)
     t4Matrix net = graphics->GetNetMatrix();
     t4Vector eye = viewPosition() * -1.0f;
     const float* m = reinterpret_cast<const float*>(&cGraphicsMan::TheGraphicsMan->GetView());
-    eye = t4Vector(eye.x * m[0] + eye.y * m[1] + eye.z * m[2] + eye.w * m[3],
-                   eye.x * m[4] + eye.y * m[5] + eye.z * m[6] + eye.w * m[7],
-                   eye.x * m[8] + eye.y * m[9] + eye.z * m[10] + eye.w * m[11],
-                   eye.x * m[12] + eye.y * m[13] + eye.z * m[14] + eye.w * m[15]);
+    eye = t4Vector(eye.Vector.X * m[0] + eye.Vector.Y * m[1] + eye.Vector.Z * m[2] + eye.Vector.W * m[3],
+                   eye.Vector.X * m[4] + eye.Vector.Y * m[5] + eye.Vector.Z * m[6] + eye.Vector.W * m[7],
+                   eye.Vector.X * m[8] + eye.Vector.Y * m[9] + eye.Vector.Z * m[10] + eye.Vector.W * m[11],
+                   eye.Vector.X * m[12] + eye.Vector.Y * m[13] + eye.Vector.Z * m[14] + eye.Vector.W * m[15]);
     m_iNumInView = 0;
-    eye.w = 1.0f;
+    eye.Vector.W = 1.0f;
     tVisCurtainRecord* rec = m_pPlanes;
     while (rec != 0) {
         tVisCurtainRecord* pVis = rec;
         rec = rec->m_pNext;
         const float* bounds = reinterpret_cast<const float*>(pVis->UnknownA0);
         tBoundBox bb;
-        bb.MinPoint.x = bounds[0];
-        bb.MinPoint.y = bounds[1];
-        bb.MinPoint.z = bounds[2];
-        bb.MinPoint.w = 1.0f;
-        bb.MaxPoint.x = bounds[3];
-        bb.MaxPoint.y = bounds[4];
-        bb.MaxPoint.z = bounds[5];
-        bb.MaxPoint.w = 1.0f;
-        int overlap = camerabox.MinPoint.x <= bb.MaxPoint.x && bb.MinPoint.x <= camerabox.MaxPoint.x
-                   && camerabox.MinPoint.y <= bb.MaxPoint.y && bb.MinPoint.y <= camerabox.MaxPoint.y
-                   && camerabox.MinPoint.z <= bb.MaxPoint.z && bb.MinPoint.z <= camerabox.MaxPoint.z;
+        bb.MinPoint.Vector.X = bounds[0];
+        bb.MinPoint.Vector.Y = bounds[1];
+        bb.MinPoint.Vector.Z = bounds[2];
+        bb.MinPoint.Vector.W = 1.0f;
+        bb.MaxPoint.Vector.X = bounds[3];
+        bb.MaxPoint.Vector.Y = bounds[4];
+        bb.MaxPoint.Vector.Z = bounds[5];
+        bb.MaxPoint.Vector.W = 1.0f;
+        int overlap = camerabox.MinPoint.Vector.X <= bb.MaxPoint.Vector.X && bb.MinPoint.Vector.X <= camerabox.MaxPoint.Vector.X
+                   && camerabox.MinPoint.Vector.Y <= bb.MaxPoint.Vector.Y && bb.MinPoint.Vector.Y <= camerabox.MaxPoint.Vector.Y
+                   && camerabox.MinPoint.Vector.Z <= bb.MaxPoint.Vector.Z && bb.MinPoint.Vector.Z <= camerabox.MaxPoint.Vector.Z;
         if (overlap) {
             bool visible = cGraphicsMan::TheGraphicsMan->ClipBoundBox(bb.MinPoint, bb.MaxPoint, net) ^ 1;
             if (visible) {
@@ -175,11 +175,11 @@ static inline void func_unknownEdgePlane(t4Vector& plane, const t4Vector& eye, c
     a = from - eye;
     b = to - eye;
     normal = !(a % b);
-    normal.w = -(eye * normal);
-    plane.x = normal.x;
-    plane.y = normal.y;
-    plane.z = normal.z;
-    plane.w = normal.w;
+    normal.Vector.W = -(eye * normal);
+    plane.Vector.X = normal.Vector.X;
+    plane.Vector.Y = normal.Vector.Y;
+    plane.Vector.Z = normal.Vector.Z;
+    plane.Vector.W = normal.Vector.W;
 }
 
 // The four planes through the eye and the curtain's edges (Unknown50[1] to [4]).

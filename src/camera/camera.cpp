@@ -32,18 +32,18 @@ cSimpleCamera::cSimpleCamera()
 {
     {
         t4Vector position;
-        position.x = 0.0f;
-        position.y = 0.0f;
-        position.z = 0.0f;
-        position.w = 0.0f;
+        position.Vector.X = 0.0f;
+        position.Vector.Y = 0.0f;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 0.0f;
         setPosition(position);
     }
     {
         t4Vector orientation;
-        orientation.w = 1.0f;
-        orientation.x = 0.0f;
-        orientation.y = 1.0f;
-        orientation.z = 0.0f;
+        orientation.Vector.W = 1.0f;
+        orientation.Vector.X = 0.0f;
+        orientation.Vector.Y = 1.0f;
+        orientation.Vector.Z = 0.0f;
         setOrientation(orientation);
     }
     Direction = t4Vector::XAxis;
@@ -62,18 +62,18 @@ void cSimpleCamera::init(float v, float nearPlane, float farPlane, int riderInde
     Far = farPlane;
     {
         t4Vector position;
-        position.x = 0.0f;
-        position.y = 0.0f;
-        position.z = 0.0f;
-        position.w = 0.0f;
+        position.Vector.X = 0.0f;
+        position.Vector.Y = 0.0f;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 0.0f;
         setPosition(position);
     }
     {
         t4Vector orientation;
-        orientation.w = 1.0f;
-        orientation.x = 0.0f;
-        orientation.y = 1.0f;
-        orientation.z = 0.0f;
+        orientation.Vector.W = 1.0f;
+        orientation.Vector.X = 0.0f;
+        orientation.Vector.Y = 1.0f;
+        orientation.Vector.Z = 0.0f;
         setOrientation(orientation);
     }
     Direction = t4Vector::XAxis;
@@ -88,11 +88,11 @@ float cSimpleCamera::getHeading()
     // the pose rotation's Y axis
     const t4Vector& q = Pose.Q;
     t4Vector axis;
-    axis.x = 2.0f * (q.y * q.x - q.w * q.z);
-    axis.y = 1.0f - 2.0f * (q.z * q.z + q.x * q.x);
-    axis.z = 2.0f * (q.y * q.z + q.w * q.x);
-    axis.w = 0.0f;
-    return EA::Math::fATan2(axis.y, axis.x);
+    axis.Vector.X = 2.0f * (q.Vector.Y * q.Vector.X - q.Vector.W * q.Vector.Z);
+    axis.Vector.Y = 1.0f - 2.0f * (q.Vector.Z * q.Vector.Z + q.Vector.X * q.Vector.X);
+    axis.Vector.Z = 2.0f * (q.Vector.Y * q.Vector.Z + q.Vector.W * q.Vector.X);
+    axis.Vector.W = 0.0f;
+    return EA::Math::fATan2(axis.Vector.Y, axis.Vector.X);
 }
 #endif
 
@@ -103,11 +103,11 @@ float cSimpleCamera::getPitch()
     // the pose rotation's Y axis
     const t4Vector& q = Pose.Q;
     t4Vector axis;
-    axis.x = 2.0f * (q.y * q.x - q.w * q.z);
-    axis.y = 1.0f - 2.0f * (q.z * q.z + q.x * q.x);
-    axis.z = 2.0f * (q.y * q.z + q.w * q.x);
-    axis.w = 0.0f;
-    return EA::Math::fASin(axis.z / ~axis);
+    axis.Vector.X = 2.0f * (q.Vector.Y * q.Vector.X - q.Vector.W * q.Vector.Z);
+    axis.Vector.Y = 1.0f - 2.0f * (q.Vector.Z * q.Vector.Z + q.Vector.X * q.Vector.X);
+    axis.Vector.Z = 2.0f * (q.Vector.Y * q.Vector.Z + q.Vector.W * q.Vector.X);
+    axis.Vector.W = 0.0f;
+    return EA::Math::fASin(axis.Vector.Z / ~axis);
 }
 #endif
 
@@ -293,8 +293,8 @@ void cFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
     cDEFAULT_3ChaseAlgorithm algorithm;
     algorithm.CamTargetPos = target;
     algorithm.Position = eye;
-    algorithm.Position.w = 1.0f;
-    algorithm.CamTargetPos.w = 1.0f;
+    algorithm.Position.Vector.W = 1.0f;
+    algorithm.CamTargetPos.Vector.W = 1.0f;
     algorithm.calcPitchHeading(true);
     algorithm.calcPose();
     Pose = algorithm.getPose();
@@ -450,8 +450,8 @@ void cCamera::updateCamMat()
                 ResultAlgorithm.CamTargetPos = blend * target + (1.0f - blend) * currentTarget;
             }
         }
-        ResultAlgorithm.Position.w = 1.0f;
-        ResultAlgorithm.CamTargetPos.w = 1.0f;
+        ResultAlgorithm.Position.Vector.W = 1.0f;
+        ResultAlgorithm.CamTargetPos.Vector.W = 1.0f;
         ResultAlgorithm.calcPitchHeading(true);
         ResultAlgorithm.calcPose();
         Pose = ResultAlgorithm.getPose();
@@ -490,7 +490,7 @@ void cCamera::updateCamMat()
     }
 
     // The view camera ids (eRSCamera0, eRSCamera1) follow the six player ids.
-    cRenderStateMan::update(static_cast<eRenderStateQueryId>(ViewIndex + eRSCamera0), Pose.P.x, Pose.P.y, -99999.0f);
+    cRenderStateMan::update(static_cast<eRenderStateQueryId>(ViewIndex + eRSCamera0), Pose.P.Vector.X, Pose.P.Vector.Y, -99999.0f);
     Far = bracket(MinNear, Far, cRenderStateMan::DrawDistance(static_cast<eRenderStateQueryId>(ViewIndex + eRSCamera0)));
     cRenderStateMan::setFarPlane(Far);
     View = bracket(0.0f, View, MaxView);
@@ -550,7 +550,7 @@ void cCamera::avoidGround()
     t4Vector toTarget = ResultAlgorithm.CamTargetPos - raised;
     float fullLength = ~toTarget;
     t4Vector flat = toTarget;
-    flat.z = lowest;
+    flat.Vector.Z = lowest;
     float flatLength = ~flat;
     float distance = ~(ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position);
     float ratio = flatLength / EA::Math::fSqrt(flatLength * flatLength + fullLength * fullLength);
@@ -575,7 +575,7 @@ void cCamera::avoidGround()
         float adjust;
         if (0.5f < overlap) {
             float depth = reach * (overlap + overlap - one);
-            if (lowest < info.Inorm.z) {
+            if (lowest < info.Inorm.Vector.Z) {
                 adjust = lowest;
                 if (depth < margin) {
                     adjust = margin - depth;
@@ -590,7 +590,7 @@ void cCamera::avoidGround()
             }
         } else {
             float depth = reach * (one - (overlap + overlap));
-            if (lowest < info.Inorm.z) {
+            if (lowest < info.Inorm.Vector.Z) {
                 adjust = depth + margin;
                 if (150.0f < adjust) {
                     adjust = lowest;
@@ -628,7 +628,7 @@ void cCamera::avoidGround()
             }
             UsingSafePositionLastFrame = true;
             t4Vector gap = ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position;
-            if (~gap < 2.0f || (fabsf(gap.x) < 1.0f && fabsf(gap.y) < 1.0f)) {
+            if (~gap < 2.0f || (fabsf(gap.Vector.X) < 1.0f && fabsf(gap.Vector.Y) < 1.0f)) {
                 ResultAlgorithm.Position = ResultAlgorithm.CamTargetPos + t4Vector::ZAxis * 150.0f
                     + t4Vector::XAxis * 100.0f;
             }

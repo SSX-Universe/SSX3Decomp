@@ -73,9 +73,9 @@ void cDangerMan::Update()
                 elem->state = keDangerElemState_Dying;
             } else {
                 t4Vector offset = node->getRootTransform()->getOffset();
-                elem->pos.x = offset.x;
-                elem->pos.y = offset.y;
-                elem->pos.z = offset.z;
+                elem->pos.Vector.X = offset.Vector.X;
+                elem->pos.Vector.Y = offset.Vector.Y;
+                elem->pos.Vector.Z = offset.Vector.Z;
             }
         }
     }
@@ -125,9 +125,9 @@ void cDangerMan::AddDangerElem(const tResourceID& instID, float radius, float on
                 elem.radius = radius;
                 elem.endDelaySecsLeft = onEndDelaySecs;
                 t4Vector offset = node->getRootTransform()->getOffset();
-                elem.pos.x = offset.x;
-                elem.pos.y = offset.y;
-                elem.pos.z = offset.z;
+                elem.pos.Vector.X = offset.Vector.X;
+                elem.pos.Vector.Y = offset.Vector.Y;
+                elem.pos.Vector.Z = offset.Vector.Z;
                 mTrackedDangerElemNum++;
                 break;
             }

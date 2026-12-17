@@ -106,7 +106,7 @@ INCLUDE_ASM("sound/crowdsys", Update__14tCrowdInstance);
 // A vector component by index (no source name); the plain members compile differently here.
 static inline float& func_unknownComponent(const t4Vector& v, int i)
 {
-    return ((float*)&v.x)[i];
+    return ((float*)&v.Vector.X)[i];
 }
 
 // Updates a crowd each frame (cCrowdInstance_Update in DevvyDont's decomp; name kept func_): finds the loudness

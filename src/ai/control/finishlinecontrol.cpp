@@ -14,7 +14,7 @@ extern float kFinishStopThreshCPS;
 void cFinishLineControl::gainFocus(eControlState prev)
 {
     RiderMetrix->evReset(true);
-    if (~Velocity > kFinishStopThreshCPS || SpinAngVel != 0.0f || GroundNormal.z < 0.8f) {
+    if (~Velocity > kFinishStopThreshCPS || SpinAngVel != 0.0f || GroundNormal.Vector.Z < 0.8f) {
         FinishState = kFINISH_Brake;
     } else {
         FinishState = kFINISH_IntoStance;
@@ -39,7 +39,7 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
             anim = kAID_CruiseBrake;
             setupBoostWarp(false, false);
             SpinAngVel = 0.0f;
-            if (GroundNormal.z < 0.8f) {
+            if (GroundNormal.Vector.Z < 0.8f) {
                 setupCrouchBrake(0.0f, 0.0f);
             } else {
                 Velocity *= 0.97f;

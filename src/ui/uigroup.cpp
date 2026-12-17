@@ -91,7 +91,7 @@ void cUIGroup::render2D(float x, float y)
     if (child != 0) {
         do {
             if (child->isVisible()) {
-                child->render2D(mPosition.x + x, mPosition.y + y);
+                child->render2D(mPosition.Vector.X + x, mPosition.Vector.Y + y);
             }
             child = static_cast<cUIThing*>(child->next());
         } while (!child->isSentinel());

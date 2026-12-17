@@ -2502,9 +2502,9 @@ luno::cLunoVar RiderHeightFunc(int numArgs, luno::cLunoCArg* args)
         cRider* rider = GetRider(being);
         float height;
         if (rider != 0) {
-            float z = rider->getPosition().z;
+            float z = rider->getPosition().Vector.Z;
             t4Vector origin = inst->m_fmTransform.getOffset();
-            height = z - origin.z;
+            height = z - origin.Vector.Z;
         } else {
             height = 0.0f;
         }

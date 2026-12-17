@@ -219,7 +219,7 @@ cPOST_RACE_1ChaseAlgorithm::cPOST_RACE_1ChaseAlgorithm(cRiderCameraTarget* targe
     AlgorithmType = CAMERA_ALGORITHM_CHASE_POST_RACE_1;
     AgeInFrames = 0;
     StartDir = ~target->getVelocity() > 1.0f ? !target->getVelocity() : target->getFront();
-    StartDir.z = 0.0f;
+    StartDir.Vector.Z = 0.0f;
     float length = ~StartDir;
     if (length > 0.01f) {
         StartDir /= length;

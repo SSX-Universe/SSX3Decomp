@@ -220,7 +220,7 @@ tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
                                      (m_node->m_history[frame].m_b * fs + m_node->m_history[frame + 1].m_b * ft) * (1.0f / 128.0f),
                                      m_emitterAlphaScale) *
                             cAvalanche::m_PatchColourScale2;
-                        m_emitter.m_emitter.Cr0.w = m_emitterAlphaScale;
+                        m_emitter.m_emitter.Cr0.Vector.W = m_emitterAlphaScale;
                         m_emitter.update(&position, &t4Vector::Zero, &colour, frameTime < m_node->m_life,
                                          1.0f / 60.0f);
                     }
@@ -263,8 +263,8 @@ t4Vector cAvalanche::getColour(tInstanceRecord* instance)
     tAvalancheNode* node = m_nodeList[instance->m_sRenderFlags >> 8];
     tActiveAvalancheNode* activeNode = node->m_activeNode;
     if (activeNode) {
-        return t4Vector(activeNode->m_colour.w, activeNode->m_colour.x, activeNode->m_colour.y,
-                        activeNode->m_colour.z);
+        return t4Vector(activeNode->m_colour.Vector.W, activeNode->m_colour.Vector.X, activeNode->m_colour.Vector.Y,
+                        activeNode->m_colour.Vector.Z);
     }
     tAvalanchePackedFrameData* history = node->m_history;
     if (history) {
@@ -326,9 +326,9 @@ INCLUDE_ASM("visualfx/avalanche", fixVelocity__14tAvalancheNodeR8t4Vector);
 // An infinity or a quiet NaN.
 // t4vect::x(), y() and z() in the PSP build: element references. As separate inlines they keep the address
 // in its own register, as retail does.
-static inline float& vecX(t4Vector& v) { return v.x; }
-static inline float& vecY(t4Vector& v) { return v.y; }
-static inline float& vecZ(t4Vector& v) { return v.z; }
+static inline float& vecX(t4Vector& v) { return v.Vector.X; }
+static inline float& vecY(t4Vector& v) { return v.Vector.Y; }
+static inline float& vecZ(t4Vector& v) { return v.Vector.Z; }
 
 static inline bool isBadFloat(const float& f)
 {
@@ -344,7 +344,7 @@ static inline bool isBadFloat(const float& f)
 static inline bool isBadVector(t4Vector& v)
 {
     bool bad = false;
-    if (isBadFloat(v.x) || isBadFloat(v.y) || isBadFloat(v.z) || isBadFloat(v.w)) {
+    if (isBadFloat(v.Vector.X) || isBadFloat(v.Vector.Y) || isBadFloat(v.Vector.Z) || isBadFloat(v.Vector.W)) {
         bad = true;
     }
     return bad;
@@ -412,7 +412,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
             position = position + velocity;
             fixVelocity(velocity);
             rotation = axis;
-            rotation.w = angle;
+            rotation.Vector.W = angle;
 
             const t4Vector& at = position;
             cWorldSphere sphere(at, radius, false);
@@ -443,7 +443,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
                     position = info.Ipos + info.Inorm * radius;
                     fixVelocity(velocity);
                     axis = !(velocity % info.Inorm);
-                    axis.w = 0.0f;
+                    axis.Vector.W = 0.0f;
                     if (isBadVector(axis)) {
                         angle = 0.0f;
                         axis = t4Vector::XAxis;
@@ -488,7 +488,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
                 velocity *= 1.0f - cAvalanche::m_VelocityDamping;
                 fixVelocity(velocity);
                 axis = !(velocity % info.Inorm);
-                axis.w = 0.0f;
+                axis.Vector.W = 0.0f;
                 if (isBadVector(axis)) {
                     angle = 0.0f;
                     axis = t4Vector::XAxis;
@@ -521,14 +521,14 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
             lastColour = colour;
         }
 
-        m_history[i].setRotation(rotation.x, rotation.y, rotation.z, rotation.w * (3.0f / (2.0f * EA::Math::kPi)));
+        m_history[i].setRotation(rotation.Vector.X, rotation.Vector.Y, rotation.Vector.Z, rotation.Vector.W * (3.0f / (2.0f * EA::Math::kPi)));
         // The history holds half the movement, limited to 120 units.
         t4Vector offset((vecX(position) - vecX(lastPosition)) / 2.0f, (vecY(position) - vecY(lastPosition)) / 2.0f,
                         (vecZ(position) - vecZ(lastPosition)) / 2.0f, 0.0f);
         if (~offset > 120.0f) {
             offset = !offset * 120.0f;
         }
-        m_history[i].setPositionOffset(offset.x, offset.y, offset.z);
+        m_history[i].setPositionOffset(offset.Vector.X, offset.Vector.Y, offset.Vector.Z);
         // Carry on from the stored (rounded) position.
         position = lastPosition + t4Vector(m_history[i].m_x * 2.0f, m_history[i].m_y * 2.0f, m_history[i].m_z * 2.0f, 0.0f);
     }
@@ -596,7 +596,7 @@ bool tActiveAvalancheNode::update(float currTime)
         t4Vector& colour = m_colour;
         colour = data.colour;
         if (m_node->getBaseType() != 2 && m_node->m_hasEmitter) {
-            m_emitter.m_emitter.Cr0.w = m_emitterAlphaScale;
+            m_emitter.m_emitter.Cr0.Vector.W = m_emitterAlphaScale;
             m_emitter.update(&position, &t4Vector::Zero, &colour, currTime < m_node->m_life, 1.0f / 60.0f);
         }
     } else if (m_node->getBaseType() != 2) {
@@ -1006,9 +1006,9 @@ void cAvalanche::addAvalancheNode(int id, tInstanceRecord* instance, float life,
     node->m_instance = instance;
     // A fifth of the instance's smallest extent.
     float& radius = node->m_radius;
-    radius = AVALANCHE_MIN(AVALANCHE_MIN(EA::Math::fAbs(instance->m_fvMax.x - instance->m_fvMin.x),
-                                         EA::Math::fAbs(instance->m_fvMax.y - instance->m_fvMin.y)),
-                           EA::Math::fAbs(instance->m_fvMax.z - instance->m_fvMin.z)) *
+    radius = AVALANCHE_MIN(AVALANCHE_MIN(EA::Math::fAbs(instance->m_fvMax.Vector.X - instance->m_fvMin.Vector.X),
+                                         EA::Math::fAbs(instance->m_fvMax.Vector.Y - instance->m_fvMin.Vector.Y)),
+                           EA::Math::fAbs(instance->m_fvMax.Vector.Z - instance->m_fvMin.Vector.Z)) *
              0.2f;
     node->m_history = 0;
     node->m_historyDeleteable = 0;

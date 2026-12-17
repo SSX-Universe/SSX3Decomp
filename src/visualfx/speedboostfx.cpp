@@ -253,8 +253,8 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
             } else {
                 right = tailPos - GroundNormal * (GroundNormal * tailPosOff - 10.0f);
             }
-            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mLeft = t3Vector(left.x, left.y, left.z);
-            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mRight = t3Vector(right.x, right.y, right.z);
+            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mLeft = t3Vector(left.Vector.X, left.Vector.Y, left.Vector.Z);
+            mSpeedBoostTrail[mSpeedBoostTrailCurrentSeg].mRight = t3Vector(right.Vector.X, right.Vector.Y, right.Vector.Z);
         }
     }
     int keep = 0;

@@ -11,55 +11,55 @@ bool gIsBoxSphereInt(const t3Vector& bMin, const t3Vector& bMax, const t4Vector&
 {
     const float kBoxSphereInfinity = 1e30f;
     param = kBoxSphereInfinity;
-    if (cen.y >= bMin.y && cen.y <= bMax.y && cen.z >= bMin.z && cen.z <= bMax.z) {
-        float minP = cen.x - bMin.x + rad;
-        float maxP = bMax.x - cen.x + rad;
+    if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y && cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
+        float minP = cen.Vector.X - bMin.Vector.X + rad;
+        float maxP = bMax.Vector.X - cen.Vector.X + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
-                ipos.x = bMin.x;
+                ipos.Vector.X = bMin.Vector.X;
                 param = minP;
                 inorm = -t4Vector::XAxis;
             }
             if (maxP < param) {
                 ipos = cen;
-                ipos.x = bMax.x;
+                ipos.Vector.X = bMax.Vector.X;
                 param = maxP;
                 inorm = t4Vector::XAxis;
             }
         }
     }
-    if (cen.x >= bMin.x && cen.x <= bMax.x && cen.z >= bMin.z && cen.z <= bMax.z) {
-        float minP = cen.y - bMin.y + rad;
-        float maxP = bMax.y - cen.y + rad;
+    if (cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X && cen.Vector.Z >= bMin.Vector.Z && cen.Vector.Z <= bMax.Vector.Z) {
+        float minP = cen.Vector.Y - bMin.Vector.Y + rad;
+        float maxP = bMax.Vector.Y - cen.Vector.Y + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
-                ipos.y = bMin.y;
+                ipos.Vector.Y = bMin.Vector.Y;
                 param = minP;
                 inorm = -t4Vector::YAxis;
             }
             if (maxP < param) {
                 ipos = cen;
-                ipos.y = bMax.y;
+                ipos.Vector.Y = bMax.Vector.Y;
                 param = maxP;
                 inorm = t4Vector::YAxis;
             }
         }
     }
-    if (cen.y >= bMin.y && cen.y <= bMax.y && cen.x >= bMin.x && cen.x <= bMax.x) {
-        float minP = cen.z - bMin.z + rad;
-        float maxP = bMax.z - cen.z + rad;
+    if (cen.Vector.Y >= bMin.Vector.Y && cen.Vector.Y <= bMax.Vector.Y && cen.Vector.X >= bMin.Vector.X && cen.Vector.X <= bMax.Vector.X) {
+        float minP = cen.Vector.Z - bMin.Vector.Z + rad;
+        float maxP = bMax.Vector.Z - cen.Vector.Z + rad;
         if (minP >= 0.0f && maxP >= 0.0f) {
             if (minP < param) {
                 ipos = cen;
-                ipos.z = bMin.z;
+                ipos.Vector.Z = bMin.Vector.Z;
                 param = minP;
                 inorm = -t4Vector::ZAxis;
             }
             if (maxP < param) {
                 ipos = cen;
-                ipos.z = bMax.z;
+                ipos.Vector.Z = bMax.Vector.Z;
                 param = maxP;
                 inorm = t4Vector::ZAxis;
             }

@@ -148,21 +148,21 @@ void cFont::textf(float x, float y, const char* format, ...)
 // Sets a vertex position's z and w (an inline call: retail walks a second pointer to the positions).
 static inline void setZW(t4Vector& v, float z, float w)
 {
-    v.z = z;
-    v.w = w;
+    v.Vector.Z = z;
+    v.Vector.W = w;
 }
 
 // Places a quad's four vertices (top left, top right, bottom left, bottom right).
 static inline void setQuadPos(tBxVertex* vertices, float x0, float y0, float x1, float y1)
 {
-    vertices[0].p.x = x0;
-    vertices[0].p.y = y0;
-    vertices[1].p.x = x1;
-    vertices[1].p.y = y0;
-    vertices[2].p.x = x0;
-    vertices[2].p.y = y1;
-    vertices[3].p.x = x1;
-    vertices[3].p.y = y1;
+    vertices[0].p.Vector.X = x0;
+    vertices[0].p.Vector.Y = y0;
+    vertices[1].p.Vector.X = x1;
+    vertices[1].p.Vector.Y = y0;
+    vertices[2].p.Vector.X = x0;
+    vertices[2].p.Vector.Y = y1;
+    vertices[3].p.Vector.X = x1;
+    vertices[3].p.Vector.Y = y1;
 }
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderBar__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
@@ -180,13 +180,13 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     def->getPos(hudPos);
     def->getSize(size, 0);
     def->getScale(scale);
-    scale.x *= sx;
-    scale.y *= sy;
-    size.x *= scale.x;
-    size.y *= scale.y;
-    scale.y *= bar->partScale;
-    one.x = 1.0f;
-    one.y = 1.0f;
+    scale.Vector.X *= sx;
+    scale.Vector.Y *= sy;
+    size.Vector.X *= scale.Vector.X;
+    size.Vector.Y *= scale.Vector.Y;
+    scale.Vector.Y *= bar->partScale;
+    one.Vector.X = 1.0f;
+    one.Vector.Y = 1.0f;
     calcElemPos(at, hudPos, size, one, def->pivotX, def->pivotY, flags);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
     tBxVertex vertices[4];
@@ -200,16 +200,16 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     }
     if (fill == 1.0f) {
         if (rect != 0) {
-            rect->X = at.x;
-            rect->Y = at.y;
-            rect->W = size.x;
-            rect->H = size.y;
+            rect->X = at.Vector.X;
+            rect->Y = at.Vector.Y;
+            rect->W = size.Vector.X;
+            rect->H = size.Vector.Y;
         }
-        at.y += size.y;
+        at.Vector.Y += size.Vector.Y;
         {
             cTextureElement* texture = textures[2];
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-            float height = scale.y * 23.0f;
+            float height = scale.Vector.Y * 23.0f;
     vertices[0].u = texture->mLeft;
     vertices[0].v = texture->mTop;
     vertices[1].u = texture->mRight;
@@ -218,14 +218,14 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[2].v = texture->mBottom;
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
-            setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
+            setQuadPos(vertices, at.Vector.X, at.Vector.Y - height, at.Vector.X + size.Vector.X, at.Vector.Y);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
-            at.y -= height;
+            at.Vector.Y -= height;
         }
         {
             cTextureElement* texture = textures[1];
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-            float height = scale.y * 23.0f;
+            float height = scale.Vector.Y * 23.0f;
     vertices[0].u = texture->mLeft;
     vertices[0].v = texture->mTop;
     vertices[1].u = texture->mRight;
@@ -235,9 +235,9 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
             for (int i = 0; i < bar->numMidSegments; i++) {
-                setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
+                setQuadPos(vertices, at.Vector.X, at.Vector.Y - height, at.Vector.X + size.Vector.X, at.Vector.Y);
                 cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
-                at.y -= height;
+                at.Vector.Y -= height;
             }
         }
         {
@@ -251,21 +251,21 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[2].v = texture->mBottom;
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
-            setQuadPos(vertices, at.x, at.y - scale.y * 31.0f, at.x + size.x, at.y);
+            setQuadPos(vertices, at.Vector.X, at.Vector.Y - scale.Vector.Y * 31.0f, at.Vector.X + size.Vector.X, at.Vector.Y);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     } else {
-        float bottom = at.y + size.y;
-        float top = at.y + size.y * (1.0f - fill);
+        float bottom = at.Vector.Y + size.Vector.Y;
+        float top = at.Vector.Y + size.Vector.Y * (1.0f - fill);
         if (rect != 0) {
-            rect->X = at.x;
+            rect->X = at.Vector.X;
             rect->H = bottom - top;
-            rect->W = size.x;
+            rect->W = size.Vector.X;
             rect->Y = top;
         }
         {
             cTextureElement* texture = textures[2];
-            float height = scale.y * 23.0f;
+            float height = scale.Vector.Y * 23.0f;
             float y = bottom - height;
             float v = texture->mTop;
             bool clipped = y <= top;
@@ -282,7 +282,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[2].v = texture->mBottom;
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
-            setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+            setQuadPos(vertices, at.Vector.X, y, at.Vector.X + size.Vector.X, bottom);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
             bottom = y;
             if (clipped) {
@@ -291,7 +291,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
         }
         {
             cTextureElement* texture = textures[1];
-            float height = scale.y * 23.0f;
+            float height = scale.Vector.Y * 23.0f;
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
     vertices[0].u = texture->mLeft;
     vertices[0].v = texture->mTop;
@@ -310,7 +310,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
                     vertices[1].v = v;
                     y = top;
                 }
-                setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+                setQuadPos(vertices, at.Vector.X, y, at.Vector.X + size.Vector.X, bottom);
                 cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
                 bottom = y;
                 if (last) {
@@ -320,7 +320,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
         }
         {
             cTextureElement* texture = textures[0];
-            float height = scale.y * 31.0f;
+            float height = scale.Vector.Y * 31.0f;
             float y = bottom - height;
             float v = texture->mTop;
             bool clipped = y <= top;
@@ -337,7 +337,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[2].v = texture->mBottom;
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
-            setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
+            setQuadPos(vertices, at.Vector.X, y, at.Vector.X + size.Vector.X, bottom);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     }
@@ -375,12 +375,12 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     pHUDDef[kHUD_WipeOutRecoverMeter].getPos(hudPos);
     pHUDDef[kHUD_WipeOutRecoverMeter].getSize(size, 0);
     pHUDDef[kHUD_WipeOutRecoverMeter].getScale(scale);
-    scale.x *= scaleMult.x;
-    scale.y *= scaleMult.y;
-    size.x *= scale.x;
-    size.y *= scale.y;
-    tmp.x = 1.0f;
-    tmp.y = 1.0f;
+    scale.Vector.X *= scaleMult.Vector.X;
+    scale.Vector.Y *= scaleMult.Vector.Y;
+    size.Vector.X *= scale.Vector.X;
+    size.Vector.Y *= scale.Vector.Y;
+    tmp.Vector.X = 1.0f;
+    tmp.Vector.Y = 1.0f;
     calcElemPos(at, hudPos, size, tmp, pHUDDef[kHUD_WipeOutRecoverMeter].pivotX, pHUDDef[kHUD_WipeOutRecoverMeter].pivotY,
                 reflect);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer);
@@ -394,11 +394,11 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     }
     {
         cTextureElement* texture = mpGenTexElem[mapping == 0 ? 18 : 19];
-        tmp.x = scale.x * 20.0f;
-        tmp.y = scale.y * 20.0f;
+        tmp.Vector.X = scale.Vector.X * 20.0f;
+        tmp.Vector.Y = scale.Vector.Y * 20.0f;
         t2Vector iconPos;
-        iconPos.x = at.x;
-        iconPos.y = at.y + (size.y - tmp.y) * 0.5f;
+        iconPos.Vector.X = at.Vector.X;
+        iconPos.Vector.Y = at.Vector.Y + (size.Vector.Y - tmp.Vector.Y) * 0.5f;
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         vertices[0].u = texture->mLeft;
         vertices[0].v = texture->mTop;
@@ -408,17 +408,17 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
         vertices[2].v = texture->mBottom;
         vertices[3].u = texture->mRight;
         vertices[3].v = texture->mBottom;
-        vertices[0].p = t4Vector(iconPos.x, iconPos.y, 0.0f, 1.0f);
-        vertices[1].p = t4Vector(iconPos.x + tmp.x, iconPos.y, 0.0f, 1.0f);
-        vertices[2].p = t4Vector(iconPos.x, iconPos.y + tmp.y, 0.0f, 1.0f);
-        vertices[3].p = t4Vector(iconPos.x + tmp.x, iconPos.y + tmp.y, 0.0f, 1.0f);
+        vertices[0].p = t4Vector(iconPos.Vector.X, iconPos.Vector.Y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(iconPos.Vector.X + tmp.Vector.X, iconPos.Vector.Y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(iconPos.Vector.X, iconPos.Vector.Y + tmp.Vector.Y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(iconPos.Vector.X + tmp.Vector.X, iconPos.Vector.Y + tmp.Vector.Y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
     }
-    float gap = tmp.x + scale.x * 3.0f;
-    at.x += gap;
-    size.x -= gap;
+    float gap = tmp.Vector.X + scale.Vector.X * 3.0f;
+    at.Vector.X += gap;
+    size.Vector.X -= gap;
     tmp = at;
-    float capWidth = scale.x * (pConfig->partScale * 9.0f);
+    float capWidth = scale.Vector.X * (pConfig->partScale * 9.0f);
     {
         cTextureElement* texture = mpGenTexElem[16];
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
@@ -430,17 +430,17 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
         vertices[2].v = texture->mBottom;
         vertices[3].u = texture->mRight;
         vertices[3].v = texture->mBottom;
-        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
-        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].p = t4Vector(at.Vector.X, at.Vector.Y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.Vector.X + capWidth, at.Vector.Y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.Vector.X, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.Vector.X + capWidth, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
-        at.x += capWidth;
+        at.Vector.X += capWidth;
     }
     if (pConfig->numMidSegments > 0) {
         cTextureElement* texture = mpGenTexElem[17];
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        float midWidth = size.x - (capWidth + capWidth);
+        float midWidth = size.Vector.X - (capWidth + capWidth);
         vertices[0].u = texture->mLeft;
         vertices[0].v = texture->mTop;
         vertices[1].u = texture->mRight;
@@ -449,12 +449,12 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
         vertices[2].v = texture->mBottom;
         vertices[3].u = texture->mRight;
         vertices[3].v = texture->mBottom;
-        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].p = t4Vector(at.x + midWidth, at.y, 0.0f, 1.0f);
-        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].p = t4Vector(at.x + midWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].p = t4Vector(at.Vector.X, at.Vector.Y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.Vector.X + midWidth, at.Vector.Y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.Vector.X, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.Vector.X + midWidth, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
-        at.x += midWidth;
+        at.Vector.X += midWidth;
     }
     {
         cTextureElement* texture = mpGenTexElem[16];
@@ -467,31 +467,31 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
         vertices[2].v = texture->mBottom;
         vertices[3].u = texture->mLeft;
         vertices[3].v = texture->mBottom;
-        vertices[0].p = t4Vector(at.x, at.y, 0.0f, 1.0f);
-        vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
-        vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
-        vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
+        vertices[0].p = t4Vector(at.Vector.X, at.Vector.Y, 0.0f, 1.0f);
+        vertices[1].p = t4Vector(at.Vector.X + capWidth, at.Vector.Y, 0.0f, 1.0f);
+        vertices[2].p = t4Vector(at.Vector.X, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
+        vertices[3].p = t4Vector(at.Vector.X + capWidth, at.Vector.Y + size.Vector.Y, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
-        at.x += capWidth;
+        at.Vector.X += capWidth;
     }
     if (pct <= 0.0f) {
         return;
     }
     static t2Vector inset(3.0f, 3.0f);
     t2Vector border;
-    border.x = inset.x * scale.x;
-    border.y = inset.y * scale.y;
+    border.Vector.X = inset.Vector.X * scale.Vector.X;
+    border.Vector.Y = inset.Vector.Y * scale.Vector.Y;
     t2Vector fillSize;
-    fillSize.x = (size.x - (border.x + border.x)) * pct;
-    fillSize.y = size.y - (border.y + border.y);
+    fillSize.Vector.X = (size.Vector.X - (border.Vector.X + border.Vector.X)) * pct;
+    fillSize.Vector.Y = size.Vector.Y - (border.Vector.Y + border.Vector.Y);
     tARGB colour = kWipeoutRecoverFillColour;
     colour.A *= alphaMult;
-    tmp.x += border.x;
-    tmp.y += border.y;
+    tmp.Vector.X += border.Vector.X;
+    tmp.Vector.Y += border.Vector.Y;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_WipeOutRecoverMeter].layer + 1);
     t2Vector one;
-    one.x = 1.0f;
-    one.y = 1.0f;
+    one.Vector.X = 1.0f;
+    one.Vector.Y = 1.0f;
     renderQuad(tmp, fillSize, one, colour);
 }
 #endif
@@ -517,8 +517,8 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     tARGB totalColour;
     t2Vector totalSize;
     t2Vector suffixAt;
-    scale.x = 1.0f;
-    scale.y = 1.0f;
+    scale.Vector.X = 1.0f;
+    scale.Vector.Y = 1.0f;
     float grow = 1.0f;
     cRider* rider = SSXApp->Game->AI->Riders[pRiderInfo->rider];
     D_00477F30[rider->RaceRanking].getColour(colour);
@@ -536,41 +536,41 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     pHUDDef[kHUD_Rank].getScale(elemScale);
     pHUDDef[kHUD_Rank].getPos(pos);
     D_00477F30[6].getSize(suffixSize, 0);
-    suffixSize.x *= elemScale.x;
-    suffixSize.y *= elemScale.y;
+    suffixSize.Vector.X *= elemScale.Vector.X;
+    suffixSize.Vector.Y *= elemScale.Vector.Y;
     D_00477F30[rider->RaceRanking].getSize(digitSize, mpNumWhite[rider->RaceRanking]);
-    digitSize.x *= elemScale.x;
-    digitSize.y *= elemScale.y;
-    boxSize.x = digitSize.x + suffixSize.x;
-    boxSize.y = digitSize.y;
+    digitSize.Vector.X *= elemScale.Vector.X;
+    digitSize.Vector.Y *= elemScale.Vector.Y;
+    boxSize.Vector.X = digitSize.Vector.X + suffixSize.Vector.X;
+    boxSize.Vector.Y = digitSize.Vector.Y;
     calcElemPos(at, pos, boxSize, scale, pHUDDef[kHUD_Rank].pivotX, pHUDDef[kHUD_Rank].pivotY, reflect);
-    at.x += digitSize.x;
-    at.y += suffixSize.y;
+    at.Vector.X += digitSize.Vector.X;
+    at.Vector.Y += suffixSize.Vector.Y;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer);
     D_00477F30[7].getColour(totalColour);
     D_00477F30[7].getSize(totalSize, 0);
-    totalSize.x *= elemScale.x;
-    totalSize.y *= elemScale.y;
+    totalSize.Vector.X *= elemScale.Vector.X;
+    totalSize.Vector.Y *= elemScale.Vector.Y;
     renderBitmap(mpNumSlash, at, totalSize, scale, totalColour);
-    at.x += totalSize.x;
+    at.Vector.X += totalSize.Vector.X;
     D_00477F30[8].getColour(totalColour);
     D_00477F30[8].getSize(totalSize, 0);
     cBE::getBE()->getInterface(kInt_Newrace);
     renderBitmap(mpNumWhite[cBENewRaceInterface::newRace.iNumberRiders - 1], at, totalSize, elemScale, totalColour);
     if (grow != 1.0f) {
-        digitSize.x *= grow;
-        digitSize.y *= grow;
-        suffixSize.x *= grow;
-        suffixSize.y *= grow;
-        boxSize.x *= grow;
-        boxSize.y *= grow;
+        digitSize.Vector.X *= grow;
+        digitSize.Vector.Y *= grow;
+        suffixSize.Vector.X *= grow;
+        suffixSize.Vector.Y *= grow;
+        boxSize.Vector.X *= grow;
+        boxSize.Vector.Y *= grow;
     }
     calcElemPos(at, pos, boxSize, scale, pHUDDef[kHUD_Rank].pivotX, pHUDDef[kHUD_Rank].pivotY, reflect);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer);
     renderBitmap(mpNumWhite[rider->RaceRanking], at, digitSize, scale, colour);
     signed char ordinal = rider->RaceRanking < 4 ? rider->RaceRanking : 3;
     suffixAt = at;
-    suffixAt.x += digitSize.x;
+    suffixAt.Vector.X += digitSize.Vector.X;
     renderBitmap(mpNumOrdinal[ordinal], suffixAt, suffixSize, scale, colour);
     if (pRiderInfo->rankGlowFrame >= 0.0f) {
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer - 1);
@@ -622,26 +622,26 @@ inline void cOVStateHUD1P::renderGlow(tARGB colour, t2Vector pos, t2Vector size,
 {
     float range = alphaMax - alphaMin;
     colour.A = colour.A * (alphaMin + (phase > 1.0f ? range * (2.0f - phase) : range * phase));
-    float dw = size.x * (sx - 1.0f);
-    float dh = size.y * (sy - 1.0f);
-    pos.x -= dw * 0.5f;
-    pos.y -= dh * 0.5f;
-    size.x += dw;
-    size.y += dh;
+    float dw = size.Vector.X * (sx - 1.0f);
+    float dh = size.Vector.Y * (sy - 1.0f);
+    pos.Vector.X -= dw * 0.5f;
+    pos.Vector.Y -= dh * 0.5f;
+    size.Vector.X += dw;
+    size.Vector.Y += dh;
     int id = mGlow.mSourceShape;
     sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_pCurrentDrawState;
     ds->m_textureState.m_texid[0] = id;
     t2Vector* p = &pos;
-    if (size.x > 72.0f) {
+    if (size.Vector.X > 72.0f) {
         float mid = (mGlow.mLeft + mGlow.mRight) * 0.5f;
         float edge = 36.0f;
-        renderGlowStrip(colour, *p, edge, size.y, mGlow.mLeft, mGlow.mTop, mid, mGlow.mBottom);
-        p->x += edge;
-        renderGlowStrip(colour, *p, size.x - 72.0f, size.y, mid, mGlow.mTop, mid, mGlow.mBottom);
-        p->x += size.x - 72.0f;
-        renderGlowStrip(colour, *p, edge, size.y, mid, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
+        renderGlowStrip(colour, *p, edge, size.Vector.Y, mGlow.mLeft, mGlow.mTop, mid, mGlow.mBottom);
+        p->Vector.X += edge;
+        renderGlowStrip(colour, *p, size.Vector.X - 72.0f, size.Vector.Y, mid, mGlow.mTop, mid, mGlow.mBottom);
+        p->Vector.X += size.Vector.X - 72.0f;
+        renderGlowStrip(colour, *p, edge, size.Vector.Y, mid, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     } else {
-        renderGlowStrip(colour, *p, size.x, size.y, mGlow.mLeft, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
+        renderGlowStrip(colour, *p, size.Vector.X, size.Vector.Y, mGlow.mLeft, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     }
 }
 #endif
@@ -674,14 +674,14 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
         verts[5].v = mid;
         verts[6].v = v1;
         verts[7].v = v1;
-        verts[0].p = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
-        verts[1].p = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
-        verts[2].p = t4Vector(pos.x, pos.y + 36.0f, 0.0f, 1.0f);
-        verts[3].p = t4Vector(pos.x + width, pos.y + 36.0f, 0.0f, 1.0f);
-        verts[4].p = t4Vector(pos.x, pos.y + height - 36.0f, 0.0f, 1.0f);
-        verts[5].p = t4Vector(pos.x + width, pos.y + height - 36.0f, 0.0f, 1.0f);
-        verts[6].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
-        verts[7].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        verts[0].p = t4Vector(pos.Vector.X, pos.Vector.Y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(pos.Vector.X + width, pos.Vector.Y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(pos.Vector.X, pos.Vector.Y + 36.0f, 0.0f, 1.0f);
+        verts[3].p = t4Vector(pos.Vector.X + width, pos.Vector.Y + 36.0f, 0.0f, 1.0f);
+        verts[4].p = t4Vector(pos.Vector.X, pos.Vector.Y + height - 36.0f, 0.0f, 1.0f);
+        verts[5].p = t4Vector(pos.Vector.X + width, pos.Vector.Y + height - 36.0f, 0.0f, 1.0f);
+        verts[6].p = t4Vector(pos.Vector.X, pos.Vector.Y + height, 0.0f, 1.0f);
+        verts[7].p = t4Vector(pos.Vector.X + width, pos.Vector.Y + height, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(8, verts, 0);
     } else {
         tBxVertex verts[4];
@@ -701,10 +701,10 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
         verts[1].v = v0;
         verts[2].v = v1;
         verts[3].v = v1;
-        verts[0].p = t4Vector(pos.x, pos.y, 0.0f, 1.0f);
-        verts[1].p = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
-        verts[2].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
-        verts[3].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
+        verts[0].p = t4Vector(pos.Vector.X, pos.Vector.Y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(pos.Vector.X + width, pos.Vector.Y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(pos.Vector.X, pos.Vector.Y + height, 0.0f, 1.0f);
+        verts[3].p = t4Vector(pos.Vector.X + width, pos.Vector.Y + height, 0.0f, 1.0f);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
 }
@@ -745,22 +745,22 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     defs[element].getPos(pos);
     defs[element].getSize(size, 0);
     calcElemPos(at, pos, size, scale, defs[element].pivotX, defs[element].pivotY, mode);
-    float& sx = scale.x;
-    float& sy = scale.y;
-    sx = sx * (1.0f / 18.0f) * size.x;
-    sy = sy * (1.0f / 18.0f) * size.y;
+    float& sx = scale.Vector.X;
+    float& sy = scale.Vector.Y;
+    sx = sx * (1.0f / 18.0f) * size.Vector.X;
+    sy = sy * (1.0f / 18.0f) * size.Vector.Y;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[element].layer + layer);
     mpHUDFont->Color = colour;
     mpHUDFont->setScale(scale);
-    mpHUDFont->text(at.x, at.y, text);
+    mpHUDFont->text(at.Vector.X, at.Vector.Y, text);
     mpHUDFont->setScale(one);
     if (kind != 0) {
         int bkgdElement = element + 1;
         const tHUDDef* bkgd = &defs[bkgdElement];
         bkgd->getPos(pos);
         bkgd->getSize(size, 0);
-        size.x *= bkgdScale.x;
-        size.y *= bkgdScale.y;
+        size.Vector.X *= bkgdScale.Vector.X;
+        size.Vector.Y *= bkgdScale.Vector.Y;
         calcElemPos(at, pos, size, one, defs[element].pivotX, defs[element].pivotY, mode);
         bkgd->getColour(*c);
         mpHUDFont->Color = colour;
@@ -799,25 +799,25 @@ void cOVStateHUD1P::renderTrickLevel(const tHUDDef* pHUDDef, int trickLevel, int
         pHUDDef[kHUD_TrickLevel].getSize(texSize, mpGenTexElem[3]);
         pHUDDef[kHUD_TrickLevel].getScale(scale);
         if (pScaleMult != 0) {
-            scale.x *= pScaleMult->x;
-            scale.y *= pScaleMult->y;
+            scale.Vector.X *= pScaleMult->Vector.X;
+            scale.Vector.Y *= pScaleMult->Vector.Y;
         }
         if (pOverrideCenterPos == 0) {
-            size.x = texSize.x * trickLevel + (trickLevel - 1) * 2.0f;
-            size.y = texSize.y;
+            size.Vector.X = texSize.Vector.X * trickLevel + (trickLevel - 1) * 2.0f;
+            size.Vector.Y = texSize.Vector.Y;
             calcElemPos(at, hudPos, size, scale, pHUDDef[kHUD_TrickLevel].pivotX, pHUDDef[kHUD_TrickLevel].pivotY, reflect);
         } else {
             at = *pOverrideCenterPos;
-            at.x -= (texSize.x * trickLevel + (trickLevel - 1) * 2.0f) * scale.x * 0.5f;
-            at.y -= texSize.y * scale.y * 0.5f;
+            at.Vector.X -= (texSize.Vector.X * trickLevel + (trickLevel - 1) * 2.0f) * scale.Vector.X * 0.5f;
+            at.Vector.Y -= texSize.Vector.Y * scale.Vector.Y * 0.5f;
         }
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_TrickLevel].layer);
-        float step = (texSize.x + 2.0f) * scale.x;
+        float step = (texSize.Vector.X + 2.0f) * scale.Vector.X;
         tARGB colour = colours[trickLevel - 1];
         colour.A *= alphaMult;
         for (int i = 0; i < trickLevel; i++) {
             renderBitmap(mpGenTexElem[3], at, texSize, scale, colour);
-            at.x += step;
+            at.Vector.X += step;
         }
     }
 }
@@ -848,13 +848,13 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* p
         element = kHUD_TimeExpired;
     }
     const tHUDDef& def = pHUDDef[element];
-    scale.x = 1.0f;
-    scale.y = 1.0f;
+    scale.Vector.X = 1.0f;
+    scale.Vector.Y = 1.0f;
     def.getPos(hudPos);
     def.getSize(size, texture);
     def.getScale(elemScale);
-    size.x *= elemScale.x;
-    size.y *= elemScale.y;
+    size.Vector.X *= elemScale.Vector.X;
+    size.Vector.Y *= elemScale.Vector.Y;
     calcElemPos(at, hudPos, size, scale, def.pivotX, def.pivotY, reflect);
     def.getColour(colour);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def.layer);
@@ -871,14 +871,14 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* p
         } else {
             sprintf(text, "%d", value + pRiderInfo->pointOffset);
         }
-        at.x += size.x * 0.5f;
-        at.y += size.y;
-        elemScale.x *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
-        elemScale.y *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
+        at.Vector.X += size.Vector.X * 0.5f;
+        at.Vector.Y += size.Vector.Y;
+        elemScale.Vector.X *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
+        elemScale.Vector.Y *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
         mpHUDFont->setScale(elemScale);
         textColour = kFinishResultsMsgColour;
         mpHUDFont->Color = textColour;
-        mpHUDFont->centertext(at.x, at.y, text);
+        mpHUDFont->centertext(at.Vector.X, at.Vector.Y, text);
         mpHUDFont->setScale(scale);
     }
 }
@@ -914,16 +914,16 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     defs[57].getPos(pos);
     defs[57].getSize(size, mpGenTexElem[5]);
     defs[57].getScale(scale);
-    size.x *= grow;
-    size.y *= grow;
-    scale.x *= grow;
-    scale.y *= grow;
+    size.Vector.X *= grow;
+    size.Vector.Y *= grow;
+    scale.Vector.X *= grow;
+    scale.Vector.Y *= grow;
     calcElemPos(at, pos, size, one, defs[57].pivotX, defs[57].pivotY, flags);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[57].layer);
     tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
     renderBitmap(mpGenTexElem[5], at, size, one, colour);
-    at.x += size.x;
-    at.y += (size.y - mpHUDFont->getMaxCharHeight() * scale.y) * 0.5f;
+    at.Vector.X += size.Vector.X;
+    at.Vector.Y += (size.Vector.Y - mpHUDFont->getMaxCharHeight() * scale.Vector.Y) * 0.5f;
     if (alpha > cfm_sav::FE_HUD_Collectibles_kGetCollectibleAnimDuration) {
         defs[57].getColour(colour);
     } else {
@@ -934,7 +934,7 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     char text[64];
     sprintf(text, "%d/%d", mission->getCurrentCollectForSection(rider->getAIIndex(), location),
             mission->getTotalCollectForSection(location));
-    mpHUDFont->text(at.x, at.y, text);
+    mpHUDFont->text(at.Vector.X, at.Vector.Y, text);
     mpHUDFont->setScale(one);
 }
 #endif
@@ -948,8 +948,8 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", renderMissionIndicator__13cOVStateHUD1PP
 #ifdef SKIP_ASM
 // A component read by value (the const t2vect::x() and y() of the PSP build; no PS2 source name). GCC expands the
 // inline call before the other operand, so this component is loaded first.
-static inline float vecX(const t2Vector& v) { return v.x; }
-static inline float vecY(const t2Vector& v) { return v.y; }
+static inline float vecX(const t2Vector& v) { return v.Vector.X; }
+static inline float vecY(const t2Vector& v) { return v.Vector.Y; }
 void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
 {
     static t2Vector one(1.0f, 1.0f);
@@ -974,8 +974,8 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     } else {
         colour = kMissionStatusCompleteColour;
     }
-    // The PSP build has the same y from at.x.
-    t2Vector iconAt(at.x + border.x, at.x + border.y);
+    // The PSP build has the same y from at.Vector.X.
+    t2Vector iconAt(at.Vector.X + border.Vector.X, at.Vector.X + border.Vector.Y);
     layer++;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
     renderBitmap(mpGenTexElem[15], iconAt, iconSize, one, colour);
@@ -988,14 +988,14 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
         // retail are not struct stores (the PSP setScale goes through t2vect::x() and y()), so the graphics manager
         // is loaded after them.
         cFont* font = mpHUDFont;
-        float& scaleX = font->Scale.x;
-        float& scaleY = font->Scale.y;
-        scaleX = font->BaseScale.x * cfm_sav::FE_HUD_Mission_kMissionIDScale;
-        scaleY = font->BaseScale.y * cfm_sav::FE_HUD_Mission_kMissionIDScale;
+        float& scaleX = font->Scale.Vector.X;
+        float& scaleY = font->Scale.Vector.Y;
+        scaleX = font->BaseScale.Vector.X * cfm_sav::FE_HUD_Mission_kMissionIDScale;
+        scaleY = font->BaseScale.Vector.Y * cfm_sav::FE_HUD_Mission_kMissionIDScale;
     }
     layer += 2;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
-    mpHUDFont->centertextf(at.x + vecX(centre), at.y + vecY(centre) - textHeight, D_004A2138, idx + 1);
+    mpHUDFont->centertextf(at.Vector.X + vecX(centre), at.Vector.Y + vecY(centre) - textHeight, D_004A2138, idx + 1);
     mpHUDFont->setScale(1.0f, 1.0f);
 }
 #endif
@@ -1028,26 +1028,26 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* pHUDDef, cRider* pRider, int refl
     mpHUDFont->textExtent(units, &rect, false);
     t2Vector at;
     t2Vector size;
-    size.x = rect.W;
-    size.y = rect.H;
+    size.Vector.X = rect.W;
+    size.Vector.Y = rect.H;
     calcElemPos(at, pos, size, t2Vector(1.0f, 1.0f), pHUDDef[kHUD_Speed].pivotX, pHUDDef[kHUD_Speed].pivotY, reflect);
-    mpHUDFont->text(at.x, at.y, units);
+    mpHUDFont->text(at.Vector.X, at.Vector.Y, units);
     char text[8];
     sprintf(text, D_004A2138, static_cast<int>(speed + 0.5f));
     // A wider number gets a smaller grow.
     if (strlen(text) >= 3) {
         float grow = cfm_sav::FE_HUD_Speed_kSpeedScaleFontThreeDigit;
-        scale.x *= grow;
-        scale.y *= grow;
+        scale.Vector.X *= grow;
+        scale.Vector.Y *= grow;
     } else {
         float grow = cfm_sav::FE_HUD_Speed_kSpeedScaleFontOneTwoDigit;
-        scale.x *= grow;
-        scale.y *= grow;
+        scale.Vector.X *= grow;
+        scale.Vector.Y *= grow;
     }
     mpHUDFont->setScale(scale);
-    at.x += size.x * 0.5f;
-    at.y -= mpHUDFont->getMaxCharHeight() * scale.y * 0.5f + cfm_sav::FE_HUD_Speed_kSpeedDigitsOffsetY;
-    mpHUDFont->centertext(at.x, at.y, text);
+    at.Vector.X += size.Vector.X * 0.5f;
+    at.Vector.Y -= mpHUDFont->getMaxCharHeight() * scale.Vector.Y * 0.5f + cfm_sav::FE_HUD_Speed_kSpeedDigitsOffsetY;
+    mpHUDFont->centertext(at.Vector.X, at.Vector.Y, text);
     mpHUDFont->setScale(t2Vector(1.0f, 1.0f));
 }
 #endif
@@ -1073,23 +1073,23 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
     t2Vector box;
     float invScale = 1.0f / cGraphicsMan::TheGraphicsMan->GetTVDisplayFormat().mfTVYScale;
     const tHUDDef* def = &defs[60];
-    one.x = 1.0f;
-    one.y = 1.0f;
+    one.Vector.X = 1.0f;
+    one.Vector.Y = 1.0f;
     def->getPos(pos);
     def->getScale(scale);
-    scale.y *= invScale;
+    scale.Vector.Y *= invScale;
     int alignX = def->pivotX;
     int layer = def->layer;
     size = mBigRadioBkgdSize;
-    size.y *= invScale;
+    size.Vector.Y *= invScale;
     calcElemPos(box, pos, size, one, alignX, def->pivotY, 0);
     if (mBigRadioBkgdAnimFrame < 1.0f) {
         float k = 1.0f - mBigRadioBkgdAnimFrame;
         k = k * k;
         if (sideways) {
-            box.x -= k * (box.x + 30.0f + size.x);
+            box.Vector.X -= k * (box.Vector.X + 30.0f + size.Vector.X);
         } else {
-            box.y += k * (510.0f - box.y);
+            box.Vector.Y += k * (510.0f - box.Vector.Y);
         }
     }
     defs[60].getColour(colour);
@@ -1103,17 +1103,17 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
         verts[i].b = 0x80;
         verts[i].one = 1.0f;
     }
-    float widths[3] = {42.0f, size.x - 56.0f, 14.0f};
-    float bottom = box.y + size.y;
+    float widths[3] = {42.0f, size.Vector.X - 56.0f, 14.0f};
+    float bottom = box.Vector.Y + size.Vector.Y;
     t2Vector corner = box;
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer);
     for (int i = 0; i < 3; i++) {
         const float& width = widths[i];
         cTextureElement* texture = mpGenTexElem[20 + i];
-        float x1 = corner.x + width;
-        verts[0].p = t4Vector(corner.x, corner.y, 0.0f, 1.0f);
-        verts[1].p = t4Vector(x1, corner.y, 0.0f, 1.0f);
-        verts[2].p = t4Vector(corner.x, bottom, 0.0f, 1.0f);
+        float x1 = corner.Vector.X + width;
+        verts[0].p = t4Vector(corner.Vector.X, corner.Vector.Y, 0.0f, 1.0f);
+        verts[1].p = t4Vector(x1, corner.Vector.Y, 0.0f, 1.0f);
+        verts[2].p = t4Vector(corner.Vector.X, bottom, 0.0f, 1.0f);
         verts[3].p = t4Vector(x1, bottom, 0.0f, 1.0f);
         verts[0].u = texture->mLeft;
         verts[0].v = texture->mTop;
@@ -1125,7 +1125,7 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
         verts[3].v = texture->mBottom;
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
-        corner.x = x1;
+        corner.Vector.X = x1;
     }
     }
 
@@ -1135,7 +1135,7 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
     mpHUDFont->setShadowOffset(noShadow);
     mpFEFont->setShadowOffset(noShadow);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer + 2);
-    box.y += cfm_sav::FE_HUD_BigRadio_kBigRadioBkgdMarginHeight;
+    box.Vector.Y += cfm_sav::FE_HUD_BigRadio_kBigRadioBkgdMarginHeight;
     for (int i = 0; i < mBigRadioTextLinesNum; i++) {
         cFont* font = mpFEFont;
         if (i > mBigRadioTextLineSongIndexMax) {
@@ -1149,13 +1149,13 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
         colour.A *= mBigRadioTextAnimFrame;
         font->setColor(colour);
         if (alignX < 0) {
-            font->text(box.x + 20.0f, box.y, mBigRadioText[i].text);
+            font->text(box.Vector.X + 20.0f, box.Vector.Y, mBigRadioText[i].text);
         } else if (alignX > 0) {
-            font->text(box.x - 20.0f - mBigRadioText[i].width, box.y, mBigRadioText[i].text);
+            font->text(box.Vector.X - 20.0f - mBigRadioText[i].width, box.Vector.Y, mBigRadioText[i].text);
         } else {
-            font->text(box.x + (size.x - mBigRadioText[i].width) * 0.5f, box.y, mBigRadioText[i].text);
+            font->text(box.Vector.X + (size.Vector.X - mBigRadioText[i].width) * 0.5f, box.Vector.Y, mBigRadioText[i].text);
         }
-        box.y += mBigRadioText[i].height * invScale;
+        box.Vector.Y += mBigRadioText[i].height * invScale;
     }
     t2Vector shadow(2.0f, 2.0f);
     mpHUDFont->setShadowOffset(shadow);
@@ -1181,8 +1181,8 @@ void cOVStateHUD1P::renderNISSkipMessage(const tHUDDef* pHUDDef, float animFrame
     cBE::getBE()->getInterface(kInt_Option); // looked up but unused: the options are read from the static copy
     options = cBEOptionInterface::mOption;
     if (ScriptEngine->mIsPlaying && options.iUseWidescreen != 2) {
-        scale.y *= 0.75f;
-        pos.y -= 60.0f;
+        scale.Vector.Y *= 0.75f;
+        pos.Vector.Y -= 60.0f;
     }
     pHUDDef[kHUD_NISSkipMessage].getColour(colour);
     if (animFrame <= 0.5f) {
@@ -1190,8 +1190,8 @@ void cOVStateHUD1P::renderNISSkipMessage(const tHUDDef* pHUDDef, float animFrame
     } else {
         colour.A *= (1.0f - animFrame) * 2.0f;
     }
-    shadow.x = 2.0f;
-    shadow.y = 2.0f;
+    shadow.Vector.X = 2.0f;
+    shadow.Vector.Y = 2.0f;
     mSkipMessage.pFont->setShadowOffset(shadow);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_NISSkipMessage].layer);
     drawTextPictLine(&mSkipMessage, pos, scale, colour, pHUDDef[kHUD_NISSkipMessage].pivotX,

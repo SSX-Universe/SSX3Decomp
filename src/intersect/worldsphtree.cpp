@@ -17,16 +17,16 @@ cWorldSphTree::cWorldSphTree(bxSphereTree* ast, bool isLow)
     t4Vector center = ast->transCenter;
     float radius = ast->GetRadius();
     t4Vector corner;
-    corner.x = center.x + radius;
-    corner.y = center.y + radius;
-    corner.z = center.z + radius;
-    corner.w = 1.0f;
+    corner.Vector.X = center.Vector.X + radius;
+    corner.Vector.Y = center.Vector.Y + radius;
+    corner.Vector.Z = center.Vector.Z + radius;
+    corner.Vector.W = 1.0f;
     boxCenter = center;
     boxMax = corner;
-    corner.x = center.x - radius;
-    corner.y = center.y - radius;
-    corner.z = center.z - radius;
-    corner.w = 1.0f;
+    corner.Vector.X = center.Vector.X - radius;
+    corner.Vector.Y = center.Vector.Y - radius;
+    corner.Vector.Z = center.Vector.Z - radius;
+    corner.Vector.W = 1.0f;
     boxMin = corner;
     localTree = new ("SphereTree", 0, 0) bxSphereTree;
 }
@@ -57,13 +57,13 @@ bool cWorldSphTree::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMa
     t4Vector extent(st->GetRadius(), st->GetRadius(), st->GetRadius(), 0.0f);
     t4Vector max = st->transCenter + extent;
     t4Vector min = st->transCenter - extent;
-    if ((bMin.x > max.x && min.x < bMin.x) || (bMax.x < max.x && bMax.x < min.x)) {
+    if ((bMin.Vector.X > max.Vector.X && min.Vector.X < bMin.Vector.X) || (bMax.Vector.X < max.Vector.X && bMax.Vector.X < min.Vector.X)) {
         return false;
     }
-    if ((bMin.y > max.y && min.y < bMin.y) || (bMax.y < max.y && bMax.y < min.y)) {
+    if ((bMin.Vector.Y > max.Vector.Y && min.Vector.Y < bMin.Vector.Y) || (bMax.Vector.Y < max.Vector.Y && bMax.Vector.Y < min.Vector.Y)) {
         return false;
     }
-    if ((bMin.z > max.z && min.z < bMin.z) || (bMax.z < max.z && bMax.z < min.z)) {
+    if ((bMin.Vector.Z > max.Vector.Z && min.Vector.Z < bMin.Vector.Z) || (bMax.Vector.Z < max.Vector.Z && bMax.Vector.Z < min.Vector.Z)) {
         return false;
     }
     return true;

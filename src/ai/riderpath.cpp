@@ -139,7 +139,7 @@ void cRider::updateAIPath()
             checkAIPathSwitch(false);
         }
     }
-    PathHeading = EA::Math::fATan2(IntersectPos.y - PathPos.y, IntersectPos.x - PathPos.x);
+    PathHeading = EA::Math::fATan2(IntersectPos.Vector.Y - PathPos.Vector.Y, IntersectPos.Vector.X - PathPos.Vector.X);
 }
 #endif
 

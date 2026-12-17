@@ -2750,8 +2750,8 @@ void cFEStateChatRoom::fillPlayerRow(int item, bool unknown)
     }
     t3Vector pos;
     bar->getAbsPosition(pos);
-    pos.x += 2.0f;
-    pos.y += 3.0f;
+    pos.Vector.X += 2.0f;
+    pos.Vector.Y += 3.0f;
     highlight->setPosition(pos);
     highlight->setVisible(true);
     showPlayerInfo(entry->getMiscData());

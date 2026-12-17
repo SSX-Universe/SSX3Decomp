@@ -56,10 +56,10 @@ void cAirPredictor::simStep()
     float maxTicks = 270000.0f / TerminalVel;
     for (;;) {
         TotalAirTime += 1.0f / 60.0f;
-        float height = CurSimPos.z;
+        float height = CurSimPos.Vector.Z;
         ticks += 1.0f;
         float speed = simOneTick(CurSimPos, CurSimVel, CurSimPos, CurSimVel);
-        if (height <= CurSimPos.z) {
+        if (height <= CurSimPos.Vector.Z) {
             ApexTime = TotalAirTime;
             ApexPos = CurSimPos;
         }
@@ -99,8 +99,8 @@ void cAirPredictor::simStep()
             if (info.Patch && SimState == 1) {
                 SurfaceFlags = info.getPatchFlags();
                 GuessLandPatchRID = info.Patch->m_RID;
-                GuessLandPatchUV.x = info.u;
-                GuessLandPatchUV.y = info.v;
+                GuessLandPatchUV.Vector.X = info.u;
+                GuessLandPatchUV.Vector.Y = info.v;
             } else {
                 SurfaceFlags = -1;
                 GuessLandPatchRID = tResourceID::Invalid();
@@ -180,7 +180,7 @@ void cAirPredictor::updateFlightPath(float dt, t4Vector& airPos, t4Vector& airVe
         float fraction = sinceLastTick * (1.0f / (1.0f / 60.0f));
         airPos = nextPos * fraction + PrevTickPos * (1.0f - fraction);
         airVel = nextVel * fraction + PrevTickVel * (1.0f - fraction);
-        airPos.w = 1.0f;
+        airPos.Vector.W = 1.0f;
     } else {
         airPos = PrevTickPos;
         airVel = PrevTickVel;
@@ -204,9 +204,9 @@ float cAirPredictor::simOneTick(const t4Vector& curPos, const t4Vector& curVel, 
                                 t4Vector& nextVel)
 {
     nextPos = curPos + curVel * (1.0f / 60.0f);
-    nextVel = curVel + t4Vector(curVel.x * (-0.2f * (1.0f / 60.0f)),
-                                      curVel.y * (-0.2f * (1.0f / 60.0f)),
-                                      curVel.z > 0.0f ? -850.0f * (1.0f / 60.0f) : -1900.0f * (1.0f / 60.0f), 0.0f);
+    nextVel = curVel + t4Vector(curVel.Vector.X * (-0.2f * (1.0f / 60.0f)),
+                                      curVel.Vector.Y * (-0.2f * (1.0f / 60.0f)),
+                                      curVel.Vector.Z > 0.0f ? -850.0f * (1.0f / 60.0f) : -1900.0f * (1.0f / 60.0f), 0.0f);
     float speed = ~nextVel;
     if (speed > TerminalVel) {
         nextVel *= TerminalVel / speed;

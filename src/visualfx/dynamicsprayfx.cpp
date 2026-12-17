@@ -821,7 +821,7 @@ void cDynamicSprayFX::update()
     const tARGB& colour = cRenderStateMan::m_state[getAIIndex()].m_colour;
     SprayColour = t4Vector(colour.R, colour.G, colour.B, colour.A);
     SprayColour *= 2.0f;
-    SprayColour.w = 1.0f;
+    SprayColour.Vector.W = 1.0f;
     if (Emitters[1].m_enabled) {
         updateChunkySpray();
     }
@@ -899,10 +899,10 @@ void cDynamicSprayFX::updateChunkySpray()
             t4Vector position = LandingPos;
             if (RiderMotionState == 2) {
                 t4Vector jitter;
-                jitter.z = 0.0f;
-                jitter.w = 0.0f;
-                jitter.x = FXRand(-55.0f, 55.0f);
-                jitter.y = FXRand(-55.0f, 55.0f);
+                jitter.Vector.Z = 0.0f;
+                jitter.Vector.W = 0.0f;
+                jitter.Vector.X = FXRand(-55.0f, 55.0f);
+                jitter.Vector.Y = FXRand(-55.0f, 55.0f);
                 position += jitter;
             }
             float ratio = Speed / 2.52f;
@@ -1112,10 +1112,10 @@ void cDynamicSprayFX::updateImpact()
         }
         {
             t4Vector jitter;
-            jitter.z = 0.0f;
-            jitter.w = 0.0f;
-            jitter.x = FXRand(-spread, spread);
-            jitter.y = FXRand(-spread, spread);
+            jitter.Vector.Z = 0.0f;
+            jitter.Vector.W = 0.0f;
+            jitter.Vector.X = FXRand(-spread, spread);
+            jitter.Vector.Y = FXRand(-spread, spread);
             position += jitter;
         }
         t4Vector slide = getVelocity() - GroundNormal * ((getVelocity() * GroundNormal) * 0.75f);
@@ -1134,7 +1134,7 @@ void cDynamicSprayFX::updateImpact()
             ImpactAlpha = ImpactAlpha * 0.8f + alpha * (1.0f - 0.8f);
         }
         t4Vector colour = SprayColour;
-        colour.w = ImpactAlpha;
+        colour.Vector.W = ImpactAlpha;
         Emitters[active].update(&position, &velocity, &colour, true, 1.0f / 60.0f);
         Emitters[other].update(&LandingPos, 0, 0, false, 1.0f / 60.0f);
         if (LandingStrength < kph2cps(3.0f)) {
@@ -1208,7 +1208,7 @@ void cDynamicSprayFX::updateSnowBuildup()
         growing = true;
         SnowBuildup = (SnowBuildup + 0.6f / 60.0f) <? Surface->SnowBuildupAmount;
     }
-    if (!CanSpray && getVelocity().z < -kph2cps(120.0f)) {
+    if (!CanSpray && getVelocity().Vector.Z < -kph2cps(120.0f)) {
         SnowBuildup = 0;
     } else if (AbsSpeed < kph2cps(10.0f)) {
         SnowBuildup = 0;
@@ -1217,12 +1217,12 @@ void cDynamicSprayFX::updateSnowBuildup()
     if (!growing && SnowBuildup > 0.0f) {
         float strength = SnowBuildup * 1.25f;
         float alpha = clampf(strength, 0.0f, 1.0f);
-        if (getVelocity().z < 0.0f) {
-            float fade = (getVelocity().z + kph2cps(120.0f)) / kph2cps(120.0f);
+        if (getVelocity().Vector.Z < 0.0f) {
+            float fade = (getVelocity().Vector.Z + kph2cps(120.0f)) / kph2cps(120.0f);
             alpha *= clampf(fade, 0.0f, 1.0f);
         }
         t4Vector colour = SprayColour;
-        colour.w = alpha;
+        colour.Vector.W = alpha;
         t4Vector velocity = getVelocity() * Profiles[8].Unknown[0] + BoardYAxis * Profiles[8].Unknown[1] +
                             BoardYAxis * Profiles[8].Unknown[2] * AbsSpeed;
         jitterPosition(position);
@@ -1242,7 +1242,7 @@ void cDynamicSprayFX::updateHipEmitter()
         float strength = BodySnow * 1.5f;
         float alpha = clampf(strength, 0.0f, 1.0f);
         t4Vector colour = SprayColour;
-        colour.w = alpha;
+        colour.Vector.W = alpha;
         t4Matrix& bone = AnimModel->SkelMatrices[mBoneIndicies[CurrentBone]];
         t4Vector position = bone.getOffset();
         t4Vector velocity = Velocity * Profiles[9].Unknown[0];

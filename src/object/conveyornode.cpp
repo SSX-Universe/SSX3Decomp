@@ -16,8 +16,8 @@ cConveyorNode::cConveyorNode(const int bucket, tInstanceRecord* pInst, tMakeConv
 {
     Vel = tdata->Vel;
     UVScroll = t2Vector(tdata->UScroll, tdata->VScroll);
-    UV.x = 0.0f;
-    UV.y = 0.0f;
+    UV.Vector.X = 0.0f;
+    UV.Vector.Y = 0.0f;
     for (int i = 0; i < 8; i++) {
         Rotate[i] = (&tdata->Rotate0)[i];
     }
@@ -67,15 +67,15 @@ INCLUDE_ASM("object/conveyornode", update__13cConveyorNode);
 void cConveyorNode::update()
 {
     UV += UVScroll;
-    if (UV.x > 1.0f) {
-        UV.x -= 1.0f;
-    } else if (UV.x < -1.0f) {
-        UV.x += 1.0f;
+    if (UV.Vector.X > 1.0f) {
+        UV.Vector.X -= 1.0f;
+    } else if (UV.Vector.X < -1.0f) {
+        UV.Vector.X += 1.0f;
     }
-    if (UV.y > 1.0f) {
-        UV.y -= 1.0f;
-    } else if (UV.y < -1.0f) {
-        UV.y += 1.0f;
+    if (UV.Vector.Y > 1.0f) {
+        UV.Vector.Y -= 1.0f;
+    } else if (UV.Vector.Y < -1.0f) {
+        UV.Vector.Y += 1.0f;
     }
 }
 #endif
@@ -95,8 +95,8 @@ void cConveyorNode::render()
     }
     t4Matrix TexMtx;
     TexMtx.setIdentity();
-    TexMtx.Matrix.M[3][0] = UV.x;
-    TexMtx.Matrix.M[3][1] = UV.y;
+    TexMtx.Matrix.M[3][0] = UV.Vector.X;
+    TexMtx.Matrix.M[3][1] = UV.Vector.Y;
     grMan->RenderModel(Instance, 0, &TexMtx, 2);
 }
 #endif

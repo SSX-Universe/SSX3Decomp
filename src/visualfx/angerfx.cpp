@@ -150,7 +150,7 @@ void cAngerFX::render()
     const t4Matrix& headMat = AnimModel->SkelMatrices[HeadSkelIndex];
     t4Vector head = headMat.getOffset();
     t4Vector eye = *view * head;
-    float depth = eye.z;
+    float depth = eye.Vector.Z;
     if (depth <= 0.0f) {
         return;
     }

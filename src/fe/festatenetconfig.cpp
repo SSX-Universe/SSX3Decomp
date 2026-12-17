@@ -534,15 +534,15 @@ void cFEStateNetConfig::readNetSettings()
             float width;
             if (Unknown6D4 >= 2) {
                 length = sprintf(number, D_004A1B98, i + 1);
-                width = size.x - mpSettingsListBox->getFont()->textExtent(scale.x, scale.y, number, &rect, true);
+                width = size.Vector.X - mpSettingsListBox->getFont()->textExtent(scale.Vector.X, scale.Vector.Y, number, &rect, true);
             } else {
-                width = size.x;
+                width = size.Vector.X;
                 length = 0;
                 number[0] = 0;
             }
             Utf8DecodeToUCS2(title, 0x40, source);
             UIAsciiToUnicode(entry, number);
-            mpSettingsListBox->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
+            mpSettingsListBox->getFont()->textSmartLimit(scale.Vector.X, title, width, entry + length, 0x40 - length);
             mpSettingsListBox->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
             char* name = gNetConfigList[i].strDev;
             if (strcmp(kpNetAdaptorName, name) == 0) {

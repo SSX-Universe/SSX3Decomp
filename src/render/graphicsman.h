@@ -776,18 +776,18 @@ inline bool cGraphicsMan::GetDTV() const
 
 inline void cGraphicsMan::SetScreenOffset(int x, int y)
 {
-    m_screenOffset.x = x;
-    m_screenOffset.y = y;
+    m_screenOffset.Vector.X = x;
+    m_screenOffset.Vector.Y = y;
 }
 
 inline int cGraphicsMan::GetScreenXOffset()
 {
-    return (int)m_screenOffset.x;
+    return (int)m_screenOffset.Vector.X;
 }
 
 inline int cGraphicsMan::GetScreenYOffset()
 {
-    return (int)m_screenOffset.y;
+    return (int)m_screenOffset.Vector.Y;
 }
 
 inline void cGraphicsMan::SetAIUpdatesPerRender(int aiupdatesperrender) {}

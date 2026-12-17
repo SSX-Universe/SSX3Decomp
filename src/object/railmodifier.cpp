@@ -145,10 +145,10 @@ static inline t4Matrix animscalemult(const t4Matrix& r, const t4Vector& s, const
     scaled.Rows.ZAxis = l.getZAxis();
     t4Vector scaledOffset;
     t4Vector offset = l.getOffset();
-    scaledOffset.x = offset.x * s.x;
-    scaledOffset.y = offset.y * s.y;
-    scaledOffset.z = offset.z * s.z;
-    scaledOffset.w = offset.w * s.w;
+    scaledOffset.Vector.X = offset.Vector.X * s.Vector.X;
+    scaledOffset.Vector.Y = offset.Vector.Y * s.Vector.Y;
+    scaledOffset.Vector.Z = offset.Vector.Z * s.Vector.Z;
+    scaledOffset.Vector.W = offset.Vector.W * s.Vector.W;
     scaled.setOffset(scaledOffset);
     return r * scaled;
 }
@@ -170,10 +170,10 @@ void cRailModifier::buildXform()
         {
             t4Vector scaledOffset;
             t4Vector offset = XForm.getOffset();
-            scaledOffset.x = offset.x * scaleVec.x;
-            scaledOffset.y = offset.y * scaleVec.y;
-            scaledOffset.z = offset.z * scaleVec.z;
-            scaledOffset.w = offset.w * scaleVec.w;
+            scaledOffset.Vector.X = offset.Vector.X * scaleVec.Vector.X;
+            scaledOffset.Vector.Y = offset.Vector.Y * scaleVec.Vector.Y;
+            scaledOffset.Vector.Z = offset.Vector.Z * scaleVec.Vector.Z;
+            scaledOffset.Vector.W = offset.Vector.W * scaleVec.Vector.W;
             XForm.setOffset(scaledOffset);
         }
         int parent = meshes[mesh].m_iParentID;

@@ -332,7 +332,7 @@ void cUIMenu::render2D(float x, float y)
         do {
             cUIThing* thing = static_cast<cUIThing*>(node);
             if (thing->isVisible()) {
-                thing->render2D(mPosition.x + x, mPosition.y + y);
+                thing->render2D(mPosition.Vector.X + x, mPosition.Vector.Y + y);
             }
             node = node->next();
         } while (!node->isSentinel());

@@ -345,10 +345,10 @@ void cScriptObjCameraManager::ResetScriptManagementVars()
     mBeatOccurred = true;
     mLastBeatTimeLeft = 1000000000.0f;
     t4Vector origin;
-    origin.x = 0.0f;
-    origin.y = 0.0f;
-    origin.z = 0.0f;
-    origin.w = 1.0f;
+    origin.Vector.X = 0.0f;
+    origin.Vector.Y = 0.0f;
+    origin.Vector.Z = 0.0f;
+    origin.Vector.W = 1.0f;
     mFocusBox.setPosition(origin);
     mUseFocusBox = false;
 }

@@ -884,7 +884,7 @@ void cFEStateCreateStep1::setClippedText(cUIText* text, const char* string)
     t3Vector size;
     text->getSize(size);
     cFont* font = text->getFont();
-    font->setScale(scale.x, scale.y);
+    font->setScale(scale.Vector.X, scale.Vector.Y);
     int index = strlen(string) - 1;
     char buffer[80];
     strcpy(buffer, string);
@@ -893,7 +893,7 @@ void cFEStateCreateStep1::setClippedText(cUIText* text, const char* string)
     const char* ellipsis = D_004A1BD0;
     text->getFont()->textExtent(ellipsis, &dotsRect, false);
     text->getFont()->textExtent(buffer, &rect, false);
-    while (size.x - dotsRect.W < rect.W) {
+    while (size.Vector.X - dotsRect.W < rect.W) {
         truncated = true;
         buffer[index--] = 0;
         text->getFont()->textExtent(buffer, &rect, false);

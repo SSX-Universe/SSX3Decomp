@@ -67,7 +67,7 @@ void cFEStateCredits::onGainFocus(cUIState* state)
     mpTextScroll = static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("TextScroll")));
     if (mpTextScroll) {
         mpTextScroll->getSize(size);
-        size.x = 600.0f;
+        size.Vector.X = 600.0f;
         mpTextScroll->setSize(size);
         mpTextScroll->setVisible(false);
 
@@ -155,8 +155,8 @@ void cFEOptionsCredits::onRender2D()
         cFont* font = Unknown5C->getFont();
         if (font) {
             float charHeight = font->getMaxCharHeight();
-            float lineScale = scale.y;
-            float areaHeight = size.y;
+            float lineScale = scale.Vector.Y;
+            float areaHeight = size.Vector.Y;
             tARGB headerColour(1.0f, 1.0f, 1.0f, 1.0f);
             tARGB colour = Unknown5C->mColour;
             bool iconShown = false;
@@ -176,37 +176,37 @@ void cFEOptionsCredits::onRender2D()
                     }
                     t3Vector linePos = pos;
                     if (mScrollPos > 0) {
-                        linePos.y -= offset;
+                        linePos.Vector.Y -= offset;
                     } else {
-                        linePos.y += offset;
+                        linePos.Vector.Y += offset;
                     }
                     if (*string == '~' && Unknown58) {
                         t3Vector iconSize;
                         Unknown58->getSize(iconSize);
                         iconShown = true;
-                        linePos.x = (640.0f - iconSize.x) * 0.5f;
+                        linePos.Vector.X = (640.0f - iconSize.Vector.X) * 0.5f;
                         Unknown58->setPosition(linePos);
                         Unknown58->setVisible(true);
                     } else {
-                        t2Vector textScale(scale.x, scale.y);
+                        t2Vector textScale(scale.Vector.X, scale.Vector.Y);
                         if (*string == '^') {
                             font->setColor(headerColour);
                             string++;
                         } else {
                             font->setColor(colour);
-                            textScale.x -= 0.1f;
-                            textScale.y -= 0.1f;
+                            textScale.Vector.X -= 0.1f;
+                            textScale.Vector.Y -= 0.1f;
                         }
                         tRect rect;
-                        font->textExtent(textScale.x, textScale.y, string, &rect, false);
-                        float x = linePos.x = (640.0f - rect.W) * 0.5f;
-                        float y = linePos.y;
+                        font->textExtent(textScale.Vector.X, textScale.Vector.Y, string, &rect, false);
+                        float x = linePos.Vector.X = (640.0f - rect.W) * 0.5f;
+                        float y = linePos.Vector.Y;
                         font->setScale(textScale);
                         font->text(x, y, string);
                         font->Scale = font->BaseScale;
                     }
                 }
-                pos.y += lineHeight;
+                pos.Vector.Y += lineHeight;
             }
             if (!iconShown && Unknown58) {
                 Unknown58->setVisible(false);

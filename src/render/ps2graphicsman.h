@@ -865,7 +865,7 @@ inline void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, c
     CurrentView->rotate(t4Vector::ZAxis, -zAngle);
     CurrentView->rotate(t4Vector::YAxis, -yAngle);
     t4Vector offset = position * -1.0f;
-    offset.w = -offset.w;
+    offset.Vector.W = -offset.Vector.W;
     asm("lqc2 $vf4, 0x0(%0)
 "
         "lqc2 $vf5, 0x10(%0)
@@ -990,25 +990,25 @@ inline void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
 inline int cPS2GraphicsMan::projOutCode(const t4Vector& pos)
 {
     int code = 0;
-    if (pos.x < ScreenMin.x) {
+    if (pos.Vector.X < ScreenMin.Vector.X) {
         code |= 2;
     }
-    if (ScreenMax.x < pos.x) {
+    if (ScreenMax.Vector.X < pos.Vector.X) {
         code |= 1;
     }
-    if (pos.y < ScreenMin.y) {
+    if (pos.Vector.Y < ScreenMin.Vector.Y) {
         code |= 8;
     }
-    if (ScreenMax.y < pos.y) {
+    if (ScreenMax.Vector.Y < pos.Vector.Y) {
         code |= 4;
     }
-    if (pos.w < 0.0f) {
+    if (pos.Vector.W < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (ScreenMin.z < pos.z) {
+        if (ScreenMin.Vector.Z < pos.Vector.Z) {
             code |= 0x20;
         }
-        if (pos.z < ScreenMax.z) {
+        if (pos.Vector.Z < ScreenMax.Vector.Z) {
             code |= 0x10;
         }
     }

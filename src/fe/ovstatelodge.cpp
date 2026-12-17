@@ -765,9 +765,9 @@ void cFEStateBuyAttrib::updateExperienceDisplay()
         cUIThing* bar = mpScreen->getObjectByHashName(GetHashValue32(name));
         if (bar) {
             t3Vector size;
-            size.y = 12.0f;
-            size.z = 0.0f;
-            size.x = mExperience[i] * (370.0f / 110.0f);
+            size.Vector.Y = 12.0f;
+            size.Vector.Z = 0.0f;
+            size.Vector.X = mExperience[i] * (370.0f / 110.0f);
             bar->setSize(size);
             bar->setVisible(true);
         }
@@ -775,9 +775,9 @@ void cFEStateBuyAttrib::updateExperienceDisplay()
         cUIThing* potential = mpScreen->getObjectByHashName(GetHashValue32(name));
         if (potential) {
             t3Vector size;
-            size.y = 12.0f;
-            size.z = 0.0f;
-            size.x = (mPotentialExperience[i] + mExperience[i]) * (370.0f / 110.0f);
+            size.Vector.Y = 12.0f;
+            size.Vector.Z = 0.0f;
+            size.Vector.X = (mPotentialExperience[i] + mExperience[i]) * (370.0f / 110.0f);
             potential->setSize(size);
             potential->setVisible(true);
         }

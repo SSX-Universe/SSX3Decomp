@@ -23,7 +23,7 @@ INCLUDE_ASM("intersect/worldinttypes", IsPatchInt__19cWorldIntersectTypePC12tPat
 static inline void gGenPatchMinMax(tAIFwdInfo* info, const t4Vector* v0, const t4Vector* v1, const t4Vector* v2,
                                    const t4Vector* v3)
 {
-    if (info->mMin.x != 1.0e10f) {
+    if (info->mMin.Vector.X != 1.0e10f) {
         return;
     }
     asm("lqc2 $vf2, 0x0(%2)\n"
@@ -80,9 +80,9 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
 // (gGenPatchNormal in the PSP build).
 static inline void gGenPatchNormal(t4Vector& norm, const t4Vector* v0, const t4Vector* v1, const t4Vector* v2)
 {
-    if (norm.x == 1.0e10f) {
+    if (norm.Vector.X == 1.0e10f) {
         if (10.0f < TriangleNormal(&norm, v0, v1, v2)) {
-            norm.x = 1.0e11f;
+            norm.Vector.X = 1.0e11f;
         }
     }
 }
@@ -130,7 +130,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
         gGenPatchMinMax(cachedCell, v00, v10, v01, v11);
         if (hint->mFirstTri) {
             gGenPatchNormal(cachedCell->mNorm0, v11, v10, v01);
-            if (cachedCell->mNorm0.x != 1.0e11f) {
+            if (cachedCell->mNorm0.Vector.X != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm0 * rejectNormal <= 0.8f) &&
                     IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, ipos, inorm, param)) {
                     float u = hint->mU * uvScale + uvOffset;
@@ -138,14 +138,14 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
                     if (mPrecision == kIntPrecision_High) {
                         IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                     }
-                    uv.x = u;
-                    uv.y = v;
+                    uv.Vector.X = u;
+                    uv.Vector.Y = v;
                     return true;
                 }
             }
         } else {
             gGenPatchNormal(cachedCell->mNorm1, v01, v10, v00);
-            if (cachedCell->mNorm1.x != 1.0e11f) {
+            if (cachedCell->mNorm1.Vector.X != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm1 * rejectNormal <= 0.8f) &&
                     IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, ipos, inorm, param)) {
                     float u = hint->mU * uvScale + uvOffset;
@@ -153,8 +153,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
                     if (mPrecision == kIntPrecision_High) {
                         IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                     }
-                    uv.x = u;
-                    uv.y = v;
+                    uv.Vector.X = u;
+                    uv.Vector.Y = v;
                     return true;
                 }
             }
@@ -170,7 +170,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
             gGenPatchMinMax(cell, v00, v10, v01, v11);
             if (IsInBox(cell->mMin, cell->mMax)) {
                 gGenPatchNormal(cell->mNorm0, v11, v10, v01);
-                if (cell->mNorm0.x != 1.0e11f) {
+                if (cell->mNorm0.Vector.X != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
                         IsTriInt(*v11, *v10, *v01, cell->mNorm0, ipos, inorm, param)) {
                         float u = i * uvScale + uvOffset;
@@ -178,8 +178,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
                         if (mPrecision == kIntPrecision_High) {
                             IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                         }
-                        uv.x = u;
-                        uv.y = v;
+                        uv.Vector.X = u;
+                        uv.Vector.Y = v;
                         if (hint) {
                             hint->mPatch = pPatch;
                             hint->mU = i;
@@ -191,7 +191,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
                     }
                 }
                 gGenPatchNormal(cell->mNorm1, v01, v10, v00);
-                if (cell->mNorm1.x != 1.0e11f) {
+                if (cell->mNorm1.Vector.X != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
                         IsTriInt(*v01, *v10, *v00, cell->mNorm1, ipos, inorm, param)) {
                         float u = i * uvScale + uvOffset;
@@ -199,8 +199,8 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFw
                         if (mPrecision == kIntPrecision_High) {
                             IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                         }
-                        uv.x = u;
-                        uv.y = v;
+                        uv.Vector.X = u;
+                        uv.Vector.Y = v;
                         if (hint) {
                             hint->mPatch = pPatch;
                             hint->mU = i;

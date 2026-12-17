@@ -192,7 +192,7 @@ cMultiParticle::cMultiParticle(tParticleData* pdata, int maxInst)
     MEM_copy(Particle, pdata, sizeof(tParticleData));
     setupMultiParticle();
     BoundBox = Emitter->BoundBox;
-    Offset = t4Vector(Emitter->Emitter.Position.x, Emitter->Emitter.Position.y, Emitter->Emitter.Position.z, 0.0f);
+    Offset = t4Vector(Emitter->Emitter.Position.Vector.X, Emitter->Emitter.Position.Vector.Y, Emitter->Emitter.Position.Vector.Z, 0.0f);
 }
 #endif
 

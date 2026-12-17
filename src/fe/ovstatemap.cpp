@@ -891,7 +891,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
                     t3Vector barPos;
                     pWidget->getPosition(pos);
                     bar->getPosition(barPos);
-                    barPos.y = pos.y + 100.0f;
+                    barPos.Vector.Y = pos.Vector.Y + 100.0f;
                     bar->setPosition(barPos);
                 }
             }
@@ -906,7 +906,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
                     t3Vector barPos;
                     pWidget->getPosition(pos);
                     bar->getPosition(barPos);
-                    barPos.y = pos.y + 100.0f;
+                    barPos.Vector.Y = pos.Vector.Y + 100.0f;
                     bar->setPosition(barPos);
                 }
             }
@@ -3224,7 +3224,7 @@ bool cOVState_MAP::onGainTransition(bool bFirstTime)
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("SessionViewPoints")));
         if (SSXApp->getGame() != 0) {
             t4Vector position = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
-            t3Vector point(position.x, position.y, position.z);
+            t3Vector point(position.Vector.X, position.Vector.Y, position.Vector.Z);
             int nearest = gPaths.getNearestSessionPoint(point);
             if (nearest == 0) {
                 nearest = 1;
@@ -3526,8 +3526,8 @@ void cOVState_MAP::onUpdate()
             t3Vector pos;
             float offset = (mIndicatorSize - 18.0f) * 0.5f;
             const t3Vector& original = mHighlightOriginalPos[i];
-            pos.x = original.x - offset;
-            pos.y = original.y - offset;
+            pos.Vector.X = original.Vector.X - offset;
+            pos.Vector.Y = original.Vector.Y - offset;
             mpSessionHighlights[i]->setPosition(pos);
             mpSessionHighlights[i]->setSize(t3Vector(mIndicatorSize, mIndicatorSize, 0.0f));
         }
@@ -3578,18 +3578,18 @@ void cOVState_MAP::setupPlayerIndicator()
     mpMap->getPosition(mapPos);
     t4Vector riderPos = SSXApp->getGame()->getAI()->getRider(0)->getPosition();
     tBEPictureDB picture = mission->getPictureDBRecord(race->getLocation()->locationID);
-    float u = (riderPos.x - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
+    float u = (riderPos.Vector.X - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
     if (u < 0.0f) {
         u = -u;
     }
-    float v = (riderPos.y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
+    float v = (riderPos.Vector.Y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
     unsigned int x = static_cast<int>(u * 356.0f);
     if (v < 0.0f) {
         v = -v;
     }
     unsigned int y = static_cast<int>(v * 266.0f);
     mpPlayerIcon = new ("Player Indicator Icon", 0x20000000, 0) cUIIcon(mpScreen, 0);
-    mpPlayerIcon->setPosition(t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z));
+    mpPlayerIcon->setPosition(t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.Vector.Z));
     mpPlayerIcon->setSize(t3Vector(17.0f, 17.0f, 0.0f));
     mpPlayerIcon->setTextureByHashValue(GetHashValue32("location"));
     mpPlayerIcon->setVisible(false);
@@ -3613,11 +3613,11 @@ void cOVState_MAP::setupLocalSessionList()
         if (gPaths.isStartpoint(kPATH_START_Session, i + 1)) {
             t3Vector pos = gPaths.getStartpoint(kPATH_START_Session, i + 1)->Pos;
             tBEPictureDB picture = mission->getPictureDBRecord(race->getLocation()->locationID);
-            float u = (pos.x - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
+            float u = (pos.Vector.X - picture.world_topleft_x) / (picture.world_bottomright_x - picture.world_topleft_x);
             if (u < 0.0f) {
                 u = -u;
             }
-            float v = (pos.y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
+            float v = (pos.Vector.Y - picture.world_topleft_y) / (picture.world_bottomright_y - picture.world_topleft_y);
             unsigned int x = static_cast<int>(u * 356.0f);
             if (v < 0.0f) {
                 v = -v;
@@ -3626,7 +3626,7 @@ void cOVState_MAP::setupLocalSessionList()
 
             mpSessionIcons[i] = new ("Map Indicator Icon", 0x20000000, 0) cUIIcon(mpScreen, 0);
             mpSessionIcons[i]->setPosition(
-                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z));
+                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.Vector.Z));
             mpSessionIcons[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionIcons[i]->setTextureByHashValue(GetHashValue32("dot_visited"));
             mpSessionIcons[i]->setVisible(false);
@@ -3635,7 +3635,7 @@ void cOVState_MAP::setupLocalSessionList()
 
             mpSessionHighlights[i] = new ("Map Indicator Highlight", 0x20000000, 0) cUIIcon(mpScreen, 0);
             mHighlightOriginalPos[i] =
-                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.z);
+                t3Vector(static_cast<float>(x + 252) - 5.0f, static_cast<float>(y + 97) - 5.0f, mapPos.Vector.Z);
             mpSessionHighlights[i]->setPosition(mHighlightOriginalPos[i]);
             mpSessionHighlights[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionHighlights[i]->setTextureByHashValue(GetHashValue32("indicator"));

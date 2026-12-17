@@ -20,9 +20,9 @@ cUIThing::cUIThing(cUIScreen* pScreen, cUIThing* pParent)
     mpEvents = 0;
     mpParent = pParent;
     mPosition = t3Vector::Zero;
-    mScale.x = 1.0f;
-    mScale.y = 1.0f;
-    mScale.z = 1.0f;
+    mScale.Vector.X = 1.0f;
+    mScale.Vector.Y = 1.0f;
+    mScale.Vector.Z = 1.0f;
     mpScreen = pScreen;
     mSize = t3Vector::Zero;
     mSound[0] = 4;
@@ -112,23 +112,23 @@ void cUIThing::applyPivot(t3Vector* pNewPosition, const t3Vector& size)
     {
         if (pivot & 0x4)
         {
-            float height = size.y;
-            pNewPosition->y -= height;
+            float height = size.Vector.Y;
+            pNewPosition->Vector.Y -= height;
         }
         else
         {
-            pNewPosition->y -= size.y * 0.5f;
+            pNewPosition->Vector.Y -= size.Vector.Y * 0.5f;
         }
     }
     if ((pivot & 0x8) == 0)
     {
         if (pivot & 0x20)
         {
-            pNewPosition->x -= size.x;
+            pNewPosition->Vector.X -= size.Vector.X;
         }
         else
         {
-            pNewPosition->x -= size.x * 0.5f;
+            pNewPosition->Vector.X -= size.Vector.X * 0.5f;
         }
     }
 }
@@ -201,25 +201,25 @@ void cUIThing::setChannelData(unsigned short channel, float data)
 {
     switch (channel) {
     case 0:
-        mPosition.x = data;
+        mPosition.Vector.X = data;
         break;
     case 1:
-        mPosition.y = data;
+        mPosition.Vector.Y = data;
         break;
     case 9:
-        mScale.x = data * (1.0f / 100.0f);
+        mScale.Vector.X = data * (1.0f / 100.0f);
         break;
     case 10:
-        mScale.y = data * (1.0f / 100.0f);
+        mScale.Vector.Y = data * (1.0f / 100.0f);
         break;
     case 3:
-        mAngle.x = data * (3.14f / 180.0f);
+        mAngle.Vector.X = data * (3.14f / 180.0f);
         break;
     case 4:
-        mAngle.y = data * (3.14f / 180.0f);
+        mAngle.Vector.Y = data * (3.14f / 180.0f);
         break;
     case 5:
-        mAngle.z = data * (3.14f / 180.0f);
+        mAngle.Vector.Z = data * (3.14f / 180.0f);
         break;
     case 12:
         setPivot(static_cast<unsigned char>(data));
@@ -237,10 +237,10 @@ void cUIThing::setChannelData(unsigned short channel, float data)
         mColour.B = data * (1.0f / 255.0f);
         break;
     case 6:
-        mSize.x = data;
+        mSize.Vector.X = data;
         break;
     case 7:
-        mSize.y = data;
+        mSize.Vector.Y = data;
         break;
     }
 }
@@ -255,25 +255,25 @@ void cUIThing::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
         float value = pPtr[1];
         switch (pPtr[0]) {
         case 0:
-            mPosition.x = value;
+            mPosition.Vector.X = value;
             break;
         case 1:
-            mPosition.y = value;
+            mPosition.Vector.Y = value;
             break;
         case 9:
-            mScale.x = value * (1.0f / 100.0f);
+            mScale.Vector.X = value * (1.0f / 100.0f);
             break;
         case 10:
-            mScale.y = value * (1.0f / 100.0f);
+            mScale.Vector.Y = value * (1.0f / 100.0f);
             break;
         case 3:
-            mAngle.x = value * (3.14f / 180.0f);
+            mAngle.Vector.X = value * (3.14f / 180.0f);
             break;
         case 4:
-            mAngle.y = value * (3.14f / 180.0f);
+            mAngle.Vector.Y = value * (3.14f / 180.0f);
             break;
         case 5:
-            mAngle.z = value * (3.14f / 180.0f);
+            mAngle.Vector.Z = value * (3.14f / 180.0f);
             break;
         case 12:
             setPivot(static_cast<unsigned char>(value));
@@ -291,10 +291,10 @@ void cUIThing::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
             mColour.B = value * (1.0f / 255.0f);
             break;
         case 6:
-            mSize.x = value;
+            mSize.Vector.X = value;
             break;
         case 7:
-            mSize.y = value;
+            mSize.Vector.Y = value;
             break;
         }
     }
@@ -310,9 +310,9 @@ void cUIThing::getAbsPosition(t3Vector& pos) const
     {
         t3Vector parentPos;
         parent->getPosition(parentPos);
-        pos.x += parentPos.x;
-        pos.y += parentPos.y;
-        pos.z += parentPos.z;
+        pos.Vector.X += parentPos.Vector.X;
+        pos.Vector.Y += parentPos.Vector.Y;
+        pos.Vector.Z += parentPos.Vector.Z;
     }
 }
 #endif

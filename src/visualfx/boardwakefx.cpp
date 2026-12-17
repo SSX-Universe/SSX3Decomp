@@ -108,7 +108,7 @@ void cBoardWakeFX::update()
         mWakeVerts[0][index].p += drift;
         for (int j = 1; j < mWakeLineSegs; j++) {
             mWakeVerts[j][index].p += line->mVel[j] * grow + drift;
-            line->mVel[j].z += mPreCalculatedGravityMultiplier[j];
+            line->mVel[j].Vector.Z += mPreCalculatedGravityMultiplier[j];
         }
     }
     float lean = -Lean.Value;

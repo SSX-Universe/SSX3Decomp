@@ -249,9 +249,9 @@ void cFlexBridgeNode::update()
 #endif
 
 // t4vect::x(), y() and z() in the PSP build: value-returning element accessors.
-static inline float vecX(const t4Vector& v) { return v.x; }
-static inline float vecY(const t4Vector& v) { return v.y; }
-static inline float vecZ(const t4Vector& v) { return v.z; }
+static inline float vecX(const t4Vector& v) { return v.Vector.X; }
+static inline float vecY(const t4Vector& v) { return v.Vector.Y; }
+static inline float vecZ(const t4Vector& v) { return v.Vector.Z; }
 
 INCLUDE_ASM("object/flexbridgenode", updateGrid__15cFlexBridgeNode);
 #ifdef SKIP_ASM

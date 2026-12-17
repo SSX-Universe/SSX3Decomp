@@ -18,7 +18,7 @@ INCLUDE_ASM("render/irradiance", Clear__11cIrradiance);
 void cIrradiance::Clear()
 {
     for (int i = 0; i < 10; i++) {
-        Row(i).x = Row(i).y = Row(i).z = Row(i).w = 0.0f;
+        Row(i).Vector.X = Row(i).Vector.Y = Row(i).Vector.Z = Row(i).Vector.W = 0.0f;
     }
 }
 #endif
@@ -53,7 +53,7 @@ void cIrradiance::AddDirectional(float scale, float x, float y, float z, const t
 {
     float x2y2 = x * x - y * y;
     for (int i = 0; i < 3; i++) {
-        float c = (&colour.x)[i] * scale;
+        float c = (&colour.Vector.X)[i] * scale;
         float sh[9];
         float k = c * 0.282095f;
         sh[0] = k;
@@ -102,7 +102,7 @@ INCLUDE_ASM("render/irradiance", AddDirectional__11cIrradianceRC8t4VectorRC8t3Ve
 // Adds a full-strength light of colour from dir (cRider::SetRiderLights calls it once per light).
 void cIrradiance::AddDirectional(const t4Vector& dir, const t3Vector& colour)
 {
-    AddDirectional(1.0f, dir.x, dir.y, dir.z, colour);
+    AddDirectional(1.0f, dir.Vector.X, dir.Vector.Y, dir.Vector.Z, colour);
 }
 #endif
 
@@ -110,9 +110,9 @@ INCLUDE_ASM("render/irradiance", AddAmbient__11cIrradianceRC8t3Vector);
 #ifdef SKIP_ASM
 void cIrradiance::AddAmbient(const t3Vector& colour)
 {
-    Row(0).x += colour.x;
-    Row(0).y += colour.y;
-    Row(0).z += colour.z;
+    Row(0).Vector.X += colour.Vector.X;
+    Row(0).Vector.Y += colour.Vector.Y;
+    Row(0).Vector.Z += colour.Vector.Z;
 }
 #endif
 
@@ -121,15 +121,15 @@ INCLUDE_ASM("render/irradiance", AddScaled__11cIrradianceRC11cIrradianceRC8t4Vec
 // Adds other, each row scaled by scale times the colour (its y, z, w and x scaling the rows' x, y, z and w).
 void cIrradiance::AddScaled(const cIrradiance& other, const t4Vector& colour, float scale)
 {
-    float w = scale * colour.x;
-    float x = scale * colour.y;
-    float y = scale * colour.z;
-    float z = scale * colour.w;
+    float w = scale * colour.Vector.X;
+    float x = scale * colour.Vector.Y;
+    float y = scale * colour.Vector.Z;
+    float z = scale * colour.Vector.W;
     for (int i = 0; i < 10; i++) {
-        Row(i).x += other.Row(i).x * x;
-        Row(i).y += other.Row(i).y * y;
-        Row(i).z += other.Row(i).z * z;
-        Row(i).w += other.Row(i).w * w;
+        Row(i).Vector.X += other.Row(i).Vector.X * x;
+        Row(i).Vector.Y += other.Row(i).Vector.Y * y;
+        Row(i).Vector.Z += other.Row(i).Vector.Z * z;
+        Row(i).Vector.W += other.Row(i).Vector.W * w;
     }
 }
 #endif
@@ -138,8 +138,8 @@ INCLUDE_ASM("render/irradiance", AddScaledSun__11cIrradianceRC11cIrradiancef);
 #ifdef SKIP_ASM
 void cIrradiance::AddScaledSun(const cIrradiance& other, float scale)
 {
-    const float* src = &other.Row(0).w;
-    float* dst = &Row(0).w;
+    const float* src = &other.Row(0).Vector.W;
+    float* dst = &Row(0).Vector.W;
     for (int i = 0; i < 10; i++) {
         *dst += *src * scale;
         src += 4;
@@ -153,10 +153,10 @@ INCLUDE_ASM("render/irradiance", Tint__11cIrradianceRC8t4Vector);
 void cIrradiance::Tint(const t4Vector& colour)
 {
     for (int i = 0; i < 10; i++) {
-        Row(i).x *= colour.y;
-        Row(i).y *= colour.z;
-        Row(i).z *= colour.w;
-        Row(i).w *= colour.x;
+        Row(i).Vector.X *= colour.Vector.Y;
+        Row(i).Vector.Y *= colour.Vector.Z;
+        Row(i).Vector.Z *= colour.Vector.W;
+        Row(i).Vector.W *= colour.Vector.X;
     }
 }
 #endif
@@ -166,10 +166,10 @@ INCLUDE_ASM("render/irradiance", Scale__11cIrradianceRC8t4Vectorf);
 void cIrradiance::Scale(const t4Vector& colour, float scale)
 {
     for (int i = 0; i < 10; i++) {
-        Row(i).x = Row(i).x * scale * colour.y;
-        Row(i).y = Row(i).y * scale * colour.z;
-        Row(i).z = Row(i).z * scale * colour.w;
-        Row(i).w = Row(i).w * scale * colour.x;
+        Row(i).Vector.X = Row(i).Vector.X * scale * colour.Vector.Y;
+        Row(i).Vector.Y = Row(i).Vector.Y * scale * colour.Vector.Z;
+        Row(i).Vector.Z = Row(i).Vector.Z * scale * colour.Vector.W;
+        Row(i).Vector.W = Row(i).Vector.W * scale * colour.Vector.X;
     }
 }
 #endif
@@ -291,10 +291,10 @@ void cIrradiance::AddSunTerm(const t4Vector* pos, float scale)
     t4Vector eye = -view.getOffset();
     view.transpose();
     eye = view * eye;
-    eye.w = 1.0f;
+    eye.Vector.W = 1.0f;
     t4Vector dir = !(*pos - eye);
-    float z = dir.z;
-    dir.z = 0.0f;
+    float z = dir.Vector.Z;
+    dir.Vector.Z = 0.0f;
     float length = ~dir;
     float elevation = -EA::Math::fATan(z / length);
     float azimuth;
@@ -305,7 +305,7 @@ void cIrradiance::AddSunTerm(const t4Vector* pos, float scale)
         } else {
             azimuth = EA::Math::fACos(bracket(-1.0f, (dir * t4Vector::XAxis) / norms, 1.0f));
         }
-        if (dir.y < 0.0f) {
+        if (dir.Vector.Y < 0.0f) {
             azimuth = 6.2831855f - azimuth;
         }
     } else {
@@ -332,9 +332,9 @@ bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* lig
                    float* facing)
 {
     float len, inv;
-    float dx = light->m_fvWorldPos.x - pos.x;
-    float dy = light->m_fvWorldPos.y - pos.y;
-    float dz = light->m_fvWorldPos.z - pos.z;
+    float dx = light->m_fvWorldPos.Vector.X - pos.Vector.X;
+    float dy = light->m_fvWorldPos.Vector.Y - pos.Vector.Y;
+    float dz = light->m_fvWorldPos.Vector.Z - pos.Vector.Z;
     float distSq = dx * dx + dy * dy + dz * dz;
     if (light->m_fMaxDistance * light->m_fMaxDistance < distSq) {
         return false;
@@ -349,13 +349,13 @@ bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* lig
     dx *= inv;
     dy *= inv;
     dz *= inv;
-    *facing = -(dx * light->m_fvDirection.x + dy * light->m_fvDirection.y + dz * light->m_fvDirection.z);
+    *facing = -(dx * light->m_fvDirection.Vector.X + dy * light->m_fvDirection.Vector.Y + dz * light->m_fvDirection.Vector.Z);
     *dist = len;
     *invDist = inv;
-    dir.x = dx;
-    dir.y = dy;
-    dir.z = dz;
-    dir.w = 1.0f;
+    dir.Vector.X = dx;
+    dir.Vector.Y = dy;
+    dir.Vector.Z = dz;
+    dir.Vector.W = 1.0f;
     return true;
 }
 #endif
@@ -364,10 +364,10 @@ INCLUDE_ASM("render/irradiance", getPointLightDir__FRC8t3VectorR8t4VectorPC12tLi
 #ifdef SKIP_ASM
 bool getPointLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist)
 {
-    float dx = light->m_fvWorldPos.x - pos.x;
-    float dy = light->m_fvWorldPos.y - pos.y;
+    float dx = light->m_fvWorldPos.Vector.X - pos.Vector.X;
+    float dy = light->m_fvWorldPos.Vector.Y - pos.Vector.Y;
     float radius = light->m_fMaxDistance;
-    float dz = light->m_fvWorldPos.z - pos.z;
+    float dz = light->m_fvWorldPos.Vector.Z - pos.Vector.Z;
     float distSq = dx * dx + dy * dy + dz * dz;
     if (radius * radius < distSq) {
         return false;
@@ -379,10 +379,10 @@ bool getPointLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* li
     dy *= inv;
     dz *= inv;
     dx *= inv;
-    dir.w = 1.0f;
-    dir.x = dx;
-    dir.y = dy;
-    dir.z = dz;
+    dir.Vector.W = 1.0f;
+    dir.Vector.X = dx;
+    dir.Vector.Y = dy;
+    dir.Vector.Z = dz;
     return true;
 }
 #endif

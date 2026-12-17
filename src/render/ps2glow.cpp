@@ -35,10 +35,10 @@ void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
     tDepthFogState* state = &DepthFogStates[index];
     t4Vector nearPoint = SavedScreenMatrix[index] * t4Vector(0.0f, 0.0f, state->NearPlane, 1.0f);
     t4Vector farPoint = SavedScreenMatrix[index] * t4Vector(0.0f, 0.0f, state->FarPlane, 1.0f);
-    nearPoint *= 1.0f / nearPoint.w;
-    farPoint *= 1.0f / farPoint.w;
-    int nearIndex = bracket(0, static_cast<int>(nearPoint.z) >> 8, 0xFF);
-    int farIndex = bracket(0, static_cast<int>(farPoint.z) >> 8, 0xFF);
+    nearPoint *= 1.0f / nearPoint.Vector.W;
+    farPoint *= 1.0f / farPoint.Vector.W;
+    int nearIndex = bracket(0, static_cast<int>(nearPoint.Vector.Z) >> 8, 0xFF);
+    int farIndex = bracket(0, static_cast<int>(farPoint.Vector.Z) >> 8, 0xFF);
     int range = nearIndex - farIndex + 1;
     if (range <= 0) {
         range = 1;

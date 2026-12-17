@@ -100,7 +100,7 @@ void cCruiseControl::update(const tCruiseCmd& cmd)
                 } else {
                     desID = kAID_CruiseCrouchIce;
                 }
-            } else if (EA::Math::fAbs(AnimLean.Value) > 0.6f && EA::Math::fAbs(DigDir.z) > 0.7f && (_AIrand() & 1) == 0) {
+            } else if (EA::Math::fAbs(AnimLean.Value) > 0.6f && EA::Math::fAbs(DigDir.Vector.Z) > 0.7f && (_AIrand() & 1) == 0) {
                 float lean = AnimLean.Value;
                 if (IsRidingFakie) {
                     lean = -lean;

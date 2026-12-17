@@ -63,16 +63,16 @@ tBoundBox cCTVolumeEllipse::boundBox() return box
     t3Vector extent(radius, radius, radius);
     t4Vector minPoint;
     t3Vector low = Pos - extent;
-    minPoint.x = low.x;
-    minPoint.y = low.y;
-    minPoint.z = low.z;
-    minPoint.w = 1.0f;
+    minPoint.Vector.X = low.Vector.X;
+    minPoint.Vector.Y = low.Vector.Y;
+    minPoint.Vector.Z = low.Vector.Z;
+    minPoint.Vector.W = 1.0f;
     t4Vector maxPoint;
     t3Vector high = Pos + extent;
-    maxPoint.x = high.x;
-    maxPoint.y = high.y;
-    maxPoint.z = high.z;
-    maxPoint.w = 1.0f;
+    maxPoint.Vector.X = high.Vector.X;
+    maxPoint.Vector.Y = high.Vector.Y;
+    maxPoint.Vector.Z = high.Vector.Z;
+    maxPoint.Vector.W = 1.0f;
     box.MinPoint = minPoint;
     box.MaxPoint = maxPoint;
 }
@@ -85,13 +85,13 @@ bool cCTVolumeEllipse::containsPoint(const t4Vector& pt)
 {
     t4Matrix mat;
     mat.setIdentity();
-    mat = mat.scale(t4Vector(1.0f / Scale.x, 1.0f / Scale.y, 1.0f / Scale.z, 1.0f));
+    mat = mat.scale(t4Vector(1.0f / Scale.Vector.X, 1.0f / Scale.Vector.Y, 1.0f / Scale.Vector.Z, 1.0f));
     mat.rotate(t4Vector::ZAxis, -Heading);
     mat.rotate(t4Vector::YAxis, -Roll);
     mat.rotate(t4Vector::XAxis, -Pitch);
-    mat.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    mat.translate(t4Vector(t3Vector(-Pos.Vector.X, -Pos.Vector.Y, -Pos.Vector.Z), 1.0f));
     t4Vector transPt = mat * pt;
-    return transPt.x * transPt.x + transPt.y * transPt.y + transPt.z * transPt.z <= 1.0f;
+    return transPt.Vector.X * transPt.Vector.X + transPt.Vector.Y * transPt.Vector.Y + transPt.Vector.Z * transPt.Vector.Z <= 1.0f;
 }
 #endif
 
@@ -103,16 +103,16 @@ tBoundBox cCTVolumeBox::boundBox() return box
     t3Vector extent(radius, radius, radius);
     t4Vector minPoint;
     t3Vector low = Pos - extent;
-    minPoint.x = low.x;
-    minPoint.y = low.y;
-    minPoint.z = low.z;
-    minPoint.w = 1.0f;
+    minPoint.Vector.X = low.Vector.X;
+    minPoint.Vector.Y = low.Vector.Y;
+    minPoint.Vector.Z = low.Vector.Z;
+    minPoint.Vector.W = 1.0f;
     t4Vector maxPoint;
     t3Vector high = Pos + extent;
-    maxPoint.x = high.x;
-    maxPoint.y = high.y;
-    maxPoint.z = high.z;
-    maxPoint.w = 1.0f;
+    maxPoint.Vector.X = high.Vector.X;
+    maxPoint.Vector.Y = high.Vector.Y;
+    maxPoint.Vector.Z = high.Vector.Z;
+    maxPoint.Vector.W = 1.0f;
     box.MinPoint = minPoint;
     box.MaxPoint = maxPoint;
 }
@@ -128,10 +128,10 @@ bool cCTVolumeBox::containsPoint(const t4Vector& pt)
     m.setIdentity();
     m.rotate(t4Vector::XAxis, -Pitch);
     m.rotate(t4Vector::ZAxis, -Heading);
-    m.translate(t4Vector(t3Vector(-Pos.x, -Pos.y, -Pos.z), 1.0f));
+    m.translate(t4Vector(t3Vector(-Pos.Vector.X, -Pos.Vector.Y, -Pos.Vector.Z), 1.0f));
     t4Vector local = m * pt;
-    local.w = 1.0f;
-    t4Vector low = local - t4Vector(t3Vector(-Scale.x, -Scale.y, -Scale.z), 1.0f);
+    local.Vector.W = 1.0f;
+    t4Vector low = local - t4Vector(t3Vector(-Scale.Vector.X, -Scale.Vector.Y, -Scale.Vector.Z), 1.0f);
     t4Vector high = local - t4Vector(Scale, 1.0f);
     static t4Vector axes[3] = { t4Vector::XAxis, t4Vector::YAxis, t4Vector::ZAxis };
     for (int i = 0; i < 3; i++) {
@@ -207,6 +207,6 @@ INCLUDE_ASM("camera/trigger/cameratriggervolumes", GetMaxElement__FRC8t3Vector);
 #ifdef SKIP_ASM
 float GetMaxElement(const t3Vector& vec)
 {
-    return vec.x > vec.y ? (vec.x > vec.z ? vec.x : vec.z) : (vec.y > vec.z ? vec.y : vec.z);
+    return vec.Vector.X > vec.Vector.Y ? (vec.Vector.X > vec.Vector.Z ? vec.Vector.X : vec.Vector.Z) : (vec.Vector.Y > vec.Vector.Z ? vec.Vector.Y : vec.Vector.Z);
 }
 #endif

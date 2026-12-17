@@ -169,17 +169,17 @@ void cAIFwdDiffCache::InitializeCache(tAIFwdDiff* node)
     tAIFwdInfo* info = &node->mInfo[0][0];
     int n = 80;
     do {
-        info->mNorm0.x = 1.0e10f;
-        info->mNorm1.x = 1.0e10f;
-        info->mMin.x = 1.0e10f;
+        info->mNorm0.Vector.X = 1.0e10f;
+        info->mNorm1.Vector.X = 1.0e10f;
+        info->mMin.Vector.X = 1.0e10f;
         info++;
     } while (n-- > 0);
     info = &node->mLowInfo[0][0];
     n = 8;
     do {
-        info->mNorm0.x = 1.0e10f;
-        info->mNorm1.x = 1.0e10f;
-        info->mMin.x = 1.0e10f;
+        info->mNorm0.Vector.X = 1.0e10f;
+        info->mNorm1.Vector.X = 1.0e10f;
+        info->mMin.Vector.X = 1.0e10f;
         info++;
     } while (n-- > 0);
 }

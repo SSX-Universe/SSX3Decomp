@@ -208,7 +208,7 @@ void cUIListBox::render2D(float x, float y)
     if (pFont == 0 || mNumEntries == 0) {
         return;
     }
-    t2Vector Scale(mScale.x, mScale.y);
+    t2Vector Scale(mScale.Vector.X, mScale.Vector.Y);
     pFont->setScale(Scale);
     if (isStatic() && getUseStaticColour()) {
         pFont->setColor(mStaticColour);
@@ -234,22 +234,22 @@ void cUIListBox::render2D(float x, float y)
     bool bExceedTextBox = false;
     {
         tRect rect;
-        pFont->textExtent(Scale.x, Scale.y, pString, &rect, false);
-        if (mSize.x < rect.W) {
+        pFont->textExtent(Scale.Vector.X, Scale.Vector.Y, pString, &rect, false);
+        if (mSize.Vector.X < rect.W) {
             bExceedTextBox = true;
         }
-        t3Vector size(rect.W, mScale.y * pFont->getMaxCharHeight(), 0.0f);
-        t3Vector pos(mPosition.x + x, mPosition.y + y, 0.0f);
+        t3Vector size(rect.W, mScale.Vector.Y * pFont->getMaxCharHeight(), 0.0f);
+        t3Vector pos(mPosition.Vector.X + x, mPosition.Vector.Y + y, 0.0f);
         applyPivot(&pos, size);
-        pFont->text(pos.x, pos.y, pString);
+        pFont->text(pos.Vector.X, pos.Vector.Y, pString);
     }
 
     cUILocaleInterface* pLocale = getScreen()->getEngine()->getLocaleInterface();
     // Bit 2 of mAttrLocale (the PSP's isTextBoxFlag): retail tests it in the word that starts the object.
     if (pLocale && ((*reinterpret_cast<const int*>(pLocale) >> 26) & 1)) {
         t3Vector corner = mPosition;
-        corner.x += x;
-        corner.y += y;
+        corner.Vector.X += x;
+        corner.Vector.Y += y;
         applyPivot(&corner, mSize);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
         tBxVertex vertices[5];
@@ -264,10 +264,10 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].b = 0;
                 vertices[i].p = t4Vector(corner, 1.0f);
             }
-            vertices[1].p.x += mSize.x;
-            vertices[2].p.x += mSize.x;
-            vertices[2].p.y += mSize.y;
-            vertices[3].p.y += mSize.y;
+            vertices[1].p.Vector.X += mSize.Vector.X;
+            vertices[2].p.Vector.X += mSize.Vector.X;
+            vertices[2].p.Vector.Y += mSize.Vector.Y;
+            vertices[3].p.Vector.Y += mSize.Vector.Y;
             cGraphicsMan::TheGraphicsMan->RenderLineStrip(5, vertices, 0);
         } else {
             cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
@@ -281,10 +281,10 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].b = 0;
                 vertices[i].p = t4Vector(corner, 1.0f);
             }
-            vertices[1].p.x += mSize.x;
-            vertices[2].p.y += mSize.y;
-            vertices[3].p.x += mSize.x;
-            vertices[3].p.y += mSize.y;
+            vertices[1].p.Vector.X += mSize.Vector.X;
+            vertices[2].p.Vector.Y += mSize.Vector.Y;
+            vertices[3].p.Vector.X += mSize.Vector.X;
+            vertices[3].p.Vector.Y += mSize.Vector.Y;
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     }

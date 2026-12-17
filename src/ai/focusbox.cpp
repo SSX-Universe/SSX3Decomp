@@ -62,9 +62,9 @@ static inline void focusVisitCell(const FocusCallback& callback, const nash::Cel
         }
         float size = ipow2f(key.level);
         bool near = false;
-        if ((key.x - 0.2f) * size <= boxes[i].MaxPoint.x && (key.y - 0.2f) * size <= boxes[i].MaxPoint.y
-            && (key.z - 0.2f) * size <= boxes[i].MaxPoint.z && boxes[i].MinPoint.x <= (key.x + 1 + 0.2f) * size
-            && boxes[i].MinPoint.y <= (key.y + 1 + 0.2f) * size && boxes[i].MinPoint.z <= (key.z + 1 + 0.2f) * size) {
+        if ((key.x - 0.2f) * size <= boxes[i].MaxPoint.Vector.X && (key.y - 0.2f) * size <= boxes[i].MaxPoint.Vector.Y
+            && (key.z - 0.2f) * size <= boxes[i].MaxPoint.Vector.Z && boxes[i].MinPoint.Vector.X <= (key.x + 1 + 0.2f) * size
+            && boxes[i].MinPoint.Vector.Y <= (key.y + 1 + 0.2f) * size && boxes[i].MinPoint.Vector.Z <= (key.z + 1 + 0.2f) * size) {
             near = true;
         }
         if (near) {

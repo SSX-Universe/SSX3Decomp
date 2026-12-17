@@ -286,8 +286,8 @@ void cGraphicsMan::RenderIndexedTriList(int NumTris, int NumVerts, const unsigne
                 verts[j].r = static_cast<int>(Color[index].R * 0.5f);
                 verts[j].g = static_cast<int>(Color[index].G * 0.5f);
                 verts[j].b = static_cast<int>(Color[index].B * 0.5f);
-                verts[j].u = component(UV[index].x);
-                verts[j].v = component(UV[index].y);
+                verts[j].u = component(UV[index].Vector.X);
+                verts[j].v = component(UV[index].Vector.Y);
             }
             Indices += 3;
             DrawMenuStrip(3, verts, 0);

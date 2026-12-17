@@ -63,7 +63,7 @@ INCLUDE_ASM("ai/motion/groundmotion", gainFocus__13cGroundMotion12eMotionState);
 void cGroundMotion::gainFocus(eMotionState prev)
 {
     ChatterTime = 0.0f;
-    float lengthScale = AnimModel->ScaleVect.x;
+    float lengthScale = AnimModel->ScaleVect.Vector.X;
     const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
     PowderDepth1G = lengthScale * surfData->PowderDepth1G;
     PowderDepth3G = lengthScale * surfData->PowderDepth3G;
@@ -126,7 +126,7 @@ float cGroundMotion::getBoostForce(const tSurfData* snow)
     } else {
         float maxAngle = deg2rad(90.0f);
         // PSP getHeading(), inlined.
-        float angle = EA::Math::fAbs(minradian(EA::Math::fATan2(getFront().y, getFront().x) - PathHeading));
+        float angle = EA::Math::fAbs(minradian(EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X) - PathHeading));
         if (angle < maxAngle) {
             pathFactor = 1.0f - angle * (1.0f / maxAngle);
         }
@@ -142,7 +142,7 @@ float cGroundMotion::getBoostForce(const tSurfData* snow)
     if (boost > 0.0f) {
         float edge = 0.07999998f - EA::Math::fAbs(Lean.Value);
         if (edge > 0.0f) {
-            force += boost * edge * (SlipDir.z >= 0.0f ? SlipDir.z * cfm_sav::Physics_BoostWarp_kBoostWarpWallSpeed + 2350.0f : 2350.0f);
+            force += boost * edge * (SlipDir.Vector.Z >= 0.0f ? SlipDir.Vector.Z * cfm_sav::Physics_BoostWarp_kBoostWarpWallSpeed + 2350.0f : 2350.0f);
         }
     }
     float speedDiff = snow->AutoBoostSpeed * courseScale * 27.777779f - ~Velocity; // kph2cps in the PSP build
@@ -153,7 +153,7 @@ float cGroundMotion::getBoostForce(const tSurfData* snow)
             ->getAccelerationAttrib(AIIndex, mForcedAttribLevel);
         float getGoing = RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_GetGoing ? 0.2f : 0.0f;
         if (isOnHalfPipeCourse()) {
-            accel *= EA::Math::fAbs(GroundNormal.z);
+            accel *= EA::Math::fAbs(GroundNormal.Vector.Z);
         }
         force += EA::Math::fMax(pathFactor, getGoing * cfm_sav::Physics_BoostWarp_kGetGoingBoostScalar) * accel;
     }
@@ -184,7 +184,7 @@ float cGroundMotion::getSlipForce(const tSurfData* snow, float v, float gforce)
     // kph2cps(60) in the PSP build.
     float fast = bracket(0.0f, EA::Math::fAbs(v) / 1666.6667f, 1.0f);
     friction *= one * (accelScale * (1.0f - fast) + one * fast);
-    float flat = rampStep(0.1f, 0.2f, GroundNormal.z);
+    float flat = rampStep(0.1f, 0.2f, GroundNormal.Vector.Z);
     float brakeFriction = flat * (brake * cfm_sav::Physics_Cruise_kBrakePower) * brake * brakeScale;
     float brakeDrag = flat * (brake * cfm_sav::Physics_Cruise_kSlidingFriction);
     float powder = 1.0f;
@@ -192,7 +192,7 @@ float cGroundMotion::getSlipForce(const tSurfData* snow, float v, float gforce)
         powder = 0.5f - SnowOffset / PowderDepth3G;
     }
     float rising = 1.0f;
-    if (Velocity.z - GroundVelocity.z > 0.0f) {
+    if (Velocity.Vector.Z - GroundVelocity.Vector.Z > 0.0f) {
         rising = cfm_sav::Physics_Cruise_kUphillFriction;
     }
     float fakie = 1.0f;
@@ -200,7 +200,7 @@ float cGroundMotion::getSlipForce(const tSurfData* snow, float v, float gforce)
         fakie = cfm_sav::Physics_Cruise_kFakieFrictionScalar;
     }
     float climb = 1.0f;
-    if (v > 0.0f && Velocity.z - GroundVelocity.z > 0.0f && SurfaceType == 13) {
+    if (v > 0.0f && Velocity.Vector.Z - GroundVelocity.Vector.Z > 0.0f && SurfaceType == 13) {
         climb = cfm_sav::Physics_Cruise_kImpassableFriction;
     }
     return (-v * powder * (friction + brakeFriction) * rising * fakie - brakeDrag) * climb;
@@ -242,7 +242,7 @@ INCLUDE_ASM("ai/motion/groundmotion", setupGroundVectors__13cGroundMotionR14tInt
 bool cGroundMotion::setupGroundVectors(tIntersectInfo& ti, float& latOffset)
 {
     LastGroundNormal = GroundNormal;
-    t4Vector pos = Orientation.P + AnimModel->ScaleVect.x * (Lean.Value * 45.0f) * DigDir;
+    t4Vector pos = Orientation.P + AnimModel->ScaleVect.Vector.X * (Lean.Value * 45.0f) * DigDir;
     t4Vector start = pos + -100.0f * GroundNormal;
     t4Vector end = pos + 200.0f * GroundNormal;
     cWorldLine line(start, end, 0.5f, kIntPrecision_High);
@@ -287,8 +287,8 @@ bool cGroundMotion::setupGroundVectors(tIntersectInfo& ti, float& latOffset)
     ti = hits[best];
     if (ti.Patch) {
         PatchRID = ti.Patch->m_RID;
-        PatchUV.x = ti.u;
-        PatchUV.y = ti.v;
+        PatchUV.Vector.X = ti.u;
+        PatchUV.Vector.Y = ti.v;
         SurfaceFlags = ti.Patch->m_sSurfaceFlags; // PSP tIntersectInfo::getPatchFlags
     } else {
         PatchRID.m_uiRID = 0xFFFFFFFF;
@@ -328,7 +328,7 @@ void cGroundMotion::step()
     }
     float dt = TimeWarp * (1.0f / 60.0f);
     const tSurfData* surfData = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
-    float lengthScale = AnimModel->ScaleVect.x; // PSP cAnimModel::getLengthScale
+    float lengthScale = AnimModel->ScaleVect.Vector.X; // PSP cAnimModel::getLengthScale
     PowderDepth1G = rateslide(PowderDepth1G, lengthScale * surfData->PowderDepth1G, dt * 100.0f);
     PowderDepth3G = rateslide(PowderDepth3G, lengthScale * surfData->PowderDepth3G, dt * 100.0f);
 
@@ -342,7 +342,7 @@ void cGroundMotion::step()
     float boostForce = getBoostForce(surfData);
     float slipForce = getSlipForce(surfData, slipSpeed, snowForce / surfData->Gravity);
     float digForce = getDigForce(surfData, digSpeed, slipSpeed, lean);
-    if (GroundNormal.z < 0.0f && snowForce < 0.0f) {
+    if (GroundNormal.Vector.Z < 0.0f && snowForce < 0.0f) {
         snowForce = 0.0f;
     }
     DigForce = slipForce;
@@ -388,7 +388,7 @@ void cGroundMotion::step()
     // Braking to a stop on flat ground.
     float relSpeedSq = relVel * relVel;
     float height = Orientation.P * DampGroundNormal;
-    if (EA::Math::fAbs(Brake.Value) > 0.5f && relSpeedSq < 250026.64f && getGroundNormal().z > 0.8661f) {
+    if (EA::Math::fAbs(Brake.Value) > 0.5f && relSpeedSq < 250026.64f && getGroundNormal().Vector.Z > 0.8661f) {
         float keep = 0.9f;
         if (relSpeedSq < 2.0f) {
             keep = 0.0f;
@@ -422,7 +422,7 @@ void cGroundMotion::step()
     float relSpeed;
     float turn = 0.0f;
     relSpeed = ~relVel;
-    if ((getControlState() != CS_Prewind || (getControlState() == CS_Prewind && GroundNormal.z > 0.65f)) &&
+    if ((getControlState() != CS_Prewind || (getControlState() == CS_Prewind && GroundNormal.Vector.Z > 0.65f)) &&
         relSpeed > 1e-05f) {
         t4Vector up = (relVel % SlipDir) / relSpeed;
         float angle = -EA::Math::fASin(bracket(-1.0f, up * GroundNormal, 1.0f));
@@ -541,8 +541,8 @@ void cGroundMotion::step()
         float into = relVel * GroundNormal;
         float oldSpeed = ~relVel;
         t4Vector bounce = GroundNormal * (into * -0.4f);
-        if (bounce.z < -40.0f) {
-            bounce.z = -40.0f;
+        if (bounce.Vector.Z < -40.0f) {
+            bounce.Vector.Z = -40.0f;
         }
         relVel += bounce;
         float newSpeed = ~relVel;
@@ -559,7 +559,7 @@ void cGroundMotion::step()
     } else {
         // Close to the surface the board rotates to lie along it.
         if (contactDist < 5.0f) {
-            t4Vector target = !(GroundNormal + t4Vector(0.0f, 0.0f, GroundNormal.z * 0.5f, 0.0f));
+            t4Vector target = !(GroundNormal + t4Vector(0.0f, 0.0f, GroundNormal.Vector.Z * 0.5f, 0.0f));
             t4Vector axis = target % getUp();
             float sine = ~axis;
             if (sine > 0.001f) {
@@ -688,7 +688,7 @@ void cGroundMotion::checkWallCollisions()
         return;
     }
     // A computer rider close to its path skips the test.
-    if (!isHuman() && PathDistXY < 50.0f && EA::Math::fAbs(PathPos.z - Orientation.P.z) < 50.0f) {
+    if (!isHuman() && PathDistXY < 50.0f && EA::Math::fAbs(PathPos.Vector.Z - Orientation.P.Vector.Z) < 50.0f) {
         return;
     }
     tIntersectInfo info;

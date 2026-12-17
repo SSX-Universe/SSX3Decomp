@@ -61,9 +61,9 @@ void cLightHalo::Render(int view)
     }
     t3Vector rgb = !mpHalo->m_fvColor;
     tARGB colour;
-    colour.R = rgb.x;
-    colour.G = rgb.y;
-    colour.B = rgb.z;
+    colour.R = rgb.Vector.X;
+    colour.G = rgb.Vector.Y;
+    colour.B = rgb.Vector.Z;
     cGraphicsMan* graphics = GrMan;
     if (mbRequestZSample) {
         colour.A = mpHalo->m_fOcclude[view];
@@ -110,7 +110,7 @@ void cLightHalo::Process(tViewInfo& ViewInfo)
     }
     mbOnScreen = 1;
     t4Vector screen = graphics->GetScreenCoord(pos);
-    float scale = screen.z * 5.96046519e-08f;
+    float scale = screen.Vector.Z * 5.96046519e-08f;
     if (scale <= 0.005f) {
         return;
     }
@@ -119,12 +119,12 @@ void cLightHalo::Process(tViewInfo& ViewInfo)
     int h = static_cast<int>(scale * 400.0f);
     w = bracket(1, w, 16);
     h = bracket(1, h, 8);
-    mZRect.X = screen.x - (w >> 1);
-    mZRect.Y = screen.y - (h >> 1);
+    mZRect.X = screen.Vector.X - (w >> 1);
+    mZRect.Y = screen.Vector.Y - (h >> 1);
     mZRect.W = w;
     mZRect.H = h;
-    mZSRect.X = screen.x - 8.0f;
-    mZSRect.Y = screen.y - 4.0f;
+    mZSRect.X = screen.Vector.X - 8.0f;
+    mZSRect.Y = screen.Vector.Y - 4.0f;
     mZSRect.W = 16.0f;
     mZSRect.H = 8.0f;
     mZSRect.X = bracket(0.0f, mZSRect.X, ViewInfo.mViewRect.X + ViewInfo.mViewRect.W - 16.0f);
@@ -133,8 +133,8 @@ void cLightHalo::Process(tViewInfo& ViewInfo)
     t3Vector toCamera(ViewInfo.mViewMat.Matrix.M[0][2], ViewInfo.mViewMat.Matrix.M[1][2],
                       ViewInfo.mViewMat.Matrix.M[2][2]);
     t4Vector front = pos - t4Vector(toCamera * radius, 0.0f);
-    mZDist = graphics->GetScreenCoord(front).z;
-    float frac = screen.x - ViewInfo.mViewRect.X;
+    mZDist = graphics->GetScreenCoord(front).Vector.Z;
+    float frac = screen.Vector.X - ViewInfo.mViewRect.X;
     frac = (frac + frac) / ViewInfo.mViewRect.W - 1.0f;
     mAngle = frac * 1.5707964f;
 }

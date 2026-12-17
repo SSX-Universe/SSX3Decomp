@@ -20,9 +20,9 @@ INCLUDE_ASM("object/flagnode", __10tFlagStateP13tMakeFlagData);
 // The values are all read before the first is stored.
 static inline void setVector(t3Vector& v, float x, float y, float z)
 {
-    v.x = x;
-    v.y = y;
-    v.z = z;
+    v.Vector.X = x;
+    v.Vector.Y = y;
+    v.Vector.Z = z;
 }
 
 // Speeds are per second in the script data and per timer tick here.
@@ -187,7 +187,7 @@ INCLUDE_ASM("object/flagnode", CreateMesh__8cFlagSetP15tInstanceRecord);
 // vector.h has no t3Vector scale yet; local to this file.
 static inline t3Vector operator*(const t3Vector& v, float s)
 {
-    return t3Vector(v.x * s, v.y * s, v.z * s);
+    return t3Vector(v.Vector.X * s, v.Vector.Y * s, v.Vector.Z * s);
 }
 
 // A random float in [0, 1).

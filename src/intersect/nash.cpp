@@ -159,12 +159,12 @@ void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
 {
     t4Vector size = box.MaxPoint - box.MinPoint;
     t4Vector centre = box.MinPoint + 0.5f * size;
-    float m = size.x;
-    if (m < size.y) {
-        m = size.y;
+    float m = size.Vector.X;
+    if (m < size.Vector.Y) {
+        m = size.Vector.Y;
     }
-    if (m < size.z) {
-        m = size.z;
+    if (m < size.Vector.Z) {
+        m = size.Vector.Z;
     }
     float scaled = m * 0.71428573f;
     key.level = ((*(int*)&scaled >> 23) & 0xFF) - 127;
@@ -172,9 +172,9 @@ void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
         key.level = 11;
     }
     float cell = ipow2f(key.level);
-    key.x = floorToInt(centre.x / cell);
-    key.y = floorToInt(centre.y / cell);
-    key.z = floorToInt(centre.z / cell);
+    key.x = floorToInt(centre.Vector.X / cell);
+    key.y = floorToInt(centre.Vector.Y / cell);
+    key.z = floorToInt(centre.Vector.Z / cell);
     while (!key.isboxinside(box)) {
         key = key.parent();
     }

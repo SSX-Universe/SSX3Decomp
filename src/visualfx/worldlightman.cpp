@@ -157,9 +157,9 @@ cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool r
         entry->pOverlapNode->iTick = entry->iTick;
         if (!rebuild) {
             const tBoundBox& box = entry->pOverlapNode->box;
-            bool inside = box.MinPoint.x < entry->pos.x && entry->pos.x < box.MaxPoint.x
-                          && box.MinPoint.y < entry->pos.y && entry->pos.y < box.MaxPoint.y
-                          && box.MinPoint.z < entry->pos.z && entry->pos.z < box.MaxPoint.z;
+            bool inside = box.MinPoint.Vector.X < entry->pos.Vector.X && entry->pos.Vector.X < box.MaxPoint.Vector.X
+                          && box.MinPoint.Vector.Y < entry->pos.Vector.Y && entry->pos.Vector.Y < box.MaxPoint.Vector.Y
+                          && box.MinPoint.Vector.Z < entry->pos.Vector.Z && entry->pos.Vector.Z < box.MaxPoint.Vector.Z;
             if (!inside) {
                 rebuild = true;
             }
@@ -174,7 +174,7 @@ cIrradiance* cWorldLightMan::getRealTimeLights(tInstanceRecord* instance, bool r
             if (cRenderStateMan::m_hasCustomIrradiance) {
                 *irradiance = cRenderStateMan::getCustomIrradiance();
             } else {
-                static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.x, entry->pos.y, -99999.0f);
+                static_cast<cWorldPainterQuery*>(m_pWPQuery)->queryPosition(entry->pos.Vector.X, entry->pos.Vector.Y, -99999.0f);
                 tWPNameField& object = const_cast<tWPNameField&>(m_pWPQuery->m_data->ObjectIrradianceName());
                 if (object.m_nameId.m_name[0]) {
                     if (object.m_nameId.m_id[1] != tWPNameField::kResolvedNameFieldId) {
@@ -373,9 +373,9 @@ INCLUDE_ASM("visualfx/worldlightman", CalcLightDist__14cWorldLightManPC8t4Vector
 bool cWorldLightMan::CalcLightDist(const t4Vector* pPos, const tLightRecord* pLight, float* pfDist,
                                    float* pfInvDist, float* pfCosAngle)
 {
-    float x = pLight->m_fvWorldPos.x - pPos->x;
-    float y = pLight->m_fvWorldPos.y - pPos->y;
-    float z = pLight->m_fvWorldPos.z - pPos->z;
+    float x = pLight->m_fvWorldPos.Vector.X - pPos->Vector.X;
+    float y = pLight->m_fvWorldPos.Vector.Y - pPos->Vector.Y;
+    float z = pLight->m_fvWorldPos.Vector.Z - pPos->Vector.Z;
     float distanceSquared = x * x + y * y + z * z;
     if (distanceSquared > pLight->m_fMaxDistance * pLight->m_fMaxDistance) {
         return false;
@@ -390,7 +390,7 @@ bool cWorldLightMan::CalcLightDist(const t4Vector* pPos, const tLightRecord* pLi
         invLength = 1.0f;
     }
     if (pfCosAngle != 0) {
-        *pfCosAngle = -(x * pLight->m_fvDirection.x + y * pLight->m_fvDirection.y + z * pLight->m_fvDirection.z)
+        *pfCosAngle = -(x * pLight->m_fvDirection.Vector.X + y * pLight->m_fvDirection.Vector.Y + z * pLight->m_fvDirection.Vector.Z)
                     * invLength;
     }
     *pfDist = length;

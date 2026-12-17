@@ -140,23 +140,23 @@ void cRiderSphereTree::GetBoundBox(tBoundBox& box) const
         const tSphereList* s = &sphList[i];
         float r = s->rad;
         float v;
-        if ((v = s->cen.x - r) < box.MinPoint.x) {
-            box.MinPoint.x = v;
+        if ((v = s->cen.Vector.X - r) < box.MinPoint.Vector.X) {
+            box.MinPoint.Vector.X = v;
         }
-        if ((v = s->cen.y - r) < box.MinPoint.y) {
-            box.MinPoint.y = v;
+        if ((v = s->cen.Vector.Y - r) < box.MinPoint.Vector.Y) {
+            box.MinPoint.Vector.Y = v;
         }
-        if ((v = s->cen.z - r) < box.MinPoint.z) {
-            box.MinPoint.z = v;
+        if ((v = s->cen.Vector.Z - r) < box.MinPoint.Vector.Z) {
+            box.MinPoint.Vector.Z = v;
         }
-        if (box.MaxPoint.x < (v = s->cen.x + r)) {
-            box.MaxPoint.x = v;
+        if (box.MaxPoint.Vector.X < (v = s->cen.Vector.X + r)) {
+            box.MaxPoint.Vector.X = v;
         }
-        if (box.MaxPoint.y < (v = s->cen.y + r)) {
-            box.MaxPoint.y = v;
+        if (box.MaxPoint.Vector.Y < (v = s->cen.Vector.Y + r)) {
+            box.MaxPoint.Vector.Y = v;
         }
-        if (box.MaxPoint.z < (v = s->cen.z + r)) {
-            box.MaxPoint.z = v;
+        if (box.MaxPoint.Vector.Z < (v = s->cen.Vector.Z + r)) {
+            box.MaxPoint.Vector.Z = v;
         }
     }
 }
@@ -179,24 +179,24 @@ void cRiderSphereTree::GetMaskBoundBox(t4Vector& boxMin, t4Vector& boxMax) const
         if (sphMask & (1 << i)) {
             t4Vector v(sphList[i].rad, sphList[i].rad, sphList[i].rad, 1.0f);
             t4Vector lo = sphList[i].cen - v;
-            if (lo.x < boxMin.x) {
-                boxMin.x = lo.x;
+            if (lo.Vector.X < boxMin.Vector.X) {
+                boxMin.Vector.X = lo.Vector.X;
             }
-            if (lo.y < boxMin.y) {
-                boxMin.y = lo.y;
+            if (lo.Vector.Y < boxMin.Vector.Y) {
+                boxMin.Vector.Y = lo.Vector.Y;
             }
-            if (lo.z < boxMin.z) {
-                boxMin.z = lo.z;
+            if (lo.Vector.Z < boxMin.Vector.Z) {
+                boxMin.Vector.Z = lo.Vector.Z;
             }
             lo = sphList[i].cen + v;
-            if (lo.x > boxMax.x) {
-                boxMax.x = lo.x;
+            if (lo.Vector.X > boxMax.Vector.X) {
+                boxMax.Vector.X = lo.Vector.X;
             }
-            if (lo.y > boxMax.y) {
-                boxMax.y = lo.y;
+            if (lo.Vector.Y > boxMax.Vector.Y) {
+                boxMax.Vector.Y = lo.Vector.Y;
             }
-            if (lo.z > boxMax.z) {
-                boxMax.z = lo.z;
+            if (lo.Vector.Z > boxMax.Vector.Z) {
+                boxMax.Vector.Z = lo.Vector.Z;
             }
         }
     }

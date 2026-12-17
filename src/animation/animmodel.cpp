@@ -152,10 +152,10 @@ INCLUDE_ASM("animation/animmodel", setScale__10cAnimModelff);
 void cAnimModel::setScale(float lengthScale, float widthScale)
 {
     t4Vector scale;
-    scale.x = lengthScale;
-    scale.y = widthScale;
-    scale.z = widthScale;
-    scale.w = 1.0f;
+    scale.Vector.X = lengthScale;
+    scale.Vector.Y = widthScale;
+    scale.Vector.Z = widthScale;
+    scale.Vector.W = 1.0f;
     ScaleVect = scale;
 }
 #endif
@@ -539,15 +539,15 @@ static inline void DecodeQuat(tQuaternion* dest, const float* src)
         : "=m"(a), "=m"(b)
         : "m"(v)
         : "$2", "$3", "$4", "$5", "$f0");
-    float ax = a.x;
-    float ab = ax * a.y;
-    float qw = ab * a.z;
-    float qy = ab * b.z;
-    float qz = ax * b.y;
-    dest->x = b.x;
-    dest->y = qy;
-    dest->z = qz;
-    dest->w = qw;
+    float ax = a.Vector.X;
+    float ab = ax * a.Vector.Y;
+    float qw = ab * a.Vector.Z;
+    float qy = ab * b.Vector.Z;
+    float qz = ax * b.Vector.Y;
+    dest->Vector.X = b.Vector.X;
+    dest->Vector.Y = qy;
+    dest->Vector.Z = qz;
+    dest->Vector.W = qw;
 }
 
 // One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated. Written
@@ -836,10 +836,10 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool animMi
                     chan -= BoneChannelOffset[first];
                     if (bone->mChanMask & 1) {
                         t4Vector* target = (w == 1.0f) ? &BoneOffset[b] : &offset;
-                        target->x = channels[chan];
-                        target->y = channels[chan + 1];
-                        target->z = channels[chan + 2];
-                        target->w = 1.0f;
+                        target->Vector.X = channels[chan];
+                        target->Vector.Y = channels[chan + 1];
+                        target->Vector.Z = channels[chan + 2];
+                        target->Vector.W = 1.0f;
                         chan += 3;
                         if (frame.IsFlipped) {
                             *target = target->scale(as4Vector(bone->mFlipOffsetScale));
@@ -991,7 +991,7 @@ void cAnimModel::render(int lod, bool additiveBoard, bool additivePlayer)
                 if (variant->Header) {
                     graphics->GenerateBlendedMatrices(matlist, 0, variant->BlendTable.Table,
                                                       variant->BlendTable.NumEntries, 0);
-                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
+                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.Vector.Y,
                                             ModelRefs[i].PartID == 2 ? additiveBoard : additivePlayer, 0);
                 }
             }
@@ -1002,7 +1002,7 @@ void cAnimModel::render(int lod, bool additiveBoard, bool additivePlayer)
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
                 tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
                 if (variant->Header) {
-                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
+                    graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.Vector.Y,
                                             ModelRefs[i].PartID == 2 ? additiveBoard : additivePlayer, 0);
                 }
             }

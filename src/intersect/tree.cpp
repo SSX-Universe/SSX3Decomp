@@ -96,7 +96,7 @@ void SphereTree::TransformAbs(const t4Matrix& transMat, float s)
         axis[7 - i] = axis[i] * -1.0f;
     }
     const t3Vector& center = treeInfo->rootCenter;
-    transCenter = transMat * t4Vector(t3Vector(center.x * s, center.y * s, center.z * s), 1.0f);
+    transCenter = transMat * t4Vector(t3Vector(center.Vector.X * s, center.Vector.Y * s, center.Vector.Z * s), 1.0f);
     scale = s;
 }
 #endif
@@ -115,14 +115,14 @@ void SphereTree::TransformRel(const t4Matrix& transMat, float s)
     {
         t4Vector center = transMat * transCenter;
         t4Vector factor;
-        factor.x = s;
-        factor.y = s;
-        factor.z = s;
-        factor.w = 1.0f;
-        result.x = center.x * factor.x;
-        result.y = center.y * factor.y;
-        result.z = center.z * factor.z;
-        result.w = center.w;
+        factor.Vector.X = s;
+        factor.Vector.Y = s;
+        factor.Vector.Z = s;
+        factor.Vector.W = 1.0f;
+        result.Vector.X = center.Vector.X * factor.Vector.X;
+        result.Vector.Y = center.Vector.Y * factor.Vector.Y;
+        result.Vector.Z = center.Vector.Z * factor.Vector.Z;
+        result.Vector.W = center.Vector.W;
     }
     transCenter = result;
     scale *= s;
@@ -154,7 +154,7 @@ bool SphereTree::IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vec
     decompressTree();
     t4Vector direction;
     t4Vector normal = plane;
-    normal.w = 0.0f;
+    normal.Vector.W = 0.0f;
     direction = normal;
     populateSortAxis(direction);
     worstCase = 0.0f;
@@ -312,7 +312,7 @@ void SphereTree::checkPlaneCollision(const t4Vector& plane, const t4Vector& node
         t4Vector normal;
         {
             t4Vector direction = plane;
-            direction.w = 0.0f;
+            direction.Vector.W = 0.0f;
             normal = direction;
         }
         hitPos = normal * distance;

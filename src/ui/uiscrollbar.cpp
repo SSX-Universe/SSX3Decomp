@@ -31,8 +31,8 @@ INCLUDE_ASM("ui/uiscrollbar", render2D__12cUIScrollBarff);
 void cUIScrollBar::render2D(float x, float y)
 {
     if (mpObjBackground != 0 && mpObjKnob != 0) {
-        float xPos = x + mPosition.x;
-        float yPos = y + mPosition.y;
+        float xPos = x + mPosition.Vector.X;
+        float yPos = y + mPosition.Vector.Y;
         if (mpObjBackground->isVisible()) {
             mpObjBackground->render2D(xPos, yPos);
         }
@@ -84,13 +84,13 @@ void cUIScrollBar::setValues(int pos, int page, int range)
     setScrollVisibile(true);
     if (mNumValues != 0) {
         if (mAttr.mOrientation) {
-            float height = backSize.y;
-            knobPos.x = backPos.x;
-            knobPos.y = backPos.y + height * (static_cast<float>(mValue) / static_cast<float>(mNumValues));
-            knobSize.x = backSize.x;
-            knobSize.y = height * (static_cast<float>(mPage) / static_cast<float>(mNumValues));
-            if (knobSize.y > height) {
-                knobSize.y = height;
+            float height = backSize.Vector.Y;
+            knobPos.Vector.X = backPos.Vector.X;
+            knobPos.Vector.Y = backPos.Vector.Y + height * (static_cast<float>(mValue) / static_cast<float>(mNumValues));
+            knobSize.Vector.X = backSize.Vector.X;
+            knobSize.Vector.Y = height * (static_cast<float>(mPage) / static_cast<float>(mNumValues));
+            if (knobSize.Vector.Y > height) {
+                knobSize.Vector.Y = height;
             }
         }
         if (mpUpArrow != 0) {
@@ -108,12 +108,12 @@ void cUIScrollBar::setValues(int pos, int page, int range)
             }
         }
     } else {
-        knobPos.y = backPos.y;
-        knobPos.x = backPos.x;
-        knobSize.x = backSize.x;
-        knobSize.y = backSize.y;
+        knobPos.Vector.Y = backPos.Vector.Y;
+        knobPos.Vector.X = backPos.Vector.X;
+        knobSize.Vector.X = backSize.Vector.X;
+        knobSize.Vector.Y = backSize.Vector.Y;
     }
-    if (knobSize.y == backSize.y) {
+    if (knobSize.Vector.Y == backSize.Vector.Y) {
         switch (mUnknown88) {
         case 0:
             setScrollVisibile(false);

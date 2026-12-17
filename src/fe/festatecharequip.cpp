@@ -141,14 +141,14 @@ INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
 cFEStateCharEquip::cFEStateCharEquip(cUIEngine* pEngine, char userNum, bool inStore, bool canSwitchMode)
     : cFEState(pEngine)
 {
-    mCharPos.x = -105.0f;
-    mCharPos.y = -100.0f;
-    mCharPos.z = -80.0f;
-    mBoardPos.x = cfm_sav::FE_EquipScreen_kBoardFarPosition_X;
-    mBoardPos.y = cfm_sav::FE_EquipScreen_kBoardFarPosition_Y;
-    mBoardPos.z = -232.0f;
-    mCharPos.w = 1.0f;
-    mBoardPos.w = 1.0f;
+    mCharPos.Vector.X = -105.0f;
+    mCharPos.Vector.Y = -100.0f;
+    mCharPos.Vector.Z = -80.0f;
+    mBoardPos.Vector.X = cfm_sav::FE_EquipScreen_kBoardFarPosition_X;
+    mBoardPos.Vector.Y = cfm_sav::FE_EquipScreen_kBoardFarPosition_Y;
+    mBoardPos.Vector.Z = -232.0f;
+    mCharPos.Vector.W = 1.0f;
+    mBoardPos.Vector.W = 1.0f;
     setHashName(0xE);
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
@@ -1456,10 +1456,10 @@ void cFEStateCharEquip::update3DPositions()
         const t4Vector& yAxis = t4Vector::YAxis;
         const t4Vector& zAxis = t4Vector::ZAxis;
         tquat& rotation = static_cast<tquat&>(pose.Q);
-        rotation.x = 0.0f;
-        rotation.w = 1.0f;
-        rotation.y = 0.0f;
-        rotation.z = 0.0f;
+        rotation.Vector.X = 0.0f;
+        rotation.Vector.W = 1.0f;
+        rotation.Vector.Y = 0.0f;
+        rotation.Vector.Z = 0.0f;
         pose.P = mCharPos;
         float zero = 0.0f;
         rotation.rotate(xAxis, zero);
@@ -1467,10 +1467,10 @@ void cFEStateCharEquip::update3DPositions()
         rotation.rotate(zAxis, deg2rad(angle + 80.0f));
         rider->setPose(pose);
         pose.P = mBoardPos;
-        rotation.w = 1.0f;
-        rotation.x = zero;
-        rotation.y = zero;
-        rotation.z = zero;
+        rotation.Vector.W = 1.0f;
+        rotation.Vector.X = zero;
+        rotation.Vector.Y = zero;
+        rotation.Vector.Z = zero;
         mBoardRotation += 1.0f;
         if (mBoardRotation >= 360.0f) {
             mBoardRotation -= 360.0f;

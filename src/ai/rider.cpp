@@ -533,13 +533,13 @@ static inline bool isLoadDone(tRiderLoader* loader)
 static inline tquat invertRotation(const tquat& q)
 {
     tquat result;
-    result.w = q.w;
-    result.x = q.x;
-    result.y = q.y;
-    result.z = q.z;
-    result.x = -result.x;
-    result.y = -result.y;
-    result.z = -result.z;
+    result.Vector.W = q.Vector.W;
+    result.Vector.X = q.Vector.X;
+    result.Vector.Y = q.Vector.Y;
+    result.Vector.Z = q.Vector.Z;
+    result.Vector.X = -result.Vector.X;
+    result.Vector.Y = -result.Vector.Y;
+    result.Vector.Z = -result.Vector.Z;
     return result;
 }
 
@@ -910,7 +910,7 @@ void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, 
 
     t4Vector ipos = pos;
     t4Vector inorm = t4Vector::ZAxis;
-    float heading = EA::Math::fATan2(desFront.y, desFront.x);
+    float heading = EA::Math::fATan2(desFront.Vector.Y, desFront.Vector.X);
     IntersectRIDList[0] = tResourceID::Invalid();
 
     if (height >= 0.0f) {
@@ -934,10 +934,10 @@ void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, 
         EA::Math::fSinCos((heading - EA::Math::kPi / 2.0f) * 0.5f, s, c);
         const t4Vector& axis = t4Vector::ZAxis;
         tQuaternion q;
-        q.w = c;
-        q.y = s * axis.y;
-        q.x = s * axis.x;
-        q.z = s * axis.z;
+        q.Vector.W = c;
+        q.Vector.Y = s * axis.Vector.Y;
+        q.Vector.X = s * axis.Vector.X;
+        q.Vector.Z = s * axis.Vector.Z;
         Orientation.Q = q;
     }
     UseBoardOrientation = false;
@@ -1030,15 +1030,15 @@ void cRider::putAtDropOffBC()
 {
     tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Session, AIIndex);
     t4Vector direction;
-    direction.x = start->Dir.x;
-    direction.y = start->Dir.y;
-    direction.z = start->Dir.z;
-    direction.w = 0.0f;
+    direction.Vector.X = start->Dir.Vector.X;
+    direction.Vector.Y = start->Dir.Vector.Y;
+    direction.Vector.Z = start->Dir.Vector.Z;
+    direction.Vector.W = 0.0f;
     t4Vector position;
-    position.x = start->Pos.x;
-    position.y = start->Pos.y;
-    position.z = start->Pos.z;
-    position.w = 1.0f;
+    position.Vector.X = start->Pos.Vector.X;
+    position.Vector.Y = start->Pos.Vector.Y;
+    position.Vector.Z = start->Pos.Vector.Z;
+    position.Vector.W = 1.0f;
     position += direction * getStartGateHorizOffset();
     putAt(position, direction, cfm_sav::AI_PathFollowing_kFirstTimeWCDropHeight, kAID_AirCycle);
 }
@@ -1050,8 +1050,8 @@ INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 void cRider::putAtStartpoint(int StartpointID, tPathStartType StartpointType)
 {
     tPathStartpoint* start = gPaths.getStartpoint(StartpointType, StartpointID);
-    t4Vector position(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
-    t4Vector direction(start->Dir.x, start->Dir.y, start->Dir.z, 1.0f);
+    t4Vector position(start->Pos.Vector.X, start->Pos.Vector.Y, start->Pos.Vector.Z, 1.0f);
+    t4Vector direction(start->Dir.Vector.X, start->Dir.Vector.Y, start->Dir.Vector.Z, 1.0f);
     RiderMetrix->evReset(true);
     setControlState(CS_Cruise);
     setMotionState(MS_Ground);
@@ -1068,7 +1068,7 @@ void cRider::cleanupAfterPutAt(bool resetCamera)
     t4Vector front = Transform.getYAxis();
     RiderAnim->getCurrentAnimSequence(kSEQR_Body)->TimeScale = 0.0f;
     Velocity = front * (30.0f * (100.0f / 3.6f));
-    Velocity.z = 0.0f;
+    Velocity.Vector.Z = 0.0f;
     RiderHandler->resetRiderFX();
     if (resetCamera) {
         SSXApp->Game->ViewMan->getView(0)->Controller->snap(getAIIndex());
@@ -1085,7 +1085,7 @@ void cRider::rotateOrientation(const t4Vector& axis, float angle)
     float sine;
     float cosine;
     EA::Math::fSinCos(angle * 0.5f, sine, cosine);
-    Orientation.Q = tQuaternion(cosine, sine * axis.x, sine * axis.y, sine * axis.z) * Orientation.Q;
+    Orientation.Q = tQuaternion(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z) * Orientation.Q;
     updateOrientationImplicit();
 }
 #endif
@@ -1126,7 +1126,7 @@ void cRider::updateBoundBox(t4Vector* pRiderPos)
     BoundBox.add(*pRiderPos - front * length - side * width - up * 50.0f);
 
     BoundSphere = *pRiderPos;
-    BoundSphere.w = 250.0f;
+    BoundSphere.Vector.W = 250.0f;
 }
 #endif
 
@@ -1218,9 +1218,9 @@ void cRider::doLegIK(tLegInfo& leg, const tPose& targetFootPose, float frac)
         foot->Q = static_cast<const tquat&>(foot->Q).slerp(frac, static_cast<const tquat&>(targetFootPose.Q));
     }
     tPose* poses = AnimModel->getSkelPose();
-    float thighLength = AnimModel->getBoneOffset(leg.CalfSkelIndex).x;
+    float thighLength = AnimModel->getBoneOffset(leg.CalfSkelIndex).Vector.X;
     tPose* calf = &poses[leg.CalfSkelIndex];
-    float calfLength = AnimModel->getBoneOffset(leg.FootSkelIndex).x;
+    float calfLength = AnimModel->getBoneOffset(leg.FootSkelIndex).Vector.X;
     tPose* thigh = &poses[leg.ThighSkelIndex];
     t4Vector toFoot = foot->P - thigh->P;
     float cosKnee = ((toFoot * toFoot - thighLength * thighLength - calfLength * calfLength) * 0.5f) /
@@ -1833,7 +1833,7 @@ void cRider::updateSplit11()
         SectionID =
             SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_bfRID.m_uiSectionID);
     }
-    cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.x, SurfacePos.y, -99999.0f);
+    cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.Vector.X, SurfacePos.Vector.Y, -99999.0f);
     static_cast<cPlayerLights*>(RiderHandler)->Clear();
 }
 #endif
@@ -1847,7 +1847,7 @@ void cRider::updateSplit12()
     cAudioInterface::bxAudio()->UpdateAudioWorldPainter(this);
     if (isGroundNormalValid()) {
         t2Vector horizontal(GroundNormal);
-        float angle = EA::Math::fATan2(~horizontal, GroundNormal.z);
+        float angle = EA::Math::fATan2(~horizontal, GroundNormal.Vector.Z);
         float delta = angle - VertAngle;
         if (delta > EA::Math::kPi) {
             delta -= EA::Math::kPi * 2.0f;
@@ -1870,7 +1870,7 @@ void cRider::alignRiderAxis(const t4Vector& desUp, const t4Vector& desFront, flo
     target.prerotateto(static_cast<const tquat&>(Orientation.Q).getZAxis(), desUp);
     if (desFront != t4Vector::Zero) {
         t4Vector local = target.invxform(desFront);
-        target.prerotate(desUp, -EA::Math::fATan2(local.x, local.y));
+        target.prerotate(desUp, -EA::Math::fATan2(local.Vector.X, local.Vector.Y));
     }
 
     tquat delta = target * static_cast<const tquat&>(Orientation.Q).invert();
@@ -1882,7 +1882,7 @@ void cRider::alignRiderAxis(const t4Vector& desUp, const t4Vector& desFront, flo
     {
         float s, c;
         EA::Math::fSinCos(angle * 0.5f, s, c);
-        delta = tQuaternion(c, s * turnAxis.x, s * turnAxis.y, s * turnAxis.z);
+        delta = tQuaternion(c, s * turnAxis.Vector.X, s * turnAxis.Vector.Y, s * turnAxis.Vector.Z);
     }
     static_cast<tquat&>(Orientation.Q) = delta * Orientation.Q;
     updateOrientationImplicit();
@@ -1897,7 +1897,7 @@ void cRider::updateLOD()
 {
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     t4Vector viewPos = view * getPosition();
-    float depth = viewPos.z;
+    float depth = viewPos.Vector.Z;
     float sinFov;
     float cosFov;
     EA::Math::fSinCos(cGraphicsMan::TheGraphicsMan->GetViewportFOV(), sinFov, cosFov);
@@ -2094,8 +2094,8 @@ extern "C" void func_00122680()
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(5);
         font->setShadowOffset(t2Vector(2.0f, 2.0f));
         t2Vector none;
-        none.y = 0.0f;
-        none.x = 0.0f;
+        none.Vector.Y = 0.0f;
+        none.Vector.X = 0.0f;
         font->setShadowOffset(none);
         tARGB colour; // unused: retail's frame has room for it
         cGraphicsMan::TheGraphicsMan->PopView();
@@ -2160,10 +2160,10 @@ INCLUDE_ASM("ai/rider", getEventStartPos__6cRider);
 t4Vector cRider::getEventStartPos() return pos
 {
     tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, AIIndex);
-    pos.x = start->Pos.x;
-    pos.y = start->Pos.y;
-    pos.z = start->Pos.z;
-    pos.w = 1.0f;
+    pos.Vector.X = start->Pos.Vector.X;
+    pos.Vector.Y = start->Pos.Vector.Y;
+    pos.Vector.Z = start->Pos.Vector.Z;
+    pos.Vector.W = 1.0f;
 }
 #endif
 
@@ -2753,8 +2753,8 @@ void cRider::SetNISGroundVectors(t4Vector* pRiderPos)
     LastGroundNormal = GroundNormal;
     if (param > 0.0f && ti.Patch != 0) {
         PatchRID = ti.Patch->m_RID;
-        PatchUV.x = ti.u;
-        PatchUV.y = ti.v;
+        PatchUV.Vector.X = ti.u;
+        PatchUV.Vector.Y = ti.v;
         SurfaceFlags = ti.Patch->m_sSurfaceFlags;
     } else {
         PatchRID = tResourceID::Invalid();
@@ -2886,9 +2886,9 @@ void cRider::DoInSeqAnimUpdate(tSSXFrameActor* pFrameInfo, float currFrame, floa
         Velocity = boardPose->P - prevBoardPos;
     }
     if (frameDelta > 0.0f) {
-        Velocity.x /= frameDelta;
-        Velocity.y /= frameDelta;
-        Velocity.z /= frameDelta;
+        Velocity.Vector.X /= frameDelta;
+        Velocity.Vector.Y /= frameDelta;
+        Velocity.Vector.Z /= frameDelta;
     }
 
     cAnimSequence* sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
@@ -2902,7 +2902,7 @@ void cRider::DoInSeqAnimUpdate(tSSXFrameActor* pFrameInfo, float currFrame, floa
 
     tPose* hipPose = &AnimModel->getSkelPose()[HipSkelIndex];
     t4Vector center = hipPose->P;
-    center.z = Orientation.P.z;
+    center.Vector.Z = Orientation.P.Vector.Z;
     updateBoundBox(&center);
     updateCollideInfo();
 }
@@ -3080,11 +3080,11 @@ void cRider::updateWind()
         if (speed >= 10.0f * (100.0f / 3.6f)) {
             float angle = deg2rad(cRenderStateMan::WindRotation(static_cast<eRenderStateQueryId>(AIIndex)));
             t4Vector direction;
-            direction.z = 0.0f;
-            direction.w = 0.0f;
-            cSinCosTable::sincos(angle, direction.y, direction.x);
+            direction.Vector.Z = 0.0f;
+            direction.Vector.W = 0.0f;
+            cSinCosTable::sincos(angle, direction.Vector.Y, direction.Vector.X);
             float deficit = speed - Velocity * direction;
-            if (deficit > direction.z) { // retail compares with the stored zero z, not a constant
+            if (deficit > direction.Vector.Z) { // retail compares with the stored zero z, not a constant
                 t4Vector boost = direction * deficit * (0.9f * (1.0f / 60.0f));
                 applyBoost(boost);
             }
@@ -3109,8 +3109,8 @@ unsigned int cRider::syncCheckSum()
         float Value;
         unsigned int Bits;
     } checkSum;
-    float position = Orientation.P.x + Orientation.P.y + Orientation.P.z;
-    checkSum.Value = position + (Orientation.Q.x + Orientation.Q.y + Orientation.Q.z + Orientation.Q.w);
+    float position = Orientation.P.Vector.X + Orientation.P.Vector.Y + Orientation.P.Vector.Z;
+    checkSum.Value = position + (Orientation.Q.Vector.X + Orientation.Q.Vector.Y + Orientation.Q.Vector.Z + Orientation.Q.Vector.W);
     return checkSum.Bits;
 }
 #endif
