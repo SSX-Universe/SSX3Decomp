@@ -285,7 +285,7 @@ INCLUDE_RODATA("fe/all_in_one_fe", _vt$12cDebugScreen);
 
 INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cAppModule);
 
-INCLUDE_RODATA("fe/all_in_one_fe", D_0046D9B8);
+INCLUDE_RODATA("fe/all_in_one_fe", kStatsCourses);
 
 INCLUDE_RODATA("fe/all_in_one_fe", D_0046DB88);
 
