@@ -506,7 +506,7 @@ void cSetupMan::selectRow(int row)
         }
         tSetupMsg msg(type, row, mState);
         sendMessage(&msg, sizeof(msg));
-        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row));
+        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(0, row));
     }
 }
 #endif
@@ -529,7 +529,7 @@ void cSetupMan::setSetting(int row, int value)
         }
         tSetupMsg msg(type, row, value);
         sendMessage(&msg, sizeof(msg));
-        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value));
+        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(0, row, value));
     }
 }
 #endif

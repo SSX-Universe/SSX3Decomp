@@ -1678,9 +1678,9 @@ void cDebugLobbyScreen::joinRoom(const char* room)
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", closeLobbyMenus__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", selectUser__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::closeLobbyMenus()
+void cDebugLobbyScreen::selectUser(int user)
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {

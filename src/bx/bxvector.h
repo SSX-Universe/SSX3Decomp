@@ -102,6 +102,8 @@ private:
         memmove(result, first, (last - first) * sizeof(T));
         return result + (last - first);
     }
+    // SGI's uninitialized_copy: a plain copy for pointer elements.
+    static T* uninitialized_copy(T* first, T* last, T* result) { return copy(first, last, result); }
     static T* copy_backward(T* first, T* last, T* result)
     {
         unsigned int n = last - first;
@@ -126,10 +128,10 @@ void vector<T, Alloc>::_M_insert_aux(T* position, const T& value)
         const unsigned int len = oldSize != 0 ? 2 * oldSize : 1;
         T* newStart = _M_allocate(len);
         T* newFinish = newStart;
-        newFinish = copy(this->_M_start, position, newStart);
+        newFinish = uninitialized_copy(this->_M_start, position, newStart);
         construct(newFinish, value);
         ++newFinish;
-        newFinish = copy(position, this->_M_finish, newFinish);
+        newFinish = uninitialized_copy(position, this->_M_finish, newFinish);
         this->_M_deallocate(this->_M_start, this->_M_end_of_storage - this->_M_start);
         this->_M_start = newStart;
         this->_M_finish = newFinish;

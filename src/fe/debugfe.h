@@ -310,7 +310,8 @@ public:
     void sendChat(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
     void createAccount(const char* first, const char* second); // closes every menu, then passes both texts on
     void openChatMenu(); // closes every menu and opens the one at 0x1534
-    void closeLobbyMenus(); // closes every menu
+    // Descriptive name: a room occupant was picked; closes every menu (user, the item's index, is not used).
+    void selectUser(int user);
 
     // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
     struct OnSelectUser {
@@ -505,9 +506,10 @@ ChatMenu<TCallback>::ChatMenu(const TCallback& callback)
     addItem(&TitleItem, -1);
     addItem(&SpaceItem, -1);
     for (int i = 0; i < 14; i++) {
-        MessageItems[i].ID = i;
-        MessageItems[i].setCaption(D_00467D70[i]);
-        addItem(&MessageItems[i], -1);
+        cCommandMenuItem* item = &MessageItems[i];
+        item->ID = i;
+        item->setCaption(D_00467D70[i]);
+        addItem(item, -1);
     }
 }
 
@@ -609,13 +611,11 @@ void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
 template <class TSelect, class TCreate, class TDelete>
 void PersonaMenu<TSelect, TCreate, TDelete>::setpersonas(LobbyMan* lobby)
 {
-    int i = 0;
-    cCommandMenuItem* item = PersonaItems;
-    cBXString* name = lobby->personas;
-    for (; i < lobby->numpersonas; i++, item++, name++) {
-        item->Caption = name->Str;
-        item->activate(1);
-        item->ID = i;
+    int i;
+    for (i = 0; i < lobby->numpersonas; i++) {
+        PersonaItems[i].setCaption(lobby->personas[i]);
+        PersonaItems[i].activate(1);
+        PersonaItems[i].ID = i;
     }
     for (; i < 4; i++) {
         PersonaItems[i].activate(0);
@@ -661,7 +661,7 @@ tMIR RoomMenu<TSelect, TChat>::onCommand(cMenuItem* item, int command)
     if (id == -2) {
         ChatCallback.Screen->openChatMenu();
     } else if (id != -1) {
-        SelectCallback.Screen->closeLobbyMenus();
+        SelectCallback.Screen->selectUser(id);
     }
     return MIR_Null;
 }

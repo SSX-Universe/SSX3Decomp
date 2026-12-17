@@ -375,11 +375,16 @@ public:
         m_pCurrentDrawState++;
     }
     void PopDrawState() { m_pCurrentDrawState--; }
+    // Before DrawStateChanged: GCC inlines only bodies it has already read (retail inlines it there).
+    sDrawState* CurrentDrawState() { return m_pCurrentDrawState; }
+    const sDrawState* CurrentDrawState() const { return m_pCurrentDrawState; } // PSP name
     // Descriptive name: true when the current draw state differs from the one last sent to the GS.
+    // The first loop indexes all four state words (Unknown0, Unknown8, UnknownC) through Unknown0, as retail's
+    // addressing shows; a reinterpret_cast to int* gives other operand orders.
     bool DrawStateChanged()
     {
         for (int i = 0; i < 4; i++) {
-            if (reinterpret_cast<int*>(CurrentDrawState())[i] != reinterpret_cast<const int*>(ActiveDrawState())[i]) {
+            if (CurrentDrawState()->Unknown0[i] != ActiveDrawState()->Unknown0[i]) {
                 return true;
             }
         }
@@ -390,8 +395,6 @@ public:
         }
         return false;
     }
-    sDrawState* CurrentDrawState() { return m_pCurrentDrawState; }
-    const sDrawState* CurrentDrawState() const { return m_pCurrentDrawState; } // PSP name
     void SetDrawLayer(int layer) { CurrentDrawState()->setDrawLayer(layer); }
     void SetPixelTest(int depthtestmode, int atestmode, unsigned int aref)
     {
@@ -428,7 +431,8 @@ public:
     // Descriptive names (no PSP or prototype counterpart): the draw state's other packed settings.
     void SetAlphaSortKey(unsigned int key)
     {
-        CurrentDrawState()->UnknownC = (CurrentDrawState()->UnknownC & 0xC0000000) | (key & 0x3FFFFFFF);
+        unsigned int mask = 0x3FFFFFFF;
+        CurrentDrawState()->UnknownC = (CurrentDrawState()->UnknownC & ~mask) | (key & mask);
     }
     int GetBlendMode() const { return static_cast<unsigned int>(CurrentDrawState()->Unknown0[1] & 0x7C) >> 2; }
     int GetAlphaSort() const { return CurrentDrawState()->Unknown0[1] & 0x3; }

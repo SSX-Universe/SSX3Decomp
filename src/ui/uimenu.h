@@ -132,7 +132,7 @@ public:
     // Moves the selection to thing; playAnim plays its gain-focus animation instead of jumping to it.
     void setSelected(cUIThing* pWidget, bool createContext);
     bool onInputChangeItem(unsigned char OldScrollItemCurrent);
-    char getSelectedIndex() const { return mScrollItemCurrent; }
+    unsigned char getSelectedIndex() const { return mScrollItemCurrent; }
     cUIThing* getSelected() const { return mpSelected; }
     unsigned char findFirstHighlightable(unsigned char startIndex);
     unsigned char reverseFindFirstHighlightable(unsigned char start);

@@ -436,7 +436,7 @@ void cFEStateCharEquip::onPopupEvent(cUIState* popup, unsigned int event)
         if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
             updatePrice();
             updateBankWidget();
-            if (removeItem(static_cast<unsigned char>(mpMenu->getSelectedIndex())))
+            if (removeItem(mpMenu->getSelectedIndex()))
                 refreshMenu(0, 1);
         }
         break;
@@ -625,7 +625,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
             return cUIThing::kDEFAULTSOUND;
         return cUIThing::kDONOTHING;
     case cUIMenu::kONNEXT: {
-        int selected = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        int selected = mpMenu->getSelectedIndex();
         if (selected < 0)
             return 0x110;
         if (selected < mNumItems) {
@@ -784,7 +784,7 @@ void cFEStateCharEquip::startLargePreviewLoad(bool delay)
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mOldPreviewTextureID);
         mOldPreviewTextureID = mPreviewTextureID;
         mPreviewTextureID = -1;
-        int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        int index = mpMenu->getSelectedIndex();
         if (index >= 0 && index < mNumItems) {
             const char* name = mItems[index]->mpPreviewName;
             if (name) {
@@ -855,7 +855,7 @@ void cFEStateCharEquip::updateHelpText()
 {
     if (mpHelpText) {
         mpHelpText->setVisible(false);
-        int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        int index = mpMenu->getSelectedIndex();
         if (index < 0 || index >= mNumItems) {
             mpHelpText->setVisible(true);
             bool inStore = mEquipMode == kEQUIP_STORE;
@@ -928,7 +928,7 @@ void cFEStateCharEquip::updateEquipInfo()
             mpSmallBoltIcon->setVisible(false);
         if (mpPointsCost)
             mpPointsCost->setVisible(false);
-        int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        int index = mpMenu->getSelectedIndex();
         int width = 0;
         if (index < mNumItems) {
             tEquipItem* item = mItems[index];
@@ -954,7 +954,7 @@ void cFEStateCharEquip::updateBuyInfo()
 {
     if (mpMenu) {
         tEquipItem* item = 0;
-        int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
+        int index = mpMenu->getSelectedIndex();
         if (index >= 0 && index < mNumItems)
             item = mItems[index];
         if (mpLargePreview) {
@@ -1386,7 +1386,7 @@ bool cFEStateCharEquip::equipSelectedItem()
 {
     if (mNumItems <= 0)
         return 0;
-    tEquipItem* item = mItems[static_cast<unsigned char>(mpMenu->getSelectedIndex())];
+    tEquipItem* item = mItems[mpMenu->getSelectedIndex()];
     if (!(item->mFlags & 4))
         return 0;
     cBEBoltInterface* bolts =

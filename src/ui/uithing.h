@@ -160,7 +160,7 @@ public:
         kORIENTATION_VERTICAL = 1,
     };
     void setOrientation(tOrientation orientation) { mAttr.mOrientation = orientation; }
-    void setWrap(bool wrap) { mAttr.mWrap = wrap; }
+    void setWrap(bool wrap) { mAttr.mWrap = wrap != 0; }
     unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
     void setScale(const t3Vector& vec) { mScale = vec; }
