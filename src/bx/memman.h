@@ -37,7 +37,7 @@ public:
 };
 
 // Moves a block to a new one of size bytes (0x00319BD8; no known name).
-void* resizeBlock(void* ptr, unsigned int size); // descriptive name
+void* resizeBlock(void* ptr, unsigned int size); // PSP name (the PSP DWARF declares it; inlined there)
 
 // new with a debug name for the memory tracker (cMemMan). flags and align as for the array form below.
 void* operator new(unsigned int size, const char* name, int flags, int align);

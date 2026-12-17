@@ -33,12 +33,12 @@ void USTR_strcpyA(unsigned short* dest, const char* src);
 void USTR_strcpyW(char* dest, const unsigned short* src);
 void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list args);
 void USTR_sprintf(unsigned short* dest, const unsigned short* format, ...);
-// USTR_vsprintf's number writers (unnamed): each writes backwards from end and returns the first
+// USTR_vsprintf's number writers (PSP names): each writes backwards from end and returns the first
 // character. Unsigned, signed (magnitude only) and floating point.
-unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
+unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
                               const unsigned short* digits);
-unsigned short* output_signed(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
-unsigned short* output_float(unsigned short* end, double value, int precision);
+unsigned short* format_int(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
+unsigned short* format_double(unsigned short* end, double value, int precision);
 
 #ifdef __cplusplus
 }

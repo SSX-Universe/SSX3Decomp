@@ -54,11 +54,11 @@ extern "C" {
 void func_002516F0(void);
 int func_00251CF0(void);
 int func_00251CF8(void);
-void* _MEM_alloc(const char* name, int size, int flags);
+void* _MEM_alloc(const char* name, int size, int flags); // PSP name (DWARF declaration)
 void* MEM_allocz(const char* name, int size, int flags); // MoH/FIFA 2005 name (it follows MEM_alloc there too)
-void* _MEM_allocz(const char* name, int size, int flags); // descriptive name
+void* _MEM_allocz(const char* name, int size, int flags); // PSP name (DWARF declaration)
 void* MEM_allocsize(int size); // PSP name
-void* _MEM_allocsize(int size); // descriptive name (the _MEM_ twin of MEM_allocsize)
+void* _MEM_allocsize(int size); // PSP name (DWARF declaration); the _MEM_ twin of MEM_allocsize
 void* func_002530A0(int size);
 void* func_002530D0(int size);
 // Fills in a block header (PSP signature). The name and the fourth argument aren't used on the PS2.
@@ -83,7 +83,7 @@ void* MEM_alloc(const char* name, int size, int flags);
 // Allocates a named block whose address plus offset is a multiple of align.
 void* MEM_allocalign(const char* name, int size, int align, int offset, int flags);
 int MEM_free(void* ptr);
-int _MEM_free(void* ptr); // descriptive name (MEM_free here only calls operator delete[]); frees a block, merging it with free neighbours
+int _MEM_free(void* ptr); // PSP name (DWARF declaration); MEM_free here only calls operator delete[]; frees a block, merging it with free neighbours
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
 // MEM_move with the source first (bcopy order).

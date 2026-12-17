@@ -3,10 +3,10 @@
 #include "stdlib.h"
 #include "string.h"
 
-INCLUDE_ASM("realcore/std/cmn/ustrspf", output_unsigned);
+INCLUDE_ASM("realcore/std/cmn/ustrspf", format_uint);
 #ifdef SKIP_ASM
 // Writes value in the given base backwards from end, using digits; returns the first character.
-unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
+unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
                               const unsigned short* digits)
 {
     if (value == 0) {
@@ -21,22 +21,22 @@ unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigne
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/ustrspf", output_signed);
+INCLUDE_ASM("realcore/std/cmn/ustrspf", format_int);
 #ifdef SKIP_ASM
 // Writes the digits of value's magnitude backwards from end.
-unsigned short* output_signed(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
+unsigned short* format_int(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
 {
     if (value < 0) {
         value = -value;
     }
-    return output_unsigned(end, value, base, digits);
+    return format_uint(end, value, base, digits);
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/ustrspf", output_float);
+INCLUDE_ASM("realcore/std/cmn/ustrspf", format_double);
 #ifdef SKIP_ASM
 // Writes the number backwards from end as wide characters.
-unsigned short* output_float(unsigned short* end, double value, int decimals)
+unsigned short* format_double(unsigned short* end, double value, int decimals)
 {
     int point;
     int sign;
@@ -78,16 +78,16 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
     // The three float styles all go through the same writer.
     if (flags & 0x40) {
         if (flags & 0x80) {
-            s = output_float(s, value, precision);
+            s = format_double(s, value, precision);
         } else if (flags & 0x100) {
-            s = output_float(s, value, precision);
+            s = format_double(s, value, precision);
         } else {
-            s = output_float(s, value, precision);
+            s = format_double(s, value, precision);
         }
     } else if (flags & 0x20) {
-        s = output_unsigned(s, (unsigned int)value, base, digits);
+        s = format_uint(s, (unsigned int)value, base, digits);
     } else {
-        s = output_signed(s, (int)value, base, digits);
+        s = format_int(s, (int)value, base, digits);
     }
 
     if ((flags & 0x18) == 8) {

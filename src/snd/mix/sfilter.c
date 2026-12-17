@@ -49,10 +49,10 @@ void SFILTER_remove(SFILTERNODE** head, SFILTERNODE* node)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfilter", SFILTER_release);
+INCLUDE_ASM("snd/mix/sfilter", SFILTER_destroy);
 #ifdef SKIP_ASM
-// Runs a node's restore function, if it has one (name unknown).
-int SFILTER_release(SFILTERNODE* node)
+// Runs a node's restore function, if it has one (PSP name).
+int SFILTER_destroy(SFILTERNODE* node)
 {
     if (node->restorefn != 0) {
         node->restorefn(node);
@@ -61,16 +61,16 @@ int SFILTER_release(SFILTERNODE* node)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfilter", SFILTER_releasegraph);
+INCLUDE_ASM("snd/mix/sfilter", SFILTER_cleanup);
 #ifdef SKIP_ASM
-// Calls each node's restore function after those of its two inputs, marking it clean (name unknown).
-void SFILTER_releasegraph(SFILTERNODE* node)
+// Calls each node's restore function after those of its two inputs, marking it clean (PSP name).
+void SFILTER_cleanup(SFILTERNODE* node)
 {
     if (node->pfnnext && !node->pfnnext->clean) {
-        SFILTER_releasegraph(node->pfnnext);
+        SFILTER_cleanup(node->pfnnext);
     }
     if (node->pfnnext2 && !node->pfnnext2->clean) {
-        SFILTER_releasegraph(node->pfnnext2);
+        SFILTER_cleanup(node->pfnnext2);
     }
     if (node->restorefn) {
         node->restorefn(node);

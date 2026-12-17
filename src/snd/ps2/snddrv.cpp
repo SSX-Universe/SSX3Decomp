@@ -1159,7 +1159,7 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
     } else {
         float level = chan->finalvol * chan->Unknown62[bus] / 32767.0f;
         for (i = 0; i < chan->numchan; i++) {
-            MIX_setfxsendlevel(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), bus, level);
+            SNDMIX_setwetgain(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), bus, level);
         }
     }
     return 0;

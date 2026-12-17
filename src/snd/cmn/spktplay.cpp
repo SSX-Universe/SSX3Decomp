@@ -300,9 +300,9 @@ int SNDPKTPLAY_framesoutstanding(int chan)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_outstandingframes);
+INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_hardwareframesoutstanding);
 #ifdef SKIP_ASM
-int SNDPKTPLAYI_outstandingframes(int chan)
+int SNDPKTPLAY_hardwareframesoutstanding(int chan)
 {
     return sndpps.ppc[chan]->outstandingframes;
 }
