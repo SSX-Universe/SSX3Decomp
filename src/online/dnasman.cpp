@@ -102,7 +102,7 @@ INCLUDE_ASM("online/dnasman", reset__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::reset()
 {
-    Unknown18 = -1;
+    FileRequest = -1;
     ElfData = 0;
     ElfDataSize = 0;
     AuthData = 0;
@@ -123,10 +123,10 @@ void tDNASAuth::loadOverlay(int unknown)
 {
     Unknown20 = unknown;
     Unknown14 = 0;
-    Unknown1C = 0;
+    Authenticated = 0;
     State = 1;
     ElfData = new ("ElfData", 0x4000100, 0) char[0x195000];
-    Unknown18 = ASYNCFILE_loadat("OVERLAY.DAT", ElfData, 0x195000);
+    FileRequest = ASYNCFILE_loadat("OVERLAY.DAT", ElfData, 0x195000);
 }
 #endif
 
@@ -134,16 +134,16 @@ INCLUDE_ASM("online/dnasman", start__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::start()
 {
-    Unknown1C = 0;
+    Authenticated = 0;
     MEM_fill(&Param, 0, sizeof(Param));
-    Param.Unknown48 = AuthData;
-    Param.Unknown4C = AuthDataSize;
+    Param.AuthData = AuthData;
+    Param.AuthDataSize = AuthDataSize;
     Param.Unknown6C = 0;
     Param.Unknown68 = 0;
     Param.Key = gDNASAuthKey;
-    Param.Unknown60 = sizeof(gDNASAuthKey);
-    strcpy(Param.Unknown74, NetConnMAC());
-    strcpy(Param.Unknown84, "SLUS_20772");
+    Param.KeySize = sizeof(gDNASAuthKey);
+    strcpy(Param.MACAddress, NetConnMAC());
+    strcpy(Param.ProductCode, "SLUS_20772");
     Param.Unknown94 = 0;
     Param.Unknown98 = Unknown20;
     Param.Unknown9C = 1;
@@ -203,13 +203,13 @@ INCLUDE_ASM("online/dnasman", loadAuthData__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::loadAuthData()
 {
-    if (ASYNCFILE_getstatus(Unknown18) == 1) {
+    if (ASYNCFILE_getstatus(FileRequest) == 1) {
         ElfDataSize = 0;
-        ASYNCFILE_release(Unknown18, 0, &ElfDataSize);
+        ASYNCFILE_release(FileRequest, 0, &ElfDataSize);
         if (ElfData && ElfDataSize > 0) {
             if (DirtyDnasInit(ElfData, ElfDataSize) >= 0) {
                 AuthData = new ("AuthData", 0x4000100, 0) unsigned char[0x10000];
-                Unknown18 = ASYNCFILE_loadat("CONFIG.DAT", AuthData, 0x10000);
+                FileRequest = ASYNCFILE_loadat("CONFIG.DAT", AuthData, 0x10000);
                 State = 2;
             }
         }
@@ -225,9 +225,9 @@ INCLUDE_ASM("online/dnasman", decodeAuthData__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::decodeAuthData()
 {
-    if (ASYNCFILE_getstatus(Unknown18) == 1) {
+    if (ASYNCFILE_getstatus(FileRequest) == 1) {
         AuthDataSize = 0;
-        ASYNCFILE_release(Unknown18, 0, &AuthDataSize);
+        ASYNCFILE_release(FileRequest, 0, &AuthDataSize);
         if (AuthData && AuthDataSize > 0) {
             State = 3;
             char key[4];
@@ -247,18 +247,18 @@ INCLUDE_ASM("online/dnasman", updateAuth__9tDNASAuth);
 void tDNASAuth::updateAuth()
 {
     if (DirtyDnasUpdate(Unknown14) == 0) {
-        MEM_fill(&Unknown0C4, 0, sizeof(Unknown0C4));
-        int result = DirtyDnasStop(&Unknown0C4);
-        Unknown450[0] = 0;
-        Unknown650[0] = 0;
-        Unknown850[0] = 0;
-        USTR_copy(Unknown450, Unknown0C4.Unknown008);
-        USTR_copy(Unknown650, Unknown0C4.Unknown048);
-        USTR_copy(Unknown850, Unknown0C4.Unknown148);
+        MEM_fill(&Result, 0, sizeof(Result));
+        int result = DirtyDnasStop(&Result);
+        Body[0] = 0;
+        Footer[0] = 0;
+        Title[0] = 0;
+        USTR_copy(Body, Result.Body);
+        USTR_copy(Footer, Result.Footer);
+        USTR_copy(Title, Result.Title);
         if (result == 0) {
-            Unknown1C = 1;
+            Authenticated = 1;
         } else {
-            Unknown1C = 0;
+            Authenticated = 0;
         }
         State = 5;
     }

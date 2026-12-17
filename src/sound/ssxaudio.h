@@ -297,12 +297,12 @@ public:
     // Unnamed: marks a first time on the peak as over and sets the flag the next one reads.
     void func_002BAD30()
     {
-        Unknown5790 = 0;
+        mFirstTimeOnPeak = 0;
         Unknown6254 = 1;
         Unknown578C = 1;
     }
     int func_002BAD48() { return Unknown578C; }
-    int GetFirstTimeOnPeak() { return Unknown5790; }
+    int GetFirstTimeOnPeak() { return mFirstTimeOnPeak; }
     int GetRadioModeID() { return mRadioModeID; }
     unsigned long GetRadioPlayList() { return mRadioPlayList; }
     int GetNumPlayLists() { return mNumPlayLists; }
@@ -477,7 +477,7 @@ public:
     /* 0x5784 */ int Unknown5784;
     /* 0x5788 */ int Unknown5788;
     /* 0x578C */ int Unknown578C;
-    /* 0x5790 */ int Unknown5790;
+    /* 0x5790 */ int mFirstTimeOnPeak; // descriptive name from the July 17 accessor GetFirstTimeOnPeak
     /* 0x5794 */ int Unknown5794; // cleared by PlayDJRadioBigIntro
     /* 0x5798 */ int Unknown5798; // the announcement to play next, or -1
     /* 0x579C */ int Unknown579C[23]; // per location: isFirstTimeOnTrack, filled by InGameInit

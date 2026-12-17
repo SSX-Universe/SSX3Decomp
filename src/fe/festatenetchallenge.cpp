@@ -2422,9 +2422,9 @@ INCLUDE_ASM("fe/festatenetchallenge", onKeyboardDone__16cFEStateChatRoom);
 #ifdef SKIP_ASM
 void cFEStateChatRoom::onKeyboardDone()
 {
-    switch (Unknown69C->miMiscData) {
+    switch (KeyboardPopup->miMiscData) {
     case 4:
-        LobbyMan::mLobbyMan->sendChat(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        LobbyMan::mLobbyMan->sendChat(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         break;
     case 2: {
         if (!BuddyMan::mBuddyMan) {
@@ -2437,7 +2437,7 @@ void cFEStateChatRoom::onKeyboardDone()
             LobbyMan::mLobbyMan->disconnect();
         }
         BuddyMan* buddy = BuddyMan::mBuddyMan;
-        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         break;
     }
     }
@@ -2524,7 +2524,7 @@ void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int e
         break;
     }
     case 0x13: {
-        Unknown6C4 = 0;
+        PlayerOptionsShown = 0;
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->reportAbuse(getSelectedPlayer());
         cScreenPopup* popup = createPopup();
@@ -2595,11 +2595,11 @@ bool cFEStateChatRoom::onInputBegin(cUIInput* input)
 {
     if (input->isLShift1()) {
         openKeyboard(0, GetHashValue32("kT_POPUP235Chat"), "", false, 4, 0x3F);
-        static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true,
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->meType = 0;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeQuickKeyRow(true);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true,
                                                                 eKeyStateType_Both);
-        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = true;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->mbReferEventsToParent = true;
         return true;
     }
     return false;

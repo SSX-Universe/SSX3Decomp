@@ -62,10 +62,10 @@ char D_004A1A48[] = "SZ3";
 
 INCLUDE_ASM("fe/festatenetmessenger", __20cFEStateNetMessengerP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-cFEStateNetMessenger::cFEStateNetMessenger(cUIEngine* engine, cUIState* parentState) : cFEStateNet(engine, parentState), Unknown6DC(0)
+cFEStateNetMessenger::cFEStateNetMessenger(cUIEngine* engine, cUIState* parentState) : cFEStateNet(engine, parentState), LastRefresh(0)
 {
-    Unknown6F4 = 0;
-    Unknown6F8 = -1;
+    ScrollOffset = 0;
+    PendingSelection = -1;
     setHashName(0x46);
 }
 #endif
@@ -107,10 +107,10 @@ INCLUDE_ASM("fe/festatenetmessenger", onUpdate__20cFEStateNetMessenger);
 void cFEStateNetMessenger::onUpdate()
 {
     int frame = cAppMan::TheAppMan->TimerTick;
-    if (static_cast<unsigned int>(frame - Unknown6DC - 1) < 59) {
+    if (static_cast<unsigned int>(frame - LastRefresh - 1) < 59) {
         cFEStateNet::onUpdate();
     } else {
-        Unknown6DC = frame;
+        LastRefresh = frame;
         redrawList();
         cFEStateNet::onUpdate();
     }
@@ -140,7 +140,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onInputBegin__20cFEStateNetMessengerP8cUII
 bool cFEStateNetMessenger::onInputBegin(cUIInput* input)
 {
     if (input->isLShift1()) {
-        setSelectedRow(Unknown6F8);
+        setSelectedRow(PendingSelection);
         return true;
     }
     return false;
@@ -174,7 +174,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetMenu__20cFEStateNetMessengerP7cUIM
 int cFEStateNetMessenger::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
-        Unknown6F4 = item;
+        ScrollOffset = item;
         redrawList();
         return cUIThing::kDONOTHING;
     }
@@ -228,10 +228,10 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONMISC:
         openKeyboard(0, GetHashValue32("kT_231FindPlayer"), "", false, 1, 0x10);
-        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
-        static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false,
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->mbReferEventsToParent = 1;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->mbDisableForFirst = true;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_APOS, false,
                                                                 eKeyStateType_Both);
         break;
     case cUIState::kONNEXT: {
@@ -253,9 +253,9 @@ void cFEStateNetMessenger::onWidgetEvent(cUIThing* widget, unsigned int event)
             char name[0x20];
             sprintf(name, "persona%02d", i);
             if (widget->getHashName() == GetHashValue32(name)) {
-                showBuddyInfo(i + Unknown6F4);
+                showBuddyInfo(i + ScrollOffset);
                 showXButton(i);
-                setScrollButton(i + Unknown6F4, Unknown6E4.size());
+                setScrollButton(i + ScrollOffset, Names.size());
                 colourRow(i, true);
                 break;
             }
@@ -301,7 +301,7 @@ INCLUDE_ASM("fe/festatenetmessenger", getListIndex__20cFEStateNetMessengeri);
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::getListIndex(int index)
 {
-    return Unknown6F4 + index;
+    return ScrollOffset + index;
 }
 #endif
 
@@ -310,14 +310,14 @@ INCLUDE_ASM("fe/festatenetmessenger", onKeyboardDone__20cFEStateNetMessenger);
 // Acts on what the keyboard popup entered.
 void cFEStateNetMessenger::onKeyboardDone()
 {
-    cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(Unknown69C);
+    cKeyboardPopup* keyboard = static_cast<cKeyboardPopup*>(KeyboardPopup);
     switch (keyboard->miMiscData) {
     case 1:
         findUser(keyboard->mszEditString);
         break;
     case 2: {
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
-        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(getSelectedPlayer(), static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         break;
     }
     }
@@ -345,7 +345,7 @@ void cFEStateNetMessenger::findUser(const char* name)
         popup->info.miMiscData = 0x807;
         popup->info.setLayerOffset(3);
         showPopup(popup);
-        Unknown6D4 = name;
+        SearchName = name;
         LobbyMan::mLobbyMan->findPlayer(name);
     }
 }
@@ -356,8 +356,8 @@ INCLUDE_ASM("fe/festatenetmessenger", onUserFoundPopupEvent__20cFEStateNetMessen
 void cFEStateNetMessenger::onUserFoundPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
-        if (strcasecmp(LobbyMan::mLobbyMan->currentpersona, Unknown6D0) != 0) {
-            setSelectedPlayer(Unknown6D0);
+        if (strcasecmp(LobbyMan::mLobbyMan->currentpersona, FoundUser) != 0) {
+            setSelectedPlayer(FoundUser);
             showPlayerOptions(getSelectedPlayer(), 0);
         }
     } else {
@@ -473,12 +473,12 @@ INCLUDE_ASM("fe/festatenetmessenger", onUserFound__20cFEStateNetMessengerP10tUse
 #ifdef SKIP_ASM
 void cFEStateNetMessenger::onUserFound(tUserReply* reply)
 {
-    Unknown6D0 = reply->Unknown08;
-    Unknown6D8 = reply->Unknown10;
+    FoundUser = reply->Persona;
+    FoundOnline = reply->Online;
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(1);
     popup->info.setPopupTitle(GetHashValue32("kT_POPUP279UserFound"));
-    popup->info.setPopupOptionNames(0, static_cast<const char*>(Unknown6D0));
+    popup->info.setPopupOptionNames(0, static_cast<const char*>(FoundUser));
     popup->info.setLayerOffset(3);
     popup->info.miMiscData = 0x809;
     showPopup(popup);
@@ -504,11 +504,11 @@ INCLUDE_ASM("fe/festatenetmessenger", onUserNotFound__20cFEStateNetMessengerP10t
 // The reply to a user search that failed: the codes are 'inam' (a bad name) and 'iper' (no such user).
 void cFEStateNetMessenger::onUserNotFound(tUserReply* reply)
 {
-    switch (*reinterpret_cast<int*>(&reply->Unknown08)) {
+    switch (*reinterpret_cast<int*>(&reply->Persona)) {
     case 'iper': {
-        unsigned short* message = reinterpret_cast<unsigned short*>(Unknown09C);
+        unsigned short* message = reinterpret_cast<unsigned short*>(MessageBuffer);
         sprintf(message, SSXApp->getFELocale()->getString("kT_POPUP279InvalidName"),
-                static_cast<const char*>(Unknown6D4));
+                static_cast<const char*>(SearchName));
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         unsigned int title = GetHashValue32("kT_POPUP279UserNotFound");
@@ -531,7 +531,7 @@ void cFEStateNetMessenger::onUserNotFound(tUserReply* reply)
         break;
     }
     default:
-        cFEStateNet::onNetEvent(reply->Unknown00, reply);
+        cFEStateNet::onNetEvent(reply->Type, reply);
         break;
     }
 }
@@ -585,7 +585,7 @@ int cFEStateNetMessenger::onNetEvent(int event, void* data)
     case 0x10B:
     case 0x112:
     case 0x113:
-        if (!Unknown6AC) {
+        if (!ConnectionLostShown) {
             addNewBuddies();
             getNextBuddy();
             redrawList();
@@ -647,18 +647,18 @@ void cFEStateNetMessenger::getNextBuddy()
     if (BuddyMan::func_unknownInstance()->mChallengers.size() != 0
         && (name = BuddyMan::func_unknownInstance()->getChallengerName(0)) != 0) {
         cBXString copy(*name);
-        Unknown6F8 = findName(copy);
+        PendingSelection = findName(copy);
         return;
     }
     if (BuddyMan::func_unknownInstance()->getMessageCount() > 0) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(0);
         if (message) {
             cBXString copy(message->Unknown00);
-            Unknown6F8 = findName(copy);
+            PendingSelection = findName(copy);
             return;
         }
     }
-    Unknown6F8 = -1;
+    PendingSelection = -1;
 }
 #endif
 
@@ -667,12 +667,12 @@ INCLUDE_ASM("fe/festatenetmessenger", clearNames__20cFEStateNetMessenger);
 // Deletes the buddy names.
 void cFEStateNetMessenger::clearNames()
 {
-    while (!Unknown6E4.empty()) {
-        cBXString* name = Unknown6E4.back();
-        Unknown6E4.pop_back();
+    while (!Names.empty()) {
+        cBXString* name = Names.back();
+        Names.pop_back();
         delete name;
     }
-    Unknown6E4.clear();
+    Names.clear();
 }
 #endif
 
@@ -685,7 +685,7 @@ void cFEStateNetMessenger::addNewBuddies()
         for (int i = 0; i < BuddyMan::func_unknownInstance()->getRosterCount(); i++) {
             const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
             if (name && BuddyMan::func_unknownInstance()->isTemporary(name) && !isNameListed(name)) {
-                Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+                Names.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
             }
         }
     }
@@ -696,8 +696,8 @@ INCLUDE_ASM("fe/festatenetmessenger", isNameListed__20cFEStateNetMessengerPCc);
 #ifdef SKIP_ASM
 bool cFEStateNetMessenger::isNameListed(const char* name)
 {
-    for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
-        if (strcasecmp(*Unknown6E4[i], name) == 0) {
+    for (unsigned int i = 0; i < Names.size(); i++) {
+        if (strcasecmp(*Names[i], name) == 0) {
             return true;
         }
     }
@@ -709,8 +709,8 @@ INCLUDE_ASM("fe/festatenetmessenger", findName__20cFEStateNetMessengerPCc);
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::findName(const char* name)
 {
-    for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
-        if (strcasecmp(*Unknown6E4[i], name) == 0) {
+    for (unsigned int i = 0; i < Names.size(); i++) {
+        if (strcasecmp(*Names[i], name) == 0) {
             return i;
         }
     }
@@ -722,8 +722,8 @@ INCLUDE_ASM("fe/festatenetmessenger", findName__20cFEStateNetMessengerRC9cBXStri
 #ifdef SKIP_ASM
 int cFEStateNetMessenger::findName(const cBXString& name)
 {
-    for (unsigned int i = 0; i < Unknown6E4.size(); i++) {
-        if (strcasecmp(*Unknown6E4[i], name) == 0) {
+    for (unsigned int i = 0; i < Names.size(); i++) {
+        if (strcasecmp(*Names[i], name) == 0) {
             return i;
         }
     }
@@ -748,34 +748,34 @@ void cFEStateNetMessenger::sortNames()
     for (int n = 0; n < static_cast<int>(BuddyMan::func_unknownInstance()->mChallengers.size()); n++) {
         const cBXString* entry = BuddyMan::func_unknownInstance()->getChallengerName(n);
         if (entry && BuddyMan::func_unknownInstance()->findBuddy(*entry) >= 0) {
-            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(*entry));
+            Names.push_back(new ("cBXString", 0x20000000, 0) cBXString(*entry));
         }
     }
     for (i = 0; i < count; i++) {
         const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
         if (name && name[0xA7] && !BuddyMan::func_unknownInstance()->hasChallenged(name)
             && !BuddyMan::func_unknownInstance()->isTemporary(i)) {
-            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+            Names.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
         const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
         if (name && BuddyMan::func_unknownInstance()->isTemporary(i)
             && !BuddyMan::func_unknownInstance()->hasChallenged(name)) {
-            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+            Names.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     for (i = 0; i < count; i++) {
         const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(i)->Name;
         if (name && !name[0xA7] && !BuddyMan::func_unknownInstance()->hasChallenged(name)
             && !BuddyMan::func_unknownInstance()->isTemporary(i)) {
-            Unknown6E4.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
+            Names.push_back(new ("cBXString", 0x20000000, 0) cBXString(name));
         }
     }
     if (mpScreen) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
-        if (menu->mScrollItemNum != Unknown6E4.size()) {
-            menu->setScrollableMenu(Unknown6E4.size());
+        if (menu->mScrollItemNum != Names.size()) {
+            menu->setScrollableMenu(Names.size());
         }
     }
 }
@@ -811,7 +811,7 @@ int cFEStateNetMessenger::showBuddyInfo(int index)
     if (!location || !nameText) {
         return 0;
     }
-    int count = static_cast<int>(Unknown6E4.size());
+    int count = static_cast<int>(Names.size());
     if (count == 0) {
         static_cast<cUIText*>(nameText)->setAsciiString(" ");
         if (BuddyMan::func_unknownInstance()->UnknownE8) {
@@ -825,13 +825,13 @@ int cFEStateNetMessenger::showBuddyInfo(int index)
     if (index >= count) {
         return 0;
     }
-    cBXString* listed = Unknown6E4[index];
+    cBXString* listed = Names[index];
     int buddy = BuddyMan::func_unknownInstance()->findBuddy(listed);
     const char* name = BuddyMan::func_unknownInstance()->getRosterEntry(buddy)->Name;
     if (!name) {
         return 0;
     }
-    Unknown6E0 = name;
+    ShownBuddy = name;
     static_cast<cUIText*>(nameText)->setAsciiString(name);
     nameText->setVisible(true);
     location->setVisible(true);
@@ -947,12 +947,12 @@ void cFEStateNetMessenger::colourRow(int row, bool selected)
             text->setColour(unknownSetColour(colour, 1.0f, 1.0f, 1.0f, 1.0f));
         } else {
             int index = getListIndex(row);
-            if (static_cast<unsigned int>(index) >= Unknown6E4.size()) {
+            if (static_cast<unsigned int>(index) >= Names.size()) {
                 overlay->setColour(unknownSetColour(colour, 0.0f, 0.0f, 0.0f, 0.0f));
             } else {
                 text->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
                 switch (getRowIconType(
-                    BuddyMan::func_unknownInstance()->findBuddy(Unknown6E4[index]))) {
+                    BuddyMan::func_unknownInstance()->findBuddy(Names[index]))) {
                 case 2:
                     overlay->setColour(unknownSetColour(colour, 1.0f, 137.0f * (1.0f / 255.0f), 189.0f * (1.0f / 255.0f), 223.0f * (1.0f / 255.0f)));
                     break;
@@ -978,16 +978,16 @@ void cFEStateNetMessenger::redrawList()
     if (mpScreen) {
         remOldBuddies();
         updateNextHint();
-        unsigned int offset = Unknown6F4;
-        if (Unknown6E4.size() > 15) {
-            if (Unknown6E4.size() - offset < 15) {
-                offset = Unknown6E4.size() - 15;
+        unsigned int offset = ScrollOffset;
+        if (Names.size() > 15) {
+            if (Names.size() - offset < 15) {
+                offset = Names.size() - 15;
             }
         }
         int shown = 0;
         int row;
-        for (row = 0; row < 15 && offset < Unknown6E4.size(); row++, offset++) {
-            cBXString* name = Unknown6E4[offset];
+        for (row = 0; row < 15 && offset < Names.size(); row++, offset++) {
+            cBXString* name = Names[offset];
             int index = BuddyMan::func_unknownInstance()->findBuddy(name);
             if (index < 0) {
                 setRow(row, 0, -1);
@@ -999,13 +999,13 @@ void cFEStateNetMessenger::redrawList()
         }
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("playerMenu")));
         if (menu) {
-            if (menu->mScrollItemNum != Unknown6E4.size()) {
-                menu->setScrollableMenu(Unknown6E4.size());
-                if (Unknown6E4.size() == 0) {
+            if (menu->mScrollItemNum != Names.size()) {
+                menu->setScrollableMenu(Names.size());
+                if (Names.size() == 0) {
                     menu->setScrollableMenu(1);
                 }
             }
-            if (showBuddyInfo(menu->mScrollItemCurrent) && Unknown6E4.size() != 0) {
+            if (showBuddyInfo(menu->mScrollItemCurrent) && Names.size() != 0) {
                 showXButton(menu->mScrollItemCurrent - menu->mScrollItemOffset);
                 colourRow(menu->mScrollItemCurrent - menu->mScrollItemOffset, true);
             } else {
@@ -1040,7 +1040,7 @@ void cFEStateNetMessenger::updateNextHint()
 {
     if (mpScreen) {
         getNextBuddy();
-        bool show = Unknown6F8 >= 0;
+        bool show = PendingSelection >= 0;
         cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2L1"));
         if (button) {
             button->setVisible(show);
@@ -1072,10 +1072,10 @@ INCLUDE_ASM("fe/festatenetmessenger", remOldBuddies__20cFEStateNetMessenger);
 // Drops the listed names that are no longer buddies.
 void cFEStateNetMessenger::remOldBuddies()
 {
-    for (int i = static_cast<int>(Unknown6E4.size()) - 1; i >= 0; i--) {
-        cBXString* name = Unknown6E4[i];
+    for (int i = static_cast<int>(Names.size()) - 1; i >= 0; i--) {
+        cBXString* name = Names[i];
         if (BuddyMan::func_unknownInstance()->findBuddy(name) < 0) {
-            Unknown6E4.erase(Unknown6E4.begin() + i);
+            Names.erase(Names.begin() + i);
         }
     }
 }
@@ -1277,11 +1277,11 @@ void cFEStateNetMessenger::showPresence(const char* record, bool unknown)
 INCLUDE_ASM("fe/festatenetmessenger", __24cFEStateReadMessagePopupP9cUIEngineP8cUIStatePCc);
 #ifdef SKIP_ASM
 cFEStateReadMessagePopup::cFEStateReadMessagePopup(cUIEngine* engine, cUIState* parentState, const char* name)
-    : cFEStateNet(engine, parentState), Unknown6D0(name), Unknown6D4(0)
+    : cFEStateNet(engine, parentState), OtherPlayer(name), ScrollItem(0)
 {
-    Unknown6E8 = 1;
+    FirstShow = 1;
     setHashName(0x49);
-    Unknown6EC = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+    TextColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
 }
 #endif
 
@@ -1289,12 +1289,12 @@ INCLUDE_ASM("fe/festatenetmessenger", _$_24cFEStateReadMessagePopup);
 #ifdef SKIP_ASM
 cFEStateReadMessagePopup::~cFEStateReadMessagePopup()
 {
-    while (!Unknown6D8.empty()) {
-        const cPrivateMessage* message = Unknown6D8.back();
-        Unknown6D8.pop_back();
+    while (!Messages.empty()) {
+        const cPrivateMessage* message = Messages.back();
+        Messages.pop_back();
         delete message;
     }
-    Unknown6D8.clear();
+    Messages.clear();
 }
 #endif
 
@@ -1326,7 +1326,7 @@ void cFEStateReadMessagePopup::onCreateScreen()
         chat->setWrap(true);
         tARGB colour;
         chat->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
-        chat->mSelectedColour = Unknown6EC;
+        chat->mSelectedColour = TextColour;
         chat->mpScrollBar = slider;
     }
 }
@@ -1364,16 +1364,16 @@ void cFEStateReadMessagePopup::onWidgetEvent(cUIThing* widget, unsigned int even
         mpParentState->onPopupEvent(this, 0x14);
         break;
     case cUIState::kONNEXT:
-        openKeyboard(0, Unknown6D0, "", false, 0, 0x3F);
-        static_cast<cKeyboardPopup*>(Unknown69C)->meType = 0;
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
-        static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeQuickKeyRow(true);
-        static_cast<cKeyboardPopup*>(Unknown69C)->mbReferEventsToParent = 1;
+        openKeyboard(0, OtherPlayer, "", false, 0, 0x3F);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->meType = 0;
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->setIncludeQuickKeyRow(true);
+        static_cast<cKeyboardPopup*>(KeyboardPopup)->mbReferEventsToParent = 1;
         break;
     case cUIState::kONKEYBOARDEND: {
-        addSentMessage(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        addSentMessage(static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         BuddyMan* buddy = BuddyMan::func_unknownInstance();
-        buddy->sendMessage(Unknown6D0, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        buddy->sendMessage(OtherPlayer, static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString);
         updateText();
         break;
     }
@@ -1391,7 +1391,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onWidgetMenu__24cFEStateReadMessagePopupP7
 int cFEStateReadMessagePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
-        Unknown6D4 = item;
+        ScrollItem = item;
         updateText();
         return cUIThing::kDONOTHING;
     }
@@ -1427,14 +1427,14 @@ INCLUDE_ASM("fe/festatenetmessenger", addMessage__24cFEStateReadMessagePopupPC15
 #ifdef SKIP_ASM
 void cFEStateReadMessagePopup::addMessage(const cPrivateMessage* message)
 {
-    while (Unknown6D8.size() > 30) {
-        const cPrivateMessage* oldest = Unknown6D8.front();
+    while (Messages.size() > 30) {
+        const cPrivateMessage* oldest = Messages.front();
         if (oldest) {
-            Unknown6D8.erase(Unknown6D8.begin());
+            Messages.erase(Messages.begin());
             delete oldest;
         }
     }
-    Unknown6D8.push_back(message);
+    Messages.push_back(message);
 }
 #endif
 
@@ -1453,13 +1453,13 @@ void cFEStateReadMessagePopup::collectMessages()
 {
     for (int i = 0; i < BuddyMan::func_unknownInstance()->getMessageCount(); i++) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i);
-        if (message && strcasecmp(message->Unknown00, Unknown6D0) == 0) {
+        if (message && strcasecmp(message->Unknown00, OtherPlayer) == 0) {
             addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(*message));
         }
     }
     for (int i2 = BuddyMan::func_unknownInstance()->getMessageCount() - 1; i2 >= 0; i2--) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i2);
-        if (message && strcasecmp(message->Unknown00, Unknown6D0) == 0) {
+        if (message && strcasecmp(message->Unknown00, OtherPlayer) == 0) {
             BuddyMan::func_unknownInstance()->removeMessage(i2);
         }
     }
@@ -1472,10 +1472,10 @@ void cFEStateReadMessagePopup::updateText()
 {
     if (mpScreen) {
         cUIText* from = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextFromX")));
-        if (from && Unknown6D8.size() != 0) {
+        if (from && Messages.size() != 0) {
             unsigned short text[128];
-            const cPrivateMessage* first = Unknown6D8.front();
-            const char* sender = Unknown6D0;
+            const cPrivateMessage* first = Messages.front();
+            const char* sender = OtherPlayer;
             sprintf(text, SSXApp->getFELocale()->getString("kT_POPUP242PlayerID"), sender,
                     static_cast<const char*>(first->Unknown08), "");
             from->setUnicodeString(text);
@@ -1488,16 +1488,16 @@ void cFEStateReadMessagePopup::updateText()
             unsigned short selected = chat->mSelectedIndex;
             unsigned short offset = chat->mLinesOffset;
             chat->clearBuffer();
-            for (unsigned int i = 0; i < Unknown6D8.size(); i++) {
+            for (unsigned int i = 0; i < Messages.size(); i++) {
                 char line[256];
-                const cPrivateMessage* message = Unknown6D8[i];
+                const cPrivateMessage* message = Messages[i];
                 strcpy(line, message->Unknown00);
                 strcat(line, ": ");
                 strcat(line, message->Unknown04);
                 chat->addAsciiString(line);
             }
-            keepScrollPosition(chat, 0x28, 8, lineSize, selected, offset, Unknown6E8, 0);
-            Unknown6E8 = 0;
+            keepScrollPosition(chat, 0x28, 8, lineSize, selected, offset, FirstShow, 0);
+            FirstShow = 0;
         }
     }
 }

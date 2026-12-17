@@ -46,48 +46,50 @@ public:
     void findBones(); // looks up the skeleton indices
     void updateRockSpray(); // updates emitter 3
     void updateChunkySpray(); // updates emitters 2 and 1 (chunky spray)
-    /* 0x04 */ float Unknown04;
+    // Descriptive names (July 17 has no member names; the PSP build lacks the class).
+    /* 0x04 */ float BodySnow; // the snow on the rider's body (emitter 9); landings raise it
     /* 0x08 */ float Unknown08;
     /* 0x0C */ int Unknown0C;
-    /* 0x10 */ float Unknown10;
-    /* 0x14 */ float Unknown14; // emitter 4's emission count (updateBreathPuffs)
-    /* 0x18 */ int Unknown18; // emitter 4 blinks on while set
-    /* 0x1C */ float Unknown1C; // emitter 4's glow, 0..1
-    /* 0x20 */ float Unknown20; // emitter 4's blink timer
-    /* 0x24 */ float Unknown24; // emitter 4's blink period; a random value in [0.4, 0.5) after resetBlink
+    /* 0x10 */ float SnowBuildup; // the snow built up on the board (emitter 8)
+    /* 0x14 */ float BreathCount; // emitter 4's emission count (updateBreathPuffs)
+    /* 0x18 */ int BreathOn; // emitter 4 blinks on while set
+    /* 0x1C */ float BreathStrength; // emitter 4's glow, 0..1
+    /* 0x20 */ float BreathTimer; // emitter 4's blink timer
+    /* 0x24 */ float BreathPeriod; // emitter 4's blink period; a random value in [0.4, 0.5) after resetBlink
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
     /* 0x2C */ tSprayProfile* Profiles; // ten, one per emitter
-    /* 0x30 */ t4Vector Unknown30;
-    /* 0x40 */ t4Vector Unknown40;
-    /* 0x50 */ t4Vector Unknown50;
-    /* 0x60 */ int Unknown60;
+    // The board bone's axes and position, read each update.
+    /* 0x30 */ t4Vector BoardYAxis;
+    /* 0x40 */ t4Vector BoardZAxis;
+    /* 0x50 */ t4Vector BoardXAxis;
+    /* 0x60 */ int NeedSetup; // update calls setupEmitters while set
     /* 0x64 */ char Unknown64[0x10];
-    /* 0x74 */ float Unknown74; // last frame's speed
-    /* 0x78 */ int Unknown78;
-    /* 0x7C */ int* Unknown7C; // skeleton indices
-    /* 0x80 */ int Unknown80;
+    /* 0x74 */ float LastSpeed; // last frame's speed
+    /* 0x78 */ int CurrentBone; // the bone emitter 9 emits from next (cycles through BoneIndices)
+    /* 0x7C */ int* BoneIndices; // skeleton indices (allocation tag "BoneIndicies")
+    /* 0x80 */ int BonesFound; // set by findBones
     /* 0x84 */ char Unknown84[0xC];
-    /* 0x90 */ t4Vector Unknown90;
-    /* 0xA0 */ t4Vector UnknownA0;
-    /* 0xB0 */ int UnknownB0;
-    /* 0xB4 */ float UnknownB4; // its sign picks the side emitter 7 sprays to
-    /* 0xB8 */ float UnknownB8;
-    /* 0xBC */ float UnknownBC;
-    /* 0xC0 */ t4Vector UnknownC0;
-    /* 0xD0 */ const tSurfData* UnknownD0; // the surface under the rider
-    /* 0xD4 */ int UnknownD4;
+    /* 0x90 */ t4Vector SprayColour; // the render state's colour, doubled
+    /* 0xA0 */ t4Vector BoardPos;
+    /* 0xB0 */ int CanSpray; // cleared in the air, in some motion states and in NISes
+    /* 0xB4 */ float Carve; // the lean less the braking; its sign picks the side emitter 7 sprays to
+    /* 0xB8 */ float Speed;
+    /* 0xBC */ float AbsSpeed;
+    /* 0xC0 */ t4Vector VelocityDir; // the velocity, normalized
+    /* 0xD0 */ const tSurfData* Surface; // the surface under the rider
+    /* 0xD4 */ int RiderMotionState; // getMotionState()
     /* 0xD8 */ char UnknownD8[8];
-    /* 0xE0 */ float UnknownE0;
+    /* 0xE0 */ float LandingStrength; // the last landing (addLanding), decayed by updateImpact
     /* 0xE4 */ char UnknownE4[0xC];
-    /* 0xF0 */ t4Vector UnknownF0; // the last landing position (addLanding)
-    /* 0x100 */ t4Vector Unknown100; // the last landing normal
-    /* 0x110 */ int Unknown110;
-    /* 0x114 */ int Unknown114;
+    /* 0xF0 */ t4Vector LandingPos; // the last landing position
+    /* 0x100 */ t4Vector LandingNormal; // the last landing normal
+    /* 0x110 */ int LandingSurface;
+    /* 0x114 */ int Unknown114; // addLanding's last argument
     /* 0x118 */ char Unknown118[8];
-    /* 0x120 */ float Unknown120;
-    /* 0x124 */ bool Unknown124; // 1 when the rider's view index is not negative
-    /* 0x128 */ int Unknown128;
-    /* 0x12C */ float Unknown12C;
+    /* 0x120 */ float ImpactAlpha; // the impact colour's alpha (updateImpact)
+    /* 0x124 */ bool HasView; // 1 when the rider's view index is not negative
+    /* 0x128 */ int LOD; // cRider::mRiderLOD when updateLOD last ran
+    /* 0x12C */ float PressSide; // -1, 0 or 1 in press mode, by the animation and fakie
 };
 
 #endif /* VISUALFX_DYNAMICSPRAYFX_H */

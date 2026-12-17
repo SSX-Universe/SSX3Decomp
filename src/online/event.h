@@ -72,11 +72,12 @@ public:
 // A login refused because the account is locked: an ErrorEvent whose code is 'lock', with two strings. Size 0x14.
 class AcctLockedEvent : public ErrorEvent {
 public:
-    AcctLockedEvent(const char* text1, const char* text2) : ErrorEvent('lock'), Unknown0C(text1), Unknown10(text2) {}
+    AcctLockedEvent(const char* text1, const char* text2) : ErrorEvent('lock'), Date(text1), Intro(text2) {}
     virtual Event* clone() const;
 
-    /* 0x0C */ cBXString Unknown0C;
-    /* 0x10 */ cBXString Unknown10;
+    // Descriptive names, from the lobby reply's DATE and INTRO fields (LobbyMan::onauthentication fills them).
+    /* 0x0C */ cBXString Date;
+    /* 0x10 */ cBXString Intro;
 };
 
 // A player search result (type 0xE3). Size 0x2C; member names aren't known. The 0x18 block is the player's lobby
@@ -87,16 +88,17 @@ struct tFindPlayerData {
 class FindPlayerEvent : public Event {
 public:
     FindPlayerEvent(const char* text1, const char* text2, int value1, int value2, const tFindPlayerData& data)
-        : Event(0xE3), Unknown08(text1), Unknown0C(text2), Unknown10(value1), Unknown14(value2), Unknown18(data)
+        : Event(0xE3), Persona(text1), Room(text2), Online(value1), Address(value2), Stats(data)
     {
     }
     virtual Event* clone() const;
 
-    /* 0x08 */ cBXString Unknown08;
-    /* 0x0C */ cBXString Unknown0C;
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Unknown14;
-    /* 0x18 */ tFindPlayerData Unknown18;
+    // Descriptive names, from the lobby reply's fields (LobbyMan::onQuickMatchResponse fills them).
+    /* 0x08 */ cBXString Persona; // PERS
+    /* 0x0C */ cBXString Room; // ROOM
+    /* 0x10 */ int Online; // ADDR is set
+    /* 0x14 */ int Address; // ADDR
+    /* 0x18 */ tFindPlayerData Stats; // RANK and STAT
 };
 
 // A chat message event (type 0xDE) with two strings, which its constructor takes by value. Named from its clone's
@@ -114,10 +116,10 @@ public:
 // An ErrorEvent whose code is 'down', with a string (retail only; placeholder name). Size 0x10.
 class tDownEvent : public ErrorEvent {
 public:
-    tDownEvent(const char* text) : ErrorEvent('down'), Unknown0C(text) {}
+    tDownEvent(const char* text) : ErrorEvent('down'), Text(text) {}
     virtual Event* clone() const;
 
-    /* 0x0C */ cBXString Unknown0C;
+    /* 0x0C */ cBXString Text; // the lobby's 'down' info text (descriptive name)
 };
 
 // A player's details from the lobby (type 0x10D; no source name). Size 0x164. LobbyMan::onchallengeresponse fills
@@ -155,11 +157,11 @@ public:
 // A ping event (type 0xE5). Size 0x10.
 class PingEvent : public Event {
 public:
-    PingEvent(const char* text, int value) : Event(0xE5), Text(text), Unknown0C(value) {}
+    PingEvent(const char* text, int value) : Event(0xE5), Text(text), Ping(value) {}
     virtual Event* clone() const;
 
     /* 0x8 */ cBXString Text;
-    /* 0xC */ int Unknown0C;
+    /* 0xC */ int Ping; // the reply's PING field (descriptive name)
 };
 
 } // namespace online
@@ -212,17 +214,17 @@ inline online::Event* online::AcctTooYoungEvent::clone() const
 
 inline online::Event* online::AcctLockedEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) AcctLockedEvent(Unknown0C, Unknown10);
+    return new ("NetEvent", 0x20000000, 0) AcctLockedEvent(Date, Intro);
 }
 
 inline online::Event* online::FindPlayerEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) FindPlayerEvent(Unknown08, Unknown0C, Unknown10, Unknown14, Unknown18);
+    return new ("NetEvent", 0x20000000, 0) FindPlayerEvent(Persona, Room, Online, Address, Stats);
 }
 
 inline online::Event* online::PingEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) PingEvent(Text, Unknown0C);
+    return new ("NetEvent", 0x20000000, 0) PingEvent(Text, Ping);
 }
 #endif
 
@@ -238,7 +240,7 @@ inline online::Event* online::ChatEvent::clone() const
 
 inline online::Event* online::tDownEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tDownEvent(Unknown0C);
+    return new ("NetEvent", 0x20000000, 0) tDownEvent(Text);
 }
 #endif
 

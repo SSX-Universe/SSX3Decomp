@@ -664,7 +664,7 @@ void cGFTrackStartState::preloadInit()
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
             if (players->isFirstTimeOnTrack(mpGame->getAI()->getPlayer(0)->getAIIndex(), location)) {
                 cSSXAudio* audio = cAudioInterface::bxAudio();
-                audio->Unknown5790 = 0;
+                audio->mFirstTimeOnPeak = 0;
                 audio->Unknown578C = 1;
                 audio->Unknown6254 = 1;
                 mPlayFirstTimeBCVideo = true;

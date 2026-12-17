@@ -1528,8 +1528,8 @@ INCLUDE_ASM("sound/ssxSpeech", PlayDJBanter__9cSSXAudioi);
 void cSSXAudio::PlayDJBanter(int shortList)
 {
     int choice = 0;
-    if (!Unknown5790 && !Unknown6258) {
-        Unknown5790 = 1;
+    if (!mFirstTimeOnPeak && !Unknown6258) {
+        mFirstTimeOnPeak = 1;
         Unknown5798 = 3;
         Unknown573C |= 0x80;
         Unknown578C = 0;

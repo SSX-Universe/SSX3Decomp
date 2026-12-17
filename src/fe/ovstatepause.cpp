@@ -956,7 +956,7 @@ void cOVState_PAUSE_ONLINE_ERROR::onCreateScreen()
         setContinueOptionVisible(false);
     }
     if (cGameComm::mGameComm) {
-        cGameComm::mGameComm->pingServer(LobbyMan::mLobbyMan->Unknown04, 3);
+        cGameComm::mGameComm->pingServer(LobbyMan::mLobbyMan->serveraddr, 3);
         miStartPingTick = cAppMan::TheAppMan->TimerTick;
         enableCancelButton(false);
         cUIText* info = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextInfo")));
@@ -985,12 +985,12 @@ void cOVState_PAUSE_ONLINE_ERROR::onUpdate()
     cOVState::onUpdate();
     cGameComm* comm = cGameComm::mGameComm;
     if (comm && miStartPingTick) {
-        bool timedOut = comm->mPingTimer <= 0 && comm->Unknown13C == 0;
+        bool timedOut = comm->mPingTimer <= 0 && comm->mPingReplied == 0;
         if (timedOut) {
-            comm->Unknown09C = 0;
+            comm->mPingResult = 0;
             displayPingTimedOut();
         } else {
-            if (comm->Unknown13C == 0) {
+            if (comm->mPingReplied == 0) {
                 return;
             }
             bool received = comm->mRaceInProgress && !comm->mLocalFinishedRace && !comm->mCheating[0];
