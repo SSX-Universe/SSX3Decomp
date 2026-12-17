@@ -14,12 +14,12 @@ INCLUDE_ASM("bx/dynamicmem_tail", func_00320550__Fii);
 
 int* initBlockManRecord(int* record);
 
-// The block manager's record (gBlockMan in DevvyDont), set up by initBlockManRecord (no source name).
+// The block manager (PSP DWARF name gBlockMan: the bx unit's cBlockMan global), set up by initBlockManRecord.
 struct tBlockMan {
     tBlockMan() { initBlockManRecord(Unknown00); }
     int Unknown00[6];
 };
-tBlockMan gBlockManRecord;
+tBlockMan gBlockMan;
 
 cRandom BXrandom;
 cRandom AIrandom;

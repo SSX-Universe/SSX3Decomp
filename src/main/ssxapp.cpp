@@ -93,8 +93,8 @@ char D_004A29B0[] = "track";
 char D_004A29B8[] = "realfe";
 char D_004A29C0[] = "nohud";
 #endif
-const char* kpCharModelBigFile = D_0047A888 + 0x18;
-const char* kpRewardModelBigFile = D_0047A888 + 0x30;
+const char* kpModelBigFile = D_0047A888 + 0x18;
+const char* kpRewardsBigFile = D_0047A888 + 0x30;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A29D0[] = "Input";
@@ -636,11 +636,11 @@ void cSSXApp::initload()
     }
     loadOverlayBig();
     FILESYS_addbigsync("data/scripts/scdat.big", 0, 100, &mScriptDataBigFile);
-    FILESYS_addbigsync(kpCharModelBigFile, 0, 100, &mModelBigFile);
+    FILESYS_addbigsync(kpModelBigFile, 0, 100, &mModelBigFile);
     for (int i = 0; i < 11; i++) {
         FILESYS_addbigsync(kTextureBigFileNames[i], 0, 100, &mTextureBigFile[i]);
     }
-    FILESYS_addbigsync(kpRewardModelBigFile, 0, 100, &mRewardsBigFile);
+    FILESYS_addbigsync(kpRewardsBigFile, 0, 100, &mRewardsBigFile);
 
     ScriptEngine = new ("ScriptEngine", 0, 0) cSSXScriptEngine;
     ScriptEngine->InitOnce();

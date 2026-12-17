@@ -826,7 +826,7 @@ void cGame::renderVideo()
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
-        TheBucketMan.renderBucket(3);
+        gBucketMan.renderBucket(3);
     }
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, (float)cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     (float)cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);

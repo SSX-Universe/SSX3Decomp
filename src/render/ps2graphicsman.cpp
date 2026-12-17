@@ -40,8 +40,9 @@
 #ifdef SKIP_ASM
 #endif
 
-// The PS2 display modes (EnumerateDisplayModes names them at startup).
-tDisplayMode gDisplayModes[8] = {
+// The PS2 display modes (EnumerateDisplayModes names them at startup). PSP name: the PSP's EnumerateDisplayModes
+// keeps its own table as the function-local static "modes".
+tDisplayMode modes[8] = {
     { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 0, 0x31, 1, 0 },
     { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 1, 0x31, 1, 0 },
     { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 2, 0, 0x31, 1, 0 },
@@ -2014,13 +2015,13 @@ INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 void cPS2GraphicsMan::EnumerateDisplayModes()
 {
     NumDisplayModes = 8;
-    DisplayModes = gDisplayModes;
+    DisplayModes = modes;
     for (int i = 0; i < NumDisplayModes; i++) {
-        const tDisplayMode& mode = gDisplayModes[i];
+        const tDisplayMode& mode = modes[i];
         int bpp = mode.FramePSM == 2 ? 16 : (mode.FramePSM == 1 ? 24 : 32);
-        float size = (GetBufferBlocks(gDisplayModes[i].FrameWidth, gDisplayModes[i].FrameHeight, gDisplayModes[i].DisplayPSM,
-                                    gDisplayModes[i].FramePSM, gDisplayModes[i].ZPSM) << 8) / 1024.0f;
-        sprintf(gDisplayModes[i].Name, "%dx%dx%d (%.2fk)", gDisplayModes[i].FrameWidth, gDisplayModes[i].FrameHeight, bpp, size);
+        float size = (GetBufferBlocks(modes[i].FrameWidth, modes[i].FrameHeight, modes[i].DisplayPSM,
+                                    modes[i].FramePSM, modes[i].ZPSM) << 8) / 1024.0f;
+        sprintf(modes[i].Name, "%dx%dx%d (%.2fk)", modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
     }
 }
 #endif

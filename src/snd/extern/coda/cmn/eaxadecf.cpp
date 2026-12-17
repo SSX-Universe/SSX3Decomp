@@ -1,11 +1,13 @@
 #include "common.h"
 #include "sndblkdecf.h"
 
+namespace Snd {
 // The decoder's filter coefficient pairs, indexed by each block's filter nibble: the first coefficients, then the
-// second ones.
-float sndxafilter[8] = {
+// second ones (PSP name; float[4][2] there).
+float xafilterf[8] = {
     0.0f, 0.9375f, 1.796875f, 1.53125f, 0.0f, 0.0f, -0.8125f, -0.859375f,
 };
+} // namespace Snd
 
 INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", process_raw_block__3SndPQ23Snd10MXAPACKETF);
 #ifdef SKIP_ASM
@@ -364,7 +366,7 @@ void Snd::decodexac(MXAPACKETF* xap)
                      "addi $29, $29, 0x10\n\t"
                      ".set pop\n"
                      :
-                     : "r"(xap), "r"(sndxafilter)
+                     : "r"(xap), "r"(xafilterf)
                      : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14",
                        "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f10", "$f11", "memory");
 }
@@ -374,7 +376,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", __nw__Q23Snd12CEAXABLKDecfUi);
 #ifdef SKIP_ASM
 void* Snd::CEAXABLKDecf::operator new(unsigned int size)
 {
-    return codanewhook[0](size);
+    return CODANew[0](size);
 }
 #endif
 
@@ -382,7 +384,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", __dl__Q23Snd12CEAXABLKDecfPv);
 #ifdef SKIP_ASM
 void Snd::CEAXABLKDecf::operator delete(void* p)
 {
-    codadeletehook[0](p);
+    CODADelete[0](p);
 }
 #endif
 

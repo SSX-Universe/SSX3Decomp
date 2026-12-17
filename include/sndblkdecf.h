@@ -91,13 +91,10 @@ public:
     /* 0xD64 */ int mCodecVersion;
 };
 
-} // namespace Snd
+// The CODA allocation hooks (set by CODASetNew and CODASetDelete; PSP names).
+extern void* (*CODANew[])(unsigned int size);
+extern void (*CODADelete[])(void* p);
 
-// The CODA allocation hooks (set by CODASetNew and CODASetDelete).
-extern void* (*codanewhook[])(unsigned int size);
-extern void (*codadeletehook[])(void* p);
-
-namespace Snd {
 // The EA-XA block decoder (PSP names; C++ in the PSP map).
 // Converts a raw 16-bit block (marked 0xEE) of the packet's data into samples.
 void process_raw_block(MXAPACKETF* pxap);

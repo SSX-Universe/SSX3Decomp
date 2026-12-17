@@ -47,7 +47,7 @@ static tAnimID kAnimIDInvalid(-1, -1);
 
 #include "worldpainter/worldpainterquery.h"
 
-void InitTerminalVelocityTable(); // builds gTerminalVelocityTable (ai/rider.cpp)
+void InitTerminalVelocityTable(); // builds kTerminalVelocityTable (ai/rider.cpp)
 
 // 80 km/h in cm/s.
 float kHighSpeedCollideThresh = kph2cps(80.0f);

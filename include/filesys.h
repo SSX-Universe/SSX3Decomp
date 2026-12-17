@@ -297,7 +297,7 @@ extern int hostreadpos;
 // The disc and host path prefixes FILESYS_setcurrentpath recognises, the current directory it keeps, its "/" and the
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
 extern const char* hostroot[];
-extern const char* hostdevice;
+extern const char* REAL_filedevice;
 extern char currentdirectory[];
 extern char D_00495D78[];
 extern char* pFileDeviceMem[];

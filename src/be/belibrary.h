@@ -699,6 +699,18 @@ struct tBEProfileRow {
     cBEProfileLib charProfile[10];
 };
 
+// The price of each attribute level (PSP DWARF name, the type of cBELibrary::attribCost).
+struct tBEAttribcostDB {
+    /* 0x0 */ int Level;
+    /* 0x4 */ int Cost;
+};
+
+// What each medal is worth at a location, in hundreds (PSP DWARF name, the type of cBELibrary::trackReward). Size 0x14.
+struct tBETrackRewardDB {
+    /* 0x00 */ int Location;
+    /* 0x04 */ int Cash[4];
+};
+
 class cBELibrary {
 public:
     cBELibrary();
@@ -732,8 +744,13 @@ public:
     static tBESimDB simDB[30]; // PSP name (heat scores and time limits)
     static tBEPathDB gamePathDB[3];
     static tBEGrabPointsDB grabPointsDB[85];
-    // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
-    static signed char locationCollectibles[23][1];
+    // The collectibles on each location, one column per collectible kind (just one so far). The PSP name
+    // (cBELibrary::secCollectibles, tBESecCollectInfoDB[23] there; the same getTotalCollectFor* functions read it).
+    static signed char secCollectibles[23][1];
+    // The price of each attribute level and what each medal is worth at a location (PSP DWARF names; July 17's
+    // getCostForNextIncrement asserts "iLevel == cBELibrary::attribCost[iLevel].iLevel").
+    static tBEAttribcostDB attribCost[10];
+    static tBETrackRewardDB trackReward[17];
     // The static tables below carry their PSP names (SSX On Tour debug map, cBELibrary::); their place in the
     // PSP's table order matches retail's.
     static char gameModeDB[7][0x3C];         // the name of each game mode

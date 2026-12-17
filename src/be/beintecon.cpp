@@ -186,7 +186,7 @@ INCLUDE_ASM("be/beintecon", getAttribCost__16cBEEconInterfacei);
 #ifdef SKIP_ASM
 int cBEEconInterface::getAttribCost(int level)
 {
-    return kAttributeCostTable[level].Cost;
+    return cBELibrary::attribCost[level].Cost;
 }
 #endif
 
@@ -225,7 +225,7 @@ bool cBEEconInterface::sellAttribute(int profile, eBECharacters character, int a
     if (*level == 5) {
         return false;
     }
-    int cost = kAttributeCostTable[(*level - 1) / 5].Cost;
+    int cost = cBELibrary::attribCost[(*level - 1) / 5].Cost;
     cBELibrary::profileLib[profile].charProfile[character].mMoney += cost;
     (*level)++;
     return true;
@@ -255,19 +255,19 @@ int cBEEconInterface::getCashReward(int medal, int location, int gameEvent)
         }
     } else {
         for (int i = 0; i < 17; i++) {
-            if (kEventMedalCashTable[i].Location == location) {
+            if (cBELibrary::trackReward[i].Location == location) {
                 switch (medal) {
                 case 0:
-                    cash = kEventMedalCashTable[i].Cash[0] * 100;
+                    cash = cBELibrary::trackReward[i].Cash[0] * 100;
                     break;
                 case 1:
-                    cash = kEventMedalCashTable[i].Cash[1] * 100;
+                    cash = cBELibrary::trackReward[i].Cash[1] * 100;
                     break;
                 case 2:
-                    cash = kEventMedalCashTable[i].Cash[2] * 100;
+                    cash = cBELibrary::trackReward[i].Cash[2] * 100;
                     break;
                 case 3:
-                    cash = kEventMedalCashTable[i].Cash[3] * 100;
+                    cash = cBELibrary::trackReward[i].Cash[3] * 100;
                     break;
                 }
             }
@@ -312,7 +312,7 @@ int cBEEconInterface::getMissionCash(int level) const
 
 INCLUDE_ASM("be/beintecon", getCostForNextIncrement__16cBEEconInterfacei13eBECharactersUi);
 #ifdef SKIP_ASM
-// The price of the character's next level of the attribute: kAttributeCostTable[(level + 1) / 5] (devvy:
+// The price of the character's next level of the attribute: cBELibrary::attribCost[(level + 1) / 5] (devvy:
 // getCostForNextIncrement).
 int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters character, unsigned int attribute)
 {
@@ -344,7 +344,7 @@ int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters charact
         level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
         break;
     }
-    return kAttributeCostTable[(*level + 1) / 5].Cost;
+    return cBELibrary::attribCost[(*level + 1) / 5].Cost;
 }
 #endif
 

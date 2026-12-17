@@ -207,7 +207,7 @@ tBEMissionInfoDB cBELibrary::missionInfo[88] = {
     { 0x0392A037, 0x0A366D39, 0x02AF3B34, 0x0D2A5A87, 13, 6000, 3, 1, 0, 0xFFFFFFFF, -1, 2 }
 };
 
-signed char cBELibrary::locationCollectibles[23][1] = {
+signed char cBELibrary::secCollectibles[23][1] = {
     { 30 }, { 35 }, { 30 }, { 25 }, { 30 }, { 30 }, { 30 }, { 30 },
     { 2 }, { 4 }, { 5 }, { 4 }, { 5 }, { 8 }, { 44 }, { 44 },
     { 44 }, { 5 }, { 5 }, { 5 }, { 5 }, { 5 }, { 0 }
@@ -276,12 +276,12 @@ tBEHighScore kHighScoresDefault[26][5] = {
       { 180000, 8, "BEN" }, { 160000, 9, "BOTROS" } },
 };
 
-tBEAttribcostDB kAttributeCostTable[10] = {
+tBEAttribcostDB cBELibrary::attribCost[10] = {
     { 0, 250 }, { 1, 500 }, { 2, 750 }, { 3, 1000 }, { 4, 1250 },
     { 5, 1500 }, { 6, 1750 }, { 7, 2000 }, { 8, 2500 }, { 9, 5000 }
 };
 
-tBETrackRewardDB kEventMedalCashTable[17] = {
+tBETrackRewardDB cBELibrary::trackReward[17] = {
     { 0, { 250, 100, 50, 25 } }, { 1, { 250, 150, 100, 50 } },
     { 2, { 500, 250, 150, 50 } }, { 3, { 500, 400, 200, 100 } },
     { 4, { 1000, 800, 400, 200 } }, { 5, { 250, 100, 50, 25 } },

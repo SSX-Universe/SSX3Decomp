@@ -5,8 +5,12 @@
 
 // The library's version string (SNDSYSI_init sets its first byte).
 signed char sndlibauthor[64] = "SNDAUTHOR:  Rgerhards, Thursday 10:51AM Aug 21, 2003, V8.03.03";
-void* sndheap = 0;
-Snd::OutputMode sndoutputmode = Snd::OUTPUTMODE_PROLOGIC2;
+namespace Snd {
+// The heap, output mode and heap size Snd::System keeps (PSP names).
+void* pheap = 0;
+OutputMode outputmode = OUTPUTMODE_PROLOGIC2;
+extern int heapsize; // .bss
+} // namespace Snd
 
 INCLUDE_ASM("snd/cmn/ssys", SetMaxBanks__Q23Snd6Systemi);
 #ifdef SKIP_ASM
@@ -196,8 +200,6 @@ Snd::Result Snd::System::GetOutputModeName(OutputMode mode, const char** pmodena
 
 INCLUDE_ASM("snd/cmn/ssys", SetOutputMode__Q23Snd6SystemQ23Snd10OutputMode);
 #ifdef SKIP_ASM
-extern Snd::OutputMode sndoutputmode;
-
 Snd::Result Snd::System::SetOutputMode(OutputMode mode)
 {
     int modesupported;
@@ -205,18 +207,16 @@ Snd::Result Snd::System::SetOutputMode(OutputMode mode)
     if (modesupported == 0) {
         return RESULT_ERR_INVOPT;
     }
-    sndoutputmode = mode;
+    outputmode = mode;
     return RESULT_OK;
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/ssys", GetOutputMode__Q23Snd6SystemPQ23Snd10OutputMode);
 #ifdef SKIP_ASM
-extern Snd::OutputMode sndoutputmode;
-
 Snd::Result Snd::System::GetOutputMode(OutputMode* pmode)
 {
-    *pmode = sndoutputmode;
+    *pmode = outputmode;
     return RESULT_OK;
 }
 #endif
@@ -535,9 +535,6 @@ Snd::Result Snd::System::SetAbortHandler(void (*abortMessage)(const char*))
 
 INCLUDE_ASM("snd/cmn/ssys", Init__Q23Snd6Systemi);
 #ifdef SKIP_ASM
-extern Snd::OutputMode sndoutputmode;
-extern void* sndheap;
-extern int sndheapsize;
 int SNDSYSI_init(void* heap, int heapSize, int headerVersion);
 
 // Starts the sound system with the selected output mode, in the heap set up earlier. Builds the render-mode list
@@ -550,21 +547,21 @@ Snd::Result Snd::System::Init(const int headerversion)
     int ia;
     SNDSYS_getopts(&sso);
     sso.set.numrendermodes = 0;
-    if (sndoutputmode == OUTPUTMODE_PROLOGIC2) {
+    if (outputmode == OUTPUTMODE_PROLOGIC2) {
         sso.set.rendermode[0] = 68;
         sso.set.numrendermodes = 1;
     }
     sso.set.rendermode[sso.set.numrendermodes] = 36;
     sso.set.numrendermodes += 1;
     if (sso.set.voicesiopcpu != 0) {
-        if (sndoutputmode == OUTPUTMODE_PROLOGIC2) {
+        if (outputmode == OUTPUTMODE_PROLOGIC2) {
             sso.set.rendermode[sso.set.numrendermodes] = 320;
             sso.set.numrendermodes += 1;
         }
         sso.set.rendermode[sso.set.numrendermodes] = 288;
         sso.set.numrendermodes += 1;
     }
-    if (sndoutputmode == OUTPUTMODE_PROLOGIC2) {
+    if (outputmode == OUTPUTMODE_PROLOGIC2) {
         sso.set.rendermode[sso.set.numrendermodes] = 72;
         sso.set.numrendermodes += 1;
     }
@@ -572,7 +569,7 @@ Snd::Result Snd::System::Init(const int headerversion)
     sso.set.outputspdifmode = 1;
     sso.set.outputlfe = 0;
     sso.set.numrendermodes += 1;
-    switch (sndoutputmode) {
+    switch (outputmode) {
     case OUTPUTMODE_MONO:
         sso.set.outputchannels = 1;
         break;
@@ -595,7 +592,7 @@ Snd::Result Snd::System::Init(const int headerversion)
         sso.set.outputrateiopcpu = ia;
     }
     SNDSYS_setopts(&sso);
-    SNDSYSI_init(sndheap, sndheapsize, headerversion);
+    SNDSYSI_init(pheap, heapsize, headerversion);
     return RESULT_OK;
 }
 #endif
@@ -612,26 +609,21 @@ bool Snd::System::IsInited()
 
 INCLUDE_ASM("snd/cmn/ssys", Restore__Q23Snd6System);
 #ifdef SKIP_ASM
-extern void* sndheap;
-
 Snd::Result Snd::System::Restore()
 {
     SNDSYS_restore();
-    sndheap = 0;
+    pheap = 0;
     return RESULT_OK;
 }
 #endif
 
 INCLUDE_ASM("snd/cmn/ssys", SetHeap__Q23Snd6SystemQ23Snd6DevicePvi);
 #ifdef SKIP_ASM
-extern void* sndheap;
-extern int sndheapsize;
-
 Snd::Result Snd::System::SetHeap(Device device, void* pmem, int size)
 {
     if (device == DEVICE_MAIN) {
-        sndheap = pmem;
-        sndheapsize = size;
+        pheap = pmem;
+        heapsize = size;
         return RESULT_OK;
     }
     return RESULT_ERR_INVOPT;
@@ -640,9 +632,6 @@ Snd::Result Snd::System::SetHeap(Device device, void* pmem, int size)
 
 INCLUDE_ASM("snd/cmn/ssys", GetHeap__Q23Snd6SystemQ23Snd6DevicePPvPi);
 #ifdef SKIP_ASM
-extern void* sndheap;
-extern int sndheapsize;
-
 Snd::Result Snd::System::GetHeap(Device device, void** ppmem, int* psize)
 {
     *ppmem = 0;
@@ -651,8 +640,8 @@ Snd::Result Snd::System::GetHeap(Device device, void** ppmem, int* psize)
         if (!IsInited()) {
             return RESULT_ERR_NOTINIT;
         }
-        *ppmem = sndheap;
-        *psize = sndheapsize;
+        *ppmem = pheap;
+        *psize = heapsize;
     } else {
         return RESULT_ERR_INVOPT;
     }

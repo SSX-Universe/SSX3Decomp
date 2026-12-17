@@ -80,9 +80,10 @@ struct tTexUsage {
     /* 0x4 */ int Count;
 };
 
-// Indexed by texture ID (2000 entries, as cPS2TexMan::m_pTexInfo).
+// Indexed by texture ID (2000 entries, as cPS2TexMan::m_pTexInfo). July 17 name (resetTextureUsage's assert
+// "!((int)mTexStats & 0xf)").
 void resetTextureUsage(); // unnamed (bxps2tex)
-extern tTexUsage gTexUsage[2000];
+extern tTexUsage mTexStats[2000];
 
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.

@@ -206,7 +206,7 @@ t4Matrix CatmullRom(-0.5f, 1.5f, -1.5f, 0.5f, 1.0f, -2.5f, 2.0f, -0.5f, -0.5f, 0
 // unit copy of the sky colour.
 tARGB cfm_def::Render_Sky_kSkyColor = tARGB(tRGB(0.23f, 0.28f, 0.5f));
 static tARGB kSkyColor = cfm_sav::Render_Sky_kSkyColor;
-cBucketMan TheBucketMan;
+cBucketMan gBucketMan;
 #endif
 
 INCLUDE_ASM("object/uvscrollmodifier", func_0035FE10__Fii);

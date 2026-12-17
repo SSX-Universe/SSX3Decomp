@@ -360,7 +360,7 @@ void resetTextureUsage()
     } empty;
     empty.entries[1] = empty.entries[0] = 0xFFFFFFFF;
     u_long128 quad = empty.quad;
-    InvalidDCache(gTexUsage, reinterpret_cast<char*>(gTexUsage) + sizeof(gTexUsage) - 1);
+    InvalidDCache(mTexStats, reinterpret_cast<char*>(mTexStats) + sizeof(mTexStats) - 1);
     u_long128* out = static_cast<u_long128*>(gpScratchpadWork);
     for (unsigned int n = scratchpadBytesLeft() / sizeof(u_long128); n != 0; n--) {
         *out++ = quad;
@@ -371,7 +371,7 @@ void resetTextureUsage()
         if (2000 - i < count) {
             count = 2000 - i;
         }
-        storeScratchpad(&gTexUsage[i], count * sizeof(tTexUsage), 2);
+        storeScratchpad(&mTexStats[i], count * sizeof(tTexUsage), 2);
         i += count;
     } while (i < 2000);
 }
@@ -419,7 +419,7 @@ bool tTexMemMan::evictCheapestBlock(int size, int id, int id2, int frame)
         int blockSize = entry->mBlockSize;
         if (blockSize < size || ((entry->mBlockAddr >> 1) & 1) || entry->mId == id || entry->mId == id2)
             continue;
-        tTexUsage* usage = &gTexUsage[entry->mId];
+        tTexUsage* usage = &mTexStats[entry->mId];
         int cost = frame < usage->Frame ? blockSize * usage->Count : 0;
         if (cost < bestCost) {
             bestCost = cost;
@@ -463,7 +463,7 @@ void tTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
                 bestCost = cost;
             }
             total -= first->mBlockSize;
-            tTexUsage* usage = &gTexUsage[first->mId];
+            tTexUsage* usage = &mTexStats[first->mId];
             if ((first->mBlockAddr & 1) && frame < usage->Frame)
                 cost -= first->mBlockSize * usage->Count;
             start = first->mNext;
@@ -485,7 +485,7 @@ void tTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
             cost = 0;
         } else {
             total += last->mBlockSize;
-            tTexUsage* usage = &gTexUsage[last->mId];
+            tTexUsage* usage = &mTexStats[last->mId];
             if ((last->mBlockAddr & 1) && frame < usage->Frame)
                 cost += last->mBlockSize * usage->Count;
             end = last->mNext;

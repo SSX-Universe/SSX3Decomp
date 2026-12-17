@@ -418,7 +418,7 @@ void cGame::updateAI()
     if (InputSync == 0 || InputSync->aiinputready()) {
         if (mCurrentStateID == 3) {
             updateState();
-            TheBucketMan.mergeBucket(1);
+            gBucketMan.mergeBucket(1);
         } else {
             updateState();
         }
@@ -437,32 +437,32 @@ void cGame::updateAI()
     }
     if (!paused) {
         if (cPauseState::isActive(2)) {
-            TheBucketMan.updateBucket(1);
+            gBucketMan.updateBucket(1);
         }
-        TheBucketMan.updateBucket(5);
-        TheBucketMan.updateBucket(6);
+        gBucketMan.updateBucket(5);
+        gBucketMan.updateBucket(6);
         if (cPauseState::isActive(2)) {
-            TheBucketMan.applyBucket(1);
+            gBucketMan.applyBucket(1);
         }
         AI->update();
         if (cPauseState::isActive(0x10)) {
-            TheBucketMan.updateBucket(2);
+            gBucketMan.updateBucket(2);
         }
         if (cPauseState::isActive(4)) {
-            TheBucketMan.updateBucket(3);
+            gBucketMan.updateBucket(3);
         }
         WScriptMan->update();
         Unknown38->update();
         Unknown3C->update();
         MultiParticleMan->update();
-        TheBucketMan.mergeBucket(1);
+        gBucketMan.mergeBucket(1);
     } else {
-        TheBucketMan.updateBucket(5);
+        gBucketMan.updateBucket(5);
         if (cPauseState::isActive(4)) {
-            TheBucketMan.updateBucket(3);
+            gBucketMan.updateBucket(3);
         }
     }
-    TheBucketMan.updateBucket(4);
+    gBucketMan.updateBucket(4);
     // Not in the PSP build: the views stay put while an input replay plays back.
     if (!(Replay->isPlayback() && Replay->isPlaybackInput())) {
         ViewMan->updateAll();
