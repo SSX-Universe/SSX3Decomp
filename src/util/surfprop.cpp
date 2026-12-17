@@ -4,63 +4,64 @@
 #include "realmem.h"
 #include "confman/cmsurface.h"
 
-extern char D_004D5120[];
-extern char D_004D5140[];
-extern char D_004D5160[];
-extern char D_004D5180[];
-extern char D_004D51A0[];
-extern char D_004D51C0[];
-extern char D_004D51E0[];
-extern char D_004D5200[];
-extern char D_004D5220[];
-extern char D_004D5240[];
-extern char D_004D5260[];
-extern char D_004D5280[];
-extern char D_004D52A0[];
-extern char D_004D52C0[];
-extern char D_004D52E0[];
-extern char D_004D5300[];
-extern char D_004D5320[];
-extern char D_004D5340[];
-extern char D_004D5360[];
+// The default slip friction curves (PSP names <surface>::cfm_def::<cfm name>_data; util/all_in_one_util defines them).
+namespace Snow_Packed { namespace cfm_def { extern t2Vector Surface_Physics_Packed_PackedSlipFriction_data[4]; } }
+namespace Snow_Loose { namespace cfm_def { extern t2Vector Surface_Physics_Loose_LooseSlipFriction_data[4]; } }
+namespace Snow_Powder { namespace cfm_def { extern t2Vector Surface_Physics_Powder_PowderSlipFriction_data[4]; } }
+namespace Snow_DeepPowder { namespace cfm_def { extern t2Vector Surface_Physics_DeepPowder_DeepPowderSlipFriction_data[4]; } }
+namespace Ice_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Ice_IceSlipFriction_data[4]; } }
+namespace Water_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Water_WaterSlipFriction_data[4]; } }
+namespace Slush_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Slush_SlushSlipFriction_data[4]; } }
+namespace Rock_Surface { namespace cfm_def { extern t2Vector Surface_Physics_RidableRock_RidableRockSlipFriction_data[4]; } }
+namespace Rock_WipeOut { namespace cfm_def { extern t2Vector Surface_Physics_WipeoutRock_WipeoutRockSlipFriction_data[4]; } }
+namespace Gravel_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Gravel_GravelSlipFriction_data[4]; } }
+namespace Wood_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Wood_WoodSlipFriction_data[4]; } }
+namespace Metal_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Metal_MetalSlipFriction_data[4]; } }
+namespace Glass_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Ice_IceSlipFriction_data[4]; } }
+namespace Sand_Surface { namespace cfm_def { extern t2Vector Surface_Physics_Sand_SandSlipFriction_data[4]; } }
+namespace Impassable { namespace cfm_def { extern t2Vector Surface_Physics_Impassable_ImpassableSlipFriction_data[4]; } }
+namespace BlackIce { namespace cfm_def { extern t2Vector Surface_Physics_BlackIce_BlackIceSlipFriction_data[4]; } }
+namespace Grass { namespace cfm_def { extern t2Vector Surface_Physics_Grass_GrassSlipFriction_data[4]; } }
+namespace Pavement { namespace cfm_def { extern t2Vector Surface_Physics_Pavement_PavementSlipFriction_data[4]; } }
+namespace Concrete { namespace cfm_def { extern t2Vector Surface_Physics_Concrete_ConcreteSlipFriction_data[4]; } }
 
-char* D_004A38A0 = D_004D5120;
+const t2Vector* Snow_Packed::PackedSlipFrictionDef = Snow_Packed::cfm_def::Surface_Physics_Packed_PackedSlipFriction_data; // descriptive name
 t2Vector* Snow_Packed::PackedSlipFriction = cfm_sav::Surface_Physics_Packed_PackedSlipFriction;
-char* D_004A38A8 = D_004D5140;
+const t2Vector* Snow_Loose::LooseSlipFrictionDef = Snow_Loose::cfm_def::Surface_Physics_Loose_LooseSlipFriction_data; // descriptive name
 t2Vector* Snow_Loose::LooseSlipFriction = cfm_sav::Surface_Physics_Loose_LooseSlipFriction;
-char* D_004A38B0 = D_004D5160;
+const t2Vector* Snow_Powder::PowderSlipFrictionDef = Snow_Powder::cfm_def::Surface_Physics_Powder_PowderSlipFriction_data; // descriptive name
 t2Vector* Snow_Powder::PowderSlipFriction = cfm_sav::Surface_Physics_Powder_PowderSlipFriction;
-char* D_004A38B8 = D_004D5180;
+const t2Vector* Snow_DeepPowder::DeepPowderSlipFrictionDef = Snow_DeepPowder::cfm_def::Surface_Physics_DeepPowder_DeepPowderSlipFriction_data; // descriptive name
 t2Vector* Snow_DeepPowder::DeepPowderSlipFriction = cfm_sav::Surface_Physics_DeepPowder_DeepPowderSlipFriction;
-char* D_004A38C0 = D_004D51A0;
+const t2Vector* Ice_Surface::IceSlipFrictionDef = Ice_Surface::cfm_def::Surface_Physics_Ice_IceSlipFriction_data; // descriptive name
 t2Vector* Ice_Surface::IceSlipFriction = cfm_sav::Surface_Physics_Ice_IceSlipFriction;
-char* D_004A38C8 = D_004D51C0;
+const t2Vector* Water_Surface::WaterSlipFrictionDef = Water_Surface::cfm_def::Surface_Physics_Water_WaterSlipFriction_data; // descriptive name
 t2Vector* Water_Surface::WaterSlipFriction = cfm_sav::Surface_Physics_Water_WaterSlipFriction;
-char* D_004A38D0 = D_004D51E0;
+const t2Vector* Slush_Surface::SlushSlipFrictionDef = Slush_Surface::cfm_def::Surface_Physics_Slush_SlushSlipFriction_data; // descriptive name
 t2Vector* Slush_Surface::SlushSlipFriction = cfm_sav::Surface_Physics_Slush_SlushSlipFriction;
-char* D_004A38D8 = D_004D5200;
+const t2Vector* Rock_Surface::RidableRockSlipFrictionDef = Rock_Surface::cfm_def::Surface_Physics_RidableRock_RidableRockSlipFriction_data; // descriptive name
 t2Vector* Rock_Surface::RidableRockSlipFriction = cfm_sav::Surface_Physics_RidableRock_RidableRockSlipFriction;
-char* D_004A38E0 = D_004D5220;
+const t2Vector* Rock_WipeOut::WipeoutRockSlipFrictionDef = Rock_WipeOut::cfm_def::Surface_Physics_WipeoutRock_WipeoutRockSlipFriction_data; // descriptive name
 t2Vector* Rock_WipeOut::WipeoutRockSlipFriction = cfm_sav::Surface_Physics_WipeoutRock_WipeoutRockSlipFriction;
-char* D_004A38E8 = D_004D5240;
+const t2Vector* Gravel_Surface::GravelSlipFrictionDef = Gravel_Surface::cfm_def::Surface_Physics_Gravel_GravelSlipFriction_data; // descriptive name
 t2Vector* Gravel_Surface::GravelSlipFriction = cfm_sav::Surface_Physics_Gravel_GravelSlipFriction;
-char* D_004A38F0 = D_004D5260;
+const t2Vector* Wood_Surface::WoodSlipFrictionDef = Wood_Surface::cfm_def::Surface_Physics_Wood_WoodSlipFriction_data; // descriptive name
 t2Vector* Wood_Surface::WoodSlipFriction = cfm_sav::Surface_Physics_Wood_WoodSlipFriction;
-char* D_004A38F8 = D_004D5280;
+const t2Vector* Metal_Surface::MetalSlipFrictionDef = Metal_Surface::cfm_def::Surface_Physics_Metal_MetalSlipFriction_data; // descriptive name
 t2Vector* Metal_Surface::MetalSlipFriction = cfm_sav::Surface_Physics_Metal_MetalSlipFriction;
-char* D_004A3900 = D_004D52A0;
+const t2Vector* Glass_Surface::IceSlipFrictionDef = Glass_Surface::cfm_def::Surface_Physics_Ice_IceSlipFriction_data; // descriptive name
 t2Vector* Glass_Surface::IceSlipFriction = cfm_sav::Surface_Physics_Ice_IceSlipFriction;
-char* D_004A3908 = D_004D52C0;
+const t2Vector* Sand_Surface::SandSlipFrictionDef = Sand_Surface::cfm_def::Surface_Physics_Sand_SandSlipFriction_data; // descriptive name
 t2Vector* Sand_Surface::SandSlipFriction = cfm_sav::Surface_Physics_Sand_SandSlipFriction;
-char* D_004A3910 = D_004D52E0;
+const t2Vector* Impassable::ImpassableSlipFrictionDef = Impassable::cfm_def::Surface_Physics_Impassable_ImpassableSlipFriction_data; // descriptive name
 t2Vector* Impassable::ImpassableSlipFriction = cfm_sav::Surface_Physics_Impassable_ImpassableSlipFriction;
-char* D_004A3918 = D_004D5300;
+const t2Vector* BlackIce::BlackIceSlipFrictionDef = BlackIce::cfm_def::Surface_Physics_BlackIce_BlackIceSlipFriction_data; // descriptive name
 t2Vector* BlackIce::BlackIceSlipFriction = cfm_sav::Surface_Physics_BlackIce_BlackIceSlipFriction;
-char* D_004A3920 = D_004D5320;
+const t2Vector* Grass::GrassSlipFrictionDef = Grass::cfm_def::Surface_Physics_Grass_GrassSlipFriction_data; // descriptive name
 t2Vector* Grass::GrassSlipFriction = cfm_sav::Surface_Physics_Grass_GrassSlipFriction;
-char* D_004A3928 = D_004D5340;
+const t2Vector* Pavement::PavementSlipFrictionDef = Pavement::cfm_def::Surface_Physics_Pavement_PavementSlipFriction_data; // descriptive name
 t2Vector* Pavement::PavementSlipFriction = cfm_sav::Surface_Physics_Pavement_PavementSlipFriction;
-char* D_004A3930 = D_004D5360;
+const t2Vector* Concrete::ConcreteSlipFrictionDef = Concrete::cfm_def::Surface_Physics_Concrete_ConcreteSlipFriction_data; // descriptive name
 t2Vector* Concrete::ConcreteSlipFriction = cfm_sav::Surface_Physics_Concrete_ConcreteSlipFriction;
 
 INCLUDE_ASM("util/surfprop", init__14cSurfPropCache);

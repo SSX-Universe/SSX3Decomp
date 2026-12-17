@@ -477,10 +477,10 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig*
     if (pct <= 0.0f) {
         return;
     }
-    static t2Vector inset(3.0f, 3.0f);
+    static t2Vector kMeterOffset(3.0f, 3.0f); // PSP name
     t2Vector border;
-    border.Vector.X = inset.Vector.X * scale.Vector.X;
-    border.Vector.Y = inset.Vector.Y * scale.Vector.Y;
+    border.Vector.X = kMeterOffset.Vector.X * scale.Vector.X;
+    border.Vector.Y = kMeterOffset.Vector.Y * scale.Vector.Y;
     t2Vector fillSize;
     fillSize.Vector.X = (size.Vector.X - (border.Vector.X + border.Vector.X)) * pct;
     fillSize.Vector.Y = size.Vector.Y - (border.Vector.Y + border.Vector.Y);
@@ -500,7 +500,7 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", renderRank__13cOVStateHUD1PPCQ213cOVStat
 #ifdef SKIP_ASM
 // The place elements: [0]-[5] the digits, [6] the suffix, [7] the slash and [8] the rider count (unnamed table in
 // .data; see docs/unnamed_symbols.md).
-extern const cOVStateHUD1P::tHUDDef D_00477F30[9];
+extern const cOVStateHUD1P::tHUDDef gHUDRank[9]; // descriptive name
 
 // Element 24 places the digit-and-suffix box. While rankAnimFrame >= 0 first place pulses in size and the other
 // places fade in; while rankGlowFrame >= 0 the glow is drawn round the digit and the suffix one layer lower.
@@ -521,7 +521,7 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     scale.Vector.Y = 1.0f;
     float grow = 1.0f;
     cRider* rider = SSXApp->Game->AI->Riders[pRiderInfo->rider];
-    D_00477F30[rider->RaceRanking].getColour(colour);
+    gHUDRank[rider->RaceRanking].getColour(colour);
     float frame = pRiderInfo->rankAnimFrame;
     if (frame >= 0.0f) {
         if (rider->RaceRanking == 0) {
@@ -535,10 +535,10 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     }
     pHUDDef[kHUD_Rank].getScale(elemScale);
     pHUDDef[kHUD_Rank].getPos(pos);
-    D_00477F30[6].getSize(suffixSize, 0);
+    gHUDRank[6].getSize(suffixSize, 0);
     suffixSize.Vector.X *= elemScale.Vector.X;
     suffixSize.Vector.Y *= elemScale.Vector.Y;
-    D_00477F30[rider->RaceRanking].getSize(digitSize, mpNumWhite[rider->RaceRanking]);
+    gHUDRank[rider->RaceRanking].getSize(digitSize, mpNumWhite[rider->RaceRanking]);
     digitSize.Vector.X *= elemScale.Vector.X;
     digitSize.Vector.Y *= elemScale.Vector.Y;
     boxSize.Vector.X = digitSize.Vector.X + suffixSize.Vector.X;
@@ -547,14 +547,14 @@ void cOVStateHUD1P::renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo
     at.Vector.X += digitSize.Vector.X;
     at.Vector.Y += suffixSize.Vector.Y;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(pHUDDef[kHUD_Rank].layer);
-    D_00477F30[7].getColour(totalColour);
-    D_00477F30[7].getSize(totalSize, 0);
+    gHUDRank[7].getColour(totalColour);
+    gHUDRank[7].getSize(totalSize, 0);
     totalSize.Vector.X *= elemScale.Vector.X;
     totalSize.Vector.Y *= elemScale.Vector.Y;
     renderBitmap(mpNumSlash, at, totalSize, scale, totalColour);
     at.Vector.X += totalSize.Vector.X;
-    D_00477F30[8].getColour(totalColour);
-    D_00477F30[8].getSize(totalSize, 0);
+    gHUDRank[8].getColour(totalColour);
+    gHUDRank[8].getSize(totalSize, 0);
     cBE::getBE()->getInterface(kInt_Newrace);
     renderBitmap(mpNumWhite[cBENewRaceInterface::newRace.iNumberRiders - 1], at, totalSize, elemScale, totalColour);
     if (grow != 1.0f) {
@@ -884,7 +884,7 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* p
 }
 #endif
 
-INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_00477F30);
+INCLUDE_RODATA("inline/ovstatehud_21CBA0", gHUDRank);
 
 INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_00478008);
 

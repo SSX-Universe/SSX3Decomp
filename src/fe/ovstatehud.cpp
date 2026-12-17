@@ -243,14 +243,10 @@ const char* kpSecondMark = "'";
 
 INCLUDE_ASM("fe/ovstatehud", onCreateScreen__13cOVStateHUD1P);
 #ifdef SKIP_ASM
-// HUD element tables (1P at D_00476940 and 2P at D_00477480, 80 tHUDDefs each): element 0 is the boost gauge,
-// 48 the course radar and 50 the wipeout meter.
-extern const cOVStateHUD1P::tHUDDef D_00476940;
-extern const cOVStateHUD1P::tHUDDef D_00477000;
-extern const cOVStateHUD1P::tHUDDef D_00477048;
-extern const cOVStateHUD1P::tHUDDef D_00477480;
-extern const cOVStateHUD1P::tHUDDef D_00477B40;
-extern const cOVStateHUD1P::tHUDDef D_00477B88;
+// The HUD layouts (gHUD1P one player, gHUDSplitScreen split screen, kHUD_Num tHUDDefs each): element 4 is the
+// boost gauge, 52 the course radar and kHUD_WipeOutRecoverMeter the wipeout meter.
+extern const cOVStateHUD1P::tHUDDef gHUD1P[kHUD_Num]; // the one player HUD layout
+extern const cOVStateHUD1P::tHUDDef gHUDSplitScreen[kHUD_Num]; // the split screen HUD layout (descriptive name)
 extern unsigned int kHUDTextureNames[26];   // hash names of mpGenTexElem
 extern unsigned int kBoostGaugePieceNames[5][3]; // hash names of the boost gauge sets (top, middle, bottom)
 extern const char* kpHelpTextUber[2];     // the two uber help lines (L1 or R1 + square)
@@ -359,16 +355,16 @@ void cOVStateHUD1P::onCreateScreen()
         t2Vector pos;
         t2Vector size;
         t2Vector scale;
-        D_00477000.getPos(pos);
-        D_00477000.getSize(size, 0);
-        D_00477000.getScale(scale);
+        gHUD1P[52].getPos(pos);
+        gHUD1P[52].getSize(size, 0);
+        gHUD1P[52].getScale(scale);
         size.Vector.X *= scale.Vector.X;
         size.Vector.Y *= scale.Vector.Y;
         t2Vector out;
         out.Vector.X = 1.0f;
         out.Vector.Y = 1.0f;
         scale = out;
-        calcElemPos(out, pos, size, scale, D_00477000.pivotX, D_00477000.pivotY, 0);
+        calcElemPos(out, pos, size, scale, gHUD1P[52].pivotX, gHUD1P[52].pivotY, 0);
         tRect rect(out.Vector.X, out.Vector.Y, size.Vector.X, size.Vector.Y);
         mRiderInfo[0].riderPart.layout(screen, rect);
         mRiderInfo[1].riderPart.layout(screen, rect);
@@ -376,19 +372,19 @@ void cOVStateHUD1P::onCreateScreen()
         t2Vector pos;
         t2Vector size;
         t2Vector scale;
-        D_00477B40.getPos(pos);
-        D_00477B40.getSize(size, 0);
-        D_00477B40.getScale(scale);
+        gHUDSplitScreen[52].getPos(pos);
+        gHUDSplitScreen[52].getSize(size, 0);
+        gHUDSplitScreen[52].getScale(scale);
         size.Vector.X *= scale.Vector.X;
         size.Vector.Y *= scale.Vector.Y;
         t2Vector out;
         out.Vector.X = 1.0f;
         out.Vector.Y = 1.0f;
         scale = out;
-        calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 0);
+        calcElemPos(out, pos, size, scale, gHUDSplitScreen[52].pivotX, gHUDSplitScreen[52].pivotY, 0);
         tRect rect0(out.Vector.X, out.Vector.Y, size.Vector.X, size.Vector.Y);
         mRiderInfo[0].riderPart.layout(screen, rect0);
-        calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 1);
+        calcElemPos(out, pos, size, scale, gHUDSplitScreen[52].pivotX, gHUDSplitScreen[52].pivotY, 1);
         tRect rect1(out.Vector.X, out.Vector.Y, size.Vector.X, size.Vector.Y);
         mRiderInfo[1].riderPart.layout(screen, rect1);
     }
@@ -426,11 +422,11 @@ void cOVStateHUD1P::onCreateScreen()
     mpSphereElem = findElement(mpEngine, D_004A2268);
     {
     t2Vector size;
-    D_00476940.getSize(size, 0);
+    gHUD1P[4].getSize(size, 0);
     setupVertBar(mBoostMeterConfig[0], size.Vector.Y);
-    D_00477480.getSize(size, 0);
+    gHUDSplitScreen[4].getSize(size, 0);
     setupVertBar(mBoostMeterConfig[1], size.Vector.Y);
-    D_00477048.getSize(size, 0);
+    gHUD1P[kHUD_WipeOutRecoverMeter].getSize(size, 0);
     mWipeoutMeterConfig1P.numMidSegments = 1;
     mWipeoutMeterConfig1P.partScale = 1.0f;
     size.Vector.X -= 23.0f;
@@ -438,7 +434,7 @@ void cOVStateHUD1P::onCreateScreen()
         mWipeoutMeterConfig1P.numMidSegments = 0;
         mWipeoutMeterConfig1P.partScale = size.Vector.X * (1.0f / 18.0f);
     }
-    D_00477B88.getSize(size, 0);
+    gHUDSplitScreen[kHUD_WipeOutRecoverMeter].getSize(size, 0);
     mWipeoutMeterConfig2P.numMidSegments = 1;
     mWipeoutMeterConfig2P.partScale = 1.0f;
     size.Vector.X -= 23.0f;
@@ -509,8 +505,6 @@ static inline bool updateAnimPlayOnce(float& frameVar, float step, float maxFram
 INCLUDE_ASM("fe/ovstatehud", onUpdate__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 extern const unsigned int kGameEventHUDElem[]; // the HUD parts each game event shows (mRenderFlags bits), by event
-extern const cOVStateHUD1P::tHUDDef D_00477120; // HUD element 56 (1P table): the big radio text
-extern const cOVStateHUD1P::tHUDDef D_00476BEC; // HUD element 19 (1P table): the slopestyle places
 extern const char* kpBigRadioFirstLine; // the big radio box's first line
 extern char D_004A2138[];      // "%d"
 // The uber glow colours by uber level: under 5, under 10, 10 and above.
@@ -590,7 +584,7 @@ void cOVStateHUD1P::onUpdate()
             zero.Vector.Y = 0.0f;
             float width = 0.0f;
             float height = 0.0f;
-            D_00477120.getScale(scale);
+            gHUD1P[kHUD_RadioBig].getScale(scale);
             mpHUDFont->setScale(scale);
             small.Vector.X = scale.Vector.X * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             small.Vector.Y = scale.Vector.Y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
@@ -682,7 +676,7 @@ void cOVStateHUD1P::onUpdate()
         if (heatScores) {
             score += gameModeMan->getHeatScore(player->getAIIndex(), 0);
         }
-        D_00476BEC.getScale(zero);
+        gHUD1P[23].getScale(zero);
         mpHUDFont->setScale(zero);
         mMaxScoreTextWidth = 0.0f;
         const int* rank = cGameModeMan::iCharRank;
@@ -1197,8 +1191,6 @@ extern const tARGB kRiderStatusValueMsgColour; // the time bonus
 extern const tARGB kOppPointDiffBehindColour; // red, amber and green for the point and time differences
 extern const tARGB kOppPointDiffJustBehindColour;
 extern const tARGB kOppPointDiffAheadColour;
-extern const cOVStateHUD1P::tHUDDef gHUD1P[kHUD_Num]; // the one player HUD layout
-extern const cOVStateHUD1P::tHUDDef gHUDSplitScreen[kHUD_Num]; // the split screen HUD layout (descriptive name)
 
 // The race's AI (PSP name; a file-local helper there too).
 static inline cAI* AI()

@@ -913,7 +913,7 @@ int SNDPLATFORM_init()
         SndDrvPs2.Unknown0E8C[i].Unknown8 = 0;
     }
     snddrvthreadparam.entry = SNDDRV_thread;
-    snddrvthreadparam.stack = D_0050CB20;
+    snddrvthreadparam.stack = snddrvthreadstack;
     snddrvthreadparam.stackSize = 0x6000;
     snddrvthreadparam.initPriority = 6;
     snddrvthreadparam.gpReg = D_004A30F0;
@@ -950,8 +950,8 @@ int SNDPLATFORM_init()
                          "mfc0 %0, $12"
                          : "=r"(status));
         } while (status & 0x10000);
-        sceSifSetCmdBuffer(D_0050C880, 0x10);
-        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, D_0050C900);
+        sceSifSetCmdBuffer(snddrvsifcmdbuffer, 0x10);
+        sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, snddrvsifcmddata);
         asm volatile("ei");
         do {
             if (func_00426B48(&SndDrvPs2.sifclient, 0x534E44, 0) < 0) {

@@ -111,7 +111,7 @@ INCLUDE_RODATA("path/patheditmenu", D_00467D20);
 
 INCLUDE_RODATA("path/patheditmenu", D_00467D38);
 
-INCLUDE_RODATA("path/patheditmenu", D_00467D70);
+INCLUDE_RODATA("path/patheditmenu", kChatMessages);
 
 INCLUDE_RODATA("path/patheditmenu", D_00467DA8);
 

@@ -19,29 +19,29 @@ const char* func_002D2948(const char* format, ...)
 #ifdef SKIP_ASM
 #include "vector.h"
 
-// 19 four-key curves, (0, 0.004) to (120, 0.07), one per surface (util/surfprop.cpp points each surface record
-// at one; no source names known). Four (x, y) t2Vector keys built by aggregate initialisation, the same form as
+// 19 four-key curves, (0, 0.004) to (120, 0.07): each surface's default slip friction curve (PSP names
+// <surface>::cfm_def::<cfm name>_data; util/surfprop.cpp's <surface>::<name>Def points at it). Four (x, y) t2Vector keys built by aggregate initialisation, the same form as
 // cfm_sav_curves.h's curves in animation/cfmsavcurves: a struct with a constructor of eight float stores gives the
 // same stores but other registers and scheduling (77.14%).
-t2Vector D_004D5120[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5140[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5160[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5180[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D51A0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D51C0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D51E0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5200[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5220[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5240[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5260[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5280[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D52A0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D52C0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D52E0[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5300[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5320[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5340[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
-t2Vector D_004D5360[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
+namespace Snow_Packed { namespace cfm_def { t2Vector Surface_Physics_Packed_PackedSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Snow_Loose { namespace cfm_def { t2Vector Surface_Physics_Loose_LooseSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Snow_Powder { namespace cfm_def { t2Vector Surface_Physics_Powder_PowderSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Snow_DeepPowder { namespace cfm_def { t2Vector Surface_Physics_DeepPowder_DeepPowderSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Ice_Surface { namespace cfm_def { t2Vector Surface_Physics_Ice_IceSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Water_Surface { namespace cfm_def { t2Vector Surface_Physics_Water_WaterSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Slush_Surface { namespace cfm_def { t2Vector Surface_Physics_Slush_SlushSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Rock_Surface { namespace cfm_def { t2Vector Surface_Physics_RidableRock_RidableRockSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Rock_WipeOut { namespace cfm_def { t2Vector Surface_Physics_WipeoutRock_WipeoutRockSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Gravel_Surface { namespace cfm_def { t2Vector Surface_Physics_Gravel_GravelSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Wood_Surface { namespace cfm_def { t2Vector Surface_Physics_Wood_WoodSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Metal_Surface { namespace cfm_def { t2Vector Surface_Physics_Metal_MetalSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Glass_Surface { namespace cfm_def { t2Vector Surface_Physics_Ice_IceSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Sand_Surface { namespace cfm_def { t2Vector Surface_Physics_Sand_SandSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Impassable { namespace cfm_def { t2Vector Surface_Physics_Impassable_ImpassableSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace BlackIce { namespace cfm_def { t2Vector Surface_Physics_BlackIce_BlackIceSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Grass { namespace cfm_def { t2Vector Surface_Physics_Grass_GrassSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Pavement { namespace cfm_def { t2Vector Surface_Physics_Pavement_PavementSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
+namespace Concrete { namespace cfm_def { t2Vector Surface_Physics_Concrete_ConcreteSlipFriction_data[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) }; } }
 
 // The menu colours (names from the symbol map; util/menu.cpp reads kGraphBackColor and kGraphLineColor).
 tARGB kBoxSelectedColor(0.2f, 0.7f, 0.7f, 1.4f);

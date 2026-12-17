@@ -1937,7 +1937,7 @@ void cFEStateStats::fillEventList()
             list->deleteAllEntries();
             list->setStatic(false);
             for (int i = 0; i < 2; i++) {
-                int mode = D_0046DB98[i];
+                int mode = kStatsRaceModes[i];
                 if (mode == 4) {
                     list->addEntryByStringID(GetHashValue32("kT_CMNBackCountry"), reinterpret_cast<void*>(4));
                 } else {
@@ -1950,7 +1950,7 @@ void cFEStateStats::fillEventList()
             list->deleteAllEntries();
             list->setStatic(false);
             for (int i = 0; i < 4; i++) {
-                int mode = D_0046DB88[i];
+                int mode = kStatsFreestyleModes[i];
                 if (mode == 4) {
                     list->addEntryByStringID(GetHashValue32("kT_CMNBackCountry"), reinterpret_cast<void*>(4));
                 } else {

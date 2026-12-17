@@ -28,12 +28,12 @@ extern tARGB gAngerColour1;
 extern tARGB gAngerColour2;
 extern tARGB gAngerColour3;
 extern tARGB gAngerColour4;
-extern float D_00488EA0[41];
-extern float D_00488F48[41];
-extern float D_00488FF0[31];
-extern float D_00489070[31];
-extern float D_004890F0[24];
-extern float D_00489150[24];
+extern float gAngerGlowAPulseA[41]; // descriptive name
+extern float gAngerGlowBPulseA[41]; // descriptive name
+extern float gAngerGlowAPulseB[31]; // descriptive name
+extern float gAngerGlowBPulseB[31]; // descriptive name
+extern float gAngerGlowAPulseC[24]; // descriptive name
+extern float gAngerGlowBPulseC[24]; // descriptive name
 
 // The anger effect (July 17 name, from angerfx.cpp and _vt$8cAngerFX$6cRider; not in the PSP build).
 // One of cRiderHandler's bases on the PS2. It derives from cRider virtually; its pointer to the shared cRider is

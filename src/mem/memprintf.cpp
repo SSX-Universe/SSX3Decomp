@@ -12,7 +12,7 @@ char D_004A2E70[] = "\n";
 INCLUDE_ASM("mem/memprintf", MEM_printclassf);
 #ifdef SKIP_ASM
 // Block status names by checksentinel's result ("BAD", "ok", ...; unnamed table).
-extern const char* D_004801E8[];
+extern const char* sentinelnames[]; // descriptive name
 
 void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...))
 {
@@ -45,14 +45,14 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
             }
             total += size;
             print(format, "FREE", "   SPACE ", data, size, (char*)block->next - (char*)block, block->type, crc,
-                  D_004801E8[checksentinel(block)], "");
+                  sentinelnames[checksentinel(block)], "");
         } else {
             crc = 0;
             if (block->size != 0 && !(block->type & 0x8000)) {
                 crc = MEM_crc16(data, block->size, 0xFBEA);
             }
             print(format, "unknown", name, data, block->size, (char*)block->next - (char*)block, block->type, crc,
-                  D_004801E8[checksentinel(block)], owner);
+                  sentinelnames[checksentinel(block)], owner);
         }
         print("\n");
     }
@@ -71,5 +71,5 @@ INCLUDE_RODATA("mem/memprintf", D_004801B0);
 
 INCLUDE_RODATA("mem/memprintf", D_004801C0);
 
-INCLUDE_RODATA("mem/memprintf", D_004801E8);
+INCLUDE_RODATA("mem/memprintf", sentinelnames);
 

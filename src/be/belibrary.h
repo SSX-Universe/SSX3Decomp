@@ -627,7 +627,7 @@ struct tRivalPair {
     /* 0x4 */ int Unknown4;
     /* 0x8 */ int Unknown8;
 };
-extern tRivalPair D_004406F8[10];
+extern tRivalPair kRivalPairs[10]; // descriptive name: each character's starting friend (Unknown4) and enemy (Unknown8)
 // The platinum thresholds, four bytes per location (see getPlatinumGoal; PSP's tBEPlatinumDB is six bytes).
 struct tBEPlatinumDB {
     /* 0x00 */ short locationID;

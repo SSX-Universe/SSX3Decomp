@@ -433,7 +433,7 @@ extern const char D_00467DE8[];
 extern const char D_004A1408[];
 // The 14 canned chat messages ("Don't be so humble - you're not that great.", "Assassins!", ...), in the unsplit
 // .data.
-extern const char* const D_00467D70[14];
+extern const char* const kChatMessages[14]; // descriptive name
 
 // Template members; inline/debugfe_1DAAC8 instantiates the copies.
 
@@ -508,7 +508,7 @@ ChatMenu<TCallback>::ChatMenu(const TCallback& callback)
     for (int i = 0; i < 14; i++) {
         cCommandMenuItem* item = &MessageItems[i];
         item->ID = i;
-        item->setCaption(D_00467D70[i]);
+        item->setCaption(kChatMessages[i]);
         addItem(item, -1);
     }
 }

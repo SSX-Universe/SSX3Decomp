@@ -287,9 +287,9 @@ INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cAppModule);
 
 INCLUDE_RODATA("fe/all_in_one_fe", kStatsCourses);
 
-INCLUDE_RODATA("fe/all_in_one_fe", D_0046DB88);
+INCLUDE_RODATA("fe/all_in_one_fe", kStatsFreestyleModes);
 
-INCLUDE_RODATA("fe/all_in_one_fe", D_0046DB98);
+INCLUDE_RODATA("fe/all_in_one_fe", kStatsRaceModes);
 
 INCLUDE_RODATA("fe/all_in_one_fe", D_0046DBA8);
 

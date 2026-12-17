@@ -25,7 +25,6 @@ int gRadarRidersReset = 1;           // the rider table has been reset and not f
 extern tRadarRiderInfo gRadarRiderInfo[6];
 extern tHUDIcon gRadarIcons[11];        // the bar, the viewer, AI riders, humans, the arrow, then the markers
 cFont* gpHUDPartFont = 0;            // the shared font the part loads
-extern float D_004C8CA0[];              // the arrow icon record's height (the icon table at gRadarIcons, entry 4)
 extern char D_004A2690[];               // "%d%%"
 int gHUDRiderPartLoaded = 0;
 int gHUDRiderPartCount = 0;
@@ -87,7 +86,7 @@ void cHUDRiderPart::setRect(const tRect& rect, const tRect& area)
     } else {
         textHeight = 30.0f;
     }
-    float arrowHeight = D_004C8CA0[0];
+    float arrowHeight = gRadarIcons[4].Height;
     PercentPos = t2Vector(area.X + area.W * 0.5f, (area.Y + area.H) - textHeight);
     AheadArrowY = area.Y;
     BehindArrowY = area.Y + area.H - textHeight - arrowHeight;

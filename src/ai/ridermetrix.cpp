@@ -55,7 +55,7 @@ const char* gStrTrickNamePostspin[16] = {
     "", "180 ", "360 ", "540 ", "720 ", "900 ", "1080 ", "1260 ", "1440 ", "1620 ", "1800 ", "1980 ", "2160 ",
     "2340 ", "2520 ", 0,
 };
-// "Air" is a named array, not a literal: ai/ai's D_00459D70 (with ControlStateNames) points at it too.
+// "Air" is a named array, not a literal: ai/ai's MotionStateNames (with ControlStateNames) points at it too.
 char D_004A0FD8[] = "Air";
 const char* gStrTrickNameLand[6] = {
     "", D_004A0FD8, "To Fakie", "To Rail", "To Nose Press", "To Tail Press",
