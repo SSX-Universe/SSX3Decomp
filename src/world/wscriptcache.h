@@ -86,15 +86,15 @@ public:
     ~cWScriptCache();
     void init(int numSections);
     void update();
-    void load(unsigned int section, const cBXString& name);
-    void load(unsigned int section, tScriptFileHeader* header);
-    void unload(unsigned int section) { mpCache[section].unload(); }
-    bool hasScriptData(unsigned int section) const { return mpCache[section].hasScriptData(); }
-    const tScriptFileHeader* getScriptBase(unsigned int section) const;
-    bool isResolved(unsigned int section) const { return mpCache[section].mState == 3; }
-    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const
+    void load(unsigned int sectionId, const cBXString& fileName);
+    void load(unsigned int sectionId, tScriptFileHeader* pData);
+    void unload(unsigned int sectionId) { mpCache[sectionId].unload(); }
+    bool hasScriptData(unsigned int sectionId) const { return mpCache[sectionId].hasScriptData(); }
+    const tScriptFileHeader* getScriptBase(unsigned int sectionId) const;
+    bool isResolved(unsigned int sectionId) const { return mpCache[sectionId].mState == 3; }
+    tResourceID getWScriptHeaderId(const tInstanceRecord* inst, int entry) const
     {
-        return mpCache[instance->m_RID.m_Section].getWScriptHeaderId(instance, index);
+        return mpCache[inst->m_RID.m_bfRID.m_uiSectionID].getWScriptHeaderId(inst, entry);
     }
 
     /* 0x0 */ cWorld* mpWorld;

@@ -62,8 +62,8 @@ bool cWorldSound::ResolveAudioFile(char* file, tResourceID id)
     for (int i = 0; i < numInstances; i++, audio++) {
         audio->Unknown10 = reinterpret_cast<tInstanceAudioData*>(file + audio->Unknown10Offset);
         tResourceID instanceId;
-        instanceId.m_ID = audio->InstanceId;
-        if (instanceId.m_ID != 0xFFFFFFFF) {
+        instanceId.m_uiRID = audio->InstanceId;
+        if (instanceId.m_uiRID != 0xFFFFFFFF) {
             audio->Instance = cWorld::getTheWorld()->getInstanceResource(instanceId);
         } else {
             audio->Instance = 0;

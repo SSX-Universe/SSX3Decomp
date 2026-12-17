@@ -2055,9 +2055,9 @@ luno::cLunoVar CurrentInstanceFunc(int numArgs, luno::cLunoCArg* args)
     if (cWScriptMan::TheWScriptMan->Inst != 0) {
         instId = cWScriptMan::TheWScriptMan->Inst->m_RID;
     } else {
-        instId.m_ID = 0xFFFFFFFF;
+        instId.m_uiRID = 0xFFFFFFFF;
     }
-    return luno::cLunoVar(static_cast<int>(instId.m_ID));
+    return luno::cLunoVar(static_cast<int>(instId.m_uiRID));
 }
 #endif
 
@@ -2085,9 +2085,9 @@ luno::cLunoVar CurrentRailFunc(int numArgs, luno::cLunoCArg* args)
     if (rider->getMissionInt(kMQ_Railslide)) {
         splineId = rider->RiderHandler->SplineID;
     } else {
-        splineId.m_ID = 0xFFFFFFFF;
+        splineId.m_uiRID = 0xFFFFFFFF;
     }
-    return luno::cLunoVar(static_cast<int>(splineId.m_ID));
+    return luno::cLunoVar(static_cast<int>(splineId.m_uiRID));
 }
 #endif
 
@@ -2691,7 +2691,7 @@ luno::cLunoVar MiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
     float* life = params->Life;
     _tResourceID* instIds = (_tResourceID*)p;
     for (int i = 0; i < 8; i++) {
-        if (instIds->m_ID != 0xFFFFFFFF) {
+        if (instIds->m_uiRID != 0xFFFFFFFF) {
             tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(*instIds);
             cAvalanche::addAvalancheNode(id, inst, *life, *fadeIn, *fadeOut, *speed, *type);
         }

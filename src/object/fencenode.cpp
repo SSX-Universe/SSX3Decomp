@@ -24,7 +24,7 @@ cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* 
     : cInstanceNode(id, ATYPE_FENCE, instance)
 {
     FenceData = *data;
-    FenceData.InstId.m_ID = 0xFFFFFFFF;
+    FenceData.InstId.m_uiRID = 0xFFFFFFFF;
     ForceMax = 0.0f;
     Force = 0.0f;
     ForceStep = 0.0f;
@@ -57,7 +57,7 @@ cFenceNode::cFenceNode(const int id, tInstanceRecord* instance, tMakeFenceData* 
     : cInstanceNode(id, ATYPE_FENCE, instance)
 {
     FenceData = *data;
-    FenceData.InstId.m_ID = 0xFFFFFFFF;
+    FenceData.InstId.m_uiRID = 0xFFFFFFFF;
     ForceMax = 0.0f;
     Force = 0.0f;
     ForceStep = 0.0f;

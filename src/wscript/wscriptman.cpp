@@ -83,7 +83,7 @@ void cWScriptMan::init()
     LocalMissionCmdId = 0xFFFFFFFF;
     MissionPointsGoal = -1;
     MissionTicksDir = -1;
-    MissionHeightInstId.m_ID = 0xFFFFFFFF;
+    MissionHeightInstId.m_uiRID = 0xFFFFFFFF;
     MEM_fill(&MissionTrick, 0, sizeof(MissionTrick));
     MissionMenuQueue.init();
     Events.NumEvents = 0;
@@ -538,7 +538,7 @@ INCLUDE_ASM("wscript/wscriptman", getScriptCode__C11cWScriptManG11tResourceID);
 #ifdef SKIP_ASM
 const char* cWScriptMan::getScriptCode(tResourceID scriptId) const
 {
-    if (scriptId.m_ID != tResourceID::Invalid().m_ID)
+    if (scriptId.m_uiRID != tResourceID::Invalid().m_uiRID)
     {
         return World->getWScriptScript(scriptId);
     }
@@ -572,7 +572,7 @@ void cWScriptMan::runScript(const tResourceID& scriptId)
 {
     luno::cLunoFunc func(World->getWScriptScript(scriptId), 0);
     luno::cLunoVar result;
-    const luno::cLunoTable* table = GlobalTables[scriptId.m_Section];
+    const luno::cLunoTable* table = GlobalTables[scriptId.m_bfRID.m_uiSectionID];
     luno::cLunoVM vm;
     vm.run(func, *table, result);
 }
@@ -587,7 +587,7 @@ void cWScriptMan::runScriptAs(const tResourceID& scriptId, tInstanceRecord* inst
     Inst = instance;
     luno::cLunoFunc func(World->getWScriptScript(scriptId), 0);
     luno::cLunoVar result;
-    const luno::cLunoTable* table = GlobalTables[scriptId.m_Section];
+    const luno::cLunoTable* table = GlobalTables[scriptId.m_bfRID.m_uiSectionID];
     luno::cLunoVM vm;
     vm.run(func, *table, result);
     Inst = previous;
@@ -710,18 +710,18 @@ void cWScriptMan::doOnCollideScript(const tCollideInfo* collide, const tIntersec
 
 INCLUDE_ASM("wscript/wscriptman", hasOnFocusScript__C11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cWScriptMan::hasOnFocusScript(tInstanceRecord* instance) const
+bool cWScriptMan::hasOnFocusScript(tInstanceRecord* inst) const
 {
-    return World->getWScriptHeaderId(instance, 1) != tResourceID::Invalid();
+    return World->getWScriptHeaderId(inst, 1) != tResourceID::Invalid();
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnFocusScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cWScriptMan::doOnFocusScript(tInstanceRecord* instance)
+void cWScriptMan::doOnFocusScript(tInstanceRecord* inst)
 {
-    Inst = instance;
-    tResourceID scriptId = World->getWScriptHeaderId(instance, 1);
+    Inst = inst;
+    tResourceID scriptId = World->getWScriptHeaderId(inst, 1);
     if (scriptId != tResourceID::Invalid()) {
         runScript(scriptId);
     }
@@ -731,22 +731,22 @@ void cWScriptMan::doOnFocusScript(tInstanceRecord* instance)
 
 INCLUDE_ASM("wscript/wscriptman", hasOnLoseFocusScript__C11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cWScriptMan::hasOnLoseFocusScript(tInstanceRecord* instance) const
+bool cWScriptMan::hasOnLoseFocusScript(tInstanceRecord* inst) const
 {
-    return World->getWScriptHeaderId(instance, 3) != tResourceID::Invalid();
+    return World->getWScriptHeaderId(inst, 3) != tResourceID::Invalid();
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", isFocusInstance__C11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Whether an instance needs focus: it has a node already, or its loaded section gives it a focus script.
-bool cWScriptMan::isFocusInstance(tInstanceRecord* instance) const
+bool cWScriptMan::isFocusInstance(tInstanceRecord* inst) const
 {
-    if (instance->m_pActiveNode) {
+    if (inst->m_pActiveNode) {
         return true;
     }
-    if (World->getWScriptCache()->isResolved(instance->m_RID.m_Section)) {
-        if (hasOnFocusScript(instance) || hasOnLoseFocusScript(instance)) {
+    if (World->getWScriptCache()->isResolved(inst->m_RID.m_bfRID.m_uiSectionID)) {
+        if (hasOnFocusScript(inst) || hasOnLoseFocusScript(inst)) {
             return true;
         }
     }
@@ -757,15 +757,15 @@ bool cWScriptMan::isFocusInstance(tInstanceRecord* instance) const
 INCLUDE_ASM("wscript/wscriptman", upFocusScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // An instance with a node counts its focus there; otherwise its section's focus script runs.
-void cWScriptMan::upFocusScript(tInstanceRecord* instance)
+void cWScriptMan::upFocusScript(tInstanceRecord* inst)
 {
-    if (instance->m_pActiveNode != 0) {
-        if (instance->m_pActiveNode->hasFocusCount()) {
-            instance->m_pActiveNode->incFocusCount(instance);
+    if (inst->m_pActiveNode != 0) {
+        if (inst->m_pActiveNode->hasFocusCount()) {
+            inst->m_pActiveNode->incFocusCount(inst);
         }
-    } else if (World->getWScriptCache()->isResolved(instance->m_RID.m_Section)) {
-        if (hasOnFocusScript(instance)) {
-            doOnFocusScript(instance);
+    } else if (World->getWScriptCache()->isResolved(inst->m_RID.m_bfRID.m_uiSectionID)) {
+        if (hasOnFocusScript(inst)) {
+            doOnFocusScript(inst);
         }
     }
 }
@@ -775,32 +775,32 @@ INCLUDE_ASM("wscript/wscriptman", downFocusScript__11cWScriptManP15tInstanceReco
 #ifdef SKIP_ASM
 // An instance with a node drops its focus there. A node without a focus count (other than a dead one) runs
 // its instance's lose-focus script, or loses the focus itself.
-void cWScriptMan::downFocusScript(tInstanceRecord* instance)
+void cWScriptMan::downFocusScript(tInstanceRecord* inst)
 {
-    if (instance->m_pActiveNode != 0) {
-        if (instance->m_pActiveNode->hasFocusCount()) {
-            instance->m_pActiveNode->decFocusCount(instance);
-        } else if (instance->m_pActiveNode->ObjNodeType != ATYPE_DEAD) {
-            // From here on, the node's own instance.
-            instance = instance->m_pActiveNode->Instance;
-            if (hasOnLoseFocusScript(instance)) {
-                doOnLoseFocusScript(instance);
+    if (inst->m_pActiveNode != 0) {
+        if (inst->m_pActiveNode->hasFocusCount()) {
+            inst->m_pActiveNode->decFocusCount(inst);
+        } else if (inst->m_pActiveNode->ObjNodeType != ATYPE_DEAD) {
+            // From here on, the node's own inst.
+            inst = inst->m_pActiveNode->Instance;
+            if (hasOnLoseFocusScript(inst)) {
+                doOnLoseFocusScript(inst);
             } else {
-                instance->m_pActiveNode->loseFocus();
+                inst->m_pActiveNode->loseFocus();
             }
         }
-    } else if (hasOnLoseFocusScript(instance)) {
-        doOnLoseFocusScript(instance);
+    } else if (hasOnLoseFocusScript(inst)) {
+        doOnLoseFocusScript(inst);
     }
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnLoseFocusScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cWScriptMan::doOnLoseFocusScript(tInstanceRecord* instance)
+void cWScriptMan::doOnLoseFocusScript(tInstanceRecord* inst)
 {
-    Inst = instance;
-    tResourceID scriptId = World->getWScriptHeaderId(instance, 3);
+    Inst = inst;
+    tResourceID scriptId = World->getWScriptHeaderId(inst, 3);
     if (scriptId != tResourceID::Invalid()) {
         runScript(scriptId);
     }
@@ -810,18 +810,18 @@ void cWScriptMan::doOnLoseFocusScript(tInstanceRecord* instance)
 
 INCLUDE_ASM("wscript/wscriptman", hasOnExpireScript__C11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cWScriptMan::hasOnExpireScript(tInstanceRecord* instance) const
+bool cWScriptMan::hasOnExpireScript(tInstanceRecord* inst) const
 {
-    return World->getWScriptHeaderId(instance, 4) != tResourceID::Invalid();
+    return World->getWScriptHeaderId(inst, 4) != tResourceID::Invalid();
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnExpireScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cWScriptMan::doOnExpireScript(tInstanceRecord* instance)
+void cWScriptMan::doOnExpireScript(tInstanceRecord* inst)
 {
-    Inst = instance;
-    tResourceID scriptId = World->getWScriptHeaderId(instance, 4);
+    Inst = inst;
+    tResourceID scriptId = World->getWScriptHeaderId(inst, 4);
     if (scriptId != tResourceID::Invalid()) {
         runScript(scriptId);
     }
@@ -832,10 +832,10 @@ void cWScriptMan::doOnExpireScript(tInstanceRecord* instance)
 INCLUDE_ASM("wscript/wscriptman", doOnInitScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Runs the instance's script of header type 0.
-void cWScriptMan::doOnInitScript(tInstanceRecord* instance)
+void cWScriptMan::doOnInitScript(tInstanceRecord* inst)
 {
-    Inst = instance;
-    tResourceID scriptId = World->getWScriptHeaderId(instance, 0);
+    Inst = inst;
+    tResourceID scriptId = World->getWScriptHeaderId(inst, 0);
     if (scriptId != tResourceID::Invalid()) {
         runScript(scriptId);
     }
@@ -845,18 +845,18 @@ void cWScriptMan::doOnInitScript(tInstanceRecord* instance)
 
 INCLUDE_ASM("wscript/wscriptman", hasOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-bool cWScriptMan::hasOnFrameUpdateScript(tInstanceRecord* instance)
+bool cWScriptMan::hasOnFrameUpdateScript(tInstanceRecord* inst)
 {
-    return World->getWScriptHeaderId(instance, 5) != tResourceID::Invalid();
+    return World->getWScriptHeaderId(inst, 5) != tResourceID::Invalid();
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptman", doOnFrameUpdateScript__11cWScriptManP15tInstanceRecord);
 #ifdef SKIP_ASM
-void cWScriptMan::doOnFrameUpdateScript(tInstanceRecord* instance)
+void cWScriptMan::doOnFrameUpdateScript(tInstanceRecord* inst)
 {
-    Inst = instance;
-    tResourceID scriptId = World->getWScriptHeaderId(instance, 5);
+    Inst = inst;
+    tResourceID scriptId = World->getWScriptHeaderId(inst, 5);
     if (scriptId != tResourceID::Invalid()) {
         runScript(scriptId);
     }
@@ -1818,7 +1818,7 @@ void cCollectPool::init()
     unsigned int invalid = 0xFFFFFFFF;
     for (int i = 63; i >= 0; i--)
     {
-        InstIds[i].m_ID = invalid;
+        InstIds[i].m_uiRID = invalid;
     }
 }
 #endif

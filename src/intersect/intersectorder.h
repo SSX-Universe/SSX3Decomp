@@ -14,12 +14,12 @@ inline bool orderIntersectInfo(const tIntersectInfo& a, const tIntersectInfo& b)
         if (b.Inst == 0) {
             return true;
         }
-        return a.Inst->m_RID.m_ID < b.Inst->m_RID.m_ID;
+        return a.Inst->m_RID.m_uiRID < b.Inst->m_RID.m_uiRID;
     }
     if (b.Inst != 0) {
         return false;
     }
-    return a.Patch->m_RID.m_ID < b.Patch->m_RID.m_ID;
+    return a.Patch->m_RID.m_uiRID < b.Patch->m_RID.m_uiRID;
 }
 
 #endif /* INTERSECT_INTERSECTORDER_H */

@@ -159,44 +159,44 @@ public:
 
     static void* TAG24toADD32(int tag) { return reinterpret_cast<void*>(tag << 2); }
     static int ADD32toTAG24(int address) { return address >> 2; }
-    void set(eBxStreamDataType type, unsigned int index, char* data)
+    void set(eBxStreamDataType dataType, unsigned int uiUID, char* pData)
     {
-        m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc = ADD32toTAG24(reinterpret_cast<int>(data));
+        m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiMemLoc = ADD32toTAG24(reinterpret_cast<int>(pData));
     }
     // True when the resource is loaded (PSP name and spelling).
-    bool isValidResouce(eBxStreamDataType type, unsigned int index)
+    bool isValidResouce(eBxStreamDataType type, unsigned int uiUID)
     {
-        if (m_pCacheTable[type].m_uiNumTag < index) {
+        if (m_pCacheTable[type].m_uiNumTag < uiUID) {
             return false;
         }
-        return m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc != 0;
+        return m_pCacheTable[type].m_pDataTag[uiUID].m_bfuiMemLoc != 0;
     }
-    void* get(eBxStreamDataType type, unsigned int index)
+    void* get(eBxStreamDataType dataType, unsigned int uiUID)
     {
-        int tag = m_pCacheTable[type].m_pDataTag[index].m_bfuiMemLoc;
+        int tag = m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiMemLoc;
         return tag ? TAG24toADD32(tag) : 0;
     }
 
     // Adds a reference; true if the resource already had one (it is loaded), false for the first. PSP name.
-    bool testIncrement(eBxStreamDataType type, unsigned int index)
+    bool testIncrement(eBxStreamDataType dataType, unsigned int uiUID)
     {
-        if (m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt != 0) {
-            m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt++;
+        if (m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiRefCnt != 0) {
+            m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiRefCnt++;
             return true;
         }
-        m_pCacheTable[type].m_pDataTag[index].m_bfuiRefCnt++;
+        m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiRefCnt++;
         return false;
     }
 
     // Drops a reference; the last one returns the resource's address and (with clear) forgets it.
     // The tags local indexed at each use is the PSP build's shape; a pointer to the tag swaps an address add.
-    void* testDecrement(eBxStreamDataType type, unsigned int index, bool clear)
+    void* testDecrement(eBxStreamDataType dataType, unsigned int uiUID, bool bMemFail)
     {
-        tWorldCacheDataTag* tags = m_pCacheTable[type].m_pDataTag;
-        if (--tags[index].m_bfuiRefCnt == 0) {
-            int location = tags[index].m_bfuiMemLoc;
-            if (clear) {
-                tags[index].m_bfuiMemLoc = 0;
+        tWorldCacheDataTag* tags = m_pCacheTable[dataType].m_pDataTag;
+        if (--tags[uiUID].m_bfuiRefCnt == 0) {
+            int location = tags[uiUID].m_bfuiMemLoc;
+            if (bMemFail) {
+                tags[uiUID].m_bfuiMemLoc = 0;
             }
             return TAG24toADD32(location);
         }
@@ -230,18 +230,18 @@ public:
     cHullPage(const tBxBSPHull* bspHull);
     ~cHullPage();
     unsigned int getNumEntry() const { return m_uiCurrentPageEntry; }
-    void add(eBxStreamDataType type, tResourceID id)
+    void add(eBxStreamDataType eType, tResourceID RID)
     {
-        m_pPageEntries[m_uiCurrentPageEntry].m_uiType = type;
-        m_pPageEntries[m_uiCurrentPageEntry].m_uiSectionID = id.m_Section;
-        m_pPageEntries[m_uiCurrentPageEntry].m_uiGUID = id.m_Index;
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiType = eType;
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiSectionID = RID.m_bfRID.m_uiSectionID;
+        m_pPageEntries[m_uiCurrentPageEntry].m_uiGUID = RID.m_bfRID.m_uiUID;
         m_uiCurrentPageEntry++;
     }
-    void getEntry(unsigned int index, eBxStreamDataType& type, tResourceID& id)
+    void getEntry(unsigned int uiIndx, eBxStreamDataType& eType, tResourceID& RID)
     {
-        type = static_cast<eBxStreamDataType>(m_pPageEntries[index].m_uiType);
-        id.m_Section = m_pPageEntries[index].m_uiSectionID;
-        id.m_Index = m_pPageEntries[index].m_uiGUID;
+        eType = static_cast<eBxStreamDataType>(m_pPageEntries[uiIndx].m_uiType);
+        RID.m_bfRID.m_uiSectionID = m_pPageEntries[uiIndx].m_uiSectionID;
+        RID.m_bfRID.m_uiUID = m_pPageEntries[uiIndx].m_uiGUID;
     }
 
     /* 0x00 */ const tBxBSPHull* m_pBSPHull;
@@ -255,10 +255,10 @@ public:
     // The load priority for each tSectionMap::Priority (PSP name).
     static float m_SectionLoadPriority[3];
     // True when the resource is loaded; section 0xFF is the shared table (PSP name and spelling).
-    bool isValidResouce(eBxStreamDataType type, tResourceID id)
+    bool isValidResouce(eBxStreamDataType type, tResourceID RID)
     {
-        unsigned int section = id.m_Section;
-        unsigned int index = id.m_Index;
+        unsigned int section = RID.m_bfRID.m_uiSectionID;
+        unsigned int index = RID.m_bfRID.m_uiUID;
         if (section == 0xFF) {
             return m_pSharedCacheTable->isValidResouce(type, index);
         }
@@ -267,62 +267,62 @@ public:
         }
         return false;
     }
-    tModelRecord* getModel(tResourceID id) const
+    tModelRecord* getModel(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tModelRecord*>(table->get(kBxStreamData_Model, id.m_Index));
+        return static_cast<tModelRecord*>(table->get(kBxStreamData_Model, RID.m_bfRID.m_uiUID));
     }
-    tSplineRecord* getSpline(tResourceID id) const
+    tSplineRecord* getSpline(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tSplineRecord*>(table->get(kBxStreamData_Spline, id.m_Index));
+        return static_cast<tSplineRecord*>(table->get(kBxStreamData_Spline, RID.m_bfRID.m_uiUID));
     }
-    tMaterialRecord* getMaterial(tResourceID id) const
+    tMaterialRecord* getMaterial(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tMaterialRecord*>(table->get(kBxStreamData_Material, id.m_Index));
+        return static_cast<tMaterialRecord*>(table->get(kBxStreamData_Material, RID.m_bfRID.m_uiUID));
     }
-    tPatchRecord* getPatch(tResourceID id) const
+    tPatchRecord* getPatch(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, id.m_Index));
+        return static_cast<tPatchRecord*>(table->get(kBxStreamData_Patch, RID.m_bfRID.m_uiUID));
     }
-    tCollideModelRecord* getCollideModel(tResourceID id) const
+    tCollideModelRecord* getCollideModel(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tCollideModelRecord*>(table->get(kBxStreamData_CollideModel, id.m_Index));
+        return static_cast<tCollideModelRecord*>(table->get(kBxStreamData_CollideModel, RID.m_bfRID.m_uiUID));
     }
     unsigned int getWorldCheckSum() const { return mp_DataHeader->m_uiCheckSum; }
-    tInstanceRecord* getInstance(tResourceID id) const
+    tInstanceRecord* getInstance(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tInstanceRecord*>(table->get(kBxStreamData_Instance, id.m_Index));
+        return static_cast<tInstanceRecord*>(table->get(kBxStreamData_Instance, RID.m_bfRID.m_uiUID));
     }
-    tParticleModelRecord* getParticleModel(tResourceID id) const
+    tParticleModelRecord* getParticleModel(tResourceID RID) const
     {
-        cWorldCacheTable* table = m_pSectionCacheTable[id.m_Section];
+        cWorldCacheTable* table = m_pSectionCacheTable[RID.m_bfRID.m_uiSectionID];
         if (table == 0) {
             return 0;
         }
-        return static_cast<tParticleModelRecord*>(table->get(kBxStreamData_ParticleModel, id.m_Index));
+        return static_cast<tParticleModelRecord*>(table->get(kBxStreamData_ParticleModel, RID.m_bfRID.m_uiUID));
     }
     int getNumInstances(unsigned int section) const
     {
@@ -421,29 +421,29 @@ inline bool cWorld::isValid(tPatchRecord* patch)
     return false;
 }
 
-inline bool cWorld::isValidResouce(eBxStreamDataType type, tResourceID id)
+inline bool cWorld::isValidResouce(eBxStreamDataType type, tResourceID RID)
 {
-    return m_pWorldCache->isValidResouce(type, id);
+    return m_pWorldCache->isValidResouce(type, RID);
 }
 
-inline tModelRecord* cWorld::getModelResource(tResourceID id)
+inline tModelRecord* cWorld::getModelResource(tResourceID RID)
 {
-    return m_pWorldCache->getModel(id);
+    return m_pWorldCache->getModel(RID);
 }
 
-inline tPatchRecord* cWorld::getPatchResource(tResourceID id)
+inline tPatchRecord* cWorld::getPatchResource(tResourceID RID)
 {
-    return m_pWorldCache->getPatch(id);
+    return m_pWorldCache->getPatch(RID);
 }
 
-inline tInstanceRecord* cWorld::getInstanceResource(tResourceID id)
+inline tInstanceRecord* cWorld::getInstanceResource(tResourceID RID)
 {
-    return m_pWorldCache->getInstance(id);
+    return m_pWorldCache->getInstance(RID);
 }
 
-inline tParticleModelRecord* cWorld::getParticleModelResource(tResourceID id)
+inline tParticleModelRecord* cWorld::getParticleModelResource(tResourceID RID)
 {
-    return m_pWorldCache->getParticleModel(id);
+    return m_pWorldCache->getParticleModel(RID);
 }
 
 inline int cWorld::getNumInstances(unsigned int section) const

@@ -18,11 +18,11 @@ struct tInstanceRecord;
 struct tAddUVScrollData {
     tAddUVScrollData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddUVScrollData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 5;
         UStart = unknownDefaultFloat(0.0f);
         VStart = unknownDefaultFloat(0.0f);
@@ -83,11 +83,11 @@ public:
 struct tAddTexFlipData {
     tAddTexFlipData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddTexFlipData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         StartId = 0;
         Dir = 0;

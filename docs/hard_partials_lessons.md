@@ -319,7 +319,7 @@ MATCH, and nudging `onRender2D` 84.63% → 84.70%).
 - Replacing parallel placeholder arrays (`D_005367D2[i]` / `D_00536794[i]`) with the real struct array's fields
   (`gNetConfigList[i].strIsp` / `gNetConfigList[i].strDev`) lets GCC share the element base address and match
   retail's offset arithmetic. **Matched cFEStateNetConfig::readNetSettings (96.25% → MATCH).**
-- Moving an element check into an inline member predicate (`tCrowd3DInstance::isValid()` returning `~Id.m_ID != 0`)
+- Moving an element check into an inline member predicate (`tCrowd3DInstance::isValid()` returning `~Id.m_uiRID != 0`)
   changes how GCC forms the indexed element address when another field of the same element is read right after.
   **Matched tCrowd3DBlock::removeSection (95.76% → MATCH).**
 - **Default constructors on `new`-allocated POD-like classes and exact PSP overloads.** In `cRailModifier::buildXform`,

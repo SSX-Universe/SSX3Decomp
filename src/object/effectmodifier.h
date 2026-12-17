@@ -106,11 +106,11 @@ public:
 struct tAddHaloData {
     tAddHaloData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddHaloData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         Mesh = -1;
         ColourA = 1.0f;

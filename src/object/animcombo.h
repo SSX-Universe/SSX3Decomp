@@ -26,11 +26,11 @@ public:
 struct tMakeAnimComboData {
     tMakeAnimComboData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeAnimComboData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 1;
         Dir = 0;
         FromTime = -1.0f;

@@ -32,11 +32,11 @@ struct tInstanceRecord;
 struct tAddBoostData {
     tAddBoostData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddBoostData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 1;
         BoostTime = unknownDefaultFloat(0.0f);
         Drag = 0.1f;

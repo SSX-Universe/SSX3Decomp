@@ -13,11 +13,11 @@ class cBxReplayFrame;
 struct tMakeDebounceData {
     tMakeDebounceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeDebounceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Time = 1.0f;
         Type = 1;
         Visible = -1;

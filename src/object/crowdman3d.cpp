@@ -35,7 +35,7 @@ inline void tCrowd3DBlock::remove(tResourceID id)
         if (Instances[i].Id == id) {
             tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(id);
             instance->m_iFlags = (instance->m_iFlags & ~4u) | 2;
-            Instances[i].Id.m_ID = 0xFFFFFFFF;
+            Instances[i].Id.m_uiRID = 0xFFFFFFFF;
             if (--NumInstances <= 0) {
                 freeAnim();
                 init();
@@ -95,14 +95,14 @@ void cCrowdMan3d::add(tResourceID id)
 {
     tInstanceRecord* inst = cObjectInterface::getWorld()->getInstanceResource(id);
     for (int i = 0; i < 5; i++) {
-        if (inst->m_Model.m_pModel->m_RID.m_Index == Sections[i].ModelIndex) {
+        if (inst->m_Model.m_pModel->m_RID.m_bfRID.m_uiUID == Sections[i].ModelIndex) {
             Sections[i].add(id);
             return;
         }
     }
     for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex == 0xFFFFFFFF) {
-            Sections[i].ModelIndex = inst->m_Model.m_pModel->m_RID.m_Index;
+            Sections[i].ModelIndex = inst->m_Model.m_pModel->m_RID.m_bfRID.m_uiUID;
             Sections[i].add(id);
             return;
         }
@@ -116,7 +116,7 @@ void cCrowdMan3d::remove(tResourceID id)
 {
     tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_Model.m_pModel;
     for (int i = 0; i < 5; i++) {
-        if (model->m_RID.m_Index == Sections[i].ModelIndex) {
+        if (model->m_RID.m_bfRID.m_uiUID == Sections[i].ModelIndex) {
             Sections[i].remove(id);
             return;
         }
@@ -182,14 +182,14 @@ void tCrowd3DBlock::init()
     NumInstances = 0;
     Time = 0.0f;
     ModelIndex = 0xFFFFFFFF;
-    InstanceId.m_ID = 0xFFFFFFFF;
+    InstanceId.m_uiRID = 0xFFFFFFFF;
     AnimMats = 0;
     AnimFrames = 0;
     Model = 0;
     NumTextures = 0;
     NumMaterials = 0;
     for (int i = 0; i < 32; i++) {
-        Instances[i].Id.m_ID = 0xFFFFFFFF;
+        Instances[i].Id.m_uiRID = 0xFFFFFFFF;
         Instances[i].TextureFrame = 0;
     }
 }
@@ -313,7 +313,7 @@ INCLUDE_ASM("object/crowdman3d", removeSection__13tCrowd3DBlockUi);
 void tCrowd3DBlock::removeSection(unsigned int section)
 {
     for (int i = 0; i < 32; i++) {
-        if (Instances[i].isValid() && Instances[i].Id.m_Section == section) {
+        if (Instances[i].isValid() && Instances[i].Id.m_bfRID.m_uiSectionID == section) {
             remove(Instances[i].Id);
         }
     }

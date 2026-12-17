@@ -198,7 +198,7 @@ void cFocusMan::purgesection(unsigned int section)
     int kept = 0;
     for (int i = 0; i < NumFocusInstances; i++) {
         tInstanceRecord* instance = FocusInstances[i];
-        if (instance->m_RID.m_Section != section) {
+        if (instance->m_RID.m_bfRID.m_uiSectionID != section) {
             FocusInstances[kept] = instance;
             kept++;
         }

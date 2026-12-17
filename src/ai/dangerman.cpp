@@ -164,7 +164,7 @@ INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
 void cDangerMan::AddDangerVolume(tResourceID& rID, int level)
 {
     for (tDangerZoneTrack* track = mpActiveList; track; track = track->pNext) {
-        if (track->rID.m_ID == rID.m_ID) {
+        if (track->rID.m_uiRID == rID.m_uiRID) {
             track->refCount++;
             return;
         }
@@ -186,7 +186,7 @@ void cDangerMan::RemoveDangerVolume(tResourceID& rID)
 {
     tDangerZoneTrack* prev = 0;
     for (tDangerZoneTrack* track = mpActiveList; track; prev = track, track = track->pNext) {
-        if (track->rID.m_ID == rID.m_ID) {
+        if (track->rID.m_uiRID == rID.m_uiRID) {
             if (--track->refCount == 0) {
                 if (prev) {
                     prev->pNext = track->pNext;

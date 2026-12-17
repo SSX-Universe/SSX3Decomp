@@ -16,7 +16,7 @@ INCLUDE_ASM("object/splinemodifier", __15cSplineModifierRC14tAddSplineData);
 #ifdef SKIP_ASM
 cSplineModifier::cSplineModifier(const tAddSplineData& data)
 {
-    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
@@ -54,7 +54,7 @@ INCLUDE_ASM("object/splinemodifier", __15cSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cSplineModifier::cSplineModifier(cBxReplayFrame* data)
 {
-    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
@@ -226,7 +226,7 @@ INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSpline
 cMultiSplineModifier::cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance)
 {
     Instance = instance;
-    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
@@ -268,7 +268,7 @@ INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierP14cBxReplayFrame);
 // Rebuilds the modifier from a replay, allocating the copies under their saved IDs.
 cMultiSplineModifier::cMultiSplineModifier(cBxReplayFrame* data)
 {
-    Spline.SplineId.m_ID = 0xFFFFFFFF;
+    Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
@@ -280,7 +280,7 @@ cMultiSplineModifier::cMultiSplineModifier(cBxReplayFrame* data)
     // Through an unsigned local, retail's one lui/ori constant serves this and SplineId.
     unsigned int invalid = 0xFFFFFFFF;
     tResourceID id;
-    id.m_ID = invalid;
+    id.m_uiRID = invalid;
     for (int i = 0; i < NumModels; i++) {
         data->read(reinterpret_cast<char*>(&id), sizeof(id));
         NodeInst[i] = cObjectInterface::getInstanceMan()->allocInstance(id);

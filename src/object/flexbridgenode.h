@@ -18,7 +18,7 @@ class cWorldIntersectType;
 struct tMakeFlexBridgeData : tSpringData {
     tMakeFlexBridgeData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeFlexBridgeData(const WScriptNullType& null)
     {
@@ -30,7 +30,7 @@ struct tMakeFlexBridgeData : tSpringData {
         TorqueScale = 10.0f;
         LengthScale = 0.0f;
         Width = 16;
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 

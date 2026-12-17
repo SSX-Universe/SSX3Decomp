@@ -12,8 +12,8 @@ class cMeshAnimFrame;
 
 // One crowd instance of a block (no source name). Size 0x8.
 struct tCrowd3DInstance {
-    tCrowd3DInstance() { Id.m_ID = 0xFFFFFFFF; }
-    bool isValid() const { return ~Id.m_ID != 0; }
+    tCrowd3DInstance() { Id.m_uiRID = 0xFFFFFFFF; }
+    bool isValid() const { return ~Id.m_uiRID != 0; }
     /* 0x0 */ tResourceID Id;
     /* 0x4 */ int TextureFrame; // the random flip texture it is drawn with
 };

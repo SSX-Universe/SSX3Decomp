@@ -78,27 +78,27 @@ struct tMakeFlexRailData {
 struct tMakeFloatRailData : tMakeFlexRailData {
     tMakeFloatRailData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        InstIds[0].m_ID = 0xFFFFFFFF;
-        InstIds[1].m_ID = 0xFFFFFFFF;
-        InstIds[2].m_ID = 0xFFFFFFFF;
-        InstIds[3].m_ID = 0xFFFFFFFF;
-        InstIds[4].m_ID = 0xFFFFFFFF;
-        InstIds[5].m_ID = 0xFFFFFFFF;
-        InstIds[6].m_ID = 0xFFFFFFFF;
-        InstIds[7].m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        InstIds[0].m_uiRID = 0xFFFFFFFF;
+        InstIds[1].m_uiRID = 0xFFFFFFFF;
+        InstIds[2].m_uiRID = 0xFFFFFFFF;
+        InstIds[3].m_uiRID = 0xFFFFFFFF;
+        InstIds[4].m_uiRID = 0xFFFFFFFF;
+        InstIds[5].m_uiRID = 0xFFFFFFFF;
+        InstIds[6].m_uiRID = 0xFFFFFFFF;
+        InstIds[7].m_uiRID = 0xFFFFFFFF;
     }
     tMakeFloatRailData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        InstIds[0].m_ID = 0xFFFFFFFF;
-        InstIds[1].m_ID = 0xFFFFFFFF;
-        InstIds[2].m_ID = 0xFFFFFFFF;
-        InstIds[3].m_ID = 0xFFFFFFFF;
-        InstIds[4].m_ID = 0xFFFFFFFF;
-        InstIds[5].m_ID = 0xFFFFFFFF;
-        InstIds[6].m_ID = 0xFFFFFFFF;
-        InstIds[7].m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        InstIds[0].m_uiRID = 0xFFFFFFFF;
+        InstIds[1].m_uiRID = 0xFFFFFFFF;
+        InstIds[2].m_uiRID = 0xFFFFFFFF;
+        InstIds[3].m_uiRID = 0xFFFFFFFF;
+        InstIds[4].m_uiRID = 0xFFFFFFFF;
+        InstIds[5].m_uiRID = 0xFFFFFFFF;
+        InstIds[6].m_uiRID = 0xFFFFFFFF;
+        InstIds[7].m_uiRID = 0xFFFFFFFF;
         Meshes[0] = -1;
         Meshes[1] = -1;
         Meshes[2] = -1;
@@ -123,27 +123,27 @@ struct tMakeFloatRailData : tMakeFlexRailData {
 struct tMakeSpringRailData : tMakeFlexRailData {
     tMakeSpringRailData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        InstIds[0].m_ID = 0xFFFFFFFF;
-        InstIds[1].m_ID = 0xFFFFFFFF;
-        InstIds[2].m_ID = 0xFFFFFFFF;
-        InstIds[3].m_ID = 0xFFFFFFFF;
-        InstIds[4].m_ID = 0xFFFFFFFF;
-        InstIds[5].m_ID = 0xFFFFFFFF;
-        InstIds[6].m_ID = 0xFFFFFFFF;
-        InstIds[7].m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        InstIds[0].m_uiRID = 0xFFFFFFFF;
+        InstIds[1].m_uiRID = 0xFFFFFFFF;
+        InstIds[2].m_uiRID = 0xFFFFFFFF;
+        InstIds[3].m_uiRID = 0xFFFFFFFF;
+        InstIds[4].m_uiRID = 0xFFFFFFFF;
+        InstIds[5].m_uiRID = 0xFFFFFFFF;
+        InstIds[6].m_uiRID = 0xFFFFFFFF;
+        InstIds[7].m_uiRID = 0xFFFFFFFF;
     }
     tMakeSpringRailData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        InstIds[0].m_ID = 0xFFFFFFFF;
-        InstIds[1].m_ID = 0xFFFFFFFF;
-        InstIds[2].m_ID = 0xFFFFFFFF;
-        InstIds[3].m_ID = 0xFFFFFFFF;
-        InstIds[4].m_ID = 0xFFFFFFFF;
-        InstIds[5].m_ID = 0xFFFFFFFF;
-        InstIds[6].m_ID = 0xFFFFFFFF;
-        InstIds[7].m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        InstIds[0].m_uiRID = 0xFFFFFFFF;
+        InstIds[1].m_uiRID = 0xFFFFFFFF;
+        InstIds[2].m_uiRID = 0xFFFFFFFF;
+        InstIds[3].m_uiRID = 0xFFFFFFFF;
+        InstIds[4].m_uiRID = 0xFFFFFFFF;
+        InstIds[5].m_uiRID = 0xFFFFFFFF;
+        InstIds[6].m_uiRID = 0xFFFFFFFF;
+        InstIds[7].m_uiRID = 0xFFFFFFFF;
         Meshes[0] = -1;
         Meshes[1] = -1;
         Meshes[2] = -1;

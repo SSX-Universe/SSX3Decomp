@@ -392,7 +392,7 @@ void cReplay::restoreDeadBucket(cReplayFramePtr* data)
 {
     tResourceID id;
     unsigned int invalid = 0xFFFFFFFF; // retail builds this with lui/ori
-    id.m_ID = invalid;
+    id.m_uiRID = invalid;
     tNumObj num;
     data->read(reinterpret_cast<char*>(&num), sizeof(num));
     for (int i = 0; i < num.Count; i++) {

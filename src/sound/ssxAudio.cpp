@@ -630,7 +630,7 @@ void cSSXAudio::InGameInit()
     Unknown6264 = -1;
     Unknown6268 = -1;
     Unknown6270 = 1;
-    mLastPatchRID.m_Section = 50;
+    mLastPatchRID.m_bfRID.m_uiSectionID = 50;
     DuckToStream(3, 0.5f, 1.0f);
     Unknown6288 = 0;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -702,11 +702,11 @@ INCLUDE_ASM("sound/ssxAudio", AttachAudioBank__9cSSXAudioG11tResourceIDPc);
 // Banks 8 and 9 hold the sounds that come with a track section.
 void cSSXAudio::AttachAudioBank(tResourceID rid, char* data)
 {
-    int bank = rid.m_Index;
+    int bank = rid.m_bfRID.m_uiUID;
     if (data) {
         GetStreamSys()->BANK_Attach(bank + 8, data, 0x20000);
         mTrackBankLoaded[bank] = 1;
-        mTrackBankLoadedSection[bank] = rid.m_Section;
+        mTrackBankLoadedSection[bank] = rid.m_bfRID.m_uiSectionID;
     }
 }
 #endif
@@ -716,8 +716,8 @@ INCLUDE_ASM("sound/ssxAudio", UnAttachAudioBank__9cSSXAudioG11tResourceIDPc);
 // Stops the section's sounds and detaches its bank.
 void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
 {
-    int bank = rid.m_Index;
-    if (mTrackBankLoadedSection[bank] == rid.m_Section) {
+    int bank = rid.m_bfRID.m_uiUID;
+    if (mTrackBankLoadedSection[bank] == rid.m_bfRID.m_uiSectionID) {
         switch (bank) {
         case 0:
             GetStreamSys()->stopBankSounds(8, 0.0f);

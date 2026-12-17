@@ -49,11 +49,11 @@ public:
 struct tMakeFlagData {
     tMakeFlagData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeFlagData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         BaseSideHeld = 1;
         OppositeSideHeld = 0;
         PerpSideHeld = 0;

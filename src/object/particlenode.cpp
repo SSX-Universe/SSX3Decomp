@@ -230,7 +230,7 @@ INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
 // has an empty default constructor: giving it this one changes 14 functions in other units that retail builds
 // without the store. Same device as tRailInstId in object/flexrailnode.
 struct tParticleInstId {
-    tParticleInstId() { Id.m_ID = 0xFFFFFFFF; }
+    tParticleInstId() { Id.m_uiRID = 0xFFFFFFFF; }
 
     tResourceID Id;
 };
@@ -241,7 +241,7 @@ void cMultiParticle::setupMultiParticle()
     InstIds = &(new ("InstIds", 0x20000000, 0) tParticleInstId[MaxInst])->Id;
     Emitter = new ("Emitter", 0x20000000, 0) cStaticEmitter;
     for (int i = 0; i < MaxInst; i++) {
-        InstIds[i].m_ID = 0xFFFFFFFF;
+        InstIds[i].m_uiRID = 0xFFFFFFFF;
     }
     Emitter->setupEmitter(t4Matrix::Identity, Particle);
 }
@@ -262,13 +262,13 @@ INCLUDE_ASM("object/particlenode", unloadSection__14cMultiParticleUi);
 void cMultiParticle::unloadSection(unsigned int sectionId)
 {
     for (int i = 0; i < NumInst; i++) {
-        if (InstIds[i].m_Section == sectionId) {
+        if (InstIds[i].m_bfRID.m_uiSectionID == sectionId) {
             NumInst--;
             if (i < NumInst) {
                 InstIds[i] = InstIds[NumInst];
                 i--;
             } else {
-                InstIds[i].m_ID = 0xFFFFFFFF;
+                InstIds[i].m_uiRID = 0xFFFFFFFF;
             }
         }
     }
@@ -295,7 +295,7 @@ void cMultiParticle::remInst(tResourceID resourceID)
             if (i < NumInst) {
                 InstIds[i] = InstIds[NumInst];
             } else {
-                InstIds[i].m_ID = 0xFFFFFFFF;
+                InstIds[i].m_uiRID = 0xFFFFFFFF;
             }
             return;
         }

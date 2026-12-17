@@ -485,7 +485,7 @@ void cWorldCache::purgePage(unsigned int page)
     cHullPage* hullPage = m_HullPages[page].mp_Page;
     tResourceID id;
     unsigned int invalidID = 0xFFFFFFFF; // loaded unsigned, as retail does
-    id.m_ID = invalidID;
+    id.m_uiRID = invalidID;
     eBxStreamDataType type;
     for (int i = hullPage->getNumEntry() - 1; i >= 0; i--) {
         hullPage->getEntry(i, type, id);
@@ -662,8 +662,8 @@ inline void* cWorldMemoryMan::allocate(unsigned int section, unsigned int size, 
 // Otherwise memory for it is allocated (0 if no size is given) and returned, or 0xFFFFFFFF if that fails.
 char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size)
 {
-    unsigned int section = id.m_Section;
-    unsigned int index = id.m_Index;
+    unsigned int section = id.m_bfRID.m_uiSectionID;
+    unsigned int index = id.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
     if (section == 0xFF) {
         table = m_pSharedCacheTable;
@@ -709,12 +709,12 @@ INCLUDE_ASM("world/worldcache", addBxStreamDataSubmit__11cWorldCacheUi17eBxStrea
 #ifdef SKIP_ASM
 void cWorldCache::addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data)
 {
-    unsigned int index = id.m_Index;
+    unsigned int index = id.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
-    if (id.m_Section == 0xFF) {
+    if (id.m_bfRID.m_uiSectionID == 0xFF) {
         table = m_pSharedCacheTable;
     } else {
-        table = m_pSectionCacheTable[id.m_Section];
+        table = m_pSectionCacheTable[id.m_bfRID.m_uiSectionID];
     }
     m_HullPages[page].mp_Page->add(type, id);
 
@@ -734,8 +734,8 @@ INCLUDE_ASM("world/worldcache", removeBxStreamData__11cWorldCacheUi17eBxStreamDa
 // back is freed if the resource is a shared one (section 0xFF).
 void cWorldCache::removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id)
 {
-    unsigned int section = id.m_Section;
-    unsigned int index = id.m_Index;
+    unsigned int section = id.m_bfRID.m_uiSectionID;
+    unsigned int index = id.m_bfRID.m_uiUID;
     cWorldCacheTable* table;
     if (section == 0xFF) {
         table = m_pSharedCacheTable;

@@ -11,7 +11,7 @@ struct cCrowdAnim2D;
 
 // The ID of one crowd instance, invalid when the slot is free (no source name).
 struct tCrowd2DSlot {
-    tCrowd2DSlot() { Id.m_ID = 0xFFFFFFFF; }
+    tCrowd2DSlot() { Id.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x0 */ tResourceID Id;
 };

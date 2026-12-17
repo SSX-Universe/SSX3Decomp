@@ -8,7 +8,7 @@
 
 // One node of a spring rail (PSP layout). Size 0x60.
 struct tSpringRailNode {
-    tSpringRailNode() { InstId.m_ID = 0xFFFFFFFF; }
+    tSpringRailNode() { InstId.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x00 */ t4Vector P;
     /* 0x10 */ t4Vector V;

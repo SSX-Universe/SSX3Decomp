@@ -13,7 +13,7 @@ cRailManNode::cRailManNode(const int id) : cSortObjNode(id, ATYPE_RAILMAN)
 {
     ActiveNode = this;
     for (int i = 0; i < 128; i++) {
-        RailInfo[i].RailRID.m_ID = 0xFFFFFFFF;
+        RailInfo[i].RailRID.m_uiRID = 0xFFFFFFFF;
     }
 }
 #endif
@@ -26,7 +26,7 @@ cRailManNode::cRailManNode(const int id, cBxReplayFrame* data) : cSortObjNode(id
     ActiveNode = this;
     data->read(reinterpret_cast<char*>(RailInfo), sizeof(RailInfo));
     for (int i = 0; i < 128; i++) {
-        if (RailInfo[i].RailRID.m_ID != 0xFFFFFFFF) {
+        if (RailInfo[i].RailRID.m_uiRID != 0xFFFFFFFF) {
             disableRail(i);
         }
     }
@@ -39,7 +39,7 @@ INCLUDE_ASM("object/railmannode", _$_12cRailManNode);
 cRailManNode::~cRailManNode()
 {
     for (int i = 0; i < 128; i++) {
-        if (RailInfo[i].RailRID.m_ID != 0xFFFFFFFF) {
+        if (RailInfo[i].RailRID.m_uiRID != 0xFFFFFFFF) {
             enableRail(i);
         }
     }
@@ -55,7 +55,7 @@ void cRailManNode::unloadSection(unsigned int sectionId)
     if (ActiveNode) {
         for (int i = 0; i < 128; i++) {
             if (ActiveNode->RailInfo[i].RailRID != tResourceID::Invalid()) {
-                if (ActiveNode->RailInfo[i].RailRID.m_Section == sectionId) {
+                if (ActiveNode->RailInfo[i].RailRID.m_bfRID.m_uiSectionID == sectionId) {
                     ActiveNode->enableRail(i);
                 }
             }

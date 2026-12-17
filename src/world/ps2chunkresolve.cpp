@@ -13,7 +13,7 @@ bool cPS2ChunkResolve::resolveModel(tModelRecord* model)
     tMaterialID* material = block->m_Materials;
     for (int i = 0; i < block->m_iNumMaterials; i++, material++) {
         tResourceID id;
-        id.m_ID = material->m_uiID;
+        id.m_uiRID = material->m_uiID;
         material->m_pMaterial = mp_World->getMaterialResource(id);
     }
     resolveModelHeirarchy(model);

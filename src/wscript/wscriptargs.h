@@ -27,21 +27,21 @@
 #define GET_SCRIPT_ARGS(data, defaults, types, numArgs, scriptArgs) \
     char* buffer = reinterpret_cast<char*>(data);                   \
     MEM_copy(buffer, defaults, sizeof(*(data)));                    \
-    const luno::cLunoCArg* arg = (scriptArgs);                      \
-    for (int i = 0; i < (numArgs); i++, arg++) {                    \
-        int index = arg->Index;                                     \
-        arg->getData(buffer + index * 4, (types)[index]);           \
+    const luno::cLunoCArg* dp = (scriptArgs);                       \
+    for (int i = 0; i < (numArgs); i++, dp++) {                     \
+        int index = dp->Index;                                      \
+        dp->getData(buffer + index * 4, (types)[index]);            \
     }
 
 // AddRollerFunc's arguments (PSP layout). Size 0x14.
 struct tAddRollerData {
     tAddRollerData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddRollerData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Mass = 1.0f;
         Elast = 0.7f;
         Friction = 0.5f;
@@ -59,7 +59,7 @@ struct tAddRollerData {
 struct tCameraShakeData {
     tCameraShakeData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tCameraShakeData(int type, int proximity, tResourceID instId, float scale, const WScriptNullType& null)
     {
@@ -81,11 +81,11 @@ struct tCameraShakeData {
 struct tRailData {
     tRailData()
     {
-        SplineId.m_ID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
     }
     tRailData(const WScriptNullType& null)
     {
-        SplineId.m_ID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
         Cmd = 1;
         Null = null;
     }
@@ -99,11 +99,11 @@ struct tRailData {
 struct tMovieData {
     tMovieData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMovieData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Cmd = 1;
         Null = null;
     }
@@ -117,11 +117,11 @@ struct tMovieData {
 struct tRemoveModifierData {
     tRemoveModifierData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tRemoveModifierData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = -1;
         Null = null;
     }
@@ -165,50 +165,50 @@ struct tCollectPoolData {
 struct tCollectInstData {
     tCollectInstData()
     {
-        InstId1.m_ID = 0xFFFFFFFF;
-        InstId2.m_ID = 0xFFFFFFFF;
-        InstId3.m_ID = 0xFFFFFFFF;
-        InstId4.m_ID = 0xFFFFFFFF;
-        InstId5.m_ID = 0xFFFFFFFF;
-        InstId6.m_ID = 0xFFFFFFFF;
-        InstId7.m_ID = 0xFFFFFFFF;
-        InstId8.m_ID = 0xFFFFFFFF;
-        InstId9.m_ID = 0xFFFFFFFF;
-        InstId10.m_ID = 0xFFFFFFFF;
-        InstId11.m_ID = 0xFFFFFFFF;
-        InstId12.m_ID = 0xFFFFFFFF;
-        InstId13.m_ID = 0xFFFFFFFF;
-        InstId14.m_ID = 0xFFFFFFFF;
-        InstId15.m_ID = 0xFFFFFFFF;
-        InstId16.m_ID = 0xFFFFFFFF;
-        InstId17.m_ID = 0xFFFFFFFF;
-        InstId18.m_ID = 0xFFFFFFFF;
-        InstId19.m_ID = 0xFFFFFFFF;
-        InstId20.m_ID = 0xFFFFFFFF;
+        InstId1.m_uiRID = 0xFFFFFFFF;
+        InstId2.m_uiRID = 0xFFFFFFFF;
+        InstId3.m_uiRID = 0xFFFFFFFF;
+        InstId4.m_uiRID = 0xFFFFFFFF;
+        InstId5.m_uiRID = 0xFFFFFFFF;
+        InstId6.m_uiRID = 0xFFFFFFFF;
+        InstId7.m_uiRID = 0xFFFFFFFF;
+        InstId8.m_uiRID = 0xFFFFFFFF;
+        InstId9.m_uiRID = 0xFFFFFFFF;
+        InstId10.m_uiRID = 0xFFFFFFFF;
+        InstId11.m_uiRID = 0xFFFFFFFF;
+        InstId12.m_uiRID = 0xFFFFFFFF;
+        InstId13.m_uiRID = 0xFFFFFFFF;
+        InstId14.m_uiRID = 0xFFFFFFFF;
+        InstId15.m_uiRID = 0xFFFFFFFF;
+        InstId16.m_uiRID = 0xFFFFFFFF;
+        InstId17.m_uiRID = 0xFFFFFFFF;
+        InstId18.m_uiRID = 0xFFFFFFFF;
+        InstId19.m_uiRID = 0xFFFFFFFF;
+        InstId20.m_uiRID = 0xFFFFFFFF;
     }
     tCollectInstData(const WScriptNullType& null)
     {
         PoolId = 0xFFFFFFFF;
-        InstId1.m_ID = 0xFFFFFFFF;
-        InstId2.m_ID = 0xFFFFFFFF;
-        InstId3.m_ID = 0xFFFFFFFF;
-        InstId4.m_ID = 0xFFFFFFFF;
-        InstId5.m_ID = 0xFFFFFFFF;
-        InstId6.m_ID = 0xFFFFFFFF;
-        InstId7.m_ID = 0xFFFFFFFF;
-        InstId8.m_ID = 0xFFFFFFFF;
-        InstId9.m_ID = 0xFFFFFFFF;
-        InstId10.m_ID = 0xFFFFFFFF;
-        InstId11.m_ID = 0xFFFFFFFF;
-        InstId12.m_ID = 0xFFFFFFFF;
-        InstId13.m_ID = 0xFFFFFFFF;
-        InstId14.m_ID = 0xFFFFFFFF;
-        InstId15.m_ID = 0xFFFFFFFF;
-        InstId16.m_ID = 0xFFFFFFFF;
-        InstId17.m_ID = 0xFFFFFFFF;
-        InstId18.m_ID = 0xFFFFFFFF;
-        InstId19.m_ID = 0xFFFFFFFF;
-        InstId20.m_ID = 0xFFFFFFFF;
+        InstId1.m_uiRID = 0xFFFFFFFF;
+        InstId2.m_uiRID = 0xFFFFFFFF;
+        InstId3.m_uiRID = 0xFFFFFFFF;
+        InstId4.m_uiRID = 0xFFFFFFFF;
+        InstId5.m_uiRID = 0xFFFFFFFF;
+        InstId6.m_uiRID = 0xFFFFFFFF;
+        InstId7.m_uiRID = 0xFFFFFFFF;
+        InstId8.m_uiRID = 0xFFFFFFFF;
+        InstId9.m_uiRID = 0xFFFFFFFF;
+        InstId10.m_uiRID = 0xFFFFFFFF;
+        InstId11.m_uiRID = 0xFFFFFFFF;
+        InstId12.m_uiRID = 0xFFFFFFFF;
+        InstId13.m_uiRID = 0xFFFFFFFF;
+        InstId14.m_uiRID = 0xFFFFFFFF;
+        InstId15.m_uiRID = 0xFFFFFFFF;
+        InstId16.m_uiRID = 0xFFFFFFFF;
+        InstId17.m_uiRID = 0xFFFFFFFF;
+        InstId18.m_uiRID = 0xFFFFFFFF;
+        InstId19.m_uiRID = 0xFFFFFFFF;
+        InstId20.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -240,12 +240,12 @@ struct tCollectInstData {
 struct tCollectData {
     tCollectData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tCollectData(const WScriptNullType& null)
     {
         PoolId = 0xFFFFFFFF;
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -286,11 +286,11 @@ struct tCollectCountData {
 struct tAnimFrameData {
     tAnimFrameData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAnimFrameData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -302,11 +302,11 @@ struct tAnimFrameData {
 struct tAnimDirData {
     tAnimDirData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAnimDirData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -318,11 +318,11 @@ struct tAnimDirData {
 struct tFrameUpdateEventData {
     tFrameUpdateEventData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tFrameUpdateEventData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Frame = -1.0f;
         Null = null;
     }
@@ -362,11 +362,11 @@ struct tAdvanceToTaskData {
 struct tRiderInVolumeData {
     tRiderInVolumeData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tRiderInVolumeData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -462,11 +462,11 @@ struct tIsGameEventData {
 struct tSetCurrentInstanceData {
     tSetCurrentInstanceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tSetCurrentInstanceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -647,11 +647,11 @@ struct tCameraData {
 struct tMakeDeadFadeData {
     tMakeDeadFadeData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeDeadFadeData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         FadeTime = 2.0f;
         ZVel = 25.0f;
@@ -669,11 +669,11 @@ struct tMakeDeadFadeData {
 struct tMakeFenceData {
     tMakeFenceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeFenceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         Flexibility = 0.5f;
         Null = null;
@@ -689,12 +689,12 @@ struct tMakeFenceData {
 struct tMakeMeshAnimData {
     tMakeMeshAnimData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        RootInstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        RootInstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeMeshAnimData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         Drag = 0.1f;
         VelScale = 1.0f;
@@ -707,7 +707,7 @@ struct tMakeMeshAnimData {
         VelZ = unknownDefaultFloat(0.0f);
         AngVel = 360.0f;
         FadeTime = -1.0f;
-        RootInstId.m_ID = 0xFFFFFFFF;
+        RootInstId.m_uiRID = 0xFFFFFFFF;
         RootMesh = -1;
         Null = null;
     }
@@ -734,11 +734,11 @@ struct tMakeMeshAnimData {
 struct tMakeAnimDeltaData {
     tMakeAnimDeltaData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeAnimDeltaData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 1;
         Dir = 0;
         FromTime = -1.0f;
@@ -768,11 +768,11 @@ struct tMakeAnimDeltaData {
 struct tMakeAnimTeeterData {
     tMakeAnimTeeterData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeAnimTeeterData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         TorqueScale = 0.6f;
         BounceFactor = 0.0f;
         MaxSpeed = 60.0f;
@@ -802,11 +802,11 @@ struct tMakeAnimTeeterData {
 struct tMakeConveyorData {
     tMakeConveyorData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeConveyorData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Vel = 100.0f;
         UScroll = unknownDefaultFloat(0.0f);
         VScroll = unknownDefaultFloat(0.0f);
@@ -840,11 +840,11 @@ struct tMakeConveyorData {
 struct tMakeCounterData {
     tMakeCounterData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeCounterData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         StartCount = 3;
         Null = null;
     }
@@ -858,11 +858,11 @@ struct tMakeCounterData {
 struct tMakeFloatingData {
     tMakeFloatingData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeFloatingData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         LSpring = 10.0f;
         LDamp = 10.0f;
         ASpring = 40.0f;
@@ -886,11 +886,11 @@ struct tMakeFloatingData {
 struct tMakeBoostData {
     tMakeBoostData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeBoostData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         BoostTime = 1.0f;
         Drag = unknownDefaultFloat(0.0f);
@@ -916,11 +916,11 @@ struct tMakeBoostData {
 struct tMakeObjectData {
     tMakeObjectData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeObjectData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Solid = 0;
         ForceVisible = 0;
         Null = null;
@@ -953,11 +953,11 @@ struct tAIEventData {
 struct tSignalData {
     tSignalData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tSignalData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Signal = -1;
         Arg = 0.0f;
         Null = null;
@@ -973,11 +973,11 @@ struct tSignalData {
 struct tHideInstanceData {
     tHideInstanceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tHideInstanceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1033,11 +1033,11 @@ struct tUpdateDisplayTrickData {
 struct tShowInstanceData {
     tShowInstanceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tShowInstanceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1049,11 +1049,11 @@ struct tShowInstanceData {
 struct tPlayAudioData {
     tPlayAudioData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tPlayAudioData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         SoundId = 0xFFFFFFFF;
         Null = null;
     }
@@ -1067,11 +1067,11 @@ struct tPlayAudioData {
 struct tAttachAudioData {
     tAttachAudioData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAttachAudioData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         SoundId = 0xFFFFFFFF;
         Mesh = -1;
         Null = null;
@@ -1087,11 +1087,11 @@ struct tAttachAudioData {
 struct tDetachAudioData {
     tDetachAudioData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tDetachAudioData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         SoundId = 0xFFFFFFFF;
         Mesh = -1;
         Null = null;
@@ -1107,11 +1107,11 @@ struct tDetachAudioData {
 struct tExpireData {
     tExpireData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tExpireData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         Null = null;
     }
@@ -1125,11 +1125,11 @@ struct tExpireData {
 struct tLoseFocusData {
     tLoseFocusData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tLoseFocusData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1141,11 +1141,11 @@ struct tLoseFocusData {
 struct tTransportData {
     tTransportData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tTransportData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1170,11 +1170,11 @@ struct tRiderActionData {
 struct tHasActiveObjectData {
     tHasActiveObjectData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tHasActiveObjectData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Unknown04 = 1;
         Null = null;
     }
@@ -1201,11 +1201,11 @@ struct tRiderMetricData {
 struct tCrowd3dData {
     tCrowd3dData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tCrowd3dData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Cmd = -1;
         Null = null;
     }
@@ -1219,11 +1219,11 @@ struct tCrowd3dData {
 struct tCrowd2dData {
     tCrowd2dData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tCrowd2dData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Cmd = -1;
         Mesh = 0;
         Context = 0;
@@ -1241,11 +1241,11 @@ struct tCrowd2dData {
 struct tUpdateDisplayHeightData {
     tUpdateDisplayHeightData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tUpdateDisplayHeightData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1257,11 +1257,11 @@ struct tUpdateDisplayHeightData {
 struct tRiderHeightData {
     tRiderHeightData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tRiderHeightData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1273,11 +1273,11 @@ struct tRiderHeightData {
 struct tAddMagnetData {
     tAddMagnetData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddMagnetData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Radius = 400.0f;
         Speed = 30.0f;
         Null = null;
@@ -1293,11 +1293,11 @@ struct tAddMagnetData {
 struct tLightningData {
     tLightningData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tLightningData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1310,26 +1310,26 @@ struct tLightningData {
 struct tMiniAvalancheData {
     tMiniAvalancheData()
     {
-        InstId[0].m_ID = 0xFFFFFFFF;
-        InstId[1].m_ID = 0xFFFFFFFF;
-        InstId[2].m_ID = 0xFFFFFFFF;
-        InstId[3].m_ID = 0xFFFFFFFF;
-        InstId[4].m_ID = 0xFFFFFFFF;
-        InstId[5].m_ID = 0xFFFFFFFF;
-        InstId[6].m_ID = 0xFFFFFFFF;
-        InstId[7].m_ID = 0xFFFFFFFF;
+        InstId[0].m_uiRID = 0xFFFFFFFF;
+        InstId[1].m_uiRID = 0xFFFFFFFF;
+        InstId[2].m_uiRID = 0xFFFFFFFF;
+        InstId[3].m_uiRID = 0xFFFFFFFF;
+        InstId[4].m_uiRID = 0xFFFFFFFF;
+        InstId[5].m_uiRID = 0xFFFFFFFF;
+        InstId[6].m_uiRID = 0xFFFFFFFF;
+        InstId[7].m_uiRID = 0xFFFFFFFF;
     }
     tMiniAvalancheData(const WScriptNullType& null)
     {
         Id = 0;
-        InstId[0].m_ID = 0xFFFFFFFF;
-        InstId[1].m_ID = 0xFFFFFFFF;
-        InstId[2].m_ID = 0xFFFFFFFF;
-        InstId[3].m_ID = 0xFFFFFFFF;
-        InstId[4].m_ID = 0xFFFFFFFF;
-        InstId[5].m_ID = 0xFFFFFFFF;
-        InstId[6].m_ID = 0xFFFFFFFF;
-        InstId[7].m_ID = 0xFFFFFFFF;
+        InstId[0].m_uiRID = 0xFFFFFFFF;
+        InstId[1].m_uiRID = 0xFFFFFFFF;
+        InstId[2].m_uiRID = 0xFFFFFFFF;
+        InstId[3].m_uiRID = 0xFFFFFFFF;
+        InstId[4].m_uiRID = 0xFFFFFFFF;
+        InstId[5].m_uiRID = 0xFFFFFFFF;
+        InstId[6].m_uiRID = 0xFFFFFFFF;
+        InstId[7].m_uiRID = 0xFFFFFFFF;
         Type[0] = 0;
         Type[1] = 0;
         Type[2] = 0;
@@ -1400,11 +1400,11 @@ struct tTriggerMiniAvalancheData {
 struct tAddAvaSplineData {
     tAddAvaSplineData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddAvaSplineData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1444,11 +1444,11 @@ struct tMessageCenterData {
 struct tDangerStartData {
     tDangerStartData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tDangerStartData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Radius = 1000.0f;
         Delay = 0.0f;
         Null = null;
@@ -1464,11 +1464,11 @@ struct tDangerStartData {
 struct tDangerEndData {
     tDangerEndData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tDangerEndData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1480,11 +1480,11 @@ struct tDangerEndData {
 struct tEnableDangerZoneData {
     tEnableDangerZoneData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tEnableDangerZoneData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Level = 0;
         Null = null;
     }
@@ -1498,11 +1498,11 @@ struct tEnableDangerZoneData {
 struct tDisableDangerZoneData {
     tDisableDangerZoneData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tDisableDangerZoneData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -1514,11 +1514,11 @@ struct tDisableDangerZoneData {
 struct tAddRiderPositionData {
     tAddRiderPositionData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddRiderPositionData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Being = -1;
         OffsetX = unknownDefaultFloat(0.0f);
         OffsetY = unknownDefaultFloat(0.0f);
@@ -1538,13 +1538,13 @@ struct tAddRiderPositionData {
 struct tAddParentData {
     tAddParentData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        ParentId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        ParentId.m_uiRID = 0xFFFFFFFF;
     }
     tAddParentData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        ParentId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        ParentId.m_uiRID = 0xFFFFFFFF;
         Mesh = 0;
         OffsetX = unknownDefaultFloat(0.0f);
         OffsetY = unknownDefaultFloat(0.0f);
@@ -1565,13 +1565,13 @@ struct tAddParentData {
 struct tAddChildData {
     tAddChildData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        ChildId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        ChildId.m_uiRID = 0xFFFFFFFF;
     }
     tAddChildData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        ChildId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        ChildId.m_uiRID = 0xFFFFFFFF;
         Mesh = 0;
         OffsetX = unknownDefaultFloat(0.0f);
         OffsetY = unknownDefaultFloat(0.0f);
@@ -1592,15 +1592,15 @@ struct tAddChildData {
 struct tCheckGateData {
     tCheckGateData()
     {
-        InstId1.m_ID = 0xFFFFFFFF;
-        InstId2.m_ID = 0xFFFFFFFF;
-        InstId3.m_ID = 0xFFFFFFFF;
+        InstId1.m_uiRID = 0xFFFFFFFF;
+        InstId2.m_uiRID = 0xFFFFFFFF;
+        InstId3.m_uiRID = 0xFFFFFFFF;
     }
     tCheckGateData(const WScriptNullType& null)
     {
-        InstId1.m_ID = 0xFFFFFFFF;
-        InstId2.m_ID = 0xFFFFFFFF;
-        InstId3.m_ID = 0xFFFFFFFF;
+        InstId1.m_uiRID = 0xFFFFFFFF;
+        InstId2.m_uiRID = 0xFFFFFFFF;
+        InstId3.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 

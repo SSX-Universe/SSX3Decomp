@@ -69,8 +69,8 @@ void cSkyBox::setSection(int sectionId)
     cWorld* world = cObjectInterface::getWorld();
     if (world->getNumInstances(sectionId) > 0) {
         tResourceID id;
-        id.m_ID = 0;
-        id.m_Section = sectionId;
+        id.m_uiRID = 0;
+        id.m_bfRID.m_uiSectionID = sectionId;
         m_pInstanceSky = world->getInstanceResource(id);
     }
 }

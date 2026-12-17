@@ -18,7 +18,7 @@ public:
     };
 
     struct tDangerElemInfo { // size 0x1C
-        tDangerElemInfo() { rID.m_ID = 0xFFFFFFFF; }
+        tDangerElemInfo() { rID.m_uiRID = 0xFFFFFFFF; }
 
         /* 0x00 */ float radius;
         /* 0x04 */ float endDelaySecsLeft;
@@ -34,7 +34,7 @@ public:
     };
 
     struct tDangerZoneTrack { // size 0x10
-        tDangerZoneTrack() { rID.m_ID = 0xFFFFFFFF; }
+        tDangerZoneTrack() { rID.m_uiRID = 0xFFFFFFFF; }
 
         /* 0x0 */ tResourceID rID;
         /* 0x4 */ int level;

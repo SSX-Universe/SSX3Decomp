@@ -466,7 +466,7 @@ float cWipeoutMotion::intersectGround(tIntersectInfo& info, const t4Vector& axis
             PatchUV.y = info.v;
             SurfaceFlags = info.Patch->m_sSurfaceFlags;
         } else {
-            PatchRID.m_ID = 0xFFFFFFFF;
+            PatchRID.m_uiRID = 0xFFFFFFFF;
         }
         if (info.Inst) {
             cInstanceNode* node = info.Inst->m_pActiveNode;
