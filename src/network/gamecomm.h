@@ -127,6 +127,8 @@ public:
     void update();
     // PSP name; out of line there, inlined on the PS2.
     bool networkGameActive() const { return mState == kGameComm_GameActive; }
+    // PSP name; out of line there (0x42BE10), inlined on the PS2.
+    bool disconnected() const { return mConnected == 0; }
     void syncGame();
     void syncWait();
     void updateTimeout();
@@ -236,6 +238,12 @@ public:
 
     static cGameComm* mGameComm; // PSP name
 };
+
+// The session (PSP name: a static inline in the PSP build, one copy per unit that calls it).
+static inline cGameComm* GameComm()
+{
+    return cGameComm::mGameComm;
+}
 
 
 // Out-of-line copies in inline/game_244240 (#pragma implementation).

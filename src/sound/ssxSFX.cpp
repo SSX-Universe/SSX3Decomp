@@ -888,7 +888,7 @@ void cSSXAudio::Lift(cRider* rider)
     if (ReplayMode()) {
         view = 0;
     } else if (rider->isLocalHuman()) {
-        view = rider->ViewIndex;
+        view = rider->getViewIndex();
     }
     if (GetFocusRider(view) == rider) {
         int vol;
@@ -908,19 +908,19 @@ void cSSXAudio::Lift(cRider* rider)
         }
         bool twoPlayer = false;
         if (rider->isLocalHuman()) {
-            cBE::getBE()->getInterface(kInt_Newrace);
-            if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+            if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
                 twoPlayer = ReplayMode() == 0;
             }
         }
         static_cast<cBankSys*>(this)->SFX_Begin(10, Surface(rider) * 8 + 2);
         GetStreamSys()->OPTS_Vol(vol);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
-        GetStreamSys()->OPTS_Position(&rider->Orientation.P);
+        GetStreamSys()->OPTS_Position(rider->getPositionPointer());
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
         if (twoPlayer) {
-            GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
-            GetStreamSys()->mTwoPlayerSide[GetStreamSys()->mInst] = rider->ViewIndex;
+            GetStreamSys()->OPTS_TwoPlayerPan(true);
+            GetStreamSys()->OPTS_TwoPlayerSide(rider->getViewIndex());
         }
         mCharLiftHandle = SFX_End();
     }

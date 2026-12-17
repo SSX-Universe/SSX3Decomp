@@ -477,6 +477,15 @@ pass, enough for the life-3 `%hi("%d")` to fail the move budget (58 * 3 = 174 < 
 alone (a bool accessor that only loads a static bool array) left the count at 173: the bool-accessor rule above needs
 a comparison in the inline. Use the PSP's accessor names when it has them.
 
+**An inline that returns a global pointer also adds a loop insn per call (2026-12-17).** `GameComm()->mError`
+through the PSP's `static inline cGameComm* GameComm() { return cGameComm::mGameComm; }` gives the same final
+code as `cGameComm::mGameComm->mError`, but each inlined call copies its return value through one more pseudo,
+which counts as a real insn at both loop passes until combine removes it. cInputSync::preupdate reads the session
+six times in its outer loop; with GameComm() for each and the PSP's bool `disconnected()` for the connected
+test, the second pass counts 257 real insns (254 before) and the pad stride 24 (life 2, savings 2: hoisted at
+256 or fewer) stays in the loop as in retail (MATCH; either accessor alone was not enough). When a constant is hoisted in ours only, and the
+PSP reads a global through a getter (`GameComm()`, `getGraphicsMan()`, `getAppMan()`), write it through that getter.
+
 **A "global" that keeps landing one slot off may be a struct member (2026-12-17).** gNumAIRidersToPreselect
 (0x4A4E8C) resisted ten passes in three functions: its reads came after the argument move, its store after the
 constructor's `this`, always one instruction from retail. It is the second word of the 8-byte object at 0x4A4E88,
