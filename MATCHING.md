@@ -1606,9 +1606,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `initTerminalVelocityTable()` | Matching | 100.00% | 312 |
+| `InitTerminalVelocityTable()` | Matching | 100.00% | 312 |
 | `cRider::updateTerminalVelocity` | Matching | 100.00% | 640 |
-| `compareLoadNames(char const *, char const *)` | Matching | 100.00% | 32 |
+| `riderLoaderCmp(void const *, void const *)` | Matching | 100.00% | 32 |
 | `cRider::cRider(void)` | Matching | 100.00% | 736 |
 | `cRider::~cRider(void)` | Matching | 100.00% | 456 |
 | `cRider::addFocusBox` | Matching | 100.00% | 88 |
@@ -2085,7 +2085,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `compareAnimSlots(void const *, void const *)` | Matching | 100.00% | 56 |
+| `gameanimcmp(void const *, void const *)` | Matching | 100.00% | 56 |
 | `cGameAnimMap::cGameAnimMap(void)` | Matching | 100.00% | 24 |
 | `cGameAnimMap::~cGameAnimMap(void)` | Matching | 100.00% | 40 |
 | `cGameAnimMap::initMap` | Matching | 100.00% | 176 |
@@ -3346,9 +3346,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2ExecutionMan::halt` | Matching | 100.00% | 144 |
 | `cPS2ExecutionMan::setTimerHz(int)` | Matching | 100.00% | 8 |
 | `cPS2ExecutionMan::getTimerHz` | Matching | 100.00% | 8 |
-| `cPS2ExecutionMan::timerTick` | Matching | 100.00% | 56 |
-| `cPS2ExecutionMan::_timerFunction(void *)` | Matching | 100.00% | 88 |
-| `cPS2ExecutionMan::loadThread(void *)` | Matching | 100.00% | 120 |
+| `cPS2ExecutionMan::_timerFunction` | Matching | 100.00% | 56 |
+| `cPS2ExecutionMan::_timerThreadFunc(void *)` | Matching | 100.00% | 88 |
+| `cPS2ExecutionMan::_loadThreadFunc(void *)` | Matching | 100.00% | 120 |
 | `cPS2ExecutionMan::load(cAppModule *)` | Matching | 100.00% | 40 |
 | `cPS2ExecutionMan::isLoadDone` | Matching | 100.00% | 24 |
 | `clearDiscTrayOpened()` | Matching | 100.00% | 8 |
@@ -3389,7 +3389,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 100.00% | 88 |
 | `cCamera::snapResultAlgorithm` | Matching | 100.00% | 32 |
 | `cFECamera::lookAt(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 600 |
-| `initCamShakeValues()` | Matching | 100.00% | 184 |
+| `InitCamShakeValuesTable()` | Matching | 100.00% | 184 |
 | `cCamera::shakeCamera(eCamShakeType, float, float)` | Matching | 100.00% | 256 |
 | `cCamera::applyCameraShake` | Matching | 100.00% | 520 |
 | `cCamera::updateCamMat` | Matching | 100.00% | 1584 |
@@ -6807,7 +6807,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `formatTime(int)` | Matching | 100.00% | 472 |
+| `getTimeString(int)` | Matching | 100.00% | 472 |
 | `cOVState::onCreateScreen` | Matching | 100.00% | 176 |
 | `cOVState::onDestroyScreen` | Matching | 100.00% | 176 |
 | `cOVState::onUpdate_HandleIncomingChat` | Matching | 100.00% | 456 |
@@ -11901,7 +11901,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::SetEntityComm(cInSeqCommEntity *)` | Matching | 100.00% | 136 |
 | `cScriptPlayerEntity::GetChannel(int)` | Matching | 100.00% | 24 |
 | `cScriptPlayerEntity::GetHeader(int)` | Matching | 100.00% | 56 |
-| `getEntityHeader(const char*, int)` | Matching | 100.00% | 48 |
+| `cScriptPlayerEntity::GetHeader(char const *, int)` | Matching | 100.00% | 48 |
 | `cScriptPlayerEntity::GetScriptLength` | Matching | 100.00% | 16 |
 | `cScriptPlayerEntity::GetNumFrames` | Matching | 100.00% | 40 |
 | `cScriptPlayerEntity::GetCurrVariation` | Matching | 100.00% | 8 |
@@ -11909,7 +11909,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerEntity::GetNumVariations(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetProjectID` | Matching | 100.00% | 16 |
 | `cScriptPlayerEntity::GetDataSize` | Matching | 100.00% | 16 |
-| `getRecordSize(const char*)` | Matching | 100.00% | 8 |
+| `cScriptPlayerEntity::GetDataSize(char const *)` | Matching | 100.00% | 8 |
 | `cScriptPlayerEntity::GetType` | Matching | 100.00% | 16 |
 | `cScriptPlayerEntity::GetType(char const *)` | Matching | 100.00% | 16 |
 | `cScriptPlayerEntity::DoFrameUpdate(float, float)` | Matching | 100.00% | 304 |
@@ -11937,7 +11937,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cScriptPlayerMain::GetScriptLength` | Matching | 100.00% | 152 |
 | `cScriptPlayerMain::GetNumUpdatesToEndLeft` | Matching | 100.00% | 104 |
 | `cScriptPlayerMain::GetInSeqCommInterface` | Matching | 100.00% | 32 |
-| `getEntity(const char*, int)` | Matching | 100.00% | 80 |
+| `cScriptPlayerMain::GetEntityScriptData(char const *, int)` | Matching | 100.00% | 80 |
 | `cScriptPlayerMain::DoUpdateFrame` | Matching | 100.00% | 960 |
 | `cScriptPlayerMain::DoUpdate(float, float, float)` | Matching | 100.00% | 336 |
 | `cScriptPlayerChannelSpline::GetValue` | Matching | 100.00% | 8 |
@@ -14969,7 +14969,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `loadfilereadcallback(int, int, void*)` | Matching | 100.00% | 240 |
 | `loadfilesizecallback(int, int, void*)` | Matching | 100.00% | 224 |
 | `loadfileopencallback(int, int, void*)` | Matching | 100.00% | 256 |
-| `readfilecallback(int, int, void*)` | Matching | 100.00% | 200 |
+| `readfilereadcallback(int, int, void*)` | Matching | 100.00% | 200 |
 | `ASYNCFILE_init` | Matching | 100.00% | 232 |
 | `ASYNCFILE_restore` | Matching | 100.00% | 288 |
 | `ASYNCFILE_load` | Matching | 100.00% | 184 |
@@ -15246,9 +15246,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `output_unsigned` | Matching | 100.00% | 96 |
-| `output_signed` | Matching | 100.00% | 48 |
-| `output_float` | Matching | 100.00% | 224 |
+| `format_uint` | Matching | 100.00% | 96 |
+| `format_int` | Matching | 100.00% | 48 |
+| `format_double` | Matching | 100.00% | 224 |
 | `output_number(unsigned short**, double, int, int, int, int, const unsigned short*)` | Matching | 100.00% | 776 |
 | `USTR_vsprintf` | Matching | 100.00% | 1448 |
 | `USTR_sprintf` | Matching | 100.00% | 72 |
@@ -17548,7 +17548,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPKTPLAY_submit` | Matching | 100.00% | 368 |
 | `SNDPKTPLAY_submitspace` | Matching | 100.00% | 112 |
 | `SNDPKTPLAY_framesoutstanding` | Matching | 100.00% | 40 |
-| `SNDPKTPLAYI_outstandingframes` | Matching | 100.00% | 32 |
+| `SNDPKTPLAY_hardwareframesoutstanding` | Matching | 100.00% | 32 |
 | `SNDPKTPLAY_purge` | Matching | 100.00% | 8 |
 | `SNDPKTPLAY_stop` | Matching | 100.00% | 184 |
 | `SNDPKTPLAY_destroy` | Matching | 100.00% | 64 |
@@ -18107,8 +18107,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SFILTER_add` | Matching | 100.00% | 104 |
 | `SFILTER_remove` | Matching | 100.00% | 96 |
-| `SFILTER_release` | Matching | 100.00% | 48 |
-| `SFILTER_releasegraph` | Matching | 100.00% | 128 |
+| `SFILTER_destroy` | Matching | 100.00% | 48 |
+| `SFILTER_cleanup` | Matching | 100.00% | 128 |
 | `SFILTER_connect` | Matching | 100.00% | 200 |
 | `SFILTER_disconnect` | Matching | 100.00% | 224 |
 
@@ -18279,7 +18279,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `MIXI_stop(int)` | Matching | 100.00% | 56 |
 | `MIX_stop` | Matching | 100.00% | 248 |
 | `SNDMIX_setdrygain` | Matching | 100.00% | 56 |
-| `MIX_setfxsendlevel(int, int, float)` | Matching | 100.00% | 56 |
+| `SNDMIX_setwetgain` | Matching | 100.00% | 56 |
 | `MIX_audioslice` | Matching | 100.00% | 920 |
 | `MIX_audio` | Matching | 100.00% | 216 |
 
@@ -19752,7 +19752,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIIcon::setUIData(tUIBaseObject *)` | Matching | 100.00% | 200 |
-| `swapFloats(float &, float &)` | Matching | 100.00% | 24 |
+| `SwapFloats(float *, float *)` | Matching | 100.00% | 24 |
 | `cUIIcon::render2D(float, float)` | Matching | 100.00% | 3256 |
 | `cUIIcon::setTextureByHashValue(int)` | Matching | 100.00% | 56 |
 
@@ -20215,7 +20215,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `sprintf(unsigned short*, const unsigned short*, ...)` | Matching | 100.00% | 72 |
 | `usprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
 | `sprintf(unsigned short*, const char*, ...)` | Matching | 100.00% | 168 |
-| `strToLower(char*)` | Matching | 100.00% | 56 |
+| `strtolower(char*)` | Matching | 100.00% | 56 |
 
 ### `util/comm/commendian`
 
