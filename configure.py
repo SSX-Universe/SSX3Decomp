@@ -189,6 +189,25 @@ def linked_cxx_units() -> List[str]:
 
 LINKED_CXX_UNITS = linked_cxx_units()
 
+
+def abs_align_bases() -> Dict[str, int]:
+    """{unit: address} for the linked units whose .rodata starts off a 16-byte boundary. Retail's 16-byte alignment
+    (jump tables) is absolute, each object's .rodata starting on 8; GNU ld aligns within the object. Their link copy
+    is assembled from compiler output with that alignment made absolute (scripts/abs_align.py,
+    docs/notes/unit_link.md)."""
+    if not LINKED_CXX_UNITS:
+        return {}
+    main_rom, main_vram = 0x1000, 0x100000
+    out = {}
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+), \.?rodata, ([^\]]+)\]", line)
+        if m and m.group(2).strip() in LINKED_CXX_UNITS and m.group(2).strip() not in out:
+            out[m.group(2).strip()] = int(m.group(1), 16) - main_rom + main_vram
+    return {u: a for u, a in out.items() if a % 16}
+
+
+ABS_ALIGN_BASES = abs_align_bases()
+
 # $gp of the retail executable. Compiled code reaches small data through %gp_rel relocations (INCLUDE_ASM code has
 # the offsets built in), so a link with LINKED_CXX_UNITS defines _gp in the linker script. Not splat's gp_value.
 GP_VALUE = 0x004A30F0
@@ -457,6 +476,29 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # A config/linked_cxx.txt unit's compiled object gets its .gnu.linkonce label addends corrected on the way
         # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
+        unit = src_unit(entry.src_paths)
+        if compiled and unit in ABS_ALIGN_BASES:
+            # Assembled again from the compiler's output, with .rodata's 16-byte alignment made absolute
+            # (scripts/abs_align.py). Depends on the obj/current object, so it follows its header dependencies.
+            src = str(entry.src_paths[0])
+            if src.endswith(".cpp"):
+                compile_cmd, driver = COMPILE_CXX_RULE, f"{CC_DIR}/bin/ee-gcc2953.exe -c {DRIVER_PATH_FLAG}"
+            elif uses_old_cc(entry.segment):
+                compile_cmd, driver = COMPILE_C114_RULE, f"{CC114_DIR}/bin/ee-gcc.exe -c -B{CC114_DIR}/lib/gcc-lib/ee/2.95.3/"
+            else:
+                compile_cmd, driver = COMPILE_C_RULE, f"{CC_DIR}/bin/ee-gcc2953.exe -c {DRIVER_PATH_FLAG}"
+            if sys.platform in ("linux", "linux2"):
+                driver = f"{WINE} {driver}"
+            post = f" && python3 scripts/rename_static_init.py {src} $out.raw.o" \
+                if cpp_current_rule(entry.src_paths) == "cpp_ee_as_sti" else ""
+            ninja.build(outputs=[str(obj)], rule="link_obj_abs", inputs=[src],
+                        implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py"],
+                        variables={"compile": compile_cmd.replace("$in", src),
+                                   "cflags": "-DSKIP_ASM" + unit_cflags(entry.src_paths),
+                                   "base": hex(ABS_ALIGN_BASES[unit]), "driver": driver, "post": post})
+            link_objects.add(obj)
+            built_objects.add(obj)
+            return
         ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
                     implicit=["scripts/fix_linkonce_rel.py"] if compiled else [])
         link_objects.add(obj)
@@ -542,6 +584,14 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         "link_obj",
         description="link_obj $out",
         command="python3 scripts/fix_linkonce_rel.py $in $out",
+    )
+
+    ninja.rule(
+        "link_obj_abs",
+        description="link_obj_abs $out",
+        command=f"$compile $cflags -S -o $out.s && python3 scripts/abs_align.py $out.s $base"
+        f" && $driver $cflags $out.s -o $out.raw.o && {cross}strip $out.raw.o -N dummy-symbol-name$post"
+        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out",
     )
 
     ninja.rule(
