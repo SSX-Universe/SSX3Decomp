@@ -625,7 +625,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
     }
 
     switch (Event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (mMapState) {
         case kMAPSTATE_SELECTPEAK:
             if (!mTransportPopupActive) {
@@ -791,7 +791,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
 
-    case 6:
+    case cUIState::kONPREV:
         if (mTransportPopupActive) {
             mTransportPopupActive = false;
             setupMenuFocus(mMapState);
@@ -819,7 +819,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         setupScreenExit();
         return 1;
 
-    case 7:
+    case cUIState::kONOPTION:
         if (isSelectPeakEvent()) {
             break;
         }
@@ -857,7 +857,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         setupMapPic();
         break;
 
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (mTransportPopupActive) {
             setWidgetHiliteColor(static_cast<cUIText*>(pWidget), true);
             if (pWidget->getMiscData() == 0) {
@@ -917,7 +917,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
 
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (mTransportPopupActive) {
             setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), true);
             break;
@@ -3113,7 +3113,7 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__18cOVState_TRANSPORTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVState_TRANSPORT::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return mMap.onWidgetMenu(pMenu, Event, index) ? 0x101 : 0;
+    return mMap.onWidgetMenu(pMenu, Event, index) ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
 }
 #endif
 
@@ -3382,7 +3382,7 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
 // inlined (it only returns 0x101).
 int cOVState_MAP::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) ? 0 : 0x101;
+    return (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) ? 0 : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 

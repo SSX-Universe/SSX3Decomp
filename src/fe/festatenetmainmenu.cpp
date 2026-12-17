@@ -63,7 +63,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         switch (widget->mMiscData) {
         case 1: {
             gNetChallengePending.mPending = 1;
@@ -104,7 +104,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             return;
         }
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_2Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNDisconnectServer"));
@@ -114,7 +114,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         showPopup(popup);
         return;
     }
-    case 8:
+    case cUIState::kONMISC:
         if (!mAttrState.mHasPopup) {
             openMessenger();
         }
@@ -346,7 +346,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__23cFEStateOnlineAgreementP7cU
 #ifdef SKIP_ASM
 int cFEStateOnlineAgreement::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event != cUIMenu::kONMISC ? 0x101 : 0x100;
+    return event != cUIMenu::kONMISC ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 
@@ -714,7 +714,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetPair__25cFEStateNetQuickPlayPopupP7
 #ifdef SKIP_ASM
 int cFEStateNetQuickPlayPopup::onWidgetPair(cUIPair* pair, unsigned int event)
 {
-    return 0x101;
+    return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 
@@ -722,7 +722,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__25cFEStateNetQuickPlayPopupP7
 #ifdef SKIP_ASM
 int cFEStateNetQuickPlayPopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event != cUIMenu::kONMISC ? 0x101 : 0x100;
+    return event != cUIMenu::kONMISC ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 
@@ -955,7 +955,7 @@ void cFEStateNetSSXWorld::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (widget->mMiscData) {
         case 0:
             gotoState(new ("cFEStateNetNews", 0, 0) cFEStateNetNews(mpEngine));
@@ -980,16 +980,16 @@ void cFEStateNetSSXWorld::onWidgetEvent(cUIThing* widget, unsigned int event)
         default:
             return;
         }
-    case 6:
+    case cUIState::kONPREV:
         gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         return;
-    case 1:
+    case cUIState::kONGAINFOCUS:
         widget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
         return;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         widget->setColour(tARGB(1.0f, 0.0f, 0.0f, 0.0f));
         return;
-    case 8:
+    case cUIState::kONMISC:
         if (!mAttrState.mHasPopup) {
             openMessenger();
         }
@@ -2244,7 +2244,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__15cFEStateNetNewsP7cUIMenuUiU
 #ifdef SKIP_ASM
 int cFEStateNetNews::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    return event == cUIMenu::kSCROLLUPDATE ? 0 : 0x101;
+    return event == cUIMenu::kSCROLLUPDATE ? 0 : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 

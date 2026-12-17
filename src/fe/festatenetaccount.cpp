@@ -2033,7 +2033,7 @@ INCLUDE_ASM("fe/festatenetaccount", onWidgetEvent__21cFEUseExistingAccountP8cUIT
 void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (widget->mMiscData) {
         case 4:
             if (validateFields()) {
@@ -2097,14 +2097,14 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         cFEStateNetAccountMem* account =
             new ("cFEStateNetAccountMem", 0, 0) cFEStateNetAccountMem(mpEngine, this, 0, 0, 0);
         account->miMiscData = 0x832;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
     }
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         onKeyboardDone();
         break;
     default:

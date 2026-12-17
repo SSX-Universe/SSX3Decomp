@@ -1054,7 +1054,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             switch (widget->getMiscData()) {
             case 0:
                 mpSettingsPair->setStatic(true);
@@ -1074,16 +1074,16 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             }
             break;
-        case 9:
+        case cUIState::kONCHANGE:
             if (widget->getHashName() == GetHashValue32("LBSettings")) {
                 mCurrentSetting = static_cast<cUIListBox*>(widget)->mCurrentEntry;
                 mpDeviceListBox->setCurrentEntryByIndex(mCurrentSetting);
             }
             break;
-        case 8:
+        case cUIState::kONMISC:
             recheckCard(0);
             break;
-        case 6:
+        case cUIState::kONPREV:
             setFEPath(0);
             gotoState(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine));
             break;

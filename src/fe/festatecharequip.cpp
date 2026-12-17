@@ -627,7 +627,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
     case cUIMenu::kONNEXT: {
         int selected = mpMenu->getSelectedIndex();
         if (selected < 0)
-            return 0x110;
+            return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kERRORSOUND;
         if (selected < mNumItems) {
             tEquipItem* entry = mItems[selected];
             if (entry->mFlags & 0x20)
@@ -645,7 +645,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
             if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mCurrentPolyCount <= gMaxRowWidth)
                 break;
         }
-        return 0x110;
+        return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kERRORSOUND;
     }
     case cUIMenu::kONPREVIOUS:
         if (mCurrentStackPos > 0) {

@@ -892,7 +892,7 @@ INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_SimpleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVTemplate_Simple::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    return event == cUIMenu::kONNEXT ? 0x101 : 0;
+    return event == cUIMenu::kONNEXT ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
 }
 #endif
 
@@ -1004,7 +1004,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         return;
     }
     switch (Event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1133,7 +1133,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         if (mDialogType != Event) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {

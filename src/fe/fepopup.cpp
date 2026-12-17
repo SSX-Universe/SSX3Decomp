@@ -101,7 +101,7 @@ void cPopupInfo::clear()
     miMiscData = 0;
     mbCenterOptions = false;
     mfMinSize = 0.0f;
-    meType = 0;
+    meType = ePopupType_NoButton;
     miLayerOffset = 0;
     mvOffset = t3Vector::Zero;
     miDefaultOption = -1;
@@ -2012,7 +2012,7 @@ int cScreenPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int 
 {
     switch (Event)
     {
-    case 5:
+    case cUIMenu::kSCROLLCHANGE:
     {
         int selected = pMenu->mScrollItemCurrent;
         for (int i = 0; i < pMenu->mScrollItemNum; i++)
@@ -2033,13 +2033,13 @@ int cScreenPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int 
         }
         break;
     }
-    case 8:
-    case 9:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
         return cUIThing::kDONOTHING;
-    case 7:
-        return mbReceivePrev ? 0x101 : 0;
-    case 6:
-        return mbNoEntryOnNext ? 0 : 0x101;
+    case cUIMenu::kONPREVIOUS:
+        return mbReceivePrev ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
+    case cUIMenu::kONNEXT:
+        return mbNoEntryOnNext ? 0 : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
     }
     return cUIThing::kDODEFAULT;
 }
@@ -2052,7 +2052,7 @@ void cScreenPopup::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     switch (Event) {
     case cUIState::kONNEXT:
-        if (meType != 0) {
+        if (meType != ePopupType_NoButton) {
             bool handled = false;
             mbNoEntryOnNext = false;
             for (int i = 0; i < 5; i++) {

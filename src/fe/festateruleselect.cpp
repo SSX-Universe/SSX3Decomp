@@ -420,7 +420,7 @@ INCLUDE_ASM("fe/festateruleselect", onWidgetPair__18cFEStateRuleSelectP7cUIPairU
 #ifdef SKIP_ASM
 int cFEStateRuleSelect::onWidgetPair(cUIPair* pair, unsigned int message)
 {
-    return pair->getHashName() == GetHashValue32("0") ? 0x101 : 0x100;
+    return pair->getHashName() == GetHashValue32("0") ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 

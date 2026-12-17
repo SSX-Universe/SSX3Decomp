@@ -2330,7 +2330,7 @@ void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (widget->getMiscData() == 0) {
             showPassFront();
         } else {
@@ -2338,14 +2338,14 @@ void cFEStateMountainRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
             getEngine()->getStateStack()->push(next);
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
         if (prev != 0) {
             getEngine()->getStateStack()->push(prev);
         }
         break;
     }
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (mpHelpText != 0) {
             unsigned int hash = 0;
             switch (widget->getMiscData()) {
