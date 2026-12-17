@@ -187,7 +187,7 @@ void cFont::downloadTexture(const SHAPE* shape)
         palette[i * 4 + 3] = (i << 7) / 15;
     }
 
-    TextureID = graphics->AddTexture(pixels, FontName, shape->width, height, 0, 0xB, 1, palette,
+    TextureID = graphics->AddTexture(pixels, FontName, shape->width, height, 0, GM_TEXEL_INDEX4, GM_CLUT_ARGB8888, palette,
                                      GM_TEXTYPE_DYNAMIC, true, -1);
     delete[] pixels;
     delete[] palette;

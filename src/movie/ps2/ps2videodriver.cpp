@@ -63,7 +63,7 @@ inline tVDTexture::tVDTexture(const char* pixels, int height)
     Unknown8 = height;
     Unknown4 = 16;
     cPS2GraphicsMan* gm = static_cast<cPS2GraphicsMan*>(GrMan);
-    m_iTexID = gm->AddTexture(pixels, "VIDTEX", Unknown4, Unknown8, 0, 0, 0, 0, GM_TEXTYPE_DYNAMIC, false, -1);
+    m_iTexID = gm->AddTexture(pixels, "VIDTEX", Unknown4, Unknown8, 0, GM_TEXEL_ARGB8888, GM_CLUT_NONE, 0, GM_TEXTYPE_DYNAMIC, false, -1);
     gm->SetTextureFilter(m_iTexID, 0, 0, 0, 0);
 }
 
@@ -216,7 +216,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
         for (int col = 0; col < mNumRows; col++) {
             tVDTexture* texture = m_ppTex[index++];
             GrMan->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
-                                          texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
+                                          texture->Unknown4, texture->Unknown8, 0, GM_TEXEL_ARGB8888, GM_CLUT_NONE, 0, false);
             x += mRowHeights[col];
         }
     }

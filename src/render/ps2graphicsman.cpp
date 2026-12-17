@@ -2451,7 +2451,7 @@ INCLUDE_ASM("render/ps2graphicsman", CreateScreenGrabTexture__15cPS2GraphicsManR
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height)
 {
-    handle.mTextureId = AddLockedFrameTexture(width, height, 0);
+    handle.mTextureId = AddLockedFrameTexture(width, height, GM_TEXEL_ARGB8888);
 }
 #endif
 

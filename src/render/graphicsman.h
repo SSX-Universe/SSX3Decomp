@@ -86,6 +86,25 @@ enum eGMDrawLayer {
     GM_DRAWLAYER_MAX = 38,
 };
 
+// Texel formats (PSP names). Only the values the PS2 handles are listed: AddTexture maps them to the GS pixel
+// storage modes (ARGB8888 to PSMCT32, ARGB1555 to PSMCT16, RGB888 to PSMCT24, INDEX8(S) to PSMT8 and
+// INDEX4(S) to PSMT4).
+enum eGMTexelFormat {
+    GM_TEXEL_ARGB8888 = 0,
+    GM_TEXEL_ARGB1555 = 2,
+    GM_TEXEL_RGB888 = 8,
+    GM_TEXEL_INDEX8 = 9,
+    GM_TEXEL_INDEX8S = 10,
+    GM_TEXEL_INDEX4 = 11,
+    GM_TEXEL_INDEX4S = 12,
+};
+
+// Palette formats (PSP names); only the ones the PS2 code passes are listed.
+enum eGMClutFormat {
+    GM_CLUT_NONE = 0,
+    GM_CLUT_ARGB8888 = 1,
+};
+
 class cIrradiance;
 class cFont;
 struct tARGB;

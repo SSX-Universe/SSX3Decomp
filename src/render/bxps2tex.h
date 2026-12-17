@@ -5,10 +5,6 @@
 
 #include "render/graphicsman.h"
 
-// No enumerator names are known on the PS2 (the types are in the mangled names).
-enum eGMTexelFormat {};
-enum eGMClutFormat {};
-
 // The GS TEX1 register (the SDK's sceGsTex1).
 struct sceGsTex1 {
     unsigned long LCM : 1;
