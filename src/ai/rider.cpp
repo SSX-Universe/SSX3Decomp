@@ -60,6 +60,7 @@
 #include "sound/bankmanager.h"
 #include "world/worldcache.h"
 #include "confman/cmai.h"
+#include "render/rendertoggles.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -2068,12 +2069,12 @@ void cRider::flushActiveLights()
 
 INCLUDE_ASM("ai/rider", func_00122680);
 #ifdef SKIP_ASM
-// Sets up screen space for debug text unless D_004A4540 is set. Nothing is drawn now: only the state changes of
+// Sets up screen space for debug text unless cRenderToggles::m_DisableHUD is set. Nothing is drawn now: only the state changes of
 // whatever printed here are left. The do-while gives retail's alignment of the exit label, and the second shadow
 // offset stores y first in source to get retail's store order.
 extern "C" void func_00122680()
 {
-    if (D_004A4540) {
+    if (cRenderToggles::m_DisableHUD) {
         return;
     }
     do {

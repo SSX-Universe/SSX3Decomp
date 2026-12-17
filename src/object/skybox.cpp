@@ -5,8 +5,8 @@
 #include "world/worldcache.h"
 #include "object/instancenode.h"
 #include "render/graphicsman.h"
+#include "render/rendertoggles.h"
 
-extern int D_004A452C; // the sky isn't drawn while set
 
 INCLUDE_ASM("object/skybox", __7cSkyBox);
 #ifdef SKIP_ASM
@@ -29,7 +29,7 @@ INCLUDE_ASM("object/skybox", render__7cSkyBox);
 // Draws the sky model centred on the camera.
 void cSkyBox::render()
 {
-    if (D_004A452C == 0) {
+    if (cRenderToggles::m_DisableSkyBox == 0) {
         cGraphicsMan* graphics = GrMan;
         if (m_pInstanceSky) {
             t4Matrix transform;

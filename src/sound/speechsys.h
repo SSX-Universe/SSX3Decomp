@@ -117,7 +117,7 @@ int GetLanguageFromName(const char* name); // descriptive name
 // The speech system, at cSSXAudio + 0x5560. The name is the July 17 prototype's (_vt$10cSpeechSys and
 // _vt$9cSSXAudio$10cSpeechSys); the PSP build has no such class. The base list agrees with July 17: like cStreamSys,
 // cMusicSys and cCrowdSys there, it has sub-vtables only for cSoundSys and cBankManager (cStreamSys has no vtable
-// pointer, and the cBankMonitor one is shared, as in retail's D_00483B48). Only what decompiled code uses is
+// pointer, and the cBankMonitor one is shared, as in retail's _vt$12cBankMonitor). Only what decompiled code uses is
 // declared.
 class cSpeechSys : virtual public cStreamSys {
 public:

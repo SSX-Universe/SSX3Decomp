@@ -147,26 +147,21 @@ struct tPathArrowRecord {
     char Unknown20[0x10];
 };
 extern tPathArrowRecord gTubeRecords[8];
-extern int D_004A4208; // gp + 0x1118
-extern int D_004A420C;
-extern int D_004A4210;
-extern int D_004A4214;
-extern int D_004A423C; // set once gTubeRecords is filled in
 
 cPathArrow::cPathArrow()
 {
-    if (!D_004A423C) {
+    if (!m_initialized) {
         for (int i = 0; i < 8; i++) {
-            gTubeRecords[i].Unknown1C = D_004A4214;
-            gTubeRecords[i].Unknown10 = D_004A4208;
-            gTubeRecords[i].Unknown14 = D_004A420C;
-            gTubeRecords[i].Unknown18 = D_004A4210;
+            gTubeRecords[i].Unknown1C = m_A;
+            gTubeRecords[i].Unknown10 = m_R;
+            gTubeRecords[i].Unknown14 = m_G;
+            gTubeRecords[i].Unknown18 = m_B;
             gTubeRecords[i].Unknown08 = 1.0f;
             gTubeRecords[i].Unknown0C = 0;
             gTubeRecords[i].Unknown00 = 0;
             gTubeRecords[i].Unknown04 = 0;
         }
-        D_004A423C = 1;
+        m_initialized = 1;
     }
 }
 #endif

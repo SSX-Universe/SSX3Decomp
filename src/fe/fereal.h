@@ -44,7 +44,7 @@ public:
 };
 class cMoviePlayer;
 
-// The front end's UI sounds (no source name; vtable D_00469348). Size 0x8.
+// The front end's UI sounds (no source name; vtable _vt$10cFEUISound). Size 0x8.
 class cFEUISound : public cUISoundInterface {
 public:
     cFEUISound();

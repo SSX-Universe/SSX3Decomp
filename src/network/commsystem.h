@@ -65,6 +65,5 @@ public:
 
 // The listed settings are 0x100-byte NetConfigRecT records at 0x00536790.
 extern NetConfigRecT gNetConfigList[10];
-extern int D_004A2EBC; // how many it listed
 
 #endif /* NETWORK_COMMSYSTEM_H */

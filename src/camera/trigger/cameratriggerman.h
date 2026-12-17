@@ -125,7 +125,7 @@ void gCamTriggerMan_resolve(tResourceID resourceId, char* fileBuffer);
 // Unresolve callback for camera trigger chunks (PSP name).
 void gCamTriggerMan_unresolve(tResourceID resourceId);
 
-// The camera trigger manager (D_004C5830).
+// The camera trigger manager (gCamTriggerMan).
 extern cCameraTriggerMan gCamTriggerMan;
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERMAN_H */

@@ -150,7 +150,7 @@ extern bool gInLodge; // when set, the save and load screen greys out two entrie
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int gFEPath;
 
-// The "save the options?" popup (PSP class; vtable D_0046B3D0). Retail expands the constructor in
+// The "save the options?" popup (PSP class; vtable _vt$19cFEPopupOptionReset). Retail expands the constructor in
 // cFEStateOptions::saveOptionPrompt.
 class cKeyboardPopup;
 
@@ -166,7 +166,7 @@ public:
     /* 0x48 */ char mAccept;
 };
 
-// The options screen (retail vtable D_0046C7C0). Only the members used by decompiled code are declared.
+// The options screen (retail vtable _vt$15cFEStateOptions). Only the members used by decompiled code are declared.
 class cFEStateOptions : public cFEState {
 public:
     cFEStateOptions() {} // never called; only #pragma implementation emits it

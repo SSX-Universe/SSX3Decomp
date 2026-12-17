@@ -43,6 +43,7 @@
 #include <stdio.h>
 #include "main/bxloadindicator.h"
 #include "confman/cmfe.h"
+#include "render/rendertoggles.h"
 
 INCLUDE_ASM("fe/ovstatehud", splitTextPictLine__FP13tTextPictLine);
 #ifdef SKIP_ASM
@@ -1235,7 +1236,7 @@ void cOVStateHUD1P::onRender2D()
     shadow.B = 0.0f;
     one.x = 1.0f;
     one.y = 1.0f;
-    if (D_004A4540) {
+    if (cRenderToggles::m_DisableHUD) {
         return;
     }
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));

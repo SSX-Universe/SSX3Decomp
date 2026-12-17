@@ -5,7 +5,7 @@
 
 #include "common.h"
 
-// The base of every module cAppManager runs (front end, game, debug FE). Retail vtable D_0046D970.
+// The base of every module cAppManager runs (front end, game, debug FE). Retail vtable _vt$10cAppModule.
 class cAppModule {
 public:
     virtual ~cAppModule() {}

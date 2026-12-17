@@ -43,6 +43,7 @@
 #include "libmrpc.h"
 #include "dirtysock.h"
 #include "online/usbkeyboard.h"
+#include "render/rendertoggles.h"
 
 // Set when the command line turns the HUD off.
 
@@ -463,7 +464,7 @@ void cSSXApp::parseCommandLine(int argc, char** argv)
             }
         }
     }
-    D_004A4540 = ShowHUD == 0;
+    cRenderToggles::m_DisableHUD = ShowHUD == 0;
 }
 #endif
 

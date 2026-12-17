@@ -499,7 +499,7 @@ void cFEStateNetConfig::readNetSettings()
     t3Vector scale;
     t3Vector size;
     cCommSystem::mCommSystem->queryNetConn(kNetConfigPaths[gNetConfigMemCardPort]);
-    Unknown6D4 = D_004A2EBC;
+    Unknown6D4 = cCommSystem::mNumNetConn;
     if (Unknown6D4 > 4) {
         Unknown6D4 = 4;
     }

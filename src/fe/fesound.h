@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ui/uisound.h"
 
-// The overlay UI sounds. Retail vtable D_00469318.
+// The overlay UI sounds. Retail vtable _vt$8cOVSound.
 class cOVSound : public cUISoundInterface {
 public:
     cOVSound();
