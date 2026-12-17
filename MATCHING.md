@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,965 | 99.33% |
-| Partial | 94 | 0.67% |
+| Matching | 13,996 | 99.55% |
+| Partial | 63 | 0.45% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,964,844 of 3,135,756 bytes (94.55%).
+Code matched: 2,971,940 of 3,135,756 bytes (94.78%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
-| `online/lobbyman` | 183 | 3 | 0 | 186 |
+| `online/lobbyman` | 184 | 2 | 0 | 186 |
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
 | `fe/festaterewards` | 119 | 0 | 0 | 119 |
-| `inline/graphicsman_393FA8` | 114 | 3 | 0 | 117 |
+| `inline/graphicsman_393FA8` | 116 | 1 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
 | `camera/race/racealgorithms` | 112 | 1 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
@@ -44,7 +44,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/game_244240` | 104 | 0 | 0 | 104 |
 | `sound/ssxSpeech` | 103 | 0 | 0 | 103 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
-| `inline/rider_140738` | 99 | 1 | 0 | 100 |
+| `inline/rider_140738` | 100 | 0 | 0 | 100 |
 | `util/bxps2memcard` | 98 | 0 | 0 | 98 |
 | `fe/festatenetaccount` | 89 | 0 | 0 | 89 |
 | `sound/musicsys` | 88 | 0 | 0 | 88 |
@@ -81,7 +81,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedlogin/sharedlogin` | 52 | 0 | 0 | 52 |
 | `be/beintmission` | 50 | 0 | 0 | 50 |
 | `fe/ovstatelodge` | 50 | 0 | 0 | 50 |
-| `inline/uithing_3A4900` | 49 | 1 | 0 | 50 |
+| `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
 | `camera/camera` | 49 | 0 | 0 | 49 |
 | `fe/fefullkeyboard` | 49 | 0 | 0 | 49 |
@@ -103,7 +103,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `online/sharedloginman` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 44 | 0 | 0 | 44 |
 | `sound/speechsys` | 44 | 0 | 0 | 44 |
-| `inline/loadscreens_245228` | 41 | 1 | 0 | 42 |
+| `inline/loadscreens_245228` | 42 | 0 | 0 | 42 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `be/beintnewrace` | 41 | 0 | 0 | 41 |
 | `inline/lobbyman_268890` | 41 | 0 | 0 | 41 |
@@ -153,7 +153,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/wscriptman_30D258` | 30 | 0 | 0 | 30 |
 | `object/flexrailnode` | 30 | 0 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
-| `inline/uimenu_3A4FE0` | 28 | 1 | 0 | 29 |
+| `inline/uimenu_3A4FE0` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 28 | 1 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `fe/ovstatehud` | 27 | 1 | 0 | 28 |
@@ -163,7 +163,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/ssxinseq` | 28 | 0 | 0 | 28 |
 | `world/worldview` | 28 | 0 | 0 | 28 |
 | `animation/animmodel` | 24 | 3 | 0 | 27 |
-| `inline/fefullkeyboard_1DE288` | 26 | 1 | 0 | 27 |
+| `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
 | `inline/transformmodifier_360B00` | 27 | 0 | 0 | 27 |
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
 | `object/flagnode` | 27 | 0 | 0 | 27 |
@@ -238,7 +238,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
 | `inline/movenode_360DA0` | 18 | 0 | 0 | 18 |
 | `inline/movieplayer_42E278` | 18 | 0 | 0 | 18 |
-| `inline/uiicon_3A4DF0` | 15 | 3 | 0 | 18 |
+| `inline/uiicon_3A4DF0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
@@ -253,7 +253,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintecon` | 17 | 0 | 0 | 17 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `decoder/cmn/rcmpbase` | 17 | 0 | 0 | 17 |
-| `inline/particle_3965C0` | 10 | 7 | 0 | 17 |
+| `inline/particle_3965C0` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
 | `lib/path/pathinit` | 16 | 1 | 0 | 17 |
 | `main/crowdman2d` | 17 | 0 | 0 | 17 |
@@ -274,7 +274,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatepreevent` | 16 | 0 | 0 | 16 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
 | `inline/festatebigradio_1E0510` | 16 | 0 | 0 | 16 |
-| `inline/ssxaudio_2BAD30` | 15 | 1 | 0 | 16 |
+| `inline/ssxaudio_2BAD30` | 16 | 0 | 0 | 16 |
 | `inline/uitext_3A5D60` | 16 | 0 | 0 | 16 |
 | `lib/spch/spchbank` | 16 | 0 | 0 | 16 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
@@ -340,7 +340,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintsavefile` | 12 | 0 | 0 | 12 |
 | `bx/cubicspline` | 12 | 0 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
-| `inline/debugfe_1DAAC8` | 10 | 2 | 0 | 12 |
+| `inline/debugfe_1DAAC8` | 12 | 0 | 0 | 12 |
 | `inline/detailsystem_396928` | 12 | 0 | 0 | 12 |
 | `inline/effectmodifier_360C98` | 12 | 0 | 0 | 12 |
 | `inline/festatenetcreate_1E0CA0` | 12 | 0 | 0 | 12 |
@@ -394,7 +394,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggervolumes` | 10 | 0 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
-| `inline/debugfe_1DBAB8` | 9 | 1 | 0 | 10 |
+| `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
 | `inline/ps2lightman_394C68` | 10 | 0 | 0 | 10 |
 | `inline/tube_396820` | 10 | 0 | 0 | 10 |
 | `input/inputmap` | 10 | 0 | 0 | 10 |
@@ -600,7 +600,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/sunfx` | 5 | 0 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
 | `wscript/wscriptman_init` | 5 | 0 | 0 | 5 |
-| `ai/all_in_one_ai` | 3 | 1 | 0 | 4 |
+| `ai/all_in_one_ai` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/ubergrindcontrol` | 4 | 0 | 0 | 4 |
@@ -627,7 +627,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/physicsmodifier_361488` | 4 | 0 | 0 | 4 |
 | `inline/player_1446D0` | 4 | 0 | 0 | 4 |
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
-| `inline/setupman_268658` | 2 | 2 | 0 | 4 |
+| `inline/setupman_268658` | 4 | 0 | 0 | 4 |
 | `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
 | `inline/trickboostfx_2F7EC8` | 4 | 0 | 0 | 4 |
 | `inline/uisound_3A4DA8` | 4 | 0 | 0 | 4 |
@@ -696,7 +696,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 3 | 0 | 0 | 3 |
 | `mem/memvalid` | 3 | 0 | 0 | 3 |
-| `path/patheditmenu` | 1 | 2 | 0 | 3 |
+| `path/patheditmenu` | 3 | 0 | 0 | 3 |
 | `realcore/file/cmn/filesysopts` | 3 | 0 | 0 | 3 |
 | `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
@@ -748,8 +748,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/boardsparkfx_2F7AD8` | 2 | 0 | 0 | 2 |
 | `inline/boardtrailfx_2F7B00` | 2 | 0 | 0 | 2 |
 | `inline/boostnode_360AF0` | 2 | 0 | 0 | 2 |
-| `inline/bxvector_1DB778` | 0 | 2 | 0 | 2 |
-| `inline/bxvector_267128` | 0 | 2 | 0 | 2 |
+| `inline/bxvector_1DB778` | 2 | 0 | 0 | 2 |
+| `inline/bxvector_267128` | 2 | 0 | 0 | 2 |
 | `inline/chunkresolve_3ADC18` | 2 | 0 | 0 | 2 |
 | `inline/conveyornode_361500` | 2 | 0 | 0 | 2 |
 | `inline/cutscenetransitionman_2F81B8` | 2 | 0 | 0 | 2 |
@@ -1160,14 +1160,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/all_in_one_ai`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_0013F8B8(const char*, ...)` | Matching | 100.00% | 64 |
+| `void mergesort__<tInstanceRecord **, InstanceCompare>(tInstanceRecord **, tInstanceRecord **, tInstanceRecord **, InstanceCompare const &)` | Matching | 100.00% | 480 |
 | `void mergesort<tInstanceRecord **, InstanceCompare>(tInstanceRecord **, tInstanceRecord **, tInstanceRecord **, InstanceCompare const &)` | Matching | 100.00% | 72 |
 | `func_0013FB20` | Matching | 100.00% | 2912 |
-| `void mergesort__<tInstanceRecord **, InstanceCompare>(tInstanceRecord **, tInstanceRecord **, tInstanceRecord **, InstanceCompare const &)` | Partial | 80.00% | 480 |
 
 ### `ai/all_in_one_ai_stubs`
 
@@ -4601,7 +4601,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::deletePersona(int)` | Matching | 100.00% | 104 |
 | `cDebugLobbyScreen::selectPersona(int)` | Matching | 100.00% | 104 |
 | `cDebugLobbyScreen::joinRoom(char const *)` | Matching | 100.00% | 112 |
-| `cDebugLobbyScreen::closeLobbyMenus` | Matching | 100.00% | 80 |
+| `cDebugLobbyScreen::selectUser(int)` | Matching | 100.00% | 80 |
 | `cDebugLobbyScreen::openChatMenu` | Matching | 100.00% | 96 |
 | `cDebugLobbyScreen::sendChat(char const *)` | Matching | 100.00% | 120 |
 | `cDebugLobbyScreen::acceptChallenge` | Matching | 100.00% | 96 |
@@ -7526,21 +7526,21 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/bxvector_1DB778`
 
-0 matching, 2 partial, 0 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | Partial | 90.38% | 416 |
-| `vector<cPrivateMessage const *, BXAllocator<cBXString *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Partial | 90.38% | 416 |
+| `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | Matching | 100.00% | 416 |
+| `vector<cPrivateMessage const *, BXAllocator<cBXString *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Matching | 100.00% | 416 |
 
 ### `inline/bxvector_267128`
 
-0 matching, 2 partial, 0 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Partial | 90.38% | 416 |
-| `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | Partial | 90.38% | 416 |
+| `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | Matching | 100.00% | 416 |
+| `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | Matching | 100.00% | 416 |
 
 ### `inline/chunkresolve_3ADC18`
 
@@ -7654,7 +7654,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/debugfe_1DAAC8`
 
-10 matching, 2 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7663,30 +7663,30 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::PersonaMenu(cDebugLobbyScreen::OnSelectPersona const &, cDebugLobbyScreen::OnCreatePersona const &, cDebugLobbyScreen::OnDeletePersona const &)` | Matching | 100.00% | 360 |
 | `LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::LobbyMenu(cDebugLobbyScreen::OnSelectRoom const &)` | Matching | 100.00% | 232 |
 | `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::RoomMenu(cDebugLobbyScreen::OnSelectUser const &, cDebugLobbyScreen::OnChat const &)` | Matching | 100.00% | 288 |
+| `ChatMenu<cDebugLobbyScreen::OnMessage>::ChatMenu(cDebugLobbyScreen::OnMessage const &)` | Matching | 100.00% | 288 |
 | `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::ChallengeResponseMenu(cDebugLobbyScreen::OnAcceptChallenge const &, cDebugLobbyScreen::OnDeclineChallenge const &)` | Matching | 100.00% | 360 |
 | `AbortMenu<cDebugLobbyScreen::OnAbortChallenge>::AbortMenu(cDebugLobbyScreen::OnAbortChallenge const &)` | Matching | 100.00% | 128 |
 | `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | Matching | 100.00% | 232 |
+| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | Matching | 100.00% | 272 |
 | `LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::updaterooms(LobbyMan *)` | Matching | 100.00% | 248 |
 | `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::updateusers(LobbyMan *)` | Matching | 100.00% | 248 |
-| `ChatMenu<cDebugLobbyScreen::OnMessage>::ChatMenu(cDebugLobbyScreen::OnMessage const &)` | Partial | 65.28% | 288 |
-| `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | Partial | 60.29% | 272 |
 
 ### `inline/debugfe_1DBAB8`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `AbortMenu<cDebugLobbyScreen::OnAbortChallenge>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 32 |
 | `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 72 |
 | `ChatMenu<cDebugLobbyScreen::OnMessage>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 40 |
+| `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 72 |
 | `LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 48 |
 | `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 40 |
 | `CreatePersonaMenu<cDebugLobbyScreen::OnCreatePersona>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 40 |
 | `DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 40 |
 | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 48 |
 | `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::onCommand(cMenuItem *, int)` | Matching | 100.00% | 48 |
-| `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::onCommand(cMenuItem *, int)` | Partial | 83.33% | 72 |
 
 ### `inline/debugfe_1DC900`
 
@@ -7854,10 +7854,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/fefullkeyboard_1DE288`
 
-26 matching, 1 partial, 0 not started (27 total)
+27 matching, 0 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cKeyboardPopup::cKeyboardPopup(void)` | Matching | 100.00% | 80 |
 | `cKeyboardPopup::onLoseTransition` | Matching | 100.00% | 8 |
 | `cKeyboardPopup::getInputText(void) const` | Matching | 100.00% | 8 |
 | `cKeyboardPopup::getInputTextLength(void) const` | Matching | 100.00% | 32 |
@@ -7884,7 +7885,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::isAcceptText(void) const` | Matching | 100.00% | 8 |
 | `cKeyboardPopup::cursorRight` | Matching | 100.00% | 40 |
 | `cKeyboardPopup::cursorLeft` | Matching | 100.00% | 24 |
-| `cKeyboardPopup::cKeyboardPopup(void)` | Partial | 60.00% | 80 |
 
 ### `inline/feinput_1DD508`
 
@@ -8926,7 +8926,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/graphicsman_393FA8`
 
-114 matching, 3 partial, 0 not started (117 total)
+116 matching, 1 partial, 0 not started (117 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8997,6 +8997,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::SetBlendMode(int, unsigned int)` | Matching | 100.00% | 56 |
 | `cGraphicsMan::SetAlphaSort(int, unsigned int)` | Matching | 100.00% | 80 |
 | `cGraphicsMan::SetTextureClamp(int, unsigned int)` | Matching | 100.00% | 56 |
+| `cGraphicsMan::SetAlphaSortKey(unsigned int)` | Matching | 100.00% | 40 |
 | `cGraphicsMan::GetDrawLayer(void) const` | Matching | 100.00% | 24 |
 | `cGraphicsMan::GetBlendMode(void) const` | Matching | 100.00% | 24 |
 | `cGraphicsMan::GetAlphaSort(void) const` | Matching | 100.00% | 16 |
@@ -9038,15 +9039,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::SetTexture(int, unsigned int)` | Matching | 100.00% | 24 |
 | `cGraphicsMan::PushDrawState` | Matching | 100.00% | 64 |
 | `cGraphicsMan::PopDrawState` | Matching | 100.00% | 16 |
+| `cGraphicsMan::DrawStateChanged` | Matching | 100.00% | 216 |
 | `cGraphicsMan::setEffectTexMap(int, int)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::getEffectTexMap(int) const` | Matching | 100.00% | 16 |
 | `cGraphicsMan::getIntensity(float, int)` | Matching | 100.00% | 208 |
 | `cGraphicsMan::getIntensityInv(float, int)` | Matching | 100.00% | 128 |
 | `cGraphicsMan::calcLightPowf(float, int)` | Matching | 100.00% | 184 |
 | `cGraphicsMan::adjustDistanceIntensity(float, float)` | Matching | 100.00% | 96 |
-| `cGraphicsMan::SetAlphaSortKey(unsigned int)` | Partial | 80.00% | 40 |
 | `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | Partial | 59.38% | 128 |
-| `cGraphicsMan::DrawStateChanged` | Partial | 16.67% | 216 |
 
 ### `inline/groundmotion_140D80`
 
@@ -9202,7 +9202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/loadscreens_245228`
 
-41 matching, 1 partial, 0 not started (42 total)
+42 matching, 0 partial, 0 not started (42 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9246,8 +9246,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGameLoadState::widgetCreateMultiP(cUIThing *)` | Matching | 100.00% | 624 |
 | `cGameLoadState::widgetCreateQP(cUIThing *)` | Matching | 100.00% | 2064 |
 | `cGameLoadState::updateWidget(char)` | Matching | 100.00% | 1480 |
+| `cFELoadState::InitwidgetMultiP(char)` | Matching | 100.00% | 2032 |
 | `cFELoadState::widgetCreateQP(cUIThing *)` | Matching | 100.00% | 880 |
-| `cFELoadState::InitwidgetMultiP(char)` | Partial | 98.82% | 2032 |
 
 ### `inline/lobbyman_268890`
 
@@ -9872,7 +9872,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/particle_3965C0`
 
-10 matching, 7 partial, 0 not started (17 total)
+17 matching, 0 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9886,13 +9886,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBaseClass_DynamicEmitter::enabled(void) const` | Matching | 100.00% | 8 |
 | `cBaseClass_DynamicEmitter::setEnabled(bool)` | Matching | 100.00% | 8 |
 | `cBaseClass_DynamicEmitter::getEnabledCount(void) const` | Matching | 100.00% | 8 |
-| `cDynamicColourEmitter::getSubEmitterColour(int) const` | Partial | 83.33% | 72 |
-| `cBaseClass_DynamicEmitter::getSubEmitterPosition(int) const` | Partial | 56.25% | 64 |
-| `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | Partial | 56.25% | 64 |
-| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector const *&, t4Vector const *&, tByteColour const *&) const` | Partial | 45.00% | 80 |
-| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | Partial | 38.89% | 72 |
-| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | Partial | 37.50% | 64 |
-| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector &, t4Vector &, tByteColour &) const` | Partial | 30.77% | 104 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPosition(int) const` | Matching | 100.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | Matching | 100.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | Matching | 100.00% | 64 |
+| `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | Matching | 100.00% | 72 |
+| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector const *&, t4Vector const *&, tByteColour const *&) const` | Matching | 100.00% | 80 |
+| `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector &, t4Vector &, tByteColour &) const` | Matching | 100.00% | 104 |
+| `cDynamicColourEmitter::getSubEmitterColour(int) const` | Matching | 100.00% | 72 |
 
 ### `inline/particlenode_361D50`
 
@@ -10301,7 +10301,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/rider_140738`
 
-99 matching, 1 partial, 0 not started (100 total)
+100 matching, 0 partial, 0 not started (100 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10325,6 +10325,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::getRotation(void) const` | Matching | 100.00% | 16 |
 | `cRider::getVelocity(void) const` | Matching | 100.00% | 8 |
 | `cRider::setVelocity(t4Vector const &)` | Matching | 100.00% | 16 |
+| `cRider::getRoot(void) const` | Matching | 100.00% | 48 |
 | `cRider::getGroundNormal(void) const` | Matching | 100.00% | 16 |
 | `cRider::getHeading` | Matching | 100.00% | 192 |
 | `cRider::getAnimModel` | Matching | 100.00% | 8 |
@@ -10404,7 +10405,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::isUberRailAllowed` | Matching | 100.00% | 16 |
 | `cRider::getLaunchDelaySecs` | Matching | 100.00% | 8 |
 | `cRider::getAllowNaturalAir` | Matching | 100.00% | 8 |
-| `cRider::getRoot(void) const` | Partial | 75.00% | 48 |
 
 ### `inline/rideranim_144610`
 
@@ -10621,14 +10621,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/setupman_268658`
 
-2 matching, 2 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tSetupRowEvent::~tSetupRowEvent(void)` | Matching | 100.00% | 48 |
+| `tSetupRowEvent::clone(void) const` | Matching | 100.00% | 104 |
 | `tSetupSettingEvent::~tSetupSettingEvent(void)` | Matching | 100.00% | 48 |
-| `tSetupRowEvent::clone(void) const` | Partial | 80.77% | 104 |
-| `tSetupSettingEvent::clone(void) const` | Partial | 75.00% | 112 |
+| `tSetupSettingEvent::clone(void) const` | Matching | 100.00% | 112 |
 
 ### `inline/setupman_269008`
 
@@ -10863,10 +10863,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ssxaudio_2BAD30`
 
-15 matching, 1 partial, 0 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSSXAudio::func_002BAD30` | Matching | 100.00% | 24 |
 | `cSSXAudio::func_002BAD48` | Matching | 100.00% | 8 |
 | `cSSXAudio::GetFirstTimeOnPeak` | Matching | 100.00% | 8 |
 | `cSSXAudio::SetRailSurface(int)` | Matching | 100.00% | 8 |
@@ -10882,7 +10883,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::GetArcadeSFX` | Matching | 100.00% | 8 |
 | `cSSXAudio::GetPreset` | Matching | 100.00% | 8 |
 | `cSSXAudio::GetAudioUpdateState` | Matching | 100.00% | 8 |
-| `cSSXAudio::func_002BAD30` | Partial | 50.00% | 24 |
 
 ### `inline/ssxscriptengine_283C20`
 
@@ -11063,7 +11063,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uiicon_3A4DF0`
 
-15 matching, 3 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11073,8 +11073,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIIcon::getType` | Matching | 100.00% | 8 |
 | `func_003A4EB0` | Matching | 100.00% | 24 |
 | `cUIIcon::isTiled(void) const` | Matching | 100.00% | 16 |
+| `cUIIcon::setTiled(bool)` | Matching | 100.00% | 32 |
 | `cUIIcon::isIconFlip(void) const` | Matching | 100.00% | 16 |
+| `cUIIcon::setIconFlip(bool)` | Matching | 100.00% | 32 |
 | `cUIIcon::isIconRotate(void) const` | Matching | 100.00% | 16 |
+| `cUIIcon::setIconRotate(bool)` | Matching | 100.00% | 32 |
 | `cUIIcon::getElement(void) const` | Matching | 100.00% | 8 |
 | `cUIIcon::setElement(cTextureElement const *)` | Matching | 100.00% | 16 |
 | `cUIIcon::getTexture(void) const` | Matching | 100.00% | 8 |
@@ -11082,9 +11085,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIIcon::getTileUV` | Matching | 100.00% | 24 |
 | `cUIIcon::setTileUV(t2Vector)` | Matching | 100.00% | 24 |
 | `cUIIcon::setTileUV(float, float)` | Matching | 100.00% | 40 |
-| `cUIIcon::setIconFlip(bool)` | Partial | 87.50% | 32 |
-| `cUIIcon::setIconRotate(bool)` | Partial | 87.50% | 32 |
-| `cUIIcon::setTiled(bool)` | Partial | 75.00% | 32 |
 
 ### `inline/uiinput_1DCCF8`
 
@@ -11137,7 +11137,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uimenu_3A4FE0`
 
-28 matching, 1 partial, 0 not started (29 total)
+29 matching, 0 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11169,7 +11169,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIMenu::setScrollNum(unsigned char)` | Matching | 100.00% | 8 |
 | `cUIMenu::setScrollOffset(unsigned char)` | Matching | 100.00% | 8 |
 | `cUIMenu::getSelected(void) const` | Matching | 100.00% | 8 |
-| `cUIMenu::getSelectedIndex(void) const` | Partial | 50.00% | 8 |
+| `cUIMenu::getSelectedIndex(void) const` | Matching | 100.00% | 8 |
 
 ### `inline/uipair_3A5420`
 
@@ -11457,7 +11457,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/uithing_3A4900`
 
-49 matching, 1 partial, 0 not started (50 total)
+50 matching, 0 partial, 0 not started (50 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -11479,6 +11479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIThing::setFocus(bool)` | Matching | 100.00% | 32 |
 | `cUIThing::setStatic(bool)` | Matching | 100.00% | 32 |
 | `cUIThing::setVisible(bool)` | Matching | 100.00% | 32 |
+| `cUIThing::setWrap(bool)` | Matching | 100.00% | 32 |
 | `cUIThing::getMiscData(void) const` | Matching | 100.00% | 8 |
 | `cUIThing::setMiscData(int)` | Matching | 100.00% | 8 |
 | `cUIThing::setOrientation(cUIThing::tOrientation)` | Matching | 100.00% | 32 |
@@ -11510,7 +11511,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cListOpOnInput::onListNode(cListNode *)` | Matching | 100.00% | 64 |
 | `cListOpSetFocus::~cListOpSetFocus(void)` | Matching | 100.00% | 48 |
 | `cListOpSetFocus::onListNode(cListNode *)` | Matching | 100.00% | 56 |
-| `cUIThing::setWrap(bool)` | Partial | 87.50% | 32 |
 
 ### `inline/uithing_3A6548`
 
@@ -14504,7 +14504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-183 matching, 3 partial, 0 not started (186 total)
+184 matching, 2 partial, 0 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14570,6 +14570,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::onpersonadeleted(LobbyApiMsgT *)` | Matching | 100.00% | 336 |
 | `LobbyMan::deletePersona(int)` | Matching | 100.00% | 272 |
 | `LobbyMan::onroomselected(LobbyApiMsgT *)` | Matching | 100.00% | 392 |
+| `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Matching | 100.00% | 176 |
 | `LobbyMan::peekRoom(int)` | Matching | 100.00% | 144 |
 | `LobbyMan::joinRoom(int, char const *)` | Matching | 100.00% | 96 |
 | `LobbyMan::joinRoom(char const *, char const *)` | Matching | 100.00% | 152 |
@@ -14691,9 +14692,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `openRaceConnection(void*, int, bool, int, int)` | Matching | 100.00% | 456 |
 | `closeRaceConnection(void*, int)` | Matching | 100.00% | 328 |
 | `cGameConnMan::update` | Matching | 100.00% | 832 |
-| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 95.88% | 680 |
-| `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 92.36% | 1152 |
-| `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | Partial | 88.64% | 176 |
+| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 98.52% | 680 |
+| `LobbyMan::onauthentication(LobbyApiMsgT *)` | Partial | 96.10% | 1152 |
 
 ### `online/setupman`
 
@@ -14847,13 +14847,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `path/patheditmenu`
 
-1 matching, 2 partial, 0 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | Matching | 100.00% | 416 |
+| `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::AccountDetailsMenu(cDebugLobbyScreen::OnLogin const &, char const *)` | Matching | 100.00% | 416 |
 | `AccountMenu<cDebugLobbyScreen::OnCreate, cDebugLobbyScreen::OnLogin>::AccountMenu(cDebugLobbyScreen::OnCreate const &, cDebugLobbyScreen::OnLogin const &)` | Matching | 100.00% | 320 |
-| `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | Partial | 93.27% | 416 |
-| `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::AccountDetailsMenu(cDebugLobbyScreen::OnLogin const &, char const *)` | Partial | 93.27% | 416 |
 
 ### `path/pathsys`
 
