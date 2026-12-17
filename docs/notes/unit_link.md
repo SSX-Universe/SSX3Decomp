@@ -137,11 +137,15 @@ check_func counts a function whose only difference is a data symbol's name as Ma
 name. `scripts/data_reloc_check.py` finds these over the whole build (2026-12-17: drawLeaves's `GrMan`, the
 cBEBoltInterface switch in be/bestate, gpMidiSys in sound/midisys, the store order in visualfx/renderstateman,
 cSSXScriptEngine::mpScriptEngine, switch cases in wscriptfunc/festatenetchallenge/fefullkeyboard, luno argument
-types, the cController member-pointer deltas in sound/speechsys and sound/musicsys, the second textf copy). Left:
-the "StlBlock" tag (fe/festatenetaccount and inline/festatenetbase use retail's copy at 0x0045CDE8, the code the
-one at 0x004804A8 that `gStlBlockTag` names; bx/bxlist.h and bx/bxvector.h would need a per-unit literal) and the
-out-of-line copy at 0x00394690 in inline/graphicsman_393FA8, which returns `GrMan` and so isn't
-`cGraphicsMan::getGraphicsMan` (needs a name).
+types, the cController member-pointer deltas in sound/speechsys and sound/musicsys, the second textf copy). Then (same day): the
+"StlBlock" tag is a literal in the bx/bxvector.h and bx/bxlist.h template inlines (retail has one copy per object
+that instantiates them, right after online/event.h's "NetEvent" and "ChatEvent"; gStlBlockTag is gone),
+`cGraphicsMan::getGraphicsMan` returns `GrMan` (retail 0x394690 sits where July 17 has
+.gnu.linkonce.t.getGraphicsMan__12cGraphicsMan, between RenderFullScreenEffects and SetSpecID) and the code that loads `TheGraphicsMan` names it directly, and cMidiSys owns MIDI_Open, MIDI_Play
+and EchoCallback. The 49 vtables that were `unresolved` (compiled name, retail D_ label) are in
+config/linked_cxx_symbols.txt. Of the functions the check skipped although MATCHING.md had them as Matching, 35
+were false matches: objdiff doesn't pair a compiled weak `.gnu.linkonce.t` copy with retail's symbol, reports 0%
+and marks no row, and scripts/match_rules.py counted that as a match. It now compares the rows.
 
 ### Symbols only the INCLUDE_ASM build had a name for (solved)
 

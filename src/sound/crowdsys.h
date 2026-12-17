@@ -146,11 +146,6 @@ public:
     // An instance's crowd intensity (its mLevel), or 0 past the last one; the 2D crowd manager uses it as its
     // level (unnamed).
     int GetInstanceIntensity(int instance);
-    void MIDI_Open(int bank, char* data); // in sound/midisys
-    int MIDI_Play();                      // plays it with the current options (sound/midisys)
-    // The MIDI echo monitor callback (sound/midisys): plays the monitor sequence again at its volume through
-    // gpCrowdSys; this is unused.
-    int EchoCallback(struct tEchoMonitor* monitor);
 
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.

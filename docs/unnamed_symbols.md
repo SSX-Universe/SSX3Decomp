@@ -496,7 +496,7 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - `cPS2ExecutionMan::_timerFunction` (PSP name) is that function: it signals the timer thread's semaphore unless the manager is halting.
 - `cPS2ExecutionMan::_loadThreadFunc` (PSP name) is the load thread: it calls the pending module's load(); `_timerThreadFunc` (PSP name) is the timer thread.
 - D_004A3ECC is a global copy of the load thread's id.
-- sound/crowdsys: The OPTS_ methods of cSndPlayOpts are header inlines (July 17 has a .gnu.linkonce section for each). FileParser (0x2A77F8-0x2A8070) reads CROWD.INF; cCrowdSys::CROWD_Open / CROWD_Play open and play a level of options, MIDI_Open / MIDI_Play (_Unknown) load and play a crowd file. tUnknownCrowdInstance::UpdateSwell is the bank-monitor callback that swells the loop\x27s pitch bend.
+- sound/crowdsys: The OPTS_ methods of cSndPlayOpts are header inlines (July 17 has a .gnu.linkonce section for each). FileParser (0x2A77F8-0x2A8070) reads CROWD.INF; cCrowdSys::CROWD_Open / CROWD_Play open and play a level of options, cMidiSys::MIDI_Open / MIDI_Play (sound/midisys, descriptive names) open and play a MIDI sequence (the crowd files). tUnknownCrowdInstance::UpdateSwell is the bank-monitor callback that swells the loop\x27s pitch bend.
 ## online/dnasman and online/usbkeyboard (2026-11-30, worker 3)
 
 - online/usbkeyboard: `createUsbKeyboard` / `destroyUsbKeyboard` create and destroy the cUsbKeyboard at `D_004A33F0`; `initKeyboard` is its per-keyboard library callback; `D_005371D0` is the library's state buffer. include/usbkb.h holds `UsbKbdInit`, `UsbKbdShutdown`, `UsbKbdConfigure`, `func_0040C7C0`, `func_0040D430`.

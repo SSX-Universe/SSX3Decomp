@@ -116,7 +116,7 @@ void cPS2VisualEffectsMan::update()
     m_PathArrow->update();
     for (int i = 0; i < static_cast<int>(SSXApp->getGame()->ViewMan->getNumView()); i++) {
         commonUpdate(static_cast<eRenderStateQueryId>(viewRenderStates[i]));
-        cGraphicsMan::getGraphicsMan()->UpdateFullScreenEffects(i);
+        cGraphicsMan::TheGraphicsMan->UpdateFullScreenEffects(i);
     }
 }
 #endif
