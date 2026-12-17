@@ -7,10 +7,11 @@
 // The registered exit functions.
 void (*exitfunctions[64])(void) = {0};
 // The rest of this unit's .data: ten words nothing in the game reads, the video mode's line rate
-// (realcore/system/ps2/timermode sets it) and the flag DEBUG_break traps on.
+// (realcore/system/ps2/timermode sets it) and the flag DEBUG_break traps on (debugexit: the name realcore's
+// systemvars gives the flag in the MOH and GoldenEye GC symbol tables).
 int D_00450D78[10] = { 0 };
 int timerlinerate = 0;
-int D_00450DA4 = 0;
+int debugexit = 0;
 
 INCLUDE_ASM("realcore/system/cmn/realexit", REAL_restore);
 #ifdef SKIP_ASM

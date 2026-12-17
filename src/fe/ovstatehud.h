@@ -54,7 +54,7 @@ struct cHUDRiderPart {
 extern int gHUDRiderPartLoaded; // set while the parts' icons and font are loaded; cleared with the last instance
 extern int gHUDRiderPartCount; // number of live cHUDRiderPart instances
 
-// The HUD elements: the index into a layout table of tHUDDef (D_004768B0 one player, D_004773F0 split screen,
+// The HUD elements: the index into a layout table of tHUDDef (gHUD1P one player, gHUDSplitScreen split screen,
 // 80 entries each). PSP names (gHUD1P has 92), placed by aligning the two tables in order: the matched entries
 // have the same sizes and colours and the PS2 draw layer is the PSP's minus 6 (minus 17 for the uber build
 // pips). renderRank (24), renderWipeoutMeter (54, 55) and renderFinishMessage (66, 27) read the same elements

@@ -11,7 +11,7 @@
 
 // EA PathFinder: moving a track from node to node of the path map, and the beat timing that decides when.
 
-extern unsigned int D_0044F79C; // when the last follow-on was queued
+extern unsigned int gLastFollowOnTime; // descriptive name: when the last follow-on was queued
 
 static inline PATHFINDNODE* PathNode(int index) // descriptive
 {
@@ -515,11 +515,11 @@ int PATHI_queuenode(PATHTRACK* self)
                     }
                 }
 
-                if (milliseconds - D_0044F79C >= self->Length >> 1) {
+                if (milliseconds - gLastFollowOnTime >= self->Length >> 1) {
                     queued = 1;
                     self->Request = pathxSND_play(self->Sound, hold, self->Path, offset, self->Length,
                                                   (signed char)volume, self->Part, 0);
-                    D_0044F79C = milliseconds;
+                    gLastFollowOnTime = milliseconds;
                 }
             } else {
                 self->EndTime = 0;
@@ -658,5 +658,5 @@ INCLUDE_RODATA("lib/path/pathnode", jtbl_00495BA0);
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-unsigned int D_0044F79C = 0;
+unsigned int gLastFollowOnTime = 0;
 #endif

@@ -1317,7 +1317,7 @@ tAnimBlendFrame cRiderAnimBase::getAIAnimFrame(tAIAnimID anim, float time, tAnim
     tAnimBlendFrame frames[64];
     cAnimSequencer sequencer;
     sequencer.init();
-    if (reinterpret_cast<unsigned int&>(animID) == reinterpret_cast<unsigned int&>(D_004A5950)) {
+    if (reinterpret_cast<unsigned int&>(animID) == reinterpret_cast<unsigned int&>(kAnimIDInvalid)) {
         tGameAnimDataID data = mapAIDToGAD(anim);
         animID = cGameAnimMap::TheGameAnimMap->getMap(data);
     }

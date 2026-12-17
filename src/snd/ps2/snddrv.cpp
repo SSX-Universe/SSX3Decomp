@@ -887,9 +887,9 @@ int SNDPLATFORM_init()
     SndDrvPs2.memlimitlow = 321;
     SndDrvPs2.memlimithigh = 0x8000;
     SNDSYS_leavecritical();
-    D_0050ACB0.maxCount = 1;
-    D_0050ACB0.initCount = 0;
-    SndDrvPs2.threadsema = CreateSema(&D_0050ACB0);
+    snddrvsemaparam.maxCount = 1;
+    snddrvsemaparam.initCount = 0;
+    SndDrvPs2.threadsema = CreateSema(&snddrvsemaparam);
     if (snddrvbound == 0) {
         func_00426408(0);
         sceSifInitIopHeap();
@@ -912,13 +912,13 @@ int SNDPLATFORM_init()
         SndDrvPs2.Unknown0E8C[i].Unknown0 = sceSifAllocIopHeap(0x1000);
         SndDrvPs2.Unknown0E8C[i].Unknown8 = 0;
     }
-    D_0050AC80.entry = SNDDRV_thread;
-    D_0050AC80.stack = D_0050CB20;
-    D_0050AC80.stackSize = 0x6000;
-    D_0050AC80.initPriority = 6;
-    D_0050AC80.gpReg = D_004A30F0;
-    D_0050AC80.option = 0;
-    snddrvthread = CreateThread(&D_0050AC80);
+    snddrvthreadparam.entry = SNDDRV_thread;
+    snddrvthreadparam.stack = D_0050CB20;
+    snddrvthreadparam.stackSize = 0x6000;
+    snddrvthreadparam.initPriority = 6;
+    snddrvthreadparam.gpReg = D_004A30F0;
+    snddrvthreadparam.option = 0;
+    snddrvthread = CreateThread(&snddrvthreadparam);
     StartThread(snddrvthread, 0);
     ChangeThreadPriority(GetThreadId(), 100);
     SNDDRV_initfx(8);
@@ -968,20 +968,20 @@ int SNDPLATFORM_init()
         sndgs.variabletimerincr = 10.666667f;
         SndDrvPs2.vblankhandler = -1;
     }
-    D_0050ACC8.version = 0x80303;
-    D_0050ACC8.iopdata = &D_0050B740;
-    D_0050ACC8.Unknown08 = D_0050B740.Unknown1098;
-    D_0050ACC8.outputchannels = sndgs.sso.set.outputchannels;
-    D_0050ACC8.outputlfe = sndgs.sso.set.outputlfe;
-    D_0050ACC8.voicesiopcpu = sndgs.sso.set.voicesiopcpu;
-    D_0050ACC8.outputrate = sndgs.sso.set.outputrate;
-    D_0050ACC8.outputrateiopcpu = sndgs.sso.set.outputrateiopcpu;
+    snddrvinitcmd.version = 0x80303;
+    snddrvinitcmd.iopdata = &D_0050B740;
+    snddrvinitcmd.Unknown08 = D_0050B740.Unknown1098;
+    snddrvinitcmd.outputchannels = sndgs.sso.set.outputchannels;
+    snddrvinitcmd.outputlfe = sndgs.sso.set.outputlfe;
+    snddrvinitcmd.voicesiopcpu = sndgs.sso.set.voicesiopcpu;
+    snddrvinitcmd.outputrate = sndgs.sso.set.outputrate;
+    snddrvinitcmd.outputrateiopcpu = sndgs.sso.set.outputrateiopcpu;
     if (sndgs.sso.set.outputchannels >= 4) {
-        D_0050ACC8.routespufxtoiopcpu = sndgs.sso.set.routespufxtoiopcpu;
+        snddrvinitcmd.routespufxtoiopcpu = sndgs.sso.set.routespufxtoiopcpu;
     } else {
-        D_0050ACC8.routespufxtoiopcpu = 0;
+        snddrvinitcmd.routespufxtoiopcpu = 0;
     }
-    SNDDRV_iopcall(0, &D_0050ACC8, 20);
+    SNDDRV_iopcall(0, &snddrvinitcmd, 20);
     SndDrvPs2.initialized = snddrvbound = 1;
     SNDI_defaultspeakers();
     return 0;

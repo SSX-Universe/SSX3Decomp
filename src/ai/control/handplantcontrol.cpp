@@ -14,13 +14,13 @@
 
 INCLUDE_ASM("ai/control/handplantcontrol", gainFocus__17cHandplantControl13eControlState);
 #ifdef SKIP_ASM
-// D_00459FC8: the animation each handplant mode starts with, by handplant type. Placeholder struct name (no PSP
+// kHandplantAnim: the animation each handplant mode starts with, by handplant type. Placeholder struct name (no PSP
 // struct for this table).
 struct tHandplantAnim {
     /* 0x0 */ tAIAnimID Anim;
     /* 0x4 */ bool TurnRound; // playHandplantAnim turns the rider round first
 };
-extern const tHandplantAnim D_00459FC8[][2];
+extern const tHandplantAnim kHandplantAnim[][2];
 
 void cHandplantControl::gainFocus(eControlState prev)
 {
@@ -38,7 +38,7 @@ void cHandplantControl::gainFocus(eControlState prev)
     cAudioInterface::bxAudio()->HandPlantSound(this);
     // The entry animation is stretched to take EnterSec.
     RiderAnim->FrameRateFactor =
-        RiderAnim->getAIAnimDuration(D_00459FC8[HandplantMode][HandplantType].Anim) / EnterSec;
+        RiderAnim->getAIAnimDuration(kHandplantAnim[HandplantMode][HandplantType].Anim) / EnterSec;
     playHandplantAnim(static_cast<eHandplantMode>(HandplantMode), HandplantType);
     RiderAnim->FrameRateFactor = 1.0f;
     CurBalance = 0.0f;
@@ -184,14 +184,14 @@ INCLUDE_ASM("ai/control/handplantcontrol", playHandplantAnim__17cHandplantContro
 // The half turn is built as the PSP build does: a t3Vector of the up axis, then tQuaternion(float, const t3Vector&).
 void cHandplantControl::playHandplantAnim(eHandplantMode mode, cHandplantControlState::eHandplantType type)
 {
-    if (D_00459FC8[mode][type].TurnRound) {
+    if (kHandplantAnim[mode][type].TurnRound) {
         // Half a turn about the up axis.
         tquat orientation = tQuaternion(0.0f, t3Vector(getUp())) * Orientation.Q;
         Orientation.Q = orientation;
         updateOrientationImplicit();
         RiderAnim->changeHeadingOffset(EA::Math::kPi);
     }
-    RiderAnim->play(D_00459FC8[mode][type].Anim, false, -1.0f);
+    RiderAnim->play(kHandplantAnim[mode][type].Anim, false, -1.0f);
 }
 #endif
 
@@ -211,8 +211,8 @@ void cHandplantControl::readFromReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
-INCLUDE_RODATA("ai/control/handplantcontrol", D_00459FC8);
+INCLUDE_RODATA("ai/control/handplantcontrol", kHandplantAnim);
 #ifdef SKIP_ASM
-const tHandplantAnim D_00459FC8[][2] = {{{kAID_Invalid, false}, {kAID_Invalid, false}}, {{kAID_HPHS_Into, false}, {kAID_HPTS_Into, false}}, {{kAID_HPHS_Balance, false}, {kAID_HPTS_Balance, false}}, {{kAID_HPHS_TransReflect, true}, {kAID_HPTS_TransReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}, {{kAID_HPHS_ExitBalanceReflect, true}, {kAID_HPTS_ExitBalanceReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}};
+const tHandplantAnim kHandplantAnim[][2] = {{{kAID_Invalid, false}, {kAID_Invalid, false}}, {{kAID_HPHS_Into, false}, {kAID_HPTS_Into, false}}, {{kAID_HPHS_Balance, false}, {kAID_HPTS_Balance, false}}, {{kAID_HPHS_TransReflect, true}, {kAID_HPTS_TransReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}, {{kAID_HPHS_ExitBalanceReflect, true}, {kAID_HPTS_ExitBalanceReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}};
 #endif
 

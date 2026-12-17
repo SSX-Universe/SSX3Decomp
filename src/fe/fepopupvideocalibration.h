@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ui/uistate.h"
 
-// The video calibration popup (vtable D_0046B300). The class has no known symbols; the name is a
+// The video calibration popup (vtable _vt$24cFEPopupVideoCalibration). The class has no known symbols; the name is a
 // placeholder.
 class cFEPopupVideoCalibration : public cUIState {
 public:

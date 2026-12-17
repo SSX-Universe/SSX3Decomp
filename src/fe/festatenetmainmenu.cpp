@@ -1978,7 +1978,7 @@ void cFEStateStats::fillCourseList()
             tStatsCourse first;
             list->deleteAllEntries();
             for (int i = 0; i < 0x1D; i++) {
-                tStatsCourse course = D_0046D9B8[i];
+                tStatsCourse course = kStatsCourses[i];
                 if (reinterpret_cast<void*>(course.Event) == event && course.Mode == Unknown6E0) {
                     list->addEntryByAsciiString(race->getLocationName(course.Location), reinterpret_cast<void*>(course.Id));
                     if (!found) {

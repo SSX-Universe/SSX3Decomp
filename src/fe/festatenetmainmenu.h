@@ -134,7 +134,7 @@ struct tStatsCourse {
     /* 0x8 */ int Event; // matches the entry data of the event list
     /* 0xC */ int Mode; // matches cFEStateStats::Unknown6E0
 };
-extern tStatsCourse D_0046D9B8[0x1D];
+extern tStatsCourse kStatsCourses[0x1D]; // descriptive name
 extern int D_0046DB88[]; // the event modes listed for Unknown6E0 == 2 (4 is the "back country" entry)
 extern int D_0046DB98[]; // and for Unknown6E0 == 1
 

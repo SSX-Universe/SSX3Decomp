@@ -28,18 +28,17 @@ INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);
 #ifdef SKIP_ASM
 #include "realmem.h"
 
-extern int D_00451218[]; // the step sizes of the sort, ascending (no source name)
 
 void SORT_shell(int count, int* keys, int* order)
 {
     int k;
     int h;
     int i;
-    for (k = 1; D_00451218[k] < count; k++) {
+    for (k = 1; inctable[k] < count; k++) {
     }
     do {
         k--;
-        h = D_00451218[k];
+        h = inctable[k];
         for (i = h; i < count; i++) {
             int key = keys[i];
             int value = order[i];

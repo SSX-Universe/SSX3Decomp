@@ -6,7 +6,7 @@
 #include "common.h"
 #include "ui/uistate.h"
 
-// The screen position popup (vtable D_0046B230). The class name is retail's allocation tag. Size 0x54; the
+// The screen position popup (vtable _vt$17cFEPopupScreenPos). The class name is retail's allocation tag. Size 0x54; the
 // constructor is inline in cFEStateOptionsGame::onWidgetEvent.
 class cFEPopupScreenPos : public cUIState {
 public:

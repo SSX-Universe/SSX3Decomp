@@ -650,19 +650,19 @@ tWPInGameData_Lighting::tWPInGameData_Lighting()
 {
     m_wpTravelDistance = -99999.0f;
     {
-        tWPNameField name = D_004A53D0;
+        tWPNameField name = kNullNameField;
         m_LightIrradianceName = m_lastLightIrradianceName = name;
     }
     {
-        tWPNameField name = D_004A53D0;
+        tWPNameField name = kNullNameField;
         m_ShadowIrradianceName = m_lastShadowIrradianceName = name;
     }
     {
-        tWPNameField name = D_004A53D0;
+        tWPNameField name = kNullNameField;
         m_TunnelIrradianceName = m_lastTunnelIrradianceName = name;
     }
     {
-        tWPNameField name = D_004A53D0;
+        tWPNameField name = kNullNameField;
         m_ObjectIrradianceName = m_lastObjectIrradianceName = name;
     }
     m_AmbientLightIntensityOffset = m_lastAmbientLightIntensityOffset = 1.0f;
@@ -1526,10 +1526,10 @@ INCLUDE_ASM("worldpainter/worldpainterquery", setDefaults__22tWPInGameData_Light
 #ifdef SKIP_ASM
 void tWPInGameData_Lighting::setDefaults()
 {
-    m_LightIrradianceName = D_004A53D0;
-    m_ShadowIrradianceName = D_004A53D0;
-    m_TunnelIrradianceName = D_004A53D0;
-    m_ObjectIrradianceName = D_004A53D0;
+    m_LightIrradianceName = kNullNameField;
+    m_ShadowIrradianceName = kNullNameField;
+    m_TunnelIrradianceName = kNullNameField;
+    m_ObjectIrradianceName = kNullNameField;
     m_AmbientLightIntensityOffset = 1.0f;
     m_RimLightIntensityOffset = 0.75f;
     m_wpTravelDistance = 0.0f;

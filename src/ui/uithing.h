@@ -76,7 +76,7 @@ public:
     /* 0x4 */ bool mFocus; // after cListOperator's vtable pointer at 0x0
 };
 
-// A UI element. The virtual order is the retail cUIText vtable's (D_00494588).
+// A UI element. The virtual order is the retail cUIText vtable's (_vt$7cUIText).
 class cUIThing : public cListNode {
 public:
     // Sound slots for setSound/getSound (PSP names).

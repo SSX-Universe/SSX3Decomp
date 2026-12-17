@@ -14,12 +14,13 @@ struct SYNCTASK {
 
 // The synchronous task table, 16 slots (0x100 bytes).
 extern SYNCTASK systemtasksubs[];
-// How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
-int D_00450E00 = 0;
+// How many SYNCTASK_add calls are in progress (raised and lowered around the table search). Name and the next one's
+// from the MOH and GoldenEye (GC) symbol tables: systask.cpp's function statics reentry and lastsystemtask.
+int reentry = 0;
 // The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.
 extern volatile int libticks;
-// The tick of the last SYNCTASK_run (name unknown).
-int D_00450E04 = 0;
+// The tick of the last SYNCTASK_run.
+int lastsystemtask = 0;
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM
@@ -44,7 +45,7 @@ void SYNCTASK_add(void* func, int interval, int delay)
         interval = 1;
     }
     // A nested call skips one free slot per level, so it doesn't take the slot the outer call is filling.
-    skip = D_00450E00++;
+    skip = reentry++;
     for (i = 0; i < 16; i++) {
         if (systemtasksubs[i].func == func) {
             slot = i;
@@ -62,7 +63,7 @@ void SYNCTASK_add(void* func, int interval, int delay)
         systemtasksubs[slot].Unknown8 = libticks + delay;
         systemtasksubs[slot].UnknownC = 0;
     }
-    D_00450E00--;
+    reentry--;
 }
 #endif
 
@@ -89,7 +90,7 @@ int SYNCTASK_run(int arg)
     void* func;
 
     result = 0;
-    D_00450E04 = libticks;
+    lastsystemtask = libticks;
     for (i = 0; i < 16; i++) {
         func = systemtasksubs[i].func;
         // A task is skipped while it is already running (UnknownC), so a task can call SYNCTASK_run.

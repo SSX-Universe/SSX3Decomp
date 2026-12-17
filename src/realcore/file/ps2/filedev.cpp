@@ -10,7 +10,7 @@
 // This unit's .data: the disc device prefix, the host file FILEDEV_readexec last read and where, the file systems,
 // and the host prefixes FILESYS_setcurrentpath recognises.
 char* CDdevicename = "cd:";
-int D_00450C40 = -1;
+int hostreadfd = -1; // descriptive name
 int currentfilesystem = 0;
 int availablefilesystems = 0;
 int hostreadpos = 0;
@@ -139,8 +139,8 @@ int FILEDEV_close(int handle)
 
     if (device == 2) {
         sceClose(fd);
-        if (D_00450C40 == fd) {
-            D_00450C40 = -1;
+        if (hostreadfd == fd) {
+            hostreadfd = -1;
         }
     }
     return 0;
@@ -176,12 +176,12 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readexec__Fv);
 int FILEDEV_readexec(void)
 {
     if (gReadRequest.Unknown00 != 0) {
-        if (D_00450C40 != gReadRequest.fd || hostreadpos != gReadRequest.offset) {
+        if (hostreadfd != gReadRequest.fd || hostreadpos != gReadRequest.offset) {
             sceLseek(gReadRequest.fd, gReadRequest.offset, 0);
         }
         {
             int ok = sceRead(gReadRequest.fd, gReadRequest.data, gReadRequest.size) == gReadRequest.size;
-            D_00450C40 = gReadRequest.fd;
+            hostreadfd = gReadRequest.fd;
             hostreadpos = gReadRequest.offset + gReadRequest.size;
             gReadRequest.Unknown00 = 0;
             iFILESYS_CommandCompleteCallback(ok);

@@ -1026,7 +1026,7 @@ INCLUDE_RODATA("util/bxps2memcard", D_004861F8);
 
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
-extern const int D_00487450[]; // the expected sizes of the save's three files, by state 12, 13 and 14
+extern const int kSaveFileSizes[]; // descriptive name: the expected sizes of the save's three files, by state 12, 13 and 14
 extern short gMcIconTitle[];     // the title in the icon.sys just read (Shift-JIS)
 // Converts a Shift-JIS string to ASCII (in util/bxmemcard; the first argument is unused).
 void ShiftJISToAscii(void* self, char* dst, const short* src);
@@ -1202,7 +1202,7 @@ void cPS2MemCard::Update()
         } else {
             file = 1;
         }
-        if (FileSize != D_00487450[file]) {
+        if (FileSize != kSaveFileSizes[file]) {
             SetBadFile(FileSlot);
             SetState(0x10);
             return;

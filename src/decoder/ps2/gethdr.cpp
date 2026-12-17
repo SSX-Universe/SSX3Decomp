@@ -81,8 +81,9 @@ extern int copyright_number_1;
 extern int copyright_number_2;
 extern int copyright_number_3;
 extern int True_Framenum;
-extern int D_0044C3C8; // Update_Temporal_Reference_Tacking_Data's temporal_reference_wrap
-extern int D_0044C3CC; // and temporal_reference_old
+// Update_Temporal_Reference_Tacking_Data's two statics (the reference decoder's names).
+extern int temporal_reference_wrap;
+extern int temporal_reference_old;
 
 
 // The reference decoder's tables (global.h), defined here.
@@ -114,7 +115,7 @@ unsigned char Non_Linear_quantizer_scale[32] = {
 };
 // The colour conversion coefficients by matrix_coefficients (Inverse_Table_6_9 in the reference decoder's store.c);
 // nothing refers to it.
-int D_0044C2F8[8][4] = {
+int Inverse_Table_6_9[8][4] = {
     { 117504, 138453, 13954, 34903 },
     { 117504, 138453, 13954, 34903 },
     { 104597, 132201, 25675, 53279 },
@@ -124,9 +125,10 @@ int D_0044C2F8[8][4] = {
     { 104597, 132201, 25675, 53279 },
     { 117579, 136230, 16907, 35559 },
 };
-int D_0044C378 = 0;  // Temporal_Reference_Base in the reference decoder
-int D_0044C37C = -1; // True_Framenum_max
-int D_0044C380 = 0;  // Temporal_Reference_GOP_Reset
+// gethdr.c's statics (the reference decoder's names).
+int Temporal_Reference_Base = 0;
+int True_Framenum_max = -1;
+int Temporal_Reference_GOP_Reset = 0;
 // The frame rate for each code.
 float frame_rate_Table[16] = {
     0.0f, 22.9770222f, 24.0f, 25.0f, 29.9700298f, 30.0f, 50.0f, 59.9400597f,
@@ -249,8 +251,8 @@ INCLUDE_ASM("decoder/ps2/gethdr", group_of_pictures_header__Fv);
 void group_of_pictures_header(void)
 {
     if (ld == &base) {
-        D_0044C378 = D_0044C37C + 1;
-        D_0044C380 = 1;
+        Temporal_Reference_Base = True_Framenum_max + 1;
+        Temporal_Reference_GOP_Reset = 1;
     }
     drop_flag = Get_Bits(1);
     hour = Get_Bits(5);
@@ -675,24 +677,24 @@ void Update_Temporal_Reference_Tacking_Data(void)
         return;
     }
     if (picture_coding_type != 3) {
-        int previous = D_0044C3CC;
+        int previous = temporal_reference_old;
         if (temporal_reference != previous) {
-            if (D_0044C3C8) {
-                D_0044C3C8 = 0;
-                D_0044C378 += 0x400;
+            if (temporal_reference_wrap) {
+                temporal_reference_wrap = 0;
+                Temporal_Reference_Base += 0x400;
             }
-            if (temporal_reference < previous && !D_0044C380) {
-                D_0044C3C8 = 1;
+            if (temporal_reference < previous && !Temporal_Reference_GOP_Reset) {
+                temporal_reference_wrap = 1;
             }
-            D_0044C380 = 0;
-            D_0044C3CC = temporal_reference;
+            Temporal_Reference_GOP_Reset = 0;
+            temporal_reference_old = temporal_reference;
         }
     }
-    True_Framenum = D_0044C378 + temporal_reference;
-    if (D_0044C3C8 && D_0044C3CC >= temporal_reference) {
+    True_Framenum = Temporal_Reference_Base + temporal_reference;
+    if (temporal_reference_wrap && temporal_reference_old >= temporal_reference) {
         True_Framenum += 0x400;
     }
-    D_0044C37C = D_0044C37C < True_Framenum ? True_Framenum : D_0044C37C;
+    True_Framenum_max = True_Framenum_max < True_Framenum ? True_Framenum : True_Framenum_max;
 }
 #endif
 
@@ -722,6 +724,6 @@ INCLUDE_RODATA("decoder/ps2/gethdr", D_00495688);
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-int D_0044C3C8 = 0;
-int D_0044C3CC = 0;
+int temporal_reference_wrap = 0;
+int temporal_reference_old = 0;
 #endif

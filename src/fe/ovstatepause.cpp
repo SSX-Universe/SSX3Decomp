@@ -476,13 +476,12 @@ void cOVTemplate_PauseMenu::setPDAIconColor(int icon, bool selected)
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_COMPETE);
 #ifdef SKIP_ASM
+extern const int gPauseCompeteMenu[]; // { 1, 2, 12, 4, 3, 6 } (PSP name; the menu's options)
 void cOVState_PAUSE_COMPETE::onCreateScreen()
 {
-    static const int options[] = { 1, 2, 12, 4, 3, 6 };
-
     mPauseMenuNumOptions = 6;
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
-        mPauseMenuOptions[i] = options[i];
+        mPauseMenuOptions[i] = gPauseCompeteMenu[i];
     }
     mPauseMenuType = 1;
     cOVTemplate_PauseMenu::onCreateScreen();
@@ -491,13 +490,12 @@ void cOVState_PAUSE_COMPETE::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__22cOVState_PAUSE_BIGCHAL);
 #ifdef SKIP_ASM
+extern const int gPauseBigChallengeMenu[]; // { 1, 7, 12, 4, 3, 8 } (PSP name; the menu's options)
 void cOVState_PAUSE_BIGCHAL::onCreateScreen()
 {
-    static const int options[] = { 1, 7, 12, 4, 3, 8 };
-
     mPauseMenuNumOptions = 6;
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
-        mPauseMenuOptions[i] = options[i];
+        mPauseMenuOptions[i] = gPauseBigChallengeMenu[i];
     }
     mPauseMenuType = 2;
     cOVTemplate_PauseMenu::onCreateScreen();
@@ -506,13 +504,12 @@ void cOVState_PAUSE_BIGCHAL::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__23cOVState_PAUSE_FREERIDE);
 #ifdef SKIP_ASM
+extern const int gPauseFreerideMenu[]; // { 1, 11, 10, 12, 4, 3, 5 } (PSP name; the menu's options)
 void cOVState_PAUSE_FREERIDE::onCreateScreen()
 {
-    static const int options[] = { 1, 11, 10, 12, 4, 3, 5 };
-
     mPauseMenuNumOptions = 7;
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
-        mPauseMenuOptions[i] = options[i];
+        mPauseMenuOptions[i] = gPauseFreerideMenu[i];
     }
     mPauseMenuType = 3;
     cOVTemplate_PauseMenu::onCreateScreen();
@@ -521,13 +518,12 @@ void cOVState_PAUSE_FREERIDE::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__20cOVState_PAUSE_SPOKE);
 #ifdef SKIP_ASM
+extern const int gPauseSpokeMenu[]; // { 1, 12, 4, 3, 5 } (PSP name; the menu's options)
 void cOVState_PAUSE_SPOKE::onCreateScreen()
 {
-    static const int options[] = { 1, 12, 4, 3, 5 };
-
     mPauseMenuNumOptions = 5;
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
-        mPauseMenuOptions[i] = options[i];
+        mPauseMenuOptions[i] = gPauseSpokeMenu[i];
     }
     mPauseMenuType = 4;
     cOVTemplate_PauseMenu::onCreateScreen();
@@ -536,13 +532,12 @@ void cOVState_PAUSE_SPOKE::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__24cOVState_PAUSE_QUICKPLAY);
 #ifdef SKIP_ASM
+extern const int gQuickPlayMenu[]; // { 1, 2, 4, 3, 5 } (PSP name; the menu's options)
 void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
 {
-    static const int options[] = { 1, 2, 4, 3, 5 };
-
     mPauseMenuNumOptions = 5;
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
-        mPauseMenuOptions[i] = options[i];
+        mPauseMenuOptions[i] = gQuickPlayMenu[i];
     }
     mPauseMenuType = 5;
     cOVTemplate_PauseMenu::onCreateScreen();
@@ -551,15 +546,15 @@ void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVState_PAUSE_ONLINE);
 #ifdef SKIP_ASM
+extern const int gOnlinePauseMenu[]; // { 1, 3, 13 } (PSP name; the menu's options)
+// { 1, 13 }: the options while the user may not open the pause menu (PSP name; .sdata, defined in fe/all_in_one_fe2).
+extern const int gSystemInitiatedPauseMenu[2];
 void cOVState_PAUSE_ONLINE::onCreateScreen()
 {
-    static const int options[] = { 1, 3, 13 };
-    static const int lockedOptions[] = { 1, 13 }; // used while the user may not open the pause menu
-
-    const int* list = options;
+    const int* list = gOnlinePauseMenu;
     mPauseMenuNumOptions = 3;
     if (!SSXApp->getGame()->canUserActivatePauseMenu()) {
-        list = lockedOptions;
+        list = gSystemInitiatedPauseMenu;
         mPauseMenuNumOptions = 2;
     }
     for (int i = 0; i < mPauseMenuNumOptions; i++) {

@@ -232,7 +232,7 @@ On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,
   the table is defined in sfxrevc by position (between sdefaultspeakers' layouts and sndchannelmap).
 
 Later the same afternoon (to 344,096): decoder/ps2/gethdr (the reference decoder's tables: `scan` as `[2][64]`, the
-unreferenced colour conversion table `D_0044C2F8` (store.c's Inverse_Table_6_9) and the temporal reference words;
+unreferenced colour conversion table `Inverse_Table_6_9` (store.c's name) and the temporal reference words;
 the last 8 bytes stay asm, as they are Update_Temporal_Reference_Tacking_Data's function statics),
 cWorldCache::m_SectionLoadPriority (world/worldcache), snd/cmn/stpparse, spantoaz, srandom (SNDIrandseedorig only:
 the 88 zero bytes after it stay asm), shape/cmn/shpmemalloc and snd/cmn/ssysinit, ssysreal, sserver, smidi and
@@ -282,7 +282,7 @@ Left in asm from that block, and why:
   first key code (`&_CharMapShiftIntl[code - 0x87]`, `&_CharMapShiftPunct[code - 0x2E]`, GCC folds the constant into
   the address); the real tables (_CharMap1[104], _CharMap3[11], the two shift tables, _CharKeys[16]) are all 8-aligned.
 - **realcore filesys/filesysopts** (0x00450C08-0x00450C34): moved (manager, 2026-12-12 evening). filesys owns hostroot
-  ("cd:", its first .rodata, which starts at 0x00495D20, not 0x00495D28) and the operation counter D_00450C0C;
+  ("cd:", its first .rodata, which starts at 0x00495D20, not 0x00495D28) and the operation counter opcount;
   filesysopts owns gFileSysOpts.
 - **lib/spch** (0x0044FF90-0x00450C08): Their order doesn't follow the text order (spchsamp's D_0044FFB0 comes before spchevnt's gEventDats),
   so they may all be one globals unit's. FIFA 2005's map (libspchz.a) shows that unit: `spchdata.o`, a

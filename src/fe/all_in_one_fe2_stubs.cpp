@@ -66,36 +66,36 @@ unsigned int calcChecksum(const unsigned char* bytes, int count)
 }
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478078);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kGameEventHUDElem);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780B0);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kBuyAttribStats);
 #ifdef SKIP_ASM
-extern const int D_004780B0[kATTRIB_NUM] = {1, 3, 0, 4, 6, 5, 2};
+extern const int kBuyAttribStats[kATTRIB_NUM] = {1, 3, 0, 4, 6, 5, 2}; // descriptive name
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780D0);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kCareerRaceLocations);
 #ifdef SKIP_ASM
-extern const int D_004780D0[8] = {14, 0, 1, 15, 2, 3, 16, 4};
+extern const int kCareerRaceLocations[8] = {14, 0, 1, 15, 2, 3, 16, 4}; // descriptive name
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780F0);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kCareerRacePeaks);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478110);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kCareerFreestyleLocations);
 #ifdef SKIP_ASM
-extern const int D_00478110[12] = {14, 5, 8, 11, 15, 6, 9, 12, 16, 7, 10, 13};
+extern const int kCareerFreestyleLocations[12] = {14, 5, 8, 11, 15, 6, 9, 12, 16, 7, 10, 13}; // descriptive name
 #endif
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478140);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseFreerideMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478160);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseCompeteMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478178);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseBigChallengeMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478190);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gPauseSpokeMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781A8);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gQuickPlayMenu);
 
-INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781C0);
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", gOnlinePauseMenu);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakRaceLocations);
 #ifdef SKIP_ASM

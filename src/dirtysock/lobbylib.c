@@ -12,7 +12,7 @@ int LobbyTime(void)
 
 INCLUDE_ASM("dirtysock/lobbylib", LobbyZone);
 #ifdef SKIP_ASM
-extern int D_004A4A94; // the cached offset, -1 until first asked for
+extern int _Lobby_iZoneOffset; // descriptive name: the cached offset, -1 until first asked for
 
 // A BCD byte as a number.
 static inline int FromBcd(unsigned char value)
@@ -42,7 +42,7 @@ static inline int ClockSeconds(const sceCdCLOCK* clock)
 // The console time zone: local time minus GMT in seconds, worked out once (EA DirtySock lobby utilities).
 int LobbyZone(void)
 {
-    if (D_004A4A94 == -1) {
+    if (_Lobby_iZoneOffset == -1) {
         sceCdCLOCK clock;
         int gmt;
 
@@ -51,8 +51,8 @@ int LobbyZone(void)
         gmt = ClockSeconds(&clock);
         PresetClock(&clock);
         sceScfGetLocalTimefromRTC(&clock);
-        D_004A4A94 = ClockSeconds(&clock) - gmt;
+        _Lobby_iZoneOffset = ClockSeconds(&clock) - gmt;
     }
-    return D_004A4A94;
+    return _Lobby_iZoneOffset;
 }
 #endif

@@ -67,8 +67,6 @@ extern int kSimpleOverlayOptions[2];
 
 // The text formatTime returns, and a flag the pause menu clears (unnamed globals).
 extern char gTimeString[];
-// Cleared before overlay 0x17 is shown (unnamed global).
-extern int D_004A2708;
 
 INCLUDE_ASM("fe/ovstates", formatTime__Fi);
 #ifdef SKIP_ASM
@@ -751,7 +749,7 @@ void cOVStateManager::gotoNextOverlay()
             mStatus = kOVSTATUS_GOTOMAP;
             break;
         case 5:
-            D_004A2708 = 0;
+            cOVStateManager::mIsPauseDialog = 0;
             triggerOverlay(kOVSTATE_RESTART);
             break;
         }
@@ -787,7 +785,7 @@ void cOVStateManager::gotoNextOverlay()
             mStatus = kOVSTATUS_GOTOMAP;
             break;
         case 5:
-            D_004A2708 = 0;
+            cOVStateManager::mIsPauseDialog = 0;
             triggerOverlay(kOVSTATE_RESTART);
             break;
         case 8:

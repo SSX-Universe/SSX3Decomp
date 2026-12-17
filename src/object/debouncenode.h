@@ -31,7 +31,7 @@ struct tMakeDebounceData {
     /* 0x10 */ WScriptNullType Null;
 };
 
-// A node that ignores further collisions for a while. Retail vtable D_004906F0. Only the members used by
+// A node that ignores further collisions for a while. Retail vtable _vt$13cDebounceNode. Only the members used by
 // decompiled code are declared.
 class cDebounceNode : public cMoveNode {
 public:

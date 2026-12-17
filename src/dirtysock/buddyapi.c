@@ -111,7 +111,7 @@ extern char D_004A4AA8[];
 extern char D_004A4AA0[];
 const char* _BuddyApi_strShow[6] = { D_004A4AC8, D_004A4AC0, D_004A4AB8, D_004A4AB0, D_004A4AA8, D_004A4AA0 };
 // The product names: none, only the end marker.
-BuddyProdT D_004512D8[1] = { { 0, 0, 0 } };
+BuddyProdT _BuddyApi_aProducts[1] = { { 0, 0, 0 } }; // descriptive name
 
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
 void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
@@ -129,12 +129,12 @@ int _BuddyApiProd(BuddyApiRefT* ref, int product, const short* languages, int co
     int i;
     int j;
 
-    for (i = 0; D_004512D8[i].product != 0; i++) {
-        if (D_004512D8[i].product == product) {
+    for (i = 0; _BuddyApi_aProducts[i].product != 0; i++) {
+        if (_BuddyApi_aProducts[i].product == product) {
             for (j = 0; j < count; j++) {
-                if (languages[j] == D_004512D8[i].language) {
-                    TagFieldDupl(buffer, size, D_004512D8[i].text);
-                    return D_004512D8[i].language;
+                if (languages[j] == _BuddyApi_aProducts[i].language) {
+                    TagFieldDupl(buffer, size, _BuddyApi_aProducts[i].text);
+                    return _BuddyApi_aProducts[i].language;
                 }
             }
         }

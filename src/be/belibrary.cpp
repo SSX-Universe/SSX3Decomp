@@ -802,8 +802,8 @@ struct tScoreTypeEntry {
     int scoreType;
 };
 
-// Two entries for each location up to EBC3 (see docs/unnamed_symbols.md).
-extern const tScoreTypeEntry D_0045A2F8[][2];
+// Two {event, score table slot} entries for each location up to EBC3 (kScoreTypeMap: the PSP getScoreType's static).
+extern const tScoreTypeEntry kScoreTypeMap[][2];
 
 int cBELibrary::getScoreType(eBELocationID location, eBEGameEvent event)
 {
@@ -818,7 +818,7 @@ int cBELibrary::getScoreType(eBELocationID location, eBEGameEvent event)
     if (static_cast<unsigned int>(value - 9) < 3) {
         return value - 6;
     }
-    const tScoreTypeEntry* row = D_0045A2F8[location];
+    const tScoreTypeEntry* row = kScoreTypeMap[location];
     for (int i = 0; i < 2; i++) {
         if (row[i].event == event) {
             return row[i].scoreType;
@@ -830,5 +830,5 @@ int cBELibrary::getScoreType(eBELocationID location, eBEGameEvent event)
 
 INCLUDE_RODATA("be/belibrary", D_0045A2E0);
 
-INCLUDE_RODATA("be/belibrary", D_0045A2F8);
+INCLUDE_RODATA("be/belibrary", kScoreTypeMap);
 

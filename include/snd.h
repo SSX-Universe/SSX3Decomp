@@ -471,8 +471,8 @@ struct SNDDRVINITCMD {
     /* 0x12 */ unsigned char voicesiopcpu;
     /* 0x13 */ unsigned char routespufxtoiopcpu; // with 4 or more channels, else 0
 };
-extern struct SNDDRVINITCMD D_0050ACC8;
-// The driver data block SNDSYS_init hands the IOP driver with the init command (D_0050ACC8.iopdata; the real
+extern struct SNDDRVINITCMD snddrvinitcmd; // descriptive name
+// The driver data block SNDSYS_init hands the IOP driver with the init command (snddrvinitcmd.iopdata; the real
 // name isn't known). Only the word at 0x1098 is known.
 struct SNDDRVIOPDATA {
     /* 0x0000 */ char Unknown0000[0x1098];
@@ -487,8 +487,8 @@ extern int (*snddtsencode)(int* data, int output, char* work); // encodes one fr
 extern int snddrvbound;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
 extern int snddrvthread;          // the sound thread
 extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
-extern struct SemaParam D_0050ACB0;  // the sound thread semaphore's parameters
-extern struct ThreadParam D_0050AC80; // the sound thread's parameters
+extern struct SemaParam snddrvsemaparam;  // the sound thread semaphore's parameters (descriptive name)
+extern struct ThreadParam snddrvthreadparam; // the sound thread's parameters (descriptive name)
 extern char D_0050CB20[];       // the sound thread's stack (0x6000 bytes)
 extern char D_0050C880[];       // the SIF command handler table
 extern char D_0050C900[];       // the data passed to SNDDRV_sifcmdhandler

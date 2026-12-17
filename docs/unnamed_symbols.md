@@ -54,7 +54,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
-- `D_00495FC0`, `D_004960C0` (unsigned char[256] each, dirtysock/tags): the high and low hex digit of every byte value; TagFieldSetBinary uses them.
 
 - `D_00459D70` (const char*[6], ai/riderhandler): the eMotionState names read by cRiderHandler::_getMotionStateName; a file-static array in the PSP build (0x18 bytes before ControlStateNames, no symbol).
 
@@ -91,7 +90,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 83 | `jtbl_00492240` | 0x00492240 | `cPS2TexMan::AddTexture` | Palette storage mode switch. |
 | 66 | `D_00479880` | 0x00479880 | `cLunoTable::set` | Hash chain allocation tag "cLunoTableEntry". |
 
-- `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
 
 ## `$gp`-relative globals and constants
 
@@ -138,7 +136,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 101 | `D_0045A628` | 0x0045A628 | `cBEBoltDB::compactTables` | "Game Bolts" allocation label for the compacted tables. |
 | 102 | `D_004A3570` | 0x004A3570 | `cMusicSys::cMusicSys` | "GLOBAL" section of music.inf. |
 | 103 | `D_004A35A8` | 0x004A35A8 | `cMusicSys::cMusicSys` | Empty string used to initialise display names, artists and albums. |
-| 104 | `D_00478078` | 0x00478078 | `cOVStateHUD1P::onUpdate` | Per-event HUD display flags indexed by cGameEvent. |
 | 105 | `D_00477120` | 0x00477120 | `cOVStateHUD1P::onUpdate` | 1P HUD definition 56 for the large radio text. |
 | 106 | `D_00476BEC` | 0x00476BEC | `cOVStateHUD1P::onUpdate` | 1P HUD definition 19 for slopestyle places. |
 | 107 | `D_004A2138` | 0x004A2138 | `cOVStateHUD1P::onUpdate` | Shared "%d" score format string. |
@@ -167,7 +164,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002F1A08` `updateAttachedEmitters(void*)` (visualfx/attachedemitterfx): update on the object at cRider+0x88C, called by cRider::updateSplitMiscFX.
 - `D_00441258` (fe/feasyncfile): three `const char*` path prefixes (0x4613D8, 0x4613E8, 0x4613F8) of the single-peak pictures `cFEAsyncManager::Load1PeakPic` loads (".ssh" appended). Real name unknown.
 - `D_004A17C0` (fe/festatetitle, small data int at 0x4A17C0): frames `cFEStateTitle::onGainTransition` counts down before it focuses "Menu0000" and shows "tReal". Real name unknown.
-- `D_004A5598` (gp+0x24A8): the tWorldPainterRegionType cWorldLightMan asks cWorldPainterMan::getQuery about.
 
 - `strncpy(unsigned short* dest, const unsigned short* src, int size)` (0x002C25B8, used by cConsoleConfig::setTimeString): copies a 16-bit string with a size limit.
 - `cGameAnimMap::func_00314F30(int sourceID, cAdfDataSource* source)` (0x00314F30): for each animation in
@@ -253,8 +249,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
   are in use (zero in the data; the PSP asserts there, then loads a global too).
 - `0x001567B8` `cBEProfileLib::initAll(int)`: calls init(record, index, argument) on each of the ten character records of a profile row (cBELibrary::newProfile passes 1; loadData calls it too).
 - `ReplayMusicStop` (cSSXAudio member, sound/ssxMusic): cReplay::stopReplay calls it when leaving a normal (not auto or instant) replay.
-- ai/control/handplantcontrol: `D_00459FC8` is [eHandplantMode][eHandplantType] pairs of (tAIAnimID, int unknown); gainFocus reads
-  the animation id.
 - replay/playbackman: `kPlaybackPath` (directory string pointer) and `D_004A3418` (path format pointer), used by the cPlaybackMan constructor to open playback.big.
 - `D_004A3AFC` (visualfx/splashfx.h): state of the effects' random stream used by the inline `FXRand`.
 - `func_003E1530(handle)` (EA STREAM library, declared in world/streamman.h): cStreamMan::update treats nonzero as the queued file being finished.
@@ -275,7 +269,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - fe/festateoptions: the options screen methods vibratePad, displayPadConfig, updateWidget and saveOptionPrompt are PSP names placed by body.
 - `D_00440FA0` (fe/festatecharsetup): const char*[6] {"pic1".."pic6"}, the character picture widget names of cFEStateCheatCharSelect::onWidgetCreate.
 
-- `D_004A5950`: a tAnimID that means no animation (cRiderAnimBase::getAIAnimFrame compares it as a word).
 
 - `D_004A3488`: 4, the bytes cScriptMemOp keeps in front of each block for its cScriptHeap pointer.
 - network/gamecomm: `D_004A3ED0` (int) makes `cGameComm::checkActive` set mCheating[0] = 1 and show the network error.
@@ -339,13 +332,13 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `func_00374298__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori` (0x00374298, render/beziercache): writes a level's grid of texture coordinates interpolated between the patch's four corners (0x20-0x3F).
 - `func_00374440__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori` (0x00374440, render/beziercache): writes a level's grid of light map coordinates over the patch's start and size (0x10-0x1F).
 - cAttachedEmitterFX (visualfx/attachedemitterfx, the retail allocation tag "AttachedEmitterFX"; cRider+0x88C, cFERider+0xC70): `init` (take a type table reference, clear the slots), `setAnimModel(cAnimModel*)`, `func_002F1A00`, `render` (render), `addEmitter(type, value)` (start an emitter), `removeEmitter(slot)` (delete one), `stopEmitter`/`startEmitter(slot)` (set/clear the emitter word 0x204), `disableEmitter`/`enableEmitter(slot)` (disable/enable it), `findBones` (bone lookup). `updateAttachedEmitters` (above) takes the same object, so it is probably its update method. `initAttachedEmitterTypes`/`purgeAttachedEmitterTypes` load and free the 20-entry emitter type table `D_004A3BB0` (reference count `D_004A3BB4`); `fillEmitterTypes0To9` and `fillEmitterTypes10To19` fill it.
-- animation/gameanimmap: `cGameAnimMap::getAnimName(tAnimID)` returns the name (`cGameAnimMap::GameAnimNames`) of the first slot mapped to the animation, or `D_0048A4C0`; `tUnknownAnimFlags::moveFlag/E8` move/test a bit of two 64-bit flag sets; `D_004A5950` is the invalid tAnimID that unmapped slots hold.
+- animation/gameanimmap: `cGameAnimMap::getAnimName(tAnimID)` returns the name (`cGameAnimMap::GameAnimNames`) of the first slot mapped to the animation, or `D_0048A4C0`; `tUnknownAnimFlags::moveFlag/E8` move/test a bit of two 64-bit flag sets;
 - sound/crowdsys (see #40): the objects are now `cCrowdSys` (small data `gpCrowdSys`, named from the July 17 crowdsys.cpp assert; instance array at 0x18), `tUnknownCrowdInstance` (0x190 bytes, allocation tag "CrowdInstances"; `StopSlot` stops one slot, `StopAll` all of them, `StopSwell` its main sound) and `tUnknownCrowdFileList` (up to five loaded files, `GetRandom` picks one at random). `cSSXAudio::CROWD_Stop` in the unit acts on the same layout: cSSXAudio does derive from cCrowdSys (its first base).
 - replay/replaysaveload tail: `func_00272210`, `func_00272238` and `func_00272240` (cReplayFramePtr: return Block / Size; inline copies with no PSP name, the last two identical), `func_002718A8` (varargs, returns its first argument).
 - online/sharedloginman: `SharedLoginMan` (cSharedLoginMan*), `D_004A33D8` (the cPS2MemCard it drives), `D_004A33DC` (device), `D_004A33E4`, `D_004A33E8` (sprintf format), `D_00537190` (0x40-byte string, inside the range symbol_addrs gives cCommSystem::mNetConns); the unit func_ functions are memory card request wrappers.
 - fe/feboltfilemanager: `cBoltFileIndexManager` takes the retail allocation tag "BoltFileIndexManager" (single instance `D_004A1968`); `tUnknownBoltFileManager` (ten groups of 256 file slots, `D_004A196C`) owns it. Its unnamed members keep func_ names: 0019D000 unpacks a slot, 0019D140/D250 start and finish background loads, 0019D578/D738 free idle slots, 0019D8B8 loads one, 0019DF20/E070 start type 8/0xB requests in name order (qsort comparators compareModelFiles/DE18). cFE reaches it through the PS2-only inline getters getBoltFiles (descriptive names, after the member mBoltFiles).
 - src/be class units: the unnamed back-end members decompiled on 2026-11-29 keep func_ names. cBENewPlayerInterface 0x146F40 sets a rider's player name; 0x1474E8-0x147758 get and set the dual shock flag, the next flag bit and the two ints at 0x14 and 0x18 of the rider's tempPlayers record. cBEProfileLib 0x1515B8-0x152368 work on the flags of its slot table. cBEScoreInterface 0x1550E8-0x155208 read an entry of an event's high score table (score, character name, user name).
-- worldpainter/worldpainterquery: `tWPInGameData::blend(int&, const int&, float)` and `blend(float&, const float&, float)` move a value towards a target by a blend factor (1.0 copies it); the in-game data blend() functions are their likely callers. `D_004A53D0` is the irradiance name that lighting data starts with.
+- worldpainter/worldpainterquery: `tWPInGameData::blend(int&, const int&, float)` and `blend(float&, const float&, float)` move a value towards a target by a blend factor (1.0 copies it); the in-game data blend() functions are their likely callers.
 - `0x004A1244` `D_004A1244`: the name returned when an event has no high score table.
 - sound/speechsys: `cSpeechBank` and `cSpeechInstance` take the retail allocation tags "SpeechBank" and "SpeechInstance"; `cSpeechSys` is the owner at cSSXAudio+0x5560. `STREAM_ReleaseHoldCallback` takes its first word; `SPCH_FreeBank` (frees a bank) and `SPCH_Choose` are unnamed library functions.
 - sound/streamsys: the cStreamSys per-stream calls (`STREAM_SetBigFile`..`STREAM_TimeMult`) forward to the cStreamInstance methods of the same names (`SetBigFile`..`TimeMult`; PSP names, named 2026-12-06). The sound and file library functions they use (`SNDSTRM_destroy`, `SNDSTRM_queuefile`, `SNDSTRM_status`, `SNDSTRM_modifyhold`, `SNDSTRM_vol`, `SNDSTRM_timemult`, `func_003E2CE0`, `FILE_loadbigheader`; declared in include/snd.h) and the game function `getStreamUpdateRate` are unnamed.
@@ -898,8 +891,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/rpc-e: `D_004A5B04` (gp+0x2A14), volatile, set while _RpcThread sleeps.
 - dirtysock/cryptssc2: `D_004A4B9C` (gp+0x1AAC), set once the shared SSC2 state `D_0051EEF8` has been keyed from `D_00497008`; `D_00497018` is the second key CryptSSC2StringEncrypt mixes in.
 - dirtysock/cryptmd5: `D_004A4B98` (gp+0x1AA8), pointer to the hex digit string CryptMD5Final writes with.
-- dirtysock/protoname-e: `D_0051F000`, `D_0051F010`, `D_0051F020`, the RpcCallT bindings of _SocketLookupDone, _SocketLookupFree and _SocketLookup (probably function statics).
-- dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.
 - dirtysock/rpc-e: `D_004A5B00` (gp+0x2A10), volatile, set while RpcDone waits on the queue semaphore.
 - dirtysock/tags: `LobbyTime`, returns 0; TagFieldSetEpoch calls it for the current time when given 0 (a stubbed-out clock, DirtySock's time call).
 - online/lobbyman (uncalled members, argument types from the registers): `LobbyMan::cancelAuthentication()` cancels the pending request in state 8; `LobbyMan::requestOnlineStatus(const char*)` sends an 'onln' request for a persona with onchallengeresponse as the callback; `LobbyMan::challengePlayer(int, int)` challenges the player at an index; `BuddyMan::hasMessageFrom(const cBXString&)` is true when there is any message (it compares the first sender but ignores the result).
@@ -946,8 +937,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `D_00442998` (main/loadscreens .data, after kLoadScreenLocationPictureNames) and `D_00445E60` (wscript/wscriptfunc .data, after GetScriptSectionMode's sModes `D_00445E40`): int tables that no code references (32 entries of 0..6 and -1; {0x3C, 0x3D, 0x3E, 0}). Defined in their units as data; no PSP or July 17 name found.
 - `D_004A0FD8` (ai/ridermetrix .sdata): the string "Air", gStrTrickNameLand[1]. It is a named char array, not a literal, because ai/ai's `D_00459D70` (.rodata, next to ControlStateNames, unreferenced by code) points at it too: both units were one ai unity unit in retail, sharing the literal. Name it with D_00459D70 once that table is known.
 - `D_00450D78` (realcore/system/cmn/realexit .data, `int[10]`): ten zero words after exitfunctions; nothing in the game reads them.
-- `D_00450DA4` (realcore/system/cmn/realexit .data): the flag DEBUG_break traps on.
-- `D_00450C40` (realcore/file/ps2/filedev .data, -1): the host file descriptor FILEDEV_readexec last read (with hostreadpos); FILEDEV_close resets it.
 - `D_00450C54` (realcore/file/ps2/filedev .data): the word after hostdevice; nothing reads it.
 - `D_00450DF0`, `D_00450DF4` (realcore/system/cmn/timer .data): two zero words after timerlastelapsed; nothing reads them.
 - `D_00497550` (tagfile/tagfile): 12-byte empty tag header. TagFileAlloc and _TagFileDestroyTag copy it to the reserved area before the payload. _TagFileGetReservedArea checks it before a write.

@@ -508,7 +508,7 @@ void cFEStateLodgeRiderDetail::onWidgetEvent(cUIThing* widget, unsigned int even
 INCLUDE_ASM("fe/ovstatelodge", __17cFEStateBuyAttribP9cUIEngine);
 #ifdef SKIP_ASM
 // The attribute each of the seven levels is read from: ACCEL, EDGING, SPEED, SPIN, STAB, TOUGH, TRICK (alphabetical).
-extern const int D_004780B0[kATTRIB_NUM];
+extern const int kBuyAttribStats[kATTRIB_NUM]; // descriptive name
 
 cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine* engine) : cFEState(engine)
 {
@@ -518,8 +518,8 @@ cFEStateBuyAttrib::cFEStateBuyAttrib(cUIEngine* engine) : cFEState(engine)
     cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     MEM_fill(mPotentialExperience, 0, sizeof(mPotentialExperience));
     for (int i = 0; i < kATTRIB_NUM; i++) {
-        mExperience[i] = stats->getStatFromProfile(0, D_004780B0[i]);
-        mExperienceLevel[i] = static_cast<char>(stats->getStatFromProfile(0, D_004780B0[i]) / 5);
+        mExperience[i] = stats->getStatFromProfile(0, kBuyAttribStats[i]);
+        mExperienceLevel[i] = static_cast<char>(stats->getStatFromProfile(0, kBuyAttribStats[i]) / 5);
     }
 }
 #endif
@@ -823,7 +823,7 @@ void cFEStateBuyAttrib::buyExperience()
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     for (int i = 0; i < kATTRIB_NUM; i++) {
         for (int level = 0; level < mPotentialExperience[i]; level++) {
-            econ->buyAttribute(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), D_004780B0[i]);
+            econ->buyAttribute(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)), kBuyAttribStats[i]);
         }
     }
     econ->submit();
@@ -1217,8 +1217,8 @@ void cFEStateCareerStats::setupHighlightsList()
 
 INCLUDE_ASM("fe/ovstatelodge", setupRacePlatinumMedalsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
-extern const int D_004780D0[8];
-extern const int D_004780F0[8];
+extern const int kCareerRaceLocations[8]; // descriptive name
+extern const int kCareerRacePeaks[8]; // descriptive name
 
 // Fills the five visible rows of the races platinum-medal list from the scroll position.
 void cFEStateCareerStats::setupRacePlatinumMedalsList()
@@ -1248,18 +1248,18 @@ void cFEStateCareerStats::setupRacePlatinumMedalsList()
             char medalName[80];
             sprintf(peakName, "race_peakNum%d", i);
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(peakName)));
-            sprintf(peakNumber, "%d", D_004780F0[event] + 1);
+            sprintf(peakNumber, "%d", kCareerRacePeaks[event] + 1);
             widget->setAsciiString(peakNumber);
             sprintf(trackName, "race_track%d", i);
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(trackName)));
             int goal;
             if (event % 3 == 0) {
-                sprintf(text, "%s Race", race->getLocationName(D_004780D0[event]));
-                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_004780D0[event]), static_cast<eBEEventGoal>(4));
+                sprintf(text, "%s Race", race->getLocationName(kCareerRaceLocations[event]));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(kCareerRaceLocations[event]), static_cast<eBEEventGoal>(4));
                 widget->setAsciiString(text);
             } else {
-                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_004780D0[event]), static_cast<eBEEventGoal>(0));
-                widget->setAsciiString(race->getLocationName(D_004780D0[event]));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(kCareerRaceLocations[event]), static_cast<eBEEventGoal>(0));
+                widget->setAsciiString(race->getLocationName(kCareerRaceLocations[event]));
             }
             sprintf(text, "time%d", i);
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(text)));
@@ -1290,7 +1290,7 @@ void cFEStateCareerStats::setupRacePlatinumMedalsList()
 
 INCLUDE_ASM("fe/ovstatelodge", setupFSPlatinumMedalsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
-extern const int D_00478110[12];
+extern const int kCareerFreestyleLocations[12]; // descriptive name
 
 // Fills the five visible rows of the freestyle platinum-medal list from the scroll position.
 void cFEStateCareerStats::setupFSPlatinumMedalsList()
@@ -1329,13 +1329,13 @@ void cFEStateCareerStats::setupFSPlatinumMedalsList()
             widget = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(trackName)));
             int goal;
             if (event % 4 == 0) {
-                sprintf(text, "%s Jam", race->getLocationName(D_00478110[event]));
+                sprintf(text, "%s Jam", race->getLocationName(kCareerFreestyleLocations[event]));
                 widget->setAsciiString(text);
-                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_00478110[event]), static_cast<eBEEventGoal>(5));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(kCareerFreestyleLocations[event]), static_cast<eBEEventGoal>(5));
             } else {
-                widget->setAsciiString(race->getLocationName(D_00478110[event]));
-                goal = race->getPlatinumGoal(static_cast<eBELocationID>(D_00478110[event]),
-                    static_cast<eBEEventGoal>(race->getLocationPeakSlot(D_00478110[event])));
+                widget->setAsciiString(race->getLocationName(kCareerFreestyleLocations[event]));
+                goal = race->getPlatinumGoal(static_cast<eBELocationID>(kCareerFreestyleLocations[event]),
+                    static_cast<eBEEventGoal>(race->getLocationPeakSlot(kCareerFreestyleLocations[event])));
             }
             sprintf(text, "%d", goal);
             sprintf(pointsName, "fs_points%d", i);
@@ -1529,7 +1529,7 @@ void cFEStateCareerStats::initTotalEventMedal()
         if (i % 3 == 0) {
             event = 4;
         }
-        if (static_cast<char>(reward->getTrackMedal(0, character, event, D_004780D0[i])) == 0) {
+        if (static_cast<char>(reward->getTrackMedal(0, character, event, kCareerRaceLocations[i])) == 0) {
             mbitOwnedRaceMedal |= 1 << i;
             mTotalOwnedRaceEvent++;
         }
@@ -1539,9 +1539,9 @@ void cFEStateCareerStats::initTotalEventMedal()
         if ((i & 3) == 0) {
             event = 5;
         } else {
-            event = newRace->getLocationPeakSlot(D_00478110[i]);
+            event = newRace->getLocationPeakSlot(kCareerFreestyleLocations[i]);
         }
-        if (static_cast<char>(reward->getTrackMedal(0, character, event, D_00478110[i])) == 0) {
+        if (static_cast<char>(reward->getTrackMedal(0, character, event, kCareerFreestyleLocations[i])) == 0) {
             mbitOwnedFSMedal |= 1 << i;
             mTotalOwnedFSEvent++;
         }

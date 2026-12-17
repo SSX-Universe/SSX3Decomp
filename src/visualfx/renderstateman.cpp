@@ -16,16 +16,8 @@
 #include "worldpainter/worldpainterquery.h"
 #include "confman/cmrender.h"
 
-// The world painter region types each render state queries (unnamed retail globals).
-extern tWorldPainterRegionType D_004A5560;
-extern tWorldPainterRegionType D_004A5568;
-extern tWorldPainterRegionType D_004A5570;
-extern tWorldPainterRegionType D_004A5578;
-extern tWorldPainterRegionType D_004A5580;
-extern tWorldPainterRegionType D_004A5588;
-extern tWorldPainterRegionType D_004A5590;
-extern tWorldPainterRegionType D_004A5598;
-extern tWorldPainterRegionType D_004A55A0;
+// The render states query the region types of worldpainterquery.h (kWPR_Camera to kWPR_Weather: this unit's copies of
+// the header's statics, at 0x004A5560 to 0x004A55A0; PSP names, in the same order as the PSP's m_query uses them).
 
 INCLUDE_ASM("visualfx/renderstateman", purge__15cRenderStateMan);
 #ifdef SKIP_ASM
@@ -48,17 +40,17 @@ void cRenderStateMan::init()
 {
     cWorldPainterMan* painter = SSXApp->getGame()->getWorld()->m_pWorldPainterMan;
     for (int i = 0; i < kNumRenderStateQueryIds; i++) {
-        tWorldPainterQuery* query = painter->getQuery(D_004A5560);
+        tWorldPainterQuery* query = painter->getQuery(kWPR_Camera);
         tRenderState& state = m_state[i];
         state.m_query[0] = query;
-        state.m_query[1] = painter->getQuery(D_004A5568);
-        state.m_query[2] = painter->getQuery(D_004A5570);
-        state.m_query[3] = painter->getQuery(D_004A5578);
-        state.m_query[4] = painter->getQuery(D_004A5580);
-        state.m_query[5] = painter->getQuery(D_004A5588);
-        state.m_query[6] = painter->getQuery(D_004A5590);
-        state.m_query[7] = painter->getQuery(D_004A5598);
-        state.m_query[8] = painter->getQuery(D_004A55A0);
+        state.m_query[1] = painter->getQuery(kWPR_Fog);
+        state.m_query[2] = painter->getQuery(kWPR_LightGlow);
+        state.m_query[3] = painter->getQuery(kWPR_ScreenTint);
+        state.m_query[4] = painter->getQuery(kWPR_SkyBox);
+        state.m_query[5] = painter->getQuery(kWPR_Sun);
+        state.m_query[6] = painter->getQuery(kWPR_Surface);
+        state.m_query[7] = painter->getQuery(kWPR_Lighting);
+        state.m_query[8] = painter->getQuery(kWPR_Weather);
         state.m_inTunnel = 0.0f;
         m_state[i].m_colour.set(1.0f, 1.0f, 1.0f, 1.0f);
         m_state[i].m_lightMapColour.set(1.0f, 1.0f, 1.0f, 1.0f);

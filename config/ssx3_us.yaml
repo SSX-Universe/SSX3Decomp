@@ -1182,7 +1182,7 @@ segments:
       - [0x34c9e0, .data, render/ps2screentint]
       - [0x34d1e0, .data, world/worldcache]
       - [0x34d218, .data, decoder/ps2/gethdr]
-      - [0x34d3c8, data]  # Update_Temporal_Reference_Tacking_Data's two statics (D_0044C3C8, D_0044C3CC)
+      - [0x34d3c8, data]  # Update_Temporal_Reference_Tacking_Data's two statics (temporal_reference_wrap, temporal_reference_old)
       - [0x34d3d0, .data, shape/cmn/shpdepth]
       - [0x34d450, .data, shape/cmn/shpmemalloc]
       - [0x34d45c, .data, snd/cmn/ssysinit]
