@@ -16,15 +16,13 @@ INCLUDE_ASM("inline/uilistbox_3A65A0", __Q210cUIListBox13tListBoxEntry);
 // The out-of-line copy of the inline in ui/uilistbox.h (#pragma implementation).
 #endif
 
-INCLUDE_ASM("inline/uilistbox_3A65A0", InitUIStateFlags__FPs);
+// cUIState::tAttrState's constructor (ui/uistate.h), out of line: cUIState's default constructor calls this copy.
 #ifdef SKIP_ASM
-// Sets the halfword to 0x218 and returns the pointer.
-short* InitUIStateFlags(short* p)
-{
-    *p = 0x218;
-    return p;
-}
+#pragma implementation "uistate.h"
 #endif
+#include "ui/uistate.h"
+
+INCLUDE_ASM("inline/uilistbox_3A65A0", __Q28cUIState10tAttrState);
 
 #include "ui/uitext.h"
 

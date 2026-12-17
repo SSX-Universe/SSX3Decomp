@@ -101,7 +101,7 @@ Other bodies stay in their units because they aren't the unit header's inlines:
   class isn't known yet (splashfx, uisound, trickboostfx, gamestate, game_243838, ps2sonycodec, ps2gridmesh,
   uiengine_1411A8, debugfe_1DC900, festaterewards, rollermodifier, railslidemotion, speechsys, snowfall, plants,
   punchfx, fecustom, wscripttask), and free helpers standing in for one (uiscreen's `setUpHighlight`/
-  `setDownHighlight`, uilistbox's `InitUIStateFlags`, particle's ring readers, radarriderinfo's
+  `setDownHighlight`, particle's ring readers, radarriderinfo's
   `isHUDTrackerShown`). They move to their class's header once the class is named.
 - **Real code**: `cOVStateHUD1P`'s render helpers (ovstatehud_21CBA0), `cGame::update*` (game_244240, the inline
   definitions of main/game.cpp), `FocusCallback::operator()` (focusbox_144368),
