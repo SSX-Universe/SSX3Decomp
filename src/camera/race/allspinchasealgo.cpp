@@ -30,7 +30,7 @@ INCLUDE_ASM("camera/race/allspinchasealgo", getRestDrop__20cSPOKEChaseAlgorithm)
 #ifdef SKIP_ASM
 float cSPOKEChaseAlgorithm::getRestDrop()
 {
-    return 61.68796f;
+    return cfm_sav::Camera_Chase_SPOKE_Drop_kRestDrop_SPOKE;
 }
 #endif
 
@@ -40,8 +40,8 @@ void cSPOKEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data
 {
     data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
     data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data_outArg->PitchBlendingSmoothnessDown = 0.84256876f;
-    data_outArg->PitchBlendingSmoothnessUp = 0.9264263f;
+    data_outArg->PitchBlendingSmoothnessDown = cfm_sav::Camera_Chase_SPOKE_Pitch_kPitchHistoryDown_SPOKE;
+    data_outArg->PitchBlendingSmoothnessUp = cfm_sav::Camera_Chase_SPOKE_Pitch_kPitchHistoryUp_SPOKE;
     data_outArg->DoPitchBlending = true;
 }
 #endif
@@ -112,7 +112,7 @@ void cSPOKEChaseAlgorithm::snap(int subjectID)
         Position = getDesiredPosition(Target->getVelocity());
         CamTargetPos = getRiderPosition() + t4Vector::ZAxis * 37.0f;
         cLookAtChaseAlgorithm::snap(subjectID);
-        setupInitialCamDir(559.744f, 300.0f);
+        setupInitialCamDir(cfm_sav::Camera_Chase_SPOKE_Reset_kDefaultBackDist_SPOKE, 300.0f);
         update();
     }
 }
@@ -139,7 +139,7 @@ INCLUDE_ASM("camera/race/allspinchasealgo", getRestDrop__24cSUPERPIPEChaseAlgori
 #ifdef SKIP_ASM
 float cSUPERPIPEChaseAlgorithm::getRestDrop()
 {
-    return 61.68796f;
+    return cfm_sav::Camera_Chase_SUPERPIPE_Drop_kRestDrop_SUPERPIPE;
 }
 #endif
 
@@ -149,8 +149,8 @@ void cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* 
 {
     data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
     data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data_outArg->PitchBlendingSmoothnessDown = 0.84256876f;
-    data_outArg->PitchBlendingSmoothnessUp = 0.9264263f;
+    data_outArg->PitchBlendingSmoothnessDown = cfm_sav::Camera_Chase_SUPERPIPE_Pitch_kPitchHistoryDown_SUPERPIPE;
+    data_outArg->PitchBlendingSmoothnessUp = cfm_sav::Camera_Chase_SUPERPIPE_Pitch_kPitchHistoryUp_SUPERPIPE;
     data_outArg->DoPitchBlending = true;
 }
 #endif
@@ -205,7 +205,7 @@ void cSUPERPIPEChaseAlgorithm::snap(int subjectID)
         Position = getIdealPosition();
         CamTargetPos = getIdealTargetPos();
         cLookAtChaseAlgorithm::snap(subjectID);
-        setupInitialCamDir(559.744f, 300.0f);
+        setupInitialCamDir(cfm_sav::Camera_Chase_SUPERPIPE_Reset_kDefaultBackDist_SUPERPIPE, 300.0f);
         update();
     }
 }

@@ -60,7 +60,7 @@ void cIdleChaseAlgorithm::snap(int subjectID)
     if (subjectID == Target->getRider()->getAIIndex()) {
         Position = Target->getPosition() + t4Vector::ZAxis * cfm_sav::Camera_Chase_Idle_Idle_kIdleHeight_IDLE + t4Vector::XAxis;
         cLookAtChaseAlgorithm::snap(subjectID);
-        setupInitialCamDir(559.744f, 300.0f);
+        setupInitialCamDir(cfm_sav::Camera_Chase_Idle_Reset_kDefaultBackDist_IDLE, 300.0f);
         update();
     }
 }
