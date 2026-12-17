@@ -727,6 +727,14 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   out as `sltu`. Retail's `daddu v1, <reg holding 1>; movz v1, zero, v` means the value was not a constant when
   jump1 ran: `if (v != 0) match = ok;` with `ok` a variable gives the move, and gcse's cprop (or loop.c) only makes
   the 1 a constant afterwards (iSPCH_ChooseSentence).
+- **A conditional `x |= y` on an `unsigned short` stays a branch; on an `int` jump.c makes it or + movn**
+  (2026-12-17). jump1's conditional move needs the arm to be one `x = b` insn; the promoted unsigned short or is
+  more than that at jump1, so `if (match) bits |= bit;` stays `bnezl match; or bits, bits, bit` (delay slot), while
+  an `unsigned int bits` becomes `or t, bits, bit; movn bits, t, match`. Writing it through a pointer (`*mask |=
+  bit`) also stays a branch but keeps the value in memory. In iSPCH_ChooseSentence the per-case flags also came out
+  as retail's `daddu v1, <reg holding 1>; movz v1, zero, v` once each case was `match = 0; if (v != 0) match = 1;`
+  inside a static inline helper that returns match (NASCAR's iSPCH_TestValidParm), where the same statements written
+  in the loop body gave sltu (87.54% -> 92.15%).
 - **Retail spilling a value that ours keeps in a register: check for a saved-but-unused s register.** If the prologue
   saves an s register that no instruction uses, global alloc gave it to a pseudo and reload then spilled that hard
   register. The pseudo's priority decided which register it got before the spill, so the other pseudos are shifted
