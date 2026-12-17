@@ -135,10 +135,10 @@ public:
     /* 0x69CBC */ unsigned int mCurProgramAddr; // the VU1 program address the chain was last set to (SetupDrawState)
     /* 0x69CC0 */ int mCurViewState; // the current entry of ViewStates (SelectViewState)
     /* 0x69CC4 */ int mActivePortIndex; // the current scissor's index in mPorts; -1 for none (SetScissor)
-    /* 0x69CC8 */ int mNumViewStates;     // used entries of ViewStates
+    /* 0x69CC8 */ int mIndexView;     // used entries of ViewStates
     char Unknown69CCC[0x4];
     /* 0x69CD0 */ tDeferViewState ViewStates[12];
-    /* 0x6AED0 */ int mNumPorts;
+    /* 0x6AED0 */ int mIndexPort;
     /* 0x6AED4 */ tScissorRect mPorts[32]; // the scissor table (SetScissor's)
     /* 0x6AFD4 */ char Unknown6AFD4[0x12C]; // size 0x6B100 (cPS2GraphicsMan::Init's new)
 

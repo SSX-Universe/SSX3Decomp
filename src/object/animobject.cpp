@@ -11,7 +11,7 @@ cAnimObjectNode::cAnimObjectNode(const int id, tObjNodeType type, tInstanceRecor
                                  const tMakeAnimObjectData* data)
     : cAnimNode(id, type, instance, data->ForceVisible != 0)
 {
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     float time = 0.0f;
     if (AnimFrames) {
         time = AnimFrames->getStartTime();
@@ -202,8 +202,8 @@ void cAnimObjectNode::signal(int signal, float value)
         AnimSpeed = ticks2secs(value);
     } else if (signal == 103) {
         value *= 1.0f / 30.0f;
-        if (value > Instance->m_pModel->m_fAnimTime) {
-            value = Instance->m_pModel->m_fAnimTime;
+        if (value > Instance->m_Model.m_pModel->m_fAnimTime) {
+            value = Instance->m_Model.m_pModel->m_fAnimTime;
         }
         if (value < 0.0f) {
             value = 0.0f;
@@ -214,8 +214,8 @@ void cAnimObjectNode::signal(int signal, float value)
         }
     } else if (signal == 104) {
         value *= 1.0f / 30.0f;
-        if (value > Instance->m_pModel->m_fAnimTime) {
-            value = Instance->m_pModel->m_fAnimTime;
+        if (value > Instance->m_Model.m_pModel->m_fAnimTime) {
+            value = Instance->m_Model.m_pModel->m_fAnimTime;
         }
         if (value < 0.0f) {
             value = 0.0f;

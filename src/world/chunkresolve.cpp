@@ -227,8 +227,8 @@ INCLUDE_ASM("world/chunkresolve", resolveInstance__13cChunkResolveP15tInstanceRe
 // Swaps the instance's model ID for the loaded model and takes its material block.
 bool cChunkResolve::resolveInstance(tInstanceRecord* instance)
 {
-    instance->m_pModel = mp_World->getModelResource(instance->m_ModelID);
-    instance->m_MaterialBlock = instance->m_pModel->m_MaterialBlock;
+    instance->m_Model.m_pModel = mp_World->getModelResource(instance->m_Model.m_ModelRID);
+    instance->m_MaterialBlock = instance->m_Model.m_pModel->m_MaterialBlock;
     instance->m_pInstanceAudio = 0;
     return true;
 }
@@ -293,11 +293,11 @@ bool cChunkResolve::resolveCollideModel(tResourceID id, tCollideModelRecord* mod
         tSphTreeList* list = model->m_pSphTreeList;
         list->init();
         list->NumMesh = model->m_usNumMesh;
-        list->MeshTree = static_cast<bxSphereTree*>(model->UnknownC);
+        list->MeshTree = model->m_pSphTree;
         for (int i = 0; i < list->NumMesh; i++) {
             list->MeshTree[i].init();
         }
-        unsigned char* data = model->Unknown4;
+        unsigned char* data = model->m_pColData;
         for (int j = 0; j < list->NumMesh; j++) {
             data += list->MeshTree[j].Load(data, id.m_ID);
         }
@@ -305,8 +305,8 @@ bool cChunkResolve::resolveCollideModel(tResourceID id, tCollideModelRecord* mod
         tPolyModelList* list = model->m_pPolyModelList;
         list->init();
         list->NumMesh = model->m_usNumMesh;
-        list->MeshPolyModel = static_cast<tPolyModelMesh**>(model->UnknownC);
-        tPolyModelMesh* mesh = reinterpret_cast<tPolyModelMesh*>(model->Unknown4);
+        list->MeshPolyModel = model->m_pPolyMesh;
+        tPolyModelMesh* mesh = reinterpret_cast<tPolyModelMesh*>(model->m_pColData);
         for (int i = 0; i < list->NumMesh; i++) {
             list->MeshPolyModel[i] = mesh;
             char* base = reinterpret_cast<char*>(mesh);

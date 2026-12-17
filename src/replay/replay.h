@@ -71,8 +71,7 @@ struct tReplayManSaveHeader {
 };
 
 // Written before an input cache's commands in a saved replay (PSP layout: tReplaySaveType, then the cursor).
-struct tReplayCacheSave {
-    /* 0x0 */ int Type;
+struct tReplayCacheSave : public tReplaySaveType {
     /* 0x4 */ int RecordCursor;
 };
 

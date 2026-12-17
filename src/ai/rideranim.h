@@ -1106,11 +1106,12 @@ struct tAnimVariantList {
     int AIDs[472];
 };
 
-// One weighted game animation an AI animation can map to (PSP name; the PSP filter is 64 bits). Size 0xC.
+// One weighted game animation an AI animation can map to (PSP names; the PSP filter is 64 bits, and July 17
+// asserts "(AnimProbVar[vStart].FilterMask & filterMask) == filterMask"). Size 0xC.
 struct tAnimProbVariant {
-    /* 0x0 */ tGameAnimDataID GameAnim;
-    /* 0x4 */ int Prob;
-    /* 0x8 */ unsigned int Filter;
+    /* 0x0 */ tGameAnimDataID GAD;
+    /* 0x4 */ int ChooseProb;
+    /* 0x8 */ unsigned int FilterMask;
 };
 
 // The table of every rider animation's play attributes.
@@ -1126,7 +1127,7 @@ public:
     static float getEmptySeqrBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->EmptySeqrBlendInTime; }
     static float getBlendOutTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendOutTime; }
     void initMaps();
-    tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filter) const;
+    tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filterMask) const;
 
     static tAIAnimPlayAttr AnimPlayAttr[];
     static tAnimProbVariant AnimProbVar[];

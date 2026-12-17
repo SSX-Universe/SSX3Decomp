@@ -64,7 +64,7 @@ void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
 {
     const tDeferViewState* in = reinterpret_cast<const tDeferViewState*>(matrices);
     mCurViewState = -1;
-    for (int i = 0; i < mNumViewStates; i++) {
+    for (int i = 0; i < mIndexView; i++) {
         if (isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) && isSameMatrix(ViewStates[i].WorldClip, in->WorldClip) &&
             isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) &&
             isSameVector(ViewStates[i].ScreenOffset, in->ScreenOffset)) {
@@ -73,17 +73,17 @@ void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
         }
     }
     if (mCurViewState < 0) {
-        ViewStates[mNumViewStates].World = in->World;
-        ViewStates[mNumViewStates].View = in->View;
-        ViewStates[mNumViewStates].WorldView = in->WorldView;
-        ViewStates[mNumViewStates].GuardScale = in->GuardScale;
-        ViewStates[mNumViewStates].GuardOffset = in->GuardOffset;
-        ViewStates[mNumViewStates].ViewProj = in->ViewProj;
-        ViewStates[mNumViewStates].WorldClip = in->WorldClip;
-        ViewStates[mNumViewStates].ScreenScale = in->ScreenScale;
-        ViewStates[mNumViewStates].ScreenOffset = in->ScreenOffset;
-        mCurViewState = mNumViewStates;
-        mNumViewStates++;
+        ViewStates[mIndexView].World = in->World;
+        ViewStates[mIndexView].View = in->View;
+        ViewStates[mIndexView].WorldView = in->WorldView;
+        ViewStates[mIndexView].GuardScale = in->GuardScale;
+        ViewStates[mIndexView].GuardOffset = in->GuardOffset;
+        ViewStates[mIndexView].ViewProj = in->ViewProj;
+        ViewStates[mIndexView].WorldClip = in->WorldClip;
+        ViewStates[mIndexView].ScreenScale = in->ScreenScale;
+        ViewStates[mIndexView].ScreenOffset = in->ScreenOffset;
+        mCurViewState = mIndexView;
+        mIndexView++;
     }
 }
 #endif
@@ -95,7 +95,7 @@ void cPS2DeferManager::SetScissor(const tScissorRect& scissor)
 {
     int i;
     mActivePortIndex = -1;
-    for (i = 0; i < mNumPorts; i++) {
+    for (i = 0; i < mIndexPort; i++) {
         if (mPorts[i].X == scissor.X && mPorts[i].Y == scissor.Y && mPorts[i].W == scissor.W &&
             mPorts[i].H == scissor.H) {
             mActivePortIndex = i;
@@ -103,12 +103,12 @@ void cPS2DeferManager::SetScissor(const tScissorRect& scissor)
         }
     }
     if (mActivePortIndex < 0) {
-        mPorts[mNumPorts].X = scissor.X;
-        mPorts[mNumPorts].Y = scissor.Y;
-        mPorts[mNumPorts].W = scissor.W;
-        mPorts[mNumPorts].H = scissor.H;
-        mActivePortIndex = mNumPorts;
-        mNumPorts++;
+        mPorts[mIndexPort].X = scissor.X;
+        mPorts[mIndexPort].Y = scissor.Y;
+        mPorts[mIndexPort].W = scissor.W;
+        mPorts[mIndexPort].H = scissor.H;
+        mActivePortIndex = mIndexPort;
+        mIndexPort++;
     }
 }
 #endif

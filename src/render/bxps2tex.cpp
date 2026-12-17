@@ -271,11 +271,11 @@ void tTexMemMan::freeBlock(int block)
     if (id != 0x7FFFFFFF) {
         tPS2TexInfo* info = mSlots[id].pTexInfo;
         if ((entry->mBlockAddr >> 2) & 1) {
-            info->Unknown28[1] = -1;
-            info->mBlock[1] = -1;
+            info->mCLUTAddr = -1;
+            info->mCLUTBlock = -1;
         } else {
-            info->Unknown28[0] = -1;
-            info->mBlock[0] = -1;
+            info->mTexAddr = -1;
+            info->mTexBlock = -1;
         }
     }
     entry->mBlockAddr &= ~0x3F;
@@ -360,7 +360,7 @@ void resetTextureUsage()
     } empty;
     empty.entries[1] = empty.entries[0] = 0xFFFFFFFF;
     u_long128 quad = empty.quad;
-    InvalidDCache(gTexUsage, reinterpret_cast<char*>(gTexUsage) + sizeof(gTexUsage) - 1);
+    InvalidDCache(mTexStats, reinterpret_cast<char*>(mTexStats) + sizeof(mTexStats) - 1);
     u_long128* out = static_cast<u_long128*>(gpScratchpadWork);
     for (unsigned int n = scratchpadBytesLeft() / sizeof(u_long128); n != 0; n--) {
         *out++ = quad;
@@ -371,7 +371,7 @@ void resetTextureUsage()
         if (2000 - i < count) {
             count = 2000 - i;
         }
-        storeScratchpad(&gTexUsage[i], count * sizeof(tTexUsage), 2);
+        storeScratchpad(&mTexStats[i], count * sizeof(tTexUsage), 2);
         i += count;
     } while (i < 2000);
 }
@@ -419,7 +419,7 @@ bool tTexMemMan::evictCheapestBlock(int size, int id, int id2, int frame)
         int blockSize = entry->mBlockSize;
         if (blockSize < size || ((entry->mBlockAddr >> 1) & 1) || entry->mId == id || entry->mId == id2)
             continue;
-        tTexUsage* usage = &gTexUsage[entry->mId];
+        tTexUsage* usage = &mTexStats[entry->mId];
         int cost = frame < usage->Frame ? blockSize * usage->Count : 0;
         if (cost < bestCost) {
             bestCost = cost;
@@ -463,7 +463,7 @@ void tTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
                 bestCost = cost;
             }
             total -= first->mBlockSize;
-            tTexUsage* usage = &gTexUsage[first->mId];
+            tTexUsage* usage = &mTexStats[first->mId];
             if ((first->mBlockAddr & 1) && frame < usage->Frame)
                 cost -= first->mBlockSize * usage->Count;
             start = first->mNext;
@@ -485,7 +485,7 @@ void tTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
             cost = 0;
         } else {
             total += last->mBlockSize;
-            tTexUsage* usage = &gTexUsage[last->mId];
+            tTexUsage* usage = &mTexStats[last->mId];
             if ((last->mBlockAddr & 1) && frame < usage->Frame)
                 cost += last->mBlockSize * usage->Count;
             end = last->mNext;
@@ -548,10 +548,10 @@ INCLUDE_ASM("render/bxps2tex", freeTexture__10tTexMemMani);
 void tTexMemMan::freeTexture(int id)
 {
     tPS2TexInfo* info = mSlots[id].pTexInfo;
-    if (info->mBlock[0] >= 0)
-        freeBlock(info->mBlock[0]);
-    if (info->mBlock[1] >= 0)
-        freeBlock(info->mBlock[1]);
+    if (info->mTexBlock >= 0)
+        freeBlock(info->mTexBlock);
+    if (info->mCLUTBlock >= 0)
+        freeBlock(info->mCLUTBlock);
 }
 #endif
 
@@ -803,13 +803,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     strncpy(info->mName, name, 8);
-    info->Unknown00 = copy;
+    info->mMemAlloc = copy;
     info->Unknown0C = texelFormat;
-    info->Unknown28[0] = -1;
-    info->mBlock[0] = -1;
-    info->Unknown28[1] = -1;
+    info->mTexAddr = -1;
+    info->mTexBlock = -1;
+    info->mCLUTAddr = -1;
     info->Unknown24 = lastLevel;
-    info->mBlock[1] = -1;
+    info->mCLUTBlock = -1;
     int psm;
     switch (texelFormat) {
     case GM_TEXEL_RGB888:
@@ -850,7 +850,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         }
         info->Unknown14 = memSize;
         info->mDataSize = dataSize;
-        if (info->Unknown00) {
+        if (info->mMemAlloc) {
             info->mData = new (name, Unknown1F58 | 0x5000000, 0) char[dataSize];
             MEM_copy(info->mData, data, dataSize);
         } else {
@@ -866,15 +866,15 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     if (clut && (entrySize = clutEntrySize(clutFormat)) != 0) {
         {
             int entries = info->Unknown0C == 11 || info->Unknown0C == 12 ? 0x10 : 0x100;
-            if (info->Unknown00) {
-                info->mClut = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
-                MEM_copy(info->mClut, clut, entries * entrySize);
+            if (info->mMemAlloc) {
+                info->mCLUTData = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
+                MEM_copy(info->mCLUTData, clut, entries * entrySize);
             } else {
-                info->mClut = const_cast<char*>(clut);
+                info->mCLUTData = const_cast<char*>(clut);
             }
         }
     } else {
-        info->mClut = 0;
+        info->mCLUTData = 0;
     }
 
     // TEX1: mipmapped textures filter trilinearly with a fixed LOD bias.
@@ -913,19 +913,19 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         int block = mTexMem.allocBlock(info->Unknown14, id, -1, -1, true);
         tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mBlockAddr |= 2;
-        info->Unknown28[0] = entry->mBlockAddr >> 8;
-        info->mBlock[0] = block;
+        info->mTexAddr = entry->mBlockAddr >> 8;
+        info->mTexBlock = block;
     } else if (lock == GM_TEXTYPE_WINDOW) {
         int block = mTexMem.allocBlock(info->Unknown14 + 0x2000, id, -1, -1, true);
         tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mBlockAddr |= 0x22;
         int tbp = entry->mBlockAddr >> 8;
-        info->mBlock[0] = block;
+        info->mTexBlock = block;
         tbp += -tbp & 0x1F;
-        info->Unknown28[0] = tbp;
+        info->mTexAddr = tbp;
     }
 
-    if (info->Unknown00) {
+    if (info->mMemAlloc) {
         if (info->Unknown0C == 9) {
             if (mTexMem2.mSize < info->Unknown14 && lock == GM_TEXTYPE_DYNAMIC)
                 UploadMipLevels(info);
@@ -944,9 +944,9 @@ INCLUDE_ASM("render/bxps2tex", UnlockTexture__10cPS2TexMani);
 void cPS2TexMan::UnlockTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
-    if (info->Unknown28[0] != -1) {
+    if (info->mTexAddr != -1) {
         tTexMemMan* memory = info->Unknown0C != 9 ? &mTexMem : &mTexMem2;
-        memory->GetBlock(info->mBlock[0])->mBlockAddr &= ~2;
+        memory->GetBlock(info->mTexBlock)->mBlockAddr &= ~2;
     }
 }
 #endif
@@ -956,17 +956,17 @@ INCLUDE_ASM("render/bxps2tex", RemoveTexture__10cPS2TexMani);
 void cPS2TexMan::RemoveTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
-    if (info->Unknown28[0] != -1) {
+    if (info->mTexAddr != -1) {
         tTexMemMan* memory = info->Unknown0C != 9 ? &mTexMem : &mTexMem2;
-        memory->freeBlock(info->mBlock[0]);
+        memory->freeBlock(info->mTexBlock);
     }
-    if (info->Unknown28[1] != -1)
-        mTexMem.freeBlock(info->mBlock[1]);
-    if (info->Unknown00) {
+    if (info->mCLUTAddr != -1)
+        mTexMem.freeBlock(info->mCLUTBlock);
+    if (info->mMemAlloc) {
         if (info->mData)
             delete[] static_cast<char*>(info->mData);
-        if (info->mClut)
-            delete[] static_cast<char*>(info->mClut);
+        if (info->mCLUTData)
+            delete[] static_cast<char*>(info->mCLUTData);
     }
     if (id < 1500)
         DeleteBindTexID(id);
@@ -999,7 +999,7 @@ void cPS2TexMan::SetNewTextureData(int id, const char* data, unsigned int width,
         if (data)
             MEM_copy(info->mData, data, info->mDataSize);
         if (clut)
-            MEM_copy(info->mClut, clut, 4 << info->mClutBits);
+            MEM_copy(info->mCLUTData, clut, 4 << info->mClutBits);
     }
     EvictTexture(id);
 }
@@ -1018,7 +1018,7 @@ void cPS2TexMan::AddFrameTargetPacket(int id, unsigned long*& packet)
     p[4] = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);
     p[5] = SCE_GIF_PACKED_AD;
     // FRAME_1: FBP, FBW, PSM
-    p[6] = static_cast<long>(info->Unknown28[0] >> 5) |
+    p[6] = static_cast<long>(info->mTexAddr >> 5) |
            (static_cast<unsigned long>((1 << info->mTex0.TW) >> 6) << 16) |
            (static_cast<unsigned long>(static_cast<int>(info->mTex0.PSM)) << 24);
     p[7] = 0x4C;
@@ -1104,7 +1104,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
     int psm = info->mTex0.PSM;
     unsigned long* p = packet;
     char* data = static_cast<char*>(info->mData);
-    int block = info->Unknown28[0];
+    int block = info->mTexAddr;
     int shift = 8;
     if (format == 10) {
         psm = 0;
@@ -1197,7 +1197,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[0] = DMA_TAG_CNT | 6;
     p[2] = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
     p[3] = SCE_GIF_PACKED_AD;
-    p[4] = (static_cast<long>(info->Unknown28[1]) << 32) | 0x1000000000000; // BITBLTBUF: DBP, DBW 1
+    p[4] = (static_cast<long>(info->mCLUTAddr) << 32) | 0x1000000000000; // BITBLTBUF: DBP, DBW 1
     p[5] = 0x50;
     p[6] = 0; // TRXPOS
     p[7] = 0x51;
@@ -1207,7 +1207,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[11] = 0x53;
     p[12] = SCE_GIF_SET_TAG(qwords, 0, 0, 0, SCE_GIF_IMAGE, 0);
     p[13] = 0;
-    p[14] = DMA_TAG_REF | qwords | (reinterpret_cast<unsigned long>(info->mClut) << 32); // DMA ref: the clut
+    p[14] = DMA_TAG_REF | qwords | (reinterpret_cast<unsigned long>(info->mCLUTData) << 32); // DMA ref: the clut
     p[15] = 0;
     p[16] = DMA_TAG_CNT | 2;
     p[17] = 0;                  // VIF NOP
@@ -1260,28 +1260,28 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
             mem = &mTexMem;
             shift = 0;
         }
-        if (info->Unknown28[0] < 0) {
+        if (info->mTexAddr < 0) {
             Unknown1F4C[k] = -1;
             int block = mem->allocBlock(info->Unknown14, slot, other, level, true);
             tTexBlock* node = &mem->mBlocks[block];
             int flags = node->mBlockAddr;
-            info->mBlock[0] = block;
-            info->Unknown28[0] = (flags >> 8) << shift;
+            info->mTexBlock = block;
+            info->mTexAddr = (flags >> 8) << shift;
             if (packet == 0) {
                 packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
             AddUploadPacket(slot, cur, packet);
             sent = 1;
         }
-        if (info->mClut != 0 && info->Unknown28[1] < 0) {
+        if (info->mCLUTData != 0 && info->mCLUTAddr < 0) {
             Unknown1F54 = -1;
             int block = mTexMem.allocBlock(static_cast<unsigned int>(info->Unknown0C - 11) < 2 ? 0x100 : 0x400,
                                               slot, other, level, false);
             int* nodeFlags = &mTexMem.mBlocks[block].mBlockAddr;
             int flags = *nodeFlags | 4;
             *nodeFlags = flags;
-            info->mBlock[1] = block;
-            info->Unknown28[1] = flags >> 8;
+            info->mCLUTBlock = block;
+            info->mCLUTAddr = flags >> 8;
             if (packet == 0) {
                 packet = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(upload, -1, 0));
             }
@@ -1356,7 +1356,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         p[5] = SCE_GIF_PACKED_AD;
         p += 6;
         if (info->Unknown24 > 0) {
-            int tbp1 = info->Unknown28[0] +
+            int tbp1 = info->mTexAddr +
                        (texLevelSize(info, 0) >> shift);
             int tbp2 = tbp1 + (texLevelSize(info, 1) >> shift);
             int tbp3 = tbp2 + (texLevelSize(info, 2) >> shift);
@@ -1376,20 +1376,20 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         }
         p[0] = *reinterpret_cast<unsigned long*>(&info->mTex1);
         p[1] = tex1Reg;
-        int clut = info->Unknown28[1];
+        int clut = info->mCLUTAddr;
         int cbp = 0;
         if (clut >= 0) {
             Unknown1F54 = id;
             cbp = clut;
         }
         p[2] = *reinterpret_cast<unsigned long*>(&info->mTex0) |
-               (static_cast<unsigned long>(info->Unknown28[0]) | (static_cast<unsigned long>(cbp) << 37));
+               (static_cast<unsigned long>(info->mTexAddr) | (static_cast<unsigned long>(cbp) << 37));
         p[3] = tex0Reg;
         p += 4;
     } else if (Unknown1F54 != id) {
         // Already bound: only reload the clut through TEX2.
         tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
-        if (info->Unknown28[1] >= 0) {
+        if (info->mCLUTAddr >= 0) {
             Unknown1F54 = id;
             p[0] = DMA_TAG_CNT | 3;
             p[1] = 0;                  // VIF NOP
@@ -1398,7 +1398,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
             p[4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
             p[5] = SCE_GIF_PACKED_AD;
             p[6] = *reinterpret_cast<unsigned long*>(&info->mTex0) |
-                   (static_cast<unsigned long>(info->Unknown28[1]) << 37);
+                   (static_cast<unsigned long>(info->mCLUTAddr) << 37);
             p[7] = context == 0 ? 0x16 : 0x17; // TEX2_1 or TEX2_2
             p += 8;
         }
@@ -1412,7 +1412,7 @@ INCLUDE_ASM("render/bxps2tex", EvictTexture__10cPS2TexMani);
 void cPS2TexMan::EvictTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
-    if (info->Unknown28[0] != -1) {
+    if (info->mTexAddr != -1) {
         if (info->Unknown0C != 9)
             mTexMem.freeTexture(id);
         else

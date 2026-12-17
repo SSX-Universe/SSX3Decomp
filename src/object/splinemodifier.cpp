@@ -317,7 +317,7 @@ INCLUDE_ASM("object/splinemodifier", allocNodes__20cMultiSplineModifier);
 void cMultiSplineModifier::allocNodes()
 {
     t4Matrix*& animMats = AnimMats; // retail takes the member's address before the allocation
-    animMats = new ("MultiAnimMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    animMats = new ("MultiAnimMats", 0x20000000, 0) t4Matrix[Instance->m_Model.m_pModel->m_iNumMeshes];
     tMultiNode*& nodes = Nodes;
     nodes = new ("MultiNodes", 0xA0000000, 0) tMultiNode[NumModels];
     NodeInst = new ("NodeInsts", 0x20000000, 0) tInstanceRecord*[NumModels];

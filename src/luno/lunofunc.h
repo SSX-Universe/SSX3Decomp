@@ -10,13 +10,14 @@ namespace luno {
 // A compiled script chunk's header (PSP layout).
 struct tChunkHeader {
     /* 0x0 */ int Signature;
-    /* 0x4 */ int FunctionOffset; // from the header to the function area (tLunoFunctionArea)
+    /* 0x4 */ int FunctionOffset; // from the header to the function area (tFunctionRecord)
     /* 0x8 */ int LiteralOffset;
     /* 0xC */ int ChunkSize;
 };
 
-// One function's entry in a chunk's function area (unnamed); entry 0 starts the area. Size 0x10.
-struct tLunoFunctionArea {
+// One function's entry in a chunk's function area; entry 0 starts the area. Size 0x10. The type name is July 17's
+// (cLunoFunc::init asserts "funcNum < (chunk->LiteralOffset - chunk->FunctionOffset) / (int)sizeof(tFunctionRecord)").
+struct tFunctionRecord {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Start;        // its first instruction (an index into the code after the header)
     /* 0x8 */ int NumRegisters; // the VM registers cLunoVM::run allocates

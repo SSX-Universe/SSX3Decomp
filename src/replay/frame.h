@@ -17,8 +17,9 @@ struct tReplayFrameType {
     /* 0x3 */ unsigned char Chapter;
 };
 
+// The tag that starts each saved block (PSP name; July 17 asserts "tmp.SaveType == kSaveReplayFrame").
 struct tReplaySaveType {
-    /* 0x0 */ int Type;
+    /* 0x0 */ int SaveType;
 };
 
 // The saved form of a replay frame (PSP names; the PS2 has four rankings and no HighlightEndTick).

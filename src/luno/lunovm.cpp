@@ -266,7 +266,7 @@ INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLu
 void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, cLunoVar& result)
 {
     const tChunkHeader* chunk = func.getChunk();
-    const tLunoFunctionArea* functions = reinterpret_cast<const tLunoFunctionArea*>(
+    const tFunctionRecord* functions = reinterpret_cast<const tFunctionRecord*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
     Registers[0] = table;
@@ -281,7 +281,7 @@ INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLu
 void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, const cLunoVar& arg, cLunoVar& result)
 {
     const tChunkHeader* chunk = func.getChunk();
-    const tLunoFunctionArea* functions = reinterpret_cast<const tLunoFunctionArea*>(
+    const tFunctionRecord* functions = reinterpret_cast<const tFunctionRecord*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
     Registers[0] = table;
@@ -351,7 +351,7 @@ union tLunoWord {
 void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& result)
 {
     const char* chunk = reinterpret_cast<const char*>(func.getChunk());
-    const tLunoFunctionArea* entry = reinterpret_cast<const tLunoFunctionArea*>(
+    const tFunctionRecord* entry = reinterpret_cast<const tFunctionRecord*>(
         chunk + func.getChunk()->FunctionOffset);
     entry += func.FuncNum;
     const unsigned int* code = reinterpret_cast<const unsigned int*>(chunk + sizeof(tChunkHeader));

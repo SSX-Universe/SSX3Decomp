@@ -158,7 +158,7 @@ INCLUDE_ASM("object/railmodifier", buildXform__13cRailModifier);
 // Builds the inverse of the transform of the instance (or of one of its meshes) and makes the octree node.
 void cRailModifier::buildXform()
 {
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     if (Mesh < 0) {
         XForm = Instance->m_fmTransform;

@@ -18,23 +18,23 @@ INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeM
 #ifdef SKIP_ASM
 // Sets up the flying pieces of an instance: each mesh starts at its place in the world (under the parent node,
 // or under the root instance data names) and gets its pose, then init picks the spins and velocities.
-cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* data,
-                             const tCollideInfo* collide, cInstanceNode* parent)
+cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* mdata,
+                              const tCollideInfo* collide, cInstanceNode* parent)
     : cInstanceNode(id, ATYPE_MESHANIM, instance)
 {
-    Type = data->Type;
-    Life = data->Life;
-    FadeTime = data->FadeTime;
-    Drag = data->Drag;
-    AngVel = deg2rad(data->AngVel) * cObjectInterface::getUpdateTime();
+    Type = mdata->Type;
+    Life = mdata->Life;
+    FadeTime = mdata->FadeTime;
+    Drag = mdata->Drag;
+    AngVel = deg2rad(mdata->AngVel) * cObjectInterface::getUpdateTime();
 
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* pModel = Instance->m_Model.m_pModel;
     t4Matrix local[24];
     const t4Matrix* rootMat = &Instance->m_fmTransform;
     const t4Matrix* mats = local;
     cInstanceNode* root = parent;
-    if (data->RootInstId != tResourceID::Invalid()) {
-        tInstanceRecord* rootInst = cObjectInterface::getWorld()->getInstanceResource(data->RootInstId);
+    if (mdata->RootInstId != tResourceID::Invalid()) {
+        tInstanceRecord* rootInst = cObjectInterface::getWorld()->getInstanceResource(mdata->RootInstId);
         if (rootInst && rootInst->m_pActiveNode) {
             root = rootInst->m_pActiveNode;
         }
@@ -43,16 +43,16 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
         rootMat = root->getRootTransform();
         if (root->hasAnimMats()) {
             mats = root->getAnimMats();
-            if (data->RootMesh != -1) {
-                rootMat = &mats[data->RootMesh];
+            if (mdata->RootMesh != -1) {
+                rootMat = &mats[mdata->RootMesh];
                 mats = local;
             }
         }
     }
     if (mats == local) {
-        tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+        tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(pModel->m_MeshHeirarchy);
         t4Vector scale(Instance->m_fScale, Instance->m_fScale, Instance->m_fScale, 1.0f);
-        for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        for (int i = 0; i < pModel->m_iNumMeshes; i++, mesh++) {
             if (mesh->m_iParentID != -1) {
                 local[i] = animscalemult(local[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
             } else {
@@ -60,7 +60,7 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
             }
         }
     }
-    for (int i = 0; i < model->m_iNumMeshes; i++) {
+    for (int i = 0; i < pModel->m_iNumMeshes; i++) {
         tPose pose(mats[i]);
         Qrot[i] = *reinterpret_cast<tQuaternion*>(&pose.Q);
         Pos[i] = pose.P;
@@ -68,10 +68,10 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
     if (parent) {
         delete parent;
     }
-    Disperse = t4Vector(data->DisperseX, data->DisperseY, data->DisperseZ, 0.0f);
-    InitVel = t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f);
+    Disperse = t4Vector(mdata->DisperseX, mdata->DisperseY, mdata->DisperseZ, 0.0f);
+    InitVel = t4Vector(mdata->VelX, mdata->VelY, mdata->VelZ, 0.0f);
     if (collide) {
-        InitVel += collide->Direct * fabsf(collide->Vel) * data->VelScale;
+        InitVel += collide->Direct * fabsf(collide->Vel) * mdata->VelScale;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~2U) | 4;
     Instance->m_iFlags &= ~0x60U;
@@ -101,7 +101,7 @@ INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 // spread of up to Disperse per second (x and y in either direction).
 void cMeshAnimNode::init()
 {
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     for (int i = 0; i < model->m_iNumMeshes; i++) {
         Angle[i] = AngVel * frand(0.5f, 1.0f);
         Axis[i] = t4Vector(frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), 0.0f);
@@ -136,7 +136,7 @@ void cMeshAnimNode::update()
         }
     }
     if (Life > 0.0f) {
-        tModelRecord* model = Instance->m_pModel;
+        tModelRecord* model = Instance->m_Model.m_pModel;
         for (int i = 0; i < model->m_iNumMeshes; i++) {
             float sinHalf;
             float cosHalf;
@@ -195,7 +195,7 @@ void cMeshAnimNode::render()
         return;
     }
     int numMaterials =
-        reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_pModel->m_MaterialBlock)->m_iNumMaterials;
+        reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_Model.m_pModel->m_MaterialBlock)->m_iNumMaterials;
     for (int i = 0; i < numMaterials; i++) {
         const tMaterialBlockRecord* block = reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
         tResourceID id(0xFF, block->m_Materials[i].m_pMaterial->m_sTexture);
@@ -204,7 +204,7 @@ void cMeshAnimNode::render()
         }
     }
     t4Matrix mats[24];
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     for (int j = 0; j < model->m_iNumMeshes; j++) {
         Qrot[j].matrix(mats[j]);
         mats[j].setOffset(Pos[j]);

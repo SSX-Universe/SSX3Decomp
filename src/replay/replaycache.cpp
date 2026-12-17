@@ -185,10 +185,10 @@ INCLUDE_ASM("replay/replaycache", load__12cReplayCachePPc);
 // and the Huffman-coded commands, moving *data past them.
 bool cReplayCache::load(char** data)
 {
-    int header[2];
-    MEM_copy(header, *data, sizeof(header));
-    *data += sizeof(header);
-    RecordCursor = header[1];
+    tReplayCacheSave tmp;
+    MEM_copy(&tmp, *data, sizeof(tmp));
+    *data += sizeof(tmp);
+    RecordCursor = tmp.RecordCursor;
     int size;
     MEM_copy(&size, *data, sizeof(size));
     *data += sizeof(size);

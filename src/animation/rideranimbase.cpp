@@ -969,30 +969,30 @@ void cAIAnimEventMap::initMaps()
 INCLUDE_ASM("animation/rideranimbase", mapAIDToGAD__C15cAIAnimEventMap9tAIAnimIDUi);
 #ifdef SKIP_ASM
 // Picks one of the AI animation's variants that passes the filter, weighted by probability.
-tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filter) const
+tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anim, unsigned int filterMask) const
 {
-    int start = AIDProbVarIndex[anim].StartIndex;
+    int vStart = AIDProbVarIndex[anim].StartIndex;
     int num = AIDProbVarIndex[anim].NumVar;
     if (num == 1) {
-        return AnimProbVar[start].GameAnim;
+        return AnimProbVar[vStart].GAD;
     }
-    int end = start + num;
+    int end = vStart + num;
     int total = 0;
-    for (int i = start; i < end; i++) {
-        if ((AnimProbVar[i].Filter & filter) == filter) {
-            total += AnimProbVar[i].Prob;
+    for (int i = vStart; i < end; i++) {
+        if ((AnimProbVar[i].FilterMask & filterMask) == filterMask) {
+            total += AnimProbVar[i].ChooseProb;
         }
     }
     int pick = _AIrand() % total;
-    for (int i = start; i < end; i++) {
-        if ((AnimProbVar[i].Filter & filter) == filter) {
-            pick -= AnimProbVar[i].Prob;
+    for (int i = vStart; i < end; i++) {
+        if ((AnimProbVar[i].FilterMask & filterMask) == filterMask) {
+            pick -= AnimProbVar[i].ChooseProb;
             if (pick <= 0) {
-                return AnimProbVar[i].GameAnim;
+                return AnimProbVar[i].GAD;
             }
         }
     }
-    return AnimProbVar[end - 1].GameAnim;
+    return AnimProbVar[end - 1].GAD;
 }
 #endif
 

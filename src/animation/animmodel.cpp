@@ -85,9 +85,9 @@ cAnimModel::~cAnimModel()
 
 INCLUDE_ASM("animation/animmodel", init__10cAnimModelii);
 #ifdef SKIP_ASM
-void cAnimModel::init(int maxModelParts, int maxModelVariants)
+void cAnimModel::init(int maxModels, int maxModelVariants)
 {
-    MaxModelParts = maxModelParts;
+    MaxModelParts = maxModels;
     MaxModelVariants = maxModelVariants;
     ModelRefs = new ("ModelRefs", 0, 0) tModelPartRef[MaxModelParts];
     MEM_fill(ModelRefs, 0, MaxModelParts * sizeof(tModelPartRef));
@@ -99,13 +99,13 @@ void cAnimModel::init(int maxModelParts, int maxModelVariants)
 INCLUDE_ASM("animation/animmodel", addModelPartLOD__10cAnimModeliP15tMdfModelHeaderi);
 #ifdef SKIP_ASM
 // Adds a part's model as one variant of one level of detail, making the part first if it's new.
-void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
+void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* modelPart, int variant)
 {
-    char* data = reinterpret_cast<char*>(header + 1);
+    char* data = reinterpret_cast<char*>(modelPart + 1);
     for (int i = 0; i < NumModelParts; i++) {
-        if (ModelRefs[i].PartID == header->mPartId) {
+        if (ModelRefs[i].PartID == modelPart->mPartId) {
             ModelRefs[i].ModelLOD[lod].IsEnabled = 1;
-            ModelRefs[i].ModelLOD[lod].Variants[variant].Header = header;
+            ModelRefs[i].ModelLOD[lod].Variants[variant].Header = modelPart;
             ModelRefs[i].ModelLOD[lod].Variants[variant].Data = data;
             return;
         }
@@ -115,17 +115,17 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
             new ("ModelVariant", 0, 0) tModelPartVariant[MaxModelVariants];
         MEM_fill(ModelRefs[NumModelParts].ModelLOD[j].Variants, 0, MaxModelVariants * sizeof(tModelPartVariant));
     }
-    ModelRefs[NumModelParts].PartID = header->mPartId;
+    ModelRefs[NumModelParts].PartID = modelPart->mPartId;
     ModelRefs[NumModelParts].ModelLOD[lod].IsEnabled = 1;
-    ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Header = header;
+    ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Header = modelPart;
     ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Data = data;
-    ModelRefs[NumModelParts].Bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
-    ModelRefs[NumModelParts].Unknown40 = data + header->mOffsetVerts;
-    ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tMdfHotSpot*>(data + header->mOffsetHotSpots);
-    ModelRefs[NumModelParts].NumBones = header->mNumBones;
-    ModelRefs[NumModelParts].NumHotSpots = header->mNumHotSpots;
-    ModelRefs[NumModelParts].NumMorphTargs = header->mNumMorphTargs;
-    ModelRefs[NumModelParts].Variant = variant;
+    ModelRefs[NumModelParts].Bones = reinterpret_cast<tMdfBone*>(data + modelPart->mOffsetBones);
+    ModelRefs[NumModelParts].Unknown40 = data + modelPart->mOffsetVerts;
+    ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tMdfHotSpot*>(data + modelPart->mOffsetHotSpots);
+    ModelRefs[NumModelParts].NumBones = modelPart->mNumBones;
+    ModelRefs[NumModelParts].NumHotSpots = modelPart->mNumHotSpots;
+    ModelRefs[NumModelParts].NumMorphTargs = modelPart->mNumMorphTargs;
+    ModelRefs[NumModelParts].ActiveVariant = variant;
     NumModelParts++;
 }
 #endif
@@ -445,7 +445,7 @@ void cAnimModel::setModelPartVariant(int partID, int variant)
         return;
     }
     tModelPartRef* ref = &ModelRefs[index];
-    ref->Variant = variant;
+    ref->ActiveVariant = variant;
     AllEnabledPartsMask |= ref->PartMask;
     for (int i = 0; i < 4; i++) {
         ref->ModelLOD[i].IsEnabled = 1;
@@ -979,17 +979,17 @@ INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 void cAnimModel::render(int lod, bool unknown2, bool unknown3)
 {
     cGraphicsMan* graphics = GrMan;
-    static t4Matrix sMatrices[64];
+    static t4Matrix matlist[64];
     for (int bone = 0; bone < TotalBones; bone++) {
         t4Matrix* scaled = SkelMatricesScaled;
-        sMatrices[bone] = InvDefaultMatrices[bone] * scaled[bone];
+        matlist[bone] = InvDefaultMatrices[bone] * scaled[bone];
     }
     if (AllowVariance) {
         for (int i = 0; i < NumModelParts; i++) {
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
-                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].Variant];
+                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].ActiveVariant];
                 if (variant->Header) {
-                    graphics->GenerateBlendedMatrices(sMatrices, 0, variant->BlendTable.Table,
+                    graphics->GenerateBlendedMatrices(matlist, 0, variant->BlendTable.Table,
                                                       variant->BlendTable.NumEntries, 0);
                     graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
                                             ModelRefs[i].PartID == 2 ? unknown2 : unknown3, 0);
@@ -997,7 +997,7 @@ void cAnimModel::render(int lod, bool unknown2, bool unknown3)
             }
         }
     } else {
-        graphics->GenerateBlendedMatrices(sMatrices, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
+        graphics->GenerateBlendedMatrices(matlist, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
         for (int i = 0; i < NumModelParts; i++) {
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
                 tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
@@ -1017,18 +1017,18 @@ INCLUDE_ASM("animation/animmodel", rendershadow__10cAnimModeliRC5tARGBT2);
 // shade (the shadow colours; cRider::RenderShadow passes them).
 void cAnimModel::rendershadow(int lod, const tARGB& shade12, const tARGB& shade)
 {
-    static t4Matrix sMatrices[64];
+    static t4Matrix matlist[64];
     cGraphicsMan* graphics = GrMan;
     for (int bone = 0; bone < TotalBones; bone++) {
         t4Matrix* skel = SkelMatrices;
-        sMatrices[bone] = InvDefaultMatrices[bone] * skel[bone];
+        matlist[bone] = InvDefaultMatrices[bone] * skel[bone];
     }
     if (AllowVariance) {
         for (int i = 0; i < NumModelParts; i++) {
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
-                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].Variant];
+                tModelPartVariant* variant = &ModelRefs[i].ModelLOD[lod].Variants[ModelRefs[i].ActiveVariant];
                 if (variant->Header) {
-                    graphics->GenerateBlendedMatrices(sMatrices, 0, variant->BlendTable.Table,
+                    graphics->GenerateBlendedMatrices(matlist, 0, variant->BlendTable.Table,
                                                       variant->BlendTable.NumEntries, 0);
                     bool useShade12 = ModelRefs[i].PartID == 1 || ModelRefs[i].PartID == 2;
                     graphics->DrawCharShadowModel(variant->Header, variant->Data, useShade12 ? shade12 : shade);
@@ -1036,7 +1036,7 @@ void cAnimModel::rendershadow(int lod, const tARGB& shade12, const tARGB& shade)
             }
         }
     } else {
-        graphics->GenerateBlendedMatrices(sMatrices, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
+        graphics->GenerateBlendedMatrices(matlist, 0, MatrixTable[lod].Table, MatrixTable[lod].NumEntries, 0);
         for (int i = 0; i < NumModelParts; i++) {
             if (ModelRefs[i].ModelLOD[lod].IsEnabled) {
                 tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;

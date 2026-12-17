@@ -19,7 +19,7 @@ INCLUDE_ASM("render/vifpacket", openUnpack__10cDMABufferiiii);
 #ifdef SKIP_ASM
 void cDMABuffer::openUnpack(int writeLength, int cycleLength, int format, int vuAddr)
 {
-    char* ptr = Ptr;
+    char* ptr = m_dmabuffer;
     UnpackStart = ptr;
     m_mode = 1;
     m_cyclelength = cycleLength;
@@ -27,7 +27,7 @@ void cDMABuffer::openUnpack(int writeLength, int cycleLength, int format, int vu
     m_writelength = writeLength;
     m_unpackformattype = format;
     UseTops = vuAddr != 0;
-    Ptr = ptr + 0x10;
+    m_dmabuffer = ptr + 0x10;
 }
 #endif
 
@@ -48,7 +48,7 @@ void cDMABuffer::closeUnpack(int count)
     int n;
     int requested = count;
     if (requested < 0) {
-        n = Ptr - UnpackStart - 16;
+        n = m_dmabuffer - UnpackStart - 16;
         switch (m_unpackformattype) {
         case 0:
             n /= 4;

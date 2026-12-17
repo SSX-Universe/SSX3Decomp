@@ -182,7 +182,7 @@ void cCrowdMan2d::setCrowdMaterial(tResourceID id, int mesh, int context)
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(id);
     if (instance != 0) {
-        tModelRecord* model = instance->m_pModel;
+        tModelRecord* model = instance->m_Model.m_pModel;
         tMaterialID* list = reinterpret_cast<tMaterialBlockRecord*>(instance->m_MaterialBlock)->m_Materials;
         tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
         if (mesh < model->m_iNumMeshes) {

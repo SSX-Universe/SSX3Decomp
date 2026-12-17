@@ -15,7 +15,7 @@ struct cMeshAnimNodeState {
 class cMeshAnimNode : public cInstanceNode, public cMeshAnimNodeState {
 public:
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* data, const tCollideInfo* collide,
+    cMeshAnimNode(const int id, tInstanceRecord* instance, struct tMakeMeshAnimData* mdata, const tCollideInfo* collide,
                   cInstanceNode* parent);
     cMeshAnimNode(const int id, cBxReplayFrame* data);
     virtual ~cMeshAnimNode();

@@ -348,8 +348,8 @@ void cPS2DeferManager::Clear()
     copyDrawState(mCurDrawState, sDrawState::s_defaultDrawState);
     mCurViewState = -1;
     mActivePortIndex = -1;
-    mNumViewStates = 0;
-    mNumPorts = 0;
+    mIndexView = 0;
+    mIndexPort = 0;
 }
 #endif
 
@@ -488,13 +488,13 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
             for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->mImmState) {
                 short id = static_cast<short>(entry->TexKey.Value);
                 if (id >= 0) {
-                    gTexUsage[id].Frame = index;
-                    gTexUsage[id].Count++;
+                    mTexStats[id].Frame = index;
+                    mTexStats[id].Count++;
                 }
                 id = static_cast<short>(entry->TexKey.Value >> 16);
                 if (id >= 0) {
-                    gTexUsage[id].Frame = index;
-                    gTexUsage[id].Count++;
+                    mTexStats[id].Frame = index;
+                    mTexStats[id].Count++;
                 }
                 index++;
             }

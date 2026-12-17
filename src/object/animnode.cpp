@@ -18,7 +18,7 @@ cAnimNode::cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance,
 {
     cInstanceNode* node = this; // retail keeps the base pointer for the Instance reads
     t4Matrix*& animMats = AnimMats;
-    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_pModel->m_iNumMeshes];
+    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_Model.m_pModel->m_iNumMeshes];
     setAnimMeshCache();
     float startTime = 0.0f;
     if (AnimFrames) {
@@ -42,7 +42,7 @@ cAnimNode::cAnimNode(const int id, cBxReplayFrame* data)
 {
     cInstanceNode* node = this; // retail keeps the base pointer for the Instance read
     t4Matrix*& animMats = AnimMats; // and takes the member's address before the allocation
-    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_pModel->m_iNumMeshes];
+    animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[node->Instance->m_Model.m_pModel->m_iNumMeshes];
     setAnimMeshCache();
     data->read(reinterpret_cast<char*>(static_cast<cAnimNodeState*>(this)), sizeof(cAnimNodeState));
     // The tag word that writeToReplayFrame writes.
@@ -79,7 +79,7 @@ INCLUDE_ASM("object/animnode", makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix);
 void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
 {
     const t4Matrix* top = root; // the top meshes' parent (a copy, which gives retail's stack slots)
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     float s = Instance->m_fScale;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     t4Vector scale;
@@ -149,7 +149,7 @@ INCLUDE_ASM("object/animnode", setAnimMeshCache__9cAnimNode);
 // Makes an animation frame for every mesh of the model that is animated.
 void cAnimNode::setAnimMeshCache()
 {
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     NumAnimMeshes = 0;
     int i;
@@ -226,7 +226,7 @@ void cAnimNode::updateMeshVelocity()
     if (isRootTransformDirty()) {
         updateRootTransform();
     }
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     int frame = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {

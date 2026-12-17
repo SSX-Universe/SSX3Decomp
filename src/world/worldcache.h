@@ -8,12 +8,7 @@
 #include "world/worldview.h"
 #include "world/streamman.h"
 
-// Where a resource streams from (PSP names and layout). Size 0x4.
-struct tStreamMap {
-    /* 0x0 */ unsigned char m_uiLocked;
-    /* 0x1 */ unsigned char m_uiSectionID;
-    /* 0x2 */ short m_iHullID;
-};
+// tStreamMap is in object/instancenode.h.
 
 // A loaded surface patch. Only the members decompiled code uses are declared (PSP _tPSPPatch names).
 struct tPatchRecord {
@@ -404,11 +399,11 @@ public:
 inline bool cWorld::isValid(tInstanceRecord* instance)
 {
     cWorldCache* cache = m_pWorldCache;
-    if (instance->Unknown7D == 0xFF) { // no section
+    if (instance->m_SMap.m_uiSectionID == 0xFF) { // no section
         return true;
     }
-    if (cache->m_WorldView.isSectionIDActive(instance->Unknown7D)) {
-        return cache->m_HullPages[instance->Unknown7E].m_State == cWorldCache::kHullPage_Active;
+    if (cache->m_WorldView.isSectionIDActive(instance->m_SMap.m_uiSectionID)) {
+        return cache->m_HullPages[instance->m_SMap.m_iHullID].m_State == cWorldCache::kHullPage_Active;
     }
     return false;
 }
