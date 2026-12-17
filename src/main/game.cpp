@@ -347,9 +347,9 @@ void cGame::load()
         AI->setPodiumActorList(reinterpret_cast<tReplayManSaveHeader*>(save->getGameReplayBuffer())->PodiumActorList);
         int mode = race->getGameMode();
         int event = race->getGameEvent();
-        if (mode != 4 && (mode != 5 || event == 4) && (mode != 6 || event == 5)) {
+        if (mode != kGAMEMODE_FREERIDE && (mode != kGAMEMODE_TIMECHALLENGE || event == kGAMEEVENT_RIVALTIME) && (mode != kGAMEMODE_PNTSCHALLENGE || event == kGAMEEVENT_RIVALPOINTS)) {
             if (AI->NumberOfComputersAllocated == 0) {
-                if (mode == 0) {
+                if (mode == kGAMEMODE_RACE) {
                     AI->initAIActors(0);
                 } else {
                     AI->initAIActors(2);

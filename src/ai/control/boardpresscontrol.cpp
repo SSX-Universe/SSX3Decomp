@@ -118,14 +118,14 @@ bool cBoardPressControl::checkAirMotion()
     int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
     if (State == kBP_IntoAir) {
         bool done = false;
-        if (anim == 0x25 || anim == 0x26) {
+        if (anim == kAID_TailPivotL || anim == kAID_TailPivotR) {
             {
                 cRider* rider = this;
                 rider->BoardPressPivot.Terminus = 0.0f;
                 rider->BoardPressPivot.Rate = rider->TimeWarp * (1.5f * (1.0f / 60.0f));
             }
             done = EA::Math::fAbs(BoardPressPivot.Value) <= 0.15f;
-        } else if (anim == 0x1D || anim == 0x1E) {
+        } else if (anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
             if (BoardPressPivot.Value < 0.0f) {
                 cRider* rider = this;
                 rider->BoardPressPivot.Terminus = -1.0f;
@@ -146,7 +146,7 @@ bool cBoardPressControl::checkAirMotion()
         setControlState(CS_Spin);
         return true;
     }
-    if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+    if (anim == kAID_TailPivotL || anim == kAID_TailPivotR || anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
         State = kBP_IntoAir;
     } else {
         if (PressMode == kPM_Nose) {
@@ -373,7 +373,7 @@ bool cBoardPressControl::checkForPivot(const tBoardPressCmd& cmd)
 
         int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
         bool pivoting = false;
-        if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+        if (anim == kAID_TailPivotL || anim == kAID_TailPivotR || anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
             pivoting = true;
         }
 

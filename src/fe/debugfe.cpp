@@ -677,7 +677,7 @@ void cDebugMenuScreen::update()
             newRace->submit();
             int event = newRace->getGameEvent();
             if (!newRace->setGameEvent(static_cast<eBEGameEvent>(event))) {
-                for (event = (event + 1) % 14; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
+                for (event = (event + 1) % kGAMEEVENT_NUM; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
                      event = (event + 1) % 14) {
                 }
                 newRace->submit();
@@ -727,7 +727,7 @@ void cDebugMenuScreen::update()
                     newRace->submit();
                     int event = newRace->getGameEvent();
                     if (!newRace->setGameEvent(static_cast<eBEGameEvent>(event))) {
-                        for (event = (event + 1) % 14; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
+                        for (event = (event + 1) % kGAMEEVENT_NUM; !newRace->setGameEvent(static_cast<eBEGameEvent>(event));
                              event = (event + 1) % 14) {
                         }
                         newRace->submit();

@@ -91,7 +91,7 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
     int newLevel = tick / 5;
     int result = newLevel;
     if (level < result) {
-        if (attacker == 0 && cBELibrary::raceDB.cGamePath == 0) {
+        if (attacker == 0 && cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
             postAggressionMessage(other, tick);
         }
         switch (state) {
@@ -150,7 +150,7 @@ void cBEAggressionInterface::regressAggression()
                 tick = 0;
             }
             int level = tick / 5;
-            if (cBELibrary::raceDB.cGamePath == 0) {
+            if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
                 postAggressionMessage(other, tick);
             }
             switch (state) {

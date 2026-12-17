@@ -520,7 +520,7 @@ void cGMRaceHandler::init()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int singleEvent = race->getGamePath();
-    if (singleEvent != 0 && cGameModeHandler::pManager->iHeatNum != 3) {
+    if (singleEvent != kGAMEPATH_WORLDCIRCUIT && cGameModeHandler::pManager->iHeatNum != 3) {
         cGameModeHandler::pManager->iHeatNum = 3;
         bHeat3Ready = 0;
     }
@@ -581,7 +581,7 @@ void cGMRaceHandler::init()
         cGameModeHandler::pManager->iSimAI = 0;
         cGameModeHandler::pManager->bIsLastHeat = true;
         if (bHeat3Ready == 0) {
-            if (singleEvent != 0) {
+            if (singleEvent != kGAMEPATH_WORLDCIRCUIT) {
                 buildHeatRosters();
                 cGameModeHandler::pManager->iHeatNum = 1;
                 setHeatRoster();

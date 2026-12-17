@@ -261,13 +261,13 @@ void cOVStateManager::gotoOverlay(eGFState state)
         mShowPeakPassOverlay = false;
         if (cBESaveInterface::bDoReplay) {
             overlay = 0x11;
-        } else if (gameMode == 4) {
+        } else if (gameMode == kGAMEMODE_FREERIDE) {
             setStatus(kOVSTATUS_EXIT);
         } else {
             setStatus(kOVSTATUS_IDLE);
-            if (gameEvent == 0) {
+            if (gameEvent == kGAMEEVENT_RACE) {
                 overlay = 8;
-            } else if (gamePath == 2) {
+            } else if (gamePath == kGAMEPATH_MULTIPLAYER) {
                 overlay = 0x15;
             } else if (static_cast<unsigned int>(gameEvent - 4) <= 7) {
                 overlay = 0x14;
@@ -278,7 +278,7 @@ void cOVStateManager::gotoOverlay(eGFState state)
         break;
     case kGFSM_PostEvent: {
         SSXApp->getBE()->getInterface(kInt_Network);
-        if (gameMode == 4) {
+        if (gameMode == kGAMEMODE_FREERIDE) {
             setStatus(kOVSTATUS_GOTOMAP);
             return;
         }
@@ -302,17 +302,17 @@ void cOVStateManager::gotoOverlay(eGFState state)
         }
         // Built up as values: retail tests each event with xori/beqz rather than a range check.
         bool autoReplay = false;
-        bool peakEvent = gameEvent == 6;
+        bool peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK1;
         if (!peakEvent) {
-            peakEvent = gameEvent == 7;
+            peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK2;
             if (!peakEvent) {
-                peakEvent = gameEvent == 8;
+                peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK3;
                 if (!peakEvent) {
-                    peakEvent = gameEvent == 9;
+                    peakEvent = gameEvent == kGAMEEVENT_POINTS_PEAK1;
                     if (!peakEvent) {
-                        peakEvent = gameEvent == 10;
+                        peakEvent = gameEvent == kGAMEEVENT_POINTS_PEAK2;
                         if (!peakEvent) {
-                            autoReplay = gameEvent != 11;
+                            autoReplay = gameEvent != kGAMEEVENT_POINTS_PEAK3;
                         }
                     }
                 }

@@ -403,32 +403,32 @@ bool cOVState_REWARDS::onGainTransition(bool gained)
         int event = race->getGameEvent();
         int mode = race->getGameMode();
         switch (event) {
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
+        case kGAMEEVENT_TIME_PEAK1:
+        case kGAMEEVENT_TIME_PEAK2:
+        case kGAMEEVENT_TIME_PEAK3:
+        case kGAMEEVENT_POINTS_PEAK1:
+        case kGAMEEVENT_POINTS_PEAK2:
+        case kGAMEEVENT_POINTS_PEAK3:
             strcpy(line, getPeakEventName(event));
             break;
-        case 5:
+        case kGAMEEVENT_RIVALPOINTS:
             strcpy(format, "%S - Jam");
             sprintf(line, format, race->getLocationName());
             break;
         default: {
             unsigned short* caps = 0;
             switch (mode) {
-            case 0:
-            case 5:
+            case kGAMEMODE_RACE:
+            case kGAMEMODE_TIMECHALLENGE:
                 caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
                 break;
-            case 1:
+            case kGAMEMODE_SLOPESTYLE:
                 caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
                 break;
-            case 2:
+            case kGAMEMODE_BIGAIR:
                 caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
                 break;
-            case 3:
+            case kGAMEMODE_HALFPIPE:
                 caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
                 break;
             }

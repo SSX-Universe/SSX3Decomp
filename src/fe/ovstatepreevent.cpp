@@ -465,7 +465,7 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
         break;
     }
     const char* format = "%s - %s";
-    if (mode == 6) {
+    if (mode == kGAMEMODE_PNTSCHALLENGE) {
         sprintf(line, "%s - Jam", location);
     } else {
         sprintf(line, format, location, caps);
@@ -484,7 +484,7 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
         showObjSafe("obj2");
         showObjSafe("bullet2");
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("obj2")));
-        if (mode == 1) {
+        if (mode == kGAMEMODE_SLOPESTYLE) {
             text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointAndMulti"));
         } else {
             text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointIcons"));
@@ -506,21 +506,21 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
     sprintf(versus, versusFormat, riderName);
     static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("vs")))->setUnicodeString(versus);
 
-    if (mode == 2 || mode == 3) {
+    if (mode == kGAMEMODE_BIGAIR || mode == kGAMEMODE_HALFPIPE) {
         hideObjSafe("screendata1");
-    } else if (mode == 5 || mode == 6) {
+    } else if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
         hideObjSafe("screendata");
         hideObjSafe("screendata1");
     }
 
-    if (event == 4) {
+    if (event == kGAMEEVENT_RIVALTIME) {
         objective->setUnicodeStringByID(GetHashValue32("kT_HELPFirstToBottom"));
     } else {
         objective->setUnicodeStringByID(GetHashValue32("kT_OVRCMNBeatOppMaxTrick"));
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScoreLabel")));
-    if (event == 4 || event == 0) {
+    if (event == kGAMEEVENT_RIVALTIME || event == kGAMEEVENT_RACE) {
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNRecordTime"));
         int best = score->getCurrentHighScore(0);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("topScore")));

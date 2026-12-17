@@ -778,27 +778,27 @@ void cFEStateBraggingRights::onCreateScreen()
     int gameEvent = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent();
     int enable = 0;
     switch (gameEvent) {
-    case 0:
+    case kGAMEEVENT_RACE:
         numOptions = 6;
         mpGameEventMapping = kRaceBraggingOptions;
         break;
-    case 1:
+    case kGAMEEVENT_SLOPESTYLE:
         numOptions = 7;
         mpGameEventMapping = kSlopestyleBraggingOptions;
         break;
-    case 3:
+    case kGAMEEVENT_BIGAIR:
         numOptions = 7;
         mpGameEventMapping = kBigAirBraggingOptions;
         break;
-    case 2:
+    case kGAMEEVENT_SUPERPIPE:
         numOptions = 7;
         mpGameEventMapping = kSuperpipeBraggingOptions;
         break;
-    case 4:
+    case kGAMEEVENT_RIVALTIME:
         numOptions = 5;
         mpGameEventMapping = kRivalTimeBraggingOptions;
         break;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         numOptions = 7;
         mpGameEventMapping = kRivalPointsBraggingOptions;
         break;

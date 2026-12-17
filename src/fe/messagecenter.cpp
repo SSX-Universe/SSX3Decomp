@@ -1363,7 +1363,7 @@ bool canPostMessage(int titleId, int messageId)
         return false;
     }
     int event = newRace->getGameEvent();
-    if (event == 6 || event == 9) {
+    if (event == kGAMEEVENT_TIME_PEAK1 || event == kGAMEEVENT_POINTS_PEAK1) {
         return false;
     }
     return static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getHelpDone(0) == 0;

@@ -1560,8 +1560,8 @@ void cSSXAudio::PlayDJBanter(int shortList)
                     location = track == 2 ? 0xF : 0x10;
                 }
                 cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-                bool first = reward->getTrackMedal(0, character, 4, location) != kMEDAL_NONE;
-                bool second = reward->getTrackMedal(0, character, 5, location) != kMEDAL_NONE;
+                bool first = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALTIME, location) != kMEDAL_NONE;
+                bool second = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALPOINTS, location) != kMEDAL_NONE;
                 if (first && second) {
                     Unknown573C |= 8;
                 }

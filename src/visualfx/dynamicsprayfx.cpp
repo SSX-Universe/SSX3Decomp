@@ -758,7 +758,7 @@ void cDynamicSprayFX::update()
     PressSide = 0;
     if (PressMode) {
         int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-        if ((anim >= 23 && anim <= 28) || anim == 37 || anim == 38) {
+        if ((anim >= 23 && anim <= 28) || anim == kAID_TailPivotL || anim == kAID_TailPivotR) {
             PressSide = IsRidingFakie ? -1.0f : 1.0f;
         } else {
             PressSide = IsRidingFakie ? 1.0f : -1.0f;

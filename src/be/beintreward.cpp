@@ -1268,11 +1268,11 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
     eBEMedalID best = static_cast<eBEMedalID>(score->BestMedal);
 
     if (gameEvent == kGAMEEVENT_TIME_PEAK1 || gameEvent == kGAMEEVENT_POINTS_PEAK1) {
-        peak = 0;
+        peak = kPEAK_1;
     } else if (gameEvent == kGAMEEVENT_TIME_PEAK2 || gameEvent == kGAMEEVENT_POINTS_PEAK2) {
-        peak = 1;
+        peak = kPEAK_2;
     } else if (gameEvent == kGAMEEVENT_TIME_PEAK3 || gameEvent == kGAMEEVENT_POINTS_PEAK3) {
-        peak = 2;
+        peak = kPEAK_3;
     }
     cash = econ->getCashReward(medal, location, gameEvent);
 
@@ -1374,19 +1374,19 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         cBEProfileLib* career = reinterpret_cast<cBEProfileLib*>(record);
         if (unlockPlayed) {
             if (trophy == kTROPHY_RACE) {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1TimeRCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2TimeRCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3TimeRCLocked = 0;
                 }
             } else {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1FreeRCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2FreeRCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3FreeRCLocked = 0;
                 }
             }
@@ -1396,19 +1396,19 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         }
         if (unlockCompleted) {
             if (trophy == kTROPHY_RACE) {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1TCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2TCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3TCLocked = 0;
                 }
             } else {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1FCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2FCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3FCLocked = 0;
                 }
             }
