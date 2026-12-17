@@ -312,8 +312,8 @@ int cRider::getEquippedBolts(tCharBolt** bolts)
     int total = db->getNumCharBolts(character);
     tCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < total; i++, bolt++) {
-        int index = career->Unknown288[bolt->BoltID];
-        tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+        int index = career->mpSlotIndex[bolt->BoltID];
+        tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
         if (item->isEquipped()) {
             bolts[count++] = bolt;
         }
@@ -328,7 +328,7 @@ INCLUDE_ASM("ai/rider", populateMdlLoadList__6cRiderPP9tCharBolti);
 void cRider::populateMdlLoadList(tCharBolt** bolts, int count)
 {
     for (int i = 0; i < count; i++, bolts++) {
-        MdlTexLoader->addMdlFile((*bolts)->Unknown28);
+        MdlTexLoader->addMdlFile((*bolts)->ModelPath);
     }
     qsort(MdlTexLoader->LoadList, MdlTexLoader->MdlLoadNum, sizeof(tRiderLoader),
           reinterpret_cast<int (*)(const void*, const void*)>(compareLoadNames));
@@ -347,7 +347,7 @@ void cRider::populateTexLoadList(tCharBolt** bolts, int count)
 
     if (cBELibrary::getCheatCharacterID(AIIndex)) {
         for (int i = 0; i < count; i++) {
-            MdlTexLoader->addTexFile(bolts[i]->Unknown2C);
+            MdlTexLoader->addTexFile(bolts[i]->TexturePath);
         }
     } else {
         int profile = cBEBoltInterface::getProfileIndex(AIIndex);
@@ -388,7 +388,7 @@ void cRider::parsePartsFromBuf(void* buf)
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = bolts[i];
         for (int lod = 0; lod < 4; lod++) {
-            const char* name = bolt->Unknown18[lod];
+            const char* name = bolt->ModelNames[lod];
             if (name) {
                 tMdfModelHeader* part = archive.getModelPart(name);
                 if (part) {

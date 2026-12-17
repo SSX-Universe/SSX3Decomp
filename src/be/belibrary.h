@@ -350,16 +350,16 @@ struct tBEStatDefault {
 
 // One entry of the profile's 525-slot table.
 struct tBEProfileSlot {
-    tBEProfileSlot() : Unknown0(-1), Unknown2(0) {} // retail's static initialiser builds the career slots so
+    tBEProfileSlot() : BoltID(-1), Flags(0) {} // retail's static initialiser builds the career slots so
 
-    /* 0x0 */ short Unknown0; // an ID, -1 for none
-    /* 0x2 */ short Unknown2; // flags
+    /* 0x0 */ short BoltID; // descriptive: the bolt ID, -1 for none
+    /* 0x2 */ short Flags; // descriptive
 
-    bool isEquipped() { return (Unknown2 & 0x10) > 0; } // no source name
-    bool isOwned() { return (Unknown2 & 2) > 0; } // no source name
+    bool isEquipped() { return (Flags & 0x10) > 0; } // no source name
+    bool isOwned() { return (Flags & 2) > 0; } // no source name
 };
 
-// How many entries Unknown288 has (see docs/unnamed_symbols.md).
+// How many entries mpSlotIndex has (see docs/unnamed_symbols.md).
 extern int gTotalNumBolts;
 
 // What one career has collected of one kind at one location (PSP names). Size 0xC.
@@ -450,8 +450,8 @@ class cBEProfileLib {
 public:
     // The character record backupCharProfile saves (PSP name; a cBECharProfileDB there).
     static cBEProfileLib BackupCharProfile;
-    cBEProfileLib() { Unknown288 = 0; } // as the back end's static initialiser builds the records
-    // Frees Unknown288 (0x151368; the PSP's cBECharProfileDB has no destructor).
+    cBEProfileLib() { mpSlotIndex = 0; } // as the back end's static initialiser builds the records
+    // Frees mpSlotIndex (0x151368; the PSP's cBECharProfileDB has no destructor).
     ~cBEProfileLib();
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
@@ -496,20 +496,21 @@ public:
     /* 0x282 */ short RaceDifference; // setDifficultyLevel clears it (PSP mDifference)
     /* 0x284 */ short FreestyleDifficulty; // getDifficultyLevel(false) (descriptive name)
     /* 0x286 */ short FreestyleDifference; // as RaceDifference
-    /* 0x288 */ short* Unknown288; // maps an ID back to its slot in Unknown290; each record keeps its own
-    /* 0x28C */ int Unknown28C; // entries of Unknown290 in use, by its use
-    /* 0x290 */ tBEProfileSlot Unknown290[525];
-    tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
-    tBEProfileSlot* getSlotAt(int index) { return &Unknown290[index]; } // no source names
-    int getSlotIndex(int id) { return Unknown288[id]; } // no source name; the slot of an ID, or -1
-    tBEProfileSlot* getSlots() { return Unknown290; }
-    int getNumSlots() { return Unknown28C; }
+    // Descriptive names (the PSP record keeps its unlocks in other tables).
+    /* 0x288 */ short* mpSlotIndex; // maps a bolt ID back to its slot in mSlots; each record keeps its own
+    /* 0x28C */ int mNumSlots; // entries of mSlots in use, by its use
+    /* 0x290 */ tBEProfileSlot mSlots[525];
+    tBEProfileSlot* getSlot(int id) { return &mSlots[mpSlotIndex[id]]; } // no source name
+    tBEProfileSlot* getSlotAt(int index) { return &mSlots[index]; } // no source names
+    int getSlotIndex(int id) { return mpSlotIndex[id]; } // no source name; the slot of an ID, or -1
+    tBEProfileSlot* getSlots() { return mSlots; }
+    int getNumSlots() { return mNumSlots; }
     // getSlot for an ID that may have no slot (no source name).
     tBEProfileSlot* findSlot(int id)
     {
-        short index = Unknown288[id];
+        short index = mpSlotIndex[id];
         if (index >= 0)
-            return &Unknown290[index];
+            return &mSlots[index];
         return 0;
     }
     /* 0xAC4 */ int mMoney;
@@ -518,24 +519,24 @@ public:
     /* 0xAD0 */ tBETrackScore mScoreStats[26]; // PSP name (cBECharProfileDB)
     /* 0xBA0 */ tBEPeakMedals mPeakMainEventMedals[3];
     /* 0xBB8 */ char mCareerHighlights[8];
-    /* 0xBC0 */ char UnknownBC0;
+    /* 0xBC0 */ char mCharacterID; // descriptive: the character of the record (init sets it)
     /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
-    /* 0xBE6 */ tBEBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
+    /* 0xBE6 */ tBEBAGTData mBAGTData; // descriptive: cBEBAGTInterface::submit stores it
     /* 0xDE4 */ tRiderBest mCareerBests; // written by cBEScoreInterface::processRiderBest
     /* 0xE38 */ tMessageList Messages; // the character's message list
-    /* 0xF08 */ int UnknownF08[8]; // a bit per flag, set from fe/messagecenter
+    /* 0xF08 */ int mMessageFlags[8]; // descriptive: a bit per flag, set from fe/messagecenter
     // No source names. The pointer locals give retail's code.
     bool getFlag(int flag)
     {
         int mask = 1 << (flag % 32);
-        return (UnknownF08[flag / 32] & mask) != 0;
+        return (mMessageFlags[flag / 32] & mask) != 0;
     }
     void setFlag(int flag, bool value)
     {
         int word = flag / 32;
         int bit = flag - word * 32;
-        int* flags = UnknownF08;
+        int* flags = mMessageFlags;
         if (value) {
             int* slot = &flags[word];
             *slot |= 1 << bit;
@@ -544,16 +545,20 @@ public:
             *slot &= ~(1 << bit);
         }
     }
-    /* 0xF28 */ unsigned char UnknownF28[8]; // a bit per award received
+    // A bit per award received (PSP name; unsigned char[4] there, and the PS2's init clears only 4 bytes).
+    /* 0xF28 */ unsigned char mAwardsReceived[8];
     /* 0xF30 */ char bPosters[6]; // owned bits
     /* 0xF36 */ char bTradingCards[15];
     /* 0xF45 */ char bConceptArts[13];
     /* 0xF52 */ char bVideos[1];
     /* 0xF53 */ char bToys[4];
     /* 0xF57 */ char bCheatChars[3]; // owned bits, in tRewardBits in the PSP build
-    /* 0xF5A */ char UnknownF5A[0x16];
-    /* 0xF70 */ unsigned long UnknownF70; // a bit per song bought (64-bit on the EE)
-    /* 0xF78 */ char UnknownF78[0x8]; // starts with a bit per song in the playlist (64 bits)
+    // The song bits, PSP names (tRewardBits); the PSP's bPlayList ends at the same place.
+    /* 0xF5A */ char bOwnedSongList[8];
+    /* 0xF62 */ char bPlayList[8];
+    /* 0xF6A */ char UnknownF6A[0x6];
+    /* 0xF70 */ unsigned long iOwnedSongList; // a bit per song bought (64-bit on the EE)
+    /* 0xF78 */ char iPlayList[0x8]; // a bit per song in the playlist (an unsigned long long in the PSP build)
     /* 0xF80 */ int mRadioMode; // cBERewardInterface::getRadioMode
     /* 0xF84 */ char UnknownF84[0x4];
     void restoreEquipped(); // descriptive name
@@ -592,7 +597,10 @@ struct tBENetworkDB {
     /* 0x008 */ bool bIsHost; // cBENetworkInterface::getIsHost reads it
     /* 0x00C */ int iPort;
     /* 0x010 */ float fLatency;
-    /* 0x014 */ char Unknown014[0x200];
+    // PSP names by layout (no decompiled code uses them); the PSP's bDisabledPlayers and iClientID that follow
+    // them have no room here.
+    /* 0x014 */ char strLocalAddr[256];
+    /* 0x114 */ char strRemoteAddr[256];
     /* 0x214 */ int nPlayerID;
     /* 0x218 */ char strHostName[120];
     /* 0x290 */ char strGameName[120];

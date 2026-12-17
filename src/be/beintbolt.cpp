@@ -13,8 +13,8 @@
 struct tBEProfileSlotBackup : public tBEProfileSlot {
     tBEProfileSlotBackup()
     {
-        Unknown0 = -1;
-        Unknown2 = 0;
+        BoltID = -1;
+        Flags = 0;
     }
 };
 #endif
@@ -61,7 +61,7 @@ INCLUDE_ASM("be/beintbolt", setSlots__16cBEBoltInterfaceiiPC14tBEProfileSlot);
 void cBEBoltInterface::setSlots(int profile, int character, const tBEProfileSlot* slots)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    MEM_copy(career.Unknown290, slots, sizeof(career.Unknown290));
+    MEM_copy(career.mSlots, slots, sizeof(career.mSlots));
 }
 #endif
 
@@ -132,13 +132,13 @@ INCLUDE_ASM("be/beintbolt", markEquippedSlots__16cBEBoltInterfaceii);
 void cBEBoltInterface::markEquippedSlots(int profile, int character)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    tBEProfileSlot* slot = career.Unknown290;
-    int num = career.Unknown28C;
+    tBEProfileSlot* slot = career.mSlots;
+    int num = career.mNumSlots;
     for (int i = 0; i < num; i++, slot++) {
-        if (slot->Unknown2 & 0x10) {
-            slot->Unknown2 |= 4;
+        if (slot->Flags & 0x10) {
+            slot->Flags |= 4;
         } else {
-            slot->Unknown2 &= ~4;
+            slot->Flags &= ~4;
         }
     }
 }
@@ -152,13 +152,13 @@ void cBEBoltInterface::restoreEquippedSlots()
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
             cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-            tBEProfileSlot* slot = career.Unknown290;
-            int num = career.Unknown28C;
+            tBEProfileSlot* slot = career.mSlots;
+            int num = career.mNumSlots;
             for (int i = 0; i < num; i++, slot++) {
-                if (slot->Unknown2 & 4) {
-                    slot->Unknown2 |= 0x10;
+                if (slot->Flags & 4) {
+                    slot->Flags |= 0x10;
                 } else {
-                    slot->Unknown2 &= ~0x10;
+                    slot->Flags &= ~0x10;
                 }
             }
         }
@@ -173,13 +173,13 @@ bool cBEBoltInterface::setEquipped(int profile, int character, int boltID, bool 
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     tBEProfileSlotBackup saved[525];
-    MEM_copy(saved, career.Unknown290, sizeof(career.Unknown290));
+    MEM_copy(saved, career.mSlots, sizeof(career.mSlots));
     if (career.setBoltEquipped(boltID, equip)) {
         tBEProfileSlot* slot = career.findSlot(boltID);
         if (equip) {
-            slot->Unknown2 |= 0x10;
+            slot->Flags |= 0x10;
         } else {
-            slot->Unknown2 &= ~0x10;
+            slot->Flags &= ~0x10;
         }
         if (career.func_001521F0()) {
             int found = 0;
@@ -190,7 +190,7 @@ bool cBEBoltInterface::setEquipped(int profile, int character, int boltID, bool 
             }
         }
     }
-    MEM_copy(career.Unknown290, saved, sizeof(career.Unknown290));
+    MEM_copy(career.mSlots, saved, sizeof(career.mSlots));
     return false;
 }
 #endif
@@ -200,7 +200,7 @@ INCLUDE_ASM("be/beintbolt", toggleEquipped__16cBEBoltInterfaceiii);
 bool cBEBoltInterface::toggleEquipped(int profile, int character, int boltID)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    int flags = career.findSlot(boltID)->Unknown2 & 0x10;
+    int flags = career.findSlot(boltID)->Flags & 0x10;
     return setEquipped(profile, character, boltID, flags == 0);
 }
 #endif
@@ -232,7 +232,7 @@ int cBEBoltInterface::getSlotsWithFlags(int profile, int character, int mask, tB
     tBEProfileSlot* slot = cBELibrary::profileLib[profile].charProfile[character].getSlots();
     int count = 0;
     for (int i = 0; i < num; i++, slot++) {
-        if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {
+        if ((static_cast<unsigned short>(slot->Flags) & mask) == mask) {
             *list++ = *slot;
             count++;
         }
@@ -249,7 +249,7 @@ int cBEBoltInterface::getNumSlotsWithFlags(int profile, int character, int mask)
     tBEProfileSlot* slot = cBELibrary::profileLib[profile].charProfile[character].getSlots();
     int count = 0;
     for (int i = 0; i < num; i++, slot++) {
-        if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {
+        if ((static_cast<unsigned short>(slot->Flags) & mask) == mask) {
             count++;
         }
     }
@@ -265,7 +265,7 @@ int cBEBoltInterface::getNumSelectableBolts(int charID)
     tCharBolt* bolt = gBoltDB.getCharBolts(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
-        if (bolt->Unknown01 == 0) {
+        if (bolt->Variant == 0) {
             count++;
         }
     }
@@ -282,7 +282,7 @@ int cBEBoltInterface::getSelectableBolts(int charID, tCharBolt* list)
     tCharBolt* bolt = gBoltDB.getCharBolts(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
-        if (bolt->Unknown01 == 0) {
+        if (bolt->Variant == 0) {
             *list++ = *bolt;
             count++;
         }
@@ -301,8 +301,8 @@ int cBEBoltInterface::getEquippedBoltTotal(int profile, int character)
     int total = 0;
     tCharBolt* bolt = gBoltDB.getCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
-        if (career.findSlot(bolt->BoltID)->Unknown2 & 0x10) {
-            total += bolt->Unknown0C;
+        if (career.findSlot(bolt->BoltID)->Flags & 0x10) {
+            total += bolt->ItemLimitWeight;
         }
     }
     return total;
@@ -322,14 +322,14 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
     tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getCharBolts(character);
     int num = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
-        if (bolt->getUnknown0E() == -boltID) {
+        if (bolt->getCost() == -boltID) {
             career.setBoltOwned(bolt->BoltID, true);
         }
     }
     db = cBEBoltInterface::getBoltDB();
     bolt = db->getBoltAt(db->getBoltIndex(character, boltID));
     if (pay) {
-        return econ->reduceMoney(profile, static_cast<eBECharacters>(character), bolt->getUnknown0E());
+        return econ->reduceMoney(profile, static_cast<eBECharacters>(character), bolt->getCost());
     } else {
         return econ->getMoney(profile, static_cast<eBECharacters>(character));
     }
@@ -399,7 +399,7 @@ int cBEBoltInterface::getEquippedModelNames(int profile, int character, char* pa
     tCharBolt* bolt = db->getCharBolts(character);
     int num = db->getNumCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
-        if (bolt->Unknown2C && (career->findSlot(bolt->BoltID)->Unknown2 & 0x10)) {
+        if (bolt->TexturePath && (career->findSlot(bolt->BoltID)->Flags & 0x10)) {
             char* path = &paths[count * 256];
             if (getBoltModelName(profile, character, bolt, path)) {
                 int j;
@@ -430,8 +430,8 @@ INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiiP9tCharBoltPc)
 // A '$' in a model file name is a character that another equipped bolt-on of the same type fills in.
 bool cBEBoltInterface::getBoltModelName(int profile, int character, tCharBolt* bolt, char* path)
 {
-    signed char type = bolt->Unknown02[1];
-    if (type == -1 || !bolt->Unknown2C) {
+    signed char type = bolt->TextureType;
+    if (type == -1 || !bolt->TexturePath) {
         path[0] = 0;
         return false;
     }
@@ -439,17 +439,17 @@ bool cBEBoltInterface::getBoltModelName(int profile, int character, tCharBolt* b
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(
                                 cBE::getBE()->getInterface(kInt_Unknown9))
                                 ->getCareer(profile, character);
-    strcpy(path, bolt->Unknown2C);
+    strcpy(path, bolt->TexturePath);
     char* mark = strchr(path, '$');
     if (mark) {
         int num = db->getNumCharBolts(character);
         tCharBolt* other = db->getCharBolts(character);
         for (int i = 0; i < num; i++, other++) {
-            if (other->Unknown02[1] != type) {
+            if (other->TextureType != type) {
                 continue;
             }
-            const char* name = other->Unknown2C;
-            if (name && other->BoltID != bolt->BoltID && (career->findSlot(other->BoltID)->Unknown2 & 0x10)) {
+            const char* name = other->TexturePath;
+            if (name && other->BoltID != bolt->BoltID && (career->findSlot(other->BoltID)->Flags & 0x10)) {
                 char* c = mark;
                 for (int offset = c - path; *c && *c != '.'; offset++, c++) {
                     if (name[offset] != '$' && *c == '$') {
@@ -479,7 +479,7 @@ bool cBEBoltInterface::getBoltModelName(int rider, tCharBolt* bolt, char* path)
 
 INCLUDE_ASM("be/beintbolt", getEquippedTextureNames__16cBEBoltInterfaceiiPc);
 #ifdef SKIP_ASM
-// Writes the Unknown28 file names of the equipped bolt-ons, without repeats.
+// Writes the ModelPath file names of the equipped bolt-ons, without repeats.
 int cBEBoltInterface::getEquippedTextureNames(int profile, int character, char* paths)
 {
     int count = 0;
@@ -488,8 +488,8 @@ int cBEBoltInterface::getEquippedTextureNames(int profile, int character, char* 
     int num = db->getNumCharBolts(character);
     tCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
-        const char* name = bolt->Unknown28;
-        if (name && (career->findSlot(bolt->BoltID)->Unknown2 & 0x10)) {
+        const char* name = bolt->ModelPath;
+        if (name && (career->findSlot(bolt->BoltID)->Flags & 0x10)) {
             int j;
             for (j = count - 1; j >= 0; j--) {
                 if (strcmp(name, &paths[j * 256]) == 0) {

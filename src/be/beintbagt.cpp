@@ -26,7 +26,7 @@ void cBEBAGTInterface::submit()
 {
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
-            cBELibrary::profileLib[profile].charProfile[character].UnknownBE6 = gBAGTChoices[profile][character];
+            cBELibrary::profileLib[profile].charProfile[character].mBAGTData = gBAGTChoices[profile][character];
         }
     }
 }
@@ -39,7 +39,7 @@ void cBEBAGTInterface::discard()
 {
     for (int profile = 0; profile < 3; profile++) {
         for (int character = 0; character < 10; character++) {
-            gBAGTChoices[profile][character] = cBELibrary::profileLib[profile].charProfile[character].UnknownBE6;
+            gBAGTChoices[profile][character] = cBELibrary::profileLib[profile].charProfile[character].mBAGTData;
         }
     }
 }
@@ -51,7 +51,7 @@ INCLUDE_ASM("be/beintbagt", restoreBAGTChoices__Fi);
 void restoreBAGTChoices(int profile)
 {
     for (int character = 0; character < 10; character++) {
-        gBAGTChoices[profile][character] = cBELibrary::profileLib[profile].charProfile[character].UnknownBE6;
+        gBAGTChoices[profile][character] = cBELibrary::profileLib[profile].charProfile[character].mBAGTData;
     }
 }
 #endif

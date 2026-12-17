@@ -162,14 +162,14 @@ void cFERider::queueLoadExtraTextures()
     int count = db->getNumCharBolts(mCharID);
     mDoneLoadingTextures = false;
     for (int i = 0; i < count; i++, bolt++) {
-        if (bolt->Unknown02[1] == 6) {
-            int index = career->Unknown288[bolt->BoltID];
-            tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
-            if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0) < 0) {
+        if (bolt->TextureType == 6) {
+            int index = career->mpSlotIndex[bolt->BoltID];
+            tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
+            if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID) < 0) {
                 char path[256];
                 if (equipment->getBoltModelName(mProfileIndex, mCharID, bolt, path)) {
                     int file = files->requestFile(mCharID, path, 11, 1, 1);
-                    gpBoltFileIndexManager->setIndexA(mProfileIndex, item->Unknown0, file);
+                    gpBoltFileIndexManager->setIndexA(mProfileIndex, item->BoltID, file);
                 }
             }
         }
@@ -311,10 +311,10 @@ void cFERider::cancelAllFiles()
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
         cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         cBEProfileLib* career = equipment->getCareer(mProfileIndex, mCharID);
-        int count = career->Unknown28C;
-        tBEProfileSlot* entry = career->Unknown290;
+        int count = career->mNumSlots;
+        tBEProfileSlot* entry = career->mSlots;
         for (int i = 0; i < count; i++, entry++) {
-            short& item = entry->Unknown0;
+            short& item = entry->BoltID;
             int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item);
             if (file >= 0) {
                 files->releaseFile(mCharID, file);
@@ -613,14 +613,14 @@ void cFERider::updateAnimModelParts()
     cBEBoltInterface* equipment = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* career = equipment->getCareer(mProfileIndex, mCharID);
-    tBEProfileSlot* item = career->Unknown290;
-    int count = career->Unknown28C;
+    tBEProfileSlot* item = career->mSlots;
+    int count = career->mNumSlots;
     mpAnimModel->disableAllParts();
     for (int i = 0; i < count; i++, item++) {
         if (item->isEquipped()) {
-            tCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);
-            if (bolt->Unknown10 >= 0) {
-                mpAnimModel->setModelPartVariant(bolt->Unknown10, bolt->Unknown01);
+            tCharBolt* bolt = db->getBolt(mCharID, item->BoltID);
+            if (bolt->PartSlot >= 0) {
+                mpAnimModel->setModelPartVariant(bolt->PartSlot, bolt->Variant);
             }
         }
     }
@@ -689,13 +689,13 @@ void cFERider::releaseTextures(cBEProfileLib* career)
         int count = db->getNumCharBolts(mCharID);
         tCharBolt* bolt = db->getCharBolts(mCharID);
         for (int i = 0; i < count; i++, bolt++) {
-            int index = career->Unknown288[bolt->BoltID];
-            tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
-            int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0);
+            int index = career->mpSlotIndex[bolt->BoltID];
+            tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
+            int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID);
             if (file >= 0) {
-                if (bolt->Unknown02[1] != 6) {
+                if (bolt->TextureType != 6) {
                     files->releaseFile(mCharID, file);
-                    gpBoltFileIndexManager->setIndexA(mProfileIndex, item->Unknown0, -1);
+                    gpBoltFileIndexManager->setIndexA(mProfileIndex, item->BoltID, -1);
                 } else {
                     done = false;
                 }
@@ -722,13 +722,13 @@ void cFERider::loadTextures(cBEProfileLib* career, int unknown1, int unknown2)
     int count = db->getNumCharBolts(mCharID);
     tCharBolt* bolt = db->getCharBolts(mCharID);
     for (int i = 0; i < count; i++, bolt++) {
-        int index = career->Unknown288[bolt->BoltID];
-        tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
-        if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0) < 0 && item->isEquipped()) {
+        int index = career->mpSlotIndex[bolt->BoltID];
+        tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
+        if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID) < 0 && item->isEquipped()) {
             char path[256];
             if (equipment->getBoltModelName(mProfileIndex, mCharID, bolt, path)) {
                 int file = files->requestFile(mCharID, path, 11, unknown2, 1);
-                gpBoltFileIndexManager->setIndexA(mProfileIndex, item->Unknown0, file);
+                gpBoltFileIndexManager->setIndexA(mProfileIndex, item->BoltID, file);
             }
         }
     }
@@ -749,11 +749,11 @@ bool cFERider::updateTexturesLoad()
     cBEBoltInterface* equipment =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEProfileLib* career = equipment->getCareer(mProfileIndex, mCharID);
-    int count = career->Unknown28C;
+    int count = career->mNumSlots;
     cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     for (int i = 0; i < count; i++) {
-        tBEProfileSlot* item = &career->Unknown290[i];
-        int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item->Unknown0);
+        tBEProfileSlot* item = &career->mSlots[i];
+        int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID);
         if (file >= 0 && !files->isLoaded(mCharID, file)) {
             done = false;
         }
@@ -762,15 +762,15 @@ bool cFERider::updateTexturesLoad()
         int added[256];
         MEM_fill(added, 0, sizeof(added));
         for (int i = 0; i < count; i++) {
-            tBEProfileSlot* slot = &career->Unknown290[i];
-            int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, slot->Unknown0);
+            tBEProfileSlot* slot = &career->mSlots[i];
+            int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, slot->BoltID);
             if (file >= 0) {
                 if (files->getData(mCharID, file) && !added[file]) {
                     addTextureFile(files->getData(mCharID, file), slot->isEquipped());
                 }
                 added[file] = 1;
                 files->releaseFile(mCharID, file);
-                gpBoltFileIndexManager->setIndexA(mProfileIndex, slot->Unknown0, -1);
+                gpBoltFileIndexManager->setIndexA(mProfileIndex, slot->BoltID, -1);
             }
         }
     }
@@ -786,30 +786,30 @@ INCLUDE_ASM("fe/ferider", loadModels__8cFERiderP13cBEProfileLibP14tBEProfileSlot
 // class; the PSP inlines it into init).
 void cFERider::loadModels(cBEProfileLib* career, tBEProfileSlot* previous, bool loadAll, int unknown)
 {
-    int count = career->Unknown28C;
+    int count = career->mNumSlots;
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     for (int i = 0; i < count; i++) {
-        tBEProfileSlot* item = &career->Unknown290[i];
+        tBEProfileSlot* item = &career->mSlots[i];
         if (!loadAll && !item->isEquipped()) {
-            if (gpBoltFileIndexManager->getIndexB(mProfileIndex, item->Unknown0) >= 0) {
-                files->releaseFile(mCharID, gpBoltFileIndexManager->getIndexB(mProfileIndex, item->Unknown0));
-                gpBoltFileIndexManager->setIndexB(mProfileIndex, item->Unknown0, -1);
+            if (gpBoltFileIndexManager->getIndexB(mProfileIndex, item->BoltID) >= 0) {
+                files->releaseFile(mCharID, gpBoltFileIndexManager->getIndexB(mProfileIndex, item->BoltID));
+                gpBoltFileIndexManager->setIndexB(mProfileIndex, item->BoltID, -1);
             }
         }
     }
     for (int i = 0; i < count; i++) {
-        tBEProfileSlot* item = &career->Unknown290[i];
-        if (gpBoltFileIndexManager->getIndexB(mProfileIndex, item->Unknown0) < 0) {
+        tBEProfileSlot* item = &career->mSlots[i];
+        if (gpBoltFileIndexManager->getIndexB(mProfileIndex, item->BoltID) < 0) {
             if (loadAll || (item->isEquipped() && (!previous || !previous->isEquipped()))) {
-                tCharBolt* bolt = db->getBolt(mCharID, item->Unknown0);
-                if (bolt->Unknown28) {
-                    int file = files->requestFile(mCharID, bolt->Unknown28, 8, unknown, 1);
-                    gpBoltFileIndexManager->setIndexB(mProfileIndex, item->Unknown0, file);
+                tCharBolt* bolt = db->getBolt(mCharID, item->BoltID);
+                if (bolt->ModelPath) {
+                    int file = files->requestFile(mCharID, bolt->ModelPath, 8, unknown, 1);
+                    gpBoltFileIndexManager->setIndexB(mProfileIndex, item->BoltID, file);
                     mDoneLoadingModels = false;
                     mCompiledModel = false;
                 } else {
-                    gpBoltFileIndexManager->setIndexB(mProfileIndex, item->Unknown0, -1);
+                    gpBoltFileIndexManager->setIndexB(mProfileIndex, item->BoltID, -1);
                 }
             }
             if (previous) {
@@ -836,19 +836,19 @@ bool cFERider::updateModelsLoad()
     cBEBoltInterface* equipment =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEProfileLib* career = equipment->getCareer(mProfileIndex, mCharID);
-    int count = career->Unknown28C;
+    int count = career->mNumSlots;
     cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     for (int i = 0; i < count; i++) {
-        tBEProfileSlot* item = &career->Unknown290[i];
-        int file = gpBoltFileIndexManager->getIndexB(mProfileIndex, item->Unknown0);
+        tBEProfileSlot* item = &career->mSlots[i];
+        int file = gpBoltFileIndexManager->getIndexB(mProfileIndex, item->BoltID);
         if (file >= 0 && !files->isLoaded(mCharID, file)) {
             done = false;
         }
     }
     if (done) {
         for (int i = 0; i < count; i++) {
-            tBEProfileSlot* slot = &career->Unknown290[i];
-            int file = gpBoltFileIndexManager->getIndexB(mProfileIndex, slot->Unknown0);
+            tBEProfileSlot* slot = &career->mSlots[i];
+            int file = gpBoltFileIndexManager->getIndexB(mProfileIndex, slot->BoltID);
             if (file >= 0) {
                 cMdfArchive archive;
                 void* data = files->getData(mCharID, file);
@@ -856,20 +856,20 @@ bool cFERider::updateModelsLoad()
                     archive.attachConstArchive(data);
                 }
                 for (int j = i; j < count; j++) {
-                    tBEProfileSlot* other = &career->Unknown290[j];
-                    if (gpBoltFileIndexManager->getIndexB(mProfileIndex, other->Unknown0) == file) {
+                    tBEProfileSlot* other = &career->mSlots[j];
+                    if (gpBoltFileIndexManager->getIndexB(mProfileIndex, other->BoltID) == file) {
                         if (data) {
-                            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCharID, other->Unknown0);
-                            if (bolt->Unknown18[0]) {
-                                tMdfModelHeader* part = archive.getModelPart(bolt->Unknown18[0]);
+                            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCharID, other->BoltID);
+                            if (bolt->ModelNames[0]) {
+                                tMdfModelHeader* part = archive.getModelPart(bolt->ModelNames[0]);
                                 if (part) {
                                     cAnimModel* model = mpAnimModel;
-                                    model->addModelPartLOD(0, part, bolt->Unknown01);
+                                    model->addModelPartLOD(0, part, bolt->Variant);
                                 }
                             }
                         }
                         files->releaseFile(mCharID, file);
-                        gpBoltFileIndexManager->setIndexB(mProfileIndex, other->Unknown0, -1);
+                        gpBoltFileIndexManager->setIndexB(mProfileIndex, other->BoltID, -1);
                     }
                 }
             }

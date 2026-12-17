@@ -884,11 +884,11 @@ void cFEStateCharEquip::updateHelpText()
                     cBEProfileLib* career =
                         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                             ->getCareer(mUserNum, mCategory);
-                    int slot = career->Unknown288[item->mId];
-                    tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
+                    int slot = career->mpSlotIndex[item->mId];
+                    tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
                     if (!(mScrollValue + mRowWidth[index - mpMenu->mScrollItemOffset] > gMaxRowWidth)) {
                         // Both sides use the same string; retail still tests the flag.
-                        if (entry->Unknown2 & 4)
+                        if (entry->Flags & 4)
                             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEYourCurrentOutfit"));
                         else
                             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEYourCurrentOutfit"));
@@ -1042,10 +1042,10 @@ int cFEStateCharEquip::hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int 
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
-        if (bolt->Unknown34 & 4) {
-            int slot = profile->Unknown288[bolt->BoltID];
-            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if ((entry->Unknown2 & 2) && !(bolt->Unknown34 & 0x20))
+        if (bolt->Flags & 4) {
+            int slot = profile->mpSlotIndex[bolt->BoltID];
+            tBEProfileSlot* entry = slot >= 0 ? &profile->mSlots[slot] : 0;
+            if ((entry->Flags & 2) && !(bolt->Flags & 0x20))
                 return 1;
         }
     }
@@ -1061,10 +1061,10 @@ int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, in
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
         tCharBolt* bolt = list[i];
-        if (bolt->Unknown34 & 4) {
-            int slot = profile->Unknown288[bolt->BoltID];
-            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
-            if (!(entry->Unknown2 & 2) && bolt->Unknown02[0] == mStoreNum && !(bolt->Unknown34 & 0x20))
+        if (bolt->Flags & 4) {
+            int slot = profile->mpSlotIndex[bolt->BoltID];
+            tBEProfileSlot* entry = slot >= 0 ? &profile->mSlots[slot] : 0;
+            if (!(entry->Flags & 2) && bolt->StoreID == mStoreNum && !(bolt->Flags & 0x20))
                 return 0;
         }
     }
@@ -1089,14 +1089,14 @@ int cFEStateCharEquip::buildItemList(int folder)
             tCharBolt* bolt = list[i];
             if (!bolt->mName)
                 continue;
-            if (!(bolt->Unknown34 & 4)) {
-                if (!(bolt->Unknown34 & 0x20))
+            if (!(bolt->Flags & 4)) {
+                if (!(bolt->Flags & 0x20))
                     continue;
             }
             tBEProfileSlot* entry = profile->findSlot(bolt->BoltID);
-            if (((bolt->Unknown34 & 0x20) && !isFolderSoldOut(db, profile, bolt->BoltID))
-                || (!(bolt->Unknown34 & 0x20) && !entry->isOwned()
-                    && (mStoreNum == -1 || mStoreNum == bolt->Unknown02[0]))) {
+            if (((bolt->Flags & 0x20) && !isFolderSoldOut(db, profile, bolt->BoltID))
+                || (!(bolt->Flags & 0x20) && !entry->isOwned()
+                    && (mStoreNum == -1 || mStoreNum == bolt->StoreID))) {
                 mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
             }
@@ -1106,12 +1106,12 @@ int cFEStateCharEquip::buildItemList(int folder)
             tCharBolt* bolt = list[i];
             if (!bolt->mName)
                 continue;
-            if (!(bolt->Unknown34 & 4)) {
-                if (!(bolt->Unknown34 & 0x20))
+            if (!(bolt->Flags & 4)) {
+                if (!(bolt->Flags & 0x20))
                     continue;
             }
             tBEProfileSlot* entry = profile->findSlot(bolt->BoltID);
-            if (!(bolt->Unknown34 & 0x20) ? entry->isOwned() : hasOwnedItems(db, profile, bolt->BoltID)) {
+            if (!(bolt->Flags & 0x20) ? entry->isOwned() : hasOwnedItems(db, profile, bolt->BoltID)) {
                 mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
             }
@@ -1221,8 +1221,8 @@ INCLUDE_ASM("fe/festatecharequip", drawEquipRow__17cFEStateCharEquipi);
 struct tEmptySlot : tBEProfileSlot {
     tEmptySlot()
     {
-        Unknown0 = -1;
-        Unknown2 = 0;
+        BoltID = -1;
+        Flags = 0;
     }
 };
 
@@ -1240,15 +1240,15 @@ void cFEStateCharEquip::drawEquipRow(int row)
         cBEBoltInterface* bolts =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
         cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
-        int slot = career->Unknown288[item->mId];
-        tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
+        int slot = career->mpSlotIndex[item->mId];
+        tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
         tEmptySlot saved[525];
-        MEM_copy(saved, career->Unknown290, sizeof(saved));
+        MEM_copy(saved, career->mSlots, sizeof(saved));
         int before = bolts->getEquippedBoltTotal(mUserNum, mCategory);
-        int owned = entry->Unknown2 & 4;
+        int owned = entry->Flags & 4;
         if (bolts->setEquipped(mUserNum, mCategory, item->mId, owned == 0)) {
             mRowWidth[row] = bolts->getEquippedBoltTotal(mUserNum, mCategory) - before;
-            if (entry->Unknown2 & 4)
+            if (entry->Flags & 4)
                 element = UnknownA98;
             else
                 element = UnknownA9C;
@@ -1391,9 +1391,9 @@ bool cFEStateCharEquip::equipSelectedItem()
     cBEBoltInterface* bolts =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEProfileLib* career = bolts->getCareer(mUserNum, mCategory);
-    int slot = career->Unknown288[item->mId];
-    tBEProfileSlot* entry = slot >= 0 ? &career->Unknown290[slot] : 0;
-    int flags = entry->Unknown2 & 4;
+    int slot = career->mpSlotIndex[item->mId];
+    tBEProfileSlot* entry = slot >= 0 ? &career->mSlots[slot] : 0;
+    int flags = entry->Flags & 4;
     if (bolts->setEquipped(mUserNum, mCategory, item->mId, flags == 0)) {
         bolts->markEquippedSlots(mUserNum, mCategory);
         return 1;

@@ -64,14 +64,14 @@ void cBENetworkInterface::getSyncData(int player, void* data) const
     sync->rules.Bragging[0] = cBERules::mRules.Bragging[0];
     sync->rules.Bragging[1] = cBERules::mRules.Bragging[1];
     for (int i = 0; i < 525; i++) {
-        sync->slots[i] = cBELibrary::profileLib[player].charProfile[character].Unknown290[i];
+        sync->slots[i] = cBELibrary::profileLib[player].charProfile[character].mSlots[i];
     }
     for (int i = 0; i < 26; i++) {
         sync->mScoreStats[i] = cBELibrary::profileLib[player].charProfile[character].mScoreStats[i];
     }
     sync->statDB = cBELibrary::profileLib[player].charProfile[character].statDB;
     for (int i = 0; i < 85; i++) {
-        sync->bagt.Slots[i] = cBELibrary::profileLib[player].charProfile[character].UnknownBE6.Slots[i];
+        sync->bagt.Slots[i] = cBELibrary::profileLib[player].charProfile[character].mBAGTData.Slots[i];
     }
 }
 #endif
@@ -102,14 +102,14 @@ void cBENetworkInterface::setSyncData(int player, void* data)
     cBELibrary::profileLib[player].charProfile[character].init(character, 1);
     cBELibrary::profileLib[player].charProfile[0].initAllAggression();
     for (int i = 0; i < 525; i++) {
-        cBELibrary::profileLib[player].charProfile[character].Unknown290[i] = sync->slots[i];
+        cBELibrary::profileLib[player].charProfile[character].mSlots[i] = sync->slots[i];
     }
     for (int i = 0; i < 26; i++) {
         cBELibrary::profileLib[player].charProfile[character].mScoreStats[i] = sync->mScoreStats[i];
     }
     cBELibrary::profileLib[player].charProfile[character].statDB = sync->statDB;
     for (int i = 0; i < 85; i++) {
-        cBELibrary::profileLib[player].charProfile[character].UnknownBE6.Slots[i] = sync->bagt.Slots[i];
+        cBELibrary::profileLib[player].charProfile[character].mBAGTData.Slots[i] = sync->bagt.Slots[i];
     }
     cBE::getBE()->getInterface(kInt_BAGT)->discard();
 }

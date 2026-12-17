@@ -6,54 +6,58 @@
 // The character bolt-on tables, from data/char/boltps2.dat. Neither the PSP build nor the July 17
 // prototype's section headers name the class or its records. The prototype's assert strings in
 // source/be/bedbbolt.h give mTotalNumCharBolts, mNumCharBolts, mpCharBolts and the getCharID/getBoltID
-// accessors.
+// accessors. The record members are named after SSX-Library's BoltHandler (GlitcherOG/SSX-Library), which reads the
+// same file, where its names fit the PS2 uses; the others are descriptive.
 
 // One character bolt-on. Size 0x38. Only the members used by decompiled code are declared.
 struct tCharBolt {
     /* 0x00 */ signed char CharID;
-    /* 0x01 */ signed char Unknown01;
-    /* 0x02 */ char Unknown02[2];
+    /* 0x01 */ signed char Variant; // descriptive: the model part variant (cFERider: setModelPartVariant)
+    /* 0x02 */ char StoreID; // descriptive: the store that sells it (cFEStateCharEquip's mStoreNum); SSX-Library: UnlockCondition
+    /* 0x03 */ char TextureType; // SSX-Library name
     /* 0x04 */ short BoltID;
     /* 0x06 */ short ParentBoltID; // -1 at the top of a chain, by its use
-    /* 0x08 */ short Unknown08; // listGroupBolts matches it against a BoltID
+    /* 0x08 */ short GroupID; // descriptive (the July 17 assert's groupID); listGroupBolts matches it against a BoltID
     /* 0x0A */ char Unknown0A[2];
-    /* 0x0C */ short Unknown0C;
-    /* 0x0E */ short Unknown0E; // read through getUnknown0E
-    /* 0x10 */ signed char Unknown10;
-    /* 0x11 */ signed char Unknown11; // a bolt-on effect kind, or -1 (50 and up: kinds k - 50 and k - 49)
-    /* 0x12 */ signed char Unknown12[2]; // its two effect items, or -1 (cBoltOnFXInterface::assignCharBolts)
+    /* 0x0C */ short ItemLimitWeight; // SSX-Library name
+    /* 0x0E */ short Cost; // SSX-Library name; read through getCost
+    /* 0x10 */ signed char PartSlot; // SSX-Library name: the model part the bolt-on draws in, or -1
+    /* 0x11 */ signed char SpecialID; // SSX-Library name: a bolt-on effect kind, or -1 (50 and up: kinds k - 50 and k - 49)
+    // Its two effect items, or -1 (cBoltOnFXInterface::assignCharBolts; SSX-Library SpecialID2 and SpecialID3).
+    /* 0x12 */ signed char SpecialIDs[2];
     /* 0x14 */ const char* mName; // a string ID or a name
-    /* 0x18 */ const char* Unknown18[4]; // strings, by the loader
-    /* 0x28 */ const char* Unknown28; // the model file name (cRider::populateMdlLoadList adds it to the model list)
-    /* 0x2C */ const char* Unknown2C; // the texture file name (cRider::populateTexLoadList adds it to the texture list)
-    /* 0x30 */ const char* Unknown30; // a string
-    /* 0x34 */ int Unknown34; // flags
+    /* 0x18 */ const char* ModelNames[4]; // by lod (SSX-Library ModelHigh, ModelMedium, ModelLow and ModelShadow)
+    /* 0x28 */ const char* ModelPath; // SSX-Library name (cRider::populateMdlLoadList adds it to the model list)
+    /* 0x2C */ const char* TexturePath; // SSX-Library name (cRider::populateTexLoadList adds it to the texture list)
+    /* 0x30 */ const char* SmallIcon; // SSX-Library name
+    /* 0x34 */ int Flags; // SSX-Library name
 
-    // Descriptive accessors (no source names). Unknown10 is the model part the bolt-on draws in, or -1;
-    // flag 0x40 marks a bolt-on that hideIllegalBoltOn scenes hide. cRider::OnEndObjectUse needs them as
-    // inlines: their notes make its bolt loop too large for one interblock scheduling region, as in retail.
-    int getPart() { return Unknown10; }
-    int getFlags() { return Unknown34; }
+    // Descriptive accessors (no source names). Flag 0x40 marks a bolt-on that hideIllegalBoltOn scenes hide.
+    // cRider::OnEndObjectUse needs them as inlines: their notes make its bolt loop too large for one interblock
+    // scheduling region, as in retail.
+    int getPart() { return PartSlot; }
+    int getFlags() { return Flags; }
     int isIllegal() { return getFlags() & 0x40; }
     int getBoltID() { return BoltID; } // the name is in the prototype's assert strings
-    // Unknown0E, in tens when positive (no source name).
-    int getUnknown0E() { return Unknown0E > 0 ? Unknown0E * 10 : Unknown0E; }
+    // The cost, in tens when positive (no source name).
+    int getCost() { return Cost > 0 ? Cost * 10 : Cost; }
 };
 
-// A record of the second table. Size 0xC.
+// A record of the second table, an equip rule (SSX-Library: EquipLink, with these member names). Size 0xC.
 struct tBEBoltRecordB {
     /* 0x0 */ signed char CharID;
-    /* 0x1 */ signed char Unknown01;
-    /* 0x2 */ short Unknown02; // the records of a character are sorted by it
+    /* 0x1 */ signed char OnEquip; // which rules apply: on equipping or on removing the bolt
+    /* 0x2 */ short BoltID; // the records of a character are sorted by it (findGroupRecords' group)
     /* 0x4 */ char Unknown04;
-    /* 0x5 */ signed char Unknown05;
-    /* 0x6 */ short Unknown06; // a bolt ID or -1
+    /* 0x5 */ signed char ConditionEquipped;
+    /* 0x6 */ short ConditionBoltID; // a bolt ID or -1
     /* 0x8 */ char Unknown08;
-    /* 0x9 */ signed char Unknown09;
-    /* 0xA */ short Unknown0A; // a bolt ID or -1
+    /* 0x9 */ signed char TargetEquipped;
+    /* 0xA */ short TargetBoltID; // a bolt ID or -1
 };
 
-// A record of the third and fourth tables. Size 0x8.
+// A record of the third and fourth tables (SSX-Library: NisModelPair, with a NIS and a race bolt ID, and
+// DefaultOutfit, with a class and a bolt ID). Size 0x8.
 struct tBEBoltRecordC {
     /* 0x0 */ signed char CharID;
     /* 0x1 */ char Unknown01[3];
@@ -104,31 +108,35 @@ public:
     tBEBoltRecordB* getGroupRecords(int charID, int group, int* count);
     int getNumTableCRecords(int charID);
     tBEBoltRecordC* getTableCRecords(int charID);
-    int getNumTableDRecords(int charID);                   // records in Unknown010
-    tBEBoltRecordC* getTableDRecords(int charID); // the character's records in Unknown010, or 0
+    int getNumTableDRecords(int charID);                   // records in mpDefaultOutfits
+    tBEBoltRecordC* getTableDRecords(int charID); // the character's records in mpDefaultOutfits, or 0
     int listChildBolts(int charID, int key, tCharBolt** list, int depth, int all);
 
-    /* 0x000 */ char* Unknown000; // delete[]d with the tables
+    // mpCharBolts, mTotalNumCharBolts and mNumCharBolts are July 17 names; the others are descriptive, in their
+    // style (the tables after SSX-Library's record names).
+    /* 0x000 */ char* mpFileData; // the loaded file, delete[]d with the tables
     /* 0x004 */ tCharBolt* mpCharBolts;
-    /* 0x008 */ tBEBoltRecordB* Unknown008;
-    /* 0x00C */ tBEBoltRecordC* Unknown00C;
-    /* 0x010 */ tBEBoltRecordC* Unknown010;
-    /* 0x014 */ char* Unknown014; // the string table
-    /* 0x018 */ char* Unknown018;
+    /* 0x008 */ tBEBoltRecordB* mpEquipLinks;
+    /* 0x00C */ tBEBoltRecordC* mpNisModelPairs;
+    /* 0x010 */ tBEBoltRecordC* mpDefaultOutfits;
+    /* 0x014 */ char* mpStrings; // the string table
+    /* 0x018 */ char* mpLookupTables; // the block buildLookupTables allocates
     /* 0x01C */ int mTotalNumCharBolts;
-    /* 0x020 */ int Unknown020; // records in Unknown008
-    /* 0x024 */ int Unknown024; // records in Unknown00C
-    /* 0x028 */ int Unknown028; // records in Unknown010
+    /* 0x020 */ int mTotalNumEquipLinks;
+    /* 0x024 */ int mTotalNumNisModelPairs;
+    /* 0x028 */ int mTotalNumDefaultOutfits;
     /* 0x02C */ int mNumCharBolts[30];
-    /* 0x0A4 */ int Unknown0A4[30]; // first bolt of each character
-    /* 0x11C */ short* Unknown11C[30];
-    /* 0x194 */ short* Unknown194[30];
-    /* 0x20C */ int Unknown20C[30]; // counts and first indices in Unknown008
-    /* 0x284 */ int Unknown284[30];
-    /* 0x2FC */ int Unknown2FC[30]; // counts and first indices in Unknown00C
-    /* 0x374 */ int Unknown374[30];
-    /* 0x3EC */ int Unknown3EC[30]; // counts and first indices in Unknown010
-    /* 0x464 */ int Unknown464[30];
+    /* 0x0A4 */ int mFirstCharBolt[30]; // first bolt of each character
+    // By character and parent bolt ID: the number of child bolts and the first one's index.
+    /* 0x11C */ short* mpNumChildBolts[30];
+    /* 0x194 */ short* mpFirstChildBolt[30];
+    // Per character, the count and first index of its records in each table.
+    /* 0x20C */ int mNumEquipLinks[30];
+    /* 0x284 */ int mFirstEquipLink[30];
+    /* 0x2FC */ int mNumNisModelPairs[30];
+    /* 0x374 */ int mFirstNisModelPair[30];
+    /* 0x3EC */ int mNumDefaultOutfits[30];
+    /* 0x464 */ int mFirstDefaultOutfit[30];
     /* 0x4DC */ short* PathEventsCur[30]; // by bolt ID: the bolt's index
 };
 
