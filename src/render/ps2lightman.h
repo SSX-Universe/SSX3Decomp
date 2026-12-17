@@ -5,7 +5,6 @@
 
 #include "common.h"
 #include "render/lightman.h"
-#include "bx/memman.h"
 
 class cLightInst;
 
@@ -58,14 +57,6 @@ inline void cPS2LightMan::ClearChannel(int channel)
 inline cLightInst* cPS2LightMan::GetLightObj(int index)
 {
     return &m_pLights[index];
-}
-
-inline void cPS2LightMan::Init(int numLights)
-{
-    m_iStartDynLight = numLights;
-    m_iDynLight = 0;
-    m_iMaxLights = numLights + 50;
-    m_pLights = new ("LightInst", 0, 0) cLightInst[numLights + 50];
 }
 
 inline void cPS2LightMan::Purge()

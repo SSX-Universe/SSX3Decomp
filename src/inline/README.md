@@ -66,6 +66,10 @@ The bodies normally go in the header. Some callers only match when the inline bo
   `updateNetMat`. Retail calls them (`PushViewport`, `cGraphicsMan::construct`, `GetNetMatrix`), and from
   render/ps2graphicsman.h GCC inlines them there. The unit includes eamath.h before the header so that the view
   inlines (`SetView`, `RotateView`) can inline `t4Matrix::rotate`.
+- `ps2lightman_394C68`: `cPS2LightMan::Init`. GCC 2.95 writes a string literal of a header inline body into the
+  .rodata of every unit that includes the header, even with `#pragma interface`; with Init in render/ps2lightman.h
+  the "LightInst" string grew render/ps2lightman's .rodata and the linked executable stopped matching. Watch for
+  this whenever a body with a string literal moves into a header outside `#ifdef SKIP_ASM`.
 - `ps2defermanager_394D50`: the `cPS2DeferManager` constructor (`cPS2GraphicsMan::Init` calls it) and `Find`.
 - `festatenetbase_1DE7B0`: the `cFEStateNet` constructor. In the header it is inlined into the derived net
   screens' constructors (fe/festatenetconfig, festatenetcreate, festatenetmessenger, ...), which changes their code.
