@@ -1143,6 +1143,33 @@ void SNDREAL_exithandler();
 extern int systaskadded;
 float SNDI_sin(float angle);
 float SNDI_cos(float angle);
+
+// Float to int conversions of the sound core (PSP names; there they are out-of-line functions using round.w.s).
+// The PS2 code converts in inline asm through a fixed $f4: retail uses $f4 as the scratch only in the units
+// that convert this way (satospkr, slib, smixlowp), which the compiler never picks itself, and the asm is a
+// scheduling barrier and can't fill a delay slot, as retail's code shows.
+// Truncates.
+static inline int SNDI_ftoifast(float value)
+{
+    int result;
+    asm volatile("cvt.w.s $f4, %1\n\tmfc1 %0, $f4" : "=r"(result) : "f"(value) : "$f4");
+    return result;
+}
+
+// Rounds half away from zero.
+static inline int SNDI_ftoiround(float value)
+{
+    float half = 0.5f;
+    int result;
+    if (value < 0.0f) {
+        half = -0.5f;
+    }
+    asm volatile("add.s %1, %1, %2\n\tcvt.w.s $f4, %1\n\tmfc1 %0, $f4"
+                 : "=r"(result), "=f"(half)
+                 : "f"(value), "1"(half)
+                 : "$f4");
+    return result;
+}
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
 int SNDPLATFORM_memlimits(int low, int high); // sets the SPU memory limits; 0, or -8 if one is out of range
 

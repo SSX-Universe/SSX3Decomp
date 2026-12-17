@@ -29,19 +29,8 @@ void SNDI_equalpower(SNDGAINPAIR* gains, int az1, int az2, int az)
 
 INCLUDE_ASM("snd/cmn/satospkr", SNDI_precalcaztospkrvol__Fv);
 #ifdef SKIP_ASM
-// The PSP build calls this (same name); the PS2 build has it inlined.
-static inline int SNDI_ftoiround(float value)
-{
-    float half = 0.5f;
-    if (value < 0.0f) {
-        half = -0.5f;
-    }
-    return static_cast<int>(half + value);
-}
-
 // Builds each output channel's table of volumes by azimuth (256 steps per turn): the two speakers around an
 // azimuth share it with equal power. turn is a full turn (65535).
-// 72.86%: same behaviour (docs/problematic_functions.md).
 void SNDI_precalcaztospkrvol()
 {
     SNDGAINPAIR gains;
@@ -49,7 +38,6 @@ void SNDI_precalcaztospkrvol()
     int az;
     int angle;
     int i;
-    int turn;
 
     SNDSYS_entercritical();
     sndaztospkr_buf = static_cast<unsigned char*>(SNDMEMI_allocz(sndgs.sso.set.outputchannels << 8));
@@ -72,13 +60,13 @@ void SNDI_precalcaztospkrvol()
                     sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
                     sndaztospkr[1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
                 } else {
-                    turn = 0xFFFF;
+                    int turn = 0xFFFF;
                     SNDI_equalpower(&gains, cfg[0], cfg[sndgs.sso.set.outputchannels - 1] - turn, angle);
                     sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
                     sndaztospkr[sndgs.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
                 }
             } else if (angle >= cfg[sndgs.sso.set.outputchannels - 1]) {
-                turn = 0xFFFF;
+                int turn = 0xFFFF;
                 SNDI_equalpower(&gains, cfg[0], cfg[sndgs.sso.set.outputchannels - 1] - turn, angle - turn);
                 sndaztospkr[0][az] = SNDI_ftoiround(gains.gain1 * 65535.0f) >> 8;
                 sndaztospkr[sndgs.sso.set.outputchannels - 1][az] = SNDI_ftoiround(gains.gain2 * 65535.0f) >> 8;
