@@ -90,8 +90,8 @@ void cPlayerIndicatorFX::render()
         }
     } else if (!isHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if ((unsigned)(cBENewRaceInterface::newRace.cGameEvent - 4) < 2) {
-            int location = SSXApp->Game->SectionMan->mBELocationID - 14;
+        if ((unsigned)(cBENewRaceInterface::newRace.cGameEvent - kGAMEEVENT_RIVALTIME) < 2) {
+            int location = SSXApp->Game->SectionMan->mBELocationID - kLOCATION_ABC1;
             show = (unsigned)location < 3;
         }
     }

@@ -620,7 +620,7 @@ void cOVStateManager::openPauseMenu()
         triggerOverlay(kOVSTATE_PAUSE_BIGCHAL);
     } else if (!race->getGamePath() && (race->getGameMode() ^ 4) != 0) {
         triggerOverlay(kOVSTATE_PAUSE_COMPETE);
-    } else if (SSXApp->Game->mCurrentStateID == 0xB) {
+    } else if (SSXApp->Game->mCurrentStateID == kGFSM_SectionLoad) {
         triggerOverlay(kOVSTATE_PAUSE_SPOKE);
     } else if (race->getGameMode() == kGAMEMODE_FREERIDE) {
         triggerOverlay(kOVSTATE_PAUSE_FREERIDE);
@@ -816,7 +816,7 @@ void cOVStateManager::update()
         mStatus = kOVSTATUS_IDLE;
         SSXApp->Game->getReplay()->stopAutoReplay();
         SSXApp->Game->mCurrentState->overlayDone();
-        if (state && SSXApp->Game->mCurrentStateID == 2 && static_cast<cOVState*>(state)->mOVID == kOVSTATE_HEAT_PREEVENT) {
+        if (state && SSXApp->Game->mCurrentStateID == kGFSM_PreEvent && static_cast<cOVState*>(state)->mOVID == kOVSTATE_HEAT_PREEVENT) {
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             if (network->getIsNetworkGame()) {
@@ -892,7 +892,7 @@ INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_SimpleP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVTemplate_Simple::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
 {
-    return event == cUIMenu::kONNEXT ? 0x101 : 0;
+    return event == cUIMenu::kONNEXT ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
 }
 #endif
 
@@ -1004,7 +1004,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         return;
     }
     switch (Event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1015,7 +1015,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
             switch (mDialogType) {
             case 0: {
                 int gameEvent = cBENewRaceInterface::newRace.cGameEvent;
-                if (gameEvent >= 6 && gameEvent <= 11) {
+                if (gameEvent >= kGAMEEVENT_TIME_PEAK1 && gameEvent <= kGAMEEVENT_POINTS_PEAK3) {
                     if (cOVStateManager::mIsPauseDialog) {
                         cPauseState::pop();
                         cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
@@ -1023,11 +1023,11 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
                         SSXApp->getGame()->getReplay()->stopAutoReplay();
                         cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
                     }
-                    int location = 0xE;
-                    if (gameEvent == 7 || gameEvent == 10) {
-                        location = 0xF;
-                    } else if (gameEvent == 8 || gameEvent == 11) {
-                        location = 0x10;
+                    int location = kLOCATION_ABC1;
+                    if (gameEvent == kGAMEEVENT_TIME_PEAK2 || gameEvent == kGAMEEVENT_POINTS_PEAK2) {
+                        location = kLOCATION_DBC2;
+                    } else if (gameEvent == kGAMEEVENT_TIME_PEAK3 || gameEvent == kGAMEEVENT_POINTS_PEAK3) {
+                        location = kLOCATION_EBC3;
                     }
                     cBENewRaceInterface* race =
                         static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
@@ -1047,7 +1047,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
                 } else {
                     SSXApp->getGame()->getReplay()->stopAutoReplay();
                     SSXApp->getGameManager()->restorePreviousHeat();
-                    SSXApp->getGame()->setState(0xD, 0, true);
+                    SSXApp->getGame()->setState(kGFSM_NextHeat, 0, true);
                     cOVStateManager::setStatus(kOVSTATUS_PURGENORMAL);
                 }
                 break;
@@ -1100,7 +1100,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
                 SSXApp->getGameManager()->initGameMode(0xC);
                 SSXApp->getGame()->getAI()->initFreeride();
                 missions->nextSessionID = 1;
-                SSXApp->getGame()->setState(1, 1, false);
+                SSXApp->getGame()->setState(kGFSM_EventStart, 1, false);
                 SSXApp->getGame()->partialRestart();
                 SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(1, kPATH_START_Session);
                 SSXApp->getGame()->getAI()->getPlayer(0)->cleanupAfterPutAt(true);
@@ -1133,7 +1133,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         if (mDialogType != Event) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {

@@ -21,8 +21,8 @@ void tIopLoader::init()
     func_00426408(0);
     sceSifInitIopHeap();
     ResetIopAndLoadModules(this);
-    sceCdInit(0);
-    sceCdMmode(2);
+    sceCdInit(SCECdINIT);
+    sceCdMmode(SCECdDVD);
     sceFsReset();
 }
 #endif
@@ -103,8 +103,8 @@ void ResetIopAndLoadModules(tIopLoader* loader)
 {
     char path[256];
     func_00426408(0);
-    sceCdInit(0);
-    sceCdMmode(2);
+    sceCdInit(SCECdINIT);
+    sceCdMmode(SCECdDVD);
     loader->getModulePath(path, "DNAS271.IMG");
     while (!sceSifRebootIop(path)) {
     }

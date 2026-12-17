@@ -122,7 +122,7 @@ void cBEProfileLib::init(int character, int resetSlots)
         }
     }
     for (i = 0; i < 1; i++) {
-        for (int location = 0; location < 23; location++) {
+        for (int location = 0; location < kMAX_LOCATIONS; location++) {
             memset(mCollectibles[location][i].uiCollectedBits, 0,
                 sizeof(mCollectibles[location][i].uiCollectedBits));
             mCollectibles[location][i].cTotalCollected = 0;

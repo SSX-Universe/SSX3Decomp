@@ -1128,7 +1128,7 @@ void cFEStateCreateStep1::submitChanges()
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP210EditingAccount");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x81D;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -1293,7 +1293,7 @@ void cFEStateCreateStep2::submitAccount(int unknown)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x820;
     showPopup(popup);
@@ -1955,7 +1955,7 @@ void cFEStateCreateDuplicate::showSubmitting()
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.miMiscData = 0x820;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
@@ -1978,7 +1978,7 @@ void cFEStateCreateDuplicate::submitPersona(const char* persona)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2554,7 +2554,7 @@ void cFEStateLobbyMenu::joinRoom(int room, const char* password)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x829;
     showPopup(popup);
@@ -2576,7 +2576,7 @@ void cFEStateLobbyMenu::joinRoom(const char* room, const char* password)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.miMiscData = 0x829;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
@@ -2606,7 +2606,7 @@ void cFEStateLobbyMenu::createRoom(const char* name, const char* unknown, const 
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231SubmittingCreateRoom");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x828;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2782,7 +2782,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi)
 int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
 {
     if (event == 1) {
-        return 0x101;
+        return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
     }
     if (event == 0) {
         cUIListBox** list = mChannelLists;
@@ -2794,13 +2794,13 @@ int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
                 if (!(*list)->getNumEntries()) {
                     break;
                 }
-                return 0x101;
+                return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
             }
             ++list;
             ++channel;
         } while (index < 4);
     }
-    return 0x101;
+    return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 
@@ -3118,7 +3118,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__26cFEStateNetCreateRoomPopupP7c
 #ifdef SKIP_ASM
 int cFEStateNetCreateRoomPopup::onWidgetPair(cUIPair* pair, unsigned int event)
 {
-    return 0x101;
+    return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 
@@ -3127,7 +3127,7 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetEvent__26cFEStateNetCreateRoomPopupP8
 void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (widget->getMiscData()) {
         case 1:
             openKeyboard(static_cast<cUIText*>(mpRoomNameInput), GetHashValue32("kT_POPUP231NewRoom"), mRoomName, false, 1, 8);
@@ -3144,10 +3144,10 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
             break;
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         mpParentState->onPopupEvent(this, 0x14);
         break;
-    case 9:
+    case cUIState::kONCHANGE:
         if (widget == mpChannelListBox) {
             switch (reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData())) {
             case 0:
@@ -3165,7 +3165,7 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
             }
         }
         break;
-    case 0xD:
+    case cUIState::kONKEYBOARDEND:
         switch (KeyboardPopup->miMiscData) {
         case 1:
             mRoomName = static_cast<cKeyboardPopup*>(KeyboardPopup)->mszEditString;
@@ -3462,7 +3462,7 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (widget->getMiscData()) {
         case 0:
             LobbyMan::mLobbyMan->accountname = static_cast<const char*>(SSXApp->UserName);
@@ -3484,7 +3484,7 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         }
         break;
-    case 6: {
+    case cUIState::kONPREV: {
         if (Unknown6D0) {
             delete[] Unknown6D0;
             Unknown6D0 = 0;
@@ -3512,7 +3512,7 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
         showPopup(popup);
         break;
     }
-    case 8: {
+    case cUIState::kONMISC: {
         cFEStateOnlineAgreement* agreement = new ("cFEStateOnlineAgreement", 0x100, 0) cFEStateOnlineAgreement(mpEngine);
         agreement->miMiscData = 0x12;
         gotoState(agreement);

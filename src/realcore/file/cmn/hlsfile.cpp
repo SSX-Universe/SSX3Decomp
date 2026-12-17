@@ -378,7 +378,7 @@ int FILE_save(const char* path, const char* data, int size)
         strcpy(name, REAL_filedevice);
     }
     strcat(name, path);
-    file = sceOpen(name, 0x602);
+    file = sceOpen(name, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
     if (file >= 0) {
         do {
             if (size > 0x1000) {
@@ -407,7 +407,7 @@ int FILE_savez(const char* path, const char* data, int size)
         strcpy(name, REAL_filedevice);
     }
     strcat(name, path);
-    file = sceOpen(name, 0x602);
+    file = sceOpen(name, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
     if (file >= 0) {
         do {
             if (size > 0x1000) {

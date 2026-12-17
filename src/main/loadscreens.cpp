@@ -659,7 +659,7 @@ void cGameLoadScreen::loadTexture(int)
     } else {
         cBigFile bigFile("data/ui/courspic.big", 0x100);
         signed char location = race->getLocationID();
-        if (location >= 17) {
+        if (location >= kLOCATION_HUB_A) {
             location = kLOCATION_ARA1;
         }
         sprintf(path, "|%s.ssh", kLoadScreenLocationPictureNames[location]);

@@ -115,7 +115,7 @@ int cSSXAudio::GetCrowdTrickLevel(int view, int*, int*)
     int result = 3;
     cRider* rider = GetFocusRider(view);
 
-    if (rider->getMotionState() != 1) {
+    if (rider->getMotionState() != MS_Air) {
         return 3;
     }
     float power = mCurTrickPower[view];
@@ -193,7 +193,7 @@ INCLUDE_ASM("sound/ssxSFX", Surface__9cSSXAudioP6cRider);
 int cSSXAudio::Surface(cRider* Rider)
 {
     int Type;
-    if (Rider->getMotionState() == 4) {
+    if (Rider->getMotionState() == MS_Railslide) {
         Type = mRailType;
     } else {
         Type = Rider->SurfaceType;
@@ -247,7 +247,7 @@ void cSSXAudio::BeginChatter(cRider* Rider)
     if (Rider->isLocalHuman()) {
         bool twoPlayer = false;
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
         static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(0), 0);
@@ -281,7 +281,7 @@ void cSSXAudio::BeginGlide(cRider* Rider, int Snow)
     if (Rider->isLocalHuman()) {
         bool twoPlayer = false;
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
         static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(Snow), Snow * 8 + 4);
@@ -323,7 +323,7 @@ void cSSXAudio::BeginCarve(cRider* Rider, int Snow)
     if (Rider->isLocalHuman()) {
         bool twoPlayer = false;
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
         static_cast<cBankSys*>(this)->SFX_Begin(GetBoardBank(Snow), Snow * 8 + 3);
@@ -448,7 +448,7 @@ void cSSXAudio::HandleGlide(cBankMonitorInstance* Inst, float Time)
     int pitch = 0x40;
     if (state == MS_Air || state == MS_Handplant) {
         if (GetSurfaceProgramType(rider->LastSnowType[0], rider) == 2) {
-            rider->LastSnowType[0] = 9;
+            rider->LastSnowType[0] = eST_Wood_Surface;
         }
     } else {
         int surface = Surface(rider);
@@ -513,7 +513,7 @@ void cSSXAudio::HandleCarve(cBankMonitorInstance* Inst, float Time)
     int state = rider->getMotionState();
     if (state == MS_Air || state == MS_Handplant) {
         if (GetSurfaceProgramType(rider->LastSnowType[1], rider) == 2) {
-            rider->LastSnowType[1] = 9;
+            rider->LastSnowType[1] = eST_Wood_Surface;
         }
     } else {
         int surface = Surface(rider);
@@ -1228,7 +1228,7 @@ void cSSXAudio::Land(cRider* Rider, float PowerupGained)
     bool twoPlayer = false;
     if (Rider->isLocalHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
     }
@@ -1579,7 +1579,7 @@ void cSSXAudio::WipeoutHit(cRider* Rider)
     bool twoPlayer = false;
     if (Rider->isLocalHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
     }
@@ -1640,7 +1640,7 @@ void cSSXAudio::WipeoutSlideStart(cWipeoutControl* Rider)
     bool twoPlayer = false;
     if (Rider->isLocalHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
     }
@@ -1721,7 +1721,7 @@ void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* Rider)
     bool twoPlayer = false;
     if (Rider->isLocalHuman()) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             twoPlayer = ReplayMode() == 0;
         }
     }
@@ -2175,7 +2175,7 @@ void cSSXAudio::LoseMaxPowerEvent(cRider* Rider)
         if (cPauseState::isPaused(1) || cAudioInterface::getGame()->getReplay()->isPauseAI()) {
             play = false;
         }
-        if (cAudioInterface::getGame()->mCurrentStateID != 4) {
+        if (cAudioInterface::getGame()->mCurrentStateID != kGFSM_Riding) {
             play = false;
         }
         if (play) {
@@ -2211,12 +2211,12 @@ INCLUDE_ASM("sound/ssxSFX", ChangePosition__9cSSXAudioP6cRiderN21ii);
 void cSSXAudio::ChangePosition(cRider* Rider, cRider* pPrevPosRider, cRider* pNextPosRider, int OldPos, int NewPos)
 {
     cBE::getBE()->getInterface(kInt_Newrace);
-    if (cBENewRaceInterface::newRace.cGameMode != 0) {
+    if (cBENewRaceInterface::newRace.cGameMode != kGAMEMODE_RACE) {
         if (!IsRivalTimeEvent()) {
             return;
         }
     }
-    if (cAudioInterface::getGame()->mCurrentStateID != 4) {
+    if (cAudioInterface::getGame()->mCurrentStateID != kGFSM_Riding) {
         return;
     }
     if (!Rider->isLocalHuman()) {
@@ -2337,7 +2337,7 @@ void cSSXAudio::UpdateBoostBar()
     }
     cBE::getBE()->getInterface(kInt_Newrace);
     int count = 1;
-    if (cBENewRaceInterface::newRace.cGamePath == 2) {
+    if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
         count = 2;
     }
     for (int i = 0; i < count; i++) {
@@ -2361,7 +2361,7 @@ void cSSXAudio::UpdateBoostBar()
             if (cPauseState::isPaused(1) || cAudioInterface::getGame()->getReplay()->isPauseAI()) {
                 play = false;
             }
-            if (cAudioInterface::getGame()->getCurrentState() != 4) {
+            if (cAudioInterface::getGame()->getCurrentState() != kGFSM_Riding) {
                 play = false;
             }
             if (play) {

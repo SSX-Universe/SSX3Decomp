@@ -138,7 +138,7 @@ char* CDVD_readsector(void)
     int ok;
     do {
         if (tries == 0) {
-            sceCdInit(0);
+            sceCdInit(SCECdINIT);
             tries = 10;
             sceCdMmode(cdoptions.MediaMode);
         }
@@ -408,9 +408,9 @@ int CDVD_recoverread(void)
     MEM_copy(&req, &gDiscState.Read, 0x18);
     do {
         tries++;
-        while (sceCdInit(0) == 0) {
+        while (sceCdInit(SCECdINIT) == 0) {
             CDVD_sleep(7200);
-            while (sceCdInit(5) == 0) {
+            while (sceCdInit(SCECdEXIT) == 0) {
                 CDVD_sleep(7200);
             }
         }
@@ -486,12 +486,12 @@ unsigned int CDVD_init(unsigned int n, void* files)
     ok = 0;
     MEM_fill(&gDiscState, 0, 0x40);
     MEM_fill(files, 0, (cdoptions.NameLength + 0xC) * n);
-    if (sceCdInit(0) == 0) {
+    if (sceCdInit(SCECdINIT) == 0) {
         return 0;
     }
     sceCdMmode(cdoptions.MediaMode);
     sceCdDiskReady(0);
-    if (sceCdGetDiskType() == 18 || sceCdGetDiskType() == 20) {
+    if (sceCdGetDiskType() == SCECdPS2CD || sceCdGetDiskType() == SCECdPS2DVD) {
         ok = 1;
     }
     if (!ok) {
@@ -502,7 +502,7 @@ unsigned int CDVD_init(unsigned int n, void* files)
     gDiscState.ReadMode.spindlctrl = 1;
     gDiscState.Read.Sector = 0x10;
     gDiscState.ReadMode.trycount = 0;
-    gDiscState.ReadMode.datapattern = 0;
+    gDiscState.ReadMode.datapattern = SCECdSecS2048;
     FlushCache(0);
     cdfilelist = (tCdFile*)gFileSysOpts.malloc(D_00495DE0, n * 264, 0);
     MEM_clear(cdfilelist, n * 264);
@@ -586,7 +586,7 @@ void CDVD_restore(void)
     TerminateThread(gDiscState.Thread);
     DeleteThread(gDiscState.Thread);
     DeleteSema(gDiscState.Sema);
-    sceCdInit(5);
+    sceCdInit(SCECdEXIT);
 }
 #endif
 

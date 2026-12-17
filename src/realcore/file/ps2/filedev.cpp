@@ -104,16 +104,16 @@ int FILEDEV_open(const char* path, unsigned int mode, int* handle)
     }
     switch (mode & 7) {
     case 1:
-        flags = 1;
+        flags = SCE_RDONLY;
         break;
     case 0:
-        flags = 0x103;
+        flags = SCE_RDWR | SCE_APPEND;
         break;
     case 2:
-        flags = 0x203;
+        flags = SCE_RDWR | SCE_CREAT;
         break;
     case 6:
-        flags = 0x603;
+        flags = SCE_RDWR | SCE_CREAT | SCE_TRUNC;
         break;
     default:
         *handle = -1;
@@ -177,7 +177,7 @@ int FILEDEV_readexec(void)
 {
     if (gReadRequest.Unknown00 != 0) {
         if (hostreadfd != gReadRequest.fd || hostreadpos != gReadRequest.offset) {
-            sceLseek(gReadRequest.fd, gReadRequest.offset, 0);
+            sceLseek(gReadRequest.fd, gReadRequest.offset, SCE_SEEK_SET);
         }
         {
             int ok = sceRead(gReadRequest.fd, gReadRequest.data, gReadRequest.size) == gReadRequest.size;
@@ -197,7 +197,7 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_write__FiPvii);
 int FILEDEV_write(int fshandle, void* buf, int offset, int bytes)
 {
     fshandle &= 0xFFFFFF;
-    sceLseek(fshandle, offset, 0);
+    sceLseek(fshandle, offset, SCE_SEEK_SET);
     sceWrite(fshandle, buf, bytes);
     iFILESYS_CommandCompleteCallback(1);
     return 0;
@@ -216,7 +216,7 @@ int FILEDEV_getsize(int handle)
     if (device == 1) {
         size = CDVD_getentry(fd, 0, 0, 0);
     } else {
-        size = sceLseek(fd, 0, 2);
+        size = sceLseek(fd, 0, SCE_SEEK_END);
     }
     return size;
 }

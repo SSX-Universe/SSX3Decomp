@@ -539,12 +539,12 @@ cDebugMenuScreen::cDebugMenuScreen()
     if (location == kLOCATION_DEBUG) {
         newRace->setDebugLocationFile(TrackFileMan.getLocationFile(currentLocation));
     }
-    SelectedItem = 4;
+    SelectedItem = kTrackItem;
     cBENetworkInterface::networkOpt.fLatency = 1.0f / 60.0f;
     cBENetworkInterface::networkOpt.iPort = 3658;
     cBENetworkInterface::networkOpt.bIsHost = false;
     network->submit();
-    CurrentNetMode = 0;
+    CurrentNetMode = kNetMode_Disabled;
     CurrentPlayList = 0;
     CurrentBack = -1;
     cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -572,7 +572,7 @@ INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 // The network mode tests as DevvyDont's //100% body writes them.
 static inline bool debugNetOn(int mode)
 {
-    return mode != 0 && mode < 3;
+    return mode != cDebugMenuScreen::kNetMode_Disabled && mode < cDebugMenuScreen::kNetMode_NetGui;
 }
 
 static inline bool debugCommIdle(cCommSystem* comm)
@@ -591,7 +591,7 @@ void cDebugMenuScreen::update()
 {
     if (SSXApp->getInput(0)->getState(kIS_FEAdvance)) {
         connectNetworkGame();
-        if (SelectedItem == 14) {
+        if (SelectedItem == kRealFEItem) {
             SSXApp->UseRealFE = true;
             SSXApp->setNextModule(new ("cPreFELoadScreen", 0x100, 0) cPreFELoadScreen);
         } else {
@@ -599,35 +599,35 @@ void cDebugMenuScreen::update()
         }
     }
     int menukey = static_cast<int>(SSXApp->getInput(0)->getValue(kIS_MenuKey));
-    if (menukey == 0 && CurrentBack == -1) {
-        SelectedItem = (SelectedItem - 1 + 15) % 15;
-        if (SelectedItem == 13) {
+    if (menukey == kMenuKeyUp && CurrentBack == -1) {
+        SelectedItem = (SelectedItem - 1 + kNumItems) % kNumItems;
+        if (SelectedItem == kLobbyItem) {
             // Skip the lobby without a connection, and the network line too without the comm system.
             if (!cCommSystem::mCommSystem) {
-                SelectedItem = (SelectedItem - 2 + 15) % 15;
+                SelectedItem = (SelectedItem - 2 + kNumItems) % kNumItems;
             } else if (cCommSystem::mNumNetConn <= 0) {
-                SelectedItem = (SelectedItem - 1 + 15) % 15;
+                SelectedItem = (SelectedItem - 1 + kNumItems) % kNumItems;
             }
         }
         return;
     }
-    if (menukey == 1 && CurrentBack == -1) {
-        SelectedItem = (SelectedItem + 1) % 15;
-        if (SelectedItem == 12 && !cCommSystem::mCommSystem) {
-            SelectedItem = (SelectedItem + 2 + 15) % 15;
+    if (menukey == kMenuKeyDown && CurrentBack == -1) {
+        SelectedItem = (SelectedItem + 1) % kNumItems;
+        if (SelectedItem == kNetworkItem && !cCommSystem::mCommSystem) {
+            SelectedItem = (SelectedItem + 2 + kNumItems) % kNumItems;
         }
-        if (SelectedItem == 13 && (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0)) {
-            SelectedItem = (SelectedItem + 1 + 15) % 15;
+        if (SelectedItem == kLobbyItem && (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0)) {
+            SelectedItem = (SelectedItem + 1 + kNumItems) % kNumItems;
         }
         return;
     }
     {
         switch (SelectedItem) {
-        case 0: {
+        case kGamePathItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             int path = newRace->getGamePath();
-            if (menukey == 3) {
+            if (menukey == kMenuKeyRight) {
                 path = (path + 1) % 3;
                 if (path == kGAMEPATH_WORLDCIRCUIT) {
                     if (TrackFileMan.getNumWCBAMStartLocation()) {
@@ -640,7 +640,7 @@ void cDebugMenuScreen::update()
                     }
                 }
                 setGamePath(path);
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 path = (path + 2) % 3;
                 if (path == kGAMEPATH_WORLDCIRCUIT) {
                     if (TrackFileMan.getNumWCBAMStartLocation()) {
@@ -691,7 +691,7 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 1: {
+        case kGameModeItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
@@ -700,13 +700,13 @@ void cDebugMenuScreen::update()
                 newRace->submit();
             } else {
                 eBEGameMode mode = newRace->getGameMode();
-                if (menukey == 3 || menukey == 2) {
+                if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
                     bool moved = false;
                     do {
                         do {
-                            if (menukey == 3) {
+                            if (menukey == kMenuKeyRight) {
                                 mode = static_cast<eBEGameMode>((mode + 1) % 7);
-                            } else if (menukey == 2) {
+                            } else if (menukey == kMenuKeyLeft) {
                                 mode = static_cast<eBEGameMode>((mode + 6) % 7);
                             }
                         } while (!newRace->setGameMode(mode));
@@ -743,18 +743,18 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 2: {
+        case kGameEventItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             int event = newRace->getGameEvent();
             if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
                 newRace->setGameMode(kGAMEMODE_FREERIDE);
                 newRace->setNumberAI(0);
-            } else if (menukey == 3 || menukey == 2) {
+            } else if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
                 do {
-                    if (menukey == 3) {
+                    if (menukey == kMenuKeyRight) {
                         event = (event + 1) % 14;
-                    } else if (menukey == 2) {
+                    } else if (menukey == kMenuKeyLeft) {
                         event = (event + 13) % 14;
                     }
                 } while (!newRace->setGameEvent(static_cast<eBEGameEvent>(event)));
@@ -769,16 +769,16 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 3: {
+        case kFirstTimeWCItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             cBENewPlayerInterface* newPlayer =
                 static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
             bool firstTime = newPlayer->isFirstTimeWC(0);
-            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && (menukey == 3 || menukey == 2)) {
-                if (menukey == 3) {
+            if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && (menukey == kMenuKeyRight || menukey == kMenuKeyLeft)) {
+                if (menukey == kMenuKeyRight) {
                     firstTime = true;
-                } else if (menukey == 2) {
+                } else if (menukey == kMenuKeyLeft) {
                     firstTime = false;
                 }
                 newPlayer->setIsFirstTimeWC(0, firstTime);
@@ -787,20 +787,20 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 4: {
+        case kTrackItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
-            if (menukey == 3 || menukey == 2) {
+            if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
                 if (newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-                    if (menukey == 3) {
+                    if (menukey == kMenuKeyRight) {
                         currentLocation = TrackFileMan.getNextWCBAMStartLocation(currentLocation);
-                    } else if (menukey == 2) {
+                    } else if (menukey == kMenuKeyLeft) {
                         currentLocation = TrackFileMan.getPrevWCBAMStartLocation(currentLocation);
                     }
                 } else {
                     eBEGameMode mode = newRace->getGameMode();
                     do {
-                        if (menukey == 3) {
+                        if (menukey == kMenuKeyRight) {
                             currentLocation = TrackFileMan.getNextLocation(currentLocation, newRace->getGameMode());
                         } else {
                             currentLocation = TrackFileMan.getPrevLocation(currentLocation, newRace->getGameMode());
@@ -825,29 +825,29 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 7:
+        case kHomoItem:
             // The PS2 has one board (homo) type, so both directions wrap to it.
-            if (menukey == 3) {
+            if (menukey == kMenuKeyRight) {
                 CurrentHomo = (CurrentHomo + 1) % 1;
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 CurrentHomo = (CurrentHomo + 1 - 1) % 1;
             }
             SSXApp->getBE()->setHomoType(CurrentHomo);
             break;
-        case 5: {
+        case kCharItem: {
             cBENewPlayerInterface* newPlayer =
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-            if (menukey == 3) {
+            if (menukey == kMenuKeyRight) {
                 CurrentChar = (CurrentChar + 1) % 10;
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 CurrentChar = (CurrentChar + 9) % 10;
             }
             newPlayer->setPlayerCharID(0, CurrentChar);
             newPlayer->submit();
             break;
         }
-        case 6: {
-            if (menukey == 3 || menukey == 2) {
+        case kCtrlMapItem: {
+            if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
                 CurrentMap = !CurrentMap;
             }
             cBENewPlayerInterface* newPlayer =
@@ -856,7 +856,7 @@ void cDebugMenuScreen::update()
             newPlayer->submit();
             break;
         }
-        case 8: {
+        case kNumAIRidersItem: {
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
             int number = newRace->getAIRiders_Num();
@@ -866,74 +866,74 @@ void cDebugMenuScreen::update()
                 number = maxAI;
             }
             do {
-                if (menukey == 3) {
+                if (menukey == kMenuKeyRight) {
                     number = (newRace->getAIRiders_Num() + 1) % (maxAI + 1);
-                } else if (menukey == 2) {
+                } else if (menukey == kMenuKeyLeft) {
                     number = (newRace->getAIRiders_Num() + maxAI) % (maxAI + 1);
                 }
-            } while (!newRace->setNumberAI(number) && (menukey == 3 || menukey == 2));
+            } while (!newRace->setNumberAI(number) && (menukey == kMenuKeyRight || menukey == kMenuKeyLeft));
             newRace->submit();
             break;
         }
-        case 9:
-            if (menukey == 3) {
+        case kScreenCalibrationItem:
+            if (menukey == kMenuKeyRight) {
                 CurrentBack = (CurrentBack + 2) % (BackgroundMan.getNumImages() + 1) - 1;
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 CurrentBack = (CurrentBack + BackgroundMan.getNumImages() + 1) % (BackgroundMan.getNumImages() + 1) - 1;
             }
             BackgroundMan.setActiveImage(CurrentBack);
             break;
-        case 10:
-            if (menukey == 3 || menukey == 2) {
+        case kHDTVItem:
+            if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
                 cGraphicsMan::TheGraphicsMan->SetDTV(!cGraphicsMan::TheGraphicsMan->GetDTV());
             }
             break;
-        case 11:
-            if (menukey == 3) {
+        case kPlayListItem:
+            if (menukey == kMenuKeyRight) {
                 CurrentPlayList = (CurrentPlayList + 1) % cAudioInterface::bxAudio()->mNumPlayLists;
                 cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 int count = cAudioInterface::bxAudio()->mNumPlayLists;
                 CurrentPlayList = (CurrentPlayList + count - 1) % cAudioInterface::bxAudio()->mNumPlayLists;
                 cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
             }
             break;
-        case 12: {
-            if (menukey == 6) {
-                if (CurrentNetMode == 3) {
+        case kNetworkItem: {
+            if (menukey == kMenuKeySelect) {
+                if (CurrentNetMode == kNetMode_NetGui) {
                     launchNetGui();
                 }
-                if (CurrentNetMode == 4) {
+                if (CurrentNetMode == kNetMode_DNAS) {
                     runDnasAuth();
                 }
             }
             if (!cCommSystem::mCommSystem) {
                 return;
             }
-            if (menukey == 3) {
+            if (menukey == kMenuKeyRight) {
                 CurrentNetMode++;
-                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
-                    CurrentNetMode = 3;
+                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == kNetMode_Host || CurrentNetMode == kNetMode_Join)) {
+                    CurrentNetMode = kNetMode_NetGui;
                 }
-            } else if (menukey == 2) {
+            } else if (menukey == kMenuKeyLeft) {
                 CurrentNetMode--;
-                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
-                    CurrentNetMode = 0;
+                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == kNetMode_Host || CurrentNetMode == kNetMode_Join)) {
+                    CurrentNetMode = kNetMode_Disabled;
                 }
             }
-            if (CurrentNetMode > 4) {
-                CurrentNetMode = 0;
+            if (CurrentNetMode > kNetMode_DNAS) {
+                CurrentNetMode = kNetMode_Disabled;
             }
             if (CurrentNetMode < 0) {
-                CurrentNetMode = 4;
+                CurrentNetMode = kNetMode_DNAS;
             }
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
             cBENetworkInterface::networkOpt.bIsNetworkGame = debugNetOn(CurrentNetMode);
-            cBENetworkInterface::networkOpt.bIsHost = CurrentNetMode == 1;
+            cBENetworkInterface::networkOpt.bIsHost = CurrentNetMode == kNetMode_Host;
             network->submit();
-            if (CurrentNetMode != 0) {
-                if (CurrentNetMode != 3) {
+            if (CurrentNetMode != kNetMode_Disabled) {
+                if (CurrentNetMode != kNetMode_NetGui) {
                     if (debugCommIdle(cCommSystem::mCommSystem)) {
                         cCommSystem::mCommSystem->netConnConnect(0);
                         while (debugCommBusy(cCommSystem::mCommSystem)) {
@@ -950,19 +950,19 @@ void cDebugMenuScreen::update()
             }
             break;
         }
-        case 13:
+        case kLobbyItem:
             if (!cCommSystem::mCommSystem || cCommSystem::mNumNetConn <= 0) {
                 return;
             }
-            if (menukey == 6) {
+            if (menukey == kMenuKeySelect) {
                 SSXApp->DebugFE->ActiveScreen = SSXApp->DebugFE->Screens[1];
             }
             break;
-        case 14:
+        case kRealFEItem:
             break;
         }
     }
-    if (menukey == 3 || menukey == 2) {
+    if (menukey == kMenuKeyRight || menukey == kMenuKeyLeft) {
         cBENewPlayerInterface* newPlayer =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         CurrentHomo = SSXApp->getBE()->HomoType;
@@ -992,22 +992,22 @@ void cDebugMenuScreen::draw()
         tARGB disabled(1.0f, 100.0f * (1.0f / 255.0f), 100.0f * (1.0f / 255.0f), 100.0f * (1.0f / 255.0f));
         float y = 20.0f;
 
-        font->setColor(SelectedItem == 0 ? selected : normal);
+        font->setColor(SelectedItem == kGamePathItem ? selected : normal);
         font->text(60.0f, y, "Game Path: ");
         font->righttext(580.0f, y, newRace->getPathName());
         y += lineHeight;
 
-        font->setColor(SelectedItem == 1 ? selected : normal);
+        font->setColor(SelectedItem == kGameModeItem ? selected : normal);
         font->text(60.0f, y, "Game Mode: ");
         font->righttext(580.0f, y, newRace->getModeName());
         y += lineHeight;
 
-        font->setColor(SelectedItem == 2 ? selected : normal);
+        font->setColor(SelectedItem == kGameEventItem ? selected : normal);
         font->text(60.0f, y, "Game Event: ");
         font->righttext(580.0f, y, newRace->getEventName());
         y += lineHeight;
 
-        font->setColor(SelectedItem == 3 ? selected : normal);
+        font->setColor(SelectedItem == kFirstTimeWCItem ? selected : normal);
         font->text(60.0f, y, "1st Time WC Flag: ");
         font->righttextf(580.0f, y, "%d", newPlayer->isFirstTimeWC(0));
         y += lineHeight;
@@ -1019,42 +1019,42 @@ void cDebugMenuScreen::draw()
         } else {
             sprintf(track, "%s (%s)", newRace->getLocation()->fileName, newRace->getLocation()->fileName);
         }
-        font->setColor(SelectedItem == 4 ? selected : normal);
+        font->setColor(SelectedItem == kTrackItem ? selected : normal);
         font->text(60.0f, y, "Track: ");
         font->righttext(580.0f, y, track);
         y += lineHeight;
 
-        font->setColor(SelectedItem == 5 ? selected : normal);
+        font->setColor(SelectedItem == kCharItem ? selected : normal);
         font->text(60.0f, y, "Character: ");
         font->righttext(580.0f, y, character->getName(0));
         y += lineHeight;
 
-        font->setColor(SelectedItem == 6 ? selected : normal);
+        font->setColor(SelectedItem == kCtrlMapItem ? selected : normal);
         font->text(60.0f, y, "Control Map: ");
         font->righttextf(580.0f, y, "%d", newPlayer->getControllerMapping(0));
         y += lineHeight;
 
-        font->setColor(SelectedItem == 7 ? selected : normal);
+        font->setColor(SelectedItem == kHomoItem ? selected : normal);
         font->text(60.0f, y, "Board: ");
         font->righttext(580.0f, y, kDebugMenuItemNames[CurrentHomo]);
         y += lineHeight;
 
-        font->setColor(SelectedItem == 8 ? selected : normal);
+        font->setColor(SelectedItem == kNumAIRidersItem ? selected : normal);
         font->text(60.0f, y, "Number of AI riders: ");
         font->righttextf(580.0f, y, "%d", newRace->getAIRiders_Num());
         y += lineHeight;
 
-        font->setColor(SelectedItem == 9 ? selected : normal);
+        font->setColor(SelectedItem == kScreenCalibrationItem ? selected : normal);
         font->text(60.0f, y, "Screen Calibration: ");
         font->righttextf(580.0f, y, "%d", CurrentBack);
         y += lineHeight;
 
-        font->setColor(SelectedItem == 10 ? selected : normal);
+        font->setColor(SelectedItem == kHDTVItem ? selected : normal);
         font->text(60.0f, y, "HDTV: ");
         font->righttextf(580.0f, y, "%s", cGraphicsMan::TheGraphicsMan->GetDTV() ? "On (480p)" : "Off (NTSC)");
         y += lineHeight;
 
-        font->setColor(SelectedItem == 11 ? selected : normal);
+        font->setColor(SelectedItem == kPlayListItem ? selected : normal);
         font->text(60.0f, y, "Playlist: ");
         font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
         y += lineHeight;
@@ -1065,20 +1065,20 @@ void cDebugMenuScreen::draw()
         }
         char ip[32];
         sprintf(ip, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
-        const char* netModes[5] = { "Disabled", "Host", "Join", "NetGui", "DNAS" };
+        const char* netModes[kNetMode_Num] = { "Disabled", "Host", "Join", "NetGui", "DNAS" };
         if (cCommSystem::mCommSystem) {
-            font->setColor(SelectedItem == 12 ? selected : normal);
+            font->setColor(SelectedItem == kNetworkItem ? selected : normal);
         } else {
-            font->setColor(SelectedItem == 12 ? selected : disabled);
+            font->setColor(SelectedItem == kNetworkItem ? selected : disabled);
         }
         font->func_001DC990(60.0f, y, "Network: %s", ip);
         font->righttextf(580.0f, y, "%s", netModes[CurrentNetMode]);
         y += lineHeight;
         y += 5.0f;
 
-        font->setColor(SelectedItem == 13 ? selected : disabled);
+        font->setColor(SelectedItem == kLobbyItem ? selected : disabled);
         font->centertextf(320.0f, y, "Lobby");
-        font->setColor(SelectedItem == 14 ? selected : normal);
+        font->setColor(SelectedItem == kRealFEItem ? selected : normal);
         font->centertextf(320.0f, y + lineHeight, "Real Front End");
 
         if (SSXApp->LoadingModule == 0) {

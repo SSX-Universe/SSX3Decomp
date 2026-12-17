@@ -161,7 +161,7 @@ void cBoardSparkFX::update()
                 mRenderSparkFlash = 1;
             }
         }
-        if ((grinding && surface->GrindingParticles) || SurfaceType == 9) {
+        if ((grinding && surface->GrindingParticles) || SurfaceType == eST_Wood_Surface) {
             mRenderChunks = 1;
         }
     }
@@ -171,7 +171,7 @@ void cBoardSparkFX::update()
     if (mRenderChunks) {
         t4Vector colour;
         float intensity = 0.6f;
-        if (SurfaceType == 9) {
+        if (SurfaceType == eST_Wood_Surface) {
             colour = t4Vector(cfm_sav::Render_DynamicSpray_GrindParticlesFX_Render_DynamicSpray_GrindParticlesFX_EndColR, 0.18f, 0.137f, 1.0f);
             intensity = 0.1f;
         } else {

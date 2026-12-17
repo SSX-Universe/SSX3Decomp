@@ -7,6 +7,28 @@
 extern "C" {
 #endif
 
+// sceCdInit modes (the SDK's names and values): initialise and wait for the drive, or shut the library down.
+#define SCECdINIT 0x00
+#define SCECdINoD 0x01
+#define SCECdEXIT 0x05
+
+// sceCdMmode media.
+#define SCECdCD 1
+#define SCECdDVD 2
+
+// sceCdGetDiskType results for a PlayStation 2 disc.
+#define SCECdPS2CD 0x12
+#define SCECdPS2CDDA 0x13
+#define SCECdPS2DVD 0x14
+
+// sceCdTrayReq requests.
+#define SCECdTrayOpen 0
+#define SCECdTrayClose 1
+#define SCECdTrayCheck 2
+
+// sceCdRMode datapattern: 2048-byte sectors.
+#define SCECdSecS2048 0
+
 // Initialises the CD/DVD library (mode 0: wait for the drive).
 int sceCdInit(int mode);
 // Sets the media type (2: DVD).

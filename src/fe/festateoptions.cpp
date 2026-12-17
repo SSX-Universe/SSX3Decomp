@@ -489,7 +489,7 @@ int cFEStateOptions::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned 
     if ((message == cUIMenu::kONNEXT
             && static_cast<cUIThing*>(menu->mList.getByIndex(index))->getHashName() == GetHashValue32("8"))
         || message == cUIMenu::kONPREVIOUS) {
-        return !mbLetFrameGo ? 1 : 0x101;
+        return !mbLetFrameGo ? cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
     }
     return defaultWidgetMenuResult();
 }
@@ -705,7 +705,7 @@ INCLUDE_ASM("fe/festateoptions", onWidgetPair__19cFEStateOptionsGameP7cUIPairUi)
 #ifdef SKIP_ASM
 int cFEStateOptionsGame::onWidgetPair(cUIPair* pair, unsigned int message)
 {
-    return message ? 0x100 : 0;
+    return message ? cUIThing::kDEFAULTFRAMEJUMP : 0;
 }
 #endif
 
@@ -893,7 +893,7 @@ INCLUDE_ASM("fe/festateoptions", onWidgetPair__20cFEStateOptionsSoundP7cUIPairUi
 #ifdef SKIP_ASM
 int cFEStateOptionsSound::onWidgetPair(cUIPair* pair, unsigned int message)
 {
-    return message ? 0x100 : 0;
+    return message ? cUIThing::kDEFAULTFRAMEJUMP : 0;
 }
 #endif
 
@@ -1347,9 +1347,9 @@ int cFEStateOptionsController::onWidgetMenu(cUIMenu* menu, unsigned int message,
 {
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     switch (message) {
-    case 9:
+    case cUIMenu::kONMISC:
         return cUIThing::kDEFAULTFRAMEJUMP;
-    case 5: {
+    case cUIMenu::kSCROLLCHANGE: {
         int rider;
         switch (menu->mScrollItemCurrent) {
         case 2:
@@ -1364,7 +1364,7 @@ int cFEStateOptionsController::onWidgetMenu(cUIMenu* menu, unsigned int message,
         displayPadConfig(players->getControllerMapping(rider) == 0);
         break;
     }
-    case 6:
+    case cUIMenu::kONNEXT:
         return cUIThing::kDONOTHING;
     }
     return defaultWidgetMenuResult();
@@ -1375,7 +1375,7 @@ INCLUDE_ASM("fe/festateoptions", onWidgetPair__25cFEStateOptionsControllerP7cUIP
 #ifdef SKIP_ASM
 int cFEStateOptionsController::onWidgetPair(cUIPair* pair, unsigned int message)
 {
-    return message ? 0x100 : 0;
+    return message ? cUIThing::kDEFAULTFRAMEJUMP : 0;
 }
 #endif
 

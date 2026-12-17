@@ -424,9 +424,9 @@ void cGame::load()
     cGameState::mpGame = this;
     if (replay) {
         Replay->setReplayPadNum(gReplayPadNum);
-        setState(0x10, 0, false);
+        setState(kGFSM_ReplayStart, 0, false);
     } else {
-        setPreloadState(10);
+        setPreloadState(kGFSM_TrackStart);
         do {
             updateState();
             THREAD_yield(0);
@@ -435,9 +435,9 @@ void cGame::load()
             cGameComm::mGameComm->syncWait();
         }
         if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-            setState(10, 0, false);
+            setState(kGFSM_TrackStart, 0, false);
         } else {
-            setState(10, 0, false);
+            setState(kGFSM_TrackStart, 0, false);
         }
     }
 
@@ -641,7 +641,7 @@ void cGame::restart()
     for (int i = 0; i < getAI()->getNumRiders(); i++) {
         getAI()->getRider(i)->BoostPowerBar = 0.0f;
     }
-    setState(1, 2, true);
+    setState(kGFSM_EventStart, 2, true);
     cAudioInterface::bxAudio()->RestartEvent();
 }
 #endif
@@ -694,7 +694,7 @@ INCLUDE_ASM("main/game", exit__5cGameb);
 void cGame::exit(bool reEntry)
 {
     getReplay()->stopAutoReplay();
-    setState(6, 0, false);
+    setState(kGFSM_End, 0, false);
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->gameExit();
     }
@@ -868,7 +868,7 @@ inline bool cGame::updateUI()
 inline void cGame::updateAI()
 {
     if (!InputSync || InputSync->aiinputready()) {
-        if (mCurrentStateID == 3) {
+        if (mCurrentStateID == kGFSM_Gate) {
             updateState();
             gBucketMan.mergeBucket(1);
         } else {
@@ -1085,58 +1085,58 @@ void cGame::updateState()
         return;
     }
     if (mCurrentState != 0) {
-        if (mCurrentStateID != 3 || mPendingStateID == 0) {
+        if (mCurrentStateID != kGFSM_Gate || mPendingStateID == 0) {
             mCurrentState->update();
         }
     }
     if (mPendingPreloadStateID != 0) {
         switch (mPendingPreloadStateID) {
-        case 1:
+        case kGFSM_EventStart:
             mPreloadingState = &mEventStartState;
             break;
-        case 2:
+        case kGFSM_PreEvent:
             mPreloadingState = &mPreEventState;
             break;
-        case 3:
+        case kGFSM_Gate:
             mPreloadingState = &mGateState;
             break;
-        case 4:
+        case kGFSM_Riding:
             mPreloadingState = &mRidingState;
             break;
-        case 5:
+        case kGFSM_Finishline:
             mPreloadingState = &mFinishlineState;
             break;
-        case 6:
+        case kGFSM_End:
             mPreloadingState = &mEndState;
             break;
-        case 7:
+        case kGFSM_PostEvent:
             mPreloadingState = &mPostEventState;
             break;
-        case 8:
+        case kGFSM_EndWait:
             mPreloadingState = &mEndWaitState;
             break;
-        case 9:
+        case kGFSM_TransportWait:
             mPreloadingState = &mTransportWaitState;
             break;
-        case 10:
+        case kGFSM_TrackStart:
             mPreloadingState = &mTrackStartState;
             break;
-        case 11:
+        case kGFSM_SectionLoad:
             mPreloadingState = &mSectionLoadState;
             break;
-        case 12:
+        case kGFSM_Podium:
             mPreloadingState = &mPodiumState;
             break;
-        case 13:
+        case kGFSM_NextHeat:
             mPreloadingState = &mNextHeatState;
             break;
-        case 14:
+        case kGFSM_UserSelect:
             mPreloadingState = &mUserSelectState;
             break;
-        case 15:
+        case kGFSM_SessionTeleport:
             mPreloadingState = &mSessionTeleportState;
             break;
-        case 16:
+        case kGFSM_ReplayStart:
             mPreloadingState = &mReplayStartState;
             break;
         }
@@ -1158,69 +1158,69 @@ void cGame::updateState()
     mPrevStateID = mCurrentStateID;
     mPrevState = mCurrentState;
     switch (nextState) {
-    case 1:
+    case kGFSM_EventStart:
         mCurrentState = &mEventStartState;
-        mCurrentStateID = 1;
+        mCurrentStateID = kGFSM_EventStart;
         break;
-    case 2:
+    case kGFSM_PreEvent:
         mCurrentState = &mPreEventState;
-        mCurrentStateID = 2;
+        mCurrentStateID = kGFSM_PreEvent;
         break;
-    case 3:
+    case kGFSM_Gate:
         mCurrentState = &mGateState;
-        mCurrentStateID = 3;
+        mCurrentStateID = kGFSM_Gate;
         break;
-    case 4:
+    case kGFSM_Riding:
         mCurrentState = &mRidingState;
-        mCurrentStateID = 4;
+        mCurrentStateID = kGFSM_Riding;
         break;
-    case 5:
+    case kGFSM_Finishline:
         mCurrentState = &mFinishlineState;
-        mCurrentStateID = 5;
+        mCurrentStateID = kGFSM_Finishline;
         break;
-    case 6:
+    case kGFSM_End:
         mCurrentState = &mEndState;
-        mCurrentStateID = 6;
+        mCurrentStateID = kGFSM_End;
         break;
-    case 7:
+    case kGFSM_PostEvent:
         mCurrentState = &mPostEventState;
-        mCurrentStateID = 7;
+        mCurrentStateID = kGFSM_PostEvent;
         break;
-    case 8:
+    case kGFSM_EndWait:
         mCurrentState = &mEndWaitState;
-        mCurrentStateID = 8;
+        mCurrentStateID = kGFSM_EndWait;
         break;
-    case 9:
+    case kGFSM_TransportWait:
         mCurrentState = &mTransportWaitState;
-        mCurrentStateID = 9;
+        mCurrentStateID = kGFSM_TransportWait;
         break;
-    case 10:
+    case kGFSM_TrackStart:
         mCurrentState = &mTrackStartState;
-        mCurrentStateID = 10;
+        mCurrentStateID = kGFSM_TrackStart;
         break;
-    case 11:
+    case kGFSM_SectionLoad:
         mCurrentState = &mSectionLoadState;
-        mCurrentStateID = 11;
+        mCurrentStateID = kGFSM_SectionLoad;
         break;
-    case 12:
+    case kGFSM_Podium:
         mCurrentState = &mPodiumState;
-        mCurrentStateID = 12;
+        mCurrentStateID = kGFSM_Podium;
         break;
-    case 13:
+    case kGFSM_NextHeat:
         mCurrentState = &mNextHeatState;
-        mCurrentStateID = 13;
+        mCurrentStateID = kGFSM_NextHeat;
         break;
-    case 14:
+    case kGFSM_UserSelect:
         mCurrentState = &mUserSelectState;
-        mCurrentStateID = 14;
+        mCurrentStateID = kGFSM_UserSelect;
         break;
-    case 15:
+    case kGFSM_SessionTeleport:
         mCurrentState = &mSessionTeleportState;
-        mCurrentStateID = 15;
+        mCurrentStateID = kGFSM_SessionTeleport;
         break;
-    case 16:
+    case kGFSM_ReplayStart:
         mCurrentState = &mReplayStartState;
-        mCurrentStateID = 16;
+        mCurrentStateID = kGFSM_ReplayStart;
         break;
     }
     mPendingStateID = 0;
@@ -1351,55 +1351,55 @@ void cGame::readFromReplayFrame(cReplayFramePtr* data)
     mUserSelectState.readFromReplayFrame(data);
     mSessionTeleportState.readFromReplayFrame(data);
     switch (mCurrentStateID) {
-    case 0:
+    case kGFSM_Null:
         mCurrentState = 0;
         break;
-    case 1:
+    case kGFSM_EventStart:
         mCurrentState = &mEventStartState;
         break;
-    case 2:
+    case kGFSM_PreEvent:
         mCurrentState = &mPreEventState;
         break;
-    case 3:
+    case kGFSM_Gate:
         mCurrentState = &mGateState;
         break;
-    case 4:
+    case kGFSM_Riding:
         mCurrentState = &mRidingState;
         break;
-    case 5:
+    case kGFSM_Finishline:
         mCurrentState = &mFinishlineState;
         break;
-    case 6:
+    case kGFSM_End:
         mCurrentState = &mEndState;
         break;
-    case 7:
+    case kGFSM_PostEvent:
         mCurrentState = &mPostEventState;
         break;
-    case 8:
+    case kGFSM_EndWait:
         mCurrentState = &mEndWaitState;
         break;
-    case 9:
+    case kGFSM_TransportWait:
         mCurrentState = &mTransportWaitState;
         break;
-    case 10:
+    case kGFSM_TrackStart:
         mCurrentState = &mTrackStartState;
         break;
-    case 11:
+    case kGFSM_SectionLoad:
         mCurrentState = &mSectionLoadState;
         break;
-    case 12:
+    case kGFSM_Podium:
         mCurrentState = &mPodiumState;
         break;
-    case 13:
+    case kGFSM_NextHeat:
         mCurrentState = &mNextHeatState;
         break;
-    case 14:
+    case kGFSM_UserSelect:
         mCurrentState = &mUserSelectState;
         break;
-    case 15:
+    case kGFSM_SessionTeleport:
         mCurrentState = &mSessionTeleportState;
         break;
-    case 16:
+    case kGFSM_ReplayStart:
         mCurrentState = &mReplayStartState;
         break;
     default:
@@ -1408,55 +1408,55 @@ void cGame::readFromReplayFrame(cReplayFramePtr* data)
         break;
     }
     switch (mPrevStateID) {
-    case 0:
+    case kGFSM_Null:
         mPrevState = 0;
         break;
-    case 1:
+    case kGFSM_EventStart:
         mPrevState = &mEventStartState;
         break;
-    case 2:
+    case kGFSM_PreEvent:
         mPrevState = &mPreEventState;
         break;
-    case 3:
+    case kGFSM_Gate:
         mPrevState = &mGateState;
         break;
-    case 4:
+    case kGFSM_Riding:
         mPrevState = &mRidingState;
         break;
-    case 5:
+    case kGFSM_Finishline:
         mPrevState = &mFinishlineState;
         break;
-    case 6:
+    case kGFSM_End:
         mPrevState = &mEndState;
         break;
-    case 7:
+    case kGFSM_PostEvent:
         mPrevState = &mPostEventState;
         break;
-    case 8:
+    case kGFSM_EndWait:
         mPrevState = &mEndWaitState;
         break;
-    case 9:
+    case kGFSM_TransportWait:
         mPrevState = &mTransportWaitState;
         break;
-    case 10:
+    case kGFSM_TrackStart:
         mPrevState = &mTrackStartState;
         break;
-    case 11:
+    case kGFSM_SectionLoad:
         mPrevState = &mSectionLoadState;
         break;
-    case 12:
+    case kGFSM_Podium:
         mPrevState = &mPodiumState;
         break;
-    case 13:
+    case kGFSM_NextHeat:
         mPrevState = &mNextHeatState;
         break;
-    case 14:
+    case kGFSM_UserSelect:
         mPrevState = &mUserSelectState;
         break;
-    case 15:
+    case kGFSM_SessionTeleport:
         mPrevState = &mSessionTeleportState;
         break;
-    case 16:
+    case kGFSM_ReplayStart:
         mPrevState = &mReplayStartState;
         break;
     default:
@@ -1534,15 +1534,15 @@ INCLUDE_ASM("main/game", canUserActivatePauseMenu__5cGame);
 bool cGame::canUserActivatePauseMenu()
 {
     int pending = mPendingStateID;
-    if (pending != 0) {
-        if (pending == 5 || pending == 14 || pending == 1 || pending == 10) {
+    if (pending != kGFSM_Null) {
+        if (pending == kGFSM_Finishline || pending == kGFSM_UserSelect || pending == kGFSM_EventStart || pending == kGFSM_TrackStart) {
             return false;
         }
     }
     bool allowed = false;
     if (ScriptEngine->IsPauseMenuAllowed()) {
         int current = mCurrentStateID;
-        allowed = current != 5 && current != 14 && current != 1 && current != 10;
+        allowed = current != kGFSM_Finishline && current != kGFSM_UserSelect && current != kGFSM_EventStart && current != kGFSM_TrackStart;
     }
     return allowed;
 }

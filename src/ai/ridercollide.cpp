@@ -131,7 +131,7 @@ void cRider::checkObjectCollisions(const t4Vector* grndNorm)
 {
     tIntersectInfo info;
     tCollideInfo collide;
-    if (getControlState() == 9) {
+    if (getControlState() == CS_Reset) {
         return;
     }
     checkRailBodyCollisions();
@@ -150,7 +150,7 @@ void cRider::checkObjectCollisions(const t4Vector* grndNorm)
             } else {
                 info.Inorm = flat / length;
             }
-        } else if (getMotionState() == 4) {
+        } else if (getMotionState() == MS_Railslide) {
             const t4Vector& up = RiderHandler->RailNorm;
             if (info.Inorm * up > 0.0f) {
                 info.Inorm = up;
@@ -765,7 +765,7 @@ INCLUDE_ASM("ai/ridercollide", doOpponentCollision__6cRiderP6cRiderfR8t4Vectorb)
 
 void cRider::doOpponentCollision(cRider* opp, float impulse, t4Vector& uDir, bool isPunch)
 {
-    if (getControlState() == 10) {
+    if (getControlState() == CS_FinishLine) {
         return;
     }
     float absImpulse = EA::Math::fAbs(impulse);
@@ -783,10 +783,10 @@ void cRider::doOpponentCollision(cRider* opp, float impulse, t4Vector& uDir, boo
             }
         }
     }
-    if (getMotionState() == 2) {
+    if (getMotionState() == MS_Wipeout) {
         return;
     }
-    if (getControlState() == 9) {
+    if (getControlState() == CS_Reset) {
         return;
     }
     if (absImpulse < cfm_sav::Physics_Collision_kColBumpThresh) {
@@ -946,7 +946,7 @@ INCLUDE_ASM("ai/ridercollide", isRailLandSuccess__6cRiderR14tIntersectInfo);
 #ifdef SKIP_ASM
 bool cRider::isRailLandSuccess(tIntersectInfo& ti)
 {
-    if (getMotionState() != 0 && getMotionState() != 1) {
+    if (getMotionState() != MS_Ground && getMotionState() != MS_Air) {
         return false;
     }
 

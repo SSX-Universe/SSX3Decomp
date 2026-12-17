@@ -331,9 +331,9 @@ static inline bool gDoCashAward()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
     bool cash = false;
-    if (cBENewRaceInterface::newRace.cGameMode == 4)
+    if (cBENewRaceInterface::newRace.cGameMode == kGAMEMODE_FREERIDE)
     {
-        cash = cBENewRaceInterface::newRace.cGamePath == 0;
+        cash = cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_WORLDCIRCUIT;
     }
     return cash;
 }

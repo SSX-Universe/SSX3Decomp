@@ -689,8 +689,8 @@ int RpcStartEE(void)
     if (pState->iThreadId <= 0) {
         return -5;
     }
-    pState->iIntcHandlerId = AddIntcHandler2(2, _RpcVertical, -1, pState);
-    EnableIntc(2);
+    pState->iIntcHandlerId = AddIntcHandler2(INTC_VBLANK_S, _RpcVertical, -1, pState);
+    EnableIntc(INTC_VBLANK_S);
     StartThread(pState->iThreadId, pState);
     _Rpc_bStarted = 1;
     return 0;
@@ -709,7 +709,7 @@ int RpcStopEE(void)
     if (pState->iRetryAlarmId >= 0) {
         ReleaseAlarm(pState->iRetryAlarmId);
     }
-    RemoveIntcHandler(2, pState->iIntcHandlerId);
+    RemoveIntcHandler(INTC_VBLANK_S, pState->iIntcHandlerId);
     TerminateThread(pState->iThreadId);
     DeleteThread(pState->iThreadId);
     DeleteSema(pState->iSemaId);

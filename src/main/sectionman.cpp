@@ -433,7 +433,7 @@ void cSectionMan::eventbegin(eSectionManMode Mode)
         return;
     }
     cBE::setState(0);
-    if (SSXApp->getGame()->mCurrentStateID != 4) {
+    if (SSXApp->getGame()->mCurrentStateID != kGFSM_Riding) {
         return;
     }
     SSXApp->getGame()->getAI()->resetRidersStatTotals();
@@ -470,7 +470,7 @@ void cSectionMan::eventbegin(eSectionManMode Mode)
     }
     race->submit();
     SSXApp->getGameManager()->initGameMode(race->getGameEvent());
-    mpGame->setState(1, 1, false);
+    mpGame->setState(kGFSM_EventStart, 1, false);
 }
 #endif
 
@@ -691,11 +691,11 @@ INCLUDE_ASM("main/sectionman", preLoadMode__11cSectionMan);
 #ifdef SKIP_ASM
 void cSectionMan::preLoadMode()
 {
-    mpGame->setState(11, 0, true);
+    mpGame->setState(kGFSM_SectionLoad, 0, true);
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     newRace->setLocationID(mBELocationID);
     newRace->submit();
-    mpGame->setPreloadState(10);
+    mpGame->setPreloadState(kGFSM_TrackStart);
 }
 #endif
 
@@ -718,7 +718,7 @@ void cSectionMan::changeMode()
         mModeReset = false;
         SSXApp->getGame()->getAI()->restart(AIS_PreRace);
     }
-    mpGame->setState(10, 0, false);
+    mpGame->setState(kGFSM_TrackStart, 0, false);
 }
 #endif
 

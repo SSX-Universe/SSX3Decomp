@@ -83,14 +83,14 @@ void cGMFreestyleHandler::init()
     cGameModeHandler::pManager->uiPointTarget = 0;
     if (gamePath != kGAMEPATH_WORLDCIRCUIT) {
         cGameModeHandler::pManager->iNumberAI = 5;
-        if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+        if (cGameModeHandler::pManager->iCurrentGameEvent == kGAMEEVENT_SLOPESTYLE) {
             cGameModeHandler::pManager->iSimAI = 4;
         } else {
             cGameModeHandler::pManager->iSimAI = 5;
         }
         cGameModeHandler::pManager->iNextLocation = -1;
         cGameModeHandler::pManager->Unknown90 = 0;
-        if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+        if (cGameModeHandler::pManager->iCurrentGameEvent == kGAMEEVENT_SLOPESTYLE) {
             cGameModeHandler::pManager->Unknown94 = 1;
         } else {
             cGameModeHandler::pManager->Unknown94 = 0;
@@ -105,7 +105,7 @@ void cGMFreestyleHandler::init()
         fillScoreTable();
     }
     cGameModeHandler::pManager->uiTimeLimit = race->getTimeLimit(cGameModeHandler::pManager->iHeatNum) * 60;
-    if (cGameModeHandler::pManager->iCurrentGameEvent == 2) {
+    if (cGameModeHandler::pManager->iCurrentGameEvent == kGAMEEVENT_SUPERPIPE) {
         cGameModeHandler::pManager->Unknown94 = 0;
     } else {
         cGameModeHandler::pManager->Unknown94 = 1;
@@ -303,7 +303,7 @@ INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__19cGMFreestyleHandlerii)
 bool cGMFreestyleHandler::riderCheckpointHit(int iRider, int iSecsAdded)
 {
     cGameModeMan* gm = cGameModeHandler::pManager;
-    if (gm->iCurrentGameEvent == 1) {
+    if (gm->iCurrentGameEvent == kGAMEEVENT_SLOPESTYLE) {
         int tick = SSXApp->getGame()->getAI()->getAITick();
         gm->uiTimeLimit += iSecsAdded * 60;
         if (gm->uiTimeLimit < tick) {
@@ -483,7 +483,7 @@ bool cGMMPSlopeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
     if (LastCheckpointHit[other] >= hits) {
         return false;
     }
-    if (cGameModeHandler::pManager->iCurrentGameEvent == 1) {
+    if (cGameModeHandler::pManager->iCurrentGameEvent == kGAMEEVENT_SLOPESTYLE) {
         if (cGameModeHandler::pManager->uiTimeLimit < static_cast<unsigned int>(SSXApp->Game->getAI()->getAITick())) {
             return false;
         }
@@ -795,7 +795,7 @@ void cGMMPRaceHandler::init()
     cGameModeHandler::pManager->bAreResultsLocked = false;
     cGameModeHandler::pManager->bIsLastHeat = true;
     cGameModeHandler::pManager->bIsTimedEvent = false;
-    cGameModeHandler::pManager->iCurrentGameEvent = 0;
+    cGameModeHandler::pManager->iCurrentGameEvent = kGAMEEVENT_RACE;
     cGameModeHandler::pManager->iHeatNum = 3;
     cGameModeHandler::pManager->iNextHeat = 3;
     cGameModeHandler::pManager->iRestoreHeat = 3;
@@ -940,17 +940,17 @@ void cGMTimeHandler::init()
     cGameModeHandler::pManager->iSimAI = 0;
     cGameModeHandler::pManager->bHasPointTarget = false;
     switch (cGameModeHandler::pManager->iCurrentGameEvent) {
-    case 6:
-        cGameModeHandler::pManager->iLocation = 0xE;
-        cGameModeHandler::pManager->iNextLocation = 0;
+    case kGAMEEVENT_TIME_PEAK1:
+        cGameModeHandler::pManager->iLocation = kLOCATION_ABC1;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_ARA1;
         break;
-    case 7:
-        cGameModeHandler::pManager->iLocation = 0xF;
-        cGameModeHandler::pManager->iNextLocation = 3;
+    case kGAMEEVENT_TIME_PEAK2:
+        cGameModeHandler::pManager->iLocation = kLOCATION_DBC2;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_DRA4;
         break;
-    case 8:
-        cGameModeHandler::pManager->iLocation = 0x10;
-        cGameModeHandler::pManager->iNextLocation = 4;
+    case kGAMEEVENT_TIME_PEAK3:
+        cGameModeHandler::pManager->iLocation = kLOCATION_EBC3;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_ERA5;
         break;
     }
     int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(cGameModeHandler::pManager->iLocation),
@@ -1019,8 +1019,8 @@ void cGMTimeHandler::raceFinish(int iRider)
 INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__14cGMTimeHandlerii);
 #ifdef SKIP_ASM
 // Locations 17-21 have split points. The two-step test is what retail needs (a single range test folds).
-static inline bool isFrom17(int location) { return location >= 17; }
-static inline bool isBefore22(int location) { return location < 22; }
+static inline bool isFrom17(int location) { return location >= kLOCATION_HUB_A; }
+static inline bool isBefore22(int location) { return location < kLOCATION_DEBUG; }
 static inline bool hasSplitPoints(int location)
 {
     return isFrom17(location) && isBefore22(location);
@@ -1239,17 +1239,17 @@ void cGMPointHandler::init()
     cGameModeHandler::pManager->iNumberAI = 0;
     cGameModeHandler::pManager->iSimAI = 0;
     switch (cGameModeHandler::pManager->iCurrentGameEvent) {
-    case 9:
-        cGameModeHandler::pManager->iLocation = 14;
-        cGameModeHandler::pManager->iNextLocation = 5;
+    case kGAMEEVENT_POINTS_PEAK1:
+        cGameModeHandler::pManager->iLocation = kLOCATION_ABC1;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_ASS1;
         break;
-    case 10:
-        cGameModeHandler::pManager->iLocation = 15;
-        cGameModeHandler::pManager->iNextLocation = 6;
+    case kGAMEEVENT_POINTS_PEAK2:
+        cGameModeHandler::pManager->iLocation = kLOCATION_DBC2;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_DSS2;
         break;
-    case 11:
-        cGameModeHandler::pManager->iLocation = 16;
-        cGameModeHandler::pManager->iNextLocation = 4;
+    case kGAMEEVENT_POINTS_PEAK3:
+        cGameModeHandler::pManager->iLocation = kLOCATION_EBC3;
+        cGameModeHandler::pManager->iNextLocation = kLOCATION_ERA5;
         break;
     }
     unsigned int medal = score->getBestMedalOnTrack(0, static_cast<eBELocationID>(cGameModeHandler::pManager->iLocation),

@@ -110,7 +110,7 @@ INCLUDE_ASM("ai/ai", initAIActors__3cAIi);
 void cAI::initAIActors(int numberOfActors)
 {
     cBE::getBE()->getInterface(kInt_Newrace);
-    if (cBENewRaceInterface::newRace.cGamePath == 0) {
+    if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
         NumberOfActorsRequired = numberOfActors;
         initComputerActors();
     }
@@ -1297,7 +1297,7 @@ void cAI::onlineAICheck()
         checkSum = syncCheckSum();
     }
     if (getAIState() != AIS_Race) {
-        if (getAIState() != AIS_PreRace || SSXApp->getGame()->getCurrentState() != 3) {
+        if (getAIState() != AIS_PreRace || SSXApp->getGame()->getCurrentState() != kGFSM_Gate) {
             return;
         }
     }

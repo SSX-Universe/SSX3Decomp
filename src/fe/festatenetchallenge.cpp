@@ -453,7 +453,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             switch (widget->getMiscData()) {
             case 7: {
                 applySettings();
@@ -501,11 +501,11 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 break;
             }
             break;
-        case 6:
+        case cUIState::kONPREV:
             LobbyMan::mLobbyMan->cancelChallenge(0, mChallengeSent);
             mpEngine->getStateStack()->popToFloor();
             break;
-        case 9:
+        case cUIState::kONCHANGE:
             if (widget == mpRankedGameListBox) {
                 cBENetworkInterface* network =
                     static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
@@ -527,13 +527,13 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 newRace->submit();
             }
             break;
-        case 1:
+        case cUIState::kONGAINFOCUS:
             showArrows(widget, true);
             break;
-        case 2:
+        case cUIState::kONLOSEFOCUS:
             showArrows(widget, false);
             break;
-        case 7:
+        case cUIState::kONOPTION:
             break;
         default:
             cFEStateNet::onWidgetEvent(widget, event);
@@ -1113,7 +1113,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             switch (widget->mMiscData) {
             case 0xB:
                 if (Unknown6D4 == 0) {
@@ -1126,7 +1126,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
                 break;
             }
             break;
-        case 7:
+        case cUIState::kONOPTION:
             break;
         default:
             cFEStateNet::onWidgetEvent(widget, event);
@@ -2394,7 +2394,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231ExitingRoom");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x802;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2529,7 +2529,7 @@ void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int e
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235SubmittingAbuse");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x805;
         showPopup(popup);

@@ -777,7 +777,7 @@ void cDynamicSprayFX::update()
     }
     CanSpray = 1;
     RiderMotionState = getMotionState();
-    if (RiderMotionState == 1 || RiderMotionState == 2 || RiderMotionState == 4 || getControlState() == 9) {
+    if (RiderMotionState == MS_Air || RiderMotionState == MS_Wipeout || RiderMotionState == MS_Railslide || getControlState() == CS_Reset) {
         CanSpray = 0;
     } else if (mPlayingNIS && !(DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
         CanSpray = 0;
@@ -804,7 +804,7 @@ void cDynamicSprayFX::update()
     Surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(SurfaceType);
     bool landing = false;
     if (slowing > kph2cps(20.0f) && Speed > kph2cps(20.0f)) {
-        landing = getControlState() != 9;
+        landing = getControlState() != CS_Reset;
     }
     float strength = slowing * 0.5f;
     if (DoForceBoardVisualFXForNIS()) {
@@ -897,7 +897,7 @@ void cDynamicSprayFX::updateChunkySpray()
             float maxScale = 1.0f; // the limit of both clamps below
             int id = ids[i];
             t4Vector position = LandingPos;
-            if (RiderMotionState == 2) {
+            if (RiderMotionState == MS_Wipeout) {
                 t4Vector jitter;
                 jitter.Vector.Z = 0.0f;
                 jitter.Vector.W = 0.0f;
@@ -1093,7 +1093,7 @@ void cDynamicSprayFX::updateImpact()
         float strength = clampf(LandingStrength / kph2cps(120.0f), 0.0f, 1.0f);
         float level = BodySnow;
         if (level < 1.0f || active == 5) {
-            if (RiderMotionState == 2) {
+            if (RiderMotionState == MS_Wipeout) {
                 if (level < 2.0f) {
                     float next = level + (strength + strength) * rate;
                     BodySnow = minf(next, 2.0f);
@@ -1251,7 +1251,7 @@ void cDynamicSprayFX::updateHipEmitter()
         if (CurrentBone >= 30) {
             CurrentBone = 0;
         }
-        if (RiderMotionState != 2) {
+        if (RiderMotionState != MS_Wipeout) {
             BodySnow = (BodySnow - 1.0f / 60.0f) >? 0.0f;
         }
     } else {

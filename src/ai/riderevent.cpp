@@ -201,7 +201,7 @@ INCLUDE_ASM("ai/riderevent", flagEventTrickMultiplier__6cRiderf);
 #ifdef SKIP_ASM
 void cRider::flagEventTrickMultiplier(float mult)
 {
-    if (getMotionState() == 1 || getMotionState() == 4) {
+    if (getMotionState() == MS_Air || getMotionState() == MS_Railslide) {
         flagEventBoostPowerUp(getMetrix()->evCollectMultiplier(mult), 4);
         cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickMultiplier, this, mult);
     }

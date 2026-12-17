@@ -393,7 +393,7 @@ INCLUDE_ASM("fe/festateprofile", onWidgetEvent__19cFEStateProfileLoadP8cUIThingU
 void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     switch (Event) {
-    case 13: {
+    case cUIState::kONKEYBOARDEND: {
         const char* name = mpKeyboard->mszEditString;
         cMCOverlayManager* manager = SSXApp->getMCManager();
         cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -412,7 +412,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         startSave();
         break;
     }
-    case 5: {
+    case cUIState::kONNEXT: {
         if (pWidget == 0 || mIsProcessing) {
             break;
         }
@@ -463,7 +463,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mIsProcessing == true || mState == 6) {
             break;
@@ -475,7 +475,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         mState = 6;
         break;
     }
-    case 7: {
+    case cUIState::kONOPTION: {
         if (mIsProcessing == true || mState == 6 || mScreenAction == 2 || !mDeleteButtonActive) {
             break;
         }
@@ -495,7 +495,7 @@ void cFEStateProfileLoad::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 14:
+    case cUIState::kONKEYBOARDCANCEL:
         break;
     }
 }

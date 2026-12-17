@@ -226,22 +226,22 @@ public:
     // Element type 2 is a literal string, 3 a string ID.
     void setItemType(unsigned int uiMessage)
     {
-        mItemType.eType = 3;
+        mItemType.eType = ePopupStringType_ID;
         mItemType.Data = uiMessage;
     }
     void setItemName(const char* pszMessage)
     {
         mItemName.Data = reinterpret_cast<int>(pszMessage);
-        mItemName.eType = 2;
+        mItemName.eType = ePopupStringType_Ascii;
     }
     void setQuestion(unsigned int uiMessage)
     {
-        mQuestion.eType = 3;
+        mQuestion.eType = ePopupStringType_ID;
         mQuestion.Data = uiMessage;
     }
     void setQuestion(const char* text)
     {
-        mQuestion.eType = 2;
+        mQuestion.eType = ePopupStringType_Ascii;
         mQuestion.Data = reinterpret_cast<int>(text);
     }
 

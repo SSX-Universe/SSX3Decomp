@@ -1709,7 +1709,7 @@ void cFEPopupConfirm::setButtonText(unsigned short* ustrText, unsigned int uiBut
         }
     } else {
         mNumButtons = 3;
-        pInfo->meType = 3;
+        pInfo->meType = ePopupType_3Option;
         strcpy(mButtonText[2], ustrText);
         pInfo->setPopupOptionNames(2, mButtonText[2]);
     }

@@ -1054,7 +1054,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
         switch (event) {
-        case 5:
+        case cUIState::kONNEXT:
             switch (widget->getMiscData()) {
             case 0:
                 mpSettingsPair->setStatic(true);
@@ -1066,7 +1066,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
                 popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
                 popup->info.mtMessage.Data = GetHashValue32("kT_POPUP200CreateEdit");
-                popup->info.mtMessage.eType = 3;
+                popup->info.mtMessage.eType = ePopupStringType_ID;
                 popup->info.miMiscData = 0x844;
                 popup->info.setDefaultOption(1);
                 showPopup(popup);
@@ -1074,16 +1074,16 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             }
             break;
-        case 9:
+        case cUIState::kONCHANGE:
             if (widget->getHashName() == GetHashValue32("LBSettings")) {
                 mCurrentSetting = static_cast<cUIListBox*>(widget)->mCurrentEntry;
                 mpDeviceListBox->setCurrentEntryByIndex(mCurrentSetting);
             }
             break;
-        case 8:
+        case cUIState::kONMISC:
             recheckCard(0);
             break;
-        case 6:
+        case cUIState::kONPREV:
             setFEPath(0);
             gotoState(new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine));
             break;
@@ -1733,7 +1733,7 @@ void cFEStateNetAccountMem::showCardPopup(int id, int defaultOption, unsigned in
         popup->info.setDefaultOption(0);
     }
     if (title) {
-        info->mtTitle.eType = 1;
+        info->mtTitle.eType = ePopupStringType_Unicode;
         info->mtTitle.Data = reinterpret_cast<int>(title);
     }
     if (message) {

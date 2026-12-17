@@ -328,7 +328,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         return;
     }
     switch (Event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         cUISoundInterface* sound = &gUISoundNull;
         cUISoundInterface* engineSound = getEngine()->mpSound;
         if (engineSound) {
@@ -398,7 +398,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 6:
+    case cUIState::kONPREV:
         if (cGameComm::mGameComm) {
             cGameComm::mGameComm->sendPauseCmd(false);
             cGameComm::mGameComm->stopPauseTimeout();
@@ -408,7 +408,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         getEngine()->getStateStack()->pop(1);
         cAudioInterface::bxAudio()->ResumeAudio();
         break;
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (!mScreenExiting) {
             setWidgetHiliteColor(static_cast<cUIText*>(pWidget), mPauseOptionUnlocked[pWidget->mMiscData]);
             if (!mScreenExiting) {
@@ -422,7 +422,7 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
             }
         }
         break;
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (mScreenExiting) {
             return;
         }
@@ -430,10 +430,11 @@ void cOVTemplate_PauseMenu::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         if (!mScreenExiting) {
             setPDAIconColor(pWidget->mMiscData, false);
         }
-        break;    case 3:
-    case 4:
-    case 7:
-    case 8:
+        break;
+    case cUIState::kONSTART:
+    case cUIState::kONSELECT:
+    case cUIState::kONOPTION:
+    case cUIState::kONMISC:
         break;
     }
 }
@@ -757,7 +758,7 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* pWidget, unsigned int Event
     }
     cBEOptionInterface* pBEOption = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     switch (Event) {
-    case 5:
+    case cUIState::kONNEXT:
         if (pWidget->getHashName() == GetHashValue32("save")) {
             cUIEngine* ui = SSXApp->getGame()->getUI();
             cOVState_PROFILE* profile = new ("Save Profile", 0x100, 0)
@@ -766,10 +767,10 @@ void cOVState_PAUSE_OPTIONS::onWidgetEvent(cUIThing* pWidget, unsigned int Event
             ui->mStateStack.pushSpecial(profile, false, false);
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         getEngine()->mStateStack.pop(1);
         break;
-    case 9:
+    case cUIState::kONCHANGE:
         // The option stores are the PSP's cBEOptionInterface setters (setHUDDetail, setRadioBigVolume...), inline here.
         if (pWidget->getHashName() == GetHashValue32("0lb")) {
             cBEOptionInterface::mOption.iHUDDetail = static_cast<cUIListBox*>(pWidget)->mCurrentEntry;
@@ -856,7 +857,7 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetListBox__22cOVState_PAUSE_OPTIONSP10cUILi
 #ifdef SKIP_ASM
 int cOVState_PAUSE_OPTIONS::onWidgetListBox(cUIListBox* pListBox, unsigned int Event)
 {
-    return Event != 4 ? 0x101 : 0x100;
+    return Event != 4 ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 
@@ -864,7 +865,7 @@ INCLUDE_ASM("fe/ovstatepause", onWidgetPair__22cOVState_PAUSE_OPTIONSP7cUIPairUi
 #ifdef SKIP_ASM
 int cOVState_PAUSE_OPTIONS::onWidgetPair(cUIPair* pPair, unsigned int Event)
 {
-    return Event ? 0x101 : 0x100;
+    return Event ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP;
 }
 #endif
 

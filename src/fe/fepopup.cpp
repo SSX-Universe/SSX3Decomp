@@ -101,7 +101,7 @@ void cPopupInfo::clear()
     miMiscData = 0;
     mbCenterOptions = false;
     mfMinSize = 0.0f;
-    meType = 0;
+    meType = ePopupType_NoButton;
     miLayerOffset = 0;
     mvOffset = t3Vector::Zero;
     miDefaultOption = -1;
@@ -1474,13 +1474,13 @@ void cScreenPopup::getTextBoxSize(tPopupElement* element, t3Vector& size, float 
     cUIText* text = flag ? mpMessageText : mpPostText;
     if (text) {
         switch (element->eType) {
-        case 2:
+        case ePopupStringType_Ascii:
             getTextBoxSize(text, reinterpret_cast<const char*>(element->Data), size);
             break;
-        case 1:
+        case ePopupStringType_Unicode:
             getTextBoxSize(text, reinterpret_cast<const unsigned short*>(element->Data), size);
             break;
-        case 3: {
+        case ePopupStringType_ID: {
             const unsigned short* string = SSXApp->getFELocale()->getStringByHash(element->Data);
             if (string) {
                 getTextBoxSize(text, string, size);
@@ -1492,7 +1492,7 @@ void cScreenPopup::getTextBoxSize(tPopupElement* element, t3Vector& size, float 
             }
             break;
         }
-        case 0:
+        case ePopupStringType_Invalid:
             return;
         }
         size.Vector.Y += margin;
@@ -1723,13 +1723,13 @@ void cScreenPopup::getTextBoxWrapSize(tPopupElement* ptElement, t3Vector& vSize,
     cUIText* pText = bMessage ? mpMessageText : mpPostText;
     if (pText) {
         switch (ptElement->eType) {
-        case 2:
+        case ePopupStringType_Ascii:
             getTextBoxWrapSize(pText, reinterpret_cast<const char*>(ptElement->Data), vSize);
             break;
-        case 1:
+        case ePopupStringType_Unicode:
             getTextBoxWrapSize(pText, reinterpret_cast<const unsigned short*>(ptElement->Data), vSize);
             break;
-        case 3: {
+        case ePopupStringType_ID: {
             const unsigned short* string = SSXApp->getFELocale()->getStringByHash(ptElement->Data);
             if (string) {
                 getTextBoxWrapSize(pText, string, vSize);
@@ -1741,7 +1741,7 @@ void cScreenPopup::getTextBoxWrapSize(tPopupElement* ptElement, t3Vector& vSize,
             }
             break;
         }
-        case 0:
+        case ePopupStringType_Invalid:
             setTextString(pText, ptElement);
             return;
         }
@@ -2012,7 +2012,7 @@ int cScreenPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int 
 {
     switch (Event)
     {
-    case 5:
+    case cUIMenu::kSCROLLCHANGE:
     {
         int selected = pMenu->mScrollItemCurrent;
         for (int i = 0; i < pMenu->mScrollItemNum; i++)
@@ -2033,13 +2033,13 @@ int cScreenPopup::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int 
         }
         break;
     }
-    case 8:
-    case 9:
+    case cUIMenu::kONOPTION:
+    case cUIMenu::kONMISC:
         return cUIThing::kDONOTHING;
-    case 7:
-        return mbReceivePrev ? 0x101 : 0;
-    case 6:
-        return mbNoEntryOnNext ? 0 : 0x101;
+    case cUIMenu::kONPREVIOUS:
+        return mbReceivePrev ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
+    case cUIMenu::kONNEXT:
+        return mbNoEntryOnNext ? 0 : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
     }
     return cUIThing::kDODEFAULT;
 }
@@ -2052,7 +2052,7 @@ void cScreenPopup::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     switch (Event) {
     case cUIState::kONNEXT:
-        if (meType != 0) {
+        if (meType != ePopupType_NoButton) {
             bool handled = false;
             mbNoEntryOnNext = false;
             for (int i = 0; i < 5; i++) {
@@ -2454,12 +2454,12 @@ void cUIStateBuyPopup::initBuyTrick(const char* name, int cost, int cash)
     mInfo.mCost = cost;
     mInfo.mMoney = cash;
     mInfo.mItemName.Data = reinterpret_cast<int>(name);
-    mInfo.mItemName.eType = 2;
+    mInfo.mItemName.eType = ePopupStringType_Ascii;
     unsigned int type = GetHashValue32("kT_OVRCMNUbertrick");
-    mInfo.mItemType.eType = 3;
+    mInfo.mItemType.eType = ePopupStringType_ID;
     mInfo.mItemType.Data = type;
     unsigned int question = GetHashValue32("kT_OVRCMNBuyThisUber");
-    mInfo.mQuestion.eType = 3;
+    mInfo.mQuestion.eType = ePopupStringType_ID;
     mInfo.mQuestion.Data = question;
 }
 #endif
@@ -2473,7 +2473,7 @@ void cUIStateBuyPopup::initBuyAttributes(int unknown, int cost, int cash)
     mInfo.setCash(cash);
     mInfo.mItemType.Data = GetHashValue32("kT_OVRCMNBuyAttributesColon");
     mInfo.setQuestion("");
-    mInfo.mItemType.eType = 3;
+    mInfo.mItemType.eType = ePopupStringType_ID;
 }
 #endif
 

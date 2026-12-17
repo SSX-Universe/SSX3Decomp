@@ -287,7 +287,7 @@ int tNISList::ReadyList(ePlayOnReady playOnReady)
     RemoveFromHead(next);
     tNISListEntry* entry = &mList[0];
     if (!IsVideo(entry)) {
-        if (mpNISEngine->GetRequestState(entry->scriptHandle) == 1) {
+        if (mpNISEngine->GetRequestState(entry->scriptHandle) == keScriptRequestState_DataPending) {
             mState = keNISListState_Loading;
         } else {
             mState = keNISListState_Ready;
@@ -418,7 +418,7 @@ int tNISList::SkipForward(int numScriptsToSkip, bool doTransition)
             int state = mState;
             mNextPendingScriptIndex = -1;
             mState = keNISListState_Idle;
-            if (state != 0) {
+            if (state != keNISListState_Idle) {
                 ReadyList(static_cast<ePlayOnReady>(mPlayOnReady));
             }
             return mState;
@@ -650,7 +650,7 @@ void tNISList::Update()
         tNISListEntry* topEntry = &mList[mNextPendingScriptIndex];
         bool ready;
         if (!IsVideo(topEntry)) {
-            ready = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 2;
+            ready = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == keScriptRequestState_Ready;
         } else {
             ready = topEntry->scriptHandle >= 0;
         }
@@ -675,7 +675,7 @@ void tNISList::Update()
     tNISListEntry* topEntry = &mList[0];
     bool goToNextScript = false;
     if (!IsVideo(topEntry)) {
-        if (mpNISEngine->GetRequestState(topEntry->scriptHandle) == 2 ||
+        if (mpNISEngine->GetRequestState(topEntry->scriptHandle) == keScriptRequestState_Ready ||
             mpNISEngine->IsRequestPlaybackEnding(topEntry->scriptHandle)) {
             goToNextScript = true;
         }
@@ -765,7 +765,7 @@ bool tNISList::IsPendingScriptReady()
     if (IsVideo(entry)) {
         return entry->scriptHandle >= 0;
     }
-    return mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 2;
+    return mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == keScriptRequestState_Ready;
 }
 #endif
 
@@ -967,7 +967,7 @@ void tNISList::WaitOnPendingNextScript()
         tNISListEntry* entry = &mList[next];
         bool loading;
         if (!IsVideo(entry)) {
-            loading = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == 1;
+            loading = mpNISEngine->GetRequestState(mList[mNextPendingScriptIndex].scriptHandle) == keScriptRequestState_DataPending;
         } else {
             loading = entry->scriptHandle < 0;
         }
@@ -1099,7 +1099,7 @@ bool tNISList::DoTransitionToNext()
             transition->EndTransition();
         }
         if (pVideoDBEntry->transitionOutTime > 0.0f) {
-            if (pVideoDBEntry->transitionOut != 7) {
+            if (pVideoDBEntry->transitionOut != keScriptTransition_CrossFade) {
                 transition->StartTransitionOut(
                     eTransitionInitiator_NIS,
                     mpNISEngine->MakeTransitionObject(pVideoDBEntry->transitionOut, pVideoDBEntry->transitionColour),
@@ -1158,7 +1158,7 @@ void tNISList::DoPause(bool pauseList, bool isPauseOnLoading)
         tNISListEntry* entry = &mList[0];
         if (!IsVideo(entry)) {
             int state = mpNISEngine->GetRequestState(entry->scriptHandle);
-            if (state >= 3 && state <= 5) {
+            if (state >= keScriptRequestState_PlayPending && state <= keScriptRequestState_Paused) {
                 mpNISEngine->PauseScript(entry->scriptHandle);
             }
         } else {
@@ -1174,7 +1174,7 @@ void tNISList::DoPause(bool pauseList, bool isPauseOnLoading)
     } else {
         tNISListEntry* entry = &mList[0];
         if (!IsVideo(entry)) {
-            if (mpNISEngine->GetRequestState(entry->scriptHandle) == 5) {
+            if (mpNISEngine->GetRequestState(entry->scriptHandle) == keScriptRequestState_Paused) {
                 mpNISEngine->ResumeScript(entry->scriptHandle);
             }
         } else {
@@ -1657,7 +1657,7 @@ int cSSXScriptEngine::PlayNISList(eNISList nisList, bool startWithTransitionIn, 
     mPlayingNISList = nisList;
     cRenderStateMan::setInNIS(true);
     int state = mpNISLists[nisList].Play(startWithTransitionIn, forceUpdate);
-    if (state != 3) {
+    if (state != keNISListState_Playing) {
         mPlayingNISList = keNISList_Num;
         cRenderStateMan::setInNIS(false);
     }

@@ -767,7 +767,7 @@ void cRiderMetrix::update()
 {
     float speed = ~Rider->Velocity;
     float dt = Rider->TimeWarp * (1.0f / 60.0f);
-    if (ComboResetDelay >= 0.0f && Rider->getMotionState() == 0 && Rider->getControlState() != 1)
+    if (ComboResetDelay >= 0.0f && Rider->getMotionState() == MS_Ground && Rider->getControlState() != CS_BoardPress)
     {
         ComboResetDelay -= dt;
         if (ComboResetDelay <= 0.0f)

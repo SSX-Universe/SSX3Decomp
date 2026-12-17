@@ -86,13 +86,13 @@ void cOVState_HEAT_STANDINGS::onCreateScreen()
     strcpy(location, race->getLocationName());
     unsigned short* event = 0;
     switch (gameMode) {
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         event = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
         break;
     }
@@ -111,7 +111,7 @@ void cOVState_HEAT_STANDINGS::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("heat1")));
-    if (cBENewRaceInterface::newRace.cGamePath != 0) {
+    if (cBENewRaceInterface::newRace.cGamePath != kGAMEPATH_WORLDCIRCUIT) {
         text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreColon"));
     }
 
@@ -138,7 +138,7 @@ void cOVState_HEAT_STANDINGS::onCreateScreen()
             if (cGameModeMan::bGiveUp[human]) {
                 dnf = true;
             }
-        } else if (cBENewRaceInterface::newRace.cGamePath == 2 && i - 1 == cGameModeMan::iRanking[human2]) {
+        } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER && i - 1 == cGameModeMan::iRanking[human2]) {
             if (cGameModeMan::bGiveUp[human2]) {
                 dnf = true;
             }
@@ -924,24 +924,24 @@ void cOVState_RACE_FINISHOV::onCreateScreen()
         }
     }
 
-    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME)) {
         gPlatinumMedalShown = 1;
         showObjSafe("platinum");
     } else {
         gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
-    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME)) {
         showObjSafe("gold");
     } else {
         hideObjSafe("gold");
     }
-    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME)) {
         showObjSafe("silver");
     } else {
         hideObjSafe("silver");
     }
-    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME)) {
         showObjSafe("bronze");
     } else {
         hideObjSafe("bronze");
@@ -961,8 +961,8 @@ void cOVState_RACE_FINISHOV::onCreateScreen()
     cRider* rider = SSXApp->getGame()->getAI()->getRider(human);
     if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
         || rider->DidNotFinish
-        || cBENewRaceInterface::newRace.cGameEvent == 6 || cBENewRaceInterface::newRace.cGameEvent == 7
-        || cBENewRaceInterface::newRace.cGameEvent == 8) {
+        || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_TIME_PEAK1 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_TIME_PEAK2
+        || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_TIME_PEAK3) {
         hideObjSafe("screendata");
         hideObjSafe("3D Ov");
     } else {
@@ -1086,25 +1086,25 @@ void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
 
     int human = players->getHumanRider(false);
     int medal = cGameModeMan::iRanking[human];
-    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
-                                          || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME
+                                          || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALPOINTS)) {
         gPlatinumMedalShown = 1;
         showObjSafe("platinum");
     } else {
         gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
-    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALPOINTS)) {
         showObjSafe("gold");
     } else {
         hideObjSafe("gold");
     }
-    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALPOINTS)) {
         showObjSafe("silver");
     } else {
         hideObjSafe("silver");
     }
-    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALPOINTS)) {
         showObjSafe("bronze");
     } else {
         hideObjSafe("bronze");
@@ -1142,8 +1142,8 @@ void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
     cRider* rider = SSXApp->getGame()->getAI()->getRider(human);
     if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
         || rider->DidNotFinish
-        || cBENewRaceInterface::newRace.cGameEvent == 9 || cBENewRaceInterface::newRace.cGameEvent == 10
-        || cBENewRaceInterface::newRace.cGameEvent == 11 || (heat == 1 && modes->iNextHeat == 3)) {
+        || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_POINTS_PEAK1 || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_POINTS_PEAK2
+        || cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_POINTS_PEAK3 || (heat == 1 && modes->iNextHeat == 3)) {
         hideObjSafe("screendata");
         hideObjSafe("3D Ov");
     }

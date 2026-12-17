@@ -483,7 +483,7 @@ void cFEStateCharSetup::onCreateScreen()
     cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("title"));
     if (widget) {
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             switch (mUserNum) {
             case 0:
                 static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_TITLEPlayer1SetupCharacter"));

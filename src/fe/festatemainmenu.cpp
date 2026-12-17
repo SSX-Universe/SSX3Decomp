@@ -166,7 +166,7 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         return;
     }
     switch (event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         setFEPath(0);
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         switch (widget->getMiscData()) {
@@ -230,20 +230,20 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         cUIState* prev = getEngine()->mpCustomInterface->getPrevState(this, widget->getMiscData());
         if (prev) {
             getEngine()->getStateStack()->push(prev);
         }
         break;
     }
-    case 7: {
+    case cUIState::kONOPTION: {
         cFEStateOptions* options = new ("FEOptions", 0x100, 0) cFEStateOptions(getEngine(), true);
         options->setMode(cUIState::kPENDINGNEXT);
         getEngine()->getStateStack()->pushSpecial(options, false, false);
         break;
     }
-    case 8:
+    case cUIState::kONMISC:
         if (++mHackCheatTotal >= 7) {
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("2quick play"));
             if (thing) {
@@ -270,7 +270,7 @@ int cFEStateMainMenu::onWidgetMenu(cUIMenu* menu, unsigned int message, unsigned
 {
     switch (message) {
     case cUIMenu::kONNEXT:
-        return !mGoToNextState ? 1 : 0x101;
+        return !mGoToNextState ? cUIThing::kDEFAULTSOUND : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
     case cUIMenu::kONMISC:
         return cUIThing::kDEFAULTFRAMEJUMP;
     }

@@ -266,7 +266,7 @@ void cFEStateLodge::onPopupEvent(cUIState* popup, unsigned int event)
         switch (mPathToSaveProfile) {
         case 0x10:
             bToNextState = true;
-            onWidgetEvent(mpScreen->getObjectByHashName(GetHashValue32("option_0")), 5);
+            onWidgetEvent(mpScreen->getObjectByHashName(GetHashValue32("option_0")), cUIState::kONNEXT);
             break;
         case 0x11: {
             bToNextState = true;
@@ -1611,7 +1611,7 @@ void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         return;
     }
     switch (Event) {
-    case 5:
+    case cUIState::kONNEXT:
         SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
         switch (pWidget->getMiscData()) {
         case 0:
@@ -1624,7 +1624,7 @@ void cOVState_ENTERLODGE::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
             break;
         }
         break;
-    case 6:
+    case cUIState::kONPREV:
         mRemovePDA = true;
         SSXApp->getGame()->getCurrentStateInstance()->overlayDone();
         getEngine()->getStateStack()->pop(1);

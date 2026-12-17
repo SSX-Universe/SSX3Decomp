@@ -284,7 +284,7 @@ void cSSXAudio::PlayGrunt(cRider* rider, int length, int allowAI)
         bool twoPlayer = false;
         if (rider->isLocalHuman()) {
             cBE::getBE()->getInterface(kInt_Newrace);
-            if (cBENewRaceInterface::newRace.cGamePath == 2) {
+            if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
                 twoPlayer = ReplayMode() == 0;
             }
         }
@@ -778,7 +778,7 @@ void cSSXAudio::PlayRiderFinishLine(cRider* rider)
                     kind = 1;
                 } else if (IsRivalEvent()) {
                     kind = 2;
-                } else if (cBENewRaceInterface::newRace.cGamePath == 2) {
+                } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
                     kind = 2;
                 } else if (place == 2 || place == 4) {
                     kind = 4;
@@ -825,7 +825,7 @@ void cSSXAudio::PlayRiderPostSelection(int identity)
         cSpeechSys* speech = GetSpeechSys();
         if (speech->SPEECH_IsReady(0)) {
             cBE::getBE()->getInterface(kInt_Newrace);
-            if (cBENewRaceInterface::newRace.cGamePath != 0) {
+            if (cBENewRaceInterface::newRace.cGamePath != kGAMEPATH_WORLDCIRCUIT) {
                 if (speech->SPEECH_AddEntry(0, 0x20BC, 0, identity, 0.0f, 0, true)) {
                     int rider = GetSpeakerBit(identity, 0);
                     gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x20BC), 1, rider);
@@ -964,43 +964,43 @@ INCLUDE_ASM("sound/ssxSpeech", GetLocationBit__9cSSXAudioii);
 int cSSXAudio::GetLocationBit(int location, int unknown)
 {
     switch (location) {
-    case 0:
+    case kLOCATION_ARA1:
         return 0x1;
-    case 1:
+    case kLOCATION_BRA2:
         return 0x2;
-    case 2:
+    case kLOCATION_CRA3:
         return 0x4;
-    case 3:
+    case kLOCATION_DRA4:
         return 0x8;
-    case 4:
+    case kLOCATION_ERA5:
         return 0x10;
-    case 5:
+    case kLOCATION_ASS1:
         return 0x40;
-    case 6:
+    case kLOCATION_DSS2:
         return 0x80;
-    case 7:
+    case kLOCATION_ESS3:
         return 0x100;
-    case 8:
+    case kLOCATION_ABA1:
         return 0x200;
-    case 9:
+    case kLOCATION_CBA2:
         return 0x400;
-    case 10:
+    case kLOCATION_EBA3:
         return 0x800;
-    case 11:
+    case kLOCATION_BHP1:
         return 0x1000;
-    case 12:
+    case kLOCATION_CHP2:
         return 0x2000;
-    case 13:
+    case kLOCATION_EHP3:
         return 0x4000;
-    case 14:
+    case kLOCATION_ABC1:
         return 0x8000;
-    case 15:
+    case kLOCATION_DBC2:
         return 0x10000;
-    case 16:
+    case kLOCATION_EBC3:
         return 0x20000;
     }
     if (unknown != -1) {
-        if (location == 0x11) {
+        if (location == kLOCATION_HUB_A) {
             if (unknown == 0xe) {
                 return 0x1;
             }
@@ -1010,14 +1010,14 @@ int cSSXAudio::GetLocationBit(int location, int unknown)
             if (unknown == 0x10) {
                 return 0x200;
             }
-        } else if (location == 0x12) {
+        } else if (location == kLOCATION_HUB_B) {
             if (unknown == 0xe) {
                 return 0x2;
             }
             if (unknown == 0x11) {
                 return 0x1000;
             }
-        } else if (location == 0x13) {
+        } else if (location == kLOCATION_HUB_C) {
             if (unknown == 0xe) {
                 return 0x4;
             }
@@ -1027,14 +1027,14 @@ int cSSXAudio::GetLocationBit(int location, int unknown)
             if (unknown == 0x11) {
                 return 0x2000;
             }
-        } else if (location == 0x14) {
+        } else if (location == kLOCATION_HUB_D) {
             if (unknown == 0xe) {
                 return 0x8;
             }
             if (unknown == 0xf) {
                 return 0x80;
             }
-        } else if (location == 0x15) {
+        } else if (location == kLOCATION_HUB_E) {
             if (unknown == 0xe) {
                 return 0x10;
             }
@@ -1140,7 +1140,7 @@ int cSSXAudio::GetRiderPlaceBit(cRider* rider)
     int place;
 
     cBE::getBE()->getInterface(kInt_Newrace);
-    if (cBENewRaceInterface::newRace.cGamePath == 2) {
+    if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
         if (IsRaceEvent()) {
             place = rider->RaceRanking;
             if (place == 0) {
@@ -1555,9 +1555,9 @@ void cSSXAudio::PlayDJBanter(int shortList)
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
                 int track = GetLocationPeak(newRace->getLocation()->locationID);
-                int location = 0xE;
+                int location = kLOCATION_ABC1;
                 if (track != 1) {
-                    location = track == 2 ? 0xF : 0x10;
+                    location = track == 2 ? kLOCATION_DBC2 : kLOCATION_EBC3;
                 }
                 cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
                 bool first = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALTIME, location) != kMEDAL_NONE;
@@ -1625,7 +1625,7 @@ void cSSXAudio::PlayPreEventSpeech()
     if (IsPASpeechOn()) {
         if (!IsFreeride()) {
             cBE::getBE()->getInterface(kInt_Newrace);
-            if (cBENewRaceInterface::newRace.cGamePath == 0) {
+            if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
                 if (SSXApp->GameModeMan->iHeatNum < 2 && !PlayHistoryExists(0, 0)) {
                     if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C0, 0, 11, 0.0f, 0, false)) {
                         int speaker = GetSpeechLanguageMask();
@@ -1787,7 +1787,7 @@ void cSSXAudio::PlayPAMedals()
     if (IsPASpeechOn() && !ReplayMode()) {
         int index = 0;
         cBE::getBE()->getInterface(kInt_Newrace);
-        if (cBENewRaceInterface::newRace.cGamePath == 2) {
+        if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             index = cGameModeMan::iRanking[1] < cGameModeMan::iRanking[0];
         }
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C7, 0, 0xB, 0.0f, 0, false)) {
@@ -1796,7 +1796,7 @@ void cSSXAudio::PlayPAMedals()
             cBERewardInterface* rewards =
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
             int place;
-            if (cBENewRaceInterface::newRace.cGamePath != 2 && rewards->mLastEventMedal == kMEDAL_PLATINUM) {
+            if (cBENewRaceInterface::newRace.cGamePath != kGAMEPATH_MULTIPLAYER && rewards->mLastEventMedal == kMEDAL_PLATINUM) {
                 place = 8;
             } else {
                 place = resultBit(cGameModeMan::iRanking[index]);
@@ -1946,7 +1946,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsHubLocation__9cSSXAudioi);
 #ifdef SKIP_ASM
 bool cSSXAudio::IsHubLocation(int location)
 {
-    return location >= 17 && location <= 21;
+    return location >= kLOCATION_HUB_A && location <= kLOCATION_HUB_E;
 }
 #endif
 
@@ -1964,7 +1964,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsBackcountryLocation__9cSSXAudioi);
 #ifdef SKIP_ASM
 bool cSSXAudio::IsBackcountryLocation(int location)
 {
-    return location >= 14 && location <= 16;
+    return location >= kLOCATION_ABC1 && location <= kLOCATION_EBC3;
 }
 #endif
 
@@ -1987,10 +1987,10 @@ int cSSXAudio::IsRaceEvent()
         return 1;
     }
     char mode = cBENewRaceInterface::newRace.cGameMode;
-    if (mode == 0) {
+    if (mode == kGAMEMODE_RACE) {
         return 1;
     }
-    return mode == 5;
+    return mode == kGAMEMODE_TIMECHALLENGE;
 }
 #endif
 
@@ -2012,11 +2012,11 @@ int cSSXAudio::IsSlopestyleEvent()
         return 1;
     }
     char mode = cBENewRaceInterface::newRace.cGameMode;
-    if (mode == 1) {
+    if (mode == kGAMEMODE_SLOPESTYLE) {
         return 1;
     }
     int result = 0;
-    if (mode == 6) {
+    if (mode == kGAMEMODE_PNTSCHALLENGE) {
         result = 1;
     }
     return result;
@@ -2027,7 +2027,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsSlopestyleLocation__9cSSXAudioi);
 #ifdef SKIP_ASM
 bool cSSXAudio::IsSlopestyleLocation(int location)
 {
-    return location >= 5 && location <= 7;
+    return location >= kLOCATION_ASS1 && location <= kLOCATION_ESS3;
 }
 #endif
 
@@ -2048,7 +2048,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsBigAirLocation__9cSSXAudioi);
 #ifdef SKIP_ASM
 bool cSSXAudio::IsBigAirLocation(int location)
 {
-    return location >= 8 && location <= 10;
+    return location >= kLOCATION_ABA1 && location <= kLOCATION_EBA3;
 }
 #endif
 
@@ -2069,7 +2069,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsSuperpipeLocation__9cSSXAudioi);
 #ifdef SKIP_ASM
 bool cSSXAudio::IsSuperpipeLocation(int location)
 {
-    return location >= 11 && location <= 13;
+    return location >= kLOCATION_BHP1 && location <= kLOCATION_EHP3;
 }
 #endif
 
@@ -2080,9 +2080,9 @@ int cSSXAudio::IsRivalEvent()
     cBE::getBE()->getInterface(kInt_Newrace);
     // Two returns: with one shared case label the compiler makes a range check, which retail doesn't have.
     switch (cBENewRaceInterface::newRace.cGameEvent) {
-    case 4:
+    case kGAMEEVENT_RIVALTIME:
         return 1;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         return 1;
     }
     return 0;
@@ -2094,7 +2094,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsRivalTimeEvent__9cSSXAudio);
 int cSSXAudio::IsRivalTimeEvent()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
-    return cBENewRaceInterface::newRace.cGameEvent == 4;
+    return cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_RIVALTIME;
 }
 #endif
 
@@ -2104,8 +2104,8 @@ int cSSXAudio::IsPeakChallengeEvent()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
     eBEGameEvent gameEvent = static_cast<eBEGameEvent>(cBENewRaceInterface::newRace.cGameEvent);
-    if (gameEvent >= 6) {
-        if (gameEvent < 12) {
+    if (gameEvent >= kGAMEEVENT_TIME_PEAK1) {
+        if (gameEvent < kGAMEEVENT_FREERIDE) {
             return 1;
         }
     }
@@ -2119,8 +2119,8 @@ int cSSXAudio::IsTimeChallengeEvent()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
     eBEGameEvent gameEvent = static_cast<eBEGameEvent>(cBENewRaceInterface::newRace.cGameEvent);
-    if (gameEvent >= 6) {
-        if (gameEvent < 9) {
+    if (gameEvent >= kGAMEEVENT_TIME_PEAK1) {
+        if (gameEvent < kGAMEEVENT_POINTS_PEAK1) {
             return 1;
         }
     }
@@ -2134,8 +2134,8 @@ int cSSXAudio::IsPointsChallengeEvent()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
     eBEGameEvent gameEvent = static_cast<eBEGameEvent>(cBENewRaceInterface::newRace.cGameEvent);
-    if (gameEvent >= 9) {
-        if (gameEvent < 12) {
+    if (gameEvent >= kGAMEEVENT_POINTS_PEAK1) {
+        if (gameEvent < kGAMEEVENT_FREERIDE) {
             return 1;
         }
     }
@@ -2395,7 +2395,7 @@ INCLUDE_ASM("sound/ssxSpeech", StartDJIntro__9cSSXAudio);
 void cSSXAudio::StartDJIntro()
 {
     cBE::getBE()->getInterface(kInt_Newrace);
-    if (Unknown578C == 0 && cBENewRaceInterface::newRace.cGamePath == 0) {
+    if (Unknown578C == 0 && cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
         if (IsInHub()) {
             SetMusicState(0xD);
             GetStreamSys()->MONITOR_Create(2, SPEECH_CALLBACK(DJIntroCallback), 0, 2, 0, 0, 0);

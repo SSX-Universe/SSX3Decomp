@@ -274,27 +274,27 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation currentLoc, eBEPeakID pea
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBERewardInterface* rewards = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     int character = cBELibrary::getCharacterID(0);
-    if (currentLoc.location == 0x17) {
+    if (currentLoc.location == kMAX_LOCATIONS) {
         return false;
     }
-    if (currentLoc.gameEvent == 4) {
-        int gameEvent = 6;
+    if (currentLoc.gameEvent == kGAMEEVENT_RIVALTIME) {
+        int gameEvent = kGAMEEVENT_TIME_PEAK1;
         if (peakID == 1) {
-            gameEvent = 7;
+            gameEvent = kGAMEEVENT_TIME_PEAK2;
         }
         if (peakID == 2) {
-            gameEvent = 8;
+            gameEvent = kGAMEEVENT_TIME_PEAK3;
         }
         return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
                                        static_cast<eBEGameEvent>(gameEvent));
     }
-    if (currentLoc.gameEvent == 5) {
-        int gameEvent = 9;
+    if (currentLoc.gameEvent == kGAMEEVENT_RIVALPOINTS) {
+        int gameEvent = kGAMEEVENT_POINTS_PEAK1;
         if (peakID == 1) {
-            gameEvent = 10;
+            gameEvent = kGAMEEVENT_POINTS_PEAK2;
         }
         if (peakID == 2) {
-            gameEvent = 11;
+            gameEvent = kGAMEEVENT_POINTS_PEAK3;
         }
         return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
                                        static_cast<eBEGameEvent>(gameEvent));
@@ -423,11 +423,11 @@ void cUITemplate_MAP::setupMenus()
                 }
                 // 0x17 marks an empty slot. Retail tests it twice, reloading the location after the call, as a
                 // flag (xori/beqz); the plain comparison keeps 0x17 in a register instead.
-                bool empty = location.location == 0x17;
+                bool empty = location.location == kMAX_LOCATIONS;
                 if (!empty) {
                     setWidgetUnHiliteColor(text, mbLocationUnlocked[peak][event][index]);
                 }
-                empty = location.location == 0x17;
+                empty = location.location == kMAX_LOCATIONS;
                 if (!empty) {
                     if (location.useLocationAsLabel == true) {
                         text->setAsciiString(race->getLocationName(location.location));
@@ -625,7 +625,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
     }
 
     switch (Event) {
-    case 5:
+    case cUIState::kONNEXT:
         switch (mMapState) {
         case kMAPSTATE_SELECTPEAK:
             if (!mTransportPopupActive) {
@@ -791,7 +791,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
 
-    case 6:
+    case cUIState::kONPREV:
         if (mTransportPopupActive) {
             mTransportPopupActive = false;
             setupMenuFocus(mMapState);
@@ -819,7 +819,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         setupScreenExit();
         return 1;
 
-    case 7:
+    case cUIState::kONOPTION:
         if (isSelectPeakEvent()) {
             break;
         }
@@ -857,7 +857,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         setupMapPic();
         break;
 
-    case 1:
+    case cUIState::kONGAINFOCUS:
         if (mTransportPopupActive) {
             setWidgetHiliteColor(static_cast<cUIText*>(pWidget), true);
             if (pWidget->getMiscData() == 0) {
@@ -917,7 +917,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
 
-    case 2:
+    case cUIState::kONLOSEFOCUS:
         if (mTransportPopupActive) {
             setWidgetUnHiliteColor(static_cast<cUIText*>(pWidget), true);
             break;
@@ -2869,7 +2869,7 @@ void cUITemplate_MAP::setupLocationInfo()
     int gameEvent = location.gameEvent;
     if (static_cast<unsigned int>(location.location - 17) < 5) {
         // The stations.
-        gameEvent = 12;
+        gameEvent = kGAMEEVENT_FREERIDE;
         if (mMapState == kMAPSTATE_SELECTLOCATION) {
             help->setUnicodeStringByID(GetHashValue32("kT_CMNHELPStations"));
         }
@@ -2878,13 +2878,13 @@ void cUITemplate_MAP::setupLocationInfo()
             if (mMapState == kMAPSTATE_SELECTLOCATION) {
                 help->setUnicodeStringByID(GetHashValue32(location.eventDescriptionStr));
             }
-        } else if (location.gameEvent == 4) {
+        } else if (location.gameEvent == kGAMEEVENT_RIVALTIME) {
             if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
                 help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
             } else {
                 help->setUnicodeStringByID(GetHashValue32("kT_HELPLockCompRace"));
             }
-        } else if (location.gameEvent == 5) {
+        } else if (location.gameEvent == kGAMEEVENT_RIVALPOINTS) {
             if (mbLocationUnlocked[mPeak][mSelectedEvent][index]) {
                 help->setUnicodeStringByID(GetHashValue32("kT_HELPChalAvail"));
             } else {
@@ -2919,46 +2919,46 @@ void cUITemplate_MAP::setupLocationInfo()
                 help->setUnicodeStringWrap(string);
             }
         }
-        if (gameEvent == 12) {
+        if (gameEvent == kGAMEEVENT_FREERIDE) {
             gameEvent = race->getLocationPeakSlot(location.location);
         }
     }
 
     switch (gameEvent) {
-    case 0:
+    case kGAMEEVENT_RACE:
         text->setUnicodeStringByID(GetHashValue32("kT_cmnRaceCaps"));
         peakName->setUnicodeStringByID(GetHashValue32("kT_cmnRaceCaps"));
         break;
-    case 1:
+    case kGAMEEVENT_SLOPESTYLE:
         text->setUnicodeStringByID(GetHashValue32("kT_cmnSlopeCaps"));
         peakName->setUnicodeStringByID(GetHashValue32("kT_cmnSlopeCaps"));
         break;
-    case 3:
+    case kGAMEEVENT_BIGAIR:
         text->setUnicodeStringByID(GetHashValue32("kT_cmnBigAirCaps"));
         peakName->setUnicodeStringByID(GetHashValue32("kT_cmnBigAirCaps"));
         break;
-    case 2:
+    case kGAMEEVENT_SUPERPIPE:
         text->setUnicodeStringByID(GetHashValue32("kT_CMNSuperpipe"));
         peakName->setUnicodeStringByID(GetHashValue32("kT_CMNSuperpipe"));
         break;
-    case 4:
-    case 5:
+    case kGAMEEVENT_RIVALTIME:
+    case kGAMEEVENT_RIVALPOINTS:
         text->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
         peakName->setAsciiString("Rival");
         break;
-    case 6:
-    case 7:
-    case 8:
+    case kGAMEEVENT_TIME_PEAK1:
+    case kGAMEEVENT_TIME_PEAK2:
+    case kGAMEEVENT_TIME_PEAK3:
         text->setUnicodeStringByID(GetHashValue32("kT_MAPChal10"));
         peakName->setAsciiString("Rival");
         break;
-    case 9:
-    case 10:
-    case 11:
+    case kGAMEEVENT_POINTS_PEAK1:
+    case kGAMEEVENT_POINTS_PEAK2:
+    case kGAMEEVENT_POINTS_PEAK3:
         text->setUnicodeStringByID(GetHashValue32("kT_MAPChal9"));
         peakName->setAsciiString("Rival");
         break;
-    case 12:
+    case kGAMEEVENT_FREERIDE:
         text->setUnicodeStringByID(GetHashValue32("kT_CMNStateFreeRide"));
         peakName->setUnicodeStringByID(GetHashValue32("kT_CMNStateFreeRide"));
         break;
@@ -3113,7 +3113,7 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__18cOVState_TRANSPORTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVState_TRANSPORT::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return mMap.onWidgetMenu(pMenu, Event, index) ? 0x101 : 0;
+    return mMap.onWidgetMenu(pMenu, Event, index) ? cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND : 0;
 }
 #endif
 
@@ -3382,7 +3382,7 @@ INCLUDE_ASM("fe/ovstatemap", onWidgetMenu__12cOVState_MAPP7cUIMenuUiUi);
 // inlined (it only returns 0x101).
 int cOVState_MAP::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    return (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) ? 0 : 0x101;
+    return (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) ? 0 : cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
 }
 #endif
 

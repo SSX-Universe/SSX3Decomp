@@ -49,7 +49,7 @@ void cBoardTrailFX::reset()
 {
     BufLen = 0;
     BufHead = 0;
-    State = 2; // eBoardTrailState
+    State = eBTSNormal;
     CurAlpha = 0.0f;
     CurDepth = 0.0f;
     CurHeight = 0.0f;
@@ -98,8 +98,8 @@ bool cBoardTrailFX::shouldSample(float cosTurn)
     if (DoForceBoardVisualFXForNIS()) {
         minDist = 30.0f;
     }
-    if (State == 1 || dist >= minDist || cosTurn < 0.999f) {
-        if (State == 1) {
+    if (State == eBTSLand || dist >= minDist || cosTurn < 0.999f) {
+        if (State == eBTSLand) {
             DelaySampling = 2;
         }
         LastCen = SurfacePos;
@@ -117,7 +117,7 @@ bool cBoardTrailFX::shouldPlow()
         if (RiderHandler->getWipeoutMotionState() != cWipeoutMotionState::kWMS_Ground) {
             return false;
         }
-    } else if (getMotionState() != 0) {
+    } else if (getMotionState() != MS_Ground) {
         if (!(DoForceBoardVisualFXForNIS() && IsOnGroundInNIS())) {
             return false;
         }

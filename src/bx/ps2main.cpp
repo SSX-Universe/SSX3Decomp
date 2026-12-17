@@ -146,9 +146,9 @@ void cPS2ExecutionMan::init(int)
     TimerThreadId = CreateThread(&thread);
     StartThread(TimerThreadId, this);
 
-    DisableIntc(3);
-    IntcHandlerId = AddIntcHandler2(3, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(_timerFunction)));
-    EnableIntc(3);
+    DisableIntc(INTC_VBLANK_E);
+    IntcHandlerId = AddIntcHandler2(INTC_VBLANK_E, callWithFpuSaved, 0, reinterpret_cast<void*>(reinterpret_cast<unsigned int>(_timerFunction)));
+    EnableIntc(INTC_VBLANK_E);
 }
 #endif
 
@@ -156,9 +156,9 @@ INCLUDE_ASM("bx/ps2main", purge__16cPS2ExecutionMan);
 #ifdef SKIP_ASM
 void cPS2ExecutionMan::purge()
 {
-    DisableIntc(3);
-    RemoveIntcHandler(3, IntcHandlerId);
-    EnableIntc(3);
+    DisableIntc(INTC_VBLANK_E);
+    RemoveIntcHandler(INTC_VBLANK_E, IntcHandlerId);
+    EnableIntc(INTC_VBLANK_E);
     Quit = 1;
     SignalSema(LoadSema);
     SignalSema(TimerSema);
@@ -356,11 +356,11 @@ int discTraySyncTask()
     if (gDiscTrayClearRequest) {
         gDiscTrayClearRequest = 0;
         count[0] = 0;
-        sceCdTrayReq(2, &count[0]);
+        sceCdTrayReq(SCECdTrayCheck, &count[0]);
     }
     if ((flags & 6) == 6) {
         count[1] = 0;
-        sceCdTrayReq(2, &count[1]);
+        sceCdTrayReq(SCECdTrayCheck, &count[1]);
         if (count[1]) {
             gDiscTrayOpened = 1;
         }
@@ -431,9 +431,9 @@ INCLUDE_ASM("bx/ps2main", loadExec__FPCciPPc);
 void loadExec(const char* file, int argc, char** argv)
 {
     cAppMan::TheAppMan->loadexecpurge();
-    sceCdMmode(2);
-    sceCdInit(0);
-    sceCdInit(5);
+    sceCdMmode(SCECdDVD);
+    sceCdInit(SCECdINIT);
+    sceCdInit(SCECdEXIT);
     sceSifExitCmd();
     LoadExecPS2(file, argc, argv);
 }

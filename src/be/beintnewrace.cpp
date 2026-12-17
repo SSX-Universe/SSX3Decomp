@@ -222,7 +222,7 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode var)
     tBEPathDB path = cBELibrary::gamePathDB[newRace.cGamePath];
     int humans = 1;
     int ai = 5;
-    if (newRace.cGamePath == 2) {
+    if (newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
         humans = 2;
         ai = 4;
     }
@@ -237,7 +237,7 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode var)
         cBENewPlayerInterface* player = cBENewPlayerInterface::getThis();
         cBENewPlayerInterface::setToMissionMan(1);
         player->submit();
-    } else if (newRace.cGameMode == 4) {
+    } else if (newRace.cGameMode == kGAMEMODE_FREERIDE) {
         setNumberHumans(humans);
         setNumberAI(0);
         setNumberMission(0);
@@ -250,7 +250,7 @@ bool cBENewRaceInterface::setGameMode(eBEGameMode var)
     newRace.cGameMode = var;
     if (var == 3 || var == 5 || var == 6) {
         setNumberHumans(humans);
-        if ((newRace.cGameEvent == 4 || newRace.cGameEvent == 5) && newRace.cGamePath != 2) {
+        if ((newRace.cGameEvent == kGAMEEVENT_RIVALTIME || newRace.cGameEvent == kGAMEEVENT_RIVALPOINTS) && newRace.cGamePath != kGAMEPATH_MULTIPLAYER) {
             setNumberAI(1);
         } else {
             setNumberAI(0);
@@ -314,7 +314,7 @@ bool cBENewRaceInterface::setGameEvent(eBEGameEvent var)
     switch (static_cast<int>(var)) {
     case 4:
     case 5:
-        if (newRace.cGamePath == 2) {
+        if (newRace.cGamePath == kGAMEPATH_MULTIPLAYER) {
             setNumberAI(0);
         } else {
             setNumberAI(1);
@@ -464,7 +464,7 @@ int cBENewRaceInterface::getPlatinumGoal(eBELocationID location, eBEEventGoal go
     if (static_cast<unsigned int>(goal - 9) < 3 || goal == 6 || goal == 7 || goal == 8) {
         return -1;
     }
-    if (location < 14) {
+    if (location < kLOCATION_ABC1) {
         if (goal == 0) {
             return cBELibrary::platinumDB[static_cast<short>(location)].Value;
         }
@@ -507,27 +507,27 @@ INCLUDE_ASM("be/beintnewrace", getLocationPeak__19cBENewRaceInterfacei);
 int cBENewRaceInterface::getLocationPeak(int iLocation)
 {
     switch (iLocation) {
-    case 14:
-    case 15:
-    case 16:
+    case kLOCATION_ABC1:
+    case kLOCATION_DBC2:
+    case kLOCATION_EBC3:
         return 4;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case kLOCATION_ARA1:
+    case kLOCATION_BRA2:
+    case kLOCATION_CRA3:
+    case kLOCATION_DRA4:
+    case kLOCATION_ERA5:
         return 0;
-    case 5:
-    case 6:
-    case 7:
+    case kLOCATION_ASS1:
+    case kLOCATION_DSS2:
+    case kLOCATION_ESS3:
         return 1;
-    case 8:
-    case 9:
-    case 10:
+    case kLOCATION_ABA1:
+    case kLOCATION_CBA2:
+    case kLOCATION_EBA3:
         return 2;
-    case 11:
-    case 12:
-    case 13:
+    case kLOCATION_BHP1:
+    case kLOCATION_CHP2:
+    case kLOCATION_EHP3:
         return 3;
     }
     return 4;

@@ -188,7 +188,7 @@ float cGroundMotion::getSlipForce(const tSurfData* snow, float v, float gforce)
     float brakeFriction = flat * (brake * cfm_sav::Physics_Cruise_kBrakePower) * brake * brakeScale;
     float brakeDrag = flat * (brake * cfm_sav::Physics_Cruise_kSlidingFriction);
     float powder = 1.0f;
-    if (SurfaceType == 2 || SurfaceType == 3 || SurfaceType == 13) {
+    if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder || SurfaceType == eST_Impassable) {
         powder = 0.5f - SnowOffset / PowderDepth3G;
     }
     float rising = 1.0f;
@@ -200,7 +200,7 @@ float cGroundMotion::getSlipForce(const tSurfData* snow, float v, float gforce)
         fakie = cfm_sav::Physics_Cruise_kFakieFrictionScalar;
     }
     float climb = 1.0f;
-    if (v > 0.0f && Velocity.Vector.Z - GroundVelocity.Vector.Z > 0.0f && SurfaceType == 13) {
+    if (v > 0.0f && Velocity.Vector.Z - GroundVelocity.Vector.Z > 0.0f && SurfaceType == eST_Impassable) {
         climb = cfm_sav::Physics_Cruise_kImpassableFriction;
     }
     return (-v * powder * (friction + brakeFriction) * rising * fakie - brakeDrag) * climb;
@@ -537,7 +537,7 @@ void cGroundMotion::step()
         }
     }
     // Hard surfaces take some of the speed into the ground away, keeping the speed.
-    if (SurfaceType != 2 && SurfaceType != 3 && SurfaceType != 13) {
+    if (SurfaceType != eST_Snow_Powder && SurfaceType != eST_Snow_DeepPowder && SurfaceType != eST_Impassable) {
         float into = relVel * GroundNormal;
         float oldSpeed = ~relVel;
         t4Vector bounce = GroundNormal * (into * -0.4f);
@@ -570,7 +570,7 @@ void cGroundMotion::step()
         }
         tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
         tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-        bool powderTilt = getControlState() != CS_BoardPress && (SurfaceType == 2 || SurfaceType == 3);
+        bool powderTilt = getControlState() != CS_BoardPress && (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder);
         bool align = !powderTilt && category != kANCAT_Land &&
                      category != kANCAT_Bobble && anim != kAID_GetGoing &&
                      anim != kAID_SitToCruiseFwd;

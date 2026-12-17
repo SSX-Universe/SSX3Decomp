@@ -305,7 +305,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         return;
     }
     switch (Event) {
-    case 5: {
+    case cUIState::kONNEXT: {
         // The PSP build repeats the selection code in both branches.
         if (pWidget->getMiscData() == 0 || pWidget->getMiscData() == 2) {
         static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
@@ -337,7 +337,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 6: {
+    case cUIState::kONPREV: {
         static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
             ->setRadioMode(mUserNum, mCharID, mRadioMode);
         cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
@@ -351,7 +351,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
         }
         break;
     }
-    case 1: {
+    case cUIState::kONGAINFOCUS: {
         cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
         if (help == 0) {
             return;

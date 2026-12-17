@@ -361,7 +361,7 @@ void cBEScoreInterface::processRiderBest(int iRider, const tRiderStats* riderSta
             }
             tRiderBest* bests = &career->mCareerBests;
             int first = 0;
-            if (!riderStat || gameEvent == 12) {
+            if (!riderStat || gameEvent == kGAMEEVENT_FREERIDE) {
                 first = 8;
             }
             for (int i = first; i < 10; i++) {
@@ -439,13 +439,13 @@ void cBEScoreInterface::processRiderBest(int iRider, const tRiderStats* riderSta
                     break;
                 }
                 case 8:
-                    if (iTime > 0 && gameEvent == 0 && (best->Value == 0 || best->Value >= iTime)) {
+                    if (iTime > 0 && gameEvent == kGAMEEVENT_RACE && (best->Value == 0 || best->Value >= iTime)) {
                         best->Value = iTime;
                         best->Location = location;
                     }
                     break;
                 case 9:
-                    if (iScore > 0 && ((gameEvent >= 1 && gameEvent <= 3) || gameMode == 6) &&
+                    if (iScore > 0 && ((gameEvent >= kGAMEEVENT_SLOPESTYLE && gameEvent <= kGAMEEVENT_BIGAIR) || gameMode == kGAMEMODE_PNTSCHALLENGE) &&
                         iScore >= best->Value) {
                         best->Value = iScore;
                         best->Location = location;

@@ -2985,7 +2985,7 @@ bool cRider::updateFinishTest()
                 return isPastFinishLine();
             }
         }
-        if (getDidNotFinish() == true && SSXApp->getGame()->getCurrentState() == 4) {
+        if (getDidNotFinish() == true && SSXApp->getGame()->getCurrentState() == kGFSM_Riding) {
             doFinishEvent();
         }
     }

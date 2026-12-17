@@ -110,10 +110,19 @@ int sceGsResetPath(void);
 // the ignored call a call_value whose unused v0 moves the next constant out of v0 (ApplyDisplayMode).
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode);
 
+// sceGsResetGraph's interlace, output and field/frame modes (the SDK's names and values).
+#define SCE_GS_NOINTERLACE 0
+#define SCE_GS_INTERLACE 1
+#define SCE_GS_FIELD 0
+#define SCE_GS_FRAME 1
+#define SCE_GS_NTSC 2
+#define SCE_GS_PAL 3
+#define SCE_GS_DTV480P 0x50
+
 // The GS set-up sceGsResetGraph chose (the SDK's sceGsGParam); only the first fields are declared.
 struct sceGsGParam {
     /* 0x0 */ short sceGsInterMode;
-    /* 0x2 */ short sceGsOutMode; // 2 for NTSC, 3 for PAL
+    /* 0x2 */ short sceGsOutMode; // SCE_GS_NTSC or SCE_GS_PAL
 };
 struct sceGsGParam* sceGsGetGParam(void);
 #ifdef __cplusplus
