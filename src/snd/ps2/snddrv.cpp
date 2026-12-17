@@ -960,10 +960,10 @@ int SNDPLATFORM_init()
         } while (SndDrvPs2.sifclient.serve == 0);
     }
     if (sndgs.sso.set.updateperiod == -1.0f) {
-        sndgs.variabletimerincr = (sceGsGetGParam()->sceGsOutMode == 2) ? 16.683349609375f : 20.0f;
-        DisableIntc(2);
-        SndDrvPs2.vblankhandler = AddIntcHandler(2, SNDDRV_enableinterrupts, 0);
-        EnableIntc(2);
+        sndgs.variabletimerincr = (sceGsGetGParam()->sceGsOutMode == SCE_GS_NTSC) ? 16.683349609375f : 20.0f;
+        DisableIntc(INTC_VBLANK_S);
+        SndDrvPs2.vblankhandler = AddIntcHandler(INTC_VBLANK_S, SNDDRV_enableinterrupts, 0);
+        EnableIntc(INTC_VBLANK_S);
     } else {
         sndgs.variabletimerincr = 10.666667f;
         SndDrvPs2.vblankhandler = -1;

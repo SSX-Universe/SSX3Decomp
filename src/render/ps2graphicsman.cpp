@@ -43,14 +43,14 @@
 // The PS2 display modes (EnumerateDisplayModes names them at startup). PSP name: the PSP's EnumerateDisplayModes
 // keeps its own table as the function-local static "modes".
 tDisplayMode modes[8] = {
-    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 0, 0x31, 1, 0 },
-    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 1, 1, 0x31, 1, 0 },
-    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 2, 0, 0x31, 1, 0 },
-    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, 2, 1, 0x31, 1, 0 },
-    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 1, 0, 0x31, 0, 1 },
-    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 1, 1, 0x31, 0, 1 },
-    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 2, 0, 0x31, 0, 1 },
-    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, 2, 1, 0x31, 0, 1 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 0, 1 },
+    { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 0, 1 },
 };
 int D_0044B960[24] = {0}; // unreferenced zeros after the modes
 unsigned int kVif1ResetQword[4] = {0x6008000, 0, 0, 0};
@@ -346,8 +346,8 @@ bool cPS2GraphicsMan::SetDisplayMode(int mode)
     }
     ApplyDisplayMode(DisplayModes[mode].DisplayWidth, DisplayModes[mode].DisplayHeight, DisplayModes[mode].FrameWidth,
                   DisplayModes[mode].FrameHeight, DisplayModes[mode].DisplayPSM, DisplayModes[mode].FramePSM,
-                  DisplayModes[mode].ZPSM, 0, DisplayModes[mode].Interlaced ? 1 : 0,
-                  DisplayModes[mode].Interlaced ? 0 : 1, DisplayModes[mode].DTV);
+                  DisplayModes[mode].ZPSM, 0, DisplayModes[mode].Interlaced ? SCE_GS_INTERLACE : SCE_GS_NOINTERLACE,
+                  DisplayModes[mode].Interlaced ? SCE_GS_FIELD : SCE_GS_FRAME, DisplayModes[mode].DTV);
     CurrentDisplayMode = mode;
     return true;
 }
@@ -2045,16 +2045,16 @@ int cPS2GraphicsMan::GetBufferBlocks(int width, int height, int psm1, int psm2, 
     int pagesWide = (width + 63) >> 6;
     int pages1;
     switch (psm1) {
-    case 0x00: // PSMCT32
-    case 0x01: // PSMCT24
-    case 0x30: // PSMZ32
-    case 0x31: // PSMZ24
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         pages1 = pagesWide * ((height + 31) >> 5);
         break;
-    case 0x02: // PSMCT16
-    case 0x0A: // PSMCT16S
-    case 0x32: // PSMZ16
-    case 0x3A: // PSMZ16S
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         pages1 = pagesWide * ((height + 63) >> 6);
         break;
     default:
@@ -2063,16 +2063,16 @@ int cPS2GraphicsMan::GetBufferBlocks(int width, int height, int psm1, int psm2, 
     }
     int pages2;
     switch (psm2) {
-    case 0x00:
-    case 0x01:
-    case 0x30:
-    case 0x31:
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         pages2 = pagesWide * ((height + 31) >> 5);
         break;
-    case 0x02:
-    case 0x0A:
-    case 0x32:
-    case 0x3A:
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         pages2 = pagesWide * ((height + 63) >> 6);
         break;
     default:
@@ -2081,12 +2081,12 @@ int cPS2GraphicsMan::GetBufferBlocks(int width, int height, int psm1, int psm2, 
     }
     int pagesZ;
     switch (zpsm) {
-    case 0x30:
-    case 0x31:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         pagesZ = pagesWide * ((height + 31) >> 5);
         break;
-    case 0x32:
-    case 0x3A:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         pagesZ = pagesWide * ((height + 63) >> 6);
         break;
     default:
@@ -2103,19 +2103,19 @@ INCLUDE_ASM("render/ps2graphicsman", IsZFormatCompatible__15cPS2GraphicsManii);
 bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 {
     switch (frameFormat) {
-    case 0x00:
-    case 0x01:
-    case 0x0A:
-    case 0x30:
-    case 0x31:
-    case 0x3A:
-        if (zFormat == 0x30 || zFormat == 0x31 || zFormat == 0x3A) {
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
+    case SCE_GS_PSMZ16S:
+        if (zFormat == SCE_GS_PSMZ32 || zFormat == SCE_GS_PSMZ24 || zFormat == SCE_GS_PSMZ16S) {
             return true;
         }
         break;
-    case 0x02:
-    case 0x32:
-        if (zFormat == 0x32) {
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMZ16:
+        if (zFormat == SCE_GS_PSMZ16) {
             return true;
         }
         break;
@@ -2144,7 +2144,7 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int d
     FieldMode = fieldMode;
     m_iRenderFrame = 0;
     DisplayWidth = displayWidth;
-    OutputMode = 2;
+    OutputMode = SCE_GS_NTSC;
     mDTV = dtv;
     DisplayMagV = 0;
     switch (displayWidth) {
@@ -2167,42 +2167,42 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int d
     FrameBufferWidth = (FrameWidth + 0x3F) >> 6;
     DisplayBufferWidth = (static_cast<unsigned int>(DisplayWidth) + 0x3F) >> 6;
     switch (mDisplayPSM) {
-    case 0x00: // PSMCT32
-    case 0x01: // PSMCT24
-    case 0x30: // PSMZ32
-    case 0x31: // PSMZ24
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         DitherEnable = 0;
         DisplayBufferPages = static_cast<unsigned int>(DisplayBufferWidth) * ((static_cast<unsigned int>(DisplayHeight) + 0x1F) >> 5);
         break;
-    case 0x02: // PSMCT16
-    case 0x0A: // PSMCT16S
-    case 0x32: // PSMZ16
-    case 0x3A: // PSMZ16S
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         DitherEnable = 1;
         DisplayBufferPages = static_cast<unsigned int>(DisplayBufferWidth) * ((static_cast<unsigned int>(DisplayHeight) + 0x3F) >> 6);
         break;
     }
     switch (mFramePSM) {
-    case 0x00:
-    case 0x01:
-    case 0x30:
-    case 0x31:
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         FrameBufferPages = FrameBufferWidth * ((FrameHeight + 0x1F) >> 5);
         break;
-    case 0x02:
-    case 0x0A:
-    case 0x32:
-    case 0x3A:
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         FrameBufferPages = FrameBufferWidth * ((FrameHeight + 0x3F) >> 6);
         break;
     }
     switch (static_cast<unsigned int>(mZPSM)) {
-    case 0x30:
-    case 0x31:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         ZBufferPages = FrameBufferWidth * ((FrameHeight + 0x1F) >> 5);
         break;
-    case 0x32:
-    case 0x3A:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         ZBufferPages = FrameBufferWidth * ((FrameHeight + 0x3F) >> 6);
         break;
     }
@@ -2226,7 +2226,7 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int d
     while (!(*reinterpret_cast<volatile unsigned long*>(0x12001000) & 8)) {
     }
     *reinterpret_cast<volatile unsigned long*>(0x12001000);
-    sceGsResetGraph(resetMode, Interlace, dtv ? 0x50 : OutputMode, FieldMode);
+    sceGsResetGraph(resetMode, Interlace, dtv ? SCE_GS_DTV480P : OutputMode, FieldMode);
     TIMER_setvideomode(dtv ? 3 : 1);
     FlipDisplayBuffers(false, true);
     return true;
@@ -4232,7 +4232,7 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     } else {
         int fieldScale = 1;
         if (Interlace != 0) {
-            fieldScale = FieldMode == 1 ? 2 : 1;
+            fieldScale = FieldMode == SCE_GS_FRAME ? 2 : 1;
         }
         *reinterpret_cast<volatile unsigned long*>(0x12000080) =
             static_cast<unsigned long>(m_screenOffset.Vector.X * 8.0f + 5.0f + 636.0f) |

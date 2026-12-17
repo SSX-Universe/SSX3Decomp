@@ -54,8 +54,8 @@ int TIMER_init(int hz)
     T1_COUNT = 0;
     T1_COMP = uSecTime;
     T1_MODE = clock | 0x180;
-    hTimerId = AddIntcHandler(10, tmrint, 0);
-    EnableIntc(10);
+    hTimerId = AddIntcHandler(INTC_TIM1, tmrint, 0);
+    EnableIntc(INTC_TIM1);
     if (timerlinerate == 0) {
         // Count horizontal blanks for one second.
         int count = T0_COUNT;
@@ -92,8 +92,8 @@ void TIMER_restore(void)
 {
     if (hTimerId != 0) {
         T1_MODE = 0;
-        DisableIntc(10);
-        RemoveIntcHandler(10, hTimerId);
+        DisableIntc(INTC_TIM1);
+        RemoveIntcHandler(INTC_TIM1, hTimerId);
         hTimerId = 0;
     }
 }

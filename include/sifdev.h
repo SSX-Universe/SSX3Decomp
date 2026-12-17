@@ -7,6 +7,19 @@
 extern "C" {
 #endif
 
+// sceOpen flags (the SDK's names and values).
+#define SCE_RDONLY 0x0001
+#define SCE_WRONLY 0x0002
+#define SCE_RDWR 0x0003
+#define SCE_APPEND 0x0100
+#define SCE_CREAT 0x0200
+#define SCE_TRUNC 0x0400
+
+// sceLseek origins.
+#define SCE_SEEK_SET 0
+#define SCE_SEEK_CUR 1
+#define SCE_SEEK_END 2
+
 int sceOpen(const char* path, int flags, ...);
 int sceClose(int fd);
 int sceLseek(int fd, int offset, int whence);
