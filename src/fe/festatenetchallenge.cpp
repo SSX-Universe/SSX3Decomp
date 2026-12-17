@@ -1265,7 +1265,6 @@ int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
     case 0xEE:
     case 0xF0:
     case 0xF1:
-    case 0xF2:
     case 0x10C:
     case 0x112:
     case 0x113:

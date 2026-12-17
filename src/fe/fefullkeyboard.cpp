@@ -1573,16 +1573,16 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
         }
         pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardESC"));
         break;
-    case eKeyboard_1:
-    case eKeyboard_2:
-    case eKeyboard_3:
-    case eKeyboard_4:
-    case eKeyboard_5:
-    case eKeyboard_6:
-    case eKeyboard_7:
-    case eKeyboard_8:
-    case eKeyboard_9:
-    case eKeyboard_0: {
+    case eKeyboard_Q1:
+    case eKeyboard_Q2:
+    case eKeyboard_Q3:
+    case eKeyboard_Q4:
+    case eKeyboard_Q5:
+    case eKeyboard_Q6:
+    case eKeyboard_Q7:
+    case eKeyboard_Q8:
+    case eKeyboard_Q9:
+    case eKeyboard_Q10: {
         if (meType == 1) {
             pText->setVisible(false);
         } else {
