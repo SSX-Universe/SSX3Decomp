@@ -56,54 +56,54 @@ void cGSPacket::setAlpha(int mode, int fix, int context)
         break;
     }
     switch (mode) {
-    case 0:
+    case GM_SRCxZERO__DSTxZERO:
         Unknown4[0] = 0xAA;
         break;
-    case 1:
+    case GM_SRCxONE__DSTxZERO:
         Unknown4[0] = 0x2A;
         break;
-    case 5:
+    case GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA:
         Unknown4[0] = 0x44;
         break;
-    case 6:
+    case GM_SRCxZERO__DSTxONE_MINUS_SRC_ALPHA:
         Unknown4[0] = 0x46;
         break;
-    case 7:
+    case GM_SRCxSRC_ALPHA__DSTxONE:
         Unknown4[0] = 0x48;
         break;
-    case 8:
+    case GM_SRCxMINUS_SRC_ALPHA__DSTxSRC_ALPHA:
         Unknown4[0] = 0x81;
         break;
-    case 9:
+    case GM_SRCxMINUS_SRC_ALPHA__DSTxONE:
         Unknown4[0] = 0x42;
         break;
-    case 4:
+    case GM_SRCxZERO__DSTxSRC_ALPHA:
         Unknown4[0] = 0x89;
         break;
-    case 3:
+    case GM_SRCxZERO__DSTxONE:
         Unknown4[0] = 0x6A;
         break;
-    case 11:
+    case GM_SRCxFIX__DSTxONE_MINUS_FIX:
         Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x64;
         break;
-    case 12:
+    case GM_SRCxFIX__DSTxONE:
         Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x68;
         break;
-    case 13:
-    case 14:
+    case GM_SRCxFIX__DSTxZERO:
+    case GM_SRCxONE__FIX:
         Unknown4[0] = static_cast<unsigned long>(fix) << 32 | 0x88;
         break;
-    case 2:
+    case GM_SRCxONE__DSTxONE:
         Unknown4[0] = static_cast<unsigned long>(0x80) << 32 | 0x68;
         break;
-    case 16:
+    case GM_SRCxDST_ALPHA__DSTxZERO:
         Unknown4[0] = 0x98;
         break;
-    case 17:
+    case GM_SRCxDST_ALPHA__DSTxONE:
         Unknown4[0] = 0x58;
         break;
-    case 10:
-    case 21:
+    case GM_SRCxZERO__DSTxONE_PLUS_SRC_ALPHA:
+    case GM_DSTxSRC_ALPHA__DSTxONE:
         Unknown4[0] = 0x49;
         break;
     }
@@ -129,13 +129,13 @@ void cGSPacket::setClamp(int mode, int context)
         break;
     }
     switch (mode) {
-    case 3:
+    case GM_CLAMP_CLAMPU_CLAMPV:
         Unknown4[0] = 5;
         break;
-    case 1:
+    case GM_CLAMP_WRAPU_CLAMPV:
         Unknown4[0] = 4;
         break;
-    case 2:
+    case GM_CLAMP_CLAMPU_WRAPV:
         Unknown4[0] = 1;
         break;
     default:
@@ -191,14 +191,14 @@ void cGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
     }
     int atst;
     switch (alphaTest) {
-    case 0:
-    case 1:
+    case GM_ATEST_NONE:
+    case GM_ATEST_EQUAL:
         atst = 1;
         break;
-    case 2:
+    case GM_ATEST_LESS:
         atst = 2;
         break;
-    case 3:
+    case GM_ATEST_GREATER:
         atst = 6;
         break;
     default:
@@ -207,13 +207,13 @@ void cGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
     }
     int ztst = 1;
     switch (depthTest) {
-    case 1:
+    case GM_DEPTH_GREATER_EQUAL:
         ztst = 2;
         break;
-    case 0:
+    case GM_DEPTH_GREATER:
         ztst = 3;
         break;
-    case 2:
+    case GM_DEPTH_ALWAYS:
         break;
     }
     Unknown4[0] = 1 | ((unsigned long)atst << 1) | ((unsigned long)(unsigned int)aref << 4) | (1 << 12) | (1 << 16) |
@@ -298,25 +298,25 @@ void cPS2DeferManager::Init()
     Clear();
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
     gfx->SetDefaultDrawState();
-    gfx->SetAlphaSort(0, 0);
-    gfx->SetPixelTest(1, 0, 0x14);
-    gfx->SetTextureClamp(3, 1);
+    gfx->SetAlphaSort(GM_SORT_OPAQUE, 0);
+    gfx->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
+    gfx->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV, 1);
     gfx->CurrentDrawState()->Unknown0[0] = (gfx->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
-    gfx->SetBlendMode(1);
-    gfx->SetBlendMode(0x11, 1);
+    gfx->SetBlendMode(GM_SRCxONE__DSTxZERO);
+    gfx->SetBlendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
     sDrawState* stateUnknown57488 = gfx->CurrentDrawState();
     tDeferStateSlot* slotUnknown57488 = &StateSlots[mUsedDrawStates++];
     slotUnknown57488->State = *stateUnknown57488;
     Unknown57488 = slotUnknown57488;
-    gfx->SetBlendMode(2, 1);
+    gfx->SetBlendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
     sDrawState* stateUnknown5748C = gfx->CurrentDrawState();
     tDeferStateSlot* slotUnknown5748C = &StateSlots[mUsedDrawStates++];
     slotUnknown5748C->State = *stateUnknown5748C;
     Unknown5748C = slotUnknown5748C;
-    gfx->SetBlendMode(5);
-    gfx->SetBlendMode(3, 1);
-    gfx->SetAlphaSort(1, 0);
-    gfx->SetPixelTest(1, 3, 0x5C);
+    gfx->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+    gfx->SetBlendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
+    gfx->SetAlphaSort(GM_SORT_TRANSPARENT, 0);
+    gfx->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0x5C);
     sDrawState* stateUnknown57490 = gfx->CurrentDrawState();
     tDeferStateSlot* slotUnknown57490 = &StateSlots[mUsedDrawStates++];
     slotUnknown57490->State = *stateUnknown57490;
@@ -765,13 +765,13 @@ int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey)
     unsigned int alphaRef;
     int sortMode = state->Unknown0[1] & 3;
     switch (sortMode) {
-    case 0:
+    case GM_SORT_OPAQUE:
         alphaRef = 0x3FF;
         break;
-    case 1:
+    case GM_SORT_TRANSPARENT:
         alphaRef = 0x3FE;
         break;
-    case 2:
+    case GM_SORT_TRANSLUCENT:
         alphaRef = static_cast<unsigned int>(state->Unknown8 & 0x1FFFFC00) >> 10;
         break;
     default:

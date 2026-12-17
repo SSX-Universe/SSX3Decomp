@@ -454,13 +454,13 @@ void cBackgroundMan::renderImage()
         cGraphicsMan::TheGraphicsMan->PushView();
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 13);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 13);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
         // PSP tBxVertex; tBxVertex has its layout.
         tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
@@ -2002,9 +2002,9 @@ INCLUDE_ASM("fe/debugfe", draw__10cHeartBeati);
 // Draws the trail oldest first, fading in as it gets newer, then the current point.
 void cHeartBeat::draw(int tid)
 {
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 13);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_GREATER, 13);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
     t2Vector size(6.0f, 6.0f);
     cGraphicsMan::TheGraphicsMan->SetTexture(tid, 0);
     for (int i = 1; i < 64; i++) {
@@ -2130,9 +2130,9 @@ bool cDebugFE::render()
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f, false,
                                                               false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 0xD);
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5); // GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA
-        cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_GREATER, 0xD);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+        cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
         HeartBeat.draw(ParticleTID);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
         ActiveScreen->draw();

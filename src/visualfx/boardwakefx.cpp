@@ -216,12 +216,12 @@ void cBoardWakeFX::render()
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x38), 0);
-    cGraphicsMan::TheGraphicsMan->SetTextureClamp(0);
-    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0);
+    cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER, GM_ATEST_NONE, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     float taperStart = 1.25f;
     int drawLines = mNumWakeLines;
     int numLines = drawLines;

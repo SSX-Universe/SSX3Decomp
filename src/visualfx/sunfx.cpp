@@ -164,10 +164,10 @@ void cSunHalo::Render(tViewInfo& ViewInfo, int ViewID)
                                       ViewInfo.mViewRect.H, 0.0f, 1.0f, true, false);
     graphics->PushView();
     graphics->SetView(t4Matrix::Identity);
-    graphics->SetDepthMask(1);
-    graphics->SetPixelTest(2, 0, 0x14);
-    graphics->SetAlphaSort(0, 0);
-    graphics->SetBlendMode(7);
+    graphics->SetDepthMask(GM_ZMASK_ON);
+    graphics->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
+    graphics->SetAlphaSort(GM_SORT_OPAQUE, 0);
+    graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     graphics->SetDrawLayer(8);
     graphics->SetTexture(graphics->getEffectTexMap(type + 51), 0);
     t4Vector position(mScreenPosition.Vector.X, mScreenPosition.Vector.Y, 0.0f, 1.0f);

@@ -251,11 +251,11 @@ void cTransitionMan::render()
     graphicsMan->IdentityView();
     graphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     graphicsMan->SetDrawLayer(GM_DRAWLAYER_TRAIL);
-    graphicsMan->SetDepthMask(1);
-    graphicsMan->SetPixelTest(2, 0, 0x14);
-    graphicsMan->SetBlendMode(5);
-    graphicsMan->SetTextureClamp(3);
-    graphicsMan->SetAlphaSort(2, 0);
+    graphicsMan->SetDepthMask(GM_ZMASK_ON);
+    graphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
+    graphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+    graphicsMan->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
+    graphicsMan->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     if (mUsingScreenGrab) {
         graphicsMan->SetTexture(mScreenGrabHandle.mTextureId, 0);
     } else {

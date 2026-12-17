@@ -565,16 +565,16 @@ bool cGame::render()
         cGraphicsMan::TheGraphicsMan->SetViewportWindow(ViewMan->m_ViewRect[view], true);
         cGraphicsMan::TheGraphicsMan->SetView(camera->CamMat);
         cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, 1.0f, camera->Far);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0xD);
         SkyBox->render();
         cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, camera->Near, camera->Far);
         cGraphicsMan::TheGraphicsMan->RenderFullScreenEffects(view);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         cGraphicsMan::TheGraphicsMan->SetTexture(
             cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7, 1);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE, DS_CONTEXT_1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(GM_CLAMP_CLAMPU_CLAMPV, DS_CONTEXT_1);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0xD);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         tBoundBox box;
         calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
@@ -596,7 +596,7 @@ bool cGame::render()
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     DebugFont->setScale(0.8f, 0.8f);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
@@ -607,7 +607,7 @@ bool cGame::render()
     }
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
     if (!cRenderToggles::m_DisableHUD) {
@@ -822,9 +822,9 @@ void cGame::renderVideo()
         cGraphicsMan::TheGraphicsMan->SetView(camera->CamMat);
         cGraphicsMan::TheGraphicsMan->SetTexture(
             cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7, 1);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE, DS_CONTEXT_1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(GM_CLAMP_CLAMPU_CLAMPV, DS_CONTEXT_1);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0xD);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         gBucketMan.renderBucket(3);
     }
@@ -833,7 +833,7 @@ void cGame::renderVideo()
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     DebugFont->setScale(0.8f, 0.8f);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));

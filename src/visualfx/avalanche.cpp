@@ -886,7 +886,7 @@ void tActiveAvalancheNode::renderLines()
     }
     t4Matrix matrix = t4Matrix::Identity;
     cGraphicsMan::TheGraphicsMan->PushDrawState();
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
     if (cAvalanche::RenderLines()) {
         int i = 0;
         t4Vector position = m_node->m_start;
@@ -945,7 +945,7 @@ void tActiveAvalanche::render()
         collisionvertlist[c * 2 + 1].g = m_currTime <= m_avalanche->m_collisions[c].m_time ? 255 : 0;
     }
     int depthTest = graphics->CurrentDrawState()->depthTestMode();
-    graphics->CurrentDrawState()->depthTestMode(2);
+    graphics->CurrentDrawState()->depthTestMode(GM_DEPTH_ALWAYS);
     graphics->RenderLineStrip(m_avalanche->m_numCollisions,
                               reinterpret_cast<const tBxVertex*>(collisionvertlist), 0);
     graphics->CurrentDrawState()->depthTestMode(depthTest);

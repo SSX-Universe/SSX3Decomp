@@ -142,7 +142,7 @@ void cUIIcon::render2D(float x, float y)
     }
 
     cGraphicsMan::TheGraphicsMan->PushDrawState();
-    cGraphicsMan::TheGraphicsMan->SetTextureClamp(3);
+    cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(getDrawLayer() + 9);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();

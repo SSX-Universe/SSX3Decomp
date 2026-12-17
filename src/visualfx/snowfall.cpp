@@ -335,14 +335,14 @@ void cSnowFall::render()
     cGraphicsMan* graphics = GrMan;
     graphics->PushDrawState();
     graphics->SetDefaultDrawState();
-    graphics->SetDepthMask(1);
+    graphics->SetDepthMask(GM_ZMASK_ON);
     graphics->SetDrawLayer(7);
     if (cSnowfallToggles::TestAdditive()) {
-        graphics->SetBlendMode(7);
+        graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     } else {
-        graphics->SetBlendMode(5);
+        graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     }
-    graphics->SetAlphaSort(2, 0);
+    graphics->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     graphics->SetTexture(graphics->getEffectTexMap(8), 0);
     t4Matrix viewMatrix = graphics->GetView();
     viewMatrix.setOffset(t4Vector::Origin);

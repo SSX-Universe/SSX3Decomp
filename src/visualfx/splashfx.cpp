@@ -396,9 +396,9 @@ void cSplashManager::render()
             graphics->PushDrawState();
             graphics->SetDefaultDrawState();
             graphics->SetDrawLayer(8);
-            graphics->SetPixelTest(2, 0, 0);
-            graphics->SetAlphaSort(0, 0);
-            graphics->SetDepthMask(1);
+            graphics->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0);
+            graphics->SetAlphaSort(GM_SORT_OPAQUE, 0);
+            graphics->SetDepthMask(GM_ZMASK_ON);
             for (i = 0; i < mNumActiveDrops; i++) {
                 mDropList[i].render(offset);
             }

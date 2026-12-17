@@ -26,13 +26,13 @@ void cFogParticleMan::render()
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         int texture = cGraphicsMan::TheGraphicsMan->getEffectTexMap(4);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
-        cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0x3FF);
+        cGraphicsMan::TheGraphicsMan->SetAlphaSort(GM_SORT_TRANSLUCENT, 0x3FF);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture, 0);
-        cGraphicsMan::TheGraphicsMan->SetTextureClamp(3);
+        cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 1);
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-        cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
-        cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 3, 0);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+        cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
+        cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER, GM_ATEST_GREATER, 0);
         platformrender();
         cGraphicsMan::TheGraphicsMan->PopDrawState();
         miNumSphere = 0;

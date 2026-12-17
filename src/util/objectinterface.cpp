@@ -231,13 +231,13 @@ void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4V
         cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->SetDrawState(sDrawState::s_defaultDrawState);
-        graphics->CurrentDrawState()->depthMaskMode(1);
-        graphics->CurrentDrawState()->alphaSortMode(0);
+        graphics->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
+        graphics->CurrentDrawState()->alphaSortMode(GM_SORT_OPAQUE);
         graphics->CurrentDrawState()->alphaSortRef(0);
-        graphics->CurrentDrawState()->blendMode(7);
+        graphics->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
         graphics->CurrentDrawState()->setDrawLayer(8);
-        graphics->CurrentDrawState()->depthTestMode(1);
-        graphics->CurrentDrawState()->alphaTestMode(0);
+        graphics->CurrentDrawState()->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+        graphics->CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
         graphics->CurrentDrawState()->alphaTestRef(0x14);
         graphics->SetTexture(graphics->getEffectTexMap(type + 37), 0);
         if (rotation != 0.0f) {

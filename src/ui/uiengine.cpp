@@ -112,10 +112,10 @@ void cUIEngine::render2D()
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, -1.0f, 1.0f, false, true);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-    cGraphicsMan::TheGraphicsMan->SetTextureClamp(3);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+    cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
     mStateStack.render2D();
     cGraphicsMan::TheGraphicsMan->PopViewport();
     cGraphicsMan::TheGraphicsMan->PopView();

@@ -1737,7 +1737,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
         refIndex = 0;
         t4Matrix* matrices = BlendedMatrixBuffer;
         SetTexture(GetCharSpecID(material->EnvMap), 1);
-        m_pCurrentDrawState->clampMode(3, 1);
+        m_pCurrentDrawState->clampMode(GM_CLAMP_CLAMPU_CLAMPV, DS_CONTEXT_1);
         int sortRef = 0x400 < DrawCharModel_sortKey(this, static_cast<t4Vector&>(matrices->Rows.Offset)) + 0x10
                           ? 0x400
                           : DrawCharModel_sortKey(this, static_cast<t4Vector&>(matrices->Rows.Offset)) + 0x10;
@@ -1949,13 +1949,13 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
 {
     unsigned long* start = VifPtr;
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
-    m_pCurrentDrawState->clampMode(3, 1);
-    m_pCurrentDrawState->blendMode(1);
+    m_pCurrentDrawState->clampMode(GM_CLAMP_CLAMPU_CLAMPV, DS_CONTEXT_1);
+    m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
     int refIndex = 0;
-    m_pCurrentDrawState->blendMode(0xB, 1);
+    m_pCurrentDrawState->blendMode(GM_SRCxFIX__DSTxONE_MINUS_FIX, DS_CONTEXT_1);
     m_pCurrentDrawState->alphaFix(0x64, 1);
-    m_pCurrentDrawState->depthTestMode(2);
-    m_pCurrentDrawState->alphaTestMode(3);
+    m_pCurrentDrawState->depthTestMode(GM_DEPTH_ALWAYS);
+    m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
     m_pCurrentDrawState->alphaTestRef(0x14);
     m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
     m_pCurrentDrawState->m_textureState.m_texid[1] = -1;
@@ -3194,7 +3194,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     if (model->m_iFlags & 8) {
         PushDrawState();
         m_pCurrentDrawState->setDrawLayer(7);
-        m_pCurrentDrawState->depthMaskMode(1);
+        m_pCurrentDrawState->depthMaskMode(GM_ZMASK_ON);
     }
     const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (int i = 0; i < model->m_iNumMeshes; i++, hier++) {
@@ -3240,29 +3240,29 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             int deferred = (flags >> 11) & 1;
             switch (matFlags & 0x180000) {
             case 0x100000:
-                m_pCurrentDrawState->textureClampMode(1);
+                m_pCurrentDrawState->textureClampMode(GM_CLAMP_WRAPU_CLAMPV);
                 deferred = 0;
                 break;
             case 0x80000:
-                m_pCurrentDrawState->textureClampMode(2);
+                m_pCurrentDrawState->textureClampMode(GM_CLAMP_CLAMPU_WRAPV);
                 deferred = 0;
                 break;
             case 0x180000:
-                m_pCurrentDrawState->textureClampMode(3);
+                m_pCurrentDrawState->textureClampMode(GM_CLAMP_CLAMPU_CLAMPV);
                 deferred = 0;
                 break;
             default:
-                m_pCurrentDrawState->textureClampMode(0);
+                m_pCurrentDrawState->textureClampMode(GM_CLAMP_WRAPU_WRAPV);
                 break;
             }
             if (model->m_iFlags & 8) {
-                m_pCurrentDrawState->blendMode(7);
-                m_pCurrentDrawState->blendMode(3, 1);
+                m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
+                m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                m_pCurrentDrawState->alphaSortMode(2);
+                m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                 m_pCurrentDrawState->alphaSortRef(key);
-                m_pCurrentDrawState->depthTestMode(1);
-                m_pCurrentDrawState->alphaTestMode(3);
+                m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                 m_pCurrentDrawState->alphaTestRef(0x14);
             } else {
                 switch (matFlags & 0x660000) {
@@ -3270,12 +3270,12 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     if (deferred) {
                         slot = mpDeferMan->Unknown57488;
                     } else {
-                        m_pCurrentDrawState->blendMode(1);
-                        m_pCurrentDrawState->blendMode(3, 1);
-                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
+                        m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
+                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
                         m_pCurrentDrawState->alphaSortRef(0);
-                        m_pCurrentDrawState->depthTestMode(1);
-                        m_pCurrentDrawState->alphaTestMode(0);
+                        m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                        m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                         m_pCurrentDrawState->alphaTestRef(0x14);
                     }
                     break;
@@ -3283,24 +3283,24 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     if (deferred) {
                         slot = mpDeferMan->Unknown57490;
                     } else {
-                        m_pCurrentDrawState->blendMode(5);
-                        m_pCurrentDrawState->blendMode(3, 1);
-                        m_pCurrentDrawState->alphaSortMode(1);
+                        m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                        m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
+                        m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSPARENT);
                         m_pCurrentDrawState->alphaSortRef(0);
-                        m_pCurrentDrawState->depthTestMode(1);
-                        m_pCurrentDrawState->alphaTestMode(3);
+                        m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                        m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                         m_pCurrentDrawState->alphaTestRef(0x5C);
                     }
                     break;
                 case 0x40000:
                 case 0x60000: {
-                    m_pCurrentDrawState->blendMode(5);
-                    m_pCurrentDrawState->blendMode(3, 1);
+                    m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                    m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortRef(key);
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                    m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
                     break;
                 }
@@ -3308,12 +3308,12 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     if (deferred) {
                         slot = mpDeferMan->Unknown5748C;
                     } else {
-                        m_pCurrentDrawState->blendMode(1);
-                        m_pCurrentDrawState->blendMode(2, 1);
-                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
+                        m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
+                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
                         m_pCurrentDrawState->alphaSortRef(0);
-                        m_pCurrentDrawState->depthTestMode(1);
-                        m_pCurrentDrawState->alphaTestMode(3);
+                        m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                        m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                         m_pCurrentDrawState->alphaTestRef(0x14);
                     }
                     matrix2 = (reflectTex);
@@ -3323,12 +3323,12 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     if (deferred) {
                         slot = mpDeferMan->Unknown57488;
                     } else {
-                        m_pCurrentDrawState->blendMode(1);
-                        m_pCurrentDrawState->blendMode(0x11, 1);
-                        m_pCurrentDrawState->alphaSortMode(0);
+                        m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
+                        m_pCurrentDrawState->blendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
+                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
                         m_pCurrentDrawState->alphaSortRef(0);
-                        m_pCurrentDrawState->depthTestMode(1);
-                        m_pCurrentDrawState->alphaTestMode(0);
+                        m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                        m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                         m_pCurrentDrawState->alphaTestRef(0x14);
                     }
                     matrix2 = (reflectTex);
@@ -3336,42 +3336,42 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     break;
                 case 0x620000:
                 case 0x660000: {
-                    m_pCurrentDrawState->blendMode(5);
-                    m_pCurrentDrawState->blendMode(0x11, 1);
+                    m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                    m_pCurrentDrawState->blendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                    m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
                     break;
                 }
                 case 0x220000:
                 case 0x260000: {
-                    m_pCurrentDrawState->blendMode(5);
-                    m_pCurrentDrawState->blendMode(2, 1);
+                    m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                    m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                    m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
                     break;
                 }
                 default: {
-                    m_pCurrentDrawState->blendMode(5);
-                    m_pCurrentDrawState->blendMode(3, 1);
+                    m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                    m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(2);
+                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(3);
+                    m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                    m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
                     break;
                 }
@@ -3426,19 +3426,19 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             } else {
                 PushDrawState();
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                m_pCurrentDrawState->alphaSortMode(2);
+                m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
                 m_pCurrentDrawState->alphaSortRef(key);
-                m_pCurrentDrawState->blendMode(3);
-                m_pCurrentDrawState->blendMode(3, 1);
+                m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE);
+                m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                 AddDMAToWorld(start, end, false);
                 VifPtr = end + 2;
                 PopDrawState();
                 PushDrawState();
-                m_pCurrentDrawState->depthTestMode(1);
-                m_pCurrentDrawState->alphaTestMode(0);
+                m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
+                m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                 m_pCurrentDrawState->alphaTestRef(0x14);
                 m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(static_cast<int>(alpha * 128.0f)), 0);
-                m_pCurrentDrawState->blendMode(0xB);
+                m_pCurrentDrawState->blendMode(GM_SRCxFIX__DSTxONE_MINUS_FIX);
                 AddDMAToWorld(start, end, true);
                 VifPtr = end + 2;
                 PopDrawState();
@@ -3510,7 +3510,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     PushDrawState();
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    SetAlphaSort(2, 0);
+    SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     SetDrawLayer(7);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
@@ -3749,7 +3749,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
 {
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    SetAlphaSort(2, 0);
+    SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -3773,7 +3773,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
-    SetAlphaSort(0, 0);
+    SetAlphaSort(GM_SORT_OPAQUE, 0);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
 }
@@ -3790,7 +3790,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
 {
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    SetAlphaSort(2, 0);
+    SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -3814,7 +3814,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
-    SetAlphaSort(0, 0);
+    SetAlphaSort(GM_SORT_OPAQUE, 0);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
 }
@@ -3987,7 +3987,7 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
         t4Vector(-0.71f, 0.71f, 0.0f, 0.0f),  t4Vector(-0.38f, 0.92f, 0.0f, 0.0f),
     };
     m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
-    m_pCurrentDrawState->blendMode(1);
+    m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
     PushView();
     IdentityView();
     tBxVertex vertices[17];
@@ -4009,7 +4009,7 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
     vertices[i].p = point;
     i++;
     RenderLineStrip(i, vertices, 0);
-    m_pCurrentDrawState->blendMode(1);
+    m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
     PopView();
 }
 #endif
@@ -5675,11 +5675,11 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
-    CurrentDrawState()->depthMaskMode(1);
-    CurrentDrawState()->depthTestMode(2);
-    CurrentDrawState()->alphaTestMode(0);
+    CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
+    CurrentDrawState()->depthTestMode(GM_DEPTH_ALWAYS);
+    CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
     CurrentDrawState()->alphaTestRef(0);
-    CurrentDrawState()->blendMode(5);
+    CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     SetTexture(getEffectTexMap(cBoardTrail::Texture()), 0);
 
     int width = GetScreenWidth();

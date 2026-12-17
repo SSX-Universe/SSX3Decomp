@@ -229,7 +229,7 @@ void cPS2BezierMan::DrawPatches()
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     unsigned long*& packet = graphics->VifPtr;
     mNumQueuedPatches = 0;
-    graphics->SetTextureClamp(0);
+    graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
     graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->NetMatrixValid == 0) {
@@ -279,9 +279,9 @@ void cPS2BezierMan::DrawPatches()
 
     graphics->PushDrawState();
     graphics->SetDrawLayer(2);
-    graphics->SetAlphaSort(0, 0);
-    graphics->SetPixelTest(1, 0, 0x14);
-    graphics->SetBlendMode(1);
+    graphics->SetAlphaSort(GM_SORT_OPAQUE, 0);
+    graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
+    graphics->SetBlendMode(GM_SRCxONE__DSTxZERO);
     graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x400;
     mCache.markUsed(mNum4x4Patches, m4x4Patches, 0, viewIndex);
     mCache.markUsed(mNum6x6Patches, m6x6Patches, 1, viewIndex);
@@ -349,7 +349,7 @@ void cPS2BezierMan::DrawPatches()
         cTexKey key = *reinterpret_cast<const cTexKey*>(mQueuedPatches[0].Textures);
         graphics->SetTexture(mQueuedPatches[0].Textures[0], 0);
         graphics->SetTexture(mQueuedPatches[0].Textures[1], 1);
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
         tDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
@@ -583,19 +583,19 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
     }
     switch (patch->m_iFlags & 0x180000) {
     case 0x80000:
-        graphics->SetTextureClamp(2);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_WRAPV);
         queued = true;
         break;
     case 0x100000:
-        graphics->SetTextureClamp(1);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_CLAMPV);
         queued = true;
         break;
     case 0x180000:
-        graphics->SetTextureClamp(3);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         queued = true;
         break;
     default:
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         break;
     }
     if (queued) {
@@ -658,16 +658,16 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
     graphics->SetTexture(patch->m_sTextures[1], 1);
     switch (patch->m_iFlags & 0x180000) {
     case 0x80000:
-        graphics->SetTextureClamp(2);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_WRAPV);
         break;
     case 0x100000:
-        graphics->SetTextureClamp(1);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_CLAMPV);
         break;
     case 0x180000:
-        graphics->SetTextureClamp(3);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         break;
     default:
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         break;
     }
     unsigned long* start = packet;
@@ -738,11 +738,11 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
         textureId = graphics->mSpecTexID;
     }
     graphics->SetTexture(textureId, 1);
-    graphics->SetTextureClamp(3, 1);
+    graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV, 1);
     if (patch->m_iFlags & 0x400000) {
-        graphics->SetBlendMode(17, 1);
+        graphics->SetBlendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
     } else {
-        graphics->SetBlendMode(2, 1);
+        graphics->SetBlendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
     }
     int n = level * 2 + 4;
     int count = n * n;
@@ -893,16 +893,16 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
         graphics->PushDrawState();
         graphics->SetTexture(graphics->getEffectTexMap(graphics->m_SnowSparkleTextureId[eRSCamera0]), 0);
-        graphics->SetBlendMode(0x15);
+        graphics->SetBlendMode(GM_DSTxSRC_ALPHA__DSTxONE);
         graphics->SetDrawLayer(4);
-        graphics->SetPixelTest(1, 3, 0x5C);
-        graphics->SetDepthMask(1);
+        graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0x5C);
+        graphics->SetDepthMask(GM_ZMASK_ON);
         if (graphics->NetMatrixValid == 0) {
             graphics->ComputeNetMatrix();
         }
         graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
         graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
-        graphics->SetAlphaSort(2, 0);
+        graphics->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
         for (int i = 0; i < mNum8x8Patches; i++) {
             const tPatchEntry* entry = &m8x8Patches[i];
             tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));

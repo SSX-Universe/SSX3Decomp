@@ -103,9 +103,9 @@ void cPlayerIndicatorFX::render()
     }
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(GM_SORT_TRANSLUCENT);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(43), 0);
