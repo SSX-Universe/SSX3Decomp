@@ -56,19 +56,19 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxbuttons)
         }
     }
     int state = func_003FFBC0(Port, Slot);
-    if (state == 0 || state == 7) {
+    if (state == scePadStateDisconn || state == scePadStateError) {
         AnalogMode = 0;
         SetupState = 1;
     }
     switch (SetupState) {
     case 1:
-        if (state == 6 || state == 2) {
+        if (state == scePadStateStable || state == scePadStateFindCTP1) {
             PressureMode = 0;
             DualShock2 = 0;
             MotorsReady = 0;
-            int id = func_003FFFA0(Port, Slot, 1, 0);
+            int id = func_003FFFA0(Port, Slot, InfoModeCurID, 0);
             if (id != 0) {
-                switch (func_003FFFA0(Port, Slot, 2, 0)) {
+                switch (func_003FFFA0(Port, Slot, InfoModeCurExID, 0)) {
                 case 0:
                     if (id == 4) {
                         SetupState = 10;
@@ -97,7 +97,7 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxbuttons)
         }
         break;
     case 3:
-        if (func_003FFBC0(Port, Slot) != 5) {
+        if (func_003FFBC0(Port, Slot) != scePadStateExecCmd) {
             SetupState = 1;
         }
         break;
@@ -116,10 +116,10 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxbuttons)
         break;
     case 6: {
         int result = func_003FFCD8(Port, Slot);
-        if (result == 1) {
+        if (result == scePadReqStateFailed) {
             SetupState = 1;
             AnalogMode = 0;
-        } else if (result == 0) {
+        } else if (result == scePadReqStateComplete) {
             if (++WaitFrames >= 5) {
                 PressureMode = 1;
                 SetupState = 7;
@@ -144,10 +144,10 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxbuttons)
         break;
     case 9: {
         int result = func_003FFCD8(Port, Slot);
-        if (result == 1) {
+        if (result == scePadReqStateFailed) {
             SetupState = 1;
             AnalogMode = 0;
-        } else if (result == 0) {
+        } else if (result == scePadReqStateComplete) {
             if (++WaitFrames >= 5) {
                 MotorsReady = 1;
                 SetupState = 10;

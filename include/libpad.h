@@ -2,6 +2,19 @@
 #define LIBPAD_H
 
 // The PS2 pad library. Only what decompiled code uses is declared.
+
+// Pad states (scePadGetState; the SDK's names and values).
+#define scePadStateDisconn 0
+#define scePadStateFindCTP1 2
+#define scePadStateExecCmd 5
+#define scePadStateStable 6
+#define scePadStateError 7
+// Request states (scePadGetReqState).
+#define scePadReqStateComplete 0
+#define scePadReqStateFailed 1
+// scePadInfoMode terms.
+#define InfoModeCurID 1
+#define InfoModeCurExID 2
 #ifdef __cplusplus
 extern "C" {
 #endif
