@@ -473,7 +473,7 @@ public:
     /* 0x5728 */ int Unknown5728;
     /* 0x572C */ int Unknown572C;
     /* 0x5730 */ float Unknown5730;
-    /* 0x5734 */ int Unknown5734; // the next patch of the in-turn grunts (PlayGrunt)
+    /* 0x5734 */ int mGruntCycle; // PSP name (unused there): the next patch of the in-turn grunts (PlayGrunt)
     /* 0x5738 */ int Unknown5738; // GetSpeechInstanceBank(0) returns it
     /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (PlayDJBanter)
     // The speech state, which ResetSpeechFlags clears. Only cSSXAudio's own code uses it, not cSpeechSys's.

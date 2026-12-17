@@ -270,10 +270,10 @@ void cSSXAudio::PlayGrunt(cRider* rider, int length, int allowAI)
             } else if (length == 0) {
                 patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 3;
             } else {
-                patch = Unknown5734;
-                Unknown5734 = patch + 1;
-                if (Unknown5734 >= 6) {
-                    Unknown5734 = 0;
+                patch = mGruntCycle;
+                mGruntCycle = patch + 1;
+                if (mGruntCycle >= 6) {
+                    mGruntCycle = 0;
                 }
             }
         } else if (length == 1) {

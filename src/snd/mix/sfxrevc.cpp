@@ -230,7 +230,7 @@ void SNDMIXI_modlapifxadd(int frames)
     }
     if (SNDI_getb((char*)pheaderinfo + (validstructoutputs * 4 + 4), 4) != 0) {
         SFILTER_initSOURCE((SRCSTATE*)pfilterlist[sndfxnumrecords], buffer);
-        for (i = 0; i < sndmix.mc.Unknown5; i++) {
+        for (i = 0; i < sndmix.mc.outputchannels; i++) {
             if (done[i] != 0)
                 continue;
             node = phead[i + 1];
@@ -239,8 +239,8 @@ void SNDMIXI_modlapifxadd(int frames)
             node->filterfn(node, frames, scratch, wet, i + 1);
             sndmix.mix(frames, wet, sndmix.pmixbuf[i], 1.0f);
             done[i] = 1;
-            route = &tablecopyto[validstructoutputs - 1][sndmix.mc.Unknown5 - 1][i][0];
-            for (j = 0; j < sndmix.mc.Unknown5; j++, route++) {
+            route = &tablecopyto[validstructoutputs - 1][sndmix.mc.outputchannels - 1][i][0];
+            for (j = 0; j < sndmix.mc.outputchannels; j++, route++) {
                 if (*route >= 0) {
                     sndmix.mix(frames, wet, sndmix.pmixbuf[*route], 1.0f);
                     done[*route] = 1;
@@ -403,10 +403,10 @@ void SNDMIXI_initfx(int rate, void* pdata)
         if (record[1]) {
             if (record[0] == 9 && pheaderinfo->ver > 10) {
                 unsigned char channels = record[1];
-                phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels & 0xF)] = pfilterlist[i];
-                phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels >> 4)] = pfilterlist[i];
+                phead[remap(validstructoutputs, sndmix.mc.outputchannels, channels & 0xF)] = pfilterlist[i];
+                phead[remap(validstructoutputs, sndmix.mc.outputchannels, channels >> 4)] = pfilterlist[i];
             } else {
-                phead[remap(validstructoutputs, sndmix.mc.Unknown5, record[1])] = pfilterlist[i];
+                phead[remap(validstructoutputs, sndmix.mc.outputchannels, record[1])] = pfilterlist[i];
             }
         }
         record += filtermodsizetable[record[0]];
@@ -447,9 +447,9 @@ void MIX_initreverb(int outputRate, unsigned char* data)
     MIX_restorereverb();
     SNDMIXfxv2inited = 1;
     SNDI_memcpy(&filehead, data, 0x38);
-    n = sndmix.mc.Unknown5 - 1;
+    n = sndmix.mc.outputchannels - 1;
     if (SNDI_getb(&filehead.Counts[n], 4) != 0) {
-        validstructoutputs = sndmix.mc.Unknown5;
+        validstructoutputs = sndmix.mc.outputchannels;
     } else {
         while (SNDI_getb(&filehead.Counts[n], 4) == 0) {
             n--;

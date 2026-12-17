@@ -78,7 +78,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv)
         for (i = 0; i < 1; i++) {
             psmv->wetbusgainprev[i] = psmv->wetbusgain[i];
         }
-        for (i = 0; i < sndmix.mc.Unknown5; i++) {
+        for (i = 0; i < sndmix.mc.outputchannels; i++) {
             psmv->drybusgainprev[i] = psmv->drybusgain[i];
         }
         return 0;
@@ -94,7 +94,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv)
             }
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         if (psmv->drybusgainprev[i] != psmv->drybusgain[i]) {
             MIXI_interpolatemix(sndmix.ptempbuf[1], sndmix.pmixbuf[i], psmv->drybusgainprev[i], psmv->drybusgain[i]);
             psmv->drybusgainprev[i] = psmv->drybusgain[i];
@@ -153,7 +153,7 @@ void MIX_create(struct MIXCONFIG* pmc)
             sndmix.ptempbuf[i]++;
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         if (D_00515D24 >= 0x840) {
             D_00515D24 -= 0x840;
             sndmix.punalignedmixbuf[i] = (float*)ptemp;
@@ -166,16 +166,16 @@ void MIX_create(struct MIXCONFIG* pmc)
             sndmix.pmixbuf[i]++;
         }
     }
-    if (sndmix.mc.Unknown4) {
-        sndmix.smv = (SNDMIXVOICE*)SNDMEMI_allocz(sndmix.mc.Unknown4 * 0x60);
-        memset(sndmix.smv, 0, sndmix.mc.Unknown4 * 0x60);
+    if (sndmix.mc.inputchannels) {
+        sndmix.smv = (SNDMIXVOICE*)SNDMEMI_allocz(sndmix.mc.inputchannels * 0x60);
+        memset(sndmix.smv, 0, sndmix.mc.inputchannels * 0x60);
     }
     SNDSYS_leavecritical();
     MIXI_initunpack16();
     MIXI_initunpackxa();
     MIXI_initunpackmt();
     MIX_reset();
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         sndmix.outputfilterhead[i] = 0;
         SFILTER_ft16init(&sndmix.ft16s[i]);
         sndmix.ft16s[i].sfn.priority = 0;
@@ -208,7 +208,7 @@ void MIX_destroy(void)
             sndmix.punalignedtempbuf[i] = 0;
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         buffer = (unsigned int)sndmix.punalignedmixbuf[i];
         if ((buffer & 0x70000000) == 0x70000000) {
             sndmix.punalignedmixbuf[i] = 0;
@@ -335,7 +335,7 @@ void MIX_play(int voice)
             level++;
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         psmv->drybusgainprev[i] = psmv->drybusgain[i];
     }
     psmv->status = 2;
@@ -347,7 +347,7 @@ INCLUDE_ASM("snd/mix/smixer", MIXI_stop__Fi);
 void MIXI_stop(int voice)
 {
     MIX_stop(voice);
-    sndmix.mc.Unknown8((void*)voice);
+    sndmix.mc.chanovercallback((void*)voice);
 }
 #endif
 
@@ -363,7 +363,7 @@ void MIX_stop(int voice)
     for (i = 0; i < 1; i++) {
         sndmix.stoppedvoiceaccwet[i] += psmv->wetbusgainprev[i] * psmv->lastmixed;
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         sndmix.stoppedvoiceaccdry[i] += psmv->drybusgainprev[i] * psmv->lastmixed;
     }
     do {
@@ -414,13 +414,13 @@ void MIX_audioslice(float** poutput, int frames)
             MIXI_interpolateto0(&sndmix.stoppedvoiceaccwet[i], sndfx);
         }
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         memset(sndmix.pmixbuf[i], 0, frames * 4);
         if (sndmix.stoppedvoiceaccdry[i] != 0.0f) {
             MIXI_interpolateto0(&sndmix.stoppedvoiceaccdry[i], sndmix.pmixbuf[i]);
         }
     }
-    for (voice = 0; voice < sndmix.mc.Unknown4; voice++) {
+    for (voice = 0; voice < sndmix.mc.inputchannels; voice++) {
         psmv = &sndmix.smv[voice];
         if (psmv->status == 2) {
             if (psmv->gainchanged != 0) {
@@ -438,7 +438,7 @@ void MIX_audioslice(float** poutput, int frames)
                     MIXI_stop(voice);
                 } else if (framesmixed != 0) {
                     psmv->lastmixed = sndmix.ptempbuf[1][framesmixed - 1];
-                    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+                    for (i = 0; i < sndmix.mc.outputchannels; i++) {
                         if (psmv->drybusgain[i] != 0.0f) {
                             sndmix.mix(framesmixed, sndmix.ptempbuf[1], sndmix.pmixbuf[i] + framesramped,
                                        psmv->drybusgain[i]);
@@ -457,7 +457,7 @@ void MIX_audioslice(float** poutput, int frames)
     if (sndmix.fxadd != 0) {
         sndmix.fxadd(frames);
     }
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         if (sndmix.plps[i] != 0) {
             sndmix.plps[i]->filterfn(sndmix.plps[i], frames, sndmix.pmixbuf[i], sndmix.ptempbuf[0], 0);
             sndmix.outputfilterhead[i]->filterfn(sndmix.outputfilterhead[i], frames, sndmix.ptempbuf[0], poutput[i],
@@ -476,12 +476,12 @@ void MIX_audio(void** poutputpassed, int frames)
 {
     char* poutput[8];
     int i;
-    for (i = 0; i < sndmix.mc.Unknown5; i++) {
+    for (i = 0; i < sndmix.mc.outputchannels; i++) {
         poutput[i] = (char*)poutputpassed[i];
     }
     while (frames > 0) {
         MIX_audioslice((float**)poutput, frames < 0x201 ? frames : 0x200);
-        for (i = 0; i < sndmix.mc.Unknown5; i++) {
+        for (i = 0; i < sndmix.mc.outputchannels; i++) {
             poutput[i] += sndmix.outputframeincr;
         }
         frames -= 0x200;
