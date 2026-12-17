@@ -397,7 +397,7 @@ static inline int curtainTest(cOcclusionMan& om, unsigned int& mask, const t4Vec
     for (int i = 0; i < om.m_iNumActive; i++) {
         unsigned int bit = 1 << i;
         if (mask & bit) {
-            int code = vu0Micro948(om.m_InView[i].pVis->Unknown50, sphere);
+            int code = vu0Micro948(&om.m_InView[i].pVis->m_fvPlaneCoeffs, sphere);
             if (code == 0) {
                 return 0;
             }

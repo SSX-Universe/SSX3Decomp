@@ -251,7 +251,7 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int sectionId)
     int numMissionScripts = mpScriptHeader->NumMissionScriptData;
     tWScriptMissionData* mission = const_cast<tWScriptMissionData*>(mpScriptHeader->MissionScriptData);
     for (int i = 0; i < numMissionScripts; i++, mission++) {
-        resolveOffset(mission->Unknown08, mpScriptHeader);
+        resolveOffset(mission->TaskData, mpScriptHeader);
     }
     mState = 3;
 }
