@@ -452,11 +452,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
 
     link_objects: Set[Path] = set()
 
-    def link_copy(entry, target_objects):
+    def link_copy(entry, target_objects, compiled=False):
         # The link wants each unit's object at splat's path; it's the same compile as obj/target, so copy it.
+        # A config/linked_cxx.txt unit's compiled object gets its .gnu.linkonce label addends corrected on the way
+        # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
-        ninja.build(outputs=[str(obj)], rule="copy", inputs=[str(target_objects[0])])
+        ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
+                    implicit=["scripts/fix_linkonce_rel.py"] if compiled else [])
         link_objects.add(obj)
+        built_objects.add(obj)
 
     ninja = ninja_syntax.Writer(open(str(ROOT / NINJA_FILE), "w", encoding="utf-8"), width=9999)
 
@@ -535,6 +539,12 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     )
 
     ninja.rule(
+        "link_obj",
+        description="link_obj $out",
+        command="python3 scripts/fix_linkonce_rel.py $in $out",
+    )
+
+    ninja.rule(
         "elf",
         description="elf $out",
         command=f"{cross}objcopy $in $out -O binary",
@@ -579,10 +589,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                     c = build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
                               out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+                    link_copy(entry, c, compiled=True) if src_unit(entry.src_paths) in LINKED_CXX_UNITS else link_copy(entry, t)
             elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
-                build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
-                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                c = build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                link_copy(entry, c, compiled=True)
             else:
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
@@ -593,10 +604,11 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                           out_dir=f"{BUILD_DIR}obj/current",
                           extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+                    link_copy(entry, c, compiled=True) if src_unit(entry.src_paths) in LINKED_CXX_UNITS else link_copy(entry, t)
             elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
-                build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
-                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                c = build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
+                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                link_copy(entry, c, compiled=True)
             else:
                 build(entry.object_path, entry.src_paths, "cc", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
@@ -776,6 +788,15 @@ def place_linked_cxx_sections():
         m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.\w+), ([^\]]+)\]", line)
         if m:
             dotted.setdefault(m.group(2).strip(), set()).add(m.group(1))
+    placed = {}        # unit -> {input section: retail address} (config/linked_cxx_sections.txt)
+    table = ROOT / "config" / "linked_cxx_sections.txt"
+    if table.exists():
+        for line in table.read_text(encoding="utf-8").split("\n"):
+            f = line.split("#")[0].split()
+            if len(f) == 3:
+                placed.setdefault(f[0], {})[f[1]] = int(f[2], 16)
+    fixed = []         # the output sections of those
+    has_undotted = {m.group(1) for m in re.finditer(r"^\s*\S*obj/asm/data/(\S+)\.\w+\.s\.o\(\.\w+\);$", text, re.M)}
     for unit in LINKED_CXX_UNITS:
         u = re.escape(unit)
         m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
@@ -787,20 +808,35 @@ def place_linked_cxx_sections():
         # the compiled section takes. Splat also lists every object's .data/.rodata/.bss (auto_link_sections), which
         # holds nothing for a section the unit has no dotted entry of: that line goes, the undotted entry's stays.
         undotted = re.compile(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", re.M)
-        for section in sorted(set(undotted.findall(text))):
+        for section in sorted(set(undotted.findall(text))) if unit in has_undotted else ():
             line = f"{indent}{obj}({section});\n"
             if line in text:
                 if section in dotted.get(unit, ()):
                     sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted {section[1:]} one")
                 text = text.replace(line, "", 1)
-        text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
+        if unit in has_undotted:
+            text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
         for section, extra in ((".text", (".gnu.linkonce.t.*",)),
                                (".rodata", (".gnu.linkonce.r.*", ".gnu.linkonce.d.*"))):
             line = f"{indent}{obj}({section});\n"
             if line not in text:
                 sys.exit(f"config/linked_cxx.txt: {unit} has no {section} line in {LD_PATH}")
             text = text.replace(line, line + "".join(f"{indent}{obj}({s});\n" for s in extra), 1)
-    provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
+
+        # Sections at a fixed retail address, whose bytes the binary doesn't take from this object: .sbss/.bss (the
+        # binary holds no bss, only the code that addresses it) and vtables that retail has in another unit's data,
+        # whose bytes that unit's object supplies. Each gets a NOLOAD output section at the address, ahead of .main
+        # so that it takes the input section before the unit's .gnu.linkonce globs do. splat's .main_bss loses the
+        # object's .bss line.
+        for section, addr in placed.get(unit, {}).items():
+            text = text.replace(f"{indent}{obj}({section});\n", "", 1)
+            fixed.append(f"    .lcxx.{len(fixed)} 0x{addr:08X} (INFO) : {{ {obj}({section}); }}\n")
+    if fixed:
+        anchor = "\n    main_ROM_START = __romPos;"
+        if anchor not in text:
+            sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
+        text = text.replace(anchor, "\n" + "".join(fixed) + anchor, 1)
+    provides ="".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
     if "_gp = " not in text:
         text = f"_gp = 0x{GP_VALUE:08X};\n{provides}" + text
     ld.write_text(text)
