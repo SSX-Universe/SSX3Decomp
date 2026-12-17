@@ -44,7 +44,7 @@ void cResetControl::update(const tResetCmd& cmd)
         switchToResetPath();
         const t4Vector& heading = AIPath->getPathHeading(PathParam);
         float speed = 200.0f;
-        if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == 2) {
+        if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGameEvent == kGAMEEVENT_SUPERPIPE) {
             speed = 1000.0f;
         }
         putAt(PathPos, heading, speed, kAID_AirCycle); // no PSP name for the anim

@@ -152,7 +152,7 @@ void cRider::applyJumpPop(float jumpPower)
 
     float cosMin = EA::Math::fCos(deg2rad(50.0f));
     float cosMax = EA::Math::fCos(deg2rad(70.0f));
-    if (getMotionState() == 4) {
+    if (getMotionState() == MS_Railslide) {
         Velocity += getUp() * pop;
     } else {
         float steep = (GroundNormal.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
@@ -522,7 +522,7 @@ void cRider::checkForReaction()
             break;
         case kREACT_UberOn:
         case kREACT_UberOff:
-            if (fabsf(AnimLean.Value) < 0.75f && getControlState() == 0) {
+            if (fabsf(AnimLean.Value) < 0.75f && getControlState() == CS_Cruise) {
                 RiderAnim->play(kAID_CruiseBuckleBindings, false, -1.0f);
             }
             break;
@@ -625,7 +625,7 @@ bool cRider::checkForBoardPress(float boardPress)
     if (RailslideMode == kRSM_FS || RailslideMode == kRSM_BS) {
         return false;
     }
-    if (getMotionState() == 0 && Velocity * SlipDir < 0.0f) {
+    if (getMotionState() == MS_Ground && Velocity * SlipDir < 0.0f) {
         return false;
     }
     if (boardPress > 0.0f) {

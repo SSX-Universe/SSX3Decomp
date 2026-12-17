@@ -1128,7 +1128,7 @@ void cFEStateCreateStep1::submitChanges()
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP210EditingAccount");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x81D;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -1293,7 +1293,7 @@ void cFEStateCreateStep2::submitAccount(int unknown)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x820;
     showPopup(popup);
@@ -1955,7 +1955,7 @@ void cFEStateCreateDuplicate::showSubmitting()
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.miMiscData = 0x820;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
@@ -1978,7 +1978,7 @@ void cFEStateCreateDuplicate::submitPersona(const char* persona)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2554,7 +2554,7 @@ void cFEStateLobbyMenu::joinRoom(int room, const char* password)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.setReceivePrevCommand(false);
     popup->info.miMiscData = 0x829;
     showPopup(popup);
@@ -2576,7 +2576,7 @@ void cFEStateLobbyMenu::joinRoom(const char* room, const char* password)
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.miMiscData = 0x829;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
@@ -2606,7 +2606,7 @@ void cFEStateLobbyMenu::createRoom(const char* name, const char* unknown, const 
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231SubmittingCreateRoom");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x828;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);

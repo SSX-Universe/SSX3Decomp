@@ -1067,7 +1067,7 @@ void cGameComm::setUnPauseTimer()
 {
     mUnPauseTimer = 0;
     cGame* game = SSXApp->getGame();
-    if (game->mCurrentStateID != 2 && !mError && !mAlone && mConnected && mState < kGameComm_GameOver) {
+    if (game->mCurrentStateID != kGFSM_PreEvent && !mError && !mAlone && mConnected && mState < kGameComm_GameOver) {
         cAI* ai = game->getAI();
         if ((ai->getAIState() != AIS_Countdown || ai->getCountdownTicksLeft() <= 150) &&
             ai->getEndOfRaceTimer() <= 0 && !mPauseMenu[0] && !mPauseMenu[1]) {
@@ -1288,7 +1288,7 @@ INCLUDE_ASM("network/gamecomm", updateSyncPacket__9cGameCommiUi);
 void cGameComm::updateSyncPacket(int aitick, unsigned int checksum)
 {
     tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
-    if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == 3)) {
+    if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == kGFSM_Gate)) {
         if (m_bInGame && !mError && mConnected && !mDesync) {
             mCheckSumBuffer[0][(aitick / 60) % 60] = checksum;
             mAITick[0] = aitick;

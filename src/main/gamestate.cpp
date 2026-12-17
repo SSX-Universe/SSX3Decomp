@@ -76,7 +76,7 @@ INCLUDE_ASM("main/gamestate", gainFocus__11cGFEndStatei);
 #ifdef SKIP_ASM
 void cGFEndState::gainFocus(int startupFlag)
 {
-    mpGame->setState(10, 0, false);
+    mpGame->setState(kGFSM_TrackStart, 0, false);
 }
 #endif
 
@@ -703,9 +703,9 @@ void cGFTrackStartState::preloadUpdate()
         ScriptEngine->ReadyNISList(keNISList_Main);
         cSectionMan* sections = SSXApp->getGame()->getSectionMan();
         int location = sections->mBELocationID;
-        bool isBackCountry = static_cast<unsigned int>(location - 14) < 3;
+        bool isBackCountry = static_cast<unsigned int>(location - kLOCATION_ABC1) < 3;
         if (mPlayFirstTimeBCVideo) {
-            if (location == 14) {
+            if (location == kLOCATION_ABC1) {
                 ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, 29, 3);
                 cAudioInterface::bxAudio()->PlayPeakTransition();
                 cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Pause();
@@ -714,7 +714,7 @@ void cGFTrackStartState::preloadUpdate()
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wcentryfirsttimeunload,
                                                           3, false, -1, -1, -1);
             } else {
-                ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, location == 15 ? 30 : 31, 3);
+                ScriptEngine->AddToNISListByVideoCategory(keNISList_AuxTransition, location == kLOCATION_DBC2 ? 30 : 31, 3);
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcarrive,
                                                           3, false, -1, -1, -1);
                 ScriptEngine->AddToNISListByScriptCategory(keNISList_AuxTransition, keSSXScriptCategory_wctransporthelibcunload,
@@ -1121,7 +1121,7 @@ INCLUDE_ASM("main/gamestate", update__23cGFSessionTeleportState);
 #ifdef SKIP_ASM
 void cGFSessionTeleportState::update()
 {
-    SSXApp->getGame()->setState(1, 0, false);
+    SSXApp->getGame()->setState(kGFSM_EventStart, 0, false);
 }
 #endif
 
@@ -1260,7 +1260,7 @@ void cGFUserSelectState::update()
                 cBEMissionInterface* mission =
                     static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
                 mission->setNextSessionID(1);
-                SSXApp->getGame()->setState(15, 0, false);
+                SSXApp->getGame()->setState(kGFSM_SessionTeleport, 0, false);
                 return;
             }
             if (isDestBackCountry && race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
@@ -1541,7 +1541,7 @@ INCLUDE_ASM("main/gamestate", update__17cGFPostEventState);
 void cGFPostEventState::update()
 {
     if (mOverlayDone == true) {
-        SSXApp->getGame()->setState(14, 2, false);
+        SSXApp->getGame()->setState(kGFSM_UserSelect, 2, false);
     }
 }
 #endif

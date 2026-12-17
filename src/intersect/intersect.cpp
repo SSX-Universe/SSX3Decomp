@@ -11,6 +11,7 @@
 #include "object/spline3d.h"
 #include "world/worldcache.h"
 #include "intersect/intersectorder.h"
+#include "util/surfprop.h"
 
 INCLUDE_ASM("intersect/intersect", initTheAIFwdDiffCache__7cBXNash);
 #ifdef SKIP_ASM
@@ -82,14 +83,14 @@ int intersect::instanceIntersect(cWorldIntersectType& w, tInstanceRecord* inst, 
             continue;
         }
         if (flags == 2) {
-            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType == -1) {
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType == eST_Undefined) {
                 if (method != 2) {
                     collideMesh++;
                 }
                 continue;
             }
         } else if (flags == 1) {
-            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != -1) {
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != eST_Undefined) {
                 if (method != 2) {
                     collideMesh++;
                 }
@@ -124,12 +125,12 @@ int intersect::instanceIntersect(cWorldIntersectType& w, tInstanceRecord* inst, 
             intInfo[num].HitType = kHITTYPE_MODEL;
             intInfo[num].Inst = inst;
             intInfo[num].Mesh = i;
-            intInfo[num].Stype = -1;
+            intInfo[num].Stype = eST_Undefined;
             intInfo[num].SphTree = tree;
             intInfo[num].Ivel = t4Vector::Zero;
             intInfo[num].Iangvel = t4Vector::Zero;
             intInfo[num].Patch = 0;
-            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != -1) {
+            if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != eST_Undefined) {
                 intInfo[num].Stype = inst->m_pCollideRecord->meshCollide(i).SurfaceType;
             }
             num++;

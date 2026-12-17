@@ -240,7 +240,7 @@ int cBEEconInterface::getCashReward(int medal, int location, int gameEvent)
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int cash = 0;
-    if (gameEvent >= 6 && gameEvent <= 11) {
+    if (gameEvent >= kGAMEEVENT_TIME_PEAK1 && gameEvent <= kGAMEEVENT_POINTS_PEAK3) {
         switch (medal) {
         case 0:
         case 1:

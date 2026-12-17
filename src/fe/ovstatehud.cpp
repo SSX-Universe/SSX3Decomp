@@ -546,7 +546,7 @@ void cOVStateHUD1P::onUpdate()
         mRenderFlags |= 1;
         mRenderFlags &= ~0x30;
         cBENetworkInterface* network = static_cast<cBENetworkInterface*>(cBE::getBE()->getInterface(kInt_Network));
-        if (cBENewRaceInterface::newRace.cGamePath != 2 || network->getIsNetworkGame()) {
+        if (cBENewRaceInterface::newRace.cGamePath != kGAMEPATH_MULTIPLAYER || network->getIsNetworkGame()) {
             if (mode != 0 && mode != 5) {
                 mRenderFlags |= 0x8000000;
             }

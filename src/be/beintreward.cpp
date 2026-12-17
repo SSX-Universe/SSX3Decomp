@@ -1308,7 +1308,7 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         if (score->iNumGoldOrPlat == 0) {
             awardUser(profile, character, award);
         }
-    } else if (gameEvent >= 6 && gameEvent <= 11) {
+    } else if (gameEvent >= kGAMEEVENT_TIME_PEAK1 && gameEvent <= kGAMEEVENT_POINTS_PEAK3) {
         if (!cBELibrary::raceDB.cGamePath) {
             if (medal == 3) {
                 flagPeakEventMessage(peak, gameEvent, 0);

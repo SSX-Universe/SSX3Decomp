@@ -818,7 +818,7 @@ int cFEStateNetQuickPlayPopup::onNetEvent(int event, void* data)
             popup->info.setPopupOptionNames(0, ok);
             unsigned int message = GetHashValue32("kT_POPUP233QuickMatchTimeout");
             popup->info.mtMessage.Data = message;
-            popup->info.mtMessage.eType = 3;
+            popup->info.mtMessage.eType = ePopupStringType_ID;
             popup->info.miMiscData = 0x82F;
             popup->info.setLayerOffset(6);
             showPopup(popup);

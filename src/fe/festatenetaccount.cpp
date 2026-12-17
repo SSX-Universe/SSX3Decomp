@@ -1258,7 +1258,7 @@ void cFEStateNet::showWaitPlayerPopup()
     popup->info.miMiscData = 0x836;
     popup->info.setLayerOffset(6);
     popup->info.mtMessage.Data = GetHashValue32("kT_OVRCMNWaitPlayer");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.setReceivePrevCommand(false);
     showPopup(popup);
 }
@@ -1767,7 +1767,7 @@ void cFEStateNet::showMaxBuddiesPopup()
     popup->info.setPopupType(ePopupType_1Option);
     popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235MaxBuddiesExceeded");
-    popup->info.mtMessage.eType = 3;
+    popup->info.mtMessage.eType = ePopupStringType_ID;
     popup->info.miMiscData = 0x845;
     popup->info.setLayerOffset(6);
     showPopup(popup);
@@ -2052,7 +2052,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(ePopupType_NoButton);
                 popup->info.mtMessage.Data = GetHashValue32("kT_POPUP204RequestPassword");
-                popup->info.mtMessage.eType = 3;
+                popup->info.mtMessage.eType = ePopupStringType_ID;
                 popup->info.setReceivePrevCommand(false);
                 popup->info.miMiscData = 0x812;
                 showPopup(popup);
@@ -2210,7 +2210,7 @@ void cFEUseExistingAccount::onAccountMemPopupEvent(cUIState* popup, unsigned int
             save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
             save->info.miMiscData = 0x81E;
             save->info.mtMessage.Data = GetHashValue32("kT_POPUP204SaveAccount");
-            save->info.mtMessage.eType = 3;
+            save->info.mtMessage.eType = ePopupStringType_ID;
             save->info.setDefaultOption(0);
             save->info.setReceivePrevCommand(false);
             showPopup(save);
@@ -2327,7 +2327,7 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
         save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         save->info.miMiscData = 0x81E;
         save->info.mtMessage.Data = GetHashValue32("kT_POPUP204SaveAccount");
-        save->info.mtMessage.eType = 3;
+        save->info.mtMessage.eType = ePopupStringType_ID;
         save->info.setDefaultOption(0);
         save->info.setReceivePrevCommand(false);
         showPopup(save);
@@ -2386,7 +2386,7 @@ void cFEStateSelectPersona::submitPersona(const char* name)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x815;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2611,7 +2611,7 @@ int cFEStateSelectPersona::onNetEvent(int event, void* data)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SelectingPersona");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x817;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2683,11 +2683,11 @@ void cFEStateSelectPersona::onPersonaError(void* data)
         info.setPopupType(ePopupType_1Option);
         if (CheckingName == 0) {
             info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanityPersona");
-            info.mtMessage.eType = 3;
+            info.mtMessage.eType = ePopupStringType_ID;
             info.miMiscData = 0x818;
         } else {
             info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanity");
-            info.mtMessage.eType = 3;
+            info.mtMessage.eType = ePopupStringType_ID;
             info.miMiscData = 0x83D;
         }
         info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));

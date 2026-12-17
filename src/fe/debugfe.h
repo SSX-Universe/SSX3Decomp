@@ -107,10 +107,41 @@ public:
     void connectNetworkGame(); // descriptive name
     virtual void draw();
 
+    // The menu's lines, top to bottom. The PSP's tItems has the same name but a different list (it has MetaGame,
+    // Board, PlayMovie lines and no calibration, HDTV, playlist, network or lobby lines); the names it shares
+    // with the PS2's lines are the PSP's, the others are descriptive. The Board line changes CurrentHomo.
+    enum tItems {
+        kGamePathItem = 0,
+        kGameModeItem = 1,
+        kGameEventItem = 2,
+        kFirstTimeWCItem = 3,
+        kTrackItem = 4,
+        kCharItem = 5,
+        kCtrlMapItem = 6,
+        kHomoItem = 7,
+        kNumAIRidersItem = 8,
+        kScreenCalibrationItem = 9, // descriptive name
+        kHDTVItem = 10,             // descriptive name
+        kPlayListItem = 11,         // descriptive name
+        kNetworkItem = 12,          // descriptive name
+        kLobbyItem = 13,            // descriptive name
+        kRealFEItem = 14,
+        kNumItems = 15,
+    };
+    // The Network line's settings, as its strings name them (PS2 only). (The real names aren't known.)
+    enum tNetMode { // descriptive name
+        kNetMode_Disabled = 0, // descriptive name
+        kNetMode_Host = 1,     // descriptive name
+        kNetMode_Join = 2,     // descriptive name
+        kNetMode_NetGui = 3,   // descriptive name
+        kNetMode_DNAS = 4,     // descriptive name
+        kNetMode_Num = 5,      // descriptive name
+    };
+
     // PSP names. The PS2 has no CurrentBoard, CurrentBoardTexture, CurrentMissionIdx or CurrentMovie.
     /* 0x0004 */ cTrackFileMan TrackFileMan;
     /* 0x8C10 */ cBackgroundMan BackgroundMan;
-    /* 0x8C1C */ int SelectedItem; // tItems on the PSP
+    /* 0x8C1C */ int SelectedItem; // tItems
     /* 0x8C20 */ int currentLocation;
     /* 0x8C24 */ int CurrentHomo; // tHomoTypes on the PSP
     /* 0x8C28 */ int CurrentChar;
@@ -118,7 +149,7 @@ public:
     /* 0x8C30 */ int CurrentBack;
     /* 0x8C34 */ int CurrentPlayList; // descriptive name; PS2 only: index of the cSSXAudio name the menu plays (mPlayListNames)
     /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
-    /* 0x8C44 */ int CurrentNetMode; // descriptive name; PS2 only: the network menu item (Disabled, Host, Join, NetGui, DNAS)
+    /* 0x8C44 */ int CurrentNetMode; // descriptive name; PS2 only: the network menu item's tNetMode
 };
 
 // A menu with one "Continue" item (class name from the July 17 prototype's _vt$12ContinueMenu and

@@ -13,6 +13,7 @@
 #include "world/world.h"
 #include "world/worldcache.h"
 #include "world/chunkresolve.h"
+#include "util/surfprop.h"
 
 // The rail's instance ids while a constructor gathers them: an array of these starts out invalid.
 struct tRailInstId {
@@ -272,8 +273,8 @@ void cFlexRailNode::splineIntersect(const t4Vector& minBpos, const t4Vector& max
                     mesh = 0;
                 }
                 const tMeshCollideRecord& collide = Instance->m_pCollideRecord->meshCollide(mesh);
-                if (collide.SurfaceType == -1) {
-                    intInfo->Stype = 0;
+                if (collide.SurfaceType == eST_Undefined) {
+                    intInfo->Stype = eST_Default;
                 } else {
                     intInfo->Stype = collide.SurfaceType;
                 }

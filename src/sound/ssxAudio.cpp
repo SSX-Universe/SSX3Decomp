@@ -273,7 +273,7 @@ int cSSXAudio::PlayPositional(int stream, const char* name, int offset, t4Vector
         GetStreamSys()->OPTS_Position(position);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(position));
     }
-    if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGamePath == 2 && pan &&
+    if (cBE::getBE()->getInterface(kInt_Newrace) && cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER && pan &&
         !ReplayMode()) {
         // The PSP build has no setters for these two (only OPTS_GetTwoPlayerPan/Side).
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
@@ -363,7 +363,7 @@ void cSSXAudio::Update(float Time, bool inGame)
                 UpdateMusicFadeIn();
             }
             PlayHistoryUpdate();
-            if (cAudioInterface::getGame()->mCurrentStateID == 4) {
+            if (cAudioInterface::getGame()->mCurrentStateID == kGFSM_Riding) {
                 UpdateLift();
             } else {
                 ResetLift();
@@ -635,7 +635,7 @@ void cSSXAudio::InGameInit()
     Unknown6288 = 0;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
-        for (int location = 0; location < 23; location++) {
+        for (int location = 0; location < kMAX_LOCATIONS; location++) {
             cBENewPlayerInterface* player =
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
             Unknown579C[location] = player->isFirstTimeOnTrack(cAudioInterface::getAI()->getRider(0)->getAIIndex(),
@@ -767,7 +767,7 @@ void cSSXAudio::OnFinishEvent(cRider* Rider)
         int nextHeat = SSXApp->getGameManager()->iNextHeat;
         int heat = SSXApp->getGameManager()->iHeatNum;
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (static_cast<unsigned int>(race->getGameMode() - 2) < 2 && heat < nextHeat) {
+        if (static_cast<unsigned int>(race->getGameMode() - kGAMEMODE_BIGAIR) < 2 && heat < nextHeat) {
             if (IsMusicModeOn()) {
                 GetMusicSys()->MUSIC_EventIfChanged(0x24);
                 plainFinish = false;

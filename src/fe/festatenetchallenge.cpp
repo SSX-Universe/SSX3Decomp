@@ -2394,7 +2394,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231ExitingRoom");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.miMiscData = 0x802;
         popup->info.setReceivePrevCommand(false);
         showPopup(popup);
@@ -2529,7 +2529,7 @@ void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int e
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235SubmittingAbuse");
-        popup->info.mtMessage.eType = 3;
+        popup->info.mtMessage.eType = ePopupStringType_ID;
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x805;
         showPopup(popup);

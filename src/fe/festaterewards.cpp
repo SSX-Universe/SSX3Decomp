@@ -261,7 +261,7 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal)
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         int gameEvent = gMedalsInfo[peak][trophy][medal].mGameEvent;
         int location = gMedalsInfo[peak][trophy][medal].mLocationID;
-        if (gameEvent == 4) {
+        if (gameEvent == kGAMEEVENT_RIVALTIME) {
             unsigned short string[200];
             unsigned short format[32];
             if (peak == 0) {
@@ -273,7 +273,7 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal)
             }
             sprintf(string, format, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps")));
             text->setUnicodeString(string);
-        } else if (gameEvent == 5) {
+        } else if (gameEvent == kGAMEEVENT_RIVALPOINTS) {
             if (peak == 0) {
                 text->setAsciiString("Happiness Jam");
             } else if (peak == 1) {
@@ -281,17 +281,17 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal)
             } else if (peak == 2) {
                 text->setAsciiString("Throne Jam");
             }
-        } else if (gameEvent == 6) {
+        } else if (gameEvent == kGAMEEVENT_TIME_PEAK1) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventPk1Race"));
-        } else if (gameEvent == 7) {
+        } else if (gameEvent == kGAMEEVENT_TIME_PEAK2) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventPk2Race"));
-        } else if (gameEvent == 8) {
+        } else if (gameEvent == kGAMEEVENT_TIME_PEAK3) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventAllPeakRace"));
-        } else if (gameEvent == 9) {
+        } else if (gameEvent == kGAMEEVENT_POINTS_PEAK1) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventPk1Jam"));
-        } else if (gameEvent == 10) {
+        } else if (gameEvent == kGAMEEVENT_POINTS_PEAK2) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventPk2Jam"));
-        } else if (gameEvent == 11) {
+        } else if (gameEvent == kGAMEEVENT_POINTS_PEAK3) {
             text->setUnicodeStringByID(GetHashValue32("kT_EventAllPeakJam"));
         } else {
             text->setAsciiString(newRace->getLocationName(location));
@@ -2453,42 +2453,42 @@ void cFEStateMountainRoom::updateMarkers()
                 }
                 // 64-bit: the extension's extra loop instruction keeps the marker base load inside the loop.
                 unsigned long level = getChallengeMedal(mUserNum, mCharID, peak, trophy, medal);
-                if (gameEvent == 0) {
+                if (gameEvent == kGAMEEVENT_RACE) {
                     if (level < 4) {
                         mpRaceMarkers[numRace]->setElement(mpDoneElem);
                     } else {
                         mpRaceMarkers[numRace]->setElement(mpNotDoneElem);
                     }
                     mpRaceMarkers[numRace++]->setVisible(true);
-                } else if (gameEvent == 1) {
+                } else if (gameEvent == kGAMEEVENT_SLOPESTYLE) {
                     if (level < 4) {
                         mpSlopeStyleMarkers[numSlopeStyle]->setElement(mpDoneElem);
                     } else {
                         mpSlopeStyleMarkers[numSlopeStyle]->setElement(mpNotDoneElem);
                     }
                     mpSlopeStyleMarkers[numSlopeStyle++]->setVisible(true);
-                } else if (gameEvent == 2) {
+                } else if (gameEvent == kGAMEEVENT_SUPERPIPE) {
                     if (level < 4) {
                         mpSuperPipeMarkers[numSuperPipe]->setElement(mpDoneElem);
                     } else {
                         mpSuperPipeMarkers[numSuperPipe]->setElement(mpNotDoneElem);
                     }
                     mpSuperPipeMarkers[numSuperPipe++]->setVisible(true);
-                } else if (gameEvent == 3) {
+                } else if (gameEvent == kGAMEEVENT_BIGAIR) {
                     if (level < 4) {
                         mpBigAirMarkers[numBigAir]->setElement(mpDoneElem);
                     } else {
                         mpBigAirMarkers[numBigAir]->setElement(mpNotDoneElem);
                     }
                     mpBigAirMarkers[numBigAir++]->setVisible(true);
-                } else if (gameEvent == 4) {
+                } else if (gameEvent == kGAMEEVENT_RIVALTIME) {
                     if (level < 4) {
                         mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(mpDoneElem);
                     } else {
                         mpRaceBackCountryMarkers[numRaceBackCountry]->setElement(mpNotDoneElem);
                     }
                     mpRaceBackCountryMarkers[numRaceBackCountry++]->setVisible(true);
-                } else if (gameEvent == 5) {
+                } else if (gameEvent == kGAMEEVENT_RIVALPOINTS) {
                     if (level < 4) {
                         mpFreestyleBackCountryMarkers[numFreestyleBackCountry]->setElement(mpDoneElem);
                     } else {

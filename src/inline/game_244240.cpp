@@ -416,7 +416,7 @@ INCLUDE_ASM("inline/game_244240", updateAI__5cGame);
 void cGame::updateAI()
 {
     if (InputSync == 0 || InputSync->aiinputready()) {
-        if (mCurrentStateID == 3) {
+        if (mCurrentStateID == kGFSM_Gate) {
             updateState();
             gBucketMan.mergeBucket(1);
         } else {

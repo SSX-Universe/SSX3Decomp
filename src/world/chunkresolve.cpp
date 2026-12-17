@@ -44,7 +44,7 @@ cChunkResolve::cChunkResolve()
         colliderecord.Mesh[i].Mass = 1000.0f;
         colliderecord.Mesh[i].Elasticity = 0.5f;
         colliderecord.Mesh[i].Flags = 0;
-        colliderecord.Mesh[i].SurfaceType = -1;
+        colliderecord.Mesh[i].SurfaceType = eST_Undefined;
     }
     colliderecord.Collide.InitFlags |= 1;
     colliderecord.Collide.InitFlags &= ~4u;
