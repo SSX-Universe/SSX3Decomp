@@ -6,10 +6,8 @@
 #include "thread.h"
 #include "confman/cfm_sav.h"
 
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
+// The empty allocation name of the header's inline allocator (an array, so its code addresses it absolutely).
 char D_004A2E98[] = "";
-#endif
 
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
 #ifdef SKIP_ASM
