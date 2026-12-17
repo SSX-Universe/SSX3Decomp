@@ -7,10 +7,13 @@
 // One block of the sound heap (no source name). Size 0x18.
 struct tSoundBlock {
     /* 0x00 */ int mId;      // its index in mBlocks
-    /* 0x04 */ int mAddress; // the block's lowest address
-    /* 0x08 */ int mTop;     // one past its highest
-    /* 0x0C */ int mSize;
-    /* 0x10 */ int mState; // 0 unused, 1 freed, 2 allocated
+    // lowAddr, highAddr, size and state are the July 17 asserts' names ("pCurrFreeNode->lowAddr != -1 &&
+    // pCurrFreeNode->highAddr != -1", "pCurrFreeNode->size > 0", "pCurrNode->state == kePS2SoundMemAllocState_Used"),
+    // at the same offsets there.
+    /* 0x04 */ int lowAddr;  // the block's lowest address
+    /* 0x08 */ int highAddr; // one past its highest
+    /* 0x0C */ int size;
+    /* 0x10 */ int state; // 0 unused, 1 freed, 2 allocated (kePS2SoundMemAllocState_Unused, _Free, _Used)
     /* 0x14 */ int mNext;  // the next block in the free or used list, or -1
 };
 
@@ -34,10 +37,10 @@ public:
     /* 0x004 */ char* mSoundHeap; // named from the allocation tag
     /* 0x008 */ int mMode;        // 1 stereo or mono, 2 surround (as set up in the library)
     /* 0x00C */ tSoundBlock mBlocks[32];
-    /* 0x30C */ int mTop;        // the lowest address handed out
+    /* 0x30C */ int mMainMemHighAddr; // the lowest address handed out (July 17 name: "pNode->lowAddr == mMainMemHighAddr")
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1
     /* 0x314 */ char Unknown314[0x4];
-    /* 0x318 */ int mFreedHead; // freed blocks above mTop, by address, or -1
+    /* 0x318 */ int mFreedHead; // freed blocks above mMainMemHighAddr, by address, or -1
     /* 0x31C */ int mLoadLimited;
 };
 

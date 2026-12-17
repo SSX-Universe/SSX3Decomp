@@ -8,8 +8,11 @@
 #include "sound/fileparser.h"
 #include "sound/midisys.h"
 
-// Crowd intensity levels. No enumerator names are known.
-enum eCrowdIntensity {};
+// Crowd intensity levels. Only the count's name is known (July 17 assert "mAmbientCheerIntensity !=
+// keCrowdIntensity_Num", compared with 3).
+enum eCrowdIntensity {
+    keCrowdIntensity_Num = 3
+};
 
 // A list of up to five loaded files, one of which is picked at random (no source name). Size 0x18.
 struct tCrowdFileList {
@@ -19,8 +22,9 @@ struct tCrowdFileList {
     char* GetRandom();                              // a random loaded file, or 0
     void Purge();                               // frees the files
 
-    /* 0x00 */ int mNumFiles;
-    /* 0x04 */ char* mFiles[5];
+    // July 17 names ("mNumEventData < kCROWDSYS_MAXVARIATIONS_PER_CATEGORY", "mpData[ mNumEventData ] == NULL" in Load).
+    /* 0x00 */ int mNumEventData;
+    /* 0x04 */ char* mpData[5];
 };
 
 // The data for one intensity level (no source name), filled from CROWD.INF. Size 0x54, the stride in
@@ -38,23 +42,26 @@ class cBankMonitorInstance;
 class cSndPlayOpts;
 
 
-// One of an instance's three sounds at 0xE0 (no source name), shared by the slots that play it. Size 0x30.
+// One of an instance's three sounds at 0xE0 (no type name known), shared by the slots that play it. Size 0x30.
+// sampleID, handle and numObjects are the July 17 asserts' names ("mCrowdAmbientInfo[ iCount ].handle == -1",
+// "mCrowdAmbientInfo[ iCount ].sampleID == -1", "pInfo->numObjects"), at the same offsets there.
 struct tCrowdEntry {
     tCrowdEntry() {}
-    /* 0x00 */ int mSound; // descriptive name: the sound id it plays (AddSound's last argument), -1 when free
-    /* 0x04 */ int mHandle;   // the bank monitor handle, -1 when stopped
-    /* 0x08 */ int mRefCount; // how many slots use it
+    /* 0x00 */ int sampleID;   // the sound id it plays (AddSound's last argument), -1 when free
+    /* 0x04 */ int handle;     // the bank monitor handle, -1 when stopped
+    /* 0x08 */ int numObjects; // how many slots use it
     /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ t4Vector mPosition; // the playing position, handed to the play options
     /* 0x20 */ int mIndex;
     /* 0x24 */ char Unknown24[0xC];
 };
 
-// One of an instance's fifteen sound slots (no source name). Size 0xC.
+// One of an instance's fifteen sound slots (no type name known). Size 0xC. pCrowdObjectPos and pInfo are the July 17
+// asserts' names ("mCrowdObjectsInfo[ crowdObjectHandle ].pCrowdObjectPos != NULL", "pCurrCrowdObjectInfo->pInfo").
 struct tCrowdSlot {
-    /* 0x0 */ const t4Vector* mPosition; // the play options' position; non-null while the slot is in use
-    /* 0x4 */ int mVolume;              // descriptive name: the play options' volume
-    /* 0x8 */ tCrowdEntry* mSound;
+    /* 0x0 */ const t4Vector* pCrowdObjectPos; // the play options' position; non-null while the slot is in use
+    /* 0x4 */ int mVolume;                     // descriptive name: the play options' volume
+    /* 0x8 */ tCrowdEntry* pInfo;
 };
 
 // One crowd ("CrowdInstances" is the retail allocation tag of the array). Size 0x190; only what decompiled
@@ -76,19 +83,21 @@ struct tCrowdInstance {
     void StopAnticipate(); // descriptive name
     void StopSwell(); // stops the sound in mHandle
 
-    /* 0x000 */ int mViewport; // descriptive name: the play options' viewport (-1 until a sound plays)
+    // mViewPort, mCrowdObjectsInfo, mNumCrowdObjects and mCrowdAmbientInfo are the July 17 asserts' names, at the same
+    // offsets there ("mViewPort == pOpts->OPTS_GetViewport()", "mNumCrowdObjects > 0").
+    /* 0x000 */ int mViewPort; // the play options' viewport (-1 until a sound plays)
     /* 0x010 */ t4Vector mPosition;
-    /* 0x020 */ tCrowdSlot mSlots[15];
-    /* 0x0D4 */ int mNumActive;
+    /* 0x020 */ tCrowdSlot mCrowdObjectsInfo[15];
+    /* 0x0D4 */ int mNumCrowdObjects;
     /* 0x0D8 */ int mBank;
     /* 0x0DC */ char Unknown0DC[0x4];
-    /* 0x0E0 */ tCrowdEntry mEntries[3];
+    /* 0x0E0 */ tCrowdEntry mCrowdAmbientInfo[3];
     /* 0x170 */ int mNumCrowdAmbience;
     /* 0x174 */ int mHandle;
     /* 0x178 */ int mVolume;
     /* 0x17C */ float* mVolControl;
     /* 0x180 */ int mState;
-    /* 0x184 */ int mIntensity;
+    /* 0x184 */ int mAmbientCheerIntensity; // July 17 name (at 0x184 there too); keCrowdIntensity_Num when none
     /* 0x188 */ float mSwellTime; // descriptive name: the swell's time left; capped at 0.25 when the sound is stopped
     /* 0x18C */ int mLevel; // descriptive name: the crowd level (GetCrowdTrickLevel's; PlayTrick and PlayFall set it from their intensity)
 };
