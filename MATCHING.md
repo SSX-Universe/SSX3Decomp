@@ -11,12 +11,12 @@ Snapshot as of 2026-12-18.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,005 | 99.62% |
-| Partial | 54 | 0.38% |
+| Matching | 14,006 | 99.62% |
+| Partial | 53 | 0.38% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,977,828 of 3,135,756 bytes (94.96%).
+Code matched: 2,980,668 of 3,135,756 bytes (95.05%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -108,7 +108,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintnewrace` | 41 | 0 | 0 | 41 |
 | `inline/lobbyman_268890` | 41 | 0 | 0 | 41 |
 | `tagfile/tagfile` | 40 | 1 | 0 | 41 |
-| `visualfx/avalanche` | 39 | 2 | 0 | 41 |
+| `visualfx/avalanche` | 40 | 1 | 0 | 41 |
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 40 | 0 | 0 | 40 |
@@ -20680,7 +20680,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/avalanche`
 
-39 matching, 2 partial, 0 not started (41 total)
+40 matching, 1 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20690,6 +20690,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tActiveAvalancheNode::~tActiveAvalancheNode(void)` | Matching | 100.00% | 104 |
 | `compareAvalancheCollisions(void const *, void const *)` | Matching | 100.00% | 56 |
 | `compareAvalancheGroundCollisions(void const *, void const *)` | Matching | 100.00% | 40 |
+| `tActiveAvalancheNode::getFrameData(float)` | Matching | 100.00% | 2840 |
 | `cAvalanche::getColour(tInstanceRecord *)` | Matching | 100.00% | 232 |
 | `cAvalanche::~cAvalanche(void)` | Matching | 100.00% | 152 |
 | `cAvalanche::init` | Matching | 100.00% | 200 |
@@ -20723,7 +20724,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::resolve(void *)` | Matching | 100.00% | 112 |
 | `cAvalanche::resolveDataPointers` | Matching | 100.00% | 408 |
 | `cAvalanche::getAvalancheDataByPosition(t3Vector)` | Matching | 100.00% | 464 |
-| `tActiveAvalancheNode::getFrameData(float)` | Partial | 99.97% | 2840 |
 | `tActiveAvalancheNode::renderLines` | Partial | 99.88% | 1192 |
 
 ### `visualfx/boardsparkfx`

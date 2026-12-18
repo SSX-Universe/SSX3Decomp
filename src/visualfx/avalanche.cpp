@@ -168,7 +168,6 @@ INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
 // Where the node is at currTime: steps the last key frame along the packed history to the frame before
 // currTime (from the start when time went back), then lerps toward the next frame. After a replay restore,
 // the emitter is updated at each step on the way.
-// 99.97% (same behaviour): only four spill slots are in another order. See docs/problematic_functions.md.
 tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
 {
     calculateScale(currTime);
@@ -180,7 +179,9 @@ tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
         t = 1.0f;
     }
     float s = 1.0f - t;
-    if (keyFrame != m_lastKeyFrame) {
+    // The PSP compares directly; the named test is what gives retail's GCSE table size (docs/gcc_internals.md).
+    bool moved = keyFrame != m_lastKeyFrame;
+    if (moved) {
         if (keyFrame == 0) {
             m_lastKeyFrame = keyFrame;
             m_lastKeyFramePosition = m_node->m_start;
