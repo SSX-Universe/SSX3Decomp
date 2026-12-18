@@ -123,12 +123,52 @@ def ntsc_symbols():
                     if n not in have:
                         extra[n] = int(a, 16)
                 KNOWN.update(re.findall(r"\b(?:D|jtbl|func)_[0-9A-F]{8}\b", text))
+    for n, a in linked_asm_labels().items():
+        if n not in have:
+            extra.setdefault(n, a)
     # A linked unit's static-init stub keeps GCC's `_GLOBAL_$I$<file>` name next to the retail name the link gives
     # it (scripts/rename_static_init.py); the INCLUDE_ASM lines use the retail name, so drop GCC's.
     named = {a for a, n in syms if not n.startswith("_GLOBAL_$")}
     syms = [(a, n) for a, n in syms if not (n.startswith("_GLOBAL_$") and a in named)]
     taken = {a for a, _n in syms}            # an address the ELF already names keeps that name
     return sorted(syms + [(a, n) for n, a in extra.items() if a not in taken])
+
+
+def linked_asm_labels():
+    """The data labels the INCLUDE_ASM build of each config/linked_cxx.txt unit defines (NTSC's asm/: its functions'
+    files, with the jump tables and literals splat moved into them, and its extracted data files), as {name: addr}.
+    NTSC links the unit's compiled object, which keeps those local (a jump table, a lit4 float) or doesn't have
+    them, so the NTSC ELF lacks them; configure.py PROVIDEs only the ones other asm refers to. The PAL builds link
+    the unit's asm build, and splat's split of it depends on these labels: without jtbl_004700C0, D_00470098 runs on
+    over the jump table and splat moves the string into onGainTransition's file. This is the label scan of
+    configure.py's linked_cxx_asm_symbols, data labels (dlabel) only: function names are in the ELF, and an inner
+    code label would become a function boundary here."""
+    label = re.compile(r"\s*dlabel\s+([A-Za-z_][\w$]*)\s*$")
+    where = re.compile(r"\s*/\*\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s")
+    path = os.path.join(ROOT, "config", "linked_cxx.txt")
+    units = [l.split("#")[0].strip() for l in open(path, encoding="utf-8")] if os.path.exists(path) else []
+    out = {}
+    for unit in filter(None, units):
+        folder, stem = os.path.split(unit)
+        files = [os.path.join(ROOT, "asm", "nonmatchings", unit, f)
+                 for f in sorted(os.listdir(os.path.join(ROOT, "asm", "nonmatchings", unit)))
+                 if f.endswith(".s")] if os.path.isdir(os.path.join(ROOT, "asm", "nonmatchings", unit)) else []
+        ddir = os.path.join(ROOT, "asm", "data", folder)
+        if os.path.isdir(ddir):
+            files += [os.path.join(ddir, f) for f in sorted(os.listdir(ddir))
+                      if f.startswith(stem + ".") and f.endswith(".s")]
+        for p in files:
+            lines = open(p, encoding="utf-8", errors="replace").read().split("\n")
+            for i, line in enumerate(lines):
+                m = label.match(line)
+                if not m:
+                    continue
+                for nxt in lines[i + 1:i + 6]:
+                    w = where.match(nxt)
+                    if w:
+                        out.setdefault(m.group(1), int(w.group(1), 16))
+                        break
+    return out
 
 
 def ntsc_asm_names():

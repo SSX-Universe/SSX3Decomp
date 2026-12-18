@@ -159,6 +159,13 @@ With an empty list nothing changes: the default build is the same as before.
 4. Add the unit to `config/linked_cxx.txt`, `python3 configure.py -a && ninja`, compare the SHA-1
    (`scripts/verify_build.sh`). If it differs, take the unit out again and note why below.
 
+5. **After every unit-link round, check the PAL builds**: `scripts/pal_check.sh` (NTSC clean link, `pal_port.py
+   eu100/eu200 --write`, both PAL clean links, the three SHA-1s), then commit `config/eu100` and `config/eu200` if
+   they changed. The PAL builds link every unit from its INCLUDE_ASM build, and pal_port takes the names that build
+   needs from the NTSC link: a newly linked unit's object no longer defines its jump tables and literals, so
+   `pal_port.py` reads them from the unit's NTSC asm instead (`linked_asm_labels`). Round 7 broke PAL v2.00 that way
+   before this existed (`jtbl_004700C0` lost, `D_00470098` grew over it and splat moved it into a function's file).
+
 For many units at once, link a trial script by hand (copy `SLUS_207.72.ld`, run `place_linked_cxx_sections` and
 `pad_owned_data` with the candidate list, point the candidates at `obj/current/<stem>.o`, run `ld` + `objcopy`):
 about 5 seconds a try, against minutes for a reconfigure. Remove the copied script's `.lcxx.order` block and
