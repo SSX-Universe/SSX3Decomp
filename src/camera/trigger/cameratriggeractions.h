@@ -20,8 +20,9 @@ class cCTBoundObj : public cCTObject {
 public:
     cCTBoundObj() {}
 
-    // Slot 6 (PSP name): pulls point onto or inside the bound (0x16F068 in the box's vtable).
-    virtual void limitPoint(t4Vector& point);
+    // Slot 6 (PSP name): pulls point onto or inside the bound (0x16F068 in the box's vtable). Pure: retail's
+    // cCTBoundObj vtable (0x0045C3A0, cCTObject's slots then __pure_virtual) has no body for it.
+    virtual void limitPoint(t4Vector& point) = 0;
 
     /* 0x28 */ eCTBoundObjType Type;
 };

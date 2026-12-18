@@ -23,6 +23,7 @@ same goes for splat's labels, which the build weakens in these objects instead o
         rewrites <file.s> in place and writes the moved items to <data.s>
 """
 import re
+import struct
 import sys
 
 SECTION = re.compile(r"\s*\.(?:section\s+([^\s,]+)|(text|data|rdata|sdata|sbss|bss))\b")
@@ -82,6 +83,12 @@ def items_of(lines, sections):
         section = state[i + 1][0]
         if SECTION.match(line) or re.match(r"\s*\.previous\b", line):
             pending = []
+            continue
+        m = re.match(r"\s*li\.d\s+\$\d+\s*,\s*(\S+)", line)
+        if ".rodata" in sections and m and struct.pack("<d", float(m.group(1)))[:4] != bytes(4):
+            # the assembler puts the double of `li.d` into a general register pair in .rodata (8 bytes, unlabeled),
+            # unless its low word is zero (then it loads the high word as an immediate)
+            offset = ((offset + 7) & ~7) + 8
             continue
         if section not in sections:
             continue

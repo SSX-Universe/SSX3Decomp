@@ -1,6 +1,6 @@
-# Units the full link takes from their compiled C++ (the -DSKIP_ASM object of obj/current) instead of the
 # INCLUDE_ASM object: one unit (src path without src/ and the extension) per line. Each one is proven by the
 # SHA-1 of out/SLUS_207.72. How it works and how to add a unit: docs/notes/unit_link.md.
+# Units the full link takes from their compiled C++ (the -DSKIP_ASM object of obj/current) instead of the
 ai/control/boardpresscontrol
 ai/control/bumpcontrol
 ai/control/cruisecontrol
@@ -61,6 +61,9 @@ camera/race/lazychasealgo
 camera/race/lookbackchasealgo
 camera/race/midslightsidechasealgo
 camera/race/racecontroller
+camera/trigger/cameratriggerlist
+camera/trigger/cameratriggervolumes
+checksum/checksumcrc32
 crypt/cryptxor
 decoder/cmn/rcmpbase
 decoder/ps2/getbits
@@ -89,6 +92,7 @@ fe/fesound
 fe/festatecharselect
 fe/festatecredits
 fe/festatedebug
+fe/festatelegal
 fe/festatempcircuit
 fe/festateriderbio
 fe/festateselectmultiplayermode
@@ -143,8 +147,10 @@ inline/boltonfxinterface_2F81E0
 inline/boostnode_360AF0
 inline/bumpcontrol_1419E8
 inline/bxps2memcard_2D37D8
+inline/bxvector_267128
 inline/chunkresolve_3ADC18
 inline/commchannel_267D88
+inline/computer_143FF0
 inline/conveyornode_361500
 inline/counternode_361530
 inline/crowdsys_2BAD18
@@ -159,11 +165,14 @@ inline/dsockchannel_267E00
 inline/effectmodifier_360C98
 inline/fadescreen_243A40
 inline/fecustom_1DCC60
+inline/fefullkeyboard_1DE288
 inline/feinput_1DD508
 inline/fememcard_1DDD28
 inline/fepopup_1DD920
 inline/fepopup_1DDE78
 inline/fepopupmultiplayermode_1E02D0
+inline/fepopupscreenpos_1DEDE8
+inline/fepopupvideocalibration_1DEB58
 inline/fereal_1DCCB8
 inline/fereal_1E0740
 inline/fesound_1E0780
@@ -191,6 +200,8 @@ inline/festateselectmultiplayermode_1E07C0
 inline/festatetitle_1DE690
 inline/festatetransition_1DE5F0
 inline/finishlinecontrol_1424D0
+inline/flagnode_2F82E0
+inline/flagnode_361750
 inline/flagnode_394B68
 inline/flexbridgenode_361558
 inline/flexrailnode_361578
@@ -238,6 +249,7 @@ inline/ovtemplatepausemenu_2214F8
 inline/padcache_327800
 inline/parentmodifier_3618C8
 inline/particle_360C78
+inline/particle_3965C0
 inline/particlenode_361D50
 inline/physicsmodifier_360C08
 inline/physicsmodifier_361488
@@ -258,6 +270,7 @@ inline/rendertoggles_3961A8
 inline/replay_2F7BE0
 inline/resetcontrol_142630
 inline/rideranim_144610
+inline/riderhandler_142A50
 inline/screentint_396D30
 inline/scriptobj_2847C8
 inline/scriptobjcam_284A28
@@ -276,6 +289,7 @@ inline/spincontrol_141CA8
 inline/splinemodifier_361B18
 inline/springrailnode_3615C0
 inline/ssxapp_2438F0
+inline/ssxaudio_2BAD30
 inline/staticmotion_1411C0
 inline/transformmodifier_360B00
 inline/transitionman_2F8000
@@ -287,6 +301,7 @@ inline/uiengine_1DCBD8
 inline/uiinput_1DCCF8
 inline/uilistbox_3A55D8
 inline/uimenu_3A4888
+inline/uimenu_3A4FE0
 inline/uipair_3A5420
 inline/uiprogress_3A60E0
 inline/uislider_3A6190
@@ -295,6 +310,7 @@ inline/uistate_3A57B8
 inline/uitext_3A5D60
 inline/uitextscroll_3A6250
 inline/uithing_3A47A8
+inline/uithing_3A4900
 inline/uithing_3A6548
 inline/uithread_3A5B48
 inline/uivector_3A64F8
@@ -362,6 +378,7 @@ network/commchannel
 network/dsockchannel
 object/animcombo
 object/animdelta
+object/animnode
 object/animobject
 object/animteeter
 object/boostmodifier
@@ -373,13 +390,16 @@ object/effectmodifier
 object/fencenode
 object/flagnode
 object/floatingnode
+object/instancenode
 object/keyframeanim
 object/meshanimnode
 object/modifierblock
+object/movenode
 object/objnode
 object/particlenode
 object/physicsmodifier
 object/railmannode
+object/railmodifier
 object/spline3d
 object/splinemodifier
 object/spring
@@ -430,6 +450,7 @@ render/detailSystem
 render/dmautil
 render/font
 render/lightman
+render/particle
 render/plants
 render/playerlights
 render/ps2lightman
@@ -448,12 +469,14 @@ replay/replay
 replay/replaycache
 scripter/bxscriptengine
 scripter/datamanager
+scripter/scanimmgr
 scripter/scriptentitycam
 scripter/scriptobjcam
 scripter/scriptobjcammgr
 scripter/scriptobjevent
 scripter/scriptobjgs
 scripter/scriptobjrider
+scripter/scsndmgr
 scripter/ssxinseq
 scripter/videngine
 shape/cmn/cluttype
@@ -540,6 +563,7 @@ snd/cmn/sseqres
 snd/cmn/sseqstat
 snd/cmn/sseqvol
 snd/cmn/sserver
+snd/cmn/sst
 snd/cmn/sst3dpos
 snd/cmn/sstautov
 snd/cmn/sstcrtap
@@ -644,6 +668,7 @@ ui/uisound
 ui/uistate
 ui/uistatestack
 ui/uitext
+ui/uitextscroll
 ui/uithing
 ui/uivector_tail
 util/all_in_one_util
