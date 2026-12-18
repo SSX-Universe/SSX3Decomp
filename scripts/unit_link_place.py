@@ -152,18 +152,33 @@ def sdata_items(cobj, idx, retail, name=".sdata", own=None):
     reloc = {r["r_offset"] + i for r in cobj.relocs.get(idx, []) for i in range(4)}
     lines = []
     lead = []
+    symsize = {y["st_value"]: y["st_size"] for y in cobj.syms if y["st_shndx"] == idx and y["st_info"]["type"] != "STT_SECTION"}
+    # where the item would be in the unit's own range if it stays: the items that stay are laid out from the range's
+    # start (string literals 8-aligned, variables 4-aligned), so an item retail keeps a copy of at that place stays
+    # too, even when the code refers to another copy (fe/fememcard's "on": its code uses fe's shared one, retail's
+    # range still holds the unit's own between "off" and cFEPopupConfirm::mUsePreFE)
+    cursor = min(a for a, _n in own) if own else None
     for k, start in enumerate(starts):
         end = starts[k + 1] if k + 1 < len(starts) else len(data)
         bases = {ta - (o - start) for o, tas in refs.items() if start <= o < end for ta in tas}
         if own is not None:
-            if not bases and name == ".sdata" and start not in symstarts and data[start:end].strip(b"\0"):
+            literal = start not in symstarts
+            size = len(data[start:end].split(b"\0")[0]) + 1 if literal else (symsize.get(start) or end - start)
+            here = (cursor + (7 if literal else 3)) & ~(7 if literal else 3) if cursor is not None else None
+            stays = here is not None and name == ".sdata" and all(data[start + i] == retail[here - FILE_DELTA + i]
+                                             for i in range(size) if start + i not in reloc)
+            if not bases and name == ".sdata" and literal and data[start:end].strip(b"\0"):
                 # an unreferenced string literal with no symbol: it leaves the unit's range (see same_bytes)
-                at = same_bytes(data[start:end], retail)
+                at = same_bytes(data[start:end], retail) if not stays else None
                 if at is not None:
                     lines.append((f"{name}.{start:#x}", at, end - start, at, start))
+                elif here is not None:
+                    cursor = here + size
                 continue
             # only the items retail has outside the unit's own range move (the others stay in the section)
-            if len(bases) != 1 or any(a <= next(iter(bases)) < a + n for a, n in own):
+            if len(bases) != 1 or any(a <= next(iter(bases)) < a + n for a, n in own) or stays:
+                if cursor is not None:
+                    cursor = (next(iter(bases)) if len(bases) == 1 and not stays else here) + size
                 continue
         elif not bases:
             # unreferenced (a header-inline literal the unit's code doesn't use): it follows the item before it
@@ -298,14 +313,20 @@ def main():
             b = bases.get(".sdata")
             data = cobj.data[idx]
             reloc = {r["r_offset"] + i for r in cobj.relocs.get(idx, []) for i in range(4)}
+            whole = False
             if b and len(b) == 1:
                 base = next(iter(b))
                 at = retail[base - FILE_DELTA:base - FILE_DELTA + len(data)]
-                if all(data[i] == at[i] for i in range(len(data)) if i not in reloc):
+                whole = all(data[i] == at[i] for i in range(len(data)) if i not in reloc)
+                if whole:
                     found.append((unit, ".sdata", base, sdata[0]["sh_size"]))
-                elif args:
+                elif args and "--sdata-items" not in sys.argv:
                     problems.append((unit, ".sdata: retail's bytes at the referenced address differ"))
+            if whole:
+                pass
             elif b and "--sdata-items" in sys.argv:
+                # (also when one base doesn't hold the whole section: an unreferenced header literal leads it,
+                # main/gamestate's " " before its "hud")
                 lines, why = sdata_items(cobj, idx, retail)
                 found.extend((unit, sec, addr, size) for sec, addr, size in lines)
                 if why:
@@ -330,10 +351,32 @@ def main():
             cobj.fh.close()
             tobj.fh.close()
             continue
-        if common:
-            problems.append((unit, "COMMON symbols: " + " ".join(common[:5])))
+        # A common symbol (an uninitialised definition, cChaseCameraController::persistentPlayerChoiceType) has no
+        # section in the object; ld's input section `.scommon` (small) or `COMMON` names the object's commons. With
+        # one of a kind, its retail address in the symbol files is the place.
+        kinds = collections.defaultdict(list)
+        for s in cobj.syms:
+            if s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON"):
+                kinds[".scommon" if s["st_shndx"] == "SHN_MIPS_SCOMMON" else "COMMON"].append(s)
+        for kind, syms in kinds.items():
+            addrs = linked.lookup(syms[0].name) if len(syms) == 1 else set()
+            if len(addrs) == 1:
+                found.append((unit, kind, next(iter(addrs)), syms[0]["st_size"]))
+            else:
+                problems.append((unit, f"{kind} symbols: " + " ".join(s.name for s in syms[:5])))
         for sec, size in sorted(sizes.items()):
             b = bases.get(sec)
+            if not b:
+                # no comparable function refers to it: the addresses its global symbols have in the link (the symbol
+                # files, or the label a splat data file gives a variable retail has in the loaded image), if they
+                # agree on one base (render/vifpacket's sTextureState::s_defaultTextureState and gVu0Patch)
+                idx = cobj.secs.index(next(s for s in cobj.secs if s.name == sec))
+                b = collections.Counter()
+                for y in cobj.syms:
+                    if y["st_shndx"] == idx and y["st_info"]["bind"] == "STB_GLOBAL":
+                        addrs = linked.lookup(y.name)
+                        if len(addrs) == 1:
+                            b[next(iter(addrs)) - y["st_value"]] += 1
             if not b:
                 problems.append((unit, f"{sec} (0x{size:X} bytes): no reference from a comparable function"))
             elif len(b) > 1:

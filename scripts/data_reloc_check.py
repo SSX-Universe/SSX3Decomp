@@ -116,6 +116,10 @@ class Linked:
         return set()
 
 
+MIPS_SHN = {0xFF00: "SHN_MIPS_ACOMMON", 0xFF01: "SHN_MIPS_TEXT", 0xFF02: "SHN_MIPS_DATA",
+            0xFF03: "SHN_MIPS_SCOMMON", 0xFF04: "SHN_MIPS_SUNDEFINED"}
+
+
 class Obj:
     def __init__(self, path):
         self.path = path
@@ -123,6 +127,11 @@ class Obj:
         self.elf = ELFFile(self.fh)
         self.secs = [self.elf.get_section(i) for i in range(self.elf.num_sections())]
         self.syms = list(self.elf.get_section_by_name(".symtab").iter_symbols())
+        # pyelftools leaves the MIPS special section indices as numbers (a small common symbol, an uninitialised
+        # static member such as cChaseCameraController::persistentPlayerChoiceType, has 0xFF03): name them
+        for s in self.syms:
+            if s["st_shndx"] in MIPS_SHN:
+                s.entry["st_shndx"] = MIPS_SHN[s["st_shndx"]]
         self.data = {i: (s.data() if s["sh_type"] != "SHT_NOBITS" else b"") for i, s in enumerate(self.secs)}
         self.relocs = collections.defaultdict(list)      # section index -> [reloc entries, in table order]
         for s in self.secs:
