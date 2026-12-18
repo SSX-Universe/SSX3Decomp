@@ -5,7 +5,7 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-extern int kSonyCodecChunkTags[]; // descriptive name: the codec's two chunk tags, "MPCh" and "MPCd"
+extern const int kSonyCodecChunkTags[]; // descriptive name: the codec's two chunk tags, "MPCh" and "MPCd"
 
 INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec_chunk_types", PS2_SONY_CODEC_is_chunk_for_codec__4RCMPUi);
 #ifdef SKIP_ASM
@@ -23,4 +23,7 @@ int RCMP::PS2_SONY_CODEC_is_chunk_for_codec(unsigned int tag)
 #endif
 
 INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec_chunk_types", kSonyCodecChunkTags);
+#ifdef SKIP_ASM
+const int kSonyCodecChunkTags[2] = {'MPCh', 'MPCd'};
+#endif
 

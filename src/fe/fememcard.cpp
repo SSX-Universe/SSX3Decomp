@@ -34,8 +34,6 @@ char D_004A2030[] = "off";
 char D_004A2038[] = "on";
 #endif
 
-bool cFEPopupConfirm::mUsePreFE = 1;
-
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 #ifdef SKIP_ASM
 cFEMemCard::cFEMemCard(cUIEngine* pEngine, int iType, tOVStateEnum eOVState) : cOVState(pEngine, eOVState)
@@ -1753,3 +1751,5 @@ void cFEPopupConfirm::setDefaultButton(unsigned int uiButton)
 }
 #endif
 
+// Defined after the functions: retail's .sdata has it after their "off" and "on".
+bool cFEPopupConfirm::mUsePreFE = 1;

@@ -593,7 +593,9 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             link_objects.add(obj)
             built_objects.add(obj)
             return
-        ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
+        # an out-of-line inline unit's plain .text goes among its copies (fix_linkonce_rel.py --inline-text)
+        rule = ("link_obj_inline" if unit.startswith("inline/") else "link_obj") if compiled else "copy"
+        ninja.build(outputs=[str(obj)], rule=rule, inputs=[str(target_objects[0])],
                     implicit=["scripts/fix_linkonce_rel.py", SPLAT_DATA_LABELS] if compiled else [])
         link_objects.add(obj)
         built_objects.add(obj)
@@ -678,6 +680,12 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         "link_obj",
         description="link_obj $out",
         command=f"python3 scripts/fix_linkonce_rel.py $in $out && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
+    )
+
+    ninja.rule(
+        "link_obj_inline",
+        description="link_obj $out",
+        command=f"python3 scripts/fix_linkonce_rel.py --inline-text $in $out && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
     )
 
     ninja.rule(
@@ -967,10 +975,20 @@ def place_linked_cxx_sections():
     ld = ROOT / LD_PATH
     text = ld.read_text()
     dotted = {}        # unit -> sections it has dotted yaml entries of
+    typed = []         # (type, unit) of every yaml entry, in order
     for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
-        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.\w+), ([^\]]+)\]", line)
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.?\w+)(?:, ([^\]]+))?\]", line)
         if m:
-            dotted.setdefault(m.group(2).strip(), set()).add(m.group(1))
+            typed.append((m.group(1), (m.group(2) or "").strip()))
+            if m.group(1).startswith("."):
+                dotted.setdefault(m.group(2).strip(), set()).add(m.group(1))
+    # A unit with a dotted and an undotted entry of one section right after each other (the C++ defines the first
+    # part, the INCLUDE_ASM build takes the rest, function statics or literals, from retail): the compiled section
+    # covers both and goes where the first one is. section -> True if the dotted entry is the first.
+    adjacent = {}
+    for (t1, u1), (t2, u2) in zip(typed, typed[1:]):
+        if u1 == u2 and u1 and t1.lstrip(".") == t2.lstrip(".") and t1 != t2:
+            adjacent[(u1, "." + t1.lstrip("."))] = t1.startswith(".")
     placed = {}        # unit -> {input section: retail address} (config/linked_cxx_sections.txt)
     table = ROOT / "config" / "linked_cxx_sections.txt"
     if table.exists():
@@ -1004,7 +1022,14 @@ def place_linked_cxx_sections():
             line = f"{indent}{obj}({section});\n"
             if line in text:
                 if section in dotted.get(unit, ()):
-                    sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted {section[1:]} one")
+                    if (unit, section) not in adjacent:
+                        sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted "
+                                 f"{section[1:]} one that don't follow each other")
+                    if adjacent[(unit, section)]:
+                        # the dotted entry is first: it keeps the object's section, the undotted file goes
+                        text = re.sub(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\({re.escape(section)}\);\n", "",
+                                      text, count=1, flags=re.M)
+                        continue
                 text = text.replace(line, "", 1)
         if unit in has_undotted:
             text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)

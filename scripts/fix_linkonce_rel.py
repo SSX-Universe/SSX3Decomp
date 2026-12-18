@@ -11,8 +11,15 @@ from the stored addend of every such relocation, so ld computes the label's addr
 
     python3 scripts/fix_linkonce_rel.py <in.o> <out.o>      write the corrected copy
     python3 scripts/fix_linkonce_rel.py --scan <obj> ...     count the affected relocations, change nothing
+    python3 scripts/fix_linkonce_rel.py --inline-text <in.o> <out.o>
+
+--inline-text (out-of-line inline units, src/inline/): the unit's plain .text (functions that aren't inline copies,
+the func_ stand-ins or a member the unit defines out of class) goes to `.gnu.linkonce.t.<its first function>`, so the
+linker script places it at that function's INCLUDE_ASM position among the copies (configure.py names every
+INCLUDE_ASM line of an inline unit), not ahead of them. inline/punchfx_2F7BA0's func_002F7BC8 follows the two
+replay-frame copies in retail.
 """
-import struct, sys
+import os, struct, subprocess, sys
 
 from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
@@ -85,7 +92,8 @@ def main():
                 print(f"{path}: {len(out)} addends corrected, {len(other)} other relocations " +
                       " ".join(f"{s}+0x{o:X}:type{t}:{n}" for _p, s, o, t, n in other[:4]))
         return
-    src, dst = sys.argv[1], sys.argv[2]
+    inline_text = sys.argv[1] == "--inline-text"
+    src, dst = sys.argv[1 + inline_text], sys.argv[2 + inline_text]
     out, other = fixes(src)
     if other:
         sys.exit(f"{src}: relocation against a local label in a .gnu.linkonce section that isn't corrected: "
@@ -95,6 +103,17 @@ def main():
         struct.pack_into("<I", blob, pos, new)
     with open(dst, "wb") as fh:
         fh.write(blob)
+    if inline_text:
+        with open(dst, "rb") as fh:
+            elf = ELFFile(fh)
+            text = elf.get_section_by_name(".text")
+            idx = [elf.get_section(i).name for i in range(elf.num_sections())].index(".text") if text else None
+            first = [y.name for y in elf.get_section_by_name(".symtab").iter_symbols()
+                     if y["st_shndx"] == idx and y["st_info"]["type"] == "STT_FUNC" and y["st_value"] == 0
+                     and y["st_size"]] if text is not None and text["sh_size"] else []
+        if first:
+            cross = os.environ.get("CROSS", "mips-linux-gnu-")
+            subprocess.run([cross + "objcopy", f"--rename-section=.text=.gnu.linkonce.t.{first[0]}", dst], check=True)
 
 
 if __name__ == "__main__":
