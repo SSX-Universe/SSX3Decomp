@@ -8,6 +8,9 @@
 #include "online/setupman.h"
 #include "online/lobbyman.h"
 #include "bx/memman.h"
+#ifdef SKIP_ASM
+#include "online/setupmaninline.h"
+#endif
 
 INCLUDE_ASM("inline/setupman_269008", selectAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM

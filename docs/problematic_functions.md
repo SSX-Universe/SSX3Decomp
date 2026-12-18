@@ -921,8 +921,12 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   s6, s4, s7, s5. Tried: the counter as `for (i = 0; i < count; i++)` (best), counting down (98.62%),
   `while (count-- > 0)`, stepping by 5 over Used(), and the five locals declared before the loop.
 
-## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
+## online/lobbyman: BuddyMan::onReceiveMessage (MATCH 2026-12-18, was 98.52%)
 
+- **MATCH (2026-12-18, unit link round 7):** the event clones' bodies moved out of online/event.h and
+  online/setupman.h (into online/eventinline.h and online/setupmaninline.h, included only by the inline units that
+  emit the clones), so lobbyman no longer parses their "NetEvent"/"ChatEvent" literals; the label numbers moved as
+  predicted below and the registers now agree.
 - **Symbol:** `onReceiveMessage__8BuddyManP12BuddyApiMsgT`
 - **Best:** 98.52%; same behaviour, same instructions apart from two registers.
 - **Differs:** the high halves of the "NetEvent" tag and of the "StlBlock" tag are kept in s6 and s5 in retail, s5 and
@@ -1607,7 +1611,7 @@ the last column says what was wrong.
 | inline/uiicon_3A4DF0 | `cUIIcon::setTiled(bool)` | 75.00% | MATCH: as setIconFlip |
 | inline/uimenu_3A4FE0 | `cUIMenu::getSelectedIndex(void) const` | 50.00% | MATCH: a type error: it returns `unsigned char` (retail lbu), not `char`; festatecharequip's casts to unsigned char at its callers are gone |
 | inline/uithing_3A4900 | `cUIThing::setWrap(bool)` | 87.50% | MATCH: as setIconFlip (`wrap != 0`) |
-| online/lobbyman | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | 95.88% | improved, 98.52% (was 95.88%): `inline` removed (retail has it in place, not among the linkonce copies; a deferred inline would be). Left: the hoisted %hi of "NetEvent" and "StlBlock" are in s5/s6 swapped. Tried the event/lobby locals in the other order (98.52%), no lobby local (93.72%), no event local (94.66%). Same behaviour |
+| online/lobbyman | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | 95.88% | **MATCH 2026-12-18** (the event clone bodies left online/event.h, see the section above). Earlier: improved, 98.52% (was 95.88%): `inline` removed (retail has it in place, not among the linkonce copies; a deferred inline would be). Left: the hoisted %hi of "NetEvent" and "StlBlock" are in s5/s6 swapped. Tried the event/lobby locals in the other order (98.52%), no lobby local (93.72%), no event local (94.66%). Same behaviour |
 | online/lobbyman | `LobbyMan::onauthentication(LobbyApiMsgT *)` | 92.36% | **MATCH 2026-12-18** (SGI construct() in bxlist.h, see the section above). Earlier: improved, 96.10% (was 92.36%): `inline` removed (as onReceiveMessage). Left: the loop-invariant addresses (the spam buffer, accountname, the account strings) get other saved registers and spill slots. An event-type local gave 90.87%. Same behaviour |
 | online/lobbyman | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | 88.64% | MATCH: `inline` removed; the event type is an `int event` local (as onReceiveMessage), which gives the allocation that differs from onuserlistupdate's |
 | path/patheditmenu | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | 93.27% | MATCH: the texts are filled with cTextMenuItem::settext (the source pointer is read before the `Text[0] = 0` store) |

@@ -36,6 +36,7 @@ import unit_link_check as C
 ROOT = D.ROOT
 TABLE = os.path.join(ROOT, "config", "linked_cxx_sections.txt")
 FILE_DELTA = 0x00100000 - 0x1000
+GP = 0x004A30F0
 BSS = (".sbss", ".bss")
 offsets = collections.defaultdict(set)     # section -> offsets the code references (from section_bases)
 
@@ -131,7 +132,8 @@ def sdata_items(cobj, idx, retail, name=".sdata", own=None):
     section's symbols and at the offsets the code refers to; every reference into an item must give the same base
     and retail must hold the item's bytes there (relocated words aside). Returns (lines, problem)."""
     data = cobj.data[idx]
-    starts = {0} | {y["st_value"] for y in cobj.syms if y["st_shndx"] == idx and y["st_info"]["type"] != "STT_SECTION"}
+    symstarts = {y["st_value"] for y in cobj.syms if y["st_shndx"] == idx and y["st_info"]["type"] != "STT_SECTION"}
+    starts = {0} | symstarts
     refs = item_refs[name]
     # a reference into the middle of a string (its tail, shared as a shorter string) isn't an item: EE GCC aligns
     # every small-data and read-only item to 4 at least
@@ -144,6 +146,12 @@ def sdata_items(cobj, idx, retail, name=".sdata", own=None):
         end = starts[k + 1] if k + 1 < len(starts) else len(data)
         bases = {ta - (o - start) for o, tas in refs.items() if start <= o < end for ta in tas}
         if own is not None:
+            if not bases and name == ".sdata" and start not in symstarts and data[start:end].strip(b"\0"):
+                # an unreferenced string literal with no symbol: it leaves the unit's range (see same_bytes)
+                at = same_bytes(data[start:end], retail)
+                if at is not None:
+                    lines.append((f"{name}.{start:#x}", at, end - start, at, start))
+                continue
             # only the items retail has outside the unit's own range move (the others stay in the section)
             if len(bases) != 1 or any(a <= next(iter(bases)) < a + n for a, n in own):
                 continue
@@ -168,8 +176,27 @@ def sdata_items(cobj, idx, retail, name=".sdata", own=None):
             lines.append((f"{name}.{first:#x}", base - (start - first), start - first, base - (start - first), first))
         lines.append((f"{name}.{start:#x}", base, end - start, base, start))
     if lead and not lines:
-        return [], f"{name}: no item is referenced"
+        # nothing referenced at all: only unreferenced string literals with no symbol can still go somewhere
+        for start, end in lead:
+            at = same_bytes(data[start:end], retail) if name == ".sdata" and start not in symstarts else None
+            if at is None:
+                return [], f"{name}: no item is referenced"
+            lines.append((f"{name}.{start:#x}", at, end - start, at, start))
     return [line[:3] for line in lines], None
+
+
+def same_bytes(item, retail):
+    """Where retail's small data holds the bytes of an unreferenced string literal with no symbol, a header
+    inline's that the unit's code doesn't use (fe/ovstates.h's " ": retail's fe unity units hold it twice for all of
+    fe). EE GCC 2.95 emits the literals of every inline body it parses; retail's units don't have these. Nothing
+    addresses the item and its section is unloaded (INFO), so it only has to go somewhere outside the unit's range.
+    REVISIT with the header-literal problem (docs/notes/unit_link.md)."""
+    lit = item.rstrip(b"\0") + b"\0"
+    lo, hi = GP - 0x8000 - FILE_DELTA, GP + 0x8000 - FILE_DELTA
+    at = retail.find(lit, lo, hi)
+    while at >= 0 and (at % 4 or retail[at - 1:at] != b"\0"):
+        at = retail.find(lit, at + 1, hi)
+    return at + FILE_DELTA if at >= 0 else None
 
 
 # section (.sdata, .rodata) -> offset -> retail addresses the code's references give

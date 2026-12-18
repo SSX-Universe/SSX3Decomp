@@ -2717,8 +2717,6 @@ inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 // A message from another player. Unless the sender is blocked: joins the subject and body, formats the time,
 // stores the message, drops an older message from the same sender when getMessageCount says there are too many
 // (over 30), and posts event 0x109.
-// 98.52%: the hoisted %hi of the two allocation tags land in swapped saved registers: the string labels are
-// numbered differently from retail's unity unit (docs/problematic_functions.md).
 // Not inline: retail has it at its place in the file, not among the unit's linkonce copies.
 void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
 {

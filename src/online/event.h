@@ -176,84 +176,9 @@ struct tChallengeEvent : public online::Event {
 
 
 
-// Out-of-line copies in inline/event_267E18, event_268158 and event_268460 (#pragma implementation). They
-// use string literals (the allocation tags), so the real build (which links every function from asm) only
-// gets the declarations (docs/data_sections.md).
-#ifdef SKIP_ASM
-#include "bx/memman.h"
-
-inline online::Event* online::Event::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) Event(*this);
-}
-
-inline online::Event* online::ErrorEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) ErrorEvent(Error);
-}
-
-inline online::Event* online::BuddyErrorEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) ErrorEvent(Error);
-}
-
-inline online::Event* online::NetErrorEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) NetErrorEvent(Error);
-}
-
-inline online::Event* online::NewsEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) NewsEvent(Text);
-}
-
-inline online::Event* online::AcctTooYoungEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) AcctTooYoungEvent(Age);
-}
-
-inline online::Event* online::AcctLockedEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) AcctLockedEvent(Date, Intro);
-}
-
-inline online::Event* online::FindPlayerEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) FindPlayerEvent(Persona, Room, Online, Address, Stats);
-}
-
-inline online::Event* online::PingEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) PingEvent(Text, Ping);
-}
-#endif
-
-
-// Out-of-line copies in inline/event_267E18 (#pragma implementation).
-// These use string literals, static data or other headers, so the real build (which links every function
-// from asm) only gets the declarations (docs/data_sections.md).
-#ifdef SKIP_ASM
-inline online::Event* online::ChatEvent::clone() const
-{
-    return new ("ChatEvent", 0x20000000, 0) ChatEvent(Name, Text);
-}
-
-inline online::Event* online::tDownEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tDownEvent(Text);
-}
-#endif
-
-
-// Out-of-line copies in inline/event_268790 (#pragma implementation).
-// These use string literals, static data or other headers, so the real build (which links every function
-// from asm) only gets the declarations (docs/data_sections.md).
-#ifdef SKIP_ASM
-inline online::Event* online::tUserInfoEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0)
-        tUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Stats);
-}
-#endif
+// The clone() bodies are in online/eventinline.h: they hold the "NetEvent" / "ChatEvent" allocation tags, and
+// EE GCC 2.95 writes the string literals of every inline body it parses into the unit's .rodata. Retail has those
+// strings only in the units that emit the clone copies (network/gamecomm's range, after its own strings), not in
+// every unit that includes this header (fe/festatenetbase.h, online/lobbyman.h, online/setupman.h).
 
 #endif /* ONLINE_EVENT_H */

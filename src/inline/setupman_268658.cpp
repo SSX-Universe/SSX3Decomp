@@ -6,6 +6,9 @@
 #include "online/eventinline.h"
 #endif
 #include "online/setupman.h"
+#ifdef SKIP_ASM
+#include "online/setupmaninline.h"
+#endif
 
 INCLUDE_ASM("inline/setupman_268658", _$_14tSetupRowEvent);
 
