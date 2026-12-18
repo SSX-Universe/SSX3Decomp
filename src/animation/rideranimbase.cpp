@@ -1553,6 +1553,15 @@ tAIAnimID cRiderAnimBase::playBlendIn(cAnimSequencer* pSeqr, cAnimSequence* pSeq
 }
 #endif
 
+#ifdef SKIP_ASM
 const char* kRiderSequencerNames[kSEQR_Num] = {
     "GraftCycle", "Graft", "Body", "HeadRel2nd", "TorsoRel2nd", "LegsRel2nd",
 };
+#else
+// The asm build already has the four long names in D_0048A4E0 ("Sequencers" and then these), included above;
+// literals would put them in .rodata a second time (the PAL asm build links this object).
+extern char D_0048A4E0[];
+const char* kRiderSequencerNames[kSEQR_Num] = {
+    D_0048A4E0 + 0x10, "Graft", "Body", D_0048A4E0 + 0x20, D_0048A4E0 + 0x30, D_0048A4E0 + 0x40,
+};
+#endif

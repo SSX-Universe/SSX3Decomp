@@ -15,7 +15,14 @@ How addresses are mapped:
     functions PAL changed.
   - Data: the matched function pairs give address pairs, from lui/%lo pairs, $gp offsets and jal targets.
     A data address with no direct reference takes the shift of the closest referenced address below it.
+  - Data symbols get a size (to the next symbol, at most NTSC's: the next label in NTSC's asm/), so a data word
+    that only looks like a pointer can't split a symbol in the PAL split.
+  - config/<version>/port_overrides.txt covers the rest: changed functions to place, version-only functions, data
+    and units, and splat attributes (see read_overrides).
+Needs the NTSC link (out/SLUS_207.72.elf) and NTSC's splat output (asm/) from a regular NTSC configure.
 The NTSC config stays the source of truth: rerun this after changing config/ssx3_us.yaml or symbol_addrs.txt.
+The PAL builds link every unit from its INCLUDE_ASM build, so a config/linked_cxx.txt unit's asm build (data
+under `#ifndef SKIP_ASM`, INCLUDE_RODATA) must still give retail's bytes even though NTSC links its C++.
 """
 import bisect, difflib, os, re, struct, subprocess, sys
 from collections import Counter, defaultdict
@@ -73,6 +80,10 @@ def sext(x):
     return x - 0x10000 if x & 0x8000 else x
 
 
+ABSOLUTE = set()                           # names the NTSC link defines only as linker PROVIDEs (nm type A)
+CODE_ADDRS = set()                         # addresses of compiled or asm functions (nm t, T, W, V)
+
+
 def ntsc_symbols():
     out = subprocess.check_output(["mips-linux-gnu-nm", "-n", NTSC_ELF], text=True)
     syms = []
@@ -83,6 +94,10 @@ def ntsc_symbols():
         # their C++ refers to are PROVIDEd by the linker script (A; skip splat's own absolute ones like main_BSS_SIZE).
         if len(p) == 3 and (p[1] in "TDBWV" or p[1] == "A" and 0x100000 <= int(p[0], 16) < 0x2000000):
             syms.append((int(p[0], 16), p[2]))
+            if p[1] == "A":
+                ABSOLUTE.add(p[2])
+        if len(p) == 3 and p[1] in "tTWV":
+            CODE_ADDRS.add(int(p[0], 16))
     # A linked_cxx.txt unit's object has no symbol for the retail labels its INCLUDE_ASM/INCLUDE_RODATA lines name
     # (its strings and tables are the compiler's local labels), but the PAL asm build needs them: take them from
     # config/symbol_addrs.txt, and splat's address names (D_0045A600, jtbl_, func_) from the include lines.
@@ -99,12 +114,28 @@ def ntsc_symbols():
                 for n, a in re.findall(r"INCLUDE_(?:ASM|RODATA)\([^,]+,\s*((?:D|jtbl|func)_([0-9A-F]{8}))\)", text):
                     if n not in have:
                         extra[n] = int(a, 16)
+                # Data the C++ defines under `#ifndef SKIP_ASM` with splat's name (`char D_004A1358[] = "spc";`):
+                # a linked unit's compiled object keeps it as a local literal, but the PAL asm build defines it.
+                for n, a in re.findall(r"\b(D_([0-9A-F]{8}))\s*(?:\[[^\]]*\])*\s*=", text):
+                    if n not in have:
+                        extra[n] = int(a, 16)
     # A linked unit's static-init stub keeps GCC's `_GLOBAL_$I$<file>` name next to the retail name the link gives
     # it (scripts/rename_static_init.py); the INCLUDE_ASM lines use the retail name, so drop GCC's.
     named = {a for a, n in syms if not n.startswith("_GLOBAL_$")}
     syms = [(a, n) for a, n in syms if not (n.startswith("_GLOBAL_$") and a in named)]
     taken = {a for a, _n in syms}            # an address the ELF already names keeps that name
     return sorted(syms + [(a, n) for n, a in extra.items() if a not in taken])
+
+
+def ntsc_data_labels():
+    """Sorted NTSC addresses of every data label in NTSC's splat output (asm/, from the NTSC configure)."""
+    out = set()
+    for root, _d, files in os.walk(os.path.join(ROOT, "asm")):
+        for f in files:
+            if f.endswith(".s"):
+                text = open(os.path.join(root, f), encoding="utf-8", errors="replace").read()
+                out.update(int(a, 16) for a in re.findall(r"dlabel \S+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})", text))
+    return sorted(out)
 
 
 def gp_value(exe):
@@ -323,6 +354,15 @@ class Mapper:
 
     def __call__(self, addr):
         sec = self.ntsc.section_of(addr)
+        if sec is None:
+            # Padding between two sections (splat's lit4 entry runs to .sdata): keep the distance from the end of
+            # the section before it. Left as is, the NTSC address would name some other PAL datum.
+            below = [s for s in self.ntsc.sections if s[1] and s[1] + s[3] <= addr < s[1] + s[3] + 0x100]
+            if below:
+                s = max(below, key=lambda s: s[1])
+                end = self(s[1] + s[3] - 4)
+                if end is not None:
+                    return end + 4 + addr - (s[1] + s[3])
         if sec is not None and sec[0] in self.CONTENT:
             p = self.content(addr)
             if p is self.REMOVED:
@@ -349,17 +389,32 @@ MARKER = re.compile(r"_(ROM_START|ROM_END|VRAM|VRAM_END|DATA_START|DATA_END|DATA
 
 
 def read_overrides(ver):
-    """config/<ver>/port_overrides.txt: `name = 0xADDR` places an NTSC function (or adds a PAL-only one),
-    `name = removed` drops one. Used for the changed code the automatic mapping can't place."""
+    """config/<ver>/port_overrides.txt, for what the automatic mapping can't do:
+      `name = 0xADDR`        places an NTSC function, or adds a version-only function (`func_`-less names and
+                             `func_EU_` are code) or datum (a name starting with `D_`);
+      `name = removed`       drops an NTSC function;
+      `name += attr ...`     appends splat attributes to the symbol's line (`can_reference:False` on data splat
+                             would otherwise read as pointers);
+      `segment = 0xADDR type path`  inserts a yaml subsegment at that address (a unit only this version has).
+    Returns ({name: addr or None}, {name: attrs}, [(addr, type, path)])."""
     path = os.path.join(ROOT, "config", ver, "port_overrides.txt")
-    out = {}
+    out, attrs, segments = {}, {}, []
     if os.path.exists(path):
         for line in open(path, encoding="utf-8"):
             line = line.split("//")[0].strip()
-            if line:
-                name, val = (x.strip() for x in line.split("=", 1))
+            if not line:
+                continue
+            if "+=" in line:
+                name, val = (x.strip() for x in line.split("+=", 1))
+                attrs[name] = (attrs.get(name, "") + " " + val).strip()
+                continue
+            name, val = (x.strip() for x in line.split("=", 1))
+            if name == "segment":
+                addr, typ, unit = val.split()
+                segments.append((int(addr, 16), typ, unit))
+            else:
                 out[name] = None if val == "removed" else int(val, 16)
-    return out
+    return out, attrs, segments
 
 
 def place_changed(funcs, code, unmatched, names, overrides, ends):
@@ -420,12 +475,24 @@ def main():
         names.setdefault(a, n)
     tva, tw = ntsc.words(".text")
     tend = tva + len(tw) * 4
-    funcs = sorted({a for a, n in syms if tva <= a < tend})
+    # A PROVIDEd name in .text with no function at its address is a label inside one (func_003CCA38, the inner
+    # entry of hand-written decodexac; D_ DMA-call targets): not a function boundary. Data labels keep their name,
+    # inner func_ labels are left to splat (a declared symbol would split the function in the PAL asm).
+    real = {a for a, n in syms if n not in ABSOLUTE or a in CODE_ADDRS}
+    syms = [(a, n) for a, n in syms if not (tva <= a < tend and a not in real and n.startswith("func_"))]
+    funcs = sorted({a for a, n in syms if tva <= a < tend and a in real})
     ends = funcs[1:] + [tend]
     code, unmatched = map_code(ntsc, pal, funcs)
     gp_n, gp_p = gp_value(ntsc), gp_value(pal)
     pairs = address_pairs(ntsc, pal, code, funcs, gp_n, gp_p)
-    overrides = read_overrides(ver)
+    overrides, override_attrs, new_segments = read_overrides(ver)
+    # An override wins over the automatic match: two small functions with the same masked words (prepause and
+    # postpause differ only in their jal target) can be matched the wrong way round.
+    for f in funcs:
+        if names[f] in overrides and f in code:
+            del code[f]
+            unmatched.append((f, ends[funcs.index(f)]))
+    unmatched.sort()
     placed, problems = place_changed(funcs, code, unmatched, names, overrides, ends)
 
     def code_ptr(a):
@@ -487,6 +554,7 @@ def main():
         if m:
             attrs[m.group(1)] = m.group(2).strip()
     changed = {names[s] for s, _e in unmatched}
+    ntsc_addr = {n: a for a, n in syms}
     out, seen, seen_addr = [], set(), set()
     for a, n in syms:
         if MARKER.search(n) or n in seen or n.startswith("."):
@@ -500,8 +568,35 @@ def main():
             extra = re.sub(r"\s*size:0x[0-9A-Fa-f]+", "", extra)
         out.append((p, f"{n} = 0x{p:08X}; {extra}".rstrip()))
     for n, a in pal_only.items():
-        out.append((a, f"{n} = 0x{a:08X}; //type:func"))
+        out.append((a, f"{n} = 0x{a:08X};" + ("" if n.startswith("D_") else " //type:func")))
     out.sort()
+    # Every data symbol gets its size, up to the next symbol. Splat makes a symbol wherever a data word or a
+    # lui/%lo pair seems to point, and a word that isn't a pointer ("DBG\0" in be/belibrary's .data is 0x00474244)
+    # hits a different place in each version: in NTSC it was the start of a symbol anyway, in PAL it splits one
+    # and the rest of it is lost. A sized symbol keeps such an address inside it (the reference becomes sym + n).
+    # The size is never more than the NTSC one, to the next label of NTSC's splat output (asm/): a jump table
+    # splat moved into a function's asm has no symbol here, and swallowing it would move the string before it
+    # into that function's file too.
+    labels = ntsc_data_labels()
+    sized = (".data", ".rodata", ".sdata", ".lit4", ".lit8", ".gcc_except_table")
+    for i, (a, line) in enumerate(out):
+        sec = pal.section_of(a)
+        if "type:func" in line or "size:" in line or sec is None or sec[0] not in sized or i + 1 == len(out):
+            continue
+        nxt = out[i + 1][0]
+        if not (nxt > a and pal.section_of(nxt) == sec):
+            continue
+        size = nxt - a
+        n = ntsc_addr.get(line.split(" =", 1)[0])
+        if n is not None:
+            j = bisect.bisect_right(labels, n)
+            if j < len(labels):
+                size = min(size, labels[j] - n)
+        out[i] = (a, line + (" " if "//" in line else " //") + f"size:0x{size:X}")
+    for i, (a, line) in enumerate(out):
+        n = line.split(" =", 1)[0]
+        if n in override_attrs:
+            out[i] = (a, line + (" " if "//" in line else " //") + override_attrs[n])
     with open(os.path.join(outdir, "symbol_addrs.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(line for _a, line in out) + "\n")
 
@@ -560,6 +655,13 @@ def main():
                 line = f"{m.group(1)}0x{new:x}{m.group(3)}"
                 prev_rom, prev_ntsc = new, rom
         lines.append(line)
+    # Units only this version has (port_overrides `segment =`), after the last entry that starts before them.
+    for vram, typ, unit in new_segments:
+        rom = pal.vram_to_rom(vram)
+        at = max(i for i, l in enumerate(lines) if (m := re.match(r"^\s*- \[0x([0-9A-Fa-f]+),", l))
+                 and int(m.group(1), 16) <= rom)
+        indent = re.match(r"^(\s*)", lines[at]).group(1)
+        lines.insert(at + 1, f"{indent}- [0x{rom:x}, {typ}, {unit}]  # {ver} only (port_overrides.txt)")
     with open(os.path.join(outdir, f"ssx3_{ver}.yaml"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"# Generated by scripts/pal_port.py {ver} --write from config/ssx3_us.yaml. Don't edit by hand.\n"
                  + "\n".join(lines))

@@ -817,6 +817,10 @@ INCLUDE_RODATA("fe/festatenetconfig", D_00463F70);
 
 INCLUDE_RODATA("fe/festatenetconfig", D_00463F88);
 
+#ifndef VERSION_US // PAL's readNetSettings adds the network adaptor entry by string ID: "kT_200NetworkAdapter"
+INCLUDE_RODATA("fe/festatenetconfig", D_EU_00463BB8);
+#endif
+
 INCLUDE_RODATA("fe/festatenetconfig", D_00463F98);
 
 INCLUDE_RODATA("fe/festatenetconfig", D_00463FB0);

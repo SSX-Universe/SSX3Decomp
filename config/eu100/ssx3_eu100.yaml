@@ -1015,6 +1015,7 @@ segments:
       - [0x2e3b70, cpp, realcore/file/ps2/filedev]
       - [0x2e40d8, c, realcore/file/ps2/cdvd]
       - [0x2e5508, cpp, realcore/system/cmn/realexit]
+      - [0x2e5640, cpp, realcore/system/ps2/addtimer]  # eu100 only (port_overrides.txt)
       - [0x2e56d8, cpp, realcore/system/ps2/inittmr]
       - [0x2e5a80, cpp, realcore/system/cmn/timer]
       - [0x2e5c00, cpp, realcore/system/ps2/threads]

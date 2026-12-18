@@ -18,7 +18,11 @@ char D_004A2EC8[] = "DNASMAN";
 char D_004A2ED0[] = " ";
 #endif
 int gOverlayBigHandle = -1; // the handle of slusovf.big
+#ifdef VERSION_US
 tDNASKey gDNASAuthKey = { { (int)0xA0AC7CF6, 0x55A0E8E6 } };
+#else
+tDNASKey gDNASAuthKey = { { (int)0xEE77B10B, (int)0xCF7A5457 } }; // PAL's own DNAS title key
+#endif
 #ifndef SKIP_ASM
 char D_004A2EE0[] = "ElfData";
 #endif

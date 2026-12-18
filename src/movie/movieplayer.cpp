@@ -8,6 +8,11 @@
 
 // The empty allocation name of the header's inline allocator (an array, so its code addresses it absolutely).
 char D_004A2E98[] = "";
+#ifndef VERSION_US
+// PAL's startPlay passes -0.0f (with two 0.0f) to the video driver's first virtual; its .sdata word follows
+// m_isPlaying (0x004A27FC in PAL v1.00), which the asm build leaves to the linker.
+float D_EU_004A2800 __attribute__((aligned(8))) = -0.0f;
+#endif
 
 INCLUDE_ASM("movie/movieplayer", SetDefaults__17tMoviePlayOptions);
 #ifdef SKIP_ASM

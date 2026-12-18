@@ -35,6 +35,11 @@ void TIMER_reset(void); // clears the tick bookkeeping
 void TIMER_settimeout(int ticks);
 void TIMER_waittimeout(void);
 int TIMER_testtimeout(void);
+#ifndef VERSION_US
+// PAL only (realcore/system/ps2/addtimer; PSP names): add or remove one of the eight tmrsub client functions.
+void TIMER_addtask(void (*func)(void));
+void TIMER_removetask(void (*func)(void));
+#endif
 }
 
 #endif /* REALTIMER_H */
