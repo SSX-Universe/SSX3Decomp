@@ -164,20 +164,21 @@ def sdata_items(cobj, idx, retail, name=".sdata", own=None):
         if own is not None:
             literal = start not in symstarts
             size = len(data[start:end].split(b"\0")[0]) + 1 if literal else (symsize.get(start) or end - start)
-            here = (cursor + (7 if literal else 3)) & ~(7 if literal else 3)
-            stays = name == ".sdata" and all(data[start + i] == retail[here - FILE_DELTA + i]
+            here = (cursor + (7 if literal else 3)) & ~(7 if literal else 3) if cursor is not None else None
+            stays = here is not None and name == ".sdata" and all(data[start + i] == retail[here - FILE_DELTA + i]
                                              for i in range(size) if start + i not in reloc)
             if not bases and name == ".sdata" and literal and data[start:end].strip(b"\0"):
                 # an unreferenced string literal with no symbol: it leaves the unit's range (see same_bytes)
                 at = same_bytes(data[start:end], retail) if not stays else None
                 if at is not None:
                     lines.append((f"{name}.{start:#x}", at, end - start, at, start))
-                else:
+                elif here is not None:
                     cursor = here + size
                 continue
             # only the items retail has outside the unit's own range move (the others stay in the section)
             if len(bases) != 1 or any(a <= next(iter(bases)) < a + n for a, n in own) or stays:
-                cursor = (next(iter(bases)) if len(bases) == 1 and not stays else here) + size
+                if cursor is not None:
+                    cursor = (next(iter(bases)) if len(bases) == 1 and not stays else here) + size
                 continue
         elif not bases:
             # unreferenced (a header-inline literal the unit's code doesn't use): it follows the item before it

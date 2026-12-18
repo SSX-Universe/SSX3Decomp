@@ -783,3 +783,13 @@ inline/plants_3964C8
 main/gamestate
 fe/fememcard
 decoder/ps2/rcmp_ps2_sony_codec_chunk_types
+inline/handplantmotion_141320
+inline/uiengine_1411A8
+inline/rider_140738
+inline/wipeoutcontrol_142228
+inline/festateoptions_1DE9F8
+inline/radarriderinfo_21CB70
+inline/menu_2D39F8
+render/ps2glow
+inline/uilistbox_3A65A0
+inline/uiscreen_3A5F60
