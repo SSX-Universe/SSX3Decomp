@@ -42,6 +42,7 @@
 
 // The PS2 display modes (EnumerateDisplayModes names them at startup). PSP name: the PSP's EnumerateDisplayModes
 // keeps its own table as the function-local static "modes".
+#ifdef VERSION_US
 tDisplayMode modes[8] = {
     { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 0 },
     { {0}, 0x200, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT24, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 0 },
@@ -52,6 +53,19 @@ tDisplayMode modes[8] = {
     { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 0, 1 },
     { {0}, 0x280, 0x1C0, 0x200, 0x1C0, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 0, 1 },
 };
+#else
+// PAL: 512 lines instead of 448, and the 640-wide modes are interlaced too.
+tDisplayMode modes[8] = {
+    { {0}, 0x200, 0x200, 0x200, 0x200, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x200, 0x200, 0x200, SCE_GS_PSMCT24, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x200, 0x200, 0x200, SCE_GS_PSMCT16, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x200, 0x200, 0x200, 0x200, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 0 },
+    { {0}, 0x280, 0x200, 0x200, 0x200, SCE_GS_PSMCT24, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 1 },
+    { {0}, 0x280, 0x200, 0x200, 0x200, SCE_GS_PSMCT24, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 1 },
+    { {0}, 0x280, 0x200, 0x200, 0x200, SCE_GS_PSMCT16, SCE_GS_PSMCT32, SCE_GS_PSMZ24, 1, 1 },
+    { {0}, 0x280, 0x200, 0x200, 0x200, SCE_GS_PSMCT16, SCE_GS_PSMCT24, SCE_GS_PSMZ24, 1, 1 },
+};
+#endif
 int D_0044B960[24] = {0}; // unreferenced zeros after the modes
 unsigned int kVif1ResetQword[4] = {0x6008000, 0, 0, 0};
 

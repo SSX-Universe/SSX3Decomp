@@ -1,0 +1,48 @@
+// Changed code scripts/pal_port.py can't place by itself (see its docstring). name = PAL v2.00 address, or removed.
+// The same changes as PAL v1.00 (config/eu100/port_overrides.txt), at v2.00's addresses.
+// NTSC's two string getters became two larger functions (0x138 bytes each) that pick one of five strings by language.
+getLanguageCode__Fv = 0x00258D10
+getCountryCode__Fv = 0x00258E48
+// bx/ps2main: PAL dropped callWithFpuSaved and changed init and purge (they call TIMER_addtask/removetask);
+// prepause (calls tVu0State::restore) and postpause (save) differ only in their jal target.
+callWithFpuSaved__FiPvT1 = removed
+init__16cPS2ExecutionMani = 0x0031A270
+purge__16cPS2ExecutionMan = 0x0031A490
+prepause__16cPS2ExecutionMan = 0x0031A538
+postpause__16cPS2ExecutionMan = 0x0031A578
+// PAL's realcore addtimer unit (PSP names), between realexit and inittmr.
+TIMER_addtask = 0x003E46E0
+TIMER_removetask = 0x003E4740
+segment = 0x003E46E0 cpp realcore/system/ps2/addtimer
+// The .data MIPS routine whose words only look like pointers (see config/eu100/port_overrides.txt).
+D_00455250 += can_reference:False
+// cFEMemCard: v2.00 emits isNextMCPressed/isPrevMCPressed in fe/fememcard (before updateSkip), not in
+// inline/fememcard_1DDD28; the rest of that inline unit moves up 0x20 (stubs too alike to place by themselves).
+isNextMCPressed__10cFEMemCard = 0x001D9418
+isPrevMCPressed__10cFEMemCard = 0x001D9428
+isFormatPressed__10cFEMemCard = 0x001DDE10
+callbackIsRetryPressed__10cFEMemCard = 0x001DDE20
+isActive__10cFEMemCard = 0x001DDE30
+onCreateScreen__10cFEMemCard = 0x001DDE40
+onMenuGainFocus__10cFEMemCardP8cUIGroup = 0x001DDE48
+onWidgetEvent__10cFEMemCardP8cUIThingUi = 0x001DDE50
+displayStatus__10cFEMemCard = 0x001DDE58
+updateDone__10cFEMemCard = 0x001DDE60
+hideActionButtons__10cFEMemCardb = 0x001DDE68
+hideDeleteButton__10cFEMemCardb = 0x001DDE70
+hideMainButton__10cFEMemCardbT1 = 0x001DDE78
+__10cFEMemCard = 0x001DDE80
+// v2.00-only overrides of cUIState virtuals that just call the base (vtable slots 0x64 onUpdate, 0x7C onRender2D).
+onUpdate__15cFEStateOptions = 0x001DDFB0
+onRender2D__23cFEStateOptionsSaveLoad = 0x001DE1D8
+onRender2D__16cFEStateMainMenu = 0x001DE7F8
+// PAL-only data (named by their PAL v1.00 address, see config/eu100/port_overrides.txt).
+D_EU_00463BB8 = 0x00463C38
+D_EU_004A2800 = 0x004A2880
+// cFEStateOptions gets a non-inline onRender2D (calls cUIState's) in fe/festateoptions, before onWidgetEvent.
+onRender2D__15cFEStateOptions = 0x001889F0
+onWidgetEvent__15cFEStateOptionsP8cUIThingUi = 0x00188A10
+// cOVState_RIVAL_PREEVENT::onGainTransition has a new help string ahead of "kT_HELPBeatPostedScore"; the content
+// diff put that string's NTSC name on the new one.
+D_EU200_0046FD40 = 0x0046FD40
+D_00470080 = 0x0046FD58

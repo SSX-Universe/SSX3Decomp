@@ -40,10 +40,12 @@ extern char D_004A2B30[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2AB8[] = "FELoad";
+#ifdef VERSION_US // the progressive-scan screens' strings, which PAL removed with them
 char D_004A2AC0[] = "Title";
 char D_004A2AC8[] = "yes";
 char D_004A2AD0[] = "no";
 char D_004A2AD8[] = "supopup";
+#endif
 char D_004A2AE0[] = "moby";
 char D_004A2AE8[] = "kaori";
 char D_004A2AF0[] = "allegra";
@@ -57,7 +59,11 @@ char D_004A2B28[] = "viggo";
 char D_004A2B30[] = "_flat";
 #endif
 const char* D_004A2B38 = D_004A2B30;
-const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x18;
+#ifdef VERSION_US
+const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x18; // after "cFEStateProgressive"
+#else
+const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x10; // PAL has "cFEStateMemCard" before it
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2B40[] = "ARA1";

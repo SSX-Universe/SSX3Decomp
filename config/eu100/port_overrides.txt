@@ -3,11 +3,25 @@
 // one of five strings by language.
 getLanguageCode__Fv = 0x00258C70
 getCountryCode__Fv = 0x00258DA8
-// bx/ps2main block: PAL dropped func_0031A490 and changed the next three.
+// bx/ps2main block: PAL dropped callWithFpuSaved and changed init and purge (they call TIMER_addtask/removetask).
+// prepause and postpause are unchanged but differ only in their jal target (tVu0State restore/save), so the
+// automatic match swaps them.
 callWithFpuSaved__FiPvT1 = removed
 init__16cPS2ExecutionMani = 0x0031A1D8
 purge__16cPS2ExecutionMan = 0x0031A3F8
-postpause__16cPS2ExecutionMan = 0x0031A4A0
-// PAL-only functions (named by their PAL v1.00 address).
-func_EU_003E4640 = 0x003E4640
-func_EU_003E46A0 = 0x003E46A0
+prepause__16cPS2ExecutionMan = 0x0031A4A0
+postpause__16cPS2ExecutionMan = 0x0031A4E0
+
+// PAL's TIMER_addtask/TIMER_removetask (realcore addtimer.cpp in the PSP map: PSP has them in their own object,
+// addtimer.cpp.obj, next to inittmr). They add and remove a function in inittmr's tmrsub[8]; NTSC doesn't have
+// the unit. PAL's cPS2ExecutionMan::init/purge call them. Their own unit, between realexit and inittmr.
+TIMER_addtask = 0x003E4640
+TIMER_removetask = 0x003E46A0
+segment = 0x003E4640 cpp realcore/system/ps2/addtimer
+// PAL-only data, named by their PAL v1.00 address. readNetSettings lists the network adaptor by string ID.
+D_EU_00463BB8 = 0x00463BB8
+// PAL's startPlay passes this -0.0f to the video driver (an .sdata word after cMoviePlayer::m_isPlaying).
+D_EU_004A2800 = 0x004A2800
+// MIPS code kept as data in .data (an IOP/EE routine copied at run time): its words aren't pointers, but some
+// look like PAL rodata addresses (0x00461024 = `and $v0, $v0, $a2`).
+D_00455250 += can_reference:False

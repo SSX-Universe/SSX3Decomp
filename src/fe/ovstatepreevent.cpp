@@ -760,6 +760,10 @@ INCLUDE_RODATA("fe/ovstatepreevent", D_00470048);
 
 INCLUDE_RODATA("fe/ovstatepreevent", D_00470068);
 
+#ifdef VERSION_EU200 // v2.00's RIVAL_PREEVENT onGainTransition adds "kT_HELPMakeWayDnMtn"
+INCLUDE_RODATA("fe/ovstatepreevent", D_EU200_0046FD40);
+#endif
+
 INCLUDE_RODATA("fe/ovstatepreevent", D_00470080);
 
 INCLUDE_RODATA("fe/ovstatepreevent", D_00470098);

@@ -220,9 +220,6 @@ void cGameModeMan::restartHeat()
 }
 #endif
 
-#ifdef VERSION_US // vtable of the progressive-scan front-end state, which PAL removed
-#endif
-
 INCLUDE_ASM("main/gamemode", restorePreviousHeat__12cGameModeMan);
 #ifdef SKIP_ASM
 void cGameModeMan::restorePreviousHeat()
