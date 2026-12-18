@@ -11,12 +11,12 @@ Snapshot as of 2026-12-18.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,004 | 99.61% |
-| Partial | 55 | 0.39% |
+| Matching | 14,005 | 99.62% |
+| Partial | 54 | 0.38% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,977,148 of 3,135,756 bytes (94.94%).
+Code matched: 2,977,828 of 3,135,756 bytes (94.96%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -27,7 +27,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | File | Matching | Partial | Not started | Total |
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
-| `online/lobbyman` | 185 | 1 | 0 | 186 |
+| `online/lobbyman` | 186 | 0 | 0 | 186 |
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 135 | 0 | 0 | 135 |
@@ -14512,7 +14512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/lobbyman`
 
-185 matching, 1 partial, 0 not started (186 total)
+186 matching, 0 partial, 0 not started (186 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14650,6 +14650,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::onBuddyAdd(BuddyApiMsgT *)` | Matching | 100.00% | 176 |
 | `BuddyMan::onBuddyDelete(BuddyApiMsgT *)` | Matching | 100.00% | 176 |
 | `BuddyMan::onBuddySend(BuddyApiMsgT *)` | Matching | 100.00% | 8 |
+| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Matching | 100.00% | 680 |
 | `BuddyMan::addMessage(char const *, char const *, char const *)` | Matching | 100.00% | 552 |
 | `BuddyMan::addToRoster(char const *, int, int *)` | Matching | 100.00% | 480 |
 | `BuddyMan::addRosterEntry(char const *, int, int *, tBuddy *)` | Matching | 100.00% | 424 |
@@ -14701,7 +14702,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `openRaceConnection(void*, int, bool, int, int)` | Matching | 100.00% | 456 |
 | `closeRaceConnection(void*, int)` | Matching | 100.00% | 328 |
 | `cGameConnMan::update` | Matching | 100.00% | 832 |
-| `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | Partial | 98.52% | 680 |
 
 ### `online/setupman`
 
