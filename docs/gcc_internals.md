@@ -870,3 +870,84 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   gets a new pseudo after it. Two registers holding the same small constant in retail (fe/all_in_one_fe2: 1 in s8
   and again in s7) where ours has one points at a flush falling elsewhere, i.e. a different RTL length before it,
   not at the code around the constant. Count the non-note insns of the `.jump` dump (the CSE input) to find ours.
+
+## GCC 2.95 internals: what moves the pre-GCSE insn count
+
+Background is in docs/hard_partials_lessons.md section 3.8: GCSE's expression hash table has S = (n/2)|1 buckets,
+n being the insn count in the `-dF` (addressof) dump, and PRE numbers its temporaries in bucket order, so a
+function whose spill slots are rotated with otherwise identical code needs a different n. `scripts/rtl_gcse_hash.py`
+prints n and S for a function.
+
+## Construct catalogue (2026-12-18)
+
+Measured in a scratch unit with the real compiler (`-O2`, the project's C++ flags): each row compiles a base form
+and a variant as two functions, counts their insns in the addressof dump and compares the final asm text.
+"same" means the final code is identical. The harness takes a list of (base, variant) bodies; anything worth
+checking can be added the same way.
+
+n only counts insns that survive jump1 and cse1 (with its trivially-dead-insn sweep). Anything cse1 can copy-
+propagate or fold disappears before GCSE, so most spelling choices are invisible to n. What survives is a value
+that is **computed and then tested**: a comparison stored into a pseudo (an `scc` insn) that a later jump reads.
+cse1 keeps both; combine merges them into the branch long after GCSE.
+
+| Construct (base -> variant) | delta n | final code |
+|---|---|---|
+| **Equality test stored, then tested**: `if (a != b)` -> `bool r = a != b; if (r)` (also `int r`, or an inline `bool f() const { return a != b; }` in the `if`) | **+2** | same |
+| The same with `==` | +2 | same |
+| The same in a `while` condition (the loop test is duplicated by loop rotation) | **+4** | same |
+| `if (!o->same(k))` with `same()` an inline returning `a == b` | +2 | same |
+| `if (k == 0)` / `if (k)` -> `bool z = k == 0; if (z)` / `bool z = k != 0` | +1 | same |
+| Pointer test through a bool: `bool has = p != 0; if (has)`, or an inline `bool hasP() const { return p != 0; }` | +1 | same |
+| `int same = 0; if (a == b) same = 1; if (same)` | +4 | same |
+| `switch (a - b) { case 0: ... }` for `if (a == b)` | +1 | same |
+| `if (a == b) return true; return false;` -> for `return a == b;` (also `!=`, `>=`) | +1 | same |
+| ... the same for `<` | +2 | same |
+| Inline bool member over an int member (`bool isSet() const { return flags != 0; }`) in an `if` | +1 | same |
+| Inline `bool hasFlag(int m) const { return (flags & m) != 0; }` in an `if` | +1 | same |
+| Float compare passed as a bool argument: `use(a < b)` -> `use((a < b) != 0)` | +1 | same |
+| `<` stored in a bool or tested through an inline (`bool r = a < b; if (r)`) | 0 | same |
+| `>=` stored in a bool / through an inline | +1 | changes (one more insn) |
+| Float compare stored in a bool and tested (`bool r = t < f; if (r)`, inline `alive(t)`) | +3 | changes (+4 insns) |
+| A bool from `&&` of two equalities, stored and tested | +4 | changes |
+| `(a != b) == true`, `!!(a != b)`, `static_cast<bool>(a != b)`, `(c) ? true : false` | 0 | same |
+| `(a < b) != 0` in an `if`, `!(a < b)` vs `a >= b`, `== false` | 0 | same |
+| Accessor for a plain member (`getLife()`, `const int& lifeRef()`, `getNode()`, `self()->`) | 0 | same |
+| Inline wrapper that forwards (`fwd(k)` -> `clampi(k, 10)`), inline with an early return, default argument | 0 | same |
+| Inline taking a pointer, a `const T&` or an int by value; inline that copies its parameter to a local | 0 | same |
+| Inline taking a struct **by value** (`rdv(V4 v)`, `setV(V4 v)`) | +1 | changes (block copy) |
+| Struct returned by value (`V4 getV()`) or by const reference, then copied into a local | 0 | same |
+| `const` local, `const` member function, `this->`, `o->n += k` vs `o->n = o->n + k`, `++x` vs `x++`, `x += 1` | 0 | same |
+| `for` vs `while` vs `for (;;) { if (!c) break; }` vs guarded `do-while` | 0 | same |
+| A one-case `switch` for an `if`, int-to-float through a local, `short`/`unsigned char` promoted through a local | 0 | same |
+| `V4 p = V4(...) + q` vs `V4 p(V4(...) + q)`, `t4Vector a = t4Vector(...)` vs `t4Vector a(...)` | 0 | same |
+| `t4Vector(t3Vector(!v), 0)` (extra t3Vector copy, as the PSP debug build shows) | 0 | same |
+| `t3Vector::operator!` as eamath.h has it (named return value) vs returning constructed vectors in each branch | 0 | same |
+| The same with a plain `t3Vector result; ... return result;` | +1 | changes |
+| `operator!` written as `v * (1 / length)` / `return v;` | -2 | changes |
+| Local array of a type with an empty constructor (`E4 a[4]`) vs a POD array | +5 | changes (constructor loop) |
+| `new T[n]` of a type with an empty constructor vs POD | +8 | changes |
+| `if (p) delete[] p;` vs `delete[] p;` | 0 | same |
+| Struct assignment vs member-wise copy of a 16-byte vector | +7 | changes |
+| `v += w` vs `v = v + w` (t4Vector) | +3 | changes |
+| `m = t4Matrix(t4Matrix::Identity)` vs `m = t4Matrix::Identity` | +3 | changes |
+
+### What this means for the slot-rotation partials
+
+- Almost every honest respelling leaves n alone. The levers that move n without changing the code are all of
+  one kind: an integer equality (or a null test) whose truth value is **stored and then tested**, either in a
+  named `bool`/`int` local or through an inline function returning `bool`. Each such `if` adds 2 (1 for a test
+  against zero or a pointer), each such `while` adds 4. `<` comparisons add nothing; `>=` and float compares change
+  the code.
+- So when n is short by 1, 2 or 4, look in the PSP debug build and July 17 for an inline `bool` helper (it shows up
+  as a call in the PSP debug code) used in an `if`/`while` condition, or a named condition variable.
+- Placement doesn't matter for n (S depends only on the count), but the new pseudos renumber everything after
+  them; the PRE hash uses the base pseudo, so add the construct after the last base pseudo involved (in practice
+  anywhere after the parameters and the frame).
+- Confirmed on a real partial: **getFrameData (visualfx/avalanche) MATCHES** with
+  `bool moved = keyFrame != m_lastKeyFrame; if (moved) {` (n 546 -> 548, S 275). Not landed: the PSP debug code
+  tests the two values directly (`beq`), and a single-use bool local is a redundant temporary under the source
+  rules. Recorded in docs/problematic_functions.md.
+
+The harness is a short script: it writes the cases into `rtl_dumps/probe.cpp`, runs
+`scripts/rtl_dump.sh rtl_dumps/probe.cpp -dF`, counts `insn`/`jump_insn`/`call_insn` per function in the
+addressof dump and diffs the function bodies in the `.s` output with labels normalised.
