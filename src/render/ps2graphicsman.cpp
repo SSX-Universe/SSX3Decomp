@@ -1480,7 +1480,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>((qwords + 3) | VIF_DIRECT) << 32;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | static_cast<unsigned int>(VIF_DIRECT)) << 32;
         packet[4] = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
         packet[5] = SCE_GIF_PACKED_AD;
         packet[6] = 0x5B;
@@ -1514,7 +1514,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>((qwords + 3) | VIF_DIRECT) << 32;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | static_cast<unsigned int>(VIF_DIRECT)) << 32;
         packet[4] = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
         packet[5] = SCE_GIF_PACKED_AD;
         packet[6] = 0x4B;
@@ -1522,7 +1522,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         packet[8] = SCE_GIF_SET_TAG(numTriangles, 1, 0, 0, SCE_GIF_REGLIST, 6);
         packet[9] = 0x515151;
         packet += 10;
-        for (int i = 0; i < qwords; i++) {
+        for (int i = 0; i < numTriangles * 3; i++) {
             int index = triangles[i];
             t4Vector screen = *matrix * t4Vector(positions[index], 1.0f);
             screen /= screen.Vector.W;
