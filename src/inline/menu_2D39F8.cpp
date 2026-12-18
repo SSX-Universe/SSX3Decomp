@@ -1,13 +1,13 @@
 // Out-of-line copies of the inlines in menu.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/bxps2memcard_2D37D8. They come from util/menu.h (and one from opaquevirtual.h) through #pragma
+// follow inline/bxps2memcard_2D37D8. They come from util/menu.h (and one from util/consoleconfig.h) through #pragma
 // implementation; compareItems, util/menu's static qsort comparator, is emitted after them.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "menu.h"
-#pragma implementation "opaquevirtual.h"
+#pragma implementation "consoleconfig.h"
 #endif
 #include "util/menu.h"
-#include "visualfx/opaquevirtual.h"
+#include "util/consoleconfig.h"
 
 INCLUDE_ASM("inline/menu_2D39F8", zeroValue__9cMenuItem);
 
@@ -151,9 +151,9 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__14cGraphMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_10cErrorMenu);
 
-// A second out-of-line copy of cOpaqueVirtual's inline destructor (the first, visualfx/opaquevirtual, carries the
-// name); config/copy_names.txt gives this copy the retail placeholder name.
-INCLUDE_ASM("inline/menu_2D39F8", func_002D3FD8);
+// cPS2ConsoleConfig's implicit destructor (its vtable's slot, 0x00486798 + 0xC, points here); cConsoleConfig's
+// follows in inline/consoleconfig_2D4030.
+INCLUDE_ASM("inline/menu_2D39F8", _$_17cPS2ConsoleConfig);
 
 INCLUDE_ASM("inline/menu_2D39F8", compareItems__FPCvT0);
 #ifdef SKIP_ASM

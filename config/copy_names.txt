@@ -2,7 +2,6 @@
 # A second out-of-line copy of a header inline: only one copy can carry the real name in symbol_addrs.txt.
 inline/ps2gridmesh_396108 _$_13cVisualEffect func_00396160
 inline/uisound_3A4DA8 _$_17cUISoundInterface func_003A4DA8
-inline/menu_2D39F8 _$_14cOpaqueVirtual func_002D3FD8
 inline/uiscreen_3A5B98 __11tAttrScreen func_003A5CA8
 inline/uiicon_3A4DF0 __Q27cUIIcon9tAttrIcon func_003A4EB0
 inline/lobbyman_268890 _$_15cPrivateMessage func_002688E0
