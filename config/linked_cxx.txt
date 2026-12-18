@@ -737,3 +737,11 @@ fe/ovstateonlinechat
 online/setupman
 inline/setupman_269008
 inline/loadscreens_243AB8
+main/game
+fe/ovstatepause
+fe/festatememcard
+fe/festateprofile
+fe/ovstatepreevent
+fe/festateeventselect
+fe/ovstatemission
+fe/ovstateautosave
