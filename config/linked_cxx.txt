@@ -781,7 +781,6 @@ inline/wscripttask_30D420
 inline/rollermodifier_361C78
 inline/plants_3964C8
 main/gamestate
-fe/fememcard
 decoder/ps2/rcmp_ps2_sony_codec_chunk_types
 inline/handplantmotion_141320
 inline/uiengine_1411A8

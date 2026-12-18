@@ -394,7 +394,7 @@ error; none of these is the cut itself, the same differences are in obj/current)
   fe/all_in_one_fe2 are unity units (not tried).
 render/ps2graphicsman's matching code names `D_0` (VU1 micro address 0): config/linked_cxx_symbols.txt has it.
 
-2026-12-18 (round 8), 761 -> 792 (mechanisms in "Mechanism" above: plain `.text` of inline units, placement
+2026-12-18 (round 8), 761 -> 791 (mechanisms in "Mechanism" above: plain `.text` of inline units, placement
 additions, adjacent dotted/undotted entries). Every unlinked unit (217, unity members aside) was trial-linked alone,
 then the inline units, link errors and "same placement" cases again with the new tooling, then the units whose first
 difference was a data section:
@@ -408,12 +408,20 @@ difference was a data section:
   sdata (0x3a3a10) and lib/spch/spchpick's data (0x3516c0) carved: main/gamerender, camera/trigger/cameratriggeractions,
   scripter/all_in_one_scripter, lib/spch/spchdata, dirtysock/cryptssc2, render/ps2glow;
 - main/gamestate (`.sdata` per item: the unreferenced `" "` before "hud");
-- fe/fememcard: `cFEPopupConfirm::mUsePreFE` is defined at the end of the file (retail's `.sdata` has it after the
-  unit's "off"/"on"; it was the 4 bytes the setUsePreFE copy and the caller addressed 0x10 off);
 - decoder/ps2/rcmp_ps2_sony_codec_chunk_types: `kSonyCodecChunkTags` has its C++ definition (`#ifdef SKIP_ASM`, the
   INCLUDE_RODATA line stays for the asm build); the compiled unit had no `.rodata` at all.
 
+PAL: main/gamestate is the first linked unit whose kept (Partial) function has a jump table, and asm_keep.py's
+`lcxx.L<address>` case labels are global symbols of the NTSC ELF; pal_port.py copied them into
+config/eu100/symbol_addrs.txt as functions, and the PAL asm build's table then referenced undefined names. pal_port.py
+skips `lcxx.` names now (they are code labels, like the `.L` ones).
+
 What the sweeps left, by first difference (besides the `.rodata` header-literal / fe unity cases of rounds 6-7):
+- fe/fememcard: linked identically (NTSC) with `cFEPopupConfirm::mUsePreFE` defined at the end of the file (retail's
+  `.sdata` has it after the unit's "off"/"on"; the setUsePreFE copy and its caller addressed it 0x10 off), but the PAL
+  asm build then put the variable in `.text`: after an INCLUDE_ASM block GCC still believes it is in `.sdata` (the
+  last section it switched to itself) and emits no section directive. Reverted; it needs the definition at the end
+  in the C++ build only, or an INCLUDE_ASM that restores the section (`.pushsection`/`.popsection`);
 - wscript/wscriptfunc (configure accepts its two `.data` entries now): retail's `.data` holds every function's
   `types[]` table (and GetScriptSectionMode's sModes first, then the unreferenced D_00445E60). In the source the first
   30 tables are also file-scope `D_` arrays in both builds and the functions' own `static const` copies go to

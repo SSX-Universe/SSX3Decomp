@@ -611,7 +611,8 @@ def main():
     for a, n in syms:
         if not tva <= a < tend and n not in known:
             continue
-        if MARKER.search(n) or n in seen or n.startswith("."):
+        # (lcxx.L<address>: the case labels scripts/asm_keep.py gives a kept function's jump table, a code label)
+        if MARKER.search(n) or n in seen or n.startswith((".", "lcxx.")):
             continue
         p = map_addr(a)
         if n in overrides and not tva <= a < tend:     # data the content diff placed wrongly
