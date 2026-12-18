@@ -764,6 +764,9 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   (n 441 -> 448/449) doesn't, so something else (a pseudo number) has to move too. Put the padding at the end: an
   empty volatile asm is a scheduling barrier, and at the top or mid-function it moves other code (99.39%). Never
   land it.
+- **A compiled-out assert adds nothing before GCSE (2026-12-18).** `if (!cond) {}`, `(void)(cond)`, `if (0) {...}`
+  and `do {...} while (0)` forms are removed by jump1 and cse's trivially-dead pass, so an empty release assert can't
+  explain a pre-GCSE insn-count gap (getFrameData, seven forms, n unchanged).
 - **n counts RTL structure, not spelling.** In getFrameData some forty rewrites that only change operand order
   (`a * b`, `b > a`), literal spelling (`1` vs `1.0f`, `0.0` vs `0.0f`), `static_cast` vs implicit conversion,
   `this->`, `for(;;)` vs `while`, pre/post increment, a local vs the member it copies, or add an inline level whose
