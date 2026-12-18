@@ -17,9 +17,13 @@ INCLUDE_ASM("inline/fememcard_1DDD28", isOWPressed__10cFEMemCard);
 
 INCLUDE_ASM("inline/fememcard_1DDD28", isDeviceSelected__10cFEMemCard);
 
+#ifndef VERSION_EU200 // v2.00 has these two copies in fe/fememcard, before updateSkip
 INCLUDE_ASM("inline/fememcard_1DDD28", isNextMCPressed__10cFEMemCard);
+#endif
 
+#ifndef VERSION_EU200 // v2.00 has these two copies in fe/fememcard, before updateSkip
 INCLUDE_ASM("inline/fememcard_1DDD28", isPrevMCPressed__10cFEMemCard);
+#endif
 
 INCLUDE_ASM("inline/fememcard_1DDD28", isFormatPressed__10cFEMemCard);
 

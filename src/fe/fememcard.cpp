@@ -1430,6 +1430,14 @@ void cFEMemCard::updateChecking()
 }
 #endif
 
+#ifdef VERSION_EU200 // v2.00 emits these two header inlines here, not in inline/fememcard_1DDD28
+INCLUDE_ASM("fe/fememcard", isNextMCPressed__10cFEMemCard);
+#endif
+
+#ifdef VERSION_EU200 // v2.00 emits these two header inlines here, not in inline/fememcard_1DDD28
+INCLUDE_ASM("fe/fememcard", isPrevMCPressed__10cFEMemCard);
+#endif
+
 INCLUDE_ASM("fe/fememcard", updateSkip__10cFEMemCard);
 #ifdef SKIP_ASM
 void cFEMemCard::updateSkip()

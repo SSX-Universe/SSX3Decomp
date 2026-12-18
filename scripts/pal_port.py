@@ -80,6 +80,7 @@ def sext(x):
     return x - 0x10000 if x & 0x8000 else x
 
 
+KNOWN = set()                              # names config/symbol_addrs.txt or the source give the NTSC split
 ABSOLUTE = set()                           # names the NTSC link defines only as linker PROVIDEs (nm type A)
 CODE_ADDRS = set()                         # addresses of compiled or asm functions (nm t, T, W, V)
 
@@ -102,6 +103,8 @@ def ntsc_symbols():
     # (its strings and tables are the compiler's local labels), but the PAL asm build needs them: take them from
     # config/symbol_addrs.txt, and splat's address names (D_0045A600, jtbl_, func_) from the include lines.
     have = {n for _a, n in syms}
+    KNOWN.update(re.findall(r"^\s*(\S+)\s*=", open(os.path.join(ROOT, "config", "symbol_addrs.txt"),
+                                                    encoding="utf-8").read(), flags=re.M))
     extra = {}
     for line in open(os.path.join(ROOT, "config", "symbol_addrs.txt"), encoding="utf-8"):
         m = re.match(r"\s*(\S+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", line)
@@ -119,6 +122,7 @@ def ntsc_symbols():
                 for n, a in re.findall(r"\b(D_([0-9A-F]{8}))\s*(?:\[[^\]]*\])*\s*=", text):
                     if n not in have:
                         extra[n] = int(a, 16)
+                KNOWN.update(re.findall(r"\b(?:D|jtbl|func)_[0-9A-F]{8}\b", text))
     # A linked unit's static-init stub keeps GCC's `_GLOBAL_$I$<file>` name next to the retail name the link gives
     # it (scripts/rename_static_init.py); the INCLUDE_ASM lines use the retail name, so drop GCC's.
     named = {a for a, n in syms if not n.startswith("_GLOBAL_$")}
@@ -127,15 +131,18 @@ def ntsc_symbols():
     return sorted(syms + [(a, n) for n, a in extra.items() if a not in taken])
 
 
-def ntsc_data_labels():
-    """Sorted NTSC addresses of every data label in NTSC's splat output (asm/, from the NTSC configure)."""
-    out = set()
+def ntsc_asm_names():
+    """NTSC's splat output (asm/, from the NTSC configure): the sorted addresses of its data labels, and every
+    name it defines or refers to."""
+    out, names = set(), set()
+    ref = re.compile(r"(?:%(?:hi|lo|gp_rel)\(|\.word |dlabel |glabel |jlabel |jal\s+|\bj\s+)([A-Za-z_$][\w$.]*)")
     for root, _d, files in os.walk(os.path.join(ROOT, "asm")):
         for f in files:
             if f.endswith(".s"):
                 text = open(os.path.join(root, f), encoding="utf-8", errors="replace").read()
                 out.update(int(a, 16) for a in re.findall(r"dlabel \S+\n\s*/\* [0-9A-F]+ ([0-9A-F]{8})", text))
-    return sorted(out)
+                names.update(ref.findall(text))
+    return sorted(out), names
 
 
 def gp_value(exe):
@@ -528,7 +535,7 @@ def main():
                 prev = ""
                 for line in open(os.path.join(root, f), encoding="utf-8", errors="replace"):
                     m = re.match(r"\s*INCLUDE_(?:ASM|RODATA)\([^,]+,\s*(\w+)\)", line)
-                    if m and not prev.startswith("#ifdef VERSION_US"):   # guarded ones are already handled
+                    if m and not (prev.startswith("#if") and "VERSION_" in prev):   # guarded ones are already handled
                         used.add(m.group(1))
                     if line.strip():
                         prev = line.strip()
@@ -556,10 +563,19 @@ def main():
     changed = {names[s] for s, _e in unmatched}
     ntsc_addr = {n: a for a, n in syms}
     out, seen, seen_addr = [], set(), set()
+    # A data name only the compiled code of a config/linked_cxx.txt unit has (a vtable in .gnu.linkonce.d, a C++
+    # static) wasn't a symbol of NTSC's split: in the PAL split it would cut the asm data around it short (the
+    # INCLUDE_RODATA that holds it in NTSC has no line for it). Data names stay only if NTSC's split knew them.
+    labels, asm_names = ntsc_asm_names()
+    known = asm_names | KNOWN
     for a, n in syms:
+        if not tva <= a < tend and n not in known:
+            continue
         if MARKER.search(n) or n in seen or n.startswith("."):
             continue
         p = map_addr(a)
+        if n in overrides and not tva <= a < tend:     # data the content diff placed wrongly
+            p = overrides[n]
         if p is None or p in seen_addr:
             continue
         seen.add(n), seen_addr.add(p)
@@ -577,7 +593,6 @@ def main():
     # The size is never more than the NTSC one, to the next label of NTSC's splat output (asm/): a jump table
     # splat moved into a function's asm has no symbol here, and swallowing it would move the string before it
     # into that function's file too.
-    labels = ntsc_data_labels()
     sized = (".data", ".rodata", ".sdata", ".lit4", ".lit8", ".gcc_except_table")
     for i, (a, line) in enumerate(out):
         sec = pal.section_of(a)
@@ -623,7 +638,10 @@ def main():
         yaml, n = re.subn(rf"^(\s+){key}: .*$", rf"\g<1>{key}: {val}", yaml, count=1, flags=re.M)
         assert n, key
     # Splat's own names for PAL addresses get a prefix, so they can't clash with the NTSC names the source uses.
+    # Binary pieces (the DNAS import table's textbin) go under build/<version>/ too: in the shared assets/ the last
+    # version configured would overwrite the others'.
     yaml = yaml.replace("  extensions_path:", f"  ld_script_path: {b}/SLES_516.97.ld\n  cache_path: {b}/.splache\n"
+                                                f"  asset_path: {b}/assets\n"
                                                 f"  symbol_name_format: {ver.upper()}_$VRAM\n"
                                                 f"  symbol_name_format_no_rom: {ver.upper()}_$VRAM_$SEG\n"
                                                 f"  extensions_path:", 1)

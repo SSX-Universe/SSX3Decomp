@@ -32,6 +32,7 @@ options:
 
   ld_script_path: build/eu100/SLES_516.97.ld
   cache_path: build/eu100/.splache
+  asset_path: build/eu100/assets
   symbol_name_format: EU100_$VRAM
   symbol_name_format_no_rom: EU100_$VRAM_$SEG
   extensions_path: tools/splat_ext
@@ -504,7 +505,7 @@ segments:
       - [0x1d44b0, cpp, inline/memcard_2D3788]
       - [0x1d4500, cpp, inline/bxps2memcard_2D37D8]
       - [0x1d4720, cpp, inline/menu_2D39F8]
-      - [0x1d4d58, cpp, visualfx/opaquevirtual]
+      - [0x1d4d58, cpp, inline/consoleconfig_2D4030]
       - [0x1d4d88, cpp, util/all_in_one_util_stubs]
       - [0x1d4da8, cpp, util/all_in_one_util2]
       - [0x1d5618, cpp, visualfx/angerfx]
@@ -1431,7 +1432,7 @@ segments:
       - [0x3870c8, .rodata, util/ssxstatsman]
       - [0x3870d8, .rodata, util/comm/commendian]
       - [0x3870e8, rodata]
-      - [0x387df0, .rodata, visualfx/opaquevirtual]
+      - [0x387df0, .rodata, inline/consoleconfig_2D4030]
       - [0x387e88, .rodata, visualfx/angerfx]
       - [0x387e98, rodata]
       - [0x387ea8, .rodata, visualfx/avalanche]

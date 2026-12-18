@@ -10,6 +10,10 @@ INCLUDE_ASM("inline/festateoptions_1DDEE8", __15cFEStateOptions);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_15cFEStateOptions);
 
+#ifdef VERSION_EU200 // v2.00 overrides cUIState::onUpdate (it only calls it; its vtable slot 0x64)
+INCLUDE_ASM("inline/festateoptions_1DDEE8", onUpdate__15cFEStateOptions);
+#endif
+
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __19cFEStateOptionsGame);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_19cFEStateOptionsGame);
@@ -38,6 +42,10 @@ INCLUDE_ASM("inline/festateoptions_1DDEE8", onLoseFocus__25cFEStateOptionsContro
 INCLUDE_ASM("inline/festateoptions_1DDEE8", __23cFEStateOptionsSaveLoad);
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_23cFEStateOptionsSaveLoad);
+
+#ifdef VERSION_EU200 // v2.00 overrides cUIState::onRender2D (it only calls it; its vtable slot 0x7C)
+INCLUDE_ASM("inline/festateoptions_1DDEE8", onRender2D__23cFEStateOptionsSaveLoad);
+#endif
 
 INCLUDE_ASM("inline/festateoptions_1DDEE8", _$_27cFEStateOptionsDeviceSelect);
 

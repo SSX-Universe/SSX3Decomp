@@ -395,6 +395,10 @@ void cFEStateOptions::onWidgetCreate(cUIThing* widget)
 }
 #endif
 
+#ifdef VERSION_EU200 // v2.00 overrides cUIState::onRender2D here (it only calls it; vtable slot 0x7C)
+INCLUDE_ASM("fe/festateoptions", onRender2D__15cFEStateOptions);
+#endif
+
 INCLUDE_ASM("fe/festateoptions", onWidgetEvent__15cFEStateOptionsP8cUIThingUi);
 #ifdef SKIP_ASM
 // 7 opens the cheat code keyboard, 8 leaves the screen (asking to save changed options first).
