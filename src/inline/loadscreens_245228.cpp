@@ -13,6 +13,9 @@
 #pragma implementation "streampause.h"
 #endif
 #include "main/loadscreens.h"
+#ifdef SKIP_ASM
+#include "main/loadscreensinline.h"
+#endif
 #include "main/gameloadstate.h"
 #include "fe/feloadhintstate.h"
 #include "fe/festateload.h"
