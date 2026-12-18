@@ -757,6 +757,20 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   adding or removing a few insns before GCSE (for example `if (a || b || c) return x;` written as three `if`s, each
   with its own return, which adds jumps but no code) can move them across. PATH_createstream: S 139 to 141 put the
   tracks offset in retail's 0xC slot.
+- **Testing a bucket-count hypothesis without guessing source (2026-12-18, partials helper 7).** Before hunting for
+  a source form, check that n alone is the cause: put k empty `__asm__ volatile("");` statements (each is one insn
+  before GCSE and emits nothing) just before the final `return`, with k chosen to reach the target S. getFrameData
+  (n 546 -> 548/549) then gives MATCH, which proves the four spill slots are only the table size; AddTexture
+  (n 441 -> 448/449) doesn't, so something else (a pseudo number) has to move too. Put the padding at the end: an
+  empty volatile asm is a scheduling barrier, and at the top or mid-function it moves other code (99.39%). Never
+  land it.
+- **n counts RTL structure, not spelling.** In getFrameData some forty rewrites that only change operand order
+  (`a * b`, `b > a`), literal spelling (`1` vs `1.0f`, `0.0` vs `0.0f`), `static_cast` vs implicit conversion,
+  `this->`, `for(;;)` vs `while`, pre/post increment, a local vs the member it copies, or add an inline level whose
+  parameter copies cse removes, all left n unchanged. What moves it: an extra comparison on a value that is already
+  boolean (`(x < y) != 0` adds one `sgtu` that combine removes later), a different number of basic blocks (if/else
+  assignment vs a ternary into a variable), a declaration that changes a temporary's lifetime, or a header inline
+  whose body has more insns (an else arm written as a struct copy).
 - **CSE reuses the latest constant register of any width for a narrower store** (2026-12-16, worker A). After
   `p->short_field = -1`, later `p->char_field = -1` stores take the HImode -1 register; with the char stores first and
   the short store after them, the short gets its own `li -1`. Retail's split of which stores share a constant
