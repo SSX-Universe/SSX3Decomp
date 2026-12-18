@@ -414,7 +414,6 @@ public:
     virtual int getRewardCost(const void* reward);
     virtual int getRewardStoreNum(const void* reward);
     virtual const char* getRewardName(const void* reward);
-    virtual int getIconID(int index);
     virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
@@ -456,7 +455,10 @@ inline bool cFEStateRewardGalleryBase::isIconsLoaded()
     return (mLoadingState >> 3) & 1;
 }
 
-inline int cFEStateRewardGalleryCheatChars::getIconID(int index) {
+// The default: no icon. Retail's copy (0x001DFAA0) sits among the base's copies and both the base's and the cheat
+// characters' vtables point at it (the cheat characters don't override it).
+inline int cFEStateRewardGalleryBase::getIconID(int index)
+{
     return -1;
 }
 

@@ -1,6 +1,8 @@
 #ifndef UTIL_CONSOLECONFIG_H
 #define UTIL_CONSOLECONFIG_H
 
+#pragma interface
+
 #include "common.h"
 
 // How a time of day is printed (PSP enum name; the value names are descriptive).
@@ -75,7 +77,9 @@ public:
     /* 0x2C */ int m_SoundMode; // eConsoleSoundMode
     /* 0x30 */ int mLanguage;   // eConsoleLanguage
     /* 0x34 */ // vtable pointer
-    virtual ~cConsoleConfig();
+    // Inline (the PSP map has ~cConsoleConfig and ~cPSPConsoleConfig among all_in_one_util.obj's inline copies):
+    // out-of-line copies in inline/consoleconfig_2D4030 and, for cPS2ConsoleConfig, inline/menu_2D39F8.
+    virtual ~cConsoleConfig() {}
 };
 
 // The PS2 console settings. Size 0x38.

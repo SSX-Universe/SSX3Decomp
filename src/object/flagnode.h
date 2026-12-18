@@ -28,19 +28,20 @@ public:
 };
 
 // A grid of vertices drawn by the graphics manager (PSP size 0x8). Vtable pointer at 0x4; the virtual order is
-// the PSP build's.
+// the PSP build's. Abstract: retail's cGridMesh vtable (0x004938E0) has __pure_virtual in slots 1-7.
 class cGridMesh : public cGarbageMan {
 public:
     virtual ~cGridMesh();
-    virtual bool IsOk();
-    virtual void Update(t3Vector* verts);
+    virtual bool IsOk() = 0;
+    virtual void Update(t3Vector* verts) = 0;
     // Slots 3 and 4 are two more of the PSP Update overloads (PS2 signatures from cPS2GridMesh's).
-    virtual void Update(t2Vector* uvs);
-    virtual void Update(t3Vector* verts, tARGB* colours);
-    virtual void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs);
+    virtual void Update(t2Vector* uvs) = 0;
+    virtual void Update(t3Vector* verts, tARGB* colours) = 0;
+    virtual void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs) = 0;
     // Slot 6 draws with the first material of a block; slot 7 with a texture (both PSP Render, unknown signatures).
-    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
-    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
+    virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials,
+                        t4Matrix* textureMatrix) = 0;
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix) = 0;
     virtual void SetScale(float scale); // PSP name; empty in retail (slot 8)
 };
 

@@ -88,6 +88,28 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
   uses when the unit has no sdata entry, all references agree on one base and retail has the same bytes there (the
   `" "` header literal of the fe inline units, be/bestaterace's "BERace", dirtysock/lobbyapi's 0x1FE bytes).
 
+- **Small data and read-only items placed one by one** (round 6): a unit's compiled `.sdata` whose items retail has
+  in several places (header strings retail kept once, in another unit's range; globals in unnamed sdata entries), or
+  `.rodata` items (jump tables, strings) that retail has outside the unit's own `.rodata` range (the ai/control
+  units' tables are in ai/player's range, the dirtysock C units' strings in unnamed entries). `unit_link_place.py
+  --sdata-items --rodata-items` gives one line per item, `<unit> .sdata.0x<offset> <address>` (`.rodata.0x<offset>`),
+  where the offset is the item's in the compiled section: items start at the section's symbols and at the 4-aligned
+  offsets the code refers to (a reference to an odd offset is a string's tail), each item where retail's code finds
+  it. For a unit with an sdata (or rodata) entry of its own only the items outside it get lines; for one without,
+  an unreferenced item follows the one before it. The rule `link_obj_abs` then runs `scripts/split_sdata.py` on the
+  compiler output (before abs_align.py): `.rodata` items move to `.rodata.0x<offset>` sections in the same file
+  (`.previous` state kept); `.sdata` items move to a second file, because EE GCC's assembler only makes `lw $2,sym`
+  $gp-relative for a symbol in a section named `.sdata` (or an undefined one declared `.extern sym,size`): the code
+  file declares the moved labels `.extern`, local labels that cross get a global name (`sdata$<stem>$LC4`), and the
+  two objects are joined with `ld -r`. Those names stay global, and the joined object's splat labels are weakened
+  instead of made local: localized after `ld -r`, a $gp-relative relocation would be off by the gp0 `ld -r` writes.
+  Every line becomes an INFO section; small data and moved `.rodata` items may overlap another linked unit's range
+  (retail kept one copy of a string two units define: mem/memclass and mem/memlink's "%s HIGH").
+  split_sdata.py counts the unlabeled 8 bytes the assembler adds to `.rodata` for an `li.d` whose low word isn't
+  zero (fe/fepopup's 1.05), so the item offsets agree with the object's.
+- **Jump-table case labels** (round 6): `linked_cxx_asm_symbols()` PROVIDEs the `jlabel .L<address>` labels of
+  linked units' asm too: a jump table retail has in another unit's range (still asm) names them.
+
 With an empty list nothing changes: the default build is the same as before.
 
 ## Switching a unit
@@ -220,6 +242,24 @@ camera/race/directionchasealgo and allspinchasealgo (`.rodata` cut after their v
 header-inline literal block `bad_alloc` / `{1, 2, 3, 0}` / "BxStream SHAREDMEM" and other units' strings, a REVISIT
 stopgap like the cuts above).
 
+2026-12-18 (round 6), 659 -> 718:
+- util/consoleconfig merged: cOpaqueVirtual was cConsoleConfig (`_vt$14cConsoleConfig`, `_$_14cConsoleConfig`,
+  func_002D3FD8 = `_$_17cPS2ConsoleConfig`), visualfx/opaquevirtual is now inline/consoleconfig_2D4030 (an inline
+  unit of consoleconfig.h, `virtual ~cConsoleConfig() {}`); the gallery's 0x1DFAA0 is
+  `cFEStateRewardGalleryBase::getIconID(int)` (both vtables' slot 26, among the base's inline copies), not the
+  CheatChars override. config/eu100 still names visualfx/opaquevirtual: PAL configs regenerate with pal_port.py;
+- per-item `.sdata`/`.rodata` placement (Mechanism above): ai/control/spincontrol, wipeoutcontrol, be/beintbagt,
+  bx/bxstring, dirtysock/buddyapi, dirtydnas, dirtyelf, fe/festatedebug, fe/ferider, ovstateprofile, ovstatereplay,
+  lib/spch/spchrule, mem/memclass, mem/memlink, network/dsockchannel, object/fencenode, sharedfileio/*,
+  sharedlogin/*, sound/banksys, crowdsys, ssxSpeech, util/bxmemcard, gamelink_real, five visualfx units,
+  world/worldcache, wscriptcache, camera/trigger/cameratriggerlist and cameratriggervolumes, checksum/checksumcrc32,
+  fe/festatelegal, object/animnode, instancenode, movenode, railmodifier, render/particle, scripter/scanimmgr,
+  scsndmgr, snd/cmn/sst, ui/uitextscroll and 11 inline units; the ordering "differs" cases (fe/ferider, mem/memclass,
+  memlink, sound/crowdsys) were small data retail split over places, not a definition order;
+- object/flagnode: `cGridMesh`'s slots 1-7 are pure (retail's vtable 0x004938E0 has `__pure_virtual` there), which
+  linked inline/flagnode_2F82E0 and flagnode_361750; `cCTBoundObj::limitPoint` is pure too (vtable 0x0045C3A0), but
+  camera/trigger/triggeralgorithms still needs `_vt$11cCTBoundObj`'s name and stops at a `.text` shift.
+
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
 says why.
@@ -254,8 +294,18 @@ alignment, localized splat labels, `.sdata` with no entry, the stub sections) an
 - **25 undefined references**: a vtable slot or call to a function with no address in the link
   (`IsInSeqReadyForRemoval`, `IsOk__9cGridMesh`, `GetCustom__20cScriptPlayerChannel`, `limitPoint__11cCTBoundObj...`,
   `getIconID__25cFEStateRewardGalleryBasei`, `_$_14cConsoleConfig`), and jump-table case labels of the ai/control
-  units (`.L00134A0C`: their tables are in ai/player's range);
-- **25 `.sdata`**: compiled small data that retail has in several places (`unit_link_place.py`: 2-5 bases from the
+  units (`.L00134A0C`: their tables are in ai/player's range). Round 6 solved the labels, consoleconfig, getIconID and
+  cGridMesh; left (8): the interface classes cInSeqComm (inline/ssxscriptengine_283C20, 2847E8, 2849C8),
+  cScriptPlayerChannel (inline/scriptentity_284850, 284888), cWorldIntersectType (inline/worldinttypes_340A08),
+  cSoundManager (inline/soundsys_2B9138), cAIStateHandler (inline/ai_144068). Their compiled vtables don't match any
+  retail vtable with the unresolved slots as `__pure_virtual`, so making them pure isn't enough: the base vtables
+  need a slot-by-slot check first;
+- **25 `.sdata`** (round 6: the per-item placement linked bx/bxstring, dirtysock/buddyapi, fe/ovstateprofile,
+  fe/ferider, mem/memclass, memlink, sound/crowdsys, visualfx/snowfall and others; left: fe/festatememcard,
+  festateeventselect, visualfx/lensfx, scriptdbobject, airstreamer, ps2visualeffectsman (their own entry's size or
+  order puts a neighbour off), sound/hudradar, ssxAudio (`.sbss` references disagree), wscript/wscriptman (retail's
+  sdata range has a second word, a pointer to "LSHIFT + CROSS" at 0x00489A10 that the compiled unit doesn't define:
+  the range is probably cut wrong)): compiled small data that retail has in several places (`unit_link_place.py`: 2-5 bases from the
   references: bx/bxstring, dirtysock/buddyapi, fe/ovstateprofile, sound/speechsys, visualfx/snowfall...), or in a
   different order (fe/ferider, fe/festatememcard, mem/memclass, mem/memlink, sound/crowdsys, visualfx/lensfx). A
   per-literal placement (each `.sdata` item in a section of its own, through the `.s` rewrite) would take the first
@@ -271,12 +321,25 @@ Leads checked this round:
   copies; `__17cPS2ConsoleConfig` stores only its own vtable, the base store is dead); and the cPS2ConsoleConfig
   vtable's destructor slot (0x00486798 + 0xC) points at func_002D3FD8, which stores 0x00487480. So
   `_vt$14cOpaqueVirtual` = `_vt$14cConsoleConfig`, `_$_14cOpaqueVirtual` = `_$_14cConsoleConfig` and func_002D3FD8 =
-  `_$_17cPS2ConsoleConfig`, emitted in retail by the util unity object (the copy sits among menu.h's). Not merged
-  yet: it needs the symbol renames, `virtual ~cConsoleConfig() {}` in consoleconfig.h and the copies' units
-  (visualfx/opaquevirtual is really an inline unit of consoleconfig.h; its `.rodata` range also holds the
-  header-literal block above, so it still won't link);
+  `_$_17cPS2ConsoleConfig`, emitted in retail by the util unity object (the copy sits among menu.h's). Merged in
+  round 6 (inline/consoleconfig_2D4030; its `.rodata` range still holds the header-literal block above, so it
+  doesn't link yet);
 - main/ssxapp: as round 4 found (small data order, `.rodata` 0x1242 against 0x1a08), not followed;
 - movie/movieplayer: done (its `""` is a plain definition now, linked).
+
+### Round 6 sweep (2026-12-18)
+
+The 197 fully Matching units not tried in round 6's first pass, trial-linked alone with the per-item placement
+(`--sdata-items --rodata-items`): 23 IDENTICAL (linked), the rest stop at: 89 `.rodata` (mostly the header-literal
+blocks above, the source pass of task 4), 29 `.text` (unity units, inline copies retail has in a neighbour), 25 same
+placement but different bytes (be/be, camera/cameracontroller, dirtysock/netconnps2's 16, fe/fememcard's call to
+`cFEPopupConfirm::setUsePreFE`, decoder/ps2/rcmp_ps2_sony_codec_chunk_types), 10 linkonce vtables or copies, 7 link
+errors (discarded `.sdata`/`.sbss` of header statics: inline/festateoptions_1DDEE8, ovstatehud_21CBA0,
+loadscreens_243AB8, world/chunkresolve; ai/ai's table bytes), 6 `.sdata`, 4 `.bss` (camera/race/*chasealgo: the
+`.bss` line sits in another unit's range), 2 `.data`, bx/ps2main (both a `.sdata` and an undotted `sdata` entry).
+Rerun of the earlier undefined-reference units: the 8 interface-class inline units above, inline/loadscreens_245228
+(`_$_13cGMCommonBase`), inline/ps2graphicsman_3950C0 (`_$_19tGarbageNodeVirtual`), inline/festaterewards_1DF9D8
+(same placement, `.text` bytes differ).
 
 ### Unity build members
 
