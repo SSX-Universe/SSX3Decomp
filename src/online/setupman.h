@@ -122,29 +122,6 @@ public:
 };
 
 
-// Out-of-line copies in inline/setupman_268658 (row, setting) and inline/setupman_269008 (ready, unready).
-// These use string literals, static data or other headers, so the real build (which links every function
-// from asm) only gets the declarations (docs/data_sections.md).
-#ifdef SKIP_ASM
-inline online::Event* tSetupRowEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupRowEvent(Unknown08, Row);
-}
-
-inline online::Event* tSetupSettingEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupSettingEvent(Unknown08, Row, Value);
-}
-
-inline online::Event* tSetupReadyEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupReadyEvent(Unknown08);
-}
-
-inline online::Event* tSetupUnreadyEvent::clone() const
-{
-    return new ("NetEvent", 0x20000000, 0) tSetupUnreadyEvent(Unknown08);
-}
-#endif
+// The events' clone() bodies are in online/setupmaninline.h (their "NetEvent" allocation tag, see online/event.h).
 
 #endif /* ONLINE_SETUPMAN_H */
