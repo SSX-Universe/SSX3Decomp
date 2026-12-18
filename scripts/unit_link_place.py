@@ -40,14 +40,24 @@ BSS = (".sbss", ".bss")
 offsets = collections.defaultdict(set)     # section -> offsets the code references (from section_bases)
 
 
+def asm_kept(unit):
+    """The unit's functions the link copy keeps as retail asm (config/linked_asm_funcs.txt, scripts/asm_keep.py):
+    their compiled code isn't linked, so its references say nothing."""
+    path = os.path.join(ROOT, "config", "linked_asm_funcs.txt")
+    if not os.path.exists(path):
+        return set()
+    return {f[1] for f in (l.split("#")[0].split() for l in open(path)) if len(f) == 2 and f[0] == unit}
+
+
 def section_bases(unit, tobj, cobj, linked):
     """{section: Counter(base address)} for the unit's .sbss/.bss, and COMMON symbol names."""
     bases = collections.defaultdict(collections.Counter)
+    kept = asm_kept(unit)
     offsets.clear()
     item_refs.clear()
     common = [s.name for s in cobj.syms if s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON")]
     for name, (tsec, toff, tsize) in tobj.funcs.items():
-        if name not in cobj.funcs or not tobj.secname(tsec).startswith(".text"):
+        if name not in cobj.funcs or name in kept or not tobj.secname(tsec).startswith(".text"):
             continue
         csec, coff, csize = cobj.funcs[name]
         if not tsize or not csize or not (tsize == csize or tsize - csize == 4):

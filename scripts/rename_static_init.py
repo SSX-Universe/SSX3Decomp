@@ -54,12 +54,19 @@ def main():
     sti, init_stub, fini_stub = entry
     names = subprocess.run([CROSS + "nm", obj], capture_output=True, text=True, check=True).stdout.split("\n")
     renames = []
+    kept = 0
     for line in names:
         parts = line.split()
-        if len(parts) != 3:
+        if len(parts) not in (2, 3):
             continue
-        name = parts[2]
-        if name == "__static_initialization_and_destruction_0":
+        name = parts[-1]
+        if name == sti and len(parts) == 2:
+            # a link copy that keeps the initialiser as retail asm (scripts/asm_keep.py) already calls it by its
+            # retail name (an undefined symbol until the asm is joined in)
+            kept += 1
+        elif len(parts) != 3:
+            continue
+        elif name == "__static_initialization_and_destruction_0":
             renames.append((name, sti))
         elif name.startswith("_GLOBAL_$I$"):
             renames.append((name, init_stub))
@@ -67,7 +74,7 @@ def main():
             renames.append((name, fini_stub))
     wanted = [n for n in entry if n != "-"]
     renames = [(old, new) for old, new in renames if new != "-"]
-    if len(renames) != len(wanted):
+    if len(renames) + kept != len(wanted):
         sys.exit(f"rename_static_init: {unit} is listed in {TABLE} but {obj} has {len(renames)} of the "
                  f"{len(wanted)} symbols")
     rename(obj, renames + copies)

@@ -253,6 +253,24 @@ def sdata_split() -> Dict[str, Dict[str, List[str]]]:
 
 SDATA_SPLIT = sdata_split()
 
+
+def asm_keep_funcs() -> Dict[str, List[str]]:
+    """{unit: [function...]} for the linked units with functions that don't match yet (config/linked_asm_funcs.txt,
+    written by scripts/matching_report.py from objdiff's report: every Partial function). Their link copy keeps
+    retail's asm for those functions, at the same place (scripts/asm_keep.py, docs/notes/unit_link.md)."""
+    table = ROOT / "config" / "linked_asm_funcs.txt"
+    out: Dict[str, List[str]] = {}
+    if not LINKED_CXX_UNITS or not table.exists():
+        return out
+    for line in table.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 2 and fields[0] in LINKED_CXX_UNITS:
+            out.setdefault(fields[0], []).append(fields[1])
+    return out
+
+
+ASM_KEEP = asm_keep_funcs()
+
 # $gp of the retail executable. Compiled code reaches small data through %gp_rel relocations (INCLUDE_ASM code has
 # the offsets built in), so a link with LINKED_CXX_UNITS defines _gp in the linker script. Not splat's gp_value.
 GP_VALUE = 0x004A30F0
@@ -522,7 +540,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
         unit = src_unit(entry.src_paths)
-        if compiled and (unit in ABS_ALIGN_BASES or unit in STI_ELSEWHERE or unit in SDATA_SPLIT):
+        if compiled and (unit in ABS_ALIGN_BASES or unit in STI_ELSEWHERE or unit in SDATA_SPLIT or unit in ASM_KEEP):
             # Assembled again from the compiler's output, with .rodata's 16-byte alignment made absolute and the
             # static initialiser stubs retail has elsewhere in sections of their own (scripts/abs_align.py). Depends
             # on the obj/current object, so it follows its header dependencies.
@@ -550,14 +568,26 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                     # weakened instead (the "final" variable), the moved items' names stay global
                     split["join"] = f" && mips-linux-gnu-ld -EL -r {obj}.fix.o {obj}.data.o -o {obj}"
                     split["final"] = "--weaken-symbols"
+            keep_deps = []
+            if unit in ASM_KEEP:
+                # functions that don't match yet keep retail's asm (scripts/asm_keep.py): cut from the compiler
+                # output, assembled apart with binutils and joined back in place with ld -r. Splat's labels are
+                # weakened, not localized, as after the sdata join.
+                funcs = ASM_KEEP[unit]
+                g0 = " --g0" if "-G0" in unit_cflags(entry.src_paths) else ""
+                split["keep"] = f" && python3 scripts/asm_keep.py cut {obj}.s {unit} {','.join(funcs)}{g0}"
+                data_obj = f" {obj}.data.o" if "join" in split else ""
+                split["join"] = f" && python3 scripts/asm_keep.py merge {obj}.s {obj} {obj}.fix.o{data_obj}"
+                split["final"] = "--weaken-symbols"
+                keep_deps = [f"asm/nonmatchings/{unit}/{f}.s" for f in funcs] + ["scripts/asm_keep.py"]
             ninja.build(outputs=[str(obj)], rule="link_obj_abs", inputs=[src],
                         implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py",
-                                  "scripts/split_sdata.py", SPLAT_DATA_LABELS],
+                                  "scripts/split_sdata.py", SPLAT_DATA_LABELS] + keep_deps,
                         variables={"compile": compile_cmd.replace("$in", src),
                                    "cflags": "-DSKIP_ASM" + unit_cflags(entry.src_paths),
                                    "base": hex(ABS_ALIGN_BASES.get(unit, 0)), "driver": driver,
                                    "sti": f"--sti {STI_ELSEWHERE[unit]}" if unit in STI_ELSEWHERE else "",
-                                   "split": split.get("split", ""),
+                                   "split": split.get("split", ""), "keep": split.get("keep", ""),
                                    "join": split.get("join", f" && cp {obj}.fix.o {obj}"),
                                    "final": split.get("final", "--localize-symbols")})
             link_objects.add(obj)
@@ -653,7 +683,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "link_obj_abs",
         description="link_obj_abs $out",
-        command=f"$compile $cflags -S -o $out.s$split && python3 scripts/abs_align.py $out.s $base $sti"
+        command=f"$compile $cflags -S -o $out.s$split && python3 scripts/abs_align.py $out.s $base $sti$keep"
         f" && $driver $cflags $out.s -o $out.raw.o && {cross}strip $out.raw.o -N dummy-symbol-name"
         " && python3 scripts/rename_static_init.py $in $out.raw.o"
         " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out.fix.o$join"
