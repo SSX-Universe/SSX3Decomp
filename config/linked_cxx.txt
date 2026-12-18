@@ -16,8 +16,10 @@ ai/control/wipeoutcontrol
 ai/motion/airmotion
 ai/motion/groundmotion
 ai/motion/handplantmotion
+ai/motion/railslidemotion
 ai/motion/staticmotion
 animation/animdatabase
+animation/animmodel
 animation/animsequencer
 animation/cfmsavcurves
 animation/dcmpmain
@@ -40,6 +42,7 @@ be/bestate
 be/bestaterace
 bx/appman
 bx/bigfile
+bx/blockman
 bx/bx
 bx/bxstring
 bx/bxutil
@@ -77,6 +80,7 @@ dirtysock/lobbyapi
 dirtysock/lobbycheat
 dirtysock/lobbyhasher
 dirtysock/lobbylib
+dirtysock/lobbysort
 dirtysock/lobbyutf8
 dirtysock/netconn
 dirtysock/protoaries-e
@@ -330,6 +334,7 @@ input/inputparse
 input/padcache
 intersect/bxtree
 intersect/nash
+intersect/riderspheretree
 intersect/runpacki
 intersect/tree
 intersect/treedef
@@ -343,6 +348,7 @@ lib/path/pathdebug
 lib/path/pathevent
 lib/path/pathvol
 lib/spch/spchbank
+lib/spch/spchevnt
 lib/spch/spchinit
 lib/spch/spchrand
 lib/spch/spchrslv
@@ -389,6 +395,7 @@ object/crowdman3d
 object/effectmodifier
 object/fencenode
 object/flagnode
+object/flexbridgenode
 object/floatingnode
 object/instancenode
 object/keyframeanim
@@ -396,6 +403,7 @@ object/meshanimnode
 object/modifierblock
 object/movenode
 object/objnode
+object/parentmodifier
 object/particlenode
 object/physicsmodifier
 object/railmannode
@@ -421,6 +429,7 @@ realcore/file/cmn/locatbig
 realcore/file/cmn/stream
 realcore/file/cmn/streamplus
 realcore/file/cmn/syncfile
+realcore/file/ps2/cdvd
 realcore/file/ps2/filedev
 realcore/std/cmn/locale
 realcore/std/cmn/strconv
@@ -449,12 +458,15 @@ render/bxps2intc
 render/detailSystem
 render/dmautil
 render/font
+render/irradiance
 render/lightman
 render/particle
 render/plants
 render/playerlights
+render/ps2bezierman
 render/ps2lightman
 render/ps2scratchpad
+render/ps2screentint
 render/renderToggles
 render/screentint
 render/texref
@@ -651,6 +663,7 @@ sound/ps2soundman
 sound/sndplayopts
 sound/ssxSpeech
 system/cmn/assert
+tagfile/tagfile
 ui/textureelement
 ui/uianimation
 ui/uidef
@@ -678,6 +691,7 @@ util/bxmemcard
 util/bxustr
 util/comm/commendian
 util/gamelink_real
+util/huffread
 util/huffwrite
 util/localefile
 util/noisefunctions
@@ -695,6 +709,7 @@ visualfx/boltonfx
 visualfx/cheatfx
 visualfx/cheatfx_tail
 visualfx/cutscenetransitionman
+visualfx/dynamicsprayfx
 visualfx/fog
 visualfx/fxloader
 visualfx/playerindicatorfx

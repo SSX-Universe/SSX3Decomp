@@ -109,13 +109,39 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
   zero (fe/fepopup's 1.05), so the item offsets agree with the object's.
 - **Jump-table case labels** (round 6): `linked_cxx_asm_symbols()` PROVIDEs the `jlabel .L<address>` labels of
   linked units' asm too: a jump table retail has in another unit's range (still asm) names them.
+- **Partial functions kept as asm** (2026-12-18): a linked unit may hold functions that don't match yet. Their
+  compiled code must not reach the executable, so the link copy keeps retail's asm for them, at the same place;
+  the source is unchanged and obj/current (what objdiff compares, so MATCHING.md's percentages) still has the C++.
+  `config/linked_asm_funcs.txt` (unit, symbol) lists every Partial function; `scripts/matching_report.py` rewrites
+  it with MATCHING.md (the commit hook), so a function switches to its C++ at the next configure after it matches.
+  A stale line only keeps a matching function as asm, which still links; a function that stops matching without
+  its line fails the SHA-1. configure.py (`ASM_KEEP`) sends every linked unit with a listed function through
+  `link_obj_abs`, where `scripts/asm_keep.py` works on the compiler output (after abs_align.py):
+  - `cut`: the function's code (`.ent` to `.end`) is cut, and the .text after it goes to a section of its own,
+    `.text.lcxx<N>`. Its data stays where GCC put it (string literals before the function, which retail's asm
+    uses as well), except: its jump tables get retail's words (`jtbl_XXXXXXXX` from the function's asm, an
+    INCLUDE_RODATA file or splat's data, in address order; counts and lengths must agree) under the retail name,
+    the case labels written `lcxx.L<address>` (EE GCC's assembler keeps `.L` names local, so a reference to the
+    piece's `.L` label wouldn't resolve); the `li.s` float literals EE GCC's assembler puts in .lit4 (-G8, both
+    halves nonzero) give way to retail's: the .lit4 words the function's asm loads from $gp, read from the retail
+    executable; with -G0 an `li.d` whose low word isn't zero leaves its double in .rdata (`--g0`). A cut static
+    initialiser (`__static_initialization_and_destruction_0`, named by config/static_inits.txt) is called by its
+    retail name, which rename_static_init.py accepts;
+  - the function's asm goes to a piece, `<obj>.s.keep<N>.s`: the INCLUDE_ASM expansion without the `.section
+    .rodata` block splat migrates a jump table into, in a section `.text.keep` (binutils gives `.text` 16-byte
+    alignment, which would pad the part before it);
+  - `merge`: the pieces are assembled with binutils, like every INCLUDE_ASM object (EE GCC's assembler pads short
+    loops), their empty sections removed, and `ld -r` with a small script interleaves `.text`: part 0, piece 1,
+    part 1, ... (the sdata split's second object joins in the same step). Splat's labels are weakened, not
+    localized, as after the sdata join.
+  `scripts/unit_link_place.py` skips the kept functions (their compiled references say nothing).
 
 With an empty list nothing changes: the default build is the same as before.
 
 ## Switching a unit
 
-1. Every function of the unit is `Matching` in MATCHING.md, and it isn't a member of a unity file
-   (`src/ai/unity_ai.cpp`, `src/be/unity_be.cpp`).
+1. Every function of the unit is `Matching` in MATCHING.md, or Partial and listed in config/linked_asm_funcs.txt
+   (kept as asm, see Mechanism), and it isn't a member of a unity file (`src/ai/unity_ai.cpp`, `src/be/unity_be.cpp`).
 2. Dual build (`python3 configure.py -a && ninja`), then `python3 scripts/unit_link_check.py <unit>`: it compares
    the compiled sections with the unit's yaml ranges and lists what doesn't fit. `python3 scripts/data_reloc_check.py
    <unit>` must report no mismatch: it compares the address every relocation of each function resolves to with
@@ -310,6 +336,36 @@ aggregated over units):
 - inline/event_267E18, event_268790: `_$_15tChallengeEvent` (no retail copy); inline/game_244240 and
   loadscreens_245228: `_$_13cGMCommonBase`; inline/festateoptions_1DE9F8: its `.sdata` (retail's bytes at the
   referenced address differ); inline/ovstatetrophy_2223C0: cFont copies with no address.
+
+2026-12-18 (partials kept as asm), +15 units whose only non-matching functions are partials, linked with their
+partials as retail asm: ai/motion/railslidemotion, animation/animmodel, bx/blockman, dirtysock/lobbysort,
+intersect/riderspheretree, lib/spch/spchevnt, object/flexbridgenode, object/parentmodifier, realcore/file/ps2/cdvd,
+render/irradiance, render/ps2bezierman, render/ps2screentint, tagfile/tagfile, util/huffread,
+visualfx/dynamicsprayfx. Byte-neutral fixes on the way: visualfx/avalanche's lit4 entry starts at 0x3a03dc (its
+code's literals; the old start, 0x3a0430, was its last three words) and visualfx/boardsparkfx has its own at
+0x3a043c instead of an INFO line; visualfx/dynamicsprayfx's lit4 entry covers its 0x198 bytes (three unnamed
+entries after it were its); render/ps2bezierman's starts at 0x3a1a24 (0x3a1a20 is nobody's in the asm); main/memcard's
+ends at 0x39efd4 (the next word is another unit's); main/memcard's getProductCode uses a string literal for D_0047C3A8.
+
+The other partial-holding units, each trial-linked alone with the mechanism (first misplaced section or link
+error; none of these is the cut itself, the same differences are in obj/current):
+- header literals / strings compiled code emits that retail's range doesn't hold, or the reverse: online/lobbyman
+  (online/event.h's "NetEvent" leads its `.rodata`), fe/messagecenter (`.sdata` "ps2x"/"ps2sq"), fe/ovstatemap
+  (`" "` leads `.sdata`), sound/ssxMusic (`.rodata` order), lib/path/pathaction (retail's range has format strings
+  the compiled `.rodata` lacks), av/cmn/avsubtitle (`.rodata` 0x49 against 0x190), snd/ps2/snddrv (`.rodata` 0x7
+  against 0x78), render/bxps2tex (`.sdata` 0x10 against 0x140);
+- `.lit4` that doesn't fit: render/ps2graphicsman (0xc0 against 0xa0), main/gamerender (FrustumCallback's
+  operator() makes two copies of 1.2124 where retail has one), main/gamestate (its first function's 277.78 isn't in
+  retail's range), render/vifpacket (buildSinTable's pi/256 likewise), fe/ovstatehud (0x230 against an 0x14 entry),
+  sound/ssxSFX (`.lit4` and `.rodata` differ), render/ps2glow (no lit4 entry, `.sdata` differs);
+- small data: main/memcard (retail's range ends with 0x10 zero bytes the compiled `.sdata` lacks), render/bxshadow
+  (the FLT_MAX bounds REVISIT exception);
+- `.data` with no range of its own: lib/spch/spchpick (0x4b0), lib/path/pathinit, lib/path/pathnode;
+- `.text`: visualfx/avalanche (0x5220 against 0x4df8: inline copies retail has elsewhere), camera/race/racealgorithms
+  (also: unit_link_place.py stops with an IndexError on it, so its `.sbss` isn't placed);
+- wscript/wscriptfunc has both a `.data` and an undotted `data` entry (configure refuses it); ai/rider and
+  fe/all_in_one_fe2 are unity units (not tried).
+render/ps2graphicsman's matching code names `D_0` (VU1 micro address 0): config/linked_cxx_symbols.txt has it.
 
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error

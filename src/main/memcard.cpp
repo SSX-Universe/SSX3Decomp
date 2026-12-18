@@ -2797,12 +2797,10 @@ void cMCOverlayManager::GetDeviceTotalString(int device, unsigned short* string)
 
 INCLUDE_ASM("main/memcard", getProductCode__FPUsi);
 #ifdef SKIP_ASM
-extern char D_0047C3A8[]; // the product code
-
-// Copies the product code (the PSP's getProductCode); size isn't used.
+// Copies the product code (the PSP's getProductCode); size isn't used. Retail's string is D_0047C3A8.
 void getProductCode(unsigned short* dest, int size)
 {
-    strcpy(dest, D_0047C3A8);
+    strcpy(dest, "BASLUS-20772");
 }
 #endif
 

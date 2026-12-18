@@ -1,6 +1,7 @@
 // C++ names of retail labels that only compiled code uses: the linker script PROVIDEs them for the units of
 // config/linked_cxx.txt (docs/notes/unit_link.md). Found with scripts/unit_link_names.py from the retail asm of
 // the same matching function. They can move to symbol_addrs.txt once the asm and INCLUDE_RODATA lines use them.
+D_0 = 0x00000000; // render/ps2graphicsman: VU1 micro address 0 (the particle microprogram), absolute in retail
 _vt$13cMissionRider$13cScriptObject = 0x00458240; // ai/ai: retail initMissionRiders__3cAI uses D_00458240
 _vt$13cMissionRider$6cRider = 0x00458288; // ai/ai: retail initMissionRiders__3cAI uses D_00458288
 _vt$16cShutdownHandler = 0x004584D8; // ai/ai: retail __3cAI uses D_004584D8

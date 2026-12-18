@@ -701,6 +701,12 @@ def main():
     # function that MATCHES closes its task.
     (ROOT / "tools" / "decomp_server" / "partial_symbols.txt").write_text(
         "".join(f"{r[0]} {r[1]}\n" for r in final if r[4] == "Partial"))
+    # The functions a unit linked from its C++ keeps as retail asm (configure.py, scripts/asm_keep.py): every
+    # Partial one, so a function links its C++ as soon as it matches (after the next configure).
+    (ROOT / "config" / "linked_asm_funcs.txt").write_text(
+        "# unit function: Partial functions, written by scripts/matching_report.py. A unit in config/linked_cxx.txt\n"
+        "# links these from retail's asm (scripts/asm_keep.py, docs/notes/unit_link.md).\n"
+        + "".join(f"{r[0]} {r[1]}\n" for r in sorted(final) if r[4] == "Partial"))
     # Functions that match with no C++ under their stub (bodies that live in a header) close their tasks too.
     (ROOT / "tools" / "decomp_server" / "matched_symbols.txt").write_text(
         "".join(f"{r[0]} {r[1]}\n" for r in final if r[4] == "Matching"))
