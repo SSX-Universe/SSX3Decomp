@@ -1458,6 +1458,7 @@ INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPC
 // Draws an indexed triangle list (the PSP cUIVector::render2D's call) straight to the GS: the vertices are moved
 // by offset and projected through the screen matrix (0x6B30) on VU0. Textured (a texture is set) they carry
 // their uvs and half their colour; untextured, flat colour with half alpha.
+// 98.78%: registers of the textured packet header differ (see docs/problematic_functions.md).
 void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
                                            const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
                                            const t3Vector& offset)
@@ -1476,7 +1477,10 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     unsigned long* start = VifPtr;
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     if (CurrentDrawState()->m_textureState.m_texid[0] >= 0) {
-        int qwords = numTriangles * 9 / 2 + (numTriangles & 1);
+        // 9 words a triangle, plus one to pad an odd count to a whole quadword. qwords holds the padding term
+        // first, so the padding test after the loop computes it again, as retail does.
+        int qwords = numTriangles & 1;
+        qwords += numTriangles * 9 / 2;
         packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
