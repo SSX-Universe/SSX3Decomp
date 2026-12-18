@@ -260,6 +260,57 @@ stopgap like the cuts above).
   linked inline/flagnode_2F82E0 and flagnode_361750; `cCTBoundObj::limitPoint` is pure too (vtable 0x0045C3A0), but
   camera/trigger/triggeralgorithms still needs `_vt$11cCTBoundObj`'s name and stops at a `.text` shift.
 
+2026-12-18 (round 7, the header-literal source pass), 718 -> 746:
+- **Why the blocks exist.** EE GCC 2.95 (our compiler) writes the string literals of an inline body into
+  `.rodata`/`.sdata` at the point where it parses the body, used or not, `#pragma interface` or not (checked with a
+  two-function test: the literals of an unused in-class virtual and an unused free inline land between the
+  surrounding functions' literals). Retail's compiler didn't: its header literals sit *after* the unit's own data
+  (gamecomm: "%s:%d:%d", a table, "RpcAlloc", then "NetEvent"/"ChatEvent"/"StlBlock", then "cGameComm"), and only in
+  units that compile the body. July 17 shows the same (bx/math3d.h's assert strings after mem/memstd.cpp's own). So
+  retail emitted an inline's literals only when it emitted the function (inlined or out of line), as a
+  function-at-a-time compiler does, and a unit's include set alone doesn't give retail's blocks. What source can do:
+  keep literal-bearing bodies out of the headers every unit parses, so they are parsed only by the unit that emits
+  the copies (src/inline/README.md, "Bodies with string literals").
+- online/event.h and online/setupman.h: the event `clone()` bodies ("NetEvent", "ChatEvent") moved into
+  online/eventinline.h and the new online/setupmaninline.h, included only by inline/event_267E18, event_268790,
+  setupman_268658 and setupman_269008. 43 objects lost the strings (every fe/net screen through
+  fe/festatenetbase.h, lobbyman, setupman). `BuddyMan::onReceiveMessage` now matches (its string label numbers, see
+  docs/problematic_functions.md). Linked: 13 inline units (bxlist_1DB718, bxvector_1DB778, debugfe_1DBAB8,
+  fe_1DCAC0, festatenetaccount_1E0880, festatenetbase_1DE7B0, festatenetconfig_1DF580/1E0950, festatenetcreate_1DF780/
+  1E0CA0, festatenetmainmenu_1DF5C8/1E0E98, festateruleselect_1DF3E0, setupman_269008), fe/festaterelogin,
+  fe/ovstateonlinechat, online/setupman;
+- main/loadscreens.h: the bodies with literals ("118loadoutlodge", "110ctrl_load", the progressive-scan prompts...)
+  into main/loadscreensinline.h (inline/loadscreens_245228 only): inline/loadscreens_243AB8 linked;
+- fe/festateoptions.h: `cFEPopupOptionReset::onCreateScreen`/`onWidgetEvent` ("111resetopts") into
+  fe/festateoptionsinline.h (inline/festateoptions_1DE9F8 only): fe/festatenetmainmenu and
+  inline/festateoptions_1DDEE8 linked;
+- fe/ovstates.h's cOVState constructor (`strcpy(mszChatBuff, " ")`) puts a `" "` at the start of the `.sdata` of the
+  ~48 units that include the header and never use it; retail's fe unity units have two copies for all of fe. Moving
+  the constructor into a header of its own doesn't work: ovstates.h's own subclasses (cOVTemplate_Simple,
+  cOVTemplate_Dialog...) have in-class constructors that must see its body to inline it (8 functions dropped,
+  `cOVStateManager::pushOverlay` to 86%). Instead `unit_link_place.py --sdata-items` gives an unreferenced string
+  literal with no symbol an INFO line where retail's small data holds the same bytes (nothing addresses it; REVISIT
+  with the rest of this problem). Linked: main/game, fe/ovstatepause, festatememcard, festateprofile,
+  ovstatepreevent, festateeventselect, ovstatemission, ovstateautosave.
+
+What the scan of the remaining candidates shows (scratch tools: compiled `.rodata` strings that retail's range lacks,
+aggregated over units):
+- the fe units' own strings shared between fe files (`kT_CMNYes`, `kT_CMNContinue`, "TransitionOut", "Menu0000",
+  "cKeyboardPopup", the `cFEState*` allocation tags...): retail compiled fe as unity units (one copy per unity
+  object), so each compiled fe unit has copies retail keeps once. Per-item placement handles strings retail's code
+  finds elsewhere, but the order of what stays in the range still differs for most (fe/fepopup, festatemainmenu,
+  festateruleselect, fereal, festateoptions, festatecharsetup, ovstatelodge, ovstatenewrecord, ovstaterewardslist,
+  festatetitle): a unity-aware placement, not a header fix;
+- retail blocks our units lack ("bad_alloc", `{1, 2, 3, 0}`, "BxStream SHAREDMEM", "CircFIFOBuff", "LightInst" in
+  ~50 ranges, always after the unit's own data): needs the bodies emitted after the unit's code, which the compiler
+  can't do from a header parsed first. Left; `bad_alloc` is the `<new>` header's `bad_alloc::what()` (GCC 2.95's
+  libstdc++), which the tree doesn't have;
+- "StlBlock" (the bx/bxvector.h and bx/bxlist.h template allocators) in fe/festatenetaccount, festatenetmessenger,
+  online/setupman's neighbours: instantiated templates, left;
+- inline/event_267E18, event_268790: `_$_15tChallengeEvent` (no retail copy); inline/game_244240 and
+  loadscreens_245228: `_$_13cGMCommonBase`; inline/festateoptions_1DE9F8: its `.sdata` (retail's bytes at the
+  referenced address differ); inline/ovstatetrophy_2223C0: cFont copies with no address.
+
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
 says why.

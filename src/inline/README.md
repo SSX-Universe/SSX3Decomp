@@ -112,6 +112,18 @@ Other bodies stay in their units because they aren't the unit header's inlines:
   ssxscriptengine_283C20, the debugfe units, bxvector and bxlist emit the copies; the template bodies are in the
   headers.
 
+## Bodies with string literals: `<header>inline.h`
+
+EE GCC 2.95 writes the string literals of every inline body it parses into the unit's `.rodata` (or `.sdata`),
+used or not, even under `#pragma interface`. Retail's units have them only where the body is compiled, so a
+literal-bearing body in a widely included header gives every includer data retail's unit doesn't have, and the
+unit can't link from its C++ (docs/notes/unit_link.md, round 7). Such bodies go in a second header next to the
+class header, included (under `SKIP_ASM`) only by the inline unit that emits the copies: online/eventinline.h
+(the event clones, "NetEvent"/"ChatEvent"), online/setupmaninline.h, main/loadscreensinline.h,
+fe/festateoptionsinline.h. This only works for bodies no other unit inlines (virtuals called through the vtable):
+a body other headers' in-class inlines call must be visible before them (cOVState's constructor and its " ",
+fe/ovstates.h, stays).
+
 ## Later
 
 Once the source file that owns a run of copies is known and decompiled, the copies come from that file on their

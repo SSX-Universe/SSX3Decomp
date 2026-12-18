@@ -254,36 +254,8 @@ inline void* cFEPopupOptionReset::getData(int index)
 {
     return (void*)mAccept;
 }
-// These use string literals, static data or other headers, so the real build (which links every function
-// from asm) only gets the declarations (docs/data_sections.md).
-#ifdef SKIP_ASM
-#include "ui/uiengine.h"
-#include "ui/uiscreen.h"
-#include "bx/hashname.h"
-#include "ui/uistatestack.h"
-#include "ui/uithing.h"
-inline void cFEPopupOptionReset::onCreateScreen()
-{
-    mHashName = GetHashValue32("111resetopts");
-    mpScreen = getEngine()->addScreenByHashName(this, mHashName, 0);
-    if (mpScreen != 0) {
-        mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
-    }
-}
-
-// "yes" accepts the reset and "no" refuses it; either closes the popup.
-inline void cFEPopupOptionReset::onWidgetEvent(cUIThing* widget, unsigned int event)
-{
-    if (widget != 0 && event == cUIState::kONNEXT) {
-        if (widget->getHashName() == GetHashValue32("yes")) {
-            mAccept = 1;
-            getEngine()->getStateStack()->pop(1);
-        } else if (widget->getHashName() == GetHashValue32("no")) {
-            mAccept = 0;
-            getEngine()->getStateStack()->pop(1);
-        }
-    }
-}
-#endif
+// onCreateScreen and onWidgetEvent are in fe/festateoptionsinline.h (their "111resetopts", "yes" and "no" literals):
+// EE GCC 2.95 writes the literals of every inline body it parses into the unit's .rodata, and retail has none of
+// them in the units that include this header (fe/fepopup, festatemainmenu, festatenetmainmenu, ...).
 
 #endif /* FE_FESTATEOPTIONS_H */

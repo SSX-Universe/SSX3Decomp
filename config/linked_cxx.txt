@@ -745,3 +745,5 @@ fe/ovstatepreevent
 fe/festateeventselect
 fe/ovstatemission
 fe/ovstateautosave
+fe/festatenetmainmenu
+inline/festateoptions_1DDEE8

@@ -4,6 +4,9 @@
 #pragma implementation "festateoptions.h"
 #endif
 #include "fe/festateoptions.h"
+#ifdef SKIP_ASM
+#include "fe/festateoptionsinline.h"
+#endif
 
 INCLUDE_ASM("inline/festateoptions_1DE9F8", _$_19cFEPopupOptionReset);
 
