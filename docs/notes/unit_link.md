@@ -16,7 +16,9 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
     (`obj/asm/data/<unit>.<section>.s.o`). Compiled code makes those literals itself, so the object's own section
     takes the file's line and the file isn't linked at all. Splat also lists every object's `.data`/`.rodata`/`.bss`
     (`auto_link_sections`); for a section the unit has no dotted entry of, that line holds nothing and is removed
-    so the undotted entry's place wins (a unit with both a dotted and an undotted entry of one section is refused);
+    so the undotted entry's place wins. A unit with both a dotted and an undotted entry of one section is accepted
+    when the two entries follow each other (the C++ defines the first part, the INCLUDE_ASM build takes the rest from
+    retail): the compiled section takes the first one's place and the other line goes (round 8); otherwise refused;
   - `.gnu.linkonce.t.*` (out-of-line inline copies) goes right after the unit's `.text`, `.gnu.linkonce.r.*` and
     `.gnu.linkonce.d.*` (vtables) right after its `.rodata`. Splat's script doesn't name them, so its closing
     `/DISCARD/` would drop them;
@@ -135,6 +137,24 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
     part 1, ... (the sdata split's second object joins in the same step). Splat's labels are weakened, not
     localized, as after the sdata join.
   `scripts/unit_link_place.py` skips the kept functions (their compiled references say nothing).
+
+- **Plain `.text` of inline units** (round 8): an out-of-line inline unit can also have ordinary functions (the
+  `func_` stand-ins for copies with no known name, a member it defines out of class). They are the unit's `.text`,
+  which the script used to place ahead of the copies, while retail has them at their INCLUDE_ASM position
+  (inline/punchfx_2F7BA0's func_002F7BC8 follows the two replay-frame copies). The link copy of an inline unit
+  (ninja rule `link_obj_inline`, `scripts/fix_linkonce_rel.py --inline-text`) renames `.text` to
+  `.gnu.linkonce.t.<its first function>`, which the unit's per-INCLUDE_ASM `*(.gnu.linkonce.t.<name>)` lines place.
+  The functions of that `.text` must be consecutive INCLUDE_ASM lines (13 units linked this way, none of the linked
+  ones changed).
+- **Placement additions** (round 8, `unit_link_place.py`): a small common symbol (an uninitialised definition with
+  no section, `cChaseCameraController::persistentPlayerChoiceType`) gets a `.scommon` line at its symbol-file
+  address (ld's input section name for the object's small commons; one per object only); `.sbss`/`.bss` that no
+  comparable function refers to are placed from the link addresses of their global symbols when those agree; when
+  one base doesn't hold a unit's whole `.sdata` (no sdata entry), `--sdata-items` places it item by item
+  (main/gamestate: an unreferenced `" "` leads its "hud"); with an own range, an item that retail holds a copy of at
+  the place it would have in that range stays there even when the code refers to another copy. pyelftools leaves
+  the MIPS special section indices (0xFF03 small common) as numbers; `data_reloc_check.Obj` names them (the
+  IndexError on camera/race/racealgorithms).
 
 With an empty list nothing changes: the default build is the same as before.
 
@@ -373,6 +393,56 @@ error; none of these is the cut itself, the same differences are in obj/current)
 - wscript/wscriptfunc has both a `.data` and an undotted `data` entry (configure refuses it); ai/rider and
   fe/all_in_one_fe2 are unity units (not tried).
 render/ps2graphicsman's matching code names `D_0` (VU1 micro address 0): config/linked_cxx_symbols.txt has it.
+
+2026-12-18 (round 8), 761 -> 792 (mechanisms in "Mechanism" above: plain `.text` of inline units, placement
+additions, adjacent dotted/undotted entries). Every unlinked unit (217, unity members aside) was trial-linked alone,
+then the inline units, link errors and "same placement" cases again with the new tooling, then the units whose first
+difference was a data section:
+- plain `.text` of inline units at its INCLUDE_ASM position (13), then 9 more found by the second sweep: inline/railslidemotion_141040, debugfe_1DC900,
+  festaterewards_1DF9D8, ovstateautosave_222218, musicsys_2BAC30, speechsys_2BACF0, punchfx_2F7BA0,
+  trickboostfx_2F7EC8, splashfx_2F7F90, snowfall_2F8168, wscripttask_30D420, rollermodifier_361C78, plants_3964C8,
+  then handplantmotion_141320, uiengine_1411A8, rider_140738, wipeoutcontrol_142228,
+  festateoptions_1DE9F8, radarriderinfo_21CB70, menu_2D39F8, uilistbox_3A65A0, uiscreen_3A5F60;
+- lit4 entries fixed with `unit_link_fix_lit4.py` for every candidate (byte-neutral; fe/ovstatehud's entry now covers
+  the unnamed 0x21C bytes after it, render/vifpacket's and main/gamestate's start one word earlier), main/gamerender's
+  sdata (0x3a3a10) and lib/spch/spchpick's data (0x3516c0) carved: main/gamerender, camera/trigger/cameratriggeractions,
+  scripter/all_in_one_scripter, lib/spch/spchdata, dirtysock/cryptssc2, render/ps2glow;
+- main/gamestate (`.sdata` per item: the unreferenced `" "` before "hud");
+- fe/fememcard: `cFEPopupConfirm::mUsePreFE` is defined at the end of the file (retail's `.sdata` has it after the
+  unit's "off"/"on"; it was the 4 bytes the setUsePreFE copy and the caller addressed 0x10 off);
+- decoder/ps2/rcmp_ps2_sony_codec_chunk_types: `kSonyCodecChunkTags` has its C++ definition (`#ifdef SKIP_ASM`, the
+  INCLUDE_RODATA line stays for the asm build); the compiled unit had no `.rodata` at all.
+
+What the sweeps left, by first difference (besides the `.rodata` header-literal / fe unity cases of rounds 6-7):
+- wscript/wscriptfunc (configure accepts its two `.data` entries now): retail's `.data` holds every function's
+  `types[]` table (and GetScriptSectionMode's sModes first, then the unreferenced D_00445E60). In the source the first
+  30 tables are also file-scope `D_` arrays in both builds and the functions' own `static const` copies go to
+  `.rodata`. Fix: non-const function statics, the `D_` arrays out of the C++ build and the whole range one undotted
+  entry for the asm build. Not done (104 tables, matching risk);
+- lib/path/pathinit, pathnode, pathserv: the unnamed `.data` entry at 0x34fd48 holds pathlibauthor, then frame
+  (`.eh_frame`-style CIE/FDE) data for PATHI_serviceaction and others, then pathserv's globals: the path library was
+  built with exception frames (or as one unity object), which `-fno-exceptions` code doesn't give;
+- lib/spch/spchpick: its `.data` places now, but the static functions after SPCH_SetPreLoadTicks come out in another
+  order than retail's (iSPCH_DecodeWeight, iSPCH_OneChosen, iSPCH_ChooseSingleSentence, ...);
+- main/memcard: retail's range ends with two unreferenced `""` (D_004A2CC0/C8) and has no "%d" (its code uses
+  another copy); no source construct found that gives them;
+- sound/asyncsys: the unreferenced word 0x20 at 0x004A3618 needs a variable with no known name;
+  wscript/wscriptman: likewise three unreferenced `const char*` ("LSHIFT + CROSS", "CROSS", "TRIANGLE") in its sdata;
+- bx/ps2main: retail's "cd:" is at 0x004A3ED8, 4 bytes after gDiscTrayClearRequest, the compiled one 8-aligned after
+  it: the three ints are probably another unit's (a split inside ps2main.cpp);
+- render/vifpacket: a render unity in effect (its `.bss` holds cSimpleTube, cPlants, cfm_sav... in retail's order
+  elsewhere: references give four bases); its `.sbss` now places from its symbols;
+- fe/hudradar, inline/ovstatehud_21CBA0: function-local `.sbss` statics in another order than retail's (bases 4
+  apart); per-item `.sbss` placement (rewriting `.lcomm`) would take them;
+- camera/race/racealgorithms: places now (`.scommon`), stops at `_vt$13cCameraTarget`, which retail doesn't have
+  (no place holds its contents; its slots name functions that don't exist);
+- inline/uiicon_3A4DF0: its out-of-class `cUIIcon::tAttrIcon::tAttrIcon` (func_003A4EB0) defines the global name
+  retail has at 0x0021CCC8, so the constructors call the wrong copy; inline/ps2lightman_394C68 (`.text` 108 bytes);
+- visualfx/cheatfx_init: `.bss` references give bases 0x20000 apart (a %hi/%lo pairing artefact in
+  unit_link_place.py, not followed);
+- the fe `.sdata` units (festatebigradio, festatecharequip, fepopup, fefullkeyboard, festatenetconfig,
+  festatenetcreate, festatenethelppopup, messagecenter) and scriptdbobject, util/menu, lensfx, airstreamer,
+  ps2visualeffectsman, render/bxps2tex: the own range's size still differs (fe unity copies).
 
 Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
 weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
