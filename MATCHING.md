@@ -853,6 +853,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/boltonfxinterface_2F81E0` | 1 | 0 | 0 | 1 |
 | `inline/bumpcontrol_1419E8` | 1 | 0 | 0 | 1 |
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
+| `inline/consoleconfig_2D4030` | 1 | 0 | 0 | 1 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
 | `inline/cruisecontrol_1415C8` | 1 | 0 | 0 | 1 |
@@ -1020,7 +1021,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `system/cmn/assert` | 1 | 0 | 0 | 1 |
 | `ui/uisound` | 1 | 0 | 0 | 1 |
 | `util/all_in_one_util_stubs` | 1 | 0 | 0 | 1 |
-| `visualfx/opaquevirtual` | 1 | 0 | 0 | 1 |
 | `world/worldinterface_tail` | 1 | 0 | 0 | 1 |
 | `wscript/wscriptman_tail` | 1 | 0 | 0 | 1 |
 
@@ -7581,6 +7581,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::isAboutToRail(float) const` | Matching | 100.00% | 48 |
 | `cComputer::setCruiseLogic(int)` | Matching | 100.00% | 40 |
 
+### `inline/consoleconfig_2D4030`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cConsoleConfig::~cConsoleConfig(void)` | Matching | 100.00% | 48 |
+
 ### `inline/conveyornode_361500`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -8492,7 +8500,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::isInStore` | Matching | 100.00% | 16 |
 | `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 100.00% | 8 |
 | `cFEStateRewardGalleryBase::isIconsLoaded` | Matching | 100.00% | 16 |
-| `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 100.00% | 8 |
+| `cFEStateRewardGalleryBase::getIconID(int)` | Matching | 100.00% | 8 |
 | `cFEStateRewardGalleryBase::getTextureElement(int)` | Matching | 100.00% | 8 |
 | `cFEStateRewardGalleryBase::isRewardsLoaded` | Matching | 100.00% | 16 |
 | `cFEStateRewardGalleryBase::allocRewards` | Matching | 100.00% | 8 |
@@ -9437,7 +9445,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphMenuItem::~cGraphMenuItem(void)` | Matching | 100.00% | 32 |
 | `cGraphMenuItem::setCaption(char const *)` | Matching | 100.00% | 8 |
 | `cErrorMenu::~cErrorMenu(void)` | Matching | 100.00% | 96 |
-| `func_002D3FD8` | Matching | 100.00% | 48 |
+| `cPS2ConsoleConfig::~cPS2ConsoleConfig(void)` | Matching | 100.00% | 48 |
 | `compareItems(void const *, void const *)` | Matching | 100.00% | 40 |
 
 ### `inline/messagecenter_21CAE0`
@@ -20916,14 +20924,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLensFxMan::DrawLens(int)` | Matching | 100.00% | 256 |
 | `cLensFxMan::beginDrawFrame` | Matching | 100.00% | 240 |
 | `cLensFxMan::endDrawFrame` | Matching | 100.00% | 24 |
-
-### `visualfx/opaquevirtual`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cOpaqueVirtual::~cOpaqueVirtual(void)` | Matching | 100.00% | 48 |
 
 ### `visualfx/playerindicatorfx`
 
