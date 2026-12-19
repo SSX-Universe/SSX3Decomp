@@ -1064,7 +1064,7 @@ segments:
       - [0x2fee30, asm, sce/libdma/libdma]
       - [0x2ff678, asm]  # Sony libdev (sceDevVu0/Vu1/Gif/Vif1 helpers, cfc2 vi28/vi29): prebuilt SDK, stays asm
       - [0x300060, asm, sce/libdev/devvif0]
-      - [0x300390, asm]  # Sony SIF RPC client library (sceSifCallRpc, semaphores): prebuilt SDK, stays asm
+      - [0x300390, asm]  # Sony libpad, then libcdvd's main object (sceCdInit, sceCdSync, ...; 'libpad:' and 'Libcdvd bind err' strings): prebuilt SDK, stays asm
       - [0x302df8, asm, sce/libcdvd/cdvd005]
       - [0x302fd8, asm, sce/libcdvd/cdvd009]
       - [0x303268, asm]  # Sony libcdvd sceCdGetDiskType: prebuilt SDK, stays asm
@@ -1081,13 +1081,13 @@ segments:
       - [0x304e00, asm]  # Sony libmpeg motion compensation (_motionComp0, _doMC, ...): prebuilt SDK, stays asm
       - [0x30a310, asm, sce/libipu/libipu]
       - [0x30a6a0, asm, sce/libipu/ipuinit]
-      - [0x30a940, asm]  # Sony SIF RPC client library (sceSifCallRpc, sceSifWriteBackDCache): prebuilt SDK, stays asm
+      - [0x30a940, asm]  # Sony libmc ('bind error libmc', 'too old release of mcserv.irx' strings): prebuilt SDK, stays asm
       - [0x30c130, asm, sce/libmrpc/msifrpc]
       - [0x30c938, asm, sce/libscf/libscf]
       - [0x30d028, asm]  # toolchain libc (stdio/printf: soft-double dpmul/dpadd, __errno): prebuilt, stays asm
       - [0x311410, asm]  # toolchain libgcc C++ runtime (__terminate, new/delete): prebuilt, stays asm
       - [0x311c18, asm]  # toolchain libgcc soft-float (fp-bit __pack_f/__unpack_d, __muldi3): prebuilt, stays asm
-      - [0x3157f8, asm, libc/ctime]
+      - [0x3157f8, asm, libgcc/deregister_frame]  # libgcc frame.c __deregister_frame (SSX Tricky has it beside __deregister_frame_info)
       - [0x315818, asm]  # toolchain libgcc C++ runtime (type info, __builtin_delete): prebuilt, stays asm
       - [0x316fc8, asm, libc/memcmp]
       - [0x31705c, asm]  # toolchain libc (memcpy, memset, strcmp, ...): prebuilt, stays asm

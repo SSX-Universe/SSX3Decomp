@@ -14,7 +14,8 @@ The SDK files themselves are not part of this repository and must never be added
 
 **Second pass (SDK 3.0.3):** the July 2005 SDK's libraries, read straight out of its installer data without
 running it, named 33 more by the same whole-object rule: libmpeg's allocator and DMA handlers, libipu's DMA
-calls, libscf (system configuration, dates) and libc's `ctime`. Its SSL/crypto objects matched only tiny
+calls, libscf (system configuration, dates) and a two-instruction function then named libc's `ctime` (it is really libgcc frame.c's
+`__deregister_frame`, found from SSX Tricky's copy, 2026-12-19). Its SSL/crypto objects matched only tiny
 game functions by chance and were ignored: an object of a few short functions isn't evidence on its own.
 
 Not matched yet: libmpeg and libsdr objects whose version differs from 2.5.x (Burnout 3's debug symbols
