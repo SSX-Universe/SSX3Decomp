@@ -260,6 +260,27 @@ All screens are `FE.LUI` screens driven by the FE state code. What the code reli
 Other names in the data: `122Autosave`, `86multiplayermode`, `16radio` (Edit Playlist), the FE.LUI Yes/No
 `popup` (`007767C0h`).
 
+### Unused screens (retail NTSC)
+
+The retail packages hold 127 screens. 120 are opened by retail code (their names are strings the code hashes,
+including `99QPEvent` and `100QPStat` from inline header code). Seven are never referenced by the retail
+executable, by name string or by hash constant. All seven are already in the September 11 prototype's packages.
+Contents come from the locale keys inside each screen (checked 2026-12-20).
+
+| Package | Screen | Hash | Contents |
+|---|---|---|---|
+| OV.LUI | (unnamed) | `02CE8DC1h` | An in-game Sound Options menu: Sound Mode, Radio BIG, SFX volume, Character speech, DJ Speech, Arcade SFX, DONE, with help lines and "Reset options". The front end's equivalent is 141advsettings. |
+| OV.LUI | `67rc_select` | `06EBFA84h` | Rival Challenge prompt: "Face off against %s in a Rival Challenge!", "Decline Challenge", "Continue freeriding." The July 17, Korea demo and PS2 demo executables still name it; retail does not. |
+| OV.LUI | `85bc_confirm` | `0153C24Dh` | Big Challenge confirm ("Big Challenge", "Previous"). Named by the same older executables as `67rc_select`. |
+| FE.LUI | (unnamed) | `0C552100h` | Small screen whose only text is "Lobby"; likely online front-end leftover. |
+| GL.LUI | (unnamed) | `044FAE42h` | Loading screen ("Loading..."). |
+| FE.LUI | (unnamed) | `02907AC0h` | 188 bytes, no text. |
+| FE.LUI | (unnamed) | `03C39A60h` | 756 bytes, no text. |
+
+Package layout used for this: header `'IYF\0'`, float version, then u32 offsets; the u32 at `+0x0C` points to the
+screen table (u32 count, then {u32 name hash, u32} pairs), and the screens follow the table as consecutive
+RefPack streams in table order.
+
 ### Select Character (08sel_char)
 
 - Timeline: the intro (dashes slide in, stats fade in, frames 1..25), the focused rider's state at frame
