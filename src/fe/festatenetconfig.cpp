@@ -56,9 +56,6 @@ extern const char* kpLevelElite;
 extern const char* kpLevelAdvanced;
 extern const char* kpLevelIntermediate;
 extern const char* kpLevelBeginner;
-extern char D_004A1390[]; // an empty string
-extern const char D_004A12C0[]; // "%d"
-extern char D_004A1B98[]; // "%d: "
 extern const char* kNetConfigPaths[2]; // the netconfig path of each memory card slot
 extern const char* kpNetAdaptorName;
 extern const char D_004A19F8[]; // "%s%s"
@@ -428,14 +425,14 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
         break;
     case 0x14: {
         unsigned short number[0x10];
-        usprintf(number, D_004A12C0, arg + 1);
+        usprintf(number, "%d", arg + 1);
         sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMOVNotFormattedPS2"), number);
         popup->info.setPopupMessage(mCheckingCardMessage);
         break;
     }
     case 0x18: {
         unsigned short number[0x10];
-        usprintf(number, D_004A12C0, arg + 1);
+        usprintf(number, "%d", arg + 1);
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
         sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFECorruptPS2"), network, number);
         popup->info.setPopupMessage(mCheckingCardMessage);
@@ -538,7 +535,7 @@ void cFEStateNetConfig::readNetSettings()
             int length;
             float width;
             if (Unknown6D4 >= 2) {
-                length = sprintf(number, D_004A1B98, i + 1);
+                length = sprintf(number, "%d: ", i + 1);
                 width = size.Vector.X - mpSettingsListBox->getFont()->textExtent(scale.Vector.X, scale.Vector.Y, number, &rect, true);
             } else {
                 width = size.Vector.X;
@@ -1576,7 +1573,7 @@ void cFEStateNetAccountMem::setStep(int arg)
     mCardStep = arg;
     const unsigned short* login = SSXApp->FELocale->getString("kT_POPUPCMNEABigLogin");
     unsigned short number[0x10];
-    usprintf(number, D_004A12C0, 1);
+    usprintf(number, "%d", 1);
     switch (arg) {
     case 1:
         sharedLoginClearCardChanged(SharedLoginMan);

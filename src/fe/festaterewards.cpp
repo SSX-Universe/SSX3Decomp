@@ -736,10 +736,8 @@ extern const char D_00466240[];
 extern const char D_00466258[];
 extern const char D_00466270[];
 extern const char D_00466288[];
-extern const char D_004A12C0[];
 extern char D_004A1EE8[];
 extern char D_004A1EF0[];
-extern const char D_004A1408[];
 // The help text widget name (helptext).
 extern const char D_00460488[];
 // The widget names of the gallery's icons and their backgrounds, by row and column.
@@ -760,12 +758,12 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
     } else if (name == GetHashValue32("max_rewards")) {
         mpTotalRewards = static_cast<cUIText*>(pWidget);
         char value[16];
-        sprintf(value, D_004A12C0, mNumTotalRewards);
+        sprintf(value, "%d", mNumTotalRewards);
         mpTotalRewards->setAsciiString(value);
     } else if (name == GetHashValue32("num_rewards")) {
         mpNumRewards = static_cast<cUIText*>(pWidget);
         char value[16];
-        sprintf(value, D_004A12C0, mNumUnlockedRewards);
+        sprintf(value, "%d", mNumUnlockedRewards);
         mpNumRewards->setAsciiString(value);
     } else if (name == GetHashValue32(D_004A1EE8)) {
         static_cast<cUIText*>(pWidget)->setAsciiString(D_004A1EF0);
@@ -814,7 +812,7 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
         }
     } else if (name == GetHashValue32("Page of text")) {
         mpPageNumberText = static_cast<cUIText*>(pWidget);
-        mpPageNumberText->setAsciiString(D_004A1408);
+        mpPageNumberText->setAsciiString("");
     } else if (name == GetHashValue32("reward name colon")) {
         cUIText* text = static_cast<cUIText*>(pWidget);
         if (mRewardType == 3) {
@@ -832,10 +830,10 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
         }
     } else if (name == GetHashValue32("reward name")) {
         mpRewardNameText = static_cast<cUIText*>(pWidget);
-        mpRewardNameText->setAsciiString(D_004A1408);
+        mpRewardNameText->setAsciiString("");
     } else if (name == GetHashValue32("reward cost")) {
         mpRewardCostText = static_cast<cUIText*>(pWidget);
-        mpRewardCostText->setAsciiString(D_004A1408);
+        mpRewardCostText->setAsciiString("");
     } else if (name == GetHashValue32("you have amount")) {
         mpAvailableCashText = static_cast<cUIText*>(pWidget);
         updateAvailableCash();

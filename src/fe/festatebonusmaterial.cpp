@@ -8,11 +8,18 @@
 #include "bx/memman.h"
 #include "ui/uistatestack.h"
 
+// The three bonus movies (see docs/unnamed_symbols.md).
+#ifdef SKIP_ASM
+const char* kBonusMaterialVideoFiles[4] = {
+    "data\\movies\\nfsxsell.mpc", "data\\movies\\nflxsell.mpc", "data\\movies\\st3xsell.mpc", 0,
+};
+#else
+// The asm build has the strings in the INCLUDE_RODATA lines below.
 extern char D_00460178[];
 extern char D_00460198[];
 extern char D_004601B8[];
-// The three bonus movies (data\movies\*.mpc; see docs/unnamed_symbols.md).
 const char* kBonusMaterialVideoFiles[4] = {D_00460178, D_00460198, D_004601B8, 0};
+#endif
 
 INCLUDE_ASM("fe/festatebonusmaterial", __21cFEStateBonusMaterialP9cUIEngine);
 #ifdef SKIP_ASM
