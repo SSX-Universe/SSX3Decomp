@@ -102,7 +102,12 @@ void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
 // The tag of each request slot.
 int _BuddyApi_SlotTags[3] = { 'addu', 'delu', 'send' };
-// The SHOW text of each presence state (strings in .sdata, owned with the library's small data).
+// The SHOW text of each presence state.
+#ifdef SKIP_ASM
+const char* _BuddyApi_strShow[6] = { "DISC", "CHAT", "AWAY", "XA", "DND", "PASS" };
+#else
+// The asm build has the strings in the unnamed small data block after dirtysock/lobbycheat's; literals here would put
+// them in small data a second time.
 extern char D_004A4AC8[];
 extern char D_004A4AC0[];
 extern char D_004A4AB8[];
@@ -110,6 +115,7 @@ extern char D_004A4AB0[];
 extern char D_004A4AA8[];
 extern char D_004A4AA0[];
 const char* _BuddyApi_strShow[6] = { D_004A4AC8, D_004A4AC0, D_004A4AB8, D_004A4AB0, D_004A4AA8, D_004A4AA0 };
+#endif
 // The product names: none, only the end marker.
 BuddyProdT _BuddyApi_aProducts[1] = { { 0, 0, 0 } }; // descriptive name
 

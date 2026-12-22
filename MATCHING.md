@@ -1711,7 +1711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateWind` | Matching | 100.00% | 352 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRider::syncCheckSum` | Matching | 100.00% | 64 |
-| `cRider::loadRider` | Partial | 99.64% | 4344 |
+| `cRider::loadRider` | Partial | 99.33% | 4344 |
 
 ### `ai/rideranim`
 
@@ -2202,7 +2202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RCMP::AV_SUBTITLE::SetR(unsigned int)` | Matching | 100.00% | 8 |
 | `RCMP::AV_SUBTITLE::SetG(unsigned int)` | Matching | 100.00% | 8 |
 | `RCMP::AV_SUBTITLE::SetB(unsigned int)` | Matching | 100.00% | 8 |
-| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.19% | 2896 |
+| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.20% | 2896 |
 
 ### `av/ps2/ps2audioplayer`
 
@@ -12262,7 +12262,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATHI_skipnextaction(PATHACTION *, PATHACTION *)` | Matching | 100.00% | 40 |
 | `PATH_trackstatus(unsigned int)` | Matching | 100.00% | 40 |
 | `PATHI_trackstatus(PATHTRACK*)` | Matching | 100.00% | 168 |
-| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.91% | 3816 |
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.97% | 3816 |
 
 ### `lib/path/pathcontrol`
 

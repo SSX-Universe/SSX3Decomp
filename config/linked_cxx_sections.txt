@@ -73,9 +73,7 @@ dirtysock/buddyapi .rodata.0x28 0x00496B80
 dirtysock/buddyapi .rodata.0x38 0x00496B90
 dirtysock/buddyapi .rodata.0x48 0x00496BA0
 dirtysock/buddyapi .rodata.0x60 0x00496BB8
-dirtysock/buddyapi .sdata.0x0 0x004A4AD0
-dirtysock/buddyapi .sdata.0x68 0x004A4AA0
-dirtysock/buddyapi .sdata.0x70 0x004A4B38
+dirtysock/buddyapi .sdata 0x004A4AA0
 dirtysock/cryptssc2 .bss 0x0051EEF8
 dirtysock/cryptssc2 .rodata.0x0 0x00496C08
 dirtysock/cryptssc2 .rodata.0x400 0x00497008

@@ -27,9 +27,15 @@ char D_004A37A8[] = "%.*s";
 
 class cSpeechSys;
 
-// The speech system's config file ("data/config/speech.inf", at "pathxSND" + 0x10 in an unplaced .rodata piece)
-// and the speech system instance (no source names).
-const char* kpSpeechConfigFilename = "pathxSND" + 0x10;
+// The speech system's config file and the speech system instance (no source names).
+#ifdef SKIP_ASM
+const char* kpSpeechConfigFilename = "data/config/speech.inf";
+#else
+// The asm build has the string at D_00483288 + 0x10, in an unplaced .rodata piece; a literal here would put it in
+// .rodata a second time.
+extern char D_00483288[];
+const char* kpSpeechConfigFilename = D_00483288 + 0x10;
+#endif
 cSpeechSys* gpSpeechSys = 0;
 
 // The music streams' players and banks.
