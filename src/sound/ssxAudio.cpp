@@ -78,10 +78,19 @@ float gEliseScaling = 1.0f;
 float gRocoScaling = 1.0f;
 float gPsymonScaling = 1.0f;
 float gDeiterScaling = 1.0f;
+#ifdef SKIP_ASM
+const char* kpSoundBankConfigFilename = "data/config/banks.inf";
+const char* kpCrowdConfigFilename = "data/config/crowd.inf";
+const char* kpPlaylistConfigFilename = "data/config/playlist.inf";
+const char* kpAudioMixFilename = "data/config/mix.inf";
+#else
+// The asm build has the strings in the .rodata block D_00482820 (an INCLUDE_RODATA line below); literals here would
+// put them in .rodata a second time.
 const char* kpSoundBankConfigFilename = D_00482820 + 0x28;
 const char* kpCrowdConfigFilename = D_00482820 + 0x40;
 const char* kpPlaylistConfigFilename = D_00482820 + 0x58;
 const char* kpAudioMixFilename = D_00482820 + 0x78;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3568[] = "CHAR";
@@ -120,19 +129,11 @@ int StreamToDuckVolumeControl(int stream)
 
 // The file with the list of names (small data), and the key looked up in it (both unnamed).
 extern const char* kpPlaylistConfigFilename;
-extern const char D_004A3608[];
 
 // FrontEndLoad's config file (a name, small data), its section and key names, and the front end's music.
 extern const char* kpSoundBankConfigFilename;
 // InGameLoad's crowd config file, "data/config/crowd.inf" (small data, unnamed).
 extern const char* kpCrowdConfigFilename;
-extern const char D_004828C0[]; // "BASEPATH"
-extern char D_004A3570[];
-extern char D_004A3578[];
-extern char D_004A3580[];
-extern char D_004A3588[];
-extern char D_004A3590[];
-extern char D_004A3598[];
 // The world painter regions of the three per-view queries.
 extern tWorldPainterRegionType D_004A5268;
 extern tWorldPainterRegionType D_004A5270;
@@ -166,7 +167,6 @@ void SSXAUDIO_DeInit()
 INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // "CHAR", the character speech stream's name (small data, unnamed).
-extern char D_004A3568[];
 
 cSSXAudio::cSSXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode)
     : cSoundSys(audioMode), cBankManager(MaxBanks, audioMode), cStreamSys(MaxBanks, MaxStreams, audioMode),
@@ -217,7 +217,7 @@ cSSXAudio::cSSXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode)
     ResetResultsSpeech(1);
     OpenSpeechLanguage(0);
     SPEECH_Init();
-    SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+    SPEECH_CreateChannel(0, 0, (int)"CHAR", (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
     LoadTransitionBank();
 }
 #endif
@@ -451,31 +451,31 @@ void cSSXAudio::FrontEndLoad()
     FileParser file(kpSoundBankConfigFilename, 0x100);
     char basePath[0x80];
     file.rewind();
-    if (file.FindSection(D_004A3570)) {
+    if (file.FindSection("GLOBAL")) {
         while (!file.IsEOF()) {
             file.GetName();
-            file.AssignString(D_004828C0, basePath);
+            file.AssignString("BASEPATH", basePath);
         }
     }
     file.rewind();
-    if (file.FindSection(D_004A3578)) {
+    if (file.FindSection("FE")) {
         char path[0x80];
         strcpy(path, basePath);
         while (!file.IsEOF()) {
             const char* key = file.GetName();
-            file.AssignString(D_004828C0, path);
-            const char* mainKey = D_004A3580;
+            file.AssignString("BASEPATH", path);
+            const char* mainKey = "MAIN";
             if (!strcasecmp(key, mainKey)) {
                 char name[0x60];
-                file.AssignString(D_004A3580, name);
+                file.AssignString("MAIN", name);
                 char bankFile[0x40];
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(0, bankFile, 0);
             }
         }
     }
     DuckToStream(3, 0.5f, 1.0f);
-    GetMusicSys()->MUSIC_Play(D_004A3598, 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
+    GetMusicSys()->MUSIC_Play("charsel", 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
     GetMusicSys()->SetStreamVolume(301);
     mFrontEndMusicState = 10;
     mLoadedRadioModeID = mRadioModeID;
@@ -521,10 +521,10 @@ void cSSXAudio::InGameLoad()
     char basePath[0x80];
     FileParser file(kpSoundBankConfigFilename, 0x100);
     file.rewind();
-    if (file.FindSection(D_004A3570)) {
+    if (file.FindSection("GLOBAL")) {
         while (!file.IsEOF()) {
-            if (!strcasecmp(file.GetName(), D_004828C0)) {
-                file.AssignString(D_004828C0, basePath);
+            if (!strcasecmp(file.GetName(), "BASEPATH")) {
+                file.AssignString("BASEPATH", basePath);
             }
         }
     }
@@ -541,42 +541,42 @@ void cSSXAudio::InGameLoad()
         strcpy(mSwapBasePath, path);
         while (!file.IsEOF()) {
             const char* key = file.GetName();
-            file.AssignString(D_004828C0, path);
-            if (!strcasecmp(key, D_004A3580)) {
-                file.AssignString(D_004A3580, name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+            file.AssignString("BASEPATH", path);
+            if (!strcasecmp(key, "MAIN")) {
+                file.AssignString("MAIN", name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(0, bankFile, 0);
             } else if (!strcasecmp(key, "BOARD")) {
                 file.AssignString("BOARD", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(1, bankFile, 0);
             } else if (!strcasecmp(key, "SPUBOARD")) {
                 file.AssignString("SPUBOARD", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(16, bankFile, 0);
             } else if (!strcasecmp(key, "CROWD")) {
                 file.AssignString("CROWD", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(5, bankFile, 0);
             } else if (!strcasecmp(key, "AUX")) {
                 file.AssignString("AUX", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(6, bankFile, 0);
             } else if (!strcasecmp(key, "TRICKY")) {
                 file.AssignString("TRICKY", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(7, bankFile, 0);
             } else if (!strcasecmp(key, "MOUNTAIN")) {
                 file.AssignString("MOUNTAIN", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(2, bankFile, 0);
             } else if (!strcasecmp(key, "TRANSPORT")) {
                 file.AssignString("TRANSPORT", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(4, bankFile, 0);
             } else if (!strcasecmp(key, "LAND")) {
                 file.AssignString("LAND", name);
-                sprintf(bankFile, D_004A3588, D_004A3590, path, name);
+                sprintf(bankFile, "%s%s%s", "data/", path, name);
                 GetStreamSys()->BANK_SyncLoad(10, bankFile, 0);
             }
         }
@@ -1025,6 +1025,10 @@ INCLUDE_RODATA("sound/ssxAudio", D_00482778);
 INCLUDE_RODATA("sound/ssxAudio", D_00482790);
 
 INCLUDE_RODATA("sound/ssxAudio", D_00482820);
+#ifdef SKIP_ASM
+// The cCircBuffer array name, shared by the inline constructor in sound/asyncsys.h (one copy in retail).
+const char D_00482820[] = "CircFIFOBuff";
+#endif
 
 INCLUDE_RODATA("sound/ssxAudio", D_004828B0);
 
@@ -1843,9 +1847,9 @@ void cSSXAudio::SetActivePlayList(const char* name)
         file.SkipSectionNames();
         while (!file.IsEOF()) {
             const char* key = file.GetName();
-            if (!strcasecmp(D_004A3608, key)) {
+            if (!strcasecmp("SONG", key)) {
                 char song[0x40];
-                file.AssignString(D_004A3608, song);
+                file.AssignString("SONG", song);
                 GetMusicSys()->MUSIC_AddActiveSongByName(song);
             }
         }
@@ -2178,4 +2182,10 @@ int cSSXAudio::TakeFEMovieRequest()
     mPlayIntroMovieWithDJ = 0;
     return value;
 }
+#endif
+
+#ifdef SKIP_ASM
+// An empty string that sound/musicsys reads as an array (it copies its first byte). The asm build has it in the
+// small data block at the top of the file.
+char D_004A35A8[] = "";
 #endif

@@ -835,13 +835,6 @@ void SNDDRV_thread(void* arg)
 }
 #endif
 
-// IOP module names: the file under sso.set.iopmodulepath, then the development host path.
-extern char D_00495830[]; // "libsd.irx"
-extern char D_00495840[]; // "host0:/usr/local/sce/iop/modules/libsd.irx"
-extern char D_00495870[]; // "snddrv.irx"
-extern char D_00495880[]; // "host0:snddrv.irx"
-extern char D_004A30F0[]; // the gp value
-
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_init__Fv);
 #ifdef SKIP_ASM
 // Starts the PS2 sound platform: the per-bank table, the frame length, the DTS encoder (sso.set.outputspdifmode bit
@@ -924,14 +917,14 @@ int SNDPLATFORM_init()
     if (sndgs.sso.set.loadiopmodules != 0 && snddrvbound == 0) {
         path[0] = 0;
         SNDDRV_strcat(path, sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat(path, D_00495830);
-        if (sceSifLoadModule(path, 0, 0) < 0 && sceSifLoadModule(D_00495840, 0, 0) < 0) {
+        SNDDRV_strcat(path, "libsd.irx");
+        if (sceSifLoadModule(path, 0, 0) < 0 && sceSifLoadModule("host0:/usr/local/sce/iop/modules/libsd.irx", 0, 0) < 0) {
             return -1;
         }
         path[0] = 0;
         SNDDRV_strcat(path, sndgs.sso.set.iopmodulepath);
-        SNDDRV_strcat(path, D_00495870);
-        if (sceSifLoadModule(path, 0, 0) < 0 && sceSifLoadModule(D_00495880, 0, 0) < 0) {
+        SNDDRV_strcat(path, "snddrv.irx");
+        if (sceSifLoadModule(path, 0, 0) < 0 && sceSifLoadModule("host0:snddrv.irx", 0, 0) < 0) {
             return -1;
         }
     }
@@ -943,7 +936,7 @@ int SNDPLATFORM_init()
     snddrvthreadparam.stack = snddrvthreadstack;
     snddrvthreadparam.stackSize = 0x6000;
     snddrvthreadparam.initPriority = 6;
-    snddrvthreadparam.gpReg = D_004A30F0;
+    snddrvthreadparam.gpReg = &_gp;
     snddrvthreadparam.option = 0;
     snddrvthread = CreateThread(&snddrvthreadparam);
     StartThread(snddrvthread, 0);

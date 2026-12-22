@@ -74,8 +74,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 19 | `D_00486DE0` | 0x00486DE0 | `cSubMenuItem::cSubMenuItem` | vtable: `_vt$12cSubMenuItem`. |
 | 20 | `D_00486E30` | 0x00486E30 | `cEnumMenuItem` constructors | vtable: `_vt$13cEnumMenuItem`. |
 | 21 | `D_00486E80` | 0x00486E80 | `cBoolMenuItem::cBoolMenuItem` | vtable: `_vt$13cBoolMenuItem`. |
-| 24 | `D_004875C0` | 0x004875C0 | `cCrowdRender2D_init__Fv` | String "data/textures/crwd.ssh": the crowd texture file. |
-| 25 | `D_004875D8` | 0x004875D8 | `cCrowdRender2D_constructCrowdAnim2D__FPv` | String "cCrowdAnim2D": memory allocation tag. |
 | 27 | `D_0048DAF8` | 0x0048DAF8 | `md5_finish` | MD5 padding block (0x80 then zeros): `pad`, static in `md5_finish`. Already matched as a local static; it only needs the data split. |
 | 60 | `D_004A21C8` | 0x004A21C8 | `renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii` (fe/ovstatehud) | `const char*` in `.sdata` pointing at "UBERSUPER", the HUD word renderUberChar draws one letter of. |
 | 62 | `D_00479780` | 0x00479780 | Both `cLunoVM::run` overloads | Register allocation tag "LunoVMRegister". |
@@ -136,7 +134,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 99 | `D_2270` | 0x2270 | `cPS2ChunkResolve::resolveInstanceChain` | First block pair VU1 entry point. MSCAL immediate is 0x44E. |
 | 100 | `D_22C8` | 0x22C8 | `cPS2ChunkResolve::resolveInstanceChain` | Subsequent block pair VU1 entry point. MSCAL immediate is 0x459. |
 | 101 | `D_0045A628` | 0x0045A628 | `cBEBoltDB::compactTables` | "Game Bolts" allocation label for the compacted tables. |
-| 102 | `D_004A3570` | 0x004A3570 | `cMusicSys::cMusicSys` | "GLOBAL" section of music.inf. |
 | 103 | `D_004A35A8` | 0x004A35A8 | `cMusicSys::cMusicSys` | Empty string used to initialise display names, artists and albums. |
 | 107 | `D_004A2138` | 0x004A2138 | `cOVStateHUD1P::onUpdate` | Shared "%d" score format string. |
 | 108 | `D_0050A910` | 0x0050A910 | `SNDPLATFORM_memalloc` | Maximum number of sound memory segments, read as an unsigned halfword before allocation. |
@@ -330,7 +327,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - animation/gameanimmap: `cGameAnimMap::getAnimName(tAnimID)` returns the name (`cGameAnimMap::GameAnimNames`) of the first slot mapped to the animation, or `D_0048A4C0`; `tUnknownAnimFlags::moveFlag/E8` move/test a bit of two 64-bit flag sets;
 - sound/crowdsys (see #40): the objects are now `cCrowdSys` (small data `gpCrowdSys`, named from the July 17 crowdsys.cpp assert; instance array at 0x18), `tUnknownCrowdInstance` (0x190 bytes, allocation tag "CrowdInstances"; `StopSlot` stops one slot, `StopAll` all of them, `StopSwell` its main sound) and `tUnknownCrowdFileList` (up to five loaded files, `GetRandom` picks one at random). `cSSXAudio::CROWD_Stop` in the unit acts on the same layout: cSSXAudio does derive from cCrowdSys (its first base).
 - replay/replaysaveload tail: `func_00272210`, `func_00272238` and `func_00272240` (cReplayFramePtr: return Block / Size; inline copies with no PSP name, the last two identical), `func_002718A8` (varargs, returns its first argument).
-- online/sharedloginman: `SharedLoginMan` (cSharedLoginMan*), `D_004A33D8` (the cPS2MemCard it drives), `D_004A33DC` (device), `D_004A33E4`, `D_004A33E8` (sprintf format), `D_00537190` (0x40-byte string, inside the range symbol_addrs gives cCommSystem::mNetConns); the unit func_ functions are memory card request wrappers.
+- online/sharedloginman: `SharedLoginMan` (cSharedLoginMan*), `D_004A33D8` (the cPS2MemCard it drives), `D_004A33DC` (device), `D_004A33E4`, `D_00537190` (0x40-byte string, inside the range symbol_addrs gives cCommSystem::mNetConns); the unit func_ functions are memory card request wrappers.
 - fe/feboltfilemanager: `cBoltFileIndexManager` takes the retail allocation tag "BoltFileIndexManager" (single instance `D_004A1968`); `tUnknownBoltFileManager` (ten groups of 256 file slots, `D_004A196C`) owns it. Its unnamed members keep func_ names: 0019D000 unpacks a slot, 0019D140/D250 start and finish background loads, 0019D578/D738 free idle slots, 0019D8B8 loads one, 0019DF20/E070 start type 8/0xB requests in name order (qsort comparators compareModelFiles/DE18). cFE reaches it through the PS2-only inline getters getBoltFiles (descriptive names, after the member mBoltFiles).
 - src/be class units: the unnamed back-end members decompiled on 2026-11-29 keep func_ names. cBENewPlayerInterface 0x146F40 sets a rider's player name; 0x1474E8-0x147758 get and set the dual shock flag, the next flag bit and the two ints at 0x14 and 0x18 of the rider's tempPlayers record. cBEProfileLib 0x1515B8-0x152368 work on the flags of its slot table. cBEScoreInterface 0x1550E8-0x155208 read an entry of an event's high score table (score, character name, user name).
 - worldpainter/worldpainterquery: `tWPInGameData::blend(int&, const int&, float)` and `blend(float&, const float&, float)` move a value towards a target by a blend factor (1.0 copies it); the in-game data blend() functions are their likely callers.
@@ -543,7 +540,6 @@ No PSP or July 17 symbol (the retail game never builds a quad tree, so the PSP h
 - be/beintreward cBERewardInterface `pickUnownedBolt(profile, character, category)` and `getNumUnownedBolts(profile, character)`: a random bolt-on the career doesn't have (bolt flags 0x100/0x200/0x400 for category 0-2, or flag 0x800); -1 when none. PS2 only (no PSP method). `gNextEarningsLimit` is the next earnings target awardUserCash watches.
 - Award popups called by cBERewardInterface::awardUser and calculateUserTrackMedalRewards (_Unknown stubs): `postPeakForeshadowMessage(peak)`, `flagPeakEventMessage(peak, gameEvent, n)`, `setPeakForeshadowFlags(peak)`, `postPeakCompleteMessage(n)`, `postAwardMessage3C()`, `postAwardMessage38()`, `postPeakTrophyMessages(profile)`.
 - dirtysock lobbyapi (asm/2E86A8.s, not split): `LobbyApiRequestCB(ref, tag, request, callback, userData)` queues a lobby request with a reply callback and returns its id; LobbyMan::sendRequest calls it. SSX 3's lobbyapi.o does not line up with Burnout 3's by size, so its real name is still unknown.
-- online/lobbyman: `D_004A2F18` and `D_004A2F20` (unit data returned by address by getLanguageCode and getCountryCode, like getConnMan's); purpose unknown.
 - online/lobbyman: `getGameConnMan()` returns the object at SSXApp->[0x7C] + 0xB5ABC (its first word is checked);
   `closeRaceConnection(object, mode)` shuts it down (closes a comm channel); LobbyMan::onconnectionmsg calls it with 2
   on a 'disc' message. The ErrorEvent vtable is `D_00481290` (type 0x102 with the lobby's error code; the July 17
@@ -805,7 +801,6 @@ Still placeholders, with no PSP method that fits (July 17: no cFERider sections)
   applied yet. `Unk*` structs in lib/spch/spchpriv.h still need their fields named.
 
 ## sound/ssxSFX: board loop starters (2026-12-07, manager)
-- `D_004A3688`, `D_004A3690`, `D_004A3698`, `D_004A36A0` (.sdata, 8 bytes each): pointers to member used as play callbacks by BeginChatter, BeginGlide (local human, then computer rider) and BeginCarve. Probably HandleChatter, HandleGlide, the computer riders' glide handler and HandleCarve; the values haven't been read back to confirm.
 
 ## mem: realcore memory library leftovers (2026-12-07, manager)
 - `func_002516F0` (after mem/memblock): clears the class table memclass.
@@ -951,3 +946,12 @@ them under their `D_` names instead of using literals. All are strings of the fr
 - `D_004A2570`, `D_004A2578` ("up", "down", fe/ovstaterewardslist, defined at the end of the file): the reward list's arrow widgets.
 - `D_004A25F8`, `D_004A2600` ("pghl", "ehl", fe/ovstatemap, defined at the end of the file): the map's highlight widgets.
 - `D_0046F598` to `D_0046F808` and `D_004A2448` to `D_004A2460` (fe/ovstatenewrecord, SKIP_ASM): the pause menu's option, help and icon names that fe/ovstatepause's tables point at (literals of those tables in retail, interleaved with fe/ovstatenewrecord's strings).
+
+## Outside fe: strings and tables that stay named in the C++ build (2026-12-22, data helper)
+
+- `D_00482820` ("CircFIFOBuff", sound/ssxAudio .rodata, SKIP_ASM): the array name the inline cCircBuffer constructor (sound/asyncsys.h) passes to new. Retail has one copy that several units load by address, so it is a global array.
+- `D_004A35A8` ("", sound/ssxAudio .sdata, defined at the end of the file): cMusicSys's constructor and LoadTriggerBank copy its first byte, so it is an array, not a literal.
+- `D_0045AAC0` ("data/be/rwrdps2.dat", be/beintreward .rodata, SKIP_ASM): the rewards file, which gRewardsFileName points to.
+- `D_0048A4C0` ("--error--", animation/rideranimbase .rodata): what cAIAnimEventMap::getAnimName returns for an animation it doesn't know.
+- `D_00497550` ("TAG SENTINEL" three times, tagfile/tagfile .rodata, SKIP_ASM): see its entry above.
+- `D_004A0FD8` ("Air"): ai/ai's MotionStateNames[1] points to it (see its entry above).

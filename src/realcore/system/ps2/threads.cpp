@@ -15,7 +15,6 @@ MUTEX threadmutex;
 // Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by TIMER_setvideomode for the video mode.
 extern int timerlinerate;
 // "THREAD_yieldticks - ERROR SETTING WAKEUP ALARM." and a newline (unsplit .rodata).
-extern const char D_00495E20[];
 // The wakeup alarm handler (realcore/system/ps2/threads.cpp): wakes the thread passed as its argument.
 extern "C" int alarmwakeup(int alarm, unsigned short time, int thread);
 
@@ -167,7 +166,7 @@ void THREAD_yieldticks(int ticks)
         // Sleep until an alarm, set ticks timer ticks ahead, wakes this thread.
         if (SetAlarm(ticks * timerlinerate / TIMER_getfrequency(),
                      (void (*)(int, unsigned short, void*))alarmwakeup, (void*)GetThreadId()) < 0) {
-            REAL_abortmessage(D_00495E20);
+            REAL_abortmessage("THREAD_yieldticks - ERROR SETTING WAKEUP ALARM.\n");
         }
         SleepThread();
     } else if (bInTimerSubroutine != 0) {

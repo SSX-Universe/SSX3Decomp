@@ -35,6 +35,6 @@ enum eControlState {
 // One name per eControlState (PSP name).
 extern const char* const ControlStateNames[];
 // One name per eMotionState: a file-static array in the PSP build (no symbol), 0x18 bytes before ControlStateNames.
-extern const char* MotionStateNames[]; // descriptive name
+extern const char* const MotionStateNames[]; // descriptive name
 
 #endif /* AI_RIDERSTATES_H */

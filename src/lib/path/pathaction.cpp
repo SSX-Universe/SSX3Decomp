@@ -12,7 +12,6 @@
 
 // EA PathFinder: running the actions of an event.
 
-extern char D_004959D0[]; // the bad node message
 
 INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
 
@@ -102,7 +101,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             }
             if (target < 0 || pfstate->Map->NumNodes < target) {
                 if (debugchannels & 0x20) {
-                    PATHI_printf(D_004959D0, target);
+                    PATHI_printf("PATHACTION_BRANCHTO got a bad node ID. A part was probably removed from an event... ID = %d, \n", target);
                 }
                 target = -1;
             } else if (target == -0x21) {

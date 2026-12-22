@@ -831,4 +831,25 @@ int cBELibrary::getScoreType(eBELocationID location, eBEGameEvent event)
 INCLUDE_RODATA("be/belibrary", D_0045A2E0);
 
 INCLUDE_RODATA("be/belibrary", kScoreTypeMap);
+#ifdef SKIP_ASM
+const tScoreTypeEntry kScoreTypeMap[kLOCATION_EBC3 + 1][2] = {
+    {{0, 12}, {14, 26}},
+    {{0, 13}, {14, 26}},
+    {{0, 14}, {14, 26}},
+    {{0, 15}, {14, 26}},
+    {{0, 16}, {14, 26}},
+    {{1, 17}, {14, 26}},
+    {{1, 18}, {14, 26}},
+    {{1, 19}, {14, 26}},
+    {{3, 20}, {14, 26}},
+    {{3, 21}, {14, 26}},
+    {{3, 22}, {14, 26}},
+    {{2, 23}, {14, 26}},
+    {{2, 24}, {14, 26}},
+    {{2, 25}, {14, 26}},
+    {{4, 6}, {5, 7}},
+    {{4, 8}, {5, 9}},
+    {{4, 10}, {5, 11}},
+};
+#endif
 

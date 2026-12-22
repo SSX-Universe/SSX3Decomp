@@ -42,7 +42,7 @@ INCLUDE_ASM("visualfx/crowdrender2d", loadCrowdTextures__FP14cCrowdRender2D);
 // Loads the shape file and adds a texture for every shape of every set.
 void loadCrowdTextures(cCrowdRender2D* crowd)
 {
-    crowd->m_pShpFile = FILE_load(D_004875C0, 0x5000000);
+    crowd->m_pShpFile = FILE_load("data/textures/crwd.ssh", 0x5000000);
     for (int i = 0; i < 1; i++) {
         for (int j = 0; j < mAnimTable[i].iNumFrame; j++) {
             mAnimTable[i].pShpFrames[j] = SHAPE_locate(crowd->m_pShpFile, mAnimTable[i].sFrames[j]);
@@ -76,7 +76,7 @@ INCLUDE_ASM("visualfx/crowdrender2d", newCrowdAnim__FPv);
 // is written as its operator new call followed by the constructor, initCrowdAnim.
 void* newCrowdAnim(void* data)
 {
-    void* memory = operator new(0x20, D_004875D8, 0x20000000, 0);
+    void* memory = operator new(0x20, "cCrowdAnim2D", 0x20000000, 0);
     return initCrowdAnim(memory, data);
 }
 #endif

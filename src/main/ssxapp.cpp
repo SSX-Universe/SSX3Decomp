@@ -49,12 +49,9 @@
 
 // The 2D renderer object (one byte; created here, its class isn't named yet).
 extern void* G2D;
-// The load icon's embedded shape file.
-extern char kLoadIconShape[]; // descriptive name
-// "load", in retail small data (shared, so not a literal here).
-extern char D_004A28B0[];
+// The load icon's embedded shape file (this unit's .rodata, below).
+extern const unsigned char kLoadIconShape[0x7E0]; // descriptive name
 
-extern char D_0047A888[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A28B0[] = "load";
@@ -93,8 +90,16 @@ char D_004A29B0[] = "track";
 char D_004A29B8[] = "realfe";
 char D_004A29C0[] = "nohud";
 #endif
+#ifdef SKIP_ASM
+const char* kpModelBigFile = "data/char/mdlps2.big";
+const char* kpRewardsBigFile = "data/char/rwrdps2.big";
+#else
+// The asm build has the strings in this unit's .rodata block D_0047A888 (INCLUDE_RODATA below, where retail has
+// them); literals here would put them in .rodata a second time, at the wrong place.
+extern char D_0047A888[];
 const char* kpModelBigFile = D_0047A888 + 0x18;
 const char* kpRewardsBigFile = D_0047A888 + 0x30;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A29D0[] = "Input";
@@ -111,7 +116,23 @@ char D_004A29F0[] = ";1";
 char D_004A29F8[] = "PPP.IRX";
 #endif
 
-// This unit's .data: the texture big files initload adds (their names are in this unit's .rodata).
+// This unit's .data: the texture big files initload adds (names in this unit's .rodata).
+#ifdef SKIP_ASM
+const char* kTextureBigFileNames[11] = {
+    "data/char/mobytxp.big",
+    "data/char/kaoritxp.big",
+    "data/char/allegtxp.big",
+    "data/char/mactxp.big",
+    "data/char/zoetxp.big",
+    "data/char/grifftxp.big",
+    "data/char/elisetxp.big",
+    "data/char/natetxp.big",
+    "data/char/psymotxp.big",
+    "data/char/viggotxp.big",
+    "data/char/othertxp.big",
+};
+#else
+// The asm build has the names as INCLUDE_RODATA lines below, where retail has them.
 extern char D_00479938[];
 extern char D_00479950[];
 extern char D_00479968[];
@@ -127,6 +148,7 @@ const char* kTextureBigFileNames[11] = {
     D_00479938, D_00479950, D_00479968, D_00479980, D_00479998, D_004799B0,
     D_004799C8, D_004799E0, D_004799F8, D_00479A10, D_00479A28,
 };
+#endif
 
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM
@@ -188,7 +210,7 @@ void cSSXApp::init(int ac, char** av)
     parseCommandLine(ac, av);
     cGraphicsMan::TheGraphicsMan->InitTextures(0x100);
     SSXApp->LoadIconTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
-        SHAPE_locate(kLoadIconShape, D_004A28B0), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
+        SHAPE_locate(const_cast<unsigned char*>(kLoadIconShape), "load"), "loadicon", GM_TEXTYPE_DYNAMIC, true, -1);
     cGraphicsMan::TheGraphicsMan->UploadTextures();
     LoadIndicator = new ("LoadIndicator", 0, 0) cLoadIndicator;
     setNextModule(new ("PreStartScreen", 0x100, 0) cPreStartScreen);
@@ -1247,4 +1269,9 @@ INCLUDE_RODATA("main/ssxapp", D_0047AB18);
 INCLUDE_RODATA("main/ssxapp", D_0047AB30);
 
 INCLUDE_RODATA("main/ssxapp", kLoadIconShape);
-
+#ifdef SKIP_ASM
+// A shape file (SHPS) holding the "load" image.
+const unsigned char kLoadIconShape[0x7E0] = {
+#include "main/loadiconshape.inc"
+};
+#endif

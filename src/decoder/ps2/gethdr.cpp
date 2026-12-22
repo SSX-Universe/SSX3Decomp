@@ -150,22 +150,6 @@ float frame_rate_Table[16] = {
     60.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f, -1.0f,
 };
 
-// The marker bit labels and error messages.
-extern char D_00495450[]; // "sequence_header()"
-extern char D_00495468[]; // "group_of_pictures_header()"
-extern char D_004954B8[]; // "sequence_extension"
-extern char D_004954D0[]; // "sequence_display_extension"
-extern char D_004954F0[]; // "sequence_scalable_extension()"
-extern char D_00495510[]; // "temporal scalability not implemented\n"
-extern char D_00495538[]; // "picture_display_extension, first marker bit"
-extern char D_00495568[]; // "picture_display_extension, second marker bit"
-extern char D_00495598[]; // "picture_spatial_scalable_extension(), first marker bit"
-extern char D_004955D0[]; // "picture_spatial_scalable_extension(), second marker bit"
-extern char D_00495608[];
-extern char D_00495630[];
-extern char D_00495658[];
-extern char D_00495688[];
-
 void sequence_header(void);
 void group_of_pictures_header(void);
 void picture_header(void);
@@ -232,7 +216,7 @@ void sequence_header(void)
     aspect_ratio_information = Get_Bits(4);
     frame_rate_code = Get_Bits(4);
     bit_rate_value = Get_Bits(18);
-    marker_bit(D_00495450);
+    marker_bit("sequence_header()");
     vbv_buffer_size = Get_Bits(10);
     constrained_parameters_flag = Get_Bits(1);
     if ((ld->load_intra_quantizer_matrix = Get_Bits(1)) != 0) {
@@ -272,7 +256,7 @@ void group_of_pictures_header(void)
     drop_flag = Get_Bits(1);
     hour = Get_Bits(5);
     minute = Get_Bits(6);
-    marker_bit(D_00495468);
+    marker_bit("group_of_pictures_header()");
     sec = Get_Bits(6);
     frame = Get_Bits(6);
     closed_gop = Get_Bits(1);
@@ -419,7 +403,7 @@ void sequence_extension(void)
     horizontalExtension = Get_Bits(2);
     verticalExtension = Get_Bits(2);
     bitRateExtension = Get_Bits(12);
-    marker_bit(D_004954B8);
+    marker_bit("sequence_extension");
     vbvExtension = Get_Bits(8);
     low_delay = Get_Bits(1);
     frame_rate_extension_n = Get_Bits(2);
@@ -455,7 +439,7 @@ void sequence_display_extension(void)
         matrix_coefficients = Get_Bits(8);
     }
     display_horizontal_size = Get_Bits(0xE);
-    marker_bit(D_004954D0);
+    marker_bit("sequence_display_extension");
     display_vertical_size = Get_Bits(0xE);
 }
 #endif
@@ -533,7 +517,7 @@ void sequence_scalable_extension(void)
     layer_id = Get_Bits(4);
     if (ld->scalable_mode == 2) {
         lower_layer_prediction_horizontal_size = Get_Bits(0xE);
-        marker_bit(D_004954F0);
+        marker_bit("sequence_scalable_extension()");
         lower_layer_prediction_vertical_size = Get_Bits(0xE);
         horizontal_subsampling_factor_m = Get_Bits(5);
         horizontal_subsampling_factor_n = Get_Bits(5);
@@ -541,7 +525,7 @@ void sequence_scalable_extension(void)
         vertical_subsampling_factor_n = Get_Bits(5);
     }
     if (ld->scalable_mode == 4) {
-        Error(D_00495510);
+        Error("temporal scalability not implemented\n");
     }
 }
 #endif
@@ -567,9 +551,9 @@ void picture_display_extension(void)
     }
     for (i = 0; i < n; i++) {
         frame_center_horizontal_offset[i] = Get_Bits(0x10);
-        marker_bit(D_00495538);
+        marker_bit("picture_display_extension, first marker bit");
         frame_center_vertical_offset[i] = Get_Bits(0x10);
-        marker_bit(D_00495568);
+        marker_bit("picture_display_extension, second marker bit");
     }
 }
 #endif
@@ -613,12 +597,12 @@ void picture_spatial_scalable_extension(void)
 {
     ld->pict_scal = 1;
     lower_layer_temporal_reference = Get_Bits(10);
-    marker_bit(D_00495598);
+    marker_bit("picture_spatial_scalable_extension(), first marker bit");
     lower_layer_horizontal_offset = Get_Bits(0xF);
     if (lower_layer_horizontal_offset >= 0x4000) {
         lower_layer_horizontal_offset -= 0x8000;
     }
-    marker_bit(D_004955D0);
+    marker_bit("picture_spatial_scalable_extension(), second marker bit");
     lower_layer_vertical_offset = Get_Bits(0xF);
     if (lower_layer_vertical_offset >= 0x4000) {
         lower_layer_vertical_offset -= 0x8000;
@@ -633,7 +617,7 @@ INCLUDE_ASM("decoder/ps2/gethdr", picture_temporal_scalable_extension__Fv);
 #ifdef SKIP_ASM
 void picture_temporal_scalable_extension(void)
 {
-    Error(D_00495608);
+    Error("temporal scalability not supported\n");
 }
 #endif
 
@@ -675,11 +659,11 @@ void copyright_extension(void)
     copyright_identifier = Get_Bits(8);
     original_or_copy = Get_Bits(1);
     Get_Bits(7);
-    marker_bit(D_00495630);
+    marker_bit("copyright_extension(), first marker bit");
     copyright_number_1 = Get_Bits(0x14);
-    marker_bit(D_00495658);
+    marker_bit("copyright_extension(), second marker bit");
     copyright_number_2 = Get_Bits(0x16);
-    marker_bit(D_00495688);
+    marker_bit("copyright_extension(), third marker bit");
     copyright_number_3 = Get_Bits(0x16);
 }
 #endif

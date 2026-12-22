@@ -210,7 +210,6 @@ void cGameComm::setState(tGameComm state)
 INCLUDE_ASM("network/gamecomm", update__9cGameComm);
 #ifdef SKIP_ASM
 // "SSXPingServer" (defined in online/lobbyman).
-extern const char D_00481380[];
 
 // Once a frame: collects the server ping replies, runs the queues and error checks, then steps the session
 // set-up state machine. The two machines walk the states in mirrored order (mNumPlayers set: the first table).
@@ -227,7 +226,7 @@ void cGameComm::update()
             if (!ProtoPingResponse(mPing, data, &length, &response)) {
                 break;
             }
-            if (strncmp(data, D_00481380, 0xD) == 0) {
+            if (strncmp(data, "SSXPingServer", 0xD) == 0) {
                 for (int i = 0; i < mNumPings; i++) {
                     if (mPingIDs[i] == response.Unknown08) {
                         mPingTimer = 0;
@@ -244,7 +243,7 @@ void cGameComm::update()
             if (mPingDelay > 0) {
                 mPingDelay--;
             } else {
-                mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, mPingAddress, D_00481380, 0xE);
+                mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, mPingAddress, "SSXPingServer", 0xE);
                 mPingDelay = 4;
             }
         }
@@ -924,7 +923,7 @@ void cGameComm::pingServer(unsigned int address, int seconds)
     if (mPingTimer <= 0) {
         mNumPings = 0;
         mPingAddress = address;
-        mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, address, D_00481380, 0xE);
+        mPingIDs[mNumPings++] = ProtoPingRequestServer(mPing, address, "SSXPingServer", 0xE);
         mPingDelay = 4;
         mPingTimer = seconds * 60;
         mPingReplied = 0;

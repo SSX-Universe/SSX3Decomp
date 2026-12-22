@@ -23,8 +23,14 @@ char D_004A3960[] = "PS2D";
 char D_004A3968[] = " ";
 #endif
 
+#ifdef SKIP_ASM
+char* kMemCardIconFiles[4] = {"ssx1.ico", "ssx1.ico", "ssx1.ico", 0};
+#else
+// The asm build has the file name in this unit's .rodata block (the INCLUDE_RODATA line D_004860A8 below); a
+// literal here would put it in .rodata a second time.
 extern char D_004860A8[];
 char* kMemCardIconFiles[4] = {D_004860A8, D_004860A8, D_004860A8, 0};
+#endif
 int kMemCardIconBgColour[16] = {0x80, 0, 0, 0, 0, 0x80, 0, 0, 0, 0, 0x80, 0, 0x80, 0x80, 0x80, 0};
 float kMemCardIconLightDir[12] = {0.5f, 0.5f, 0.5f, 0.0f, 0.0f, -0.4f, -0.1f, 0.0f, -0.5f, -0.5f, 0.5f, 0.0f};
 float kMemCardIconLightColour[12] = {0.48f, 0.48f, 0.03f, 0.0f, 0.5f, 0.33f, 0.2f, 0.0f, 0.14f, 0.14f, 0.38f, 0.0f};
@@ -1026,7 +1032,9 @@ INCLUDE_RODATA("util/bxps2memcard", D_004861F8);
 
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
-extern const int kSaveFileSizes[]; // descriptive name: the expected sizes of the save's three files, by state 12, 13 and 14
+// descriptive name: the expected sizes of the save's three files, by state 12, 13 and 14. Retail has it at
+// 0x00487450, in a stretch of .rodata the yaml doesn't give to a unit yet.
+const int kSaveFileSizes[3] = {0x11DB8, 0, 0};
 // Converts a Shift-JIS string to ASCII (in util/bxmemcard; the first argument is unused).
 void ShiftJISToAscii(void* self, char* dst, const short* src);
 

@@ -889,6 +889,21 @@ INCLUDE_RODATA("inline/ovstatehud_21CBA0", gHUDRank);
 INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_00478008);
 
 INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_0047802C);
+#ifdef SKIP_ASM
+// The rank display (places 1 to 6, the suffix, and the two totals); the asm build splits it at its two other
+// labels.
+const cOVStateHUD1P::tHUDDef gHUDRank[9] = {
+    {0, 0, 26, 42, 1.0f, 1.0f, 1.0f, 1.0f, 0.8f, 0.0f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 22, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, -1, -1, 10, 0},
+    {0, 0, 20, 20, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1, -1, 10, 0},
+    {0, 0, 20, 20, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1, -1, 10, 0},
+};
+#endif
 
 extern const tARGB kGetCollectibleCountChangeColour;
 
@@ -939,7 +954,6 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
 }
 #endif
 
-extern const char D_004A2138[]; // "%d"
 extern const tARGB kMissionStatusCompleteColour;
 extern const tARGB kMissionStatusIncompleteColour;
 extern const tARGB kMissionIDColour;
@@ -995,12 +1009,11 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     }
     layer += 2;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(layer);
-    mpHUDFont->centertextf(at.Vector.X + vecX(centre), at.Vector.Y + vecY(centre) - textHeight, D_004A2138, idx + 1);
+    mpHUDFont->centertextf(at.Vector.X + vecX(centre), at.Vector.Y + vecY(centre) - textHeight, "%d", idx + 1);
     mpHUDFont->setScale(1.0f, 1.0f);
 }
 #endif
 
-extern const char D_004A2138[]; // "%d"
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderSpeed__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
 #ifdef SKIP_ASM
@@ -1033,7 +1046,7 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* pHUDDef, cRider* pRider, int refl
     calcElemPos(at, pos, size, t2Vector(1.0f, 1.0f), pHUDDef[kHUD_Speed].pivotX, pHUDDef[kHUD_Speed].pivotY, reflect);
     mpHUDFont->text(at.Vector.X, at.Vector.Y, units);
     char text[8];
-    sprintf(text, D_004A2138, static_cast<int>(speed + 0.5f));
+    sprintf(text, "%d", static_cast<int>(speed + 0.5f));
     // A wider number gets a smaller grow.
     if (strlen(text) >= 3) {
         float grow = cfm_sav::FE_HUD_Speed_kSpeedScaleFontThreeDigit;

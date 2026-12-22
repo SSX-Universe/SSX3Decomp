@@ -8,6 +8,7 @@
 #include "render/graphicsman.h"
 #include "render/rendertoggles.h"
 #include "visualfx/renderstateman.h"
+#include "visualfx/angerfx.h"
 #include "visualfx/splashfx.h"
 #include "animation/animmodel.h"
 #include "eamath.h"
@@ -502,16 +503,66 @@ INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DA8);
 INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DF0);
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseA);
+#ifdef SKIP_ASM
+const float gAngerGlowAPulseA[41] = {
+    1.0f, 0.74572134f, 0.4315643f, 0.23716402f, 0.34215567f, 1.4631771f, 3.486589f, 5.3466115f,
+    5.977464f, 5.5055127f, 4.8383946f, 4.082237f, 3.343165f, 2.727306f, 2.2472274f, 1.8476626f,
+    1.5329857f, 1.3075714f, 1.1762363f, 1.1209881f, 1.1119888f, 1.1193999f, 1.1133832f, 1.0962139f,
+    1.0877845f, 1.0846819f, 1.0834928f, 1.080804f, 1.0771741f, 1.0748949f, 1.0731547f, 1.0711411f,
+    1.0680422f, 1.0630459f, 1.054987f, 1.0442045f, 1.032143f, 1.0202473f, 1.0099618f, 1.0027312f,
+    1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseA);
+#ifdef SKIP_ASM
+const float gAngerGlowBPulseA[41] = {
+    1.0f, 0.78541106f, 0.5127793f, 0.26916894f, 0.14164433f, 0.21726975f, 0.5344968f, 1.0252376f,
+    1.6167473f, 2.236281f, 2.8110936f, 3.2684405f, 3.4442286f, 3.212196f, 2.585199f, 1.7655294f,
+    1.0213399f, 0.62078387f, 0.6657242f, 0.9763196f, 1.3981665f, 1.7768615f, 1.9580013f, 1.8772476f,
+    1.6375364f, 1.3353745f, 1.0672685f, 0.9297254f, 1.0169306f, 1.2579852f, 1.5017705f, 1.5971669f,
+    1.4923958f, 1.2806594f, 1.0283107f, 0.80170196f, 0.66718614f, 0.6818654f, 0.8004171f, 0.9355568f,
+    1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseB);
+#ifdef SKIP_ASM
+const float gAngerGlowAPulseB[31] = {
+    1.0f, 1.0216318f, 1.0206712f, 1.0197107f, 1.0413425f, 1.1081592f, 1.242753f, 1.6629074f,
+    2.321741f, 2.8448508f, 3.0530891f, 2.8949835f, 1.9171548f, 1.2358817f, 1.6573304f, 2.3909924f,
+    3.2134485f, 3.9012792f, 4.2310653f, 3.7340233f, 2.6561522f, 1.8462037f, 1.5306742f, 1.3409111f,
+    1.2329432f, 1.1627989f, 1.0865071f, 1.0241576f, 1.0070556f, 1.0080526f, 1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseB);
+#ifdef SKIP_ASM
+const float gAngerGlowBPulseB[31] = {
+    1.0f, 0.8624859f, 0.702139f, 0.54179215f, 0.40427807f, 0.31242952f, 0.28907934f, 0.39425203f,
+    0.61896676f, 0.8825481f, 1.1043205f, 1.2036088f, 0.9528453f, 0.5112467f, 0.3783129f, 0.76113534f,
+    1.3896563f, 2.0476522f, 2.5188992f, 2.6792345f, 2.6357045f, 2.5188992f, 2.3841097f, 2.2112546f,
+    2.0178635f, 1.8214667f, 1.6395946f, 1.4747077f, 1.3153633f, 1.1582359f, 1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseC);
+#ifdef SKIP_ASM
+const float gAngerGlowAPulseC[24] = {
+    1.0f, 0.52041924f, 0.20647466f, 0.16234334f, 0.14726889f, 0.14451852f, 0.14855666f, 0.15568754f,
+    0.16221537f, 0.16235925f, 0.15525848f, 0.14459749f, 0.13406073f, 0.12733263f, 0.12809762f, 0.14004016f,
+    0.16684468f, 0.21219563f, 0.29110163f, 0.40773183f, 0.5495115f, 0.7038659f, 0.85822034f, 1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseC);
+#ifdef SKIP_ASM
+const float gAngerGlowBPulseC[24] = {
+    1.0f, 0.60010296f, 0.29205325f, 0.17565846f, 0.31888503f, 0.9133091f, 1.6568657f, 2.036873f,
+    1.9558268f, 1.708363f, 1.370012f, 1.0163039f, 0.72276837f, 0.56493574f, 0.52071023f, 0.5133105f,
+    0.53623784f, 0.5829936f, 0.6470791f, 0.7219957f, 0.8012448f, 0.8783276f, 0.9467456f, 1.0f,
+};
+#endif
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gFXShape);
 #ifdef SKIP_ASM

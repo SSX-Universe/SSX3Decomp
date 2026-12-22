@@ -36,10 +36,7 @@ float gChallengeLockTimer; // unnamed; set to 21 when a "lockChal" goes out
 #endif
 extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
 extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
-extern float kNetworkLatency; // 1/60: the race latency (unnamed)
 extern float kRaceConnectTimeout; // 60: the race connection timeout (unnamed)
-extern char D_004A2F18[]; // the language code sent as LANG
-extern char D_004A2F20[]; // the country code
 
 #ifdef SKIP_ASM
 inline void LobbyMan::postEvent(int type)
@@ -83,7 +80,7 @@ INCLUDE_ASM("online/lobbyman", getLanguageCode__Fv);
 #ifdef SKIP_ASM
 const char* getLanguageCode()
 {
-    return D_004A2F18;
+    return "en";
 }
 #endif
 
@@ -91,7 +88,7 @@ INCLUDE_ASM("online/lobbyman", getCountryCode__Fv);
 #ifdef SKIP_ASM
 const char* getCountryCode()
 {
-    return D_004A2F20;
+    return "US";
 }
 #endif
 
@@ -3092,7 +3089,7 @@ void BuddyMan::setPresence(int state, int detail, const char* text0, const char*
         }
         BuddyApiPresInit(buddyapi);
         BuddyApiPresSame(buddyapi, fields);
-        BuddyApiPresDiff(buddyapi, "is playing SSX 3", D_004A2F18);
+        BuddyApiPresDiff(buddyapi, "is playing SSX 3", "en");
         const char* resource = resourcename;
         BuddyApiPresSend(buddyapi, resource, getPresenceState(state), 2000);
     }
@@ -3587,7 +3584,7 @@ void openRaceConnection(void* object, int address, bool isHost, int controllerId
     player->submit();
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     cBENetworkInterface::networkOpt.bIsNetworkGame = true;
-    cBENetworkInterface::networkOpt.fLatency = kNetworkLatency;
+    cBENetworkInterface::networkOpt.fLatency = 1.0f / 60.0f;
     cBENetworkInterface::networkOpt.iPort = 3658;
     cBENetworkInterface::networkOpt.bIsHost = isHost;
     network->submit();
@@ -3927,4 +3924,3 @@ INCLUDE_RODATA("online/lobbyman", D_00480ED0);
 INCLUDE_RODATA("online/lobbyman", D_00480EE0);
 
 INCLUDE_RODATA("online/lobbyman", D_00480EF0);
-

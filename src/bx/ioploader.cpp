@@ -7,6 +7,13 @@
 #include "libmrpc.h"
 #include <string.h>
 
+#ifdef SKIP_ASM
+// Set by tIopLoader's constructor (bx/dynamicmem_tail's gIopLoader). Retail has it in small data between
+// cBXString::EmptyString and this unit's strings (the bx library was one unity build); the matching build takes it
+// from that asm piece.
+tIopLoader* gpIopLoader = 0;
+#endif
+
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3E98[] = "%s%s%s";

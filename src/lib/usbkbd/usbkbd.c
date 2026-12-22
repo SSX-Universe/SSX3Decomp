@@ -59,8 +59,6 @@ typedef struct {
 static tUnknownUsbKbdState usbkbdstate;
 unsigned char D_004A5B10[2]; // UsbKbdGetKeyText's result (a common in retail)
 
-extern char D_00497038[]; // the first module's file name
-extern char D_00497048[]; // the second module's file name
 
 // The USB keyboard library calls (unnamed).
 int func_0040C028(int* count);
@@ -103,11 +101,11 @@ int UsbKbdLoadModule(const char* path, const char* args)
     }
     if (args) {
         strcpy(name, path);
-        strcat(name, D_00497038);
+        strcat(name, "USBD.IRX");
         usbkbdstate.Modules[0] = sceSifLoadModule(name, 0, 0);
         if (usbkbdstate.Modules[0] >= 0) {
             strcpy(name, path);
-            strcat(name, D_00497048);
+            strcat(name, "USBKB.IRX");
             usbkbdstate.Modules[1] = sceSifLoadModule(name, strlen(args) + 1, args);
             if (usbkbdstate.Modules[1] < 0) {
                 return -1;

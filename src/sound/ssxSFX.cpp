@@ -135,9 +135,6 @@ int cSSXAudio::GetCrowdTrickLevel(int view, int*, int*)
 
 INCLUDE_ASM("sound/ssxSFX", BeginWind__9cSSXAudio);
 #ifdef SKIP_ASM
-// HandleWind as a play callback (a pointer to member kept in .sdata).
-extern tSndPlayCallback D_004A3680[];
-
 // Starts the wind loop once; its volume is mWindVolume.
 void cSSXAudio::BeginWind()
 {
@@ -145,7 +142,7 @@ void cSSXAudio::BeginWind()
         static_cast<cBankSys*>(this)->SFX_Begin(0, 32);
         GetStreamSys()->OPTS_VolControl(&mWindVolume);
         GetStreamSys()->OPTS_CloseOnEnd(false);
-        GetStreamSys()->OPTS_Callback(D_004A3680[0]);
+        GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleWind));
         SFX_End();
         mWindPlaying = true;
     }
@@ -238,9 +235,6 @@ int cSSXAudio::GetBoardBank(int Snow)
 
 INCLUDE_ASM("sound/ssxSFX", BeginChatter__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-// HandleChatter as a play callback (a pointer to member kept in .sdata).
-extern tSndPlayCallback D_004A3688[];
-
 // Starts a local human's board chatter loop, silent until HandleChatter sets its volume.
 void cSSXAudio::BeginChatter(cRider* Rider)
 {
@@ -254,7 +248,7 @@ void cSSXAudio::BeginChatter(cRider* Rider)
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&Rider->Orientation.P);
-        GetStreamSys()->OPTS_Callback(D_004A3688[0]);
+        GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleChatter));
         GetStreamSys()->OPTS_Ptr(Rider);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(Rider));
         GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
@@ -270,10 +264,6 @@ void cSSXAudio::BeginChatter(cRider* Rider)
 
 INCLUDE_ASM("sound/ssxSFX", BeginGlide__9cSSXAudioP6cRideri);
 #ifdef SKIP_ASM
-// HandleGlide and the computer riders' glide handler as play callbacks (pointers to member kept in .sdata).
-extern tSndPlayCallback D_004A3690[];
-extern tSndPlayCallback D_004A3698[];
-
 // Starts a rider's glide loop for the surface, silent until its handler sets the volume. Computer riders get
 // their own program and no viewport.
 void cSSXAudio::BeginGlide(cRider* Rider, int Snow)
@@ -288,7 +278,7 @@ void cSSXAudio::BeginGlide(cRider* Rider, int Snow)
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&Rider->Orientation.P);
-        GetStreamSys()->OPTS_Callback(D_004A3690[0]);
+        GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleGlide));
         GetStreamSys()->OPTS_Ptr(Rider);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(Rider));
         GetStreamSys()->OPTS_CloseOnEnd(false);
@@ -303,7 +293,7 @@ void cSSXAudio::BeginGlide(cRider* Rider, int Snow)
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&Rider->Orientation.P);
-        GetStreamSys()->OPTS_Callback(D_004A3698[0]);
+        GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleAIGlide));
         GetStreamSys()->OPTS_CloseOnEnd(false);
         GetStreamSys()->OPTS_Ptr(Rider);
         GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
@@ -314,9 +304,6 @@ void cSSXAudio::BeginGlide(cRider* Rider, int Snow)
 
 INCLUDE_ASM("sound/ssxSFX", BeginCarve__9cSSXAudioP6cRideri);
 #ifdef SKIP_ASM
-// HandleCarve as a play callback (a pointer to member kept in .sdata).
-extern tSndPlayCallback D_004A36A0[];
-
 // Starts a local human's carve loop for the surface, silent until HandleCarve sets its volume.
 void cSSXAudio::BeginCarve(cRider* Rider, int Snow)
 {
@@ -330,7 +317,7 @@ void cSSXAudio::BeginCarve(cRider* Rider, int Snow)
         GetStreamSys()->OPTS_Vol(0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Board, 0));
         GetStreamSys()->OPTS_Position(&Rider->Orientation.P);
-        GetStreamSys()->OPTS_Callback(D_004A36A0[0]);
+        GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleCarve));
         GetStreamSys()->OPTS_CloseOnEnd(false);
         GetStreamSys()->OPTS_Ptr(Rider);
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(Rider));
@@ -1598,9 +1585,6 @@ void cSSXAudio::WipeoutHit(cRider* Rider)
 
 INCLUDE_ASM("sound/ssxSFX", WipeoutSlideStart__9cSSXAudioP15cWipeoutControl);
 #ifdef SKIP_ASM
-// The wipeout slide's play callback (a pointer to member kept in .sdata).
-extern tSndPlayCallback D_004A36B0[];
-
 // Starts the rider's wipeout slide loop, unless one is playing. Riders that aren't local humans' own need a
 // camera within 100 units. The volume follows the landing speed.
 void cSSXAudio::WipeoutSlideStart(cWipeoutControl* Rider)
@@ -1650,7 +1634,7 @@ void cSSXAudio::WipeoutSlideStart(cWipeoutControl* Rider)
     GetStreamSys()->OPTS_Position(Rider->getPositionPointer());
     GetStreamSys()->OPTS_Viewport(GetClosestCamera(Rider));
     GetStreamSys()->OPTS_Ptr(Rider);
-    GetStreamSys()->OPTS_Callback(D_004A36B0[0]);
+    GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleWipeoutSlide));
     GetStreamSys()->OPTS_CloseOnEnd(false);
     if (twoPlayer) {
         GetStreamSys()->mTwoPlayerPan[GetStreamSys()->mInst] = true;
@@ -2037,13 +2021,10 @@ void cSSXAudio::WallCollision(cRider* Rider)
 
 INCLUDE_ASM("sound/ssxSFX", KnockdownSFX__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-// The delayed callback (a cController member; not identified). Eight bytes of constant data.
-extern int (cController::*D_004A3678[])(cController&, cMonitorInstance*);
-
 void cSSXAudio::KnockdownSFX(cRider* pRider)
 {
     if (pRider->isLocalHuman()) {
-        GetStreamSys()->MONITOR_Create(250, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
+        GetStreamSys()->MONITOR_Create(250, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
                                       0x72, 0x7F, 0);
     }
 }
@@ -2140,7 +2121,7 @@ void cSSXAudio::MaxPowerEvent(cRider* Rider)
     if (Rider->isPastFinishLine()) {
         return;
     }
-    GetStreamSys()->MONITOR_Create(400, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
+    GetStreamSys()->MONITOR_Create(400, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cBankSys::Play2DCallback), GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
                                   0x6B, 0x7F, 0);
     if (Rider->UberState == eUS_SuperUberMax) {
         PlayFinishSpeech(Rider, 16);
@@ -2324,9 +2305,6 @@ void cSSXAudio::BoostBar(cRider* pRider, float PreviousValue, float AddingValue)
 
 INCLUDE_ASM("sound/ssxSFX", UpdateBoostBar__9cSSXAudio);
 #ifdef SKIP_ASM
-// The boost bar's rising tick (a monitor callback pointer to member in .sdata).
-extern int (cController::*D_004A36C0[])(cController&, cMonitorInstance*);
-
 // For each local human rider: ticks as the boost bar fills past each tenth (each tick a semitone-ish step
 // higher, per view), and counts down the last seconds of uber time with a beep on each whole second, and
 // on each half second in the last two, while the race runs unpaused.
@@ -2347,7 +2325,7 @@ void cSSXAudio::UpdateBoostBar()
         cRider* rider = cAudioInterface::getAI()->getRider(i);
         int bar = (int)EA::Math::fFloor(rider->getMetrix()->getHUDfx(6)->getAnimPercent() * 10.0f);
         if (mBoostBarPreviousValue[i] < bar && bar > 0) {
-            GetStreamSys()->MONITOR_Create(150, D_004A36C0[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0),
+            GetStreamSys()->MONITOR_Create(150, reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cBankSys::Play2DCallbackWithPitchMult), GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0),
                                            0, 0x65, 0x7F, mBoostBarPitchMult[rider->ViewIndex]);
             mBoostBarPitchMult[rider->ViewIndex] += 0x100;
         }
@@ -2466,10 +2444,7 @@ void cSSXAudio::LandedMonsterCombo(cRider* pRider)
 
 INCLUDE_ASM("sound/ssxSFX", LoadTriggerBank__9cSSXAudioPcRi);
 #ifdef SKIP_ASM
-extern const char D_004A36C8[]; // ".bnk"
-extern const char D_004A3590[]; // "data/"
-extern const char D_004A35A8[]; // ""
-extern const char D_00482DC8[]; // "%s%s%s%s"
+extern char D_004A35A8[]; // "": an array (sound/ssxAudio defines it), so its first byte is loaded
 
 // The case order and returns come from the GameCube build, whose copy compiles to identical code from this source with CodeWarrior.
 // Loads the named bank from the world bank folder into bank 3; returns 1 once it is loaded, else -1.
@@ -2495,7 +2470,7 @@ int cSSXAudio::LoadTriggerBank(char* name, int& bank)
     case EMPTY: {
         char path[200];
         strcpy(mUsedBank, name);
-        sprintf(path, D_00482DC8, D_004A3590, mSwapBasePath, name, D_004A36C8);
+        sprintf(path, "%s%s%s%s", "data/", mSwapBasePath, name, ".bnk");
         GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
         return -1;
     }
@@ -2942,9 +2917,6 @@ void cSSXAudio::HandPlantSound(cRider* pRider)
 
 INCLUDE_ASM("sound/ssxSFX", Avalanche__9cSSXAudiob);
 #ifdef SKIP_ASM
-// The avalanche loop's play callback (a pointer to member kept in .sdata).
-extern tSndPlayCallback D_004A36D0[];
-
 // Counts the avalanches in progress. The first starts the avalanche loop at the avalanche's average position
 // near the focus rider; when the last ends, the loop fades out over 2 seconds and the hit sounds are forgotten.
 void cSSXAudio::Avalanche(bool bStart)
@@ -2963,14 +2935,14 @@ void cSSXAudio::Avalanche(bool bStart)
             GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
             GetStreamSys()->OPTS_Position(&mAvalancheData.m_averagePosition);
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
-            GetStreamSys()->OPTS_Callback(D_004A36D0[0]);
+            GetStreamSys()->OPTS_Callback(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleAvalanche));
             GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
             GetStreamSys()->OPTS_ExternalVol(true);
             mAvalancheLoopHandle = SFX_End();
         }
     } else if (--mAvalancheInstanceCount == 0) {
         GetStreamSys()->BANKMONITOR_StopHandle(mAvalancheLoopHandle, 2.0f, MONITOR_BANK);
-        GetStreamSys()->BANKMONITOR_DestroyAll(D_004A36D0[0]);
+        GetStreamSys()->BANKMONITOR_DestroyAll(reinterpret_cast<tSndPlayCallback>(&cSSXAudio::HandleAvalanche));
         for (int i = 0; i < 3; i++) {
             mAvalancheHitHandles[i] = -1;
         }
@@ -3085,11 +3057,6 @@ void cSSXAudio::StopRiderSounds()
 
 INCLUDE_ASM("sound/ssxSFX", OpenSpeechLanguage__9cSSXAudioi);
 #ifdef SKIP_ASM
-extern char D_00482DF8[]; // the French speech .big
-extern char D_00482E10[]; // the German
-extern char D_00482E28[]; // the Spanish
-extern char D_00482E40[]; // the English
-extern char D_004A3568[]; // "CHAR"
 
 static inline void loadSpeechBig(const char* name, int* handle)
 {
@@ -3114,18 +3081,18 @@ void cSSXAudio::OpenSpeechLanguage(int restart)
         FILESYS_delbigsync(*streamHandle, 100);
     }
     if (mode == 2) {
-        loadSpeechBig(D_00482DF8, streamHandle);
+        loadSpeechBig("data/audio/french.big", streamHandle);
     } else if (mode == 4) {
-        loadSpeechBig(D_00482E10, streamHandle);
+        loadSpeechBig("data/audio/german.big", streamHandle);
     } else if (mode == 8) {
-        loadSpeechBig(D_00482E28, streamHandle);
+        loadSpeechBig("data/audio/spanish.big", streamHandle);
     } else {
-        loadSpeechBig(D_00482E40, streamHandle);
+        loadSpeechBig("data/audio/english.big", streamHandle);
     }
     mSpeechLanguage = mode;
     if (restart) {
         static_cast<cSpeechSys*>(this)->SPEECH_Init();
-        static_cast<cSpeechSys*>(this)->SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
+        static_cast<cSpeechSys*>(this)->SPEECH_CreateChannel(0, 0, (int)"CHAR", (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
     }
 }
 #endif

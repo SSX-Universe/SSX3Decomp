@@ -90,9 +90,6 @@ static char cdreaderstack[0x4000];  // descriptive name: the reader thread's sta
 static char cdcurrentpath[0x100];   // the path the directory walk is at
 static int hashcollision;           // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
 #endif
-extern char D_00495DE0[];      // "Named Dir"
-extern char D_00495DF0[];      // "/"
-extern int D_004A30F0[];       // the global pointer
 
 // realmem.h and synctask.h are C++-only for now.
 void MEM_copy(void* dest, const void* source, int count);
@@ -507,7 +504,7 @@ unsigned int CDVD_init(unsigned int n, void* files)
     gDiscState.ReadMode.trycount = 0;
     gDiscState.ReadMode.datapattern = SCECdSecS2048;
     FlushCache(0);
-    cdfilelist = (tCdFile*)gFileSysOpts.malloc(D_00495DE0, n * 264, 0);
+    cdfilelist = (tCdFile*)gFileSysOpts.malloc("Named Dir", n * 264, 0);
     MEM_clear(cdfilelist, n * 264);
     if (gFileSysOpts.Unknown20 != 0) {
         builtinFile = (tCdBuiltinFile*)gFileSysOpts.Unknown20;
@@ -539,7 +536,7 @@ unsigned int CDVD_init(unsigned int n, void* files)
                  rec = (tCdRecord*)((char*)rec + rec->Length)) {
                 if (strncmp(rec->Name, cdoptions.Root, rec->NameLength) == 0) {
                     strcat(cdcurrentpath, cdoptions.Root);
-                    strcat(cdcurrentpath, D_00495DF0);
+                    strcat(cdcurrentpath, "/");
                     CDVD_scandir(rec->Sector, (rec->Size + 0x7FF) >> 11);
                     break;
                 }
@@ -565,7 +562,7 @@ unsigned int CDVD_init(unsigned int n, void* files)
     gDiscState.Sema = CreateSema(&sp);
     tp.entry = (void (*)(void*))CDVD_readerthread;
     tp.stack = cdreaderstack;
-    tp.gpReg = D_004A30F0;
+    tp.gpReg = &_gp;
     tp.stackSize = 0x4000;
     tp.initPriority = 0xC;
     tp.option = 0;

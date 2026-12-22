@@ -20,6 +20,9 @@ D_[0-9A-F]*_1
 # libgcc
 __pure_virtual
 
+# libc: the character class table <ctype.h> reads (prebuilt, stays asm)
+_ctype_
+
 # Sony DNAS: the import table is in the prebuilt DNAS library
 _dnasimports
 

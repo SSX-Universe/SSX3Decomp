@@ -27,7 +27,6 @@ struct PathSubBankTable {
     /* 0x8 */ unsigned int limitb;
 };
 
-extern char D_00495B90[]; // the stream name format (a number and a file name)
 
 INCLUDE_ASM("lib/path/pathinit", PATHI_init__Fv);
 #ifdef SKIP_ASM
@@ -220,7 +219,7 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
         while (i < 4 && ((int)(((long)project >> (i + 28)) & 1)) == 0) {
             i++;
         }
-        sprintf(self->Name, D_00495B90, i + 1, c + 1);
+        sprintf(self->Name, "%x%s", i + 1, c + 1);
         // Keep the leading letters and digits; pad with spaces to 11 characters.
         ch = 'a';
         for (c = (unsigned char*)self->Name + 1; c < (unsigned char*)self->Name + sizeof(self->Name); c++) {

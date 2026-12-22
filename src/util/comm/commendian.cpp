@@ -249,9 +249,9 @@ INCLUDE_ASM("util/comm/commendian", get_data__FPPcRP14tCommDataBlock);
 // Reads a count followed by that many bytes into a new block. Returns the bytes read.
 int get_data(char** cursor, tCommDataBlock*& data)
 {
-    data = new (D_00486778, 0x100, 0) tCommDataBlock;
+    data = new ("Comm Data Block", 0x100, 0) tCommDataBlock;
     int size = get_uint(cursor, data->Count);
-    data->Data = new (D_00486788, 0x100, 0) char[data->Count];
+    data->Data = new ("Comm Data", 0x100, 0) char[data->Count];
     for (unsigned int i = 0; i < data->Count; i++)
         size += get_char(cursor, data->Data[i]);
     return size;

@@ -12,10 +12,6 @@ int get_char(char** stream, char& value);
 // Reads a zero-terminated string into a newly allocated copy. Returns the bytes read.
 int get_string(char** stream, char*& value);
 
-// Allocation names "Comm Data Block" and "Comm Data" (rodata still in util/menu).
-extern const char D_00486778[];
-extern const char D_00486788[];
-
 // A counted byte array read from a comm stream (no source name).
 struct tCommDataBlock
 {

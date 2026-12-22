@@ -12,8 +12,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern const char D_004A3590[]; // "data/"
-extern const char D_004832F8[]; // "%s%s%s.dat"
 
 // A cSpeechSys monitor callback as the cController member pointer MONITOR_Create takes: converting it adds the
 // offset of cSpeechSys in cController (0x5560) to the pointer's delta, as retail's constants have.
@@ -359,7 +357,7 @@ int cSpeechInstance::FindBank(int unknown)
     if (bank >= 0 && gpSpeechSys->SPEECH_PlayEntry(mIndex, request->eventSpec.eventID)) {
         char path[0x100];
         int lang = GetLanguageFromName(mBanks[bank]->mName);
-        sprintf(path, D_004832F8, D_004A3590, gpSpeechSys->mBigFiles[lang], mBanks[bank]->mName);
+        sprintf(path, "%s%s%s.dat", "data/", gpSpeechSys->mBigFiles[lang], mBanks[bank]->mName);
         int identifier = gpSpeechSys->GetSpeechVolumeIdentifier(mIndex, mBanks[bank]->mBaseName);
         int delay = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mStream));
         if (gpSpeechSys->STREAM_Requests(mStream)) {

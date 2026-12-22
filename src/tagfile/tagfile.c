@@ -87,7 +87,11 @@ char* _TagFileGetReservedArea(char* data, unsigned char check);
 void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* checksum);
 unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* checksum);
 
-extern const char D_00497550[12]; // the empty tag _TagFileDestroyTag writes and _TagFileGetReservedArea checks
+#ifdef SKIP_ASM
+// The empty tag _TagFileDestroyTag writes and _TagFileGetReservedArea checks: its first 12 bytes. Retail's string
+// holds the text three times.
+const char D_00497550[] = "TAG SENTINELTAG SENTINELTAG SENTINEL";
+#endif
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileConvertSFIOError);
 #ifdef SKIP_ASM

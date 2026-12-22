@@ -2,7 +2,29 @@
 #include "debug.h"
 #include "stdio.h"
 
-// The channel names (strings in the realcore/system/ps2/threads piece of .rodata).
+#ifdef SKIP_ASM
+// The channel table (PSP name): the named channels, then free ones.
+PRINTCHANNELINFO PRINTchannellist[64] = {
+    { "all", 1, 1 },
+    { "real", 0, 1 },
+    { "alert", 1, 1 },
+    { "general", 0, 1 },
+    { "memory", 0, 1 },
+    { "connection", 0, 1 },
+    { "graphics", 0, 1 },
+    { "file", 0, 1 },
+    { "input", 0, 1 },
+    { "system", 0, 1 },
+    { "3d", 0, 1 },
+    { "font", 0, 1 },
+    { "codec", 0, 1 },
+    { "math", 0, 1 },
+    { "eagl", 0, 1 },
+    { "capture", 0, 1 },
+};
+#else
+// The asm build takes the names from INCLUDE_RODATA lines in realcore/system/ps2/threads (retail's piece there
+// holds them); literals here would put them in .rodata a second time.
 extern char D_00495E58[];
 extern char D_00495E60[];
 extern char D_00495E68[];
@@ -39,6 +61,7 @@ PRINTCHANNELINFO PRINTchannellist[64] = {
     { D_00495ED8, 0, 1 },
     { D_00495EE0, 0, 1 },
 };
+#endif
 int PRINTinitialized = 0; // nonzero once PRINT_init has run
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);

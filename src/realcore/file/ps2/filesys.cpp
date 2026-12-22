@@ -32,7 +32,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_init);
 int FILESYS_init(int handles, int names, int ops)
 {
     if (gFileDevice.maxfileops == 0) {
-        pFileDeviceMem[0] = gFileSysOpts.malloc(D_00495D28, FILESYS_overhead(handles, names, ops), 0x100);
+        pFileDeviceMem[0] = gFileSysOpts.malloc("File Sys", FILESYS_overhead(handles, names, ops), 0x100);
         return FILESYS_initadr(handles, names, ops, pFileDeviceMem[0]);
     }
     return 0;
@@ -482,7 +482,7 @@ void iFILE_addbigreadcallback(int ophandle, int opstatus, void* userdata)
     if (size > big->headersize) {
         gFileSysOpts.free(big->header);
         big->headersize = size;
-        big->header = gFileSysOpts.malloc(D_00495D68, size, big->memflags);
+        big->header = gFileSysOpts.malloc("bigfile buf", size, big->memflags);
         ophandle = FILESYS_read(reinterpret_cast<int>(big->handle), 0, big->header, size, priority, big);
         FILESYS_callbackop(ophandle, iFILE_addbigreadcallback);
     } else {
@@ -536,7 +536,7 @@ int FILESYS_addbig(const char* name, int memFlags, int priority, void* userdata)
     big->fop = fop;
     big->headersize = 0x800;
     big->memflags = memFlags;
-    big->header = gFileSysOpts.malloc(D_00495D68, 0x800, memFlags);
+    big->header = gFileSysOpts.malloc("bigfile buf", 0x800, memFlags);
     FILESYS_callbackop(FILESYS_open(name, 1, priority, big), iFILE_addbigopencallback);
     return fop->op.id;
 }
@@ -647,7 +647,7 @@ void FILESYS_setcurrentpath(const char* path)
     if (currentdirectory[0xFF] == 0) {
         int end = strlen(currentdirectory);
         if (end > 0 && currentdirectory[end - 1] != '/') {
-            strcat(currentdirectory, D_00495D78);
+            strcat(currentdirectory, "/");
         }
     }
 }

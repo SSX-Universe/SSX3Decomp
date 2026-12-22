@@ -141,6 +141,10 @@ def wrong_literals(left, right, secs, retail):
         if add < 0:
             continue                         # a biased table base (array[i - n]), not the start of a string
         have = secs.get(sec, b"")[add:add + len(want) + 1]
+        if addr % 4 == 0 and len(have) >= 4:
+            word, = struct.unpack_from("<I", retail, addr - FILE_DELTA)
+            if 0x00100000 <= word < 0x00600000 and struct.unpack_from("<I", have)[0] < 0x00100000:
+                continue                     # a table of pointers (an initialised local array), not a string
         if have != want + b"\0" and addr not in seen:
             seen.add(addr)
             got = c_string(secs.get(sec, b""), add)

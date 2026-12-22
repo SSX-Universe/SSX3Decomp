@@ -132,9 +132,6 @@ void FeedMpegData(void* codec, void* mpeg, void*)
 }
 #endif
 
-extern char D_004953F0[]; // "RCMP::mpegbuff"
-extern char D_00495400[]; // "RCMP::chunkbuff"
-
 extern int Coded_Picture_Width __attribute__((section(".data"))); // the coded width and height, and half of each
 extern int Coded_Picture_Height __attribute__((section(".data")));
 extern int Chroma_Width __attribute__((section(".data")));
@@ -193,8 +190,8 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
     for (int i = 0; i < n; i++) {
         CreateFrame(mWidth, mHeight);
     }
-    mMpegBuffer = RCMP::rcmp_sys.Alloc(D_004953F0, mWidth * mHeight * 9 / 2 + 5996, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
-    mChunkBuffer = (char*)RCMP::rcmp_sys.Alloc(D_00495400, 0x32000, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
+    mMpegBuffer = RCMP::rcmp_sys.Alloc("RCMP::mpegbuff", mWidth * mHeight * 9 / 2 + 5996, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
+    mChunkBuffer = (char*)RCMP::rcmp_sys.Alloc("RCMP::chunkbuff", 0x32000, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
     mChunkBufferUncached = (char*)(((unsigned int)mChunkBuffer & 0x0FFFFFFF) | 0x30000000);
     sceMpegInit();
     sceMpegCreate(mMpeg, mMpegBuffer, mWidth * mHeight * 9 / 2 + 5996);

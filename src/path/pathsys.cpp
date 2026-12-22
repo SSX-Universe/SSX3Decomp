@@ -36,12 +36,19 @@ int kPathStartToUID[kPATH_START_Num] = { -1, 0, 1 };
 char D_004A3408[] = "AIPaths";
 #endif
 
-// The playback file paths cPlaybackMan builds from (no source names). Their strings are in this unit's .rodata
-// block D_00481478 ("data\missions", "%s%s\%s_%08x.pb" and "|%s\playback.big").
+// The playback file paths cPlaybackMan builds from (no source names).
+#ifdef SKIP_ASM
+const char* kPlaybackPath = "data\\missions";
+const char* kpPlaybackFileFormat = "%s%s\\%s_%08x.pb";
+const char* kPlaybackBigFmt = "|%s\\playback.big";
+#else
+// The asm build has the strings in this unit's .rodata block D_00481478 (INCLUDE_RODATA below, where retail has
+// them); literals here would put them in .rodata a second time, at the wrong place.
 extern char D_00481478[];
 const char* kPlaybackPath = D_00481478 + 0xA0;
 const char* kpPlaybackFileFormat = D_00481478 + 0xB0;
 const char* kPlaybackBigFmt = D_00481478 + 0xC0;
+#endif
 
 cPathSys gPaths;
 

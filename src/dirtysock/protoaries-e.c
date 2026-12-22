@@ -49,7 +49,6 @@ static int _ProtoAries_SendCall[4]; // descriptive name
 static int _ProtoAries_PeekCall[4]; // descriptive name
 static int _ProtoAries_RecvCall[4]; // descriptive name
 #endif
-extern char D_004A4BB8[]; // "" for an empty payload
 
 #define GET16(p) (((p)[0] << 8) | (p)[1])
 #define GET32(p) ((((((p)[0] << 8) | (p)[1]) << 8 | (p)[2]) << 8) | (p)[3])
@@ -250,7 +249,7 @@ int ProtoAriesPeek(ProtoAriesRefT* ref, int* kind, int* tag, char** data)
     len = GET32B(packet + 8);
     len -= 0xC;
     if (len <= 0) {
-        body = D_004A4BB8;
+        body = "";
     } else {
         body[len - 1] = 0;
     }
