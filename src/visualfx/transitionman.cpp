@@ -16,6 +16,9 @@ void FigureOutTransitionUVs();
 
 extern void* gTransitionObjPool;
 
+char cTransitionObj::mBuffer[4][100];
+bool cTransitionObj::mbBufferUsed[4];
+
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
 cTransitionMan::cTransitionMan(const int bucket, int viewIndex)

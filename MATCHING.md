@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-19.
+Snapshot as of 2026-12-22.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -18557,8 +18557,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPLATFORM_filteradd` | Matching | 100.00% | 192 |
 | `SNDPLATFORM_filterremove` | Matching | 100.00% | 184 |
 | `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
-| `SNDPLATFORM_memalloc` | Partial | 94.19% | 520 |
-| `SNDPLATFORM_set3dpos(int)` | Partial | 90.07% | 1480 |
+| `SNDPLATFORM_set3dpos(int)` | Partial | 98.84% | 1480 |
+| `SNDPLATFORM_memalloc` | Partial | 94.12% | 520 |
 
 ### `snd/ps2/snddrv_tail`
 

@@ -64,7 +64,7 @@ def nm(path):
         name, t = parts[0], parts[1]
         if t == "U":
             undef.add(name)
-        elif t in "TDBRSGVWC" or t == "u":
+        elif t in "TDBRSGVWC" or t in ("u", "c"):  # c: a small common (.scommon)
             defined[name] = t
     return defined, undef
 
@@ -170,7 +170,7 @@ def main():
 
     undefined = sorted(n for n in c_undef if n not in c_def and n not in lib_def and not ignored(n))
     duplicate = sorted(n for n, objs_ in c_def.items()
-                       if len([t for _, t in objs_ if t not in "CVWu"]) > 1 and n not in once and not ignored(n))
+                       if len([t for _, t in objs_ if t not in "CVWuc"]) > 1 and n not in once and not ignored(n))
 
     kind = classify(undefined)
     if a.data:

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("snd/mix/smixfram", MIX_getframe);
 #ifdef SKIP_ASM
@@ -10,11 +11,9 @@ typedef struct {
     char Unknown4C[0x14];
 } tUnknown515B40Entry;
 
-extern tUnknown515B40Entry* D_00515D1C[];
-
 int MIX_getframe(int entry)
 {
-    tUnknown515B40Entry* item = D_00515D1C[0] + entry;
+    tUnknown515B40Entry* item = (tUnknown515B40Entry*)sndmix.smv + entry;
     if (item->unpackgetframe) {
         return item->unpackgetframe(item->pups);
     }

@@ -12,7 +12,7 @@
 #include "util/objectinterface.h"
 
 // The material the crowd meshes are drawn with; its texture is the current animation frame.
-extern tMaterialRecord gCrowdMaterial;
+tMaterialRecord gCrowdMaterial;
 extern const char D_0047B320[];
 
 INCLUDE_ASM("main/crowdman2d", __11cCrowdMan2d);

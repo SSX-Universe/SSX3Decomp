@@ -145,9 +145,9 @@ void powerOffCallback(int semaId)
 
 INCLUDE_ASM("bx/ioploader", startPowerOffThread__10tIopLoader);
 #ifdef SKIP_ASM
-extern char gPowerOffThreadStack[];                  // the 0x2000-byte stack of the power-off thread
-extern int gPowerOffSema;                     // its semaphore (gp data)
-extern int gPowerOffThreadId;                     // its thread id (gp data)
+char gPowerOffThreadStack[0x2000];                 // the 0x2000-byte stack of the power-off thread
+int gPowerOffSema;                     // its semaphore (gp data)
+int gPowerOffThreadId;                     // its thread id (gp data)
 
 // Only when the DEV9 module is loaded: creates the semaphore and the thread (PowerOffThread, which waits on it) that
 // power the console off, and registers powerOffCallback as the drive power-off callback.

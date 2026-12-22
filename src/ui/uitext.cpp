@@ -104,7 +104,7 @@ void cUIText::updateLocale()
 
 INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 #ifdef SKIP_ASM
-extern unsigned short gpUINumChars[];
+unsigned short gpUINumChars[0x400];
 extern t2Vector kDefaultShadowOffset;
 void usprintf(unsigned short* s, const char* fmt, ...);
 

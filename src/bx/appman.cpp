@@ -7,6 +7,10 @@
 int betweenModules(int, int);
 void func_00319D10();
 
+#ifdef SKIP_ASM
+cAppMan* cAppMan::TheAppMan; // a gp-addressed common
+#endif
+
 INCLUDE_ASM("bx/appman", __7cAppMan);
 #ifdef SKIP_ASM
 cAppMan::cAppMan()

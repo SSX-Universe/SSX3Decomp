@@ -69,9 +69,15 @@ class Linked:
         self.names = collections.defaultdict(set)
         with open(LINKED_ELF, "rb") as fh:
             elf = ELFFile(fh)
+            local = collections.defaultdict(set)
             for sym in elf.get_section_by_name(".symtab").iter_symbols():
                 if sym.name and sym["st_shndx"] != "SHN_UNDEF" and sym["st_info"]["type"] != "STT_SECTION":
-                    self.names[sym.name].add(sym["st_value"])
+                    # a file static of a linked C/C++ object can share the name the asm build gives the retail
+                    # variable (netgame/netgamelink's sLinkDestroyState): the global one is retail's
+                    (self.names if sym["st_info"]["bind"] != "STB_LOCAL" else local)[sym.name].add(sym["st_value"])
+            for name, addrs in local.items():
+                if name not in self.names:
+                    self.names[name] = addrs
         # names the link only has as PROVIDE for linked units, or that splat resolves itself
         self.files = {}
         for path in SYMBOL_FILES:

@@ -86,7 +86,7 @@ INCLUDE_ASM("ai/rider", InitTerminalVelocityTable__Fv);
 #ifdef SKIP_ASM
 // The terminal velocity table in km/h, indexed [attribute 0 or 1][surface step][boost warp step][crouch]:
 // updateTerminalVelocity interpolates it. PSP name (the same 0xC0-byte table there).
-extern float kTerminalVelocityTable[2][3][4][2];
+float kTerminalVelocityTable[2][3][4][2];
 
 // PSP name (ai/topspeed.cpp, called by cTerminalVelocityTableStaticInitializer there too).
 void InitTerminalVelocityTable()

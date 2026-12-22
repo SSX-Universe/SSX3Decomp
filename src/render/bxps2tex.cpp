@@ -73,6 +73,9 @@ unsigned long gTexUploadPacket[68] = {
     0x1000000000008000, 0x000000000000000E, 0x0000000000000000, 0x1300000000000000
 };
 
+// The texture use counts of each frame (retail has them among the commons; render/bxps2ds updates them too).
+tTexUsage mTexStats[2000];
+
 INCLUDE_ASM("render/bxps2tex", init__10tTexMemManiiP11tPS2TexSlot);
 #ifdef SKIP_ASM
 void tTexMemMan::init(int base, int size, tPS2TexSlot* slots)

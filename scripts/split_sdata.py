@@ -51,7 +51,7 @@ def data_size(line):
     m = re.match(r"\.(space|skip)\s+(\d+)", s)
     if m:
         return int(m.group(2))
-    if s.startswith((".align", ".type", ".size", ".globl", ".local", ".weak", ".extern")) or not s or s.startswith("#"):
+    if s.startswith((".align", ".type", ".size", ".globl", ".local", ".weak", ".extern", ".comm")) or not s or s.startswith("#"):
         return None
     sys.exit(f"split_sdata: can't size {s!r}")
 

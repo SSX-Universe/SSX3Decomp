@@ -8,6 +8,8 @@ int cMemMan::m_initialized = 0;
 void* cMemMan::m_heap = 0;
 unsigned int cMemMan::m_heapSize = 0;
 
+MUTEX cMemMan::m_mutex;
+
 INCLUDE_ASM("bx/memman", totalUnused__7cMemMan);
 #ifdef SKIP_ASM
 unsigned int cMemMan::totalUnused()

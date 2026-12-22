@@ -6,7 +6,9 @@
 #include "bx/memman.h"
 
 // The keyboard library's state buffer.
-extern char D_005371D0[];
+#ifdef SKIP_ASM
+tKbRead D_005371D0[8]; // the keyboards' read blocks (UsbKbdInit's buffer)
+#endif
 
 INCLUDE_ASM("online/usbkeyboard", createUsbKeyboard__Fv);
 #ifdef SKIP_ASM

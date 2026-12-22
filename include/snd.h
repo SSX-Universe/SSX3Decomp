@@ -463,7 +463,7 @@ int MIX_getframe(int voice);
 struct SNDDRVINITCMD {
     // Descriptive names: the set-up values are named after the SNDSYSSET fields they are copied from.
     /* 0x00 */ int version; // descriptive: 0x80303, the library version (8.3.3)
-    /* 0x04 */ void* iopdata; // descriptive: &D_0050B740
+    /* 0x04 */ void* iopdata; // descriptive: SndDrvPs2.UnknownA40
     /* 0x08 */ int Unknown08;
     /* 0x0C */ unsigned short outputrate;
     /* 0x0E */ unsigned short outputrateiopcpu;
@@ -473,13 +473,6 @@ struct SNDDRVINITCMD {
     /* 0x13 */ unsigned char routespufxtoiopcpu; // with 4 or more channels, else 0
 };
 extern struct SNDDRVINITCMD snddrvinitcmd; // descriptive name
-// The driver data block SNDSYS_init hands the IOP driver with the init command (snddrvinitcmd.iopdata; the real
-// name isn't known). Only the word at 0x1098 is known.
-struct SNDDRVIOPDATA {
-    /* 0x0000 */ char Unknown0000[0x1098];
-    /* 0x1098 */ int Unknown1098;
-};
-extern struct SNDDRVIOPDATA D_0050B740;
 // The DTS encoder hooks: the state and work sizes for a mode (2 for 5 channels, else 1) and quality, and the
 // state's set-up.
 extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);
@@ -571,6 +564,30 @@ struct SNDFXBUS {
     /* 0x0C */ SNDFXPAIR Pair; // a pair of levels (SNDI_fxpairlevel)
 };
 
+// A speaker layout: one word per speaker, a 16-bit angle and a 16-bit gain of 0x7FFF (names unknown).
+struct SNDSPEAKERLAYOUT6 {
+    int Unknown[6];
+};
+struct tLayout4 {
+    int Unknown[4];
+};
+// The speaker direction and level of each input channel (names unknown).
+typedef struct {
+    unsigned short azimuth;
+    short level;
+} tSndSource;
+// The layouts SNDPLATFORM_set3dpos pans with (sndgs + 0x238): seven layouts of six channels. SNDI_defaultspeakers
+// copies five six-channel and two four-channel defaults into them (names unknown). Size 0xA8.
+union SNDSPEAKERLAYOUTS {
+    tSndSource layout[7][6];
+    struct {
+        SNDSPEAKERLAYOUT6 a, b, c, d, e;
+        tLayout4 f;
+        int Unknown[2];
+        tLayout4 g;
+    } defaults;
+};
+
 struct SNDGLOBALSTATE {
     /* 0x000 */ SNDSYSOPTS sso;     // PSP name; the options SNDSYS_setopts applied
     /* 0x0D4 */ SNDSYSSET prevset; // PSP name; a copy of sso.set, kept by SNDSYS_setopts
@@ -580,7 +597,8 @@ struct SNDGLOBALSTATE {
     /* 0x177 */ signed char numserverclients100hz;
     /* 0x178 */ signed char numserverclients; // clients in serverclient, run by SNDSYS_service
     /* 0x179 */ signed char numuserdataclients; // PSP name
-    /* 0x17A */ char Unknown17A[0x4];
+    /* 0x17A */ unsigned char Unknown17A; // the CPU byte the mixer's decoders and resamplers get
+    /* 0x17B */ char Unknown17B[0x3];
     /* 0x17E */ short voicestotal; // PSP name; the number of channels in chan
     /* 0x180 */ volatile unsigned int audiotick; // PSP name; counts SNDSYSI_100hzserver runs
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
@@ -602,13 +620,16 @@ struct SNDGLOBALSTATE {
     /* 0x20C */ struct SNDFXBUS fxbus1[1]; // each of the three starting at its own member, by bus number
     /* 0x220 */ struct SNDFXBUS fxbus2[1];
     /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
-    /* 0x238 */ char Unknown238[0xA8];
+    /* 0x238 */ SNDSPEAKERLAYOUTS speakers; // descriptive: the layouts SNDPLATFORM_set3dpos pans with
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
     /* 0x328 */ void (*profileenter)(void); // PSP names (just before servertick there too); run by the PS2 sound
     /* 0x32C */ void (*profileleave)(void); // thread before and after each frame, when set
     /* 0x330 */ volatile unsigned int servertick;  // PSP name; counts SNDSYSI_timerservice calls
     /* 0x334 */ volatile short currenttimerhz;     // PSP name; the rate servertick counts at
 };
+// sndms is declared ahead of sndgs: GCC lays a unit's .bss out in declaration order, and retail has sndms first.
+struct SNDMIDISTATE;
+extern SNDMIDISTATE sndms;
 extern SNDGLOBALSTATE sndgs;
 // The channels SNDVOICEI_alloc has picked so far (PSP name).
 extern short sndvoicereserved[];
@@ -623,7 +644,7 @@ struct SNDVOICETABLE {
     /* 0x011 */ unsigned char Unknown011; // copied from sndgs.Unknown224
     /* 0x012 */ unsigned char Unknown012; // copied from sndgs.Unknown228
     /* 0x013 */ unsigned char Unknown013; // sndgs.sso.set.iopcpuresamplequality (SNDPLATFORM_init)
-    /* 0x014 */ short Unknown014; // SNDDRV_setfxpair sets it from D_0050AB08
+    /* 0x014 */ short Unknown014; // SNDDRV_setfxpair sets it from sndgs.fxbus2
     /* 0x016 */ short Unknown016;
     /* 0x018 */ char Unknown018[8];
     /* 0x020 */ struct {
@@ -695,7 +716,7 @@ struct SNDPLATFORMSTATE {
         } Unknown0E8C[1];
         struct {
             char Unknown00[0xC];
-            SNDDRVVOICE Unknown0C[0x60]; // per voice, from 0xE98 (D_0050BB98)
+            SNDDRVVOICE Unknown0C[0x60]; // per voice, from 0xE98
         } UnknownE8C;
     };
     /* 0x1A98 */ unsigned short numsegments; // the number of SPU memory segments
@@ -744,8 +765,6 @@ struct SNDPLATFORMSTATE {
     /* 0x1B34 */ int Unknown1B34;
     /* 0x1B38 */ void* pscratchsave; // fastramsize + 0x10 bytes of sound heap, where the scratchpad is saved
 };
-// SndDrvPs2.UnknownE8C.Unknown0C, as some code addresses it directly.
-extern SNDDRVVOICE D_0050BB98[];
 extern SNDPLATFORMSTATE SndDrvPs2;
 extern struct SemaParam snddrvmutexparam; // the parameters the mutex semaphore is created with (unnamed)
 

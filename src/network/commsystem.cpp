@@ -6,6 +6,8 @@
 #include "netconn.h"
 #include "realmem.h"
 
+NetConfigRecT cCommSystem::mNetConns[10];
+
 INCLUDE_ASM("network/commsystem", construct__11cCommSystem);
 #ifdef SKIP_ASM
 void cCommSystem::construct()

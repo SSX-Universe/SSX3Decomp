@@ -25,7 +25,8 @@ kinds of section go there:
            range get one line each (`.rodata.0x<offset>`)
 
 Run after a dual build (`python3 configure.py -a && ninja`). Problems (no reference, references that disagree,
-COMMON symbols, a vtable with no known address) go to stderr.
+a vtable with no known address) go to stderr. A unit with several common symbols (uninitialised C globals) gets a
+line `<unit> =<symbol> <address>` for each, which the linker script assigns outright.
 """
 import collections, json, os, re, struct, sys
 
@@ -358,12 +359,20 @@ def main():
         for s in cobj.syms:
             if s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON"):
                 kinds[".scommon" if s["st_shndx"] == "SHN_MIPS_SCOMMON" else "COMMON"].append(s)
+        # With several (C globals retail has in its common area, in ld's hash order and among other units' commons:
+        # rpc-e's _Rpc_bDoneWait..), each gets a line `=<symbol>` with its address, which the linker script assigns
+        # outright: references to a common go through its symbol, and bss holds no bytes, so only the address counts.
         for kind, syms in kinds.items():
             addrs = linked.lookup(syms[0].name) if len(syms) == 1 else set()
             if len(addrs) == 1:
                 found.append((unit, kind, next(iter(addrs)), syms[0]["st_size"]))
-            else:
-                problems.append((unit, f"{kind} symbols: " + " ".join(s.name for s in syms[:5])))
+                continue
+            for y in syms:
+                addrs = linked.lookup(y.name)
+                if len(addrs) == 1:
+                    found.append((unit, "=" + y.name, next(iter(addrs)), y["st_size"]))
+                else:
+                    problems.append((unit, f"{kind} symbol {y.name}: {len(addrs)} addresses in the link"))
         for sec, size in sorted(sizes.items()):
             b = bases.get(sec)
             if not b:

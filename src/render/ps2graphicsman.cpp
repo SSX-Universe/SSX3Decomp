@@ -81,8 +81,8 @@ cGraphicsMan* cGraphicsMan::construct()
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 extern t4Vector gLightSetup[3]; // light set-up values Init fills (no source name; render/vifpacket)
-extern t4Vector gLightDirs[4];
-extern t4Vector gLightAmbient;
+t4Vector gLightDirs[4];
+t4Vector gLightAmbient;
 
 // Sets the renderer up: the VU0 programs, the DMA/VIF/GIF/GS reset, the packet and upload buffers, the render
 // thread with its semaphores and the GS and DMA channel 0 interrupt handlers, the display modes, the defer and
@@ -4204,7 +4204,7 @@ void cPS2GraphicsMan::RunDmaKickThread()
 
 INCLUDE_ASM("render/ps2graphicsman", FlipDisplayBuffers__15cPS2GraphicsManbT1);
 #ifdef SKIP_ASM
-extern unsigned long gFlipPacket[]; // the flip's GS packet buffer
+unsigned long gFlipPacket[500]; // the flip's GS packet buffer
 
 // Flips the display and frame buffers (DevvyDont: flipDisplayBuffers) unless a flip is to be skipped, waits for the
 // DMA channels, VIF1 and the GS FIFO to drain (and for a vsync if waitVsync), writes the display registers (PMODE with

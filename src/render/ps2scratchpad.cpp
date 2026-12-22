@@ -3,6 +3,10 @@
 #include "eeasm.h"
 #include "render/ps2scratchpad.h"
 
+#ifdef SKIP_ASM
+void* gpScratchpadWork; // a gp-addressed common
+#endif
+
 INCLUDE_ASM("render/ps2scratchpad", SetMode__15tScratchpadRingi);
 #ifdef SKIP_ASM
 void waitToScratchpad(); // unnamed (_Unknown): waits for the toSPR DMA channel

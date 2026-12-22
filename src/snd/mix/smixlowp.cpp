@@ -3,12 +3,10 @@
 
 INCLUDE_ASM("snd/mix/smixlowp", MIX_setlowpass);
 #ifdef SKIP_ASM
-extern SNDMIXVOICE* D_00515D1C; // sndmix.smv
-
 // Sets a mixer voice's low pass ratio as a fraction of the output rate (1.0 or more removes the filter).
 void MIX_setlowpass(int voice, float ratio)
 {
-    SNDMIXVOICE* psmv = D_00515D1C + voice;
+    SNDMIXVOICE* psmv = sndmix.smv + voice;
     int values[3];
     if (ratio < 1.0f) {
         if (psmv->plps == 0) {

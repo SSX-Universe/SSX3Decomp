@@ -30,7 +30,7 @@
 #include "confman/cmfe.h"
 
 // getDollarString's result (PSP name: a static of getDollarString there).
-extern char FinalString[];
+char FinalString[0x18];
 // The "%d" format string, in retail small data (shared, so not a literal here).
 extern const char D_004A12C0[];
 

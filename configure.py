@@ -990,11 +990,15 @@ def place_linked_cxx_sections():
         if u1 == u2 and u1 and t1.lstrip(".") == t2.lstrip(".") and t1 != t2:
             adjacent[(u1, "." + t1.lstrip("."))] = t1.startswith(".")
     placed = {}        # unit -> {input section: retail address} (config/linked_cxx_sections.txt)
+    common_addrs = {}  # common symbol -> retail address (`<unit> =<symbol> <address>` lines: assigned outright)
     table = ROOT / "config" / "linked_cxx_sections.txt"
     if table.exists():
         for line in table.read_text(encoding="utf-8").split("\n"):
             f = line.split("#")[0].split()
-            if len(f) == 3:
+            if len(f) == 3 and f[1].startswith("="):
+                if f[0] in LINKED_CXX_UNITS:
+                    common_addrs[f[1][1:]] = int(f[2], 16)
+            elif len(f) == 3:
                 placed.setdefault(f[0], {})[f[1]] = int(f[2], 16)
     fixed = []         # the output sections of those
     ranges = []                                   # (start, end, unit) of the yaml entries of linked units
@@ -1101,7 +1105,11 @@ def place_linked_cxx_sections():
     order = sorted_order
     prelude = "    .lcxx.order 0 (INFO) : {\n" + "".join(f"        {o}(.lcxx.none);\n" for o in order) + "    }\n"
     text = text.replace(anchor, "\n" + prelude + "".join(fixed) + anchor, 1)
-    provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
+    provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items())
+                       if name not in common_addrs)
+    # common symbols of linked units (several in one object, at retail addresses among other units' commons): a
+    # common is reached through its symbol, and bss holds no bytes, so the assignment is all the link needs
+    provides += "".join(f"\"{name}\" = 0x{addr:08X};\n" for name, addr in sorted(common_addrs.items()))
     if "_gp = " not in text:
         text = f"_gp = 0x{GP_VALUE:08X};\n{provides}" + text
     ld.write_text(text)

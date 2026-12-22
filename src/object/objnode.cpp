@@ -6,6 +6,12 @@
 // The live node count of each type (this unit's .data).
 int cTypeObjNode::ObjNodeCount[kNumObjNodeType] = { 0 };
 
+#ifdef SKIP_ASM
+// The next sort keys handed out (gp-addressed commons).
+unsigned int cSortObjNode::ObjNodeSortIndex;
+unsigned int cSortObjNode::ObjNodeNoSortIndex;
+#endif
+
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A4020[] = "Buckets";

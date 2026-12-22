@@ -86,6 +86,9 @@ char D_004A3AE8[] = "buffer";
 char D_004A3AF0[] = "%s.%s";
 #endif
 
+tAvalancheNode* cAvalanche::m_nodeList[256];
+tActiveAvalanche cAvalanche::m_activeAvalanches[16];
+
 INCLUDE_ASM("visualfx/avalanche", setPositionOffset__25tAvalanchePackedFrameDatafff);
 #ifdef SKIP_ASM
 void tAvalanchePackedFrameData::setPositionOffset(float x, float y, float z)

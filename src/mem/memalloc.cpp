@@ -7,6 +7,9 @@
 int mb_default = 0;
 int (*MEM_allocfailcallback)(const char* name, int size, int flags) = 0;
 
+// The memory classes, by class number (MEM_alloc's type & 0x3F).
+MEMCLASS* memclass[64];
+
 INCLUDE_ASM("mem/memalloc", MEM_allocaligna__FPCciiiib);
 #ifdef SKIP_ASM
 void* MEM_allocaligna(const char* name, int size, int alignment, int hdrsize, int memtype, bool abortflag)

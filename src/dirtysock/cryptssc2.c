@@ -11,7 +11,9 @@ typedef struct CryptSSC2T {
 extern const unsigned int _CryptSSC2_aCrc32[256]; // the CRC-32 table the key walk steps through (descriptive name)
 
 extern int _CryptSSC2_bKeyed;              // gp+0x1AAC: set once the shared state has been keyed
-extern CryptSSC2T _CryptSSC2_State;       // the shared state StringEncrypt fills unused characters from
+#ifdef SKIP_ASM
+static CryptSSC2T _CryptSSC2_State;      // the shared state StringEncrypt fills unused characters from
+#endif
 extern const char D_00497008[];     // the shared state's first key
 extern const char D_00497018[];     // its second key
 

@@ -43,6 +43,8 @@ const char* kPlaybackPath = D_00481478 + 0xA0;
 const char* kpPlaybackFileFormat = D_00481478 + 0xB0;
 const char* kPlaybackBigFmt = D_00481478 + 0xC0;
 
+cPathSys gPaths;
+
 INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
 #ifdef SKIP_ASM
 float cPath::getProximity(const t4Vector& pos) const

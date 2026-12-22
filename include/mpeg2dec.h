@@ -28,7 +28,8 @@ typedef struct layer_data {
     /* 0x434 */ int priority_breakpoint;
     /* 0x438 */ int quantizer_scale;
     /* 0x43C */ int intra_slice;
-} layer_data;
+    /* 0x440 */ short block[12][64]; /* the macroblock's coefficients (not used by the PS2 build's header reader) */
+} layer_data; /* size 0xA40 (base runs from 0x00509648 to ld at 0x0050A088) */
 
 /* The reference decoder's functions keep C names (its getbits.c and gethdr.c); the PS2 build compiled gethdr as C++,
    so its call to Error (the Sony codec's, C++) is mangled. */

@@ -29,6 +29,10 @@ int gSharedLoginRetries = 0;
 char D_004A33E8[] = "%s/%s";
 #endif
 
+#ifdef SKIP_ASM
+tLoginConfig gSharedLoginConfig; // a gp-addressed common
+#endif
+
 INCLUDE_ASM("online/sharedloginman", createSharedLoginMan__Fv);
 #ifdef SKIP_ASM
 void createSharedLoginMan()

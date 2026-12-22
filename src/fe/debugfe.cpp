@@ -89,6 +89,10 @@ char D_004A1340[] = "part";
 char D_004A1348[] = "menu";
 #endif
 
+#ifdef SKIP_ASM
+cDebugLobbyScreen* gpDebugLobbyScreen; // the open debug lobby screen, which gets the lobby's events (small data)
+#endif
+
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
 #ifdef SKIP_ASM
 bool cTrackFileMan::testWCBAMStartLocation(eBELocationID loc)

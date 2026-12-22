@@ -6,6 +6,10 @@
 #include "filesys.h"
 #include <string.h>
 
+// The channel caches of each part, and their least recently used entries.
+tCmpChanCache* gChanCache[48];
+tCmpChanCache* gChanCacheLRU[48];
+
 INCLUDE_ASM("animation/animdatabase", gGenCacheBucket__Fii);
 #ifdef SKIP_ASM
 // The slots form a ring; the LRU pointer starts at the first.

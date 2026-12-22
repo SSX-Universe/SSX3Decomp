@@ -26,6 +26,10 @@
 // camera/race/racealgorithms: the static axis-swap matrix a view matrix starts from.
 extern t4Matrix CamAxisFlip;
 
+// The camera shake settings of each shake type.
+float kCamShakeValues[eCST_Num][4];
+bool kCamShakeDependsOnDistance[eCST_Num];
+
 INCLUDE_ASM("camera/camera", __13cSimpleCamera);
 #ifdef SKIP_ASM
 cSimpleCamera::cSimpleCamera()

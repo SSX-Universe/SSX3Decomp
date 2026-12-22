@@ -24,6 +24,12 @@
 char D_004A41A0[] = "charshp";
 #endif
 
+#ifdef SKIP_ASM
+cGraphicsMan* GrMan; // gp-addressed commons
+int cGarbageMan::mCurCan;
+#endif
+cGarbageMan* cGarbageMan::mCan[4];
+
 INCLUDE_ASM("render/graphicsman", __12cGraphicsMan);
 #ifdef SKIP_ASM
 cGraphicsMan::cGraphicsMan()

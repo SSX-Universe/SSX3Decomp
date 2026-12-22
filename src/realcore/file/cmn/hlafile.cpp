@@ -43,10 +43,10 @@ REQUESTSTRUCTtag* locaterequest(int id);
 
 // hlafile's file statics, with their PSP names.
 REQUESTSTRUCTtag* request = 0; // the request array (PSP name); this unit's whole .data
-extern int numrequests; // PSP name
-extern REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
-extern int requestidcounter; // PSP name
-extern MUTEX mutex; // mutex
+int numrequests; // PSP name
+REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
+int requestidcounter; // PSP name
+MUTEX mutex; // mutex
 
 INCLUDE_ASM("realcore/file/cmn/hlafile", queueadd__FP12REQUESTQUEUEP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM

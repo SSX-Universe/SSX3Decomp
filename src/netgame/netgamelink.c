@@ -12,11 +12,14 @@ int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int ar
 int RpcPeek(void* buffer, int* size);
 void NetFree(void* ptr);
 
-// The call headers, one per command.
-extern int sLinkDestroyState[];
-extern int sLinkStatusState[];
-extern int sLinkRecvState[];
-extern int sLinkSendState[];
+// The call headers, one per command (the unit's .bss, 0x0051EE98 to 0x0051EEE8, sLinkControlState last).
+#ifdef SKIP_ASM
+static int sLinkDestroyState[4];
+static int sLinkStatusState[4];
+static int sLinkRecvState[4];
+static int sLinkSendState[4];
+static char sLinkControlState[0x10]; // descriptive name
+#endif
 
 // DirtySock rpc helpers, declared the same way in netgame/netgamelink.
 int RpcBind(void* call, int module, int command);
@@ -188,8 +191,6 @@ int NetGameLinkSend(NetGameLinkRefT* link, void* packet, int len)
 
 INCLUDE_ASM("netgame/netgamelink", NetGameLinkControl);
 #ifdef SKIP_ASM
-extern char sLinkControlState[]; // descriptive name
-
 // Sends the 'gmlk' module's 'ctrl' command with a value and returns its result.
 int NetGameLinkControl(const int* link, int command, int value)
 {

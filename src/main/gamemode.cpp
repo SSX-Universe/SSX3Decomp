@@ -19,6 +19,13 @@
 cGame* cGameState::mpGame = 0;
 cGameModeMan* cGameModeMan::instance = 0;
 
+unsigned int cGameModeMan::uiFinalScores[10];
+cGameModeHandler* cGameModeMan::aHandler[10];
+bool cGameModeMan::bDidNotFinish[10];
+bool cGameModeMan::bGiveUp[6];
+int cGameModeMan::iCharRank[10];
+int cGameModeMan::iRanking[10];
+
 INCLUDE_ASM("main/gamemode", GMsrand__FUi);
 #ifdef SKIP_ASM
 void GMsrand(unsigned int seed)

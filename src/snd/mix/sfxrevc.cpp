@@ -17,21 +17,20 @@ typedef struct {
     /* 0x1800 */ int Idle;
 } tFxSend;
 
-extern int D_00515B54[];                    // (first word) where the effect send goes (the IOP's buffer)
-// The effect's globals. Names from FIFA 2005's sfxrevc.o (GC map) and MOH Frontline; SSX 3 has them at the same
-// relative addresses (pheaderinfo..validstructoutputs, sndfx; filehead, modlist, conlist).
-extern tFxSend sndfx;                       // the effect send buffer
-extern MIXFXFILTHEADER filehead;                  // the effect file's header (copied)
-extern MIXFXFILTHEADER* pheaderinfo;              // the header in use (&filehead)
-extern SFILTERNODE** pfilterlist;           // the filters
-extern SFILTERNODE** phead;                 // the output filters, from 1
-extern unsigned char* modlist;              // the chosen layout's filter modules, in the file
-extern unsigned char* conlist;              // and its connections
-extern unsigned char* plisthead;            // the modules in use (modlist)
-extern unsigned char* pconhead;             // the connections in use (conlist)
-extern int lastoutputchannels;              // the layout the filters were built for
-extern int validstructoutputs;              // the channel layout
-extern int sndfxnumrecords;                 // the node fed by the send
+// The effect's globals, in retail's address order. Names from FIFA 2005's sfxrevc.o (GC map) and MOH Frontline;
+// SSX 3 has them at the same relative addresses (pheaderinfo..validstructoutputs, sndfx; filehead, modlist, conlist).
+MIXFXFILTHEADER* pheaderinfo;              // the header in use (&filehead)
+SFILTERNODE** pfilterlist;                 // the filters
+SFILTERNODE** phead;                       // the output filters, from 1
+unsigned char* plisthead;                  // the modules in use (modlist)
+unsigned char* pconhead;                   // the connections in use (conlist)
+int lastoutputchannels;                    // the layout the filters were built for
+int validstructoutputs;                    // the channel layout
+tFxSend sndfx __attribute__((aligned(64))); // the effect send buffer (64-aligned in retail)
+MIXFXFILTHEADER filehead __attribute__((aligned(64))); // the effect file's header (copied; 64-aligned in retail)
+unsigned char* modlist;                    // the chosen layout's filter modules, in the file
+unsigned char* conlist;                    // and its connections
+int sndfxnumrecords;                       // the node fed by the send
 
 // Which other outputs an output covers, by layout and number of outputs: [layout - 1][outputs - 1][output][other],
 // -1 for none. Retail's code folds the two -1s into the table's address.
@@ -181,7 +180,7 @@ void MIXI_mixscaled(int n, float* src, float* dst, float scale)
 INCLUDE_ASM("snd/mix/sfxrevc", MIX_setfxdest);
 #ifdef SKIP_ASM
 void MIX_setfxdest(int value) {
-    D_00515B54[0] = value;
+    sndmix.Unknown14 = value; // where the effect send goes (the IOP's buffer)
 }
 #endif
 
@@ -493,7 +492,7 @@ INCLUDE_ASM("snd/mix/sfxrevc", SNDMIXI_sendfxtoiop);
 // hand-written VU0 code in retail, so it is one inline asm block here.
 void SNDMIXI_sendfxtoiop(int n)
 {
-    int* dst = (int*)D_00515B54[0];
+    int* dst = (int*)sndmix.Unknown14;
     if (dst != 0) {
         __asm__ volatile(".set push\n\t"
                          ".set noreorder\n\t"

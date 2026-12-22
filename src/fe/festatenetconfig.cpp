@@ -137,6 +137,11 @@ char D_004A1BC0[] = "short";
 char D_004A1BC8[] = "full";
 #endif
 
+// The account's login data and the network configurations read from the memory card (retail has them among the
+// commons; this unit is their main user).
+tSLoginAccountData AccountData;
+NetConfigRecT gNetConfigList[10];
+
 INCLUDE_ASM("fe/festatenetconfig", __17cFEStateNetConfigP9cUIEngine);
 #ifdef SKIP_ASM
 cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)

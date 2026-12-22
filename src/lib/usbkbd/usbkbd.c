@@ -55,12 +55,12 @@ typedef struct {
     /* 0xC0 */ int (*UnknownC0)(int mode);   // the idle hook: nonzero holds the reader back
 } tUnknownUsbKbdState;
 
-extern tUnknownUsbKbdState usbkbdstate;
+// The reader's state, the unit's .bss (0x00525F80).
+static tUnknownUsbKbdState usbkbdstate;
+unsigned char D_004A5B10[2]; // UsbKbdGetKeyText's result (a common in retail)
+
 extern char D_00497038[]; // the first module's file name
 extern char D_00497048[]; // the second module's file name
-extern int _IopRpc_Data[];
-extern int _IopRpc_Args[];
-extern unsigned char D_004A5B10[2]; // UsbKbdGetKeyText's result
 
 // The USB keyboard library calls (unnamed).
 int func_0040C028(int* count);
@@ -291,7 +291,7 @@ int UsbKbdShutdown(void)
 INCLUDE_ASM("lib/usbkbd/usbkbd", UsbKbdGetState);
 #ifdef SKIP_ASM
 int UsbKbdGetState(void) {
-    return _IopRpc_Data[0];
+    return usbkbdstate.Unknown90;
 }
 #endif
 
@@ -319,7 +319,7 @@ void UsbKbdConfigure(int keyboard, int connected)
 INCLUDE_ASM("lib/usbkbd/usbkbd", UsbKbdSetUserData);
 #ifdef SKIP_ASM
 void UsbKbdSetUserData(int value) {
-    _IopRpc_Args[0] = value;
+    usbkbdstate.UnknownB8 = value;
 }
 #endif
 

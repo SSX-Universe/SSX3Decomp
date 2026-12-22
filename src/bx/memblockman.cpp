@@ -2,6 +2,17 @@
 #include "bx/memblockman.h"
 #include "bx/memman.h"
 
+#ifdef SKIP_ASM
+// The pools (gp-addressed commons; the asm build reaches them by address).
+TMemContainer<TMemBlock<8>, 256>* cMemBlockMan::m_container8;
+TMemContainer<TMemBlock<16>, 512>* cMemBlockMan::m_container16;
+TMemContainer<TMemBlock<32>, 768>* cMemBlockMan::m_container32;
+TMemContainer<TMemBlock<64>, 3200>* cMemBlockMan::m_container64;
+TMemContainer<TMemBlock<128>, 1200>* cMemBlockMan::m_container128;
+TMemContainer<TMemBlock<256>, 512>* cMemBlockMan::m_container256;
+TMemContainer<TMemBlock<512>, 256>* cMemBlockMan::m_container512;
+#endif
+
 INCLUDE_ASM("bx/memblockman", initialize__12cMemBlockMan);
 #ifdef SKIP_ASM
 void cMemBlockMan::initialize()

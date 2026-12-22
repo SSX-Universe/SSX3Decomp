@@ -416,7 +416,7 @@ struct sceMcIconSys {
     char DeleteIcon[64];
     char Unknown1C4[512];
 };
-extern sceMcIconSys gMemCardIconSys;
+sceMcIconSys gMemCardIconSys;
 
 // Which of the three icon files a state works on.
 static inline int func_unknownIconIndex(int state, int copyState, int deleteState)
@@ -1027,7 +1027,6 @@ INCLUDE_RODATA("util/bxps2memcard", D_004861F8);
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
 extern const int kSaveFileSizes[]; // descriptive name: the expected sizes of the save's three files, by state 12, 13 and 14
-extern short gMcIconTitle[];     // the title in the icon.sys just read (Shift-JIS)
 // Converts a Shift-JIS string to ASCII (in util/bxmemcard; the first argument is unused).
 void ShiftJISToAscii(void* self, char* dst, const short* src);
 
@@ -1179,7 +1178,7 @@ void cPS2MemCard::Update()
         SetState(10);
         return;
     case 10:
-        ShiftJISToAscii(this, Files[FileSlot].Title, gMcIconTitle);
+        ShiftJISToAscii(this, Files[FileSlot].Title, reinterpret_cast<short*>(gMemCardIconSys.Title));
         SetState(9);
         return;
     case 9:

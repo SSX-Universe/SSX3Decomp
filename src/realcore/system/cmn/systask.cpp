@@ -13,7 +13,7 @@ struct SYNCTASK {
 };
 
 // The synchronous task table, 16 slots (0x100 bytes).
-extern SYNCTASK systemtasksubs[];
+SYNCTASK systemtasksubs[16];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search). Name and the next one's
 // from the MOH and GoldenEye (GC) symbol tables: systask.cpp's function statics reentry and lastsystemtask.
 int reentry = 0;

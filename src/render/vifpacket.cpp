@@ -264,6 +264,7 @@ t4Vector D_00504B90[8][8];
 t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
 tScratchpadRing gScratchpadRing;
+float cSinCosTable::gSinCosTable[640]; // the sine table (retail has it after gScratchpadRing)
 
 tVu0Patch gVu0Patch;
 
