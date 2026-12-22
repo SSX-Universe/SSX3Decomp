@@ -889,6 +889,21 @@ INCLUDE_RODATA("inline/ovstatehud_21CBA0", gHUDRank);
 INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_00478008);
 
 INCLUDE_RODATA("inline/ovstatehud_21CBA0", D_0047802C);
+#ifdef SKIP_ASM
+// The rank display (places 1 to 6, the suffix, and the two totals); the asm build splits it at its two other
+// labels.
+const cOVStateHUD1P::tHUDDef gHUDRank[9] = {
+    {0, 0, 26, 42, 1.0f, 1.0f, 1.0f, 1.0f, 0.8f, 0.0f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 42, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, 0, -1, 10, 0},
+    {0, 0, 40, 22, 1.0f, 1.0f, 1.0f, 0.0f, 0.494f, 0.7f, -1, -1, 10, 0},
+    {0, 0, 20, 20, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1, -1, 10, 0},
+    {0, 0, 20, 20, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, -1, -1, 10, 0},
+};
+#endif
 
 extern const tARGB kGetCollectibleCountChangeColour;
 

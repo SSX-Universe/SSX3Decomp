@@ -15,8 +15,6 @@ extern int gLoginMemCardRequest; // the state the callbacks below leave for the 
 extern cPS2MemCard* gpLoginMemCard; // the memory card the functions below drive
 extern int MemCardDevice; // its device
 extern int gSharedLoginRetries;
-extern char D_004A33E8[]; // a sprintf format that joins two strings
-extern char D_00480F30[]; // allocation tag
 extern char D_00537190[]; // 0x40 bytes
 extern int gSharedLoginDeviceFailed; // cleared when a request starts
 // What the constructor passes to SLoginInit; no source name.

@@ -8,24 +8,6 @@
 
 inline void* operator new(unsigned int, void* where) { return where; }
 
-// The justification keyword table and its values, copied into locals by value like an initialised local array.
-struct tJustifyNames {
-    const char* names[5];
-};
-struct tJustifyValues {
-    RCMP::AV_SUBTITLE::JUSTIFY_ENUM values[5];
-};
-extern const tJustifyNames D_00495290;
-extern const tJustifyValues D_004952A8;
-
-// The column names a header row can use.
-struct tSubtitleCommands {
-    char* word[13];
-};
-extern const tSubtitleCommands D_00495340;
-extern const char D_00495260[]; // the allocation name
-
-
 INCLUDE_ASM("av/cmn/avsubtitle", __Q24RCMP17AV_SUBTITLE_ARRAY);
 #ifdef SKIP_ASM
 RCMP::AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY()
@@ -193,12 +175,15 @@ RCMP::AV_SUBTITLE::JUSTIFY_ENUM FindJust(char* text, unsigned int length)
             break;
         }
     }
-    tJustifyNames names = D_00495290;
-    tJustifyValues values = D_004952A8;
+    const char* names[5] = {"RIGHT", "TOP", "CENTER", "LEFT", "BOTTOM"};
+    RCMP::AV_SUBTITLE::JUSTIFY_ENUM values[5] = {
+        RCMP::AV_SUBTITLE::JUST_RIGHT, RCMP::AV_SUBTITLE::JUST_TOP, RCMP::AV_SUBTITLE::JUST_CENTER,
+        RCMP::AV_SUBTITLE::JUST_LEFT, RCMP::AV_SUBTITLE::JUST_BOTTOM,
+    };
     justify = (RCMP::AV_SUBTITLE::JUSTIFY_ENUM)-1;
     for (j = 0; j < 5; j++) {
-        if (MyStrCmpi(names.names[j], text) == 0) {
-            justify = values.values[j];
+        if (MyStrCmpi(names[j], text) == 0) {
+            justify = values[j];
             break;
         }
     }
@@ -334,7 +319,9 @@ static inline int PreviousRow(int row)
 void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
 {
     char* text = static_cast<char*>(Data);
-    tSubtitleCommands words = D_00495340;
+    char* words[13] = {
+        "FRAME", "STRINGID", "X", "Y", "WIDTH", "HEIGHT", "JUSTIFY_X", "JUSTIFY_Y", "SHAPE", "A", "R", "G", "B",
+    };
     unsigned int lengths[13];
     int colFrame = -1;
     int colStrID = -1;
@@ -358,7 +345,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
     unsigned int index;
 
     for (pos = 0; pos < 13; pos++) {
-        lengths[pos] = strlen(words.word[pos]);
+        lengths[pos] = strlen(words[pos]);
     }
 
     char saved = 0;
@@ -371,7 +358,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
                 unsigned int left;
                 left = length - pos;
                 at = text + pos;
-                FindFirstCommand(&at, &left, words.word, lengths, 13, &index);
+                FindFirstCommand(&at, &left, words, lengths, 13, &index);
                 if (index != 0xFFFFFFFF) {
                     headerRow = rows;
                 }
@@ -392,7 +379,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
     {
         int count = rows - headerRow - 1;
         unsigned int* raw = static_cast<unsigned int*>(
-            RCMP::rcmp_sys.Alloc(D_00495260, count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
+            RCMP::rcmp_sys.Alloc("", count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
         int n = count - 1;
         RCMP::AV_SUBTITLE* subtitles = reinterpret_cast<RCMP::AV_SUBTITLE*>(reinterpret_cast<char*>(raw) + 0x10);
         RCMP::AV_SUBTITLE* subtitle = subtitles;
@@ -423,7 +410,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
             char* at = text + pos;
             unsigned int left = length - pos;
             lineStart = 0;
-            FindFirstCommand(&at, &left, words.word, lengths, 13, &index);
+            FindFirstCommand(&at, &left, words, lengths, 13, &index);
             switch (index) {
                 case 0:
                     colFrame = column;

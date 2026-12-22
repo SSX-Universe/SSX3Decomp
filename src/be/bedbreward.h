@@ -140,7 +140,9 @@ struct tCheatCharInfo {
 };
 
 // The rewards file's name (see docs/unnamed_symbols.md).
-extern char* gRewardsFileName;
+// The rewards file's name; its string is be/beintreward's .rodata (D_0045AAC0).
+extern const char* gRewardsFileName;
+extern const char D_0045AAC0[];
 
 // The reward database loaded from the rewards file. Names from the PSP build.
 class cBERewardDB {

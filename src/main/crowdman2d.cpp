@@ -13,14 +13,13 @@
 
 // The material the crowd meshes are drawn with; its texture is the current animation frame.
 tMaterialRecord gCrowdMaterial;
-extern const char D_0047B320[];
 
 INCLUDE_ASM("main/crowdman2d", __11cCrowdMan2d);
 #ifdef SKIP_ASM
 cCrowdMan2d::cCrowdMan2d()
 {
     TheCrowdMan2d = this;
-    mRender = new (D_0047B320, 0x20000000, 0) cCrowdRender2D;
+    mRender = new ("cCrowdRender2D", 0x20000000, 0) cCrowdRender2D;
     mAnim = static_cast<cCrowdAnim2D*>(newCrowdAnim(mRender));
     int texture = mAnim->m_iCurrentFrameTexID;
     gCrowdMaterial.m_sTexture = texture;

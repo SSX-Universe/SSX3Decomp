@@ -7,6 +7,8 @@
 // The leap days from year 0 through the end of year y.
 #define LEAPS_THRU_END_OF(y) ((y) / 4 - (y) / 100 + (y) / 400)
 
+// Maps a flag letter to its bit (the inverse of the letters TagFieldSetFlags writes).
+extern const int _TagField_aFlagBits[256]; // descriptive name
 extern const int _TagField_aMonthDays[2][12]; // the days in each month, of a leap year and of a common year (descriptive name)
 extern const unsigned char _TagField_aUpper[256]; // the upper-case form of every character (descriptive name)
 // The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
@@ -559,14 +561,13 @@ int TagFieldSetBulk(char* record, int reclen, const char* value)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetRecord);
 #ifdef SKIP_ASM
-extern char D_004A4A80[]; // "~~=\n"
 
 // Ends the record's last field with the divider and starts the "~~" record field; returns -1 when there is no
 // room.
 int TagFieldSetRecord(char* pRecord, int reclen)
 {
     unsigned char* record = (unsigned char*)pRecord;
-    const char* tag = D_004A4A80;
+    const char* tag = "~~=\n";
     int result = -1;
     int len;
 
@@ -874,7 +875,6 @@ int TagFieldSetStructure(char* record, int reclen, const char* name, const void*
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetCrypt);
 #ifdef SKIP_ASM
-extern char D_004A4A88[]; // the default key
 
 // Sets a field to '$' and the hex of value, each byte mixed with the key and the previous output byte.
 int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key, const char* value)
@@ -888,7 +888,7 @@ int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key
     char* end;
 
     if ((keyBase == 0) || (*keyBase == 0)) {
-        keyBase = (const unsigned char*)D_004A4A88;
+        keyBase = (const unsigned char*)"GS";
     }
     end = _TagFieldNametag(record, data, (char*)name);
     cipher = 0;
@@ -915,7 +915,6 @@ int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key
 INCLUDE_ASM("dirtysock/tags", TagFieldSetEpoch);
 #ifdef SKIP_ASM
 int LobbyTime(void);
-extern const char D_00496A40[]; // "%d.%d.%d %d:%02d:%02d"
 
 // Sets a field to a date and time ("y.m.d h:mm:ss"); a time of 0 means now.
 int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int epoch)
@@ -932,7 +931,7 @@ int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int ep
     if (parts == 0) {
         return -1;
     }
-    sprintf(_TagFieldNametag(record, data, (char*)name), D_00496A40, parts->tm_year + 1900,
+    sprintf(_TagFieldNametag(record, data, (char*)name), "%d.%d.%d %d:%02d:%02d", parts->tm_year + 1900,
             parts->tm_mon + 1, parts->tm_mday, parts->tm_hour, parts->tm_min, parts->tm_sec);
     return _TagFieldInsert(record, reclen, data);
 }
@@ -1029,7 +1028,6 @@ INCLUDE_ASM("dirtysock/tags", TagFieldPrintf);
 #ifdef SKIP_ASM
 #include <stdarg.h>
 
-extern char D_004A4A90[]; // the empty field name
 
 
 // DirtySock's TagFieldPrintf: builds a record from a template; white space becomes the divider and %s, %d, %a, %f,
@@ -1062,15 +1060,15 @@ int TagFieldPrintf(char* buffer, int buflen, const char* format, ...)
             }
             *buffer = 0;
             if (c == 's') {
-                n = TagFieldSetString(buffer, buflen, D_004A4A90, va_arg(args, char*));
+                n = TagFieldSetString(buffer, buflen, "", va_arg(args, char*));
             } else if (c == 'd') {
-                n = TagFieldSetNumber(buffer, buflen, D_004A4A90, va_arg(args, int));
+                n = TagFieldSetNumber(buffer, buflen, "", va_arg(args, int));
             } else if (c == 'a') {
-                n = TagFieldSetAddress(buffer, buflen, D_004A4A90, va_arg(args, unsigned int));
+                n = TagFieldSetAddress(buffer, buflen, "", va_arg(args, unsigned int));
             } else if (c == 'f') {
-                n = TagFieldSetFlags(buffer, buflen, D_004A4A90, va_arg(args, int));
+                n = TagFieldSetFlags(buffer, buflen, "", va_arg(args, int));
             } else if (c == 'e') {
-                n = TagFieldSetEpoch(buffer, buflen, D_004A4A90, va_arg(args, unsigned int));
+                n = TagFieldSetEpoch(buffer, buflen, "", va_arg(args, unsigned int));
             } else if (c == 'r') {
                 const char* text = va_arg(args, char*);
                 while (*text != 0 && buflen > 0) {
@@ -1153,8 +1151,6 @@ int TagFieldGetNumber(const char* data, int defval)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetFlags);
 #ifdef SKIP_ASM
-// Maps a flag letter to its bit (the inverse of the letters TagFieldSetFlags writes).
-extern int _TagField_aFlagBits[]; // descriptive name
 
 int TagFieldGetFlags(const char* data, int defval)
 {
@@ -1390,7 +1386,6 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 #ifdef SKIP_ASM
-extern char D_004A4A90[]; // the empty string
 extern const unsigned char _TagField_aHexDecodeHi[256]; // the high and low half of a byte for each hex digit character (descriptive name)
 extern const unsigned char _TagField_aHexDecodeLo[256]; // descriptive name
 
@@ -1412,7 +1407,7 @@ int TagFieldGetStructure(const char* data, void* buf, int length, const char* pa
         limit = out + length;
     }
     if (data == 0) {
-        data = D_004A4A90;
+        data = "";
     }
     if (out == 0) {
         out = (char*)(buf = scratch);
@@ -1520,7 +1515,7 @@ int TagFieldGetCrypt(const char* data, char* buffer, int buflen, const unsigned 
         return TagFieldGetString(data, buffer, buflen, defval);
     }
     if (base == 0 || *base == 0) {
-        base = (const unsigned char*)D_004A4A88;
+        base = (const unsigned char*)"GS";
     }
     if (buffer == 0) {
         for (count = 0, cursor = (const unsigned char*)data + 1; cursor[0] >= '0' && cursor[1] >= '0'; count++) {
@@ -1719,8 +1714,50 @@ const unsigned char _TagField_aCharClass[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 INCLUDE_RODATA("dirtysock/tags", D_004965C0);
 
 INCLUDE_RODATA("dirtysock/tags", _TagField_aFlagBits);
+#ifdef SKIP_ASM
+const int _TagField_aFlagBits[256] = {
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0x8000000, 0x10000000, 0x20000000, 0x40000000, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80,
+    0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000,
+    0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000, 0x800000,
+    0x1000000, 0x2000000, 0x4000000, 0, 0, 0, 0, 0,
+    0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80,
+    0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000,
+    0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000, 0x800000,
+    0x1000000, 0x2000000, 0x4000000, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+}; // descriptive name
+#endif
 
 INCLUDE_RODATA("dirtysock/tags", _TagField_aMonthDays);
+#ifdef SKIP_ASM
+const int _TagField_aMonthDays[2][12] = {
+    {31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31},
+    {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31},
+}; // descriptive name
+#endif
 
 INCLUDE_RODATA("dirtysock/tags", D_00496A40);
 

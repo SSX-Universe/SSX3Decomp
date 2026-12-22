@@ -8,7 +8,7 @@
 #include "bx/memman.h"
 
 // A circular FIFO of ints (PSP names).
-extern const char D_00482820[]; // "CircFIFOBuff"
+extern const char D_00482820[]; // "CircFIFOBuff" (sound/ssxAudio defines it)
 
 class cCircBuffer {
 public:

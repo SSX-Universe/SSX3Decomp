@@ -15,10 +15,7 @@
 #include "sound/fileparser.h"
 
 extern float gMusicScaling; // the music volume scale (see sound/ssxAudio)
-extern const char D_004A3588[]; // "%s%s%s" (see sound/ssxAudio)
-extern const char D_004A3590[]; // "data/"
-extern const char D_004A3570[]; // "GLOBAL" (see sound/ssxAudio)
-extern char D_004A35A8[]; // "" (see sound/ssxAudio)
+extern char D_004A35A8[]; // "": an array (sound/ssxAudio defines it), so its first byte is loaded, not folded
 extern const char* kpMusicConfigFilename; // "data/config/music.inf", the song list cMusicSys reads
 
 // The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail
@@ -113,9 +110,9 @@ cMusicStream::cMusicStream(const char* path, const char* name, cSongConfiguratio
     mpOverlayBuffer = new ("PathfinderOverlay", 0, 0) char[PATH_streammemsize(1, 0)];
     monitor->OPTS_ScaleVol(song->mPathLevel * 0.01f);
     if (song->mSongBig == 1) {
-        sprintf(mBigPath, D_004A3588, D_004A3590, "audio/music.big", path);
+        sprintf(mBigPath, "%s%s%s", "data/", "audio/music.big", path);
     } else {
-        sprintf(mBigPath, D_004A3588, D_004A3590, "audio/music2.big", path);
+        sprintf(mBigPath, "%s%s%s", "data/", "audio/music2.big", path);
     }
     Song = song;
     mPlayOpts = *monitor->OPTS_Current();
@@ -501,7 +498,7 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     int value;
     float fvalue;
     parser.rewind();
-    if (parser.FindSection(D_004A3570)) {
+    if (parser.FindSection("GLOBAL")) {
         while (!parser.IsEOF()) {
             parser.GetName();
             parser.AssignString("BASEPATH", mBasePath);
@@ -512,7 +509,7 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     mNumFESongs = 0;
     char* section;
     while (mNumSongs < 64 && (section = parser.FindNextSection()) != 0) {
-        if (strcasecmp(section, D_004A3570) == 0) {
+        if (strcasecmp(section, "GLOBAL") == 0) {
             continue;
         }
         unsigned long bit = 1;

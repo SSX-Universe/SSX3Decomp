@@ -24,7 +24,6 @@
 
 // The back end's statics. Retail's .sdata keeps them in one run (0x4A11E8-0x4A1278) for all of the be/ files, and the
 // other files only refer to them, so they are all defined here. D_004A1240 is the "---" shown for an empty score entry.
-extern char D_0045AAC0[];
 
 int gTotalNumBolts = 0;
 cBE* cBE::instance = 0;
@@ -63,7 +62,7 @@ signed char gBackupCharacter = -1;
 int gNextEarningsLimit = 0;
 cBERewardInterface* cBERewardInterface::instance = 0;
 int gLastAwardedReward[2] = { -1, -1 };
-char* gRewardsFileName = D_0045AAC0;
+const char* gRewardsFileName = D_0045AAC0;
 
 INCLUDE_ASM("be/be", getBE__3cBE);
 #ifdef SKIP_ASM

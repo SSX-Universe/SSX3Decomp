@@ -47,8 +47,6 @@ struct tCrowdAnim {
 
 // The texture sets in .data (one).
 extern tCrowdAnim mAnimTable[1];
-// The shape file's name.
-extern const char D_004875C0[];
 
 // 2D crowd rendering. These functions have no PSP counterpart and keep func_ names until the class is known
 // (see docs/unnamed_symbols.md).
@@ -58,7 +56,5 @@ void* newCrowdAnim(void* data); // descriptive name
 void updateCrowdAnim(void* anim); // advances a crowd animation
 void* initCrowdAnim(void* memory, void* data); // descriptive name
 int nextAnimFrame(void* object, int frame, int numFrames, eAnimPlayType* playType); // descriptive name
-
-extern const char D_004875D8[];
 
 #endif /* CROWDRENDER2D_H */

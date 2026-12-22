@@ -64,6 +64,7 @@ camera/trigger/cameratriggervolumes .rodata.0x30 0x0045C1A0
 camera/trigger/cameratriggervolumes .sbss 0x004A4DEC
 checksum/checksumcrc32 .rodata.0x0 0x00497508
 checksum/checksumcrc32 .scommon 0x004A5B1C
+crypt/cryptxor .rodata.0x0 0x00497528
 crypt/cryptxor .sdata 0x004A4BE4
 decoder/cmn/rcmpbase .bss 0x00509430
 dirtysock/buddyapi .rodata.0x0 0x00496B58
@@ -77,6 +78,8 @@ dirtysock/buddyapi .sdata.0x68 0x004A4AA0
 dirtysock/buddyapi .sdata.0x70 0x004A4B38
 dirtysock/cryptssc2 .bss 0x0051EEF8
 dirtysock/cryptssc2 .rodata.0x0 0x00496C08
+dirtysock/cryptssc2 .rodata.0x400 0x00497008
+dirtysock/cryptssc2 .rodata.0x410 0x00497018
 dirtysock/cryptssc2 .sdata 0x004A4B9C
 dirtysock/dirtydnas .rodata.0x0 0x00497598
 dirtysock/dirtydnas .rodata.0x10 0x004975A8
@@ -91,9 +94,12 @@ dirtysock/dirtyelf .rodata.0x40 0x00497630
 dirtysock/dirtyelf .rodata.0x48 0x00497638
 dirtysock/dirtyelf .rodata.0x8 0x004975F8
 dirtysock/lobbyapi .sdata 0x004A4870
+dirtysock/lobbyhasher .rodata.0x0 0x00496A58
+dirtysock/lobbylib .sdata 0x004A4A94
 dirtysock/netconn .bss 0x0051F030
 dirtysock/netconn .sdata 0x004A4BAC
 dirtysock/protoaries-e .bss 0x00525F00
+dirtysock/protoaries-e .sdata 0x004A4BB8
 dirtysock/protoname-e .bss 0x0051F000
 dirtysock/protoping-e .bss 0x0051EEE8
 dirtysock/rpc-e .bss 0x0051F0C0
@@ -1612,6 +1618,8 @@ lib/spch/spchevnt .sdata 0x004A4848
 lib/spch/spchrand .sdata 0x004A4858
 lib/spch/spchrule .rodata.0x0 0x00495BA0
 lib/usbkbd/usbkbd .bss 0x00525F80
+lib/usbkbd/usbkbd .rodata.0x0 0x00497038
+lib/usbkbd/usbkbd .rodata.0x10 0x00497048
 lib/usbkbd/usbkbd .scommon 0x004A5B10
 main/game .rodata.0x200 0x0047B480
 main/game .rodata.0xb0 0x00479A80
@@ -1634,6 +1642,8 @@ mem/memclass .sdata.0x8 0x004A2E40
 mem/memlink .sdata.0x8 0x004A2E40
 movie/movieplayer .bss 0x004D2538
 netgame/netgamelink .bss 0x0051EE98
+netgame/netgameutil .rodata.0x0 0x004A4860
+netgame/netgameutil .rodata.0x8 0x004A4868
 network/all_in_one_network .bss 0x004D2C38
 network/all_in_one_network .sbss 0x004A50D8
 network/all_in_one_network .text.sti_I 0x00269EA0
@@ -1679,8 +1689,11 @@ path/trackpath .gnu.linkonce.d._vt$10cTrackPath 0x00481448
 realcore/file/cmn/hlafile .bss 0x00519BF0
 realcore/file/cmn/stream .bss 0x00519C18
 realcore/file/ps2/cdvd .bss 0x00519C80
+realcore/file/ps2/cdvd .rodata.0x18 0x00495DF0
+realcore/file/ps2/cdvd .rodata.0x8 0x00495DE0
 realcore/file/ps2/cdvd COMMON 0x00519C40
 realcore/file/ps2/filedev .bss 0x00519C20
+realcore/system/cmn/printstr .rodata 0x00495E58
 realcore/system/cmn/systask .bss 0x0051ED98
 render/bxps2deferman .bss 0x004FFB80
 render/bxps2deferman .sbss 0x004A5990
@@ -1716,6 +1729,7 @@ render/ps2glow .sdata.0xc 0x004A43CC
 render/ps2scratchpad .sbss 0x004A5B84
 render/tube .gnu.linkonce.d._vt$11cSimpleTube 0x00493068
 render/tube .gnu.linkonce.d._vt$5cTube 0x004930A0
+replay/replay .sdata 0x004A3484
 scripter/all_in_one_scripter .bss 0x004D3798
 scripter/all_in_one_scripter .rodata.0x0 0x004825F8
 scripter/all_in_one_scripter .sbss 0x004A51E0
@@ -1766,7 +1780,8 @@ sound/ssxSpeech .sdata.0x0 0x004A36E0
 sound/ssxSpeech .sdata.0x10 0x004A36E8
 sound/ssxSpeech .sdata.0x20 0x004A3650
 sound/ssxSpeech .sdata.0x8 0x004A3648
-tagfile/tagfile .rodata.0x0 0x00497580
+tagfile/tagfile .rodata.0x0 0x00497550
+tagfile/tagfile .rodata.0x30 0x00497580
 tagfile/tagfile .scommon 0x004A5B20
 ui/uitext .bss 0x00508750
 ui/uitextscroll .rodata.0x10 0x00494078
@@ -1778,6 +1793,8 @@ util/all_in_one_util2 .bss 0x004D53F0
 util/all_in_one_util2 .sbss 0x004A54C0
 util/bxmemcard .rodata.0x0 0x00485FF0
 util/comm/commendian .bss 0x004D49B8
+util/comm/commendian .rodata.0x10 0x00486778
+util/comm/commendian .rodata.0x20 0x00486788
 util/gamelink_real .rodata.0x0 0x00486030
 util/gamelink_real .rodata.0x10 0x00486088
 util/gamelink_real .rodata.0x20 0x00486098

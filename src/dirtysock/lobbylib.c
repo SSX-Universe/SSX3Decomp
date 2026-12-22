@@ -12,7 +12,7 @@ int LobbyTime(void)
 
 INCLUDE_ASM("dirtysock/lobbylib", LobbyZone);
 #ifdef SKIP_ASM
-extern int _Lobby_iZoneOffset; // descriptive name: the cached offset, -1 until first asked for
+int _Lobby_iZoneOffset = -1; // descriptive name: the cached offset, -1 until first asked for
 
 // A BCD byte as a number.
 static inline int FromBcd(unsigned char value)

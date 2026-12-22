@@ -9,10 +9,11 @@ char D_004A2E68[] = "unknown";
 char D_004A2E70[] = "\n";
 #endif
 
+// Block status names by checksentinel's result (unnamed table).
+extern const char* const sentinelnames[]; // descriptive name
+
 INCLUDE_ASM("mem/memprintf", MEM_printclassf);
 #ifdef SKIP_ASM
-// Block status names by checksentinel's result ("BAD", "ok", ...; unnamed table).
-extern const char* sentinelnames[]; // descriptive name
 
 void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...))
 {
@@ -71,5 +72,15 @@ INCLUDE_RODATA("mem/memprintf", D_004801B0);
 
 INCLUDE_RODATA("mem/memprintf", D_004801C0);
 
+#ifdef SKIP_ASM
+// mem/memvalid's last check result: retail has it here, after this unit's strings (the matching build takes it
+// from this unit's asm piece).
+int gMemValidError = 0;
+#endif
+
 INCLUDE_RODATA("mem/memprintf", sentinelnames);
+#ifdef SKIP_ASM
+// Retail has the strings in small data after mem/memalloc's.
+const char* const sentinelnames[] = {"BAD", "ok", "-"};
+#endif
 

@@ -14,7 +14,6 @@ void RpcSync(void);
 extern int _NetConn_bStarted; // gp+0x1AB0: set once NetConnStartup has run
 extern int _NetConn_pRef; // gp+0x1AB4: the IOP side's ref
 char _NetConn_strMac[24] = { 0 }; // descriptive name: the MAC string NetConnMAC builds once: '$' and 12 hex digits
-extern const char D_00497028[]; // hex digits
 
 INCLUDE_ASM("dirtysock/netconnps2", NetConnStartup);
 #ifdef SKIP_ASM
@@ -118,24 +117,26 @@ INCLUDE_ASM("dirtysock/netconnps2", NetConnMAC);
 #ifdef SKIP_ASM
 char* NetConnMAC(void)
 {
+    // Exactly the 16 digits, no terminator: retail's next .rodata string follows directly. Descriptive name.
+    static const char hexDigits[16] = "0123456789abcdef";
     unsigned char mac[0x10];
     char* str = _NetConn_strMac;
 
     if (_NetConn_strMac[0] == 0) {
         NetConnStatus('macx', (int)mac, (void*)0x10);
         _NetConn_strMac[0] = '$';
-        str[1] = D_00497028[mac[0] >> 4];
-        str[2] = D_00497028[mac[0] & 0xF];
-        str[3] = D_00497028[mac[1] >> 4];
-        str[4] = D_00497028[mac[1] & 0xF];
-        str[5] = D_00497028[mac[2] >> 4];
-        str[6] = D_00497028[mac[2] & 0xF];
-        str[7] = D_00497028[mac[3] >> 4];
-        str[8] = D_00497028[mac[3] & 0xF];
-        str[9] = D_00497028[mac[4] >> 4];
-        str[10] = D_00497028[mac[4] & 0xF];
-        str[11] = D_00497028[mac[5] >> 4];
-        str[12] = D_00497028[mac[5] & 0xF];
+        str[1] = hexDigits[mac[0] >> 4];
+        str[2] = hexDigits[mac[0] & 0xF];
+        str[3] = hexDigits[mac[1] >> 4];
+        str[4] = hexDigits[mac[1] & 0xF];
+        str[5] = hexDigits[mac[2] >> 4];
+        str[6] = hexDigits[mac[2] & 0xF];
+        str[7] = hexDigits[mac[3] >> 4];
+        str[8] = hexDigits[mac[3] & 0xF];
+        str[9] = hexDigits[mac[4] >> 4];
+        str[10] = hexDigits[mac[4] & 0xF];
+        str[11] = hexDigits[mac[5] >> 4];
+        str[12] = hexDigits[mac[5] & 0xF];
         str[13] = 0;
     }
     return str;

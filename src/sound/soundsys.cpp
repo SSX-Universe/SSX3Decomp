@@ -27,10 +27,9 @@ char D_004A37A8[] = "%.*s";
 
 class cSpeechSys;
 
-// The speech system's config file ("data/config/speech.inf", at D_00483288 + 0x10 in an unplaced .rodata piece)
+// The speech system's config file ("data/config/speech.inf", at "pathxSND" + 0x10 in an unplaced .rodata piece)
 // and the speech system instance (no source names).
-extern char D_00483288[];
-const char* kpSpeechConfigFilename = D_00483288 + 0x10;
+const char* kpSpeechConfigFilename = "pathxSND" + 0x10;
 cSpeechSys* gpSpeechSys = 0;
 
 // The music streams' players and banks.

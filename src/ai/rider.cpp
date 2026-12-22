@@ -489,34 +489,6 @@ INCLUDE_RODATA("ai/rider", D_00457C20);
 
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 #ifdef SKIP_ASM
-extern const char D_00457980[]; // allocation names and bone names (rodata above)
-extern const char D_00457990[];
-extern const char D_004579A0[];
-extern const char D_004579B0[];
-extern const char D_004579C0[];
-extern const char D_004579D0[];
-extern const char D_004579E0[];
-extern const char D_004579F0[];
-extern const char D_00457A00[];
-extern const char D_00457A10[];
-extern const char D_00457A20[];
-extern const char D_00457A30[];
-extern const char D_00457A40[];
-extern const char D_00457A50[];
-extern const char D_00457A60[];
-extern const char D_00457A70[];
-extern const char D_00457A80[];
-extern const char D_00457A90[];
-extern const char D_00457B38[];
-extern const char D_00457BC8[];
-extern const char D_00457BF0[];
-extern const char D_00457C00[];
-extern const char D_00457C10[];
-extern const char D_00457C20[];
-extern char D_004A1080[]; // "hips"
-extern char D_004A1088[]; // "head"
-extern char D_004A1090[]; // "morph"
-
 // Whether a file's load has finished; takes its data and closes the load if so (PSP tRiderLoadList::updateDone).
 static inline bool isLoadDone(tRiderLoader* loader)
 {
@@ -560,15 +532,15 @@ void cRider::loadRider()
 {
     switch (LoadingState) {
     case RIDER_LOAD_INIT:
-        AirPredictor = new (D_00457980, 0, 0) cAirPredictor;
-        AnimModel = new (D_00457990, 0, 0) cAnimModel;
+        AirPredictor = new ("AirPredictor", 0, 0) cAirPredictor;
+        AnimModel = new ("RiderModel", 0, 0) cAnimModel;
         AttachedEmitterFX->setAnimModel(AnimModel);
         LoadingState = RIDER_PREPARE_FILELIST;
     case RIDER_PREPARE_FILELIST: {
         tCharBolt* bolts[80];
         int count = getEquippedBolts(bolts);
         AnimModel->init(count + 1, 1);
-        MdlTexLoader = new (D_004579A0, 0x100, 0) tRiderLoadList;
+        MdlTexLoader = new ("LoadList", 0x100, 0) tRiderLoadList;
         populateMdlLoadList(bolts, count);
         populateTexLoadList(bolts, count);
         LoadingState = RIDER_LOAD_FILES;
@@ -654,27 +626,27 @@ void cRider::loadRider()
         AnimModel->disablePart(11, -1);
         AnimModel->addAnimMinPart(0);
         AnimModel->addAnimMinPart(1);
-        RiderAnim = new (D_004579B0, 0, 0) cRiderAnim;
+        RiderAnim = new ("RiderAnim", 0, 0) cRiderAnim;
         RiderAnim->linkToRider(this);
-        BoardRootSkelIndex = AnimModel->getBoneSkelIndex(1, D_004579C0);
-        BoardChildSkelIndex = AnimModel->getBoneSkelIndex(1, D_004579D0);
-        HipSkelIndex = AnimModel->getBoneSkelIndex(0, D_004A1080);
-        HeadSkelIndex = AnimModel->getBoneSkelIndex(0, D_004A1088);
-        MidSpineSkelIndex = AnimModel->getBoneSkelIndex(0, D_004579E0);
-        LHandSkelIndex = AnimModel->getBoneSkelIndex(0, D_004579F0);
-        LForearmSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A00);
-        RHandSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A10);
-        RForearmSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A20);
-        RightLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A30);
-        RightLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A40);
-        RightLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A50);
-        LeftLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A60);
-        LeftLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A70);
-        LeftLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, D_00457A80);
-        GraftFromLowerSpine = AnimModel->getGraftMask(0, D_00457A90);
-        ReactionGraftingMask = AnimModel->getGraftMask(0, D_00457B38);
-        GraftFromClavicles = AnimModel->getGraftMask(0, D_00457BC8);
-        unsigned long morph = AnimModel->getGraftMask(7, D_004A1090);
+        BoardRootSkelIndex = AnimModel->getBoneSkelIndex(1, "board_rootg");
+        BoardChildSkelIndex = AnimModel->getBoneSkelIndex(1, "board_childg");
+        HipSkelIndex = AnimModel->getBoneSkelIndex(0, "hips");
+        HeadSkelIndex = AnimModel->getBoneSkelIndex(0, "head");
+        MidSpineSkelIndex = AnimModel->getBoneSkelIndex(0, "middlespine");
+        LHandSkelIndex = AnimModel->getBoneSkelIndex(0, "handleft");
+        LForearmSkelIndex = AnimModel->getBoneSkelIndex(0, "forearmleft");
+        RHandSkelIndex = AnimModel->getBoneSkelIndex(0, "handright");
+        RForearmSkelIndex = AnimModel->getBoneSkelIndex(0, "forearmright");
+        RightLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, "thighright");
+        RightLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, "shinright");
+        RightLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, "footright");
+        LeftLeg.ThighSkelIndex = AnimModel->getBoneSkelIndex(0, "thighleft");
+        LeftLeg.CalfSkelIndex = AnimModel->getBoneSkelIndex(0, "shinleft");
+        LeftLeg.FootSkelIndex = AnimModel->getBoneSkelIndex(0, "footleft");
+        GraftFromLowerSpine = AnimModel->getGraftMask(0, "lowerspine,middlespine,upperspine,neck,head,clavicleleft,bicepleft,biceptwistleft,forearmleft,handleft,clavicleright,bicepright,biceptwistright,forearmright,handright");
+        ReactionGraftingMask = AnimModel->getGraftMask(0, "upperspine,neck,head,clavicleleft,bicepleft,biceptwistleft,forearmleft,handleft,clavicleright,bicepright,biceptwistright,forearmright,handright");
+        GraftFromClavicles = AnimModel->getGraftMask(0, "neck,head,clavicleleft,clavicleright");
+        unsigned long morph = AnimModel->getGraftMask(7, "morph");
         GraftFromLowerSpine |= morph;
         ReactionGraftingMask |= morph;
         switch (cBELibrary::getCharacterID(AIIndex)) {
@@ -767,27 +739,27 @@ void cRider::loadRider()
         updateActiveLights();
         int bones[10];
         float radii[10];
-        bones[0] = AnimModel->getBoneSkelIndex(0, D_00457BF0);
+        bones[0] = AnimModel->getBoneSkelIndex(0, "lowerspine");
         radii[0] = 25.0f;
-        bones[1] = AnimModel->getBoneSkelIndex(0, D_004A1088);
+        bones[1] = AnimModel->getBoneSkelIndex(0, "head");
         radii[1] = 20.0f;
-        bones[2] = AnimModel->getBoneSkelIndex(0, D_00457C00);
+        bones[2] = AnimModel->getBoneSkelIndex(0, "bicepleft");
         radii[2] = 15.0f;
-        bones[3] = AnimModel->getBoneSkelIndex(0, D_00457A00);
+        bones[3] = AnimModel->getBoneSkelIndex(0, "forearmleft");
         radii[3] = 15.0f;
-        bones[4] = AnimModel->getBoneSkelIndex(0, D_00457C10);
+        bones[4] = AnimModel->getBoneSkelIndex(0, "bicepright");
         radii[4] = 15.0f;
-        bones[5] = AnimModel->getBoneSkelIndex(0, D_00457A20);
+        bones[5] = AnimModel->getBoneSkelIndex(0, "forearmright");
         radii[5] = 15.0f;
-        bones[6] = AnimModel->getBoneSkelIndex(0, D_00457A60);
+        bones[6] = AnimModel->getBoneSkelIndex(0, "thighleft");
         radii[6] = 25.0f;
-        bones[7] = AnimModel->getBoneSkelIndex(0, D_00457A70);
+        bones[7] = AnimModel->getBoneSkelIndex(0, "shinleft");
         radii[7] = 20.0f;
-        bones[8] = AnimModel->getBoneSkelIndex(0, D_00457A30);
+        bones[8] = AnimModel->getBoneSkelIndex(0, "thighright");
         radii[8] = 25.0f;
-        bones[9] = AnimModel->getBoneSkelIndex(0, D_00457A40);
+        bones[9] = AnimModel->getBoneSkelIndex(0, "shinright");
         radii[9] = 20.0f;
-        SphereTree = new (D_00457C20, 0, 0) cRiderSphereTree;
+        SphereTree = new ("RiderSphereTree", 0, 0) cRiderSphereTree;
         SphereTree->Init(AnimModel->getSkelPose(), 10, bones, radii, bones[0], scale * 92.0f);
         LoadingState = RIDER_LOADED;
         initAlways();

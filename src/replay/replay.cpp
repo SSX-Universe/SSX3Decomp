@@ -42,6 +42,11 @@ eCamAlgoType instantReplayCams[9] = {
     CAMERA_ALGORITHM_CHASE_RELATIVE_FRONT_RIGHT,
     CAMERA_ALGORITHM_CHASE_MATRIX,
 };
+#ifdef SKIP_ASM
+// The pad of the last front-end input (PSP name; after the two tables above there too). Retail has it in small data
+// at 0x004A3484, after replay/frame's.
+int gReplayPadNum = 0;
+#endif
 // The default (silent) UI sounds, used when the UI engine has none.
 extern cUISoundInterface gUISoundNull;
 

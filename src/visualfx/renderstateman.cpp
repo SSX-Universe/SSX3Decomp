@@ -19,6 +19,11 @@
 // The render states query the region types of worldpainterquery.h (kWPR_Camera to kWPR_Weather: this unit's copies of
 // the header's statics, at 0x004A5560 to 0x004A55A0; PSP names, in the same order as the PSP's m_query uses them).
 
+#ifdef SKIP_ASM
+// Retail has it in small data at 0x004A3B54, in a piece the yaml doesn't give to a unit yet.
+bool cRenderStateMan::m_initialized = false;
+#endif
+
 INCLUDE_ASM("visualfx/renderstateman", purge__15cRenderStateMan);
 #ifdef SKIP_ASM
 void cRenderStateMan::purge()

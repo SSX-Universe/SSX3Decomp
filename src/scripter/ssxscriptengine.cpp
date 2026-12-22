@@ -49,10 +49,9 @@
 #include "intersect/bxnash.h"
 #include "visualfx/renderstateman.h"
 
-#ifdef SKIP_ASM
-extern tVideoDB D_004823DC[];
-extern tVideoDB D_0048247C[];
-#endif
+// The video scripts' records, one per video category (PSP name kVideoDB), and the same for widescreen.
+extern const tVideoDB kVideoDB[3];
+extern const tVideoDB kVideoDBWidescreen[3]; // descriptive name
 
 // One step of a start sequence (no source name).
 struct tNISSequenceStep {
@@ -85,14 +84,22 @@ int D_00445498[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-extern char D_00481AB8[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3490[] = " ";
 #endif
+#ifdef SKIP_ASM
+const char* kpScriptMasterTableFilename = "data/scripts/scdat.big|data/scripts/scmaster.dat";
+const char* kpScriptMasterTableDebugFilename = "data/scripts/scdat.big|data/scripts/scmasterdbg.dat";
+const char* kScriptMainDataBankFilename = "data/scripts/scdat.big|data/scripts/scdat_main.big";
+#else
+// The asm build has the strings in the .rodata block D_00481AB8 (an INCLUDE_RODATA line in scripter/datamanager,
+// where retail has them); literals here would put them in .rodata a second time, at the wrong place.
+extern char D_00481AB8[];
 const char* kpScriptMasterTableFilename = D_00481AB8 + 0x50;
 const char* kpScriptMasterTableDebugFilename = D_00481AB8 + 0x88;
 const char* kScriptMainDataBankFilename = D_00481AB8 + 0xC0;
+#endif
 #ifndef SKIP_ASM
 char D_004A34A0[] = "hud";
 char D_004A34A8[] = "TRANSP";
@@ -1207,7 +1214,8 @@ const tVideoDB* tNISList::GetVideoDBRecord(tNISListEntry* pEntry)
 {
     tBEOptionDB options =
         static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getOptions();
-    return options.iUseWidescreen == 2 ? &D_004823DC[pEntry->category] : &D_0048247C[pEntry->category];
+    return options.iUseWidescreen == 2 ? &kVideoDB[pEntry->category - (keSSXScriptCategory_Num + 1)]
+                                       : &kVideoDBWidescreen[pEntry->category - (keSSXScriptCategory_Num + 1)];
 }
 #endif
 
@@ -3045,10 +3053,19 @@ void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* pSetupInfo)
 #endif
 
 INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceWC);
+#ifdef SKIP_ASM
+const tNISSequenceStep kTrackStartSequenceWC[] = {{keSSXScriptCategory_wcracestartestablish, 0}, {keSSXScriptCategory_wcracestartentrance, 3}, {keSSXScriptCategory_wcracestartframe, 0}, {static_cast<eSSXScriptCategory>(-1), 0}};
+#endif
 
 INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceSE);
+#ifdef SKIP_ASM
+const tNISSequenceStep kTrackStartSequenceSE[] = {{keSSXScriptCategory_wcracestartgate, 3}, {keSSXScriptCategory_wcracestartframe, 0}, {static_cast<eSSXScriptCategory>(-1), 0}};
+#endif
 
 INCLUDE_RODATA("scripter/ssxscriptengine", kTrackStartSequenceMPNet);
+#ifdef SKIP_ASM
+const tNISSequenceStep kTrackStartSequenceMPNet[] = {{keSSXScriptCategory_wcracestartgate, 3}, {static_cast<eSSXScriptCategory>(-1), 0}};
+#endif
 
 INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E90);
 
@@ -3149,4 +3166,25 @@ void cSSXScriptEngine::ClearNISPlayListState()
         cRenderStateMan::setInNIS(false);
     }
 }
+#endif
+
+#ifdef SKIP_ASM
+// Retail has these after the scripter units' other data (the PSP's all_in_one_scripter defines them), in the range
+// the yaml gives sound/ssxAudio, where the matching build takes them from INCLUDE_RODATA lines.
+const eBESectionID kLocationToSectionConvTable[23] = {
+    kSECTION_ARA1, kSECTION_BRA2, kSECTION_CRA3, kSECTION_DRA4, kSECTION_ERA5, kSECTION_ASS1, kSECTION_DSS2,
+    kSECTION_ESS3, kSECTION_ABA1, kSECTION_CBA2, kSECTION_EBA3, kSECTION_BHP1, kSECTION_CHP2, kSECTION_EHP3,
+    kSECTION_ABC1, kSECTION_DBC2, kSECTION_EBC3, kSECTION_HUB_A, kSECTION_HUB_B, kSECTION_HUB_C, kSECTION_HUB_D,
+    kSECTION_HUB_E, kSECTION_SKY_F,
+};
+const tVideoDB kVideoDB[3] = {
+    {"data/movies/ABC1.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+    {"data/movies/DBC2.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+    {"data/movies/EBC3.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+};
+const tVideoDB kVideoDBWidescreen[3] = {
+    {"data/movies/ABC1ws.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+    {"data/movies/DBC2ws.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+    {"data/movies/EBC3ws.mpc", 1, 1, 2.0f, 0x21, 0, -1},
+};
 #endif

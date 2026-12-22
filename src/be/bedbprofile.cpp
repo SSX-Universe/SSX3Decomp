@@ -19,7 +19,6 @@ cBEProfileLib::~cBEProfileLib()
 INCLUDE_ASM("be/bedbprofile", equipDefaultBolts__13cBEProfileLib);
 #ifdef SKIP_ASM
 extern tBERelationDB kDefaultRelation[];
-extern const char D_0045A7A8[];
 
 void cBEProfileLib::equipDefaultBolts()
 {
@@ -186,7 +185,7 @@ void cBEProfileLib::initSlots(int character)
     mCharacterID = character;
     mNumSlots = numBolts;
     if (mpBoltsMap == 0) {
-        mpBoltsMap = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
+        mpBoltsMap = new ("Profile Bolts Map", 0, 0) short[gTotalNumBolts];
     }
     int i;
     for (i = 0; i < gTotalNumBolts; i++) {

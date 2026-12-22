@@ -35,8 +35,6 @@
 
 // Unnamed (its own _Unknown unit).
 
-extern char D_0047BA00[];
-extern char D_004A2B30[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2AB8[] = "FELoad";
@@ -46,43 +44,32 @@ char D_004A2AC8[] = "yes";
 char D_004A2AD0[] = "no";
 char D_004A2AD8[] = "supopup";
 #endif
-char D_004A2AE0[] = "moby";
-char D_004A2AE8[] = "kaori";
-char D_004A2AF0[] = "allegra";
-char D_004A2AF8[] = "mac";
-char D_004A2B00[] = "zoe";
-char D_004A2B08[] = "griff";
-char D_004A2B10[] = "elise";
-char D_004A2B18[] = "nate";
-char D_004A2B20[] = "psymon";
-char D_004A2B28[] = "viggo";
-char D_004A2B30[] = "_flat";
 #endif
-const char* D_004A2B38 = D_004A2B30;
+
+// This unit's .data: the load screen picture names. GCC emits each table's strings into .sdata at its definition,
+// where retail has them, so the tables and the small data around them are defined in retail's .sdata order.
+const char* kLoadScreenCharacterPictureNames[10] = {
+    "moby", "kaori", "allegra", "mac", "zoe", "griff", "elise", "nate", "psymon", "viggo",
+};
+const char* D_004A2B38 = "_flat";
+#ifdef SKIP_ASM
+const char* kpLoadScreenTexSuffix = "_small_flat";
+#else
+// The asm build has the string in this unit's .rodata block D_0047BA00 (INCLUDE_RODATA below, where retail has it);
+// a literal here would put it in .rodata a second time, at the wrong place.
+extern char D_0047BA00[];
 #ifdef VERSION_US
 const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x18; // after "cFEStateProgressive"
 #else
 const char* kpLoadScreenTexSuffix = D_0047BA00 + 0x10; // PAL has "cFEStateMemCard" before it
 #endif
+#endif
+const char* kLoadScreenLocationPictureNames[17] = {
+    "ARA1", "BRA2", "CRA3", "DRA4", "ERA5", "ASS1", "DSS2", "ESS3", "ABA1",
+    "CBA2", "EBA3", "BHP1", "CHP2", "EHP3", "ABC1", "DBC2", "EBC3",
+};
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
-char D_004A2B40[] = "ARA1";
-char D_004A2B48[] = "BRA2";
-char D_004A2B50[] = "CRA3";
-char D_004A2B58[] = "DRA4";
-char D_004A2B60[] = "ERA5";
-char D_004A2B68[] = "ASS1";
-char D_004A2B70[] = "DSS2";
-char D_004A2B78[] = "ESS3";
-char D_004A2B80[] = "ABA1";
-char D_004A2B88[] = "CBA2";
-char D_004A2B90[] = "EBA3";
-char D_004A2B98[] = "BHP1";
-char D_004A2BA0[] = "CHP2";
-char D_004A2BA8[] = "EHP3";
-char D_004A2BB0[] = "ABC1";
-char D_004A2BB8[] = "DBC2";
-char D_004A2BC0[] = "EBC3";
 char D_004A2BC8[] = "%";
 char D_004A2BD0[] = "%3d%%";
 char D_004A2BD8[] = "%s-%S";
@@ -98,44 +85,6 @@ char D_004A2C20[] = "00pb";
 char D_004A2C28[] = "%d";
 char D_004A2C30[] = "|%s.ssh";
 #endif
-
-// This unit's .data: the load screen picture names (the strings are this unit's .sdata above).
-extern char D_004A2AE0[]; // "moby"
-extern char D_004A2AE8[];
-extern char D_004A2AF0[];
-extern char D_004A2AF8[];
-extern char D_004A2B00[];
-extern char D_004A2B08[];
-extern char D_004A2B10[];
-extern char D_004A2B18[];
-extern char D_004A2B20[];
-extern char D_004A2B28[];
-extern char D_004A2B40[]; // "ARA1"
-extern char D_004A2B48[];
-extern char D_004A2B50[];
-extern char D_004A2B58[];
-extern char D_004A2B60[];
-extern char D_004A2B68[];
-extern char D_004A2B70[];
-extern char D_004A2B78[];
-extern char D_004A2B80[];
-extern char D_004A2B88[];
-extern char D_004A2B90[];
-extern char D_004A2B98[];
-extern char D_004A2BA0[];
-extern char D_004A2BA8[];
-extern char D_004A2BB0[];
-extern char D_004A2BB8[];
-extern char D_004A2BC0[];
-const char* kLoadScreenCharacterPictureNames[10] = {
-    D_004A2AE0, D_004A2AE8, D_004A2AF0, D_004A2AF8, D_004A2B00,
-    D_004A2B08, D_004A2B10, D_004A2B18, D_004A2B20, D_004A2B28,
-};
-const char* kLoadScreenLocationPictureNames[17] = {
-    D_004A2B40, D_004A2B48, D_004A2B50, D_004A2B58, D_004A2B60, D_004A2B68,
-    D_004A2B70, D_004A2B78, D_004A2B80, D_004A2B88, D_004A2B90, D_004A2B98,
-    D_004A2BA0, D_004A2BA8, D_004A2BB0, D_004A2BB8, D_004A2BC0,
-};
 // Not referenced by any code (purpose unknown). The word before it is alignment.
 int D_00442998[32] = {
     0, 1, -1, -1, -1, 3, 0, 1, -1, -1, 4, 2, 3, 0, 1, 0,

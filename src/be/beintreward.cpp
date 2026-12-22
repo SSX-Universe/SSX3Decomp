@@ -1718,6 +1718,9 @@ cBERewardDB* cBERewardInterface::getDB()
 #endif
 
 INCLUDE_RODATA("be/beintreward", D_0045AAC0);
+#ifdef SKIP_ASM
+const char D_0045AAC0[] = "data/be/rwrdps2.dat";
+#endif
 
 INCLUDE_RODATA("be/beintreward", gMedalsInfo);
 #ifdef SKIP_ASM

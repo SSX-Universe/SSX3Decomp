@@ -480,10 +480,6 @@ INCLUDE_RODATA("main/sectionman", D_0047B480);
 
 INCLUDE_ASM("main/sectionman", update__11cSectionMan);
 #ifdef SKIP_ASM
-extern const char D_0047B470[]; // "data/worlds/_"
-extern const char D_0047B480[]; // "data/worlds/"
-extern char D_004A2A18[]; // the section file name format
-
 // Steps the queued section events through their states (numbers as in loadSection), starts the queued loads
 // when nothing is unloading, then picks the streaming rate and advances the mode preload.
 void cSectionMan::update()
@@ -573,12 +569,12 @@ void cSectionMan::update()
     }
     if (!unloading && queued) {
         event = getNextActiveEvent(0);
-        const char* path = mpGame->getWorld()->getNumSections() > 1 ? D_0047B470 : D_0047B480;
+        const char* path = mpGame->getWorld()->getNumSections() > 1 ? "data/worlds/_" : "data/worlds/";
         while (event) {
             int id = event->SectionID;
             unsigned int worldSection = mSectionMap[id].iWorldSectionID;
             char name[256];
-            sprintf(name, D_004A2A18, path, race->getSectionFile(id));
+            sprintf(name, "%s%s", path, race->getSectionFile(id));
             int* state = &mSectionMap[id].State;
             if (*state == 3) {
                 if (mpGame->getWorld()->m_pWorldCache->m_WorldView.loadSection(
@@ -911,4 +907,3 @@ void cSectionMan::removeActiveEvent(tSectionManEvent* pPrevEvent, tSectionManEve
     m_iNumActiveEvent--;
 }
 #endif
-

@@ -14,8 +14,6 @@ extern int _CryptSSC2_bKeyed;              // gp+0x1AAC: set once the shared sta
 #ifdef SKIP_ASM
 static CryptSSC2T _CryptSSC2_State;      // the shared state StringEncrypt fills unused characters from
 #endif
-extern const char D_00497008[];     // the shared state's first key
-extern const char D_00497018[];     // its second key
 
 void CryptSSC2Init(CryptSSC2T* pState, const char* pKey, int iKeyLen, int iIter);
 void CryptSSC2Apply(CryptSSC2T* pState, unsigned char* pBuffer, int iLength);
@@ -37,7 +35,7 @@ void CryptSSC2Init(CryptSSC2T* pState, const char* pKey, int iKeyLen, int iIter)
 
     if (_CryptSSC2_bKeyed == 0) {
         _CryptSSC2_bKeyed = 1;
-        CryptSSC2Init(&_CryptSSC2_State, D_00497008, -1, 10);
+        CryptSSC2Init(&_CryptSSC2_State, "hello world", -1, 10);
     }
     if (iIter < 0) {
         iIter = -iIter;
@@ -103,7 +101,7 @@ int CryptSSC2StringEncrypt(char* pDst, int iDstLen, const char* pSrc, const char
     aChar[1] = 0;
     CryptSSC2Init(&State, pKey, iKeyLen, iIter);
     CryptSSC2Init(&_CryptSSC2_State, pKey, iKeyLen, -iIter);
-    CryptSSC2Init(&_CryptSSC2_State, D_00497018, -1, -1);
+    CryptSSC2Init(&_CryptSSC2_State, "ru paranoid?", -1, -1);
     for (; iDstLen > 1; iDstLen--) {
         if (pSrc == 0) {
             CryptSSC2Apply(&_CryptSSC2_State, &aChar[0], 1);

@@ -1089,9 +1089,12 @@ tGameAnimDataID cAIAnimEventMap::mapAIDToGAD(tAIAnimID anid, unsigned int filter
 
 INCLUDE_ASM("animation/rideranimbase", getAnimName__15cAIAnimEventMap9tAIAnimID);
 #ifdef SKIP_ASM
+// A global, not a literal: animation/gameanimmap's cGameAnimMap::getAnimName returns it too.
+const char D_0048A4C0[] = "--error--";
+
 const char* cAIAnimEventMap::getAnimName(tAIAnimID anim)
 {
-    return "--error--";
+    return D_0048A4C0;
 }
 #endif
 

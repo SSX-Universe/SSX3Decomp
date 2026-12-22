@@ -37,7 +37,7 @@ INCLUDE_ASM("online/sharedloginman", createSharedLoginMan__Fv);
 #ifdef SKIP_ASM
 void createSharedLoginMan()
 {
-    SharedLoginMan = new (D_00480F30, 0x20000000, 0) cSharedLoginMan;
+    SharedLoginMan = new ("cSharedLoginMan", 0x20000000, 0) cSharedLoginMan;
 }
 #endif
 
@@ -415,7 +415,7 @@ void SFIOOpenCallback(const char* first, const char* second, const void* source,
     SFIODeviceInfoT DeviceInfo;
     char name[0x50];
     SFIOGetDeviceInformation(source, &DeviceInfo);
-    sprintf(name, D_004A33E8, first, second);
+    sprintf(name, "%s/%s", first, second);
     gpLoginMemCard->OpenFile(name, size);
     gLoginMemCardRequest = 4;
 }
@@ -450,7 +450,7 @@ void SFIODeleteCallback(const char* first, const char* second, const void* sourc
     SFIODeviceInfoT DeviceInfo;
     char name[0x50];
     SFIOGetDeviceInformation(source, &DeviceInfo);
-    sprintf(name, D_004A33E8, first, second);
+    sprintf(name, "%s/%s", first, second);
     gpLoginMemCard->DeleteFile(name);
     gLoginMemCardRequest = 0xC;
 }
@@ -712,4 +712,3 @@ void TibExtMemFree(void* context, char* memory, int size, int alignment)
 #endif
 
 INCLUDE_RODATA("online/sharedloginman", D_00481080);
-
