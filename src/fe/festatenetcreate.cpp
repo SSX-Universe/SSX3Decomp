@@ -867,13 +867,8 @@ void cFEStateCreateStep1::takeKeyboardText()
 
 INCLUDE_ASM("fe/festatenetcreate", setClippedText__19cFEStateCreateStep1P7cUITextPCc);
 #ifdef SKIP_ASM
-// The retail "%s %S" (unnamed; addressed without $gp).
-extern char D_004A1BF8[];
 // Defined in util/bxustr.cpp.
 void usprintf(unsigned short* s, const char* fmt, ...);
-
-// The retail "..." (unnamed; addressed without $gp, so it is not a literal here).
-extern const char D_004A1BD0[];
 
 // Shows the string in the text widget, cut short with "..." if it doesn't fit.
 void cFEStateCreateStep1::setClippedText(cUIText* text, const char* string)
@@ -890,7 +885,7 @@ void cFEStateCreateStep1::setClippedText(cUIText* text, const char* string)
     strcpy(buffer, string);
     tRect rect;
     tRect dotsRect;
-    const char* ellipsis = D_004A1BD0;
+    const char* ellipsis = "...";
     text->getFont()->textExtent(ellipsis, &dotsRect, false);
     text->getFont()->textExtent(buffer, &rect, false);
     while (size.Vector.X - dotsRect.W < rect.W) {
@@ -3273,7 +3268,7 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(0);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNUse"));
-        usprintf(text, D_004A1BF8, label, AccountData.strAccountName);
+        usprintf(text, "%s %S", label, AccountData.strAccountName);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
         if (!strlen(AccountData.strAccountName)) {
@@ -3303,7 +3298,7 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(3);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_BTNDelete"));
-        usprintf(text, D_004A1BF8, label, AccountData.strAccountName);
+        usprintf(text, "%s %S", label, AccountData.strAccountName);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
         if (!strlen(AccountData.strAccountName)) {

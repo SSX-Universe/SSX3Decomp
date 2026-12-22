@@ -255,21 +255,6 @@ extern const char* kpMinuteSeparator;        // ":"
 extern const char* kpSecondMark;        // "'"
 extern t2Vector gHelpLineFontScale;           // font scale of the help lines
 extern t2Vector gSkipMessageFontScale;           // font scale of the skip message
-extern char D_004A20D0[];             // "hud"
-extern char D_004A21F0[];             // "fefont"
-extern char D_004A21F8[];             // "hudfont"
-extern char D_004A2200[], D_004A2208[], D_004A2210[], D_004A2218[]; // "nm3w", "nm2w", "nm1w", "go"
-extern char D_004A2220[];             // "switch"
-extern char D_004A2228[], D_004A2230[], D_004A2238[]; // "nm4w", "nm5w", "nm6w"
-extern char D_004A2240[], D_004A2248[], D_004A2250[], D_004A2258[]; // "st_w", "nd_w", "rd_w", "th_w"
-extern char D_004A2260[];             // "slash"
-extern char D_004A2268[];             // "Sphere"
-extern char D_004A2270[];             // "00"
-extern char D_004A2108[];             // "-"
-extern char D_004A2278[];             // "11"
-extern char D_0046EAB8[];             // "%s @skip %s"
-extern char D_0046EAC8[];             // "kT_OVRCMNPress"
-extern char D_0046EAD8[];             // "kT_OVRCMNToSkip"
 
 // The engine's texture element of the given name.
 static inline cTextureElement* findElement(cUIEngine* engine, const char* name)
@@ -297,7 +282,7 @@ static inline void setupVertBar(cOVStateHUD1P::tBarConfig& bar, const float& hei
 // gauge sizes, the time divider for the language and the help lines.
 void cOVStateHUD1P::onCreateScreen()
 {
-    mHashName = GetHashValue32(D_004A20D0);
+    mHashName = GetHashValue32("hud");
     for (tHUDPictureDB* pict = gTextPictDB; pict->ident; pict++) {
         cTextureElement* elem = mpEngine->mTextureBank.getElementByHashname(pict->texHashID);
         pict->texID = elem->mSourceShape;
@@ -389,13 +374,13 @@ void cOVStateHUD1P::onCreateScreen()
         mRiderInfo[1].riderPart.layout(screen, rect1);
     }
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
-    mpFEFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F0));
-    mpHUDFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F8));
-    mpCountdownElements[3] = findElement(mpEngine, D_004A2200);
-    mpCountdownElements[2] = findElement(mpEngine, D_004A2208);
-    mpCountdownElements[1] = findElement(mpEngine, D_004A2210);
-    mpCountdownElements[0] = findElement(mpEngine, D_004A2218);
-    mpSwitchElem = findElement(mpEngine, D_004A2220);
+    mpFEFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32("fefont"));
+    mpHUDFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32("hudfont"));
+    mpCountdownElements[3] = findElement(mpEngine, "nm3w");
+    mpCountdownElements[2] = findElement(mpEngine, "nm2w");
+    mpCountdownElements[1] = findElement(mpEngine, "nm1w");
+    mpCountdownElements[0] = findElement(mpEngine, "go");
+    mpSwitchElem = findElement(mpEngine, "switch");
     for (int i = 0; i < 26; i++) {
         mpGenTexElem[i] = mpEngine->mTextureBank.getElementByHashname(kHUDTextureNames[i]);
     }
@@ -403,23 +388,23 @@ void cOVStateHUD1P::onCreateScreen()
     mGlow.mHashID = 0xDEEDDEED;
     mGlow.mWidth = cGraphicsMan::TheGraphicsMan->GetTextureWidth(mGlow.mSourceShape);
     mGlow.mHeight = cGraphicsMan::TheGraphicsMan->GetTextureHeight(mGlow.mSourceShape);
-    mpNumWhite[0] = findElement(mpEngine, D_004A2210);
-    mpNumWhite[1] = findElement(mpEngine, D_004A2208);
-    mpNumWhite[2] = findElement(mpEngine, D_004A2200);
-    mpNumWhite[3] = findElement(mpEngine, D_004A2228);
-    mpNumWhite[4] = findElement(mpEngine, D_004A2230);
-    mpNumWhite[5] = findElement(mpEngine, D_004A2238);
-    mpNumOrdinal[0] = findElement(mpEngine, D_004A2240);
-    mpNumOrdinal[1] = findElement(mpEngine, D_004A2248);
-    mpNumOrdinal[2] = findElement(mpEngine, D_004A2250);
-    mpNumOrdinal[3] = findElement(mpEngine, D_004A2258);
-    mpNumSlash = findElement(mpEngine, D_004A2260);
+    mpNumWhite[0] = findElement(mpEngine, "nm1w");
+    mpNumWhite[1] = findElement(mpEngine, "nm2w");
+    mpNumWhite[2] = findElement(mpEngine, "nm3w");
+    mpNumWhite[3] = findElement(mpEngine, "nm4w");
+    mpNumWhite[4] = findElement(mpEngine, "nm5w");
+    mpNumWhite[5] = findElement(mpEngine, "nm6w");
+    mpNumOrdinal[0] = findElement(mpEngine, "st_w");
+    mpNumOrdinal[1] = findElement(mpEngine, "nd_w");
+    mpNumOrdinal[2] = findElement(mpEngine, "rd_w");
+    mpNumOrdinal[3] = findElement(mpEngine, "th_w");
+    mpNumSlash = findElement(mpEngine, "slash");
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 3; j++) {
             mpBoostElem[i][j] = mpEngine->mTextureBank.getElementByHashname(kBoostGaugePieceNames[i][j]);
         }
     }
-    mpSphereElem = findElement(mpEngine, D_004A2268);
+    mpSphereElem = findElement(mpEngine, "Sphere");
     {
     t2Vector size;
     gHUD1P[4].getSize(size, 0);
@@ -454,9 +439,9 @@ void cOVStateHUD1P::onCreateScreen()
         break;
     }
     mTimeSeparatorWidth = mpHUDFont->textExtent(1.0f, 1.0f, mpTimeDivider, 0, false);
-    mTimeValueWidth = mpHUDFont->textExtent(1.0f, 1.0f, D_004A2270, 0, false);
-    mTimePrefixWidth = mpHUDFont->textExtent(1.0f, 1.0f, D_004A2108, 0, false);
-    mDigitOneOffsetX = (mTimeValueWidth - mpHUDFont->textExtent(1.0f, 1.0f, D_004A2278, 0, false)) * 0.25f;
+    mTimeValueWidth = mpHUDFont->textExtent(1.0f, 1.0f, "00", 0, false);
+    mTimePrefixWidth = mpHUDFont->textExtent(1.0f, 1.0f, "-", 0, false);
+    mDigitOneOffsetX = (mTimeValueWidth - mpHUDFont->textExtent(1.0f, 1.0f, "11", 0, false)) * 0.25f;
     mTimeHour = 0;
     mTimeMin = 0;
     mTimeSec = 0;
@@ -468,9 +453,9 @@ void cOVStateHUD1P::onCreateScreen()
     makeTextPictLine(&mTextRecoverHelpAlt, kpHelpTextRecover, mpFEFont, gHelpLineFontScale);
     {
     unsigned short format[32];
-    USTR_strcpyA(format, D_0046EAB8);
-    unsigned short* press = SSXApp->getFELocale()->getString(D_0046EAC8);
-    unsigned short* toSkip = SSXApp->getFELocale()->getString(D_0046EAD8);
+    USTR_strcpyA(format, "%s @skip %s");
+    unsigned short* press = SSXApp->getFELocale()->getString("kT_OVRCMNPress");
+    unsigned short* toSkip = SSXApp->getFELocale()->getString("kT_OVRCMNToSkip");
     unsigned short message[32];
     USTR_sprintf(message, format, press, toSkip);
     makeTextPictLine(&mSkipMessage, message, mpFEFont, gSkipMessageFontScale);
@@ -506,7 +491,6 @@ INCLUDE_ASM("fe/ovstatehud", onUpdate__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 extern const unsigned int kGameEventHUDElem[]; // the HUD parts each game event shows (mRenderFlags bits), by event
 extern const char* kpBigRadioFirstLine; // the big radio box's first line
-extern char D_004A2138[];      // "%d"
 // The uber glow colours by uber level: under 5, under 10, 10 and above.
 extern const tARGB kUberGlowColourLevel1;
 extern const tARGB kUberGlowColourLevel2;
@@ -684,11 +668,11 @@ void cOVStateHUD1P::onUpdate()
             int other = cGameModeMan::uiFinalScores[static_cast<signed char>(*rank)];
             if (score >= other) {
                 mSlopeStylePlaceInfo[i].aiIndex = player->getAIIndex();
-                sprintf(mSlopeStylePlaceInfo[i].scoreText, D_004A2138, score);
+                sprintf(mSlopeStylePlaceInfo[i].scoreText, "%d", score);
                 score = -1;
             } else {
                 mSlopeStylePlaceInfo[i].aiIndex = -1;
-                sprintf(mSlopeStylePlaceInfo[i].scoreText, D_004A2138, other);
+                sprintf(mSlopeStylePlaceInfo[i].scoreText, "%d", other);
                 rank++;
             }
             float width = mSlopeStylePlaceInfo[i].scoreOffsetX = mpHUDFont->textExtent(mSlopeStylePlaceInfo[i].scoreText, 0, false);
@@ -1135,33 +1119,6 @@ const char* kpBigRadioFirstLine = "EA RADIO BIG";
 INCLUDE_ASM("fe/ovstatehud", onRender2D__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 // The text the HUD draws (unnamed .rodata and .sdata strings).
-extern char D_0046EB50[]; // "GOAL: %d"
-extern char D_0046EB60[]; // "OPPONENT"
-extern char D_0046EB70[]; // "%dX Combo"
-extern char D_0046EB80[]; // "LONG RAIL"
-extern char D_0046EB90[]; // "LONG PRESS"
-extern char D_0046EBA0[]; // "LONG PLANT"
-extern char D_0046EBB0[]; // "LONG GRAB"
-extern char D_0046EBC0[]; // "Collect +%s"
-extern char D_0046EBD0[]; // "RECOVERED!"
-extern char D_0046EBE0[]; // "Goal: %d"
-extern char D_0046EBF0[]; // "Count: %d / %d"
-extern char D_0046EC00[]; // "Height: %d.%02dm"
-extern char D_0046EC18[]; // "MISSION SUCCESS"
-extern char D_0046EC28[]; // "kT_OVRCMNResumingGame"
-extern char D_0046EC40[]; // "kT_OVRCMNTimeLeft"
-extern char D_0046EC58[]; // "kT_OVRCMNWaitPlayer"
-extern char D_004A2138[]; // "%d"
-extern char D_004A2280[]; // "ST"
-extern char D_004A2288[]; // "ND"
-extern char D_004A2290[]; // "RD"
-extern char D_004A2298[]; // "+%d"
-extern char D_004A22A0[]; // "%s"
-extern char D_004A22B0[]; // "%dX"
-extern char D_004A22C0[]; // "+%s"
-extern char D_004A22C8[]; // "Combo"
-extern char D_004A22D8[]; // "X%s"
-extern char D_004A22E0[]; // "BIG AIR"
 // Small .sdata constants: the combo count's scale (2.0, 2.4), its offset (0, -1) and the combo icons' gaps. They are
 // single floats (4-byte aligned between the format strings; a struct would be aligned to 8).
 extern const float kComboCountScaleX;
@@ -1373,7 +1330,7 @@ void cOVStateHUD1P::onRender2D()
                     if (flags & 0x400) {
                         points = cWScriptMan::getTheWScriptMan()->getNumPointsCurr();
                     }
-                    sprintf(buf, D_004A2138, points);
+                    sprintf(buf, "%d", points);
                     if (cashT < 0.0f) {
                         renderText(mpHUDFont, defs, kHUD_TotalPts, buf, i, 0, 0);
                     } else {
@@ -1382,7 +1339,7 @@ void cOVStateHUD1P::onRender2D()
                         renderText(mpHUDFont, defs, kHUD_TotalPts, buf, i, &scale, 0, &colour);
                     }
                     if (flags & 0x10) {
-                        const char* places[3] = {D_004A2280, D_004A2288, D_004A2290};
+                        const char* places[3] = {"ST", "ND", "RD"};
                         t2Vector pos;
                         t2Vector scale;
                         tARGB colour;
@@ -1432,7 +1389,7 @@ void cOVStateHUD1P::onRender2D()
                     }
                     if (flags & 0x20) {
                         char goal[32];
-                        sprintf(goal, D_0046EB50, SSXApp->getGameManager()->uiPointTarget);
+                        sprintf(goal, "GOAL: %d", SSXApp->getGameManager()->uiPointTarget);
                         float frame = info->pointChallengeSuccessAnimFrame;
                         t2Vector* scaleMul = 0;
                         t2Vector pop;
@@ -1460,12 +1417,12 @@ void cOVStateHUD1P::onRender2D()
                         } else if (diff < 1) {
                             colour = kOppPointDiffJustBehindColour;
                         }
-                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffTitle, D_0046EB60, i, 0, 0, &colour);
+                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffTitle, "OPPONENT", i, 0, 0, &colour);
                         char value[32];
                         if (diff >= 0) {
-                            sprintf(value, D_004A2298, diff);
+                            sprintf(value, "+%d", diff);
                         } else {
-                            sprintf(value, D_004A2138, diff);
+                            sprintf(value, "%d", diff);
                         }
                         renderText(mpHUDFont, defs, kHUD_OppScorePointDiffValue, value, i, 0, 0, &colour);
                     }
@@ -1599,9 +1556,9 @@ void cOVStateHUD1P::onRender2D()
                     tARGB colour = kOppPointDiffAheadColour;
                     if (points >= 0) {
                         colour = kOppPointDiffBehindColour;
-                        sprintf(buf, D_004A2298, points);
+                        sprintf(buf, "+%d", points);
                     } else {
-                        sprintf(buf, D_004A2138, points);
+                        sprintf(buf, "%d", points);
                     }
                     mpHUDFont->setScale(scale);
                     mpHUDFont->Color = colour;
@@ -1718,7 +1675,7 @@ void cOVStateHUD1P::onRender2D()
                         }
                         t2Vector scale(grow, grow);
                         char buf[32];
-                        sprintf(buf, D_004A22A0, str);
+                        sprintf(buf, "%s", str);
                         tRect rect;
                         renderText(mpHUDFont, defs, kHUD_EarnCombo, kHUD_TotalPts, t, buf, i, &scale, 0, &colour,
                                    &rect, 127, 127);
@@ -1727,7 +1684,7 @@ void cOVStateHUD1P::onRender2D()
                                 colour.A *= 1.0f - (t - 0.3f) * 3.3333333f;
                             }
                             t2Vector offset(0.0f, -rect.H);
-                            sprintf(buf, D_0046EB70, data);
+                            sprintf(buf, "%dX Combo", data);
                             renderText(mpHUDFont, defs, kHUD_EarnCombo, buf, i, &scale, &offset, &colour, &rect);
                         }
                         mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
@@ -1755,7 +1712,7 @@ void cOVStateHUD1P::onRender2D()
                             if (t > 0.3f) {
                                 colour.A *= 1.0f - (t - 0.3f) * 3.3333333f;
                             }
-                            sprintf(buf, D_0046EB70, data);
+                            sprintf(buf, "%dX Combo", data);
                             t2Vector offset(0.0f, -rect.H);
                             renderText(mpHUDFont, defs, kHUD_EarnCombo, buf, i, &scale, &offset, &colour, &rect);
                         }
@@ -1780,7 +1737,7 @@ void cOVStateHUD1P::onRender2D()
                     t2Vector offset;
                     int alignX;
                     if (data >= 2) {
-                        sprintf(buf, D_004A22B0, data);
+                        sprintf(buf, "%dX", data);
                         offset.Vector.X = kComboCountOffsetX;
                         offset.Vector.Y = kComboCountOffsetY;
                         renderText(mpHUDFont, defs, 13, buf, i | 2, &countScale, &offset,
@@ -1819,12 +1776,12 @@ void cOVStateHUD1P::onRender2D()
                     } else {
                         alignX = 0;
                     }
-                    sprintf(buf, D_004A22C0, str);
+                    sprintf(buf, "+%s", str);
                     renderText(mpHUDFont, defs, 13, buf, static_cast<signed char>(i | 2),
                                &scale, 0, colourPtr, &rect, alignX, -1);
                     offset.Vector.Y = -rect.H;
                     offset.Vector.X = 0.0f;
-                    renderText(mpHUDFont, defs, 13, D_004A22C8, static_cast<signed char>(i | 2),
+                    renderText(mpHUDFont, defs, 13, "Combo", static_cast<signed char>(i | 2),
                                &scale, &offset, colourPtr, &rect, alignX, -1);
                     if (data == 1) {
                         tARGB iconColour;
@@ -1872,7 +1829,7 @@ void cOVStateHUD1P::onRender2D()
                     }
                     t2Vector scale(grow, grow);
                     char buf[32];
-                    sprintf(buf, D_004A22C0, str);
+                    sprintf(buf, "+%s", str);
                     renderText(mpHUDFont, defs, kHUD_BonusPotential, buf, i, &scale, 0, colourPtr);
                     cTextureElement* texture = mpGenTexElem[23];
                     t2Vector at;
@@ -1953,7 +1910,7 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_TrickMultiplier:
                 if (flags & 0x4000000) {
                     char buf[16];
-                    sprintf(buf, D_004A22D8, str);
+                    sprintf(buf, "X%s", str);
                     if (t < 1.0f) {
                         tARGB colour = kTrickMultAnimColour;
                         float grow = popScale(t, 0.15f);
@@ -1965,26 +1922,26 @@ void cOVStateHUD1P::onRender2D()
                 }
                 break;
             case kHFX_EarnAirTimePoints:
-                bonusLabel = D_004A22E0;
+                bonusLabel = "BIG AIR";
                 break;
             case kHFX_EarnLongRailPoints:
-                bonusLabel = D_0046EB80;
+                bonusLabel = "LONG RAIL";
                 break;
             case kHFX_EarnLongPressPoints:
-                bonusLabel = D_0046EB90;
+                bonusLabel = "LONG PRESS";
                 break;
             case kHFX_EarnLongHandplantPoints:
-                bonusLabel = D_0046EBA0;
+                bonusLabel = "LONG PLANT";
                 break;
             case kHFX_EarnLongGrabPoints:
-                bonusLabel = D_0046EBB0;
+                bonusLabel = "LONG GRAB";
                 break;
             case kHFX_EarnCollectible:
                 collectT = t;
                 if (flags & 0x100000) {
                     if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_EarnCollectible) {
                         char buf[32];
-                        sprintf(buf, D_0046EBC0, getDollarString(fx->DisplayInt));
+                        sprintf(buf, "Collect +%s", getDollarString(fx->DisplayInt));
                         renderText(mpHUDFont, defs, kHUD_EarnCollectible, buf, i, 0, 0);
                     }
                 }
@@ -2008,7 +1965,7 @@ void cOVStateHUD1P::onRender2D()
                 }
                 break;
             case kHFX_EarnWipeoutRecover:
-                renderText(mpFEFont, defs, kHUD_WipeOutRecoverMsg, D_0046EBD0, i, 0, 0);
+                renderText(mpFEFont, defs, kHUD_WipeOutRecoverMsg, "RECOVERED!", i, 0, 0);
                 recovered = 1;
                 wipeFrame = t;
                 wipeFill = 1.0f;
@@ -2202,18 +2159,18 @@ void cOVStateHUD1P::onRender2D()
             char buf[128];
             if (flags & 0x400) {
                 if (wscript->getNumPointsGoal() >= 0) {
-                    sprintf(buf, D_0046EBE0, wscript->getNumPointsGoal());
+                    sprintf(buf, "Goal: %d", wscript->getNumPointsGoal());
                     renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
                 }
             }
             if (flags & 0x800) {
-                sprintf(buf, D_0046EBF0, wscript->getCountCurr(), wscript->getCountMax());
+                sprintf(buf, "Count: %d / %d", wscript->getCountCurr(), wscript->getCountMax());
                 renderText(mpHUDFont, defs, elem++, buf, 0, 0, 0);
             }
             if (flags & 0x1000) {
                 float height = wscript->getHeightCurr();
                 int metres = static_cast<int>(height * 0.01f);
-                sprintf(buf, D_0046EC00, metres, static_cast<int>((height * 0.01f - metres) * 100.0f + 0.5f));
+                sprintf(buf, "Height: %d.%02dm", metres, static_cast<int>((height * 0.01f - metres) * 100.0f + 0.5f));
                 renderText(mpHUDFont, defs, elem, buf, 0, 0, 0);
             }
             if (flags & 0x2000) {
@@ -2281,7 +2238,7 @@ void cOVStateHUD1P::onRender2D()
         tARGB colour;
         defs[kHUD_MissionSuccessText].getColour(colour);
         colour.A *= alpha;
-        renderText(mpHUDFont, defs, kHUD_MissionSuccessText, D_0046EC18, 0, &scale, 0, &colour);
+        renderText(mpHUDFont, defs, kHUD_MissionSuccessText, "MISSION SUCCESS", 0, &scale, 0, &colour);
         if (mEventStateData > 0) {
             defs[kHUD_MissionSuccessText + 1].getColour(colour);
             colour.A *= alpha;
@@ -2341,8 +2298,8 @@ void cOVStateHUD1P::onRender2D()
             colour.A *= alpha;
             t2Vector scale(grow, grow);
             char buf[16];
-            sprintf(buf, D_004A2138, seconds);
-            renderText(mpFEFont, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString(D_0046EC28), 0, 0,
+            sprintf(buf, "%d", seconds);
+            renderText(mpFEFont, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString("kT_OVRCMNResumingGame"), 0, 0,
                        0);
             renderText(mpFEFont, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);
         }
@@ -2351,11 +2308,11 @@ void cOVStateHUD1P::onRender2D()
             int secs = static_cast<int>(endTimer * 0.016666668f);
             int mins = secs / 60;
             int rem = secs % 60;
-            unsigned short* title = SSXApp->getFELocale()->getString(D_0046EC40);
+            unsigned short* title = SSXApp->getFELocale()->getString("kT_OVRCMNTimeLeft");
             for (int k = 0; k < 2; k++) {
                 cRider* rider = AI()->getRider(k);
                 if (rider->isPastFinishLine() && rider->isLocal()) {
-                    title = SSXApp->getFELocale()->getString(D_0046EC58);
+                    title = SSXApp->getFELocale()->getString("kT_OVRCMNWaitPlayer");
                     break;
                 }
             }

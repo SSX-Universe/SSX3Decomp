@@ -9,13 +9,20 @@
 #include "render/graphicsman.h"
 #include <string.h>
 #include <stdio.h>
-// This unit's .data: the peak map pictures, by peak (the strings are in an unplaced .rodata piece).
+// This unit's .data: the peak map pictures, by peak, and the whole mountain's.
+#ifdef SKIP_ASM
+const char* gMap_1PeakFilenames[] = { "|map_peakA", "|map_peakB", "|map_peakC" };
+
+const char* gMap_3PeakFilename = "|map_mtn";
+#else
+// The asm build has the strings in the INCLUDE_RODATA lines below.
 extern char D_004613D8[]; // "|map_peakA"
 extern char D_004613E8[]; // "|map_peakB"
-extern char D_004613F8[]; // "|map_peakC"
+extern char D_004613F8[]; // "|map_peakC", then "|map_mtn"
 const char* gMap_1PeakFilenames[] = { D_004613D8, D_004613E8, D_004613F8 };
 
 const char* gMap_3PeakFilename = D_004613F8 + 0x10;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A19F8[] = "%s%s";

@@ -46,7 +46,11 @@ extern char kCharSelectOrder[10];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A13A8[] = "0pb";
+#endif
+// The stat format: retail reads it gp-relative, so it was a small global array, not a literal.
 char D_004A13B0[] = "%.1f";
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
 char D_004A13B8[] = "overall";
 char D_004A13C0[] = "macface";
 char D_004A13C8[] = "zoeface";
@@ -80,6 +84,14 @@ char D_004A14A0[] = "tail";
 char D_004A14A8[] = "done";
 #endif
 
+#ifdef SKIP_ASM
+const char* kCharSetupElementNames[10] = {
+    "mobyface", "kaoriface", "allegraface", "macface", "zoeface", "griffface", "eliseface", "nateface", "psymonface",
+    "viggoface",
+};
+const char* kCheatCharPicNames[6] = {"pic1", "pic2", "pic3", "pic4", "pic5", "pic6"};
+#else
+// The asm build has the strings in its INCLUDE_RODATA constants and in the guarded small data block above.
 extern char D_0045D700[];
 extern char D_0045D710[];
 extern char D_0045D720[];
@@ -98,6 +110,7 @@ extern char D_004A13F0[];
 extern char D_004A13F8[];
 const char* kCharSetupElementNames[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
 const char* kCheatCharPicNames[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
+#endif
 
 INCLUDE_RODATA("fe/festatecharsetup", D_0045D698);
 
@@ -195,8 +208,6 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-// "%.1f", the stat format (unnamed small data; retail reads it gp-relative).
-extern char D_004A13B0[5];
 
 INCLUDE_ASM("fe/festatecharsetup", updateWidget__18cFEStateCharSelectcc);
 #ifdef SKIP_ASM

@@ -11,11 +11,19 @@
 #include "argb.h"
 #include "fe/feflowstate.h"
 #include "fe/festatenetbase.h"
+#ifdef SKIP_ASM
+#include "fe/festatenetmainmenu.h"
+#endif
 
 #ifdef SKIP_ASM
 // This unit's own file static (as in online/lobbyman, after worldpainterquery.h's here): a region type with every
 // bit set (layer 0xFF, id 0xFFFFFF), a descriptive placeholder name (docs/unnamed_symbols.md).
 static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
+
+// The unity unit's " " (fe/ovstates.h's cOVState constructor copies it). fe/festatenetmainmenu reads it
+// gp-relative, so retail had it as a small global, not only a literal; the asm build takes it from the unnamed
+// .sdata piece before fe/festatecharselect's.
+char D_004A1390[2] = " ";
 #endif
 
 
@@ -290,6 +298,33 @@ INCLUDE_RODATA("fe/all_in_one_fe", kStatsCourses);
 INCLUDE_RODATA("fe/all_in_one_fe", kStatsFreestyleModes);
 
 INCLUDE_RODATA("fe/all_in_one_fe", kStatsRaceModes);
+#ifdef SKIP_ASM
+// The stats screen's course table (Id, Location, Event, Mode; the last nine rows are empty) and its event modes.
+const tStatsCourse kStatsCourses[0x1D] = {
+    { 4, 0, 0, 1 },
+    { 5, 1, 0, 1 },
+    { 6, 2, 0, 1 },
+    { 7, 3, 0, 1 },
+    { 8, 4, 0, 1 },
+    { 9, 14, 4, 1 },
+    { 10, 15, 4, 1 },
+    { 11, 16, 4, 1 },
+    { 12, 5, 1, 2 },
+    { 13, 6, 1, 2 },
+    { 14, 7, 1, 2 },
+    { 20, 14, 4, 2 },
+    { 21, 15, 4, 2 },
+    { 22, 16, 4, 2 },
+    { 23, 8, 2, 2 },
+    { 24, 9, 2, 2 },
+    { 25, 10, 2, 2 },
+    { 26, 11, 3, 2 },
+    { 27, 12, 3, 2 },
+    { 28, 13, 3, 2 },
+};
+const int kStatsFreestyleModes[4] = { 1, 4, 2, 3 };
+const int kStatsRaceModes[4] = { 0, 4 };
+#endif
 
 INCLUDE_RODATA("fe/all_in_one_fe", D_0046DBA8);
 

@@ -52,7 +52,14 @@ int gLodgeOptionUnlocked[18] = {
 unsigned int kHighlightMonsterTricks[24] = {
     1, 3, 4, 5, 6, 7, 2, 8, 10, 12, 11, 19, 18, 22, 23, 9, 24, 20, 13, 15, 14, 17, 21, 16,
 };
-// The name prefix of each of the eight highlight categories (strings in this unit's .rodata).
+// The name prefix of each of the eight highlight categories.
+#ifdef SKIP_ASM
+char* kHighlightCategoryPrefixes[8] = {
+    "kT_STATStayOnRail", "kT_STATHoldHandplt", "kT_STATStayInAir", "kT_STATKOPeopleRace", "kT_STATDoUberGrind",
+    "kT_STATDoSupUber", "kT_STATGetPoints", "kT_CMNDoXCombo",
+};
+#else
+// The asm build has the strings in this unit's INCLUDE_RODATA constants.
 extern char D_0046F0B0[];
 extern char D_0046F0C8[];
 extern char D_0046F0E0[];
@@ -64,6 +71,7 @@ extern char D_0046F158[];
 char* kHighlightCategoryPrefixes[8] = {
     D_0046F0B0, D_0046F0C8, D_0046F0E0, D_0046F0F8, D_0046F110, D_0046F128, D_0046F140, D_0046F158,
 };
+#endif
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.

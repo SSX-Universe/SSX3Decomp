@@ -56,9 +56,6 @@ extern const char* kpLevelElite;
 extern const char* kpLevelAdvanced;
 extern const char* kpLevelIntermediate;
 extern const char* kpLevelBeginner;
-extern char D_004A1390[]; // an empty string
-extern const char D_004A12C0[]; // "%d"
-extern char D_004A1B98[]; // "%d: "
 extern const char* kNetConfigPaths[2]; // the netconfig path of each memory card slot
 extern const char* kpNetAdaptorName;
 extern const char D_004A19F8[]; // "%s%s"
@@ -115,17 +112,23 @@ void clearPlayerInfo(cUIScreen* screen); // blanks the other player's details
 void launchNetGui();
 #endif
 
-extern char D_00463EA0[];
-extern char D_004A12B0[];
-extern char D_004A1B88[];
 cMemCard* gpNetConfigMemCard = 0;
+#ifdef SKIP_ASM
+const char* kpNetAdaptorName = "SCE/Ethernet (Network Adaptor)";
+#else
+// The asm build has the string in this unit's INCLUDE_RODATA constants.
+extern char D_00463EA0[];
 const char* kpNetAdaptorName = D_00463EA0 + 0x10;
-int gNetConfigMemCardPort = 0;
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
-char D_004A1B88[] = "mc1:";
 #endif
+int gNetConfigMemCardPort = 0;
+#ifdef SKIP_ASM
+const char* kNetConfigPaths[2] = { "mc0:", "mc1:" };
+#else
+// The asm build has "mc0:" in fe/debugfe's small data and "mc1:" here.
+extern char D_004A12B0[];
+char D_004A1B88[] = "mc1:";
 const char* kNetConfigPaths[2] = { D_004A12B0, D_004A1B88 };
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1B98[] = "%d: ";
@@ -428,14 +431,14 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
         break;
     case 0x14: {
         unsigned short number[0x10];
-        usprintf(number, D_004A12C0, arg + 1);
+        usprintf(number, "%d", arg + 1);
         sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMOVNotFormattedPS2"), number);
         popup->info.setPopupMessage(mCheckingCardMessage);
         break;
     }
     case 0x18: {
         unsigned short number[0x10];
-        usprintf(number, D_004A12C0, arg + 1);
+        usprintf(number, "%d", arg + 1);
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
         sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFECorruptPS2"), network, number);
         popup->info.setPopupMessage(mCheckingCardMessage);
@@ -538,7 +541,7 @@ void cFEStateNetConfig::readNetSettings()
             int length;
             float width;
             if (Unknown6D4 >= 2) {
-                length = sprintf(number, D_004A1B98, i + 1);
+                length = sprintf(number, "%d: ", i + 1);
                 width = size.Vector.X - mpSettingsListBox->getFont()->textExtent(scale.Vector.X, scale.Vector.Y, number, &rect, true);
             } else {
                 width = size.Vector.X;
@@ -1576,7 +1579,7 @@ void cFEStateNetAccountMem::setStep(int arg)
     mCardStep = arg;
     const unsigned short* login = SSXApp->FELocale->getString("kT_POPUPCMNEABigLogin");
     unsigned short number[0x10];
-    usprintf(number, D_004A12C0, 1);
+    usprintf(number, "%d", 1);
     switch (arg) {
     case 1:
         sharedLoginClearCardChanged(SharedLoginMan);

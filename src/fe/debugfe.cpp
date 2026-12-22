@@ -31,12 +31,6 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-// "data/worlds/" (retail rodata, shared with other functions here).
-extern const char D_0045CE20[];
-// ".big", in retail small data (shared, so not a literal here).
-extern char D_004A1298[];
-// "mc0:", in retail small data.
-extern char D_004A12B0[];
 // The board names the debug menu shows (one on the PS2), indexed by CurrentHomo.
 extern const char* kDebugMenuItemNames[1];
 // Unnamed functions of the comm system (0x256088 is also called by cFEStateNetConfig).
@@ -57,7 +51,6 @@ static inline bool isFileChar(char p)
 }
 #endif
 
-extern char D_004A12B8[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1290[] = "BAM";
@@ -71,7 +64,12 @@ char D_004A12C8[] = "%s (%s)";
 char D_004A12D0[] = "Track: ";
 char D_004A12D8[] = "Board: ";
 #endif
+#ifdef SKIP_ASM
+const char* kDebugMenuItemNames[1] = { "Board" };
+#else
+// The asm build has "Board" in the guarded block above.
 const char* kDebugMenuItemNames[1] = { D_004A12B8 };
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A12E8[] = "HDTV: ";
@@ -91,6 +89,25 @@ char D_004A1348[] = "menu";
 
 #ifdef SKIP_ASM
 cDebugLobbyScreen* gpDebugLobbyScreen; // the open debug lobby screen, which gets the lobby's events (small data)
+
+// The chat menu's canned messages. Retail has them in .rodata after path/patheditmenu's, next to the debug lobby
+// screen's inline copies (inline/debugfe_1DAAC8); the asm build takes them from there.
+const char* const kChatMessages[14] = {
+    "Don't be so humble - you are not that great.",
+    "Assassins!",
+    "I've had a wonderful time, but this wasn't it.",
+    "We didn't lose the game; we just ran out of time.",
+    "A clever man commits no minor blunders.",
+    "I have often regretted my speech, never my silence.",
+    "I'll sleep when I'm dead.",
+    "Wise men make proverbs, but fools repeat them.",
+    "It is unbecoming for young men to utter maxims.",
+    "A man can't be too careful in the choice of his enemies.",
+    "He who hesitates is a damned fool.",
+    "I am not young enough to know everything.",
+    "No Sane man will dance.",
+    "If I were two-faced, would I be wearing this one?",
+};
 #endif
 
 INCLUDE_ASM("fe/debugfe", testWCBAMStartLocation__13cTrackFileMan13eBELocationID);
@@ -327,8 +344,8 @@ bool cTrackFileMan::checkLocation(const char* sLocationFile, const char* sBigFil
             return false;
         }
     }
-    cBXString path = D_0045CE20 + cBXString(sBigFile);
-    cBigFile bigfile(path + D_004A1298, 0x100);
+    cBXString path = "data/worlds/" + cBXString(sBigFile);
+    cBigFile bigfile(path + ".big", 0x100);
     cWorld::tWorldSectionScan sectionScan;
     sectionScan.sectionName = sLocationFile;
     bool bOK = false;
@@ -363,8 +380,8 @@ bool cTrackFileMan::checkLocation(int iNumSectionScan, cWorld::tWorldSectionScan
         return false;
     }
 
-    cBXString path = D_0045CE20 + cBXString(sBigFile);
-    cBigFile big(path + D_004A1298, 0x100);
+    cBXString path = "data/worlds/" + cBXString(sBigFile);
+    cBigFile big(path + ".big", 0x100);
     bool valid = cWorld::isValidMap(path, iNumSectionScan, pSectionScan);
     if (!valid) {
         return false;
@@ -523,7 +540,7 @@ cDebugMenuScreen::cDebugMenuScreen()
         LobbyMan::destroy();
         cCommSystem::destroy();
         cCommSystem::construct();
-        cCommSystem::mCommSystem->queryNetConn(D_004A12B0);
+        cCommSystem::mCommSystem->queryNetConn("mc0:");
         LobbyMan::construct();
         BuddyMan::construct();
         createVoipMan();

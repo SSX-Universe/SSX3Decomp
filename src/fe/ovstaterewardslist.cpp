@@ -33,6 +33,22 @@ char D_004A2580[] = "0";
 char D_004A2588[] = "1text";
 #endif
 
+#ifdef SKIP_ASM
+const char* gAwardCategoryName[32] = {
+    "kT_REWMtnConquer", "kT_REWAllEvents", "kT_REWPeak1Comp", "kT_REWPeak2Comp", "kT_REWPeak3Comp",
+    "kT_REWRaceGoalPK1", "kT_REWRaceGoalPK1", "kT_REWRaceGoalPK1", "kT_REWFSGoalPk3", "kT_REWFSGoalPk3",
+    "kT_REWFSGoalPk3", "kT_REWExploreGoalPk1", "kT_REWExploreGoalPk1", "kT_REWExploreGoalPk1",
+    "kT_REWEarningsGoalPk1", "kT_REWEarningsGoalPk1", "kT_REWEarningsGoalPk1", "kT_REWGoldEarned", "kT_REWGoldEarned",
+    "kT_REWGoldEarned", "kT_REWHapinessRace", "kT_REWRuthlessRace", "kT_REWThroneRace", "kT_REWHapinessFS",
+    "kT_REWRuthlessFS", "kT_REWThroneFS", "kT_REWPeak1Race", "kT_REWPeak2Race", "kT_REWPeak3Race", "kT_REWPeak1FS",
+    "kT_REWPeak2FS", "kT_REWPeak3FS",
+};
+const char* gAwardType[10] = {
+    "kT_REWTrophy", "kT_REWMedal", "", "kT_REWPoster", "kT_REWTradeCard", "kT_REWArt", "kT_REWVideo", "kT_REWToy",
+    "kT_REWCheatChar", 0,
+};
+#else
+// The asm build has the strings in this unit's INCLUDE_RODATA constants (and "" in fe/ovstatereplay's small data).
 extern const char D_00470198[];
 extern const char D_004701B0[];
 extern const char D_004701C0[];
@@ -66,6 +82,7 @@ extern const char D_004703A8[];
 extern const char D_004703B8[];
 const char* gAwardCategoryName[32] = {D_00470198, D_004701B0, D_004701C0, D_004701D0, D_004701E0, D_004701F0, D_004701F0, D_004701F0, D_00470208, D_00470208, D_00470208, D_00470218, D_00470218, D_00470218, D_00470230, D_00470230, D_00470230, D_00470248, D_00470248, D_00470248, D_00470260, D_00470278, D_00470290, D_004702A8, D_004702C0, D_004702D8, D_004702E8, D_004702F8, D_00470308, D_00470318, D_00470328, D_00470338};
 const char* gAwardType[10] = {D_00470348, D_00470358, D_004A2560, D_00470368, D_00470378, D_00470388, D_00470398, D_004703A8, D_004703B8, 0};
+#endif
 
 INCLUDE_ASM("fe/ovstaterewardslist", onCreateScreen__16cOVState_REWARDS);
 #ifdef SKIP_ASM
@@ -322,8 +339,9 @@ void cOVState_REWARDS::checkRewardList(unsigned short* pText, int index)
 
 INCLUDE_ASM("fe/ovstaterewardslist", updateMenu__16cOVState_REWARDSi);
 #ifdef SKIP_ASM
-// The arrows' names, "up" and "down", in retail small data (splat leaves their address raw, so a literal
-// of our own can't be compared).
+// The arrows' names, "up" and "down". Retail addresses them absolutely, so they were globals its users saw
+// unsized (a literal or a sized array would be addressed otherwise); the C++ build defines them at the end of
+// this file.
 extern const char D_004A2570[];
 extern const char D_004A2578[];
 
@@ -493,3 +511,9 @@ void cOVStateRewardsList::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
+#ifdef SKIP_ASM
+// The arrows' names (see updateMenu). Defined after their users, which must see them unsized; the asm build has them
+// at the top of this unit's .sdata.
+extern const char D_004A2570[] = "up";
+extern const char D_004A2578[] = "down";
+#endif

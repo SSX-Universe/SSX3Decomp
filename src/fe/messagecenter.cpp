@@ -127,6 +127,12 @@ char D_004A2120[] = "From";
 char D_004A2128[] = "Subject";
 char D_004A2130[] = "Number";
 char D_004A2138[] = "%d";
+#endif
+// 1 while the results screen shows a platinum medal (fe/ovstateeventresults uses it; retail has the word in the
+// alignment gap after "%d").
+int gPlatinumMedalShown = 0;
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2140[] = "%s - %s";
 char D_004A2148[] = "title";
 #endif
