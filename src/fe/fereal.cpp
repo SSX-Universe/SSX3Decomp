@@ -70,19 +70,30 @@
 #include "ui/uistatestack.h"
 
 // The files of the movies the front end plays: [0] and [1] for play flags 1 and 2, [2] and [3] the two for flag 4
-// (see docs/unnamed_symbols.md). The strings are this unit's INCLUDE_RODATA constants.
+// (see docs/unnamed_symbols.md).
+#ifdef SKIP_ASM
+const char* kIntroMovieFilenames[4] = {
+    "data\\movies\\eabig.mpc", "data\\movies\\thx.mpc", "data\\movies\\intro_dj.mpc", "data\\movies\\intro.mpc",
+};
+#else
+// The asm build has the strings in this unit's INCLUDE_RODATA constants.
 extern const char D_004612B8[];
 extern const char D_004612D0[];
 extern const char D_004612E8[];
 extern const char D_00461308[];
 const char* kIntroMovieFilenames[4] = { D_004612B8, D_004612D0, D_004612E8, D_00461308 };
+#endif
 
-// This unit's small data, in retail order (see docs/unnamed_symbols.md). D_00460B68 is the front end's character
-// animation list file ("|data/char/fe.afl"); D_004A1408 is the empty string in fe/festatecharsetup's small data.
-extern const char D_00460B68[];
-extern const char D_004A1408[];
+// This unit's small data, in retail order (see docs/unnamed_symbols.md): the front end's character animation list
+// file and the last movie's two sound tracks. The asm build has the strings elsewhere: "|data/char/fe.afl" in this
+// unit's INCLUDE_RODATA constants (D_00460B68) and "" in fe/festatecharsetup's small data (D_004A1408).
 bool gResetProfilesOnGainFocus = false;
+#ifdef SKIP_ASM
+const char* kFEAnimListFiles[1] = { "|data/char/fe.afl" };
+#else
+extern const char D_00460B68[];
 const char* kFEAnimListFiles[1] = { D_00460B68 };
+#endif
 int cRealFE::mStartState = 0;
 int D_004A19C8 = 1; // no users
 unsigned int cRealFE::mMovieList = 7;
@@ -90,8 +101,14 @@ int gFEMoviePlaying = 0; // the movie being played, as a movie play flag
 int gMultiplayerMode = 0;
 bool gInLodge = false;
 int gWorldCircuitFromFE = 0;
-const char* kpMovieSoundTrack1 = D_004A1408; // the last movie's two sound tracks
+#ifdef SKIP_ASM
+const char* kpMovieSoundTrack1 = "";
+const char* kpMovieSoundTrack2 = "";
+#else
+extern const char D_004A1408[];
+const char* kpMovieSoundTrack1 = D_004A1408;
 const char* kpMovieSoundTrack2 = D_004A1408;
+#endif
 
 INCLUDE_ASM("fe/fereal", setNumStates__12cFEFlowStatec);
 #ifdef SKIP_ASM

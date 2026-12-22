@@ -31,8 +31,6 @@
 
 // getDollarString's result (PSP name: a static of getDollarString there).
 char FinalString[0x18];
-// The "%d" format string, in retail small data (shared, so not a literal here).
-extern const char D_004A12C0[];
 
 INCLUDE_RODATA("fe/festatecharequip", D_00460790);
 
@@ -40,12 +38,17 @@ INCLUDE_RODATA("fe/festatecharequip", D_004607A8);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004607B8);
 
-// This unit's .data: the widget names of the six equipment slots and their check marks. The strings are
-// .sdata literals of fe/festateoptions ("1" to "6") and of the unplaced piece after fe/festatebigradio's.
+// This unit's .data: the widget names of the six equipment slots and their check marks.
+#ifdef SKIP_ASM
+const char* kEquipCheckWidgetNames[6] = { "1", "2", "3", "4", "5", "6" };
+const char* kEquipCheckIconNames[6] = { "check1", "check2", "check3", "check4", "check5", "check6" };
+#else
+// The asm build has the strings in other units' small data and in the guarded block below.
 extern char D_004A14F8[], D_004A1500[], D_004A1508[], D_004A1510[], D_004A1518[], D_004A1520[];
 extern char D_004A18E0[], D_004A18E8[], D_004A18F0[], D_004A18F8[], D_004A1900[], D_004A1908[];
 const char* kEquipCheckWidgetNames[6] = { D_004A14F8, D_004A1500, D_004A1508, D_004A1510, D_004A1518, D_004A1520 };
 const char* kEquipCheckIconNames[6] = { D_004A18E0, D_004A18E8, D_004A18F0, D_004A18F8, D_004A1900, D_004A1908 };
+#endif
 
 // The widest scroll position of a row (small data; real name unknown).
 int gMaxRowWidth = 3392;
@@ -109,7 +112,7 @@ const char* getDollarString(int amount)
         amount = -amount;
     }
     char value[32];
-    sprintf(value, D_004A12C0, amount);
+    sprintf(value, "%d", amount);
     char length = strlen(value);
     for (char i = 0; i != length; i++) {
         FinalString[n++] = value[i];

@@ -1463,7 +1463,7 @@ bool cFEStateStats::onGainTransition(bool firstTime)
 
 INCLUDE_ASM("fe/festatenetmainmenu", fillResultsRows__13cFEStateStats);
 #ifdef SKIP_ASM
-extern char D_004A1390[2]; // an empty string
+extern char D_004A1390[2]; // " ", read gp-relative (defined in fe/all_in_one_fe)
 
 // Fills the ten visible rows of the results table (personaItem, resultsItem and pointsItem 0 to 9) from the
 // lobby manager's list, scrolled to the item onWidgetMenu was given.

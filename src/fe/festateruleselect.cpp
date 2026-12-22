@@ -75,7 +75,22 @@ char D_004A17A8[] = "2Menu";
 char D_004A17B0[] = "21";
 #endif
 
-// This unit's .data. The string names are in .rodata (an unplaced piece before this unit's own, and this unit's own).
+// This unit's .data.
+signed char kRuleListTypes[16] = { 0, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
+#ifdef SKIP_ASM
+const char* kRuleTitleStrings[16] = {
+    "kT_CMNContinue", "kT_11SuperAI", "kT_11HeadStart", "kT_11StartEventFullBoost", "kT_OVRCMNUnlimBoost",
+    "kT_11NoBoost", "kT_11KOBoostOnly", "kT_OVRCMNNoUberTrick", "kT_OVRCMNNoUberRail", "kT_11NoKnockdowns",
+    "kT_11Multipliers", "kT_OVRCMNNoPtIcons", "kT_11PowerUps", "kT_OVRCMNNoCheckpoints", "kT_OVRCMNLeakAdren", 0,
+};
+const char* kRuleHelpStrings[16] = {
+    "kT_OVRCMNContinueRules", "kT_11HELPSuperAI", "kT_11HELPAIHeadstart", "kT_11HELPStartFullBst",
+    "kT_11HELPUnlimBoost", "kT_11HELPNoBoost", "kT_11HELPKOBstOnly", "kT_11HELPNoUberTrick", "kT_11HELPNoUberRail",
+    "kT_11HELPNoKO", "kT_11HELPNoMult", "kT_11HELPNoPtIcon", "kT_11HELPNoPowerUp", "kT_11HELPNoCheckpoint",
+    "kT_11HELPLeakAdren", 0,
+};
+#else
+// The asm build has the strings in .rodata (an unplaced piece before this unit's own, and this unit's own).
 extern char D_0045F7E0[]; extern char D_0045F7F0[]; extern char D_0045F800[]; extern char D_0045F810[];
 extern char D_0045F830[]; extern char D_0045F848[]; extern char D_0045F858[]; extern char D_0045F870[];
 extern char D_0045F888[]; extern char D_0045F8A0[]; extern char D_0045F8B8[]; extern char D_0045F8D0[];
@@ -86,7 +101,6 @@ extern char D_0045F9E8[]; extern char D_0045FA00[]; extern char D_0045FA10[]; ex
 extern char D_0045FA38[]; extern char D_0045FA50[]; extern char D_0045FA68[];
 extern char D_0045FBC8[]; extern char D_0045FBE0[]; extern char D_0045FBF8[]; extern char D_0045FC10[];
 extern char D_0045FC28[]; extern char D_0045FC40[]; extern char D_0045FC58[]; extern char D_0045FC70[];
-signed char kRuleListTypes[16] = { 0, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 };
 const char* kRuleTitleStrings[16] = {
     D_0045F7E0, D_0045F7F0, D_0045F800, D_0045F810, D_0045F830, D_0045F848, D_0045F858, D_0045F870,
     D_0045F888, D_0045F8A0, D_0045F8B8, D_0045F8D0, D_0045F8E8, D_0045F8F8, D_0045F910, 0,
@@ -95,6 +109,7 @@ const char* kRuleHelpStrings[16] = {
     D_0045F928, D_0045F940, D_0045F958, D_0045F970, D_0045F988, D_0045F9A0, D_0045F9B8, D_0045F9D0,
     D_0045F9E8, D_0045FA00, D_0045FA10, D_0045FA20, D_0045FA38, D_0045FA50, D_0045FA68, 0,
 };
+#endif
 signed char kRaceRuleRows[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 0, 0, 0, 0, 0 };
 signed char kSlopestyleRuleRows[16] = { 0, 3, 4, 5, 7, 8, 10, 11, 13, 14, 0, 0, 0, 0, 0, 0 };
 signed char kRivalTimeRuleRows[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 0, 0, 0, 0, 0 };
@@ -102,9 +117,17 @@ int kRuleCompatibility[15] = {
     0xFFFF, 0x3FFF, 0x3FFF, 0x3FE7, 0x1FCB, 0x1FD3, 0x3EE7, 0x3FFF,
     0x3FFF, 0x3FDF, 0x3FFF, 0x3FFF, 0x3FFF, 0x3FFF, 0x3FE7,
 };
+#ifdef SKIP_ASM
+const char* kBraggingRightsTitleStrings[8] = {
+    "kT_OVRCMNGiveHeadStart", "kT_FEGiveFullBoost", "kT_OVRCMNGiveFastRec", "kT_OVRCMNTakeNoUber",
+    "kT_OVRCMNTakeLeakAd", "kT_OVRCMNTakeBaseChar", "kT_OVRCMNTakeHalfPts", "kT_OVRCMNStartInHole",
+};
+#else
+// The asm build has the strings in this unit's INCLUDE_RODATA constants.
 const char* kBraggingRightsTitleStrings[8] = {
     D_0045FBC8, D_0045FBE0, D_0045FBF8, D_0045FC10, D_0045FC28, D_0045FC40, D_0045FC58, D_0045FC70,
 };
+#endif
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045F7E0);
 

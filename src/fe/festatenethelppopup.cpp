@@ -171,7 +171,6 @@ void cFEStateNetHelpPopup::createAndSetDescriptionString()
 }
 #endif
 
-extern const char D_004A1408[];
 
 INCLUDE_ASM("fe/festatenethelppopup", onGainTransition__20cFEStateNetHelpPopupb);
 #ifdef SKIP_ASM
@@ -183,17 +182,17 @@ bool cFEStateNetHelpPopup::onGainTransition(bool firstTime)
         if (muiScreenName != 0) {
             mpScreenName->setUnicodeStringByID(muiScreenName);
         } else {
-            mpScreenName->setAsciiString(D_004A1408);
+            mpScreenName->setAsciiString("");
         }
         if (muiDescription[0] != 0) {
             createAndSetDescriptionString();
         } else {
-            mpDescription->setAsciiString(D_004A1408);
+            mpDescription->setAsciiString("");
         }
         if (muiBottomText != 0) {
             mpBottom->setUnicodeStringByID(muiBottomText);
         } else {
-            mpBottom->setAsciiString(D_004A1408);
+            mpBottom->setAsciiString("");
         }
         for (int i = 0; i < 9; i++) {
             mpObject[i]->setVisible(false);
@@ -209,7 +208,7 @@ bool cFEStateNetHelpPopup::onGainTransition(bool firstTime)
                 if (muiOptions[i] != 0) {
                     mpOptions[i]->setUnicodeStringByID(muiOptions[i]);
                 } else {
-                    mpOptions[i]->setAsciiString(D_004A1408);
+                    mpOptions[i]->setAsciiString("");
                 }
             } else {
                 mpOptions[i]->setVisible(false);

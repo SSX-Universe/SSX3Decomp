@@ -26,8 +26,6 @@
 #include "realmem.h"
 #include <string.h>
 #include "fe/fepopup.h"
-extern char D_004A13A0[];
-extern char D_004A15E0[];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1830[] = "0box";
@@ -45,8 +43,16 @@ char D_004A1888[] = "3free";
 char D_004A1890[] = "4free";
 char D_004A1898[] = "5free";
 #endif
+#ifdef SKIP_ASM
+const char* gSelectButtonIconName = "ps2x";
+const char* gPreviewButtonIconName = "ps2sq";
+#else
+// The asm build has "ps2x" and "ps2sq" in other front-end units' small data.
+extern char D_004A13A0[];
+extern char D_004A15E0[];
 const char* gSelectButtonIconName = D_004A15E0;
 const char* gPreviewButtonIconName = D_004A13A0 + 0xC0;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A18A8[] = "hud";
@@ -57,6 +63,16 @@ char D_004A18C8[] = "song by";
 char D_004A18D0[] = "cost";
 #endif
 
+#ifdef SKIP_ASM
+const char* gSongWidgetNames[8] = {"songs0", "songs1", "songs2", "songs3", "songs4", "songs5", "songs6", "songs7"};
+// gCheckMarkWidgetNames is the PSP name (the same "0box".."7box" table cFEStateRequestLine::onWidgetCreate reads).
+const char* gCheckMarkWidgetNames[16] = {
+    "0box", "1box", "2box", "3box", "4box", "5box", "6box", "7box",
+    "0box", "1box", "2box", "3box", "4box", "5box", "6box", "7box",
+};
+const char* gFreeSongMarkerNames[6] = {"0free", "1free", "2free", "3free", "4free", "5free"};
+#else
+// The asm build has the strings in small data: the guarded blocks above and the unplaced piece before them.
 extern char D_004A17F0[];
 extern char D_004A17F8[];
 extern char D_004A1800[];
@@ -83,6 +99,7 @@ const char* gSongWidgetNames[8] = {D_004A17F0, D_004A17F8, D_004A1800, D_004A180
 // gCheckMarkWidgetNames is the PSP name (the same "0box".."7box" table cFEStateRequestLine::onWidgetCreate reads).
 const char* gCheckMarkWidgetNames[16] = {D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868, D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868};
 const char* gFreeSongMarkerNames[6] = {D_004A1870, D_004A1878, D_004A1880, D_004A1888, D_004A1890, D_004A1898};
+#endif
 
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 #ifdef SKIP_ASM

@@ -456,14 +456,8 @@ extern cDebugLobbyScreen* gpDebugLobbyScreen;
 #ifdef SKIP_ASM
 #include "online/lobbyman.h"
 
-// "No users in room" (inline/debugfe_1DAAC8's .rodata).
-extern const char D_00467E00[];
-// "Receiving Room List..." (inline/debugfe_1DAAC8's .rodata).
-extern const char D_00467DE8[];
-// The empty string (defined in fe/festatecharsetup).
-extern const char D_004A1408[];
-// The 14 canned chat messages ("Don't be so humble - you're not that great.", "Assassins!", ...), in the unsplit
-// .data.
+// The 14 canned chat messages ("Don't be so humble - you are not that great.", "Assassins!", ...), defined in
+// fe/debugfe.
 extern const char* const kChatMessages[14]; // descriptive name
 
 // Template members; inline/debugfe_1DAAC8 instantiates the copies.
@@ -532,7 +526,7 @@ RoomMenu<TSelect, TChat>::RoomMenu(const TSelect& select, const TChat& chat)
 // Each message item's ID is its index and its caption the canned message; the text item is never added.
 template <class TCallback>
 ChatMenu<TCallback>::ChatMenu(const TCallback& callback)
-    : Callback(callback), TitleItem("Chat Menu"), SpaceItem(14), TextItem("Enter Chat:", D_004A1408)
+    : Callback(callback), TitleItem("Chat Menu"), SpaceItem(14), TextItem("Enter Chat:", "")
 {
     addItem(&TitleItem, -1);
     addItem(&SpaceItem, -1);
@@ -577,7 +571,7 @@ void LobbyMenu<TCallback>::updaterooms(LobbyMan* lobby)
         RoomItems[i].ID = i;
     }
     if (i == 0) {
-        RoomItems[0].setCaption(D_00467DE8);
+        RoomItems[0].setCaption("Receiving Room List...");
         RoomItems[0].activate(1);
         i = 1;
         RoomItems[0].ID = -1;
@@ -601,7 +595,7 @@ void RoomMenu<TSelect, TChat>::updateusers(LobbyMan* lobby)
         UserItems[i].ID = i;
     }
     if (i == 0) {
-        UserItems[0].setCaption(D_00467E00);
+        UserItems[0].setCaption("No users in room...");
         UserItems[0].activate(1);
         i = 1;
         UserItems[0].ID = -1;

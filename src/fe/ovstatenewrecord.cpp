@@ -313,5 +313,46 @@ INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7F8);
 
 INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F808);
 
+#ifdef SKIP_ASM
+// fe/ovstatepause's menu option, help and icon names (its gPauseOptionStrings, gPauseHelpStrings and gMenuItemIcons
+// point at them). In retail they are literals of those tables, but the unity build put them here, between this
+// unit's strings ("saverecords" sits among them) and in the small data after this unit's; ovstatepause links from
+// C++, so its tables keep the retail names and the C++ build defines them here.
+extern const char D_0046F598[] = "kT_OVRCMNReturn";
+extern const char D_0046F5B8[] = "kT_OVRCMNRestartEvent";
+extern const char D_0046F5D0[] = "kT_BTNOptions";
+extern const char D_0046F5E0[] = "kT_TITLEAudio";
+extern const char D_0046F5F0[] = "kT_OVRCMNQuitToMain";
+extern const char D_0046F608[] = "kT_CMNGiveUp";
+extern const char D_0046F618[] = "kT_OVRCMNRestartChal";
+extern const char D_0046F630[] = "kT_OVRCMNQuitChal";
+extern const char D_0046F648[] = "kT_OVRCMNQuitComp";
+extern const char D_0046F660[] = "kT_MAPSession";
+extern const char D_0046F670[] = "kT_TITLETransport";
+extern const char D_0046F688[] = "kT_TITLEMessages";
+extern const char D_0046F6A0[] = "kT_OVRHELPGetBoarding";
+extern const char D_0046F6B8[] = "kT_OVRHELPRestartComp";
+extern const char D_0046F6D0[] = "kT_OVRHELPOptions";
+extern const char D_0046F6E8[] = "kT_OVRHELPChangeMusic";
+extern const char D_0046F700[] = "kT_MAPHELPQuitGame";
+extern const char D_0046F718[] = "kT_OVRHELPRestartChal";
+extern const char D_0046F730[] = "kT_OVRHELPQuitChal";
+extern const char D_0046F748[] = "kT_OVRHELPQuitComp";
+extern const char D_0046F760[] = "kT_OVRHELPMAP";
+extern const char D_0046F770[] = "kT_MAPHELPTransport";
+extern const char D_0046F788[] = "kT_OVRHELPMessages";
+extern const char D_0046F7A0[] = "kT_CMNQuitToOnline";
+extern const char D_0046F7B8[] = "transporticon";
+extern const char D_0046F7C8[] = "conticon";
+extern const char D_0046F7D8[] = "rstarticon";
+extern const char D_0046F7E8[] = "radioicon";
+extern const char D_0046F7F8[] = "sessionicon";
+extern const char D_0046F808[] = "messicon";
+char D_004A2448[] = "Debug";
+char D_004A2450[] = "opticon";
+char D_004A2458[] = "hexicon";
+char D_004A2460[] = "mapicon";
+#endif
+
 INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F818);
 

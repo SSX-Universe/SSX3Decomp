@@ -43,18 +43,6 @@
 #include "bx/bxstring.h"
 #include "ui/uiinput.h"
 
-// "Start", in retail small data (shared, so not a literal here).
-extern char D_004A1C48[];
-// "...", in retail small data (shared, so not a literal here).
-extern const char D_004A1BD0[];
-// UI object names in retail small data.
-extern char D_004A1C60[]; // "whitefg"
-extern char D_004A1C68[]; // "redbg"
-extern char D_004A1C70[]; // "Shadow"
-extern char D_004A1C78[]; // "buttons"
-extern char D_004A1C50[];
-extern char D_004A1C58[];
-extern const char D_004A15E0[];
 // Front-end colours set up by the static initialiser around 0x001DBC98.
 extern tARGB gPopupWhite;
 extern tARGB gPopupBlack;
@@ -320,7 +308,7 @@ bool cScreenPopup::onGainTransition(bool bFirstTime)
         if (meBackgroundType == ePopupBackground_Blue) {
             SetTextObjectsAlpha(0.0f);
         }
-        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32(D_004A1C48));
+        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("Start"));
         if (frame != 0xFFFF) {
             miStartFrame = frame;
         } else {
@@ -459,13 +447,13 @@ INCLUDE_ASM("fe/fepopup", FillObjectPointers__12cScreenPopup);
 #ifdef SKIP_ASM
 void cScreenPopup::FillObjectPointers()
 {
-    cUIThing* white = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C60));
+    cUIThing* white = mpScreen->getObjectByHashName(GetHashValue32("whitefg"));
     if (white) {
         white->getPosition(mvPosBackWhite);
         white->getSize(mvSizeBackWhite);
         mpBackGroundWhite = white;
     }
-    cUIThing* red = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C68));
+    cUIThing* red = mpScreen->getObjectByHashName(GetHashValue32("redbg"));
     if (red) {
         red->getPosition(mvPosBackRed);
         mpBackGroundRed = red;
@@ -495,7 +483,7 @@ void cScreenPopup::FillObjectPointers()
         smallShape->getSize(mvSizeBackSmall);
         mpBackGroundSmall = smallShape;
     }
-    cUIThing* shadow = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C70));
+    cUIThing* shadow = mpScreen->getObjectByHashName(GetHashValue32("Shadow"));
     if (shadow) {
         shadow->getPosition(mvPosBackShadow);
         mpBackGroundShadow = shadow;
@@ -509,7 +497,7 @@ void cScreenPopup::FillObjectPointers()
         menu->getPosition(mvPosMenu);
         mpMenu = static_cast<cUIMenu*>(menu);
     }
-    cUIThing* buttons = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C78));
+    cUIThing* buttons = mpScreen->getObjectByHashName(GetHashValue32("buttons"));
     if (buttons) {
         buttons->getPosition(mvPosButtons);
         mpButtonGroup = static_cast<cUIGroup*>(buttons);
@@ -1908,17 +1896,17 @@ void cScreenPopup::adjustLayer(int iLayerOffset)
         drawLayer = mpEnterBoxBackground->getDrawLayer();
         mpEnterBoxBackground->setDrawLayer(drawLayer + iLayerOffset);
     }
-    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C50));
+    cUIThing* back = mpScreen->getObjectByHashName(GetHashValue32("ngca"));
     if (back) {
         drawLayer = back->getDrawLayer();
         back->setDrawLayer(drawLayer + iLayerOffset);
     }
-    cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32(D_004A1C58));
+    cUIThing* cross = mpScreen->getObjectByHashName(GetHashValue32("xba"));
     if (cross) {
         drawLayer = cross->getDrawLayer();
         cross->setDrawLayer(drawLayer + iLayerOffset);
     }
-    cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32(D_004A15E0));
+    cUIThing* confirm = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
     if (confirm) {
         drawLayer = confirm->getDrawLayer();
         confirm->setDrawLayer(drawLayer + iLayerOffset);
@@ -2206,7 +2194,7 @@ void cScreenPopup::checkAndFixTextEntry(cUIText* pText, const char* szNewString)
     strcpy(buffer, szNewString);
     tRect rect;
     tRect ellipsisRect;
-    const char* ellipsis = D_004A1BD0;
+    const char* ellipsis = "...";
     pText->getFont()->textExtent(ellipsis, &ellipsisRect, false);
     pText->getFont()->textExtent(buffer, &rect, false);
     while (textSize.Vector.X - ellipsisRect.W - 1.0f < rect.W) {
