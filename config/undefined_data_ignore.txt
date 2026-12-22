@@ -1,0 +1,32 @@
+# Names scripts/undefined_data.py doesn't report: supplied by the linker, prebuilt code or VU microcode, not by
+# the game's C/C++. fnmatch patterns, one per line.
+
+# VU microcode (.vutext/.DVP): program start labels and the offsets into VU programs that VIF packets name
+D_0042E590
+D_00430A80
+D_00434990
+D_00435BD0
+D_00439A40
+D_0043B3F0
+D_0043BD00
+D_0043CCA0
+Vu1*Entry
+D_[0-9A-F]
+D_[0-9A-F][0-9A-F]
+D_[0-9A-F][0-9A-F][0-9A-F]
+D_[0-9A-F][0-9A-F][0-9A-F][0-9A-F]
+D_[0-9A-F]*_1
+
+# libgcc
+__pure_virtual
+
+# Sony DNAS: the import table is in the prebuilt DNAS library
+_dnasimports
+
+# linker-script symbols
+_gp
+_end
+_fbss
+_edata
+_stack*
+_heap*
