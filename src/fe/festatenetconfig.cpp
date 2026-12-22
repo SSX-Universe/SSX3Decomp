@@ -112,17 +112,23 @@ void clearPlayerInfo(cUIScreen* screen); // blanks the other player's details
 void launchNetGui();
 #endif
 
-extern char D_00463EA0[];
-extern char D_004A12B0[];
-extern char D_004A1B88[];
 cMemCard* gpNetConfigMemCard = 0;
+#ifdef SKIP_ASM
+const char* kpNetAdaptorName = "SCE/Ethernet (Network Adaptor)";
+#else
+// The asm build has the string in this unit's INCLUDE_RODATA constants.
+extern char D_00463EA0[];
 const char* kpNetAdaptorName = D_00463EA0 + 0x10;
-int gNetConfigMemCardPort = 0;
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
-char D_004A1B88[] = "mc1:";
 #endif
+int gNetConfigMemCardPort = 0;
+#ifdef SKIP_ASM
+const char* kNetConfigPaths[2] = { "mc0:", "mc1:" };
+#else
+// The asm build has "mc0:" in fe/debugfe's small data and "mc1:" here.
+extern char D_004A12B0[];
+char D_004A1B88[] = "mc1:";
 const char* kNetConfigPaths[2] = { D_004A12B0, D_004A1B88 };
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A1B98[] = "%d: ";

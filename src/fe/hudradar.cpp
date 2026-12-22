@@ -25,7 +25,6 @@ int gRadarRidersReset = 1;           // the rider table has been reset and not f
 extern tRadarRiderInfo gRadarRiderInfo[6];
 extern tHUDIcon gRadarIcons[11];        // the bar, the viewer, AI riders, humans, the arrow, then the markers
 cFont* gpHUDPartFont = 0;            // the shared font the part loads
-extern char D_004A2690[];               // "%d%%"
 int gHUDRiderPartLoaded = 0;
 int gHUDRiderPartCount = 0;
 
@@ -196,7 +195,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     static t2Vector shadowOffset = t2Vector(2.0f, 2.0f);
     char text[16];
     t4Vector corner;
-    sprintf(text, D_004A2690, static_cast<int>(done * 100.0f + 0.5f));
+    sprintf(text, "%d%%", static_cast<int>(done * 100.0f + 0.5f));
     gpHUDPartFont->Color = textColour;
     {
         // setScale(0.6667f, 0.6667f) written through references: retail's stores are not struct stores, so the

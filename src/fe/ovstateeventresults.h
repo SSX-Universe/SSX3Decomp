@@ -67,8 +67,9 @@ public:
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
 
-// "finishov": retail keeps one copy of the string in shared rodata. A literal in these inline ctors would put a
-// copy into every unit that includes this header and change the linked ELF.
+// "finishov": retail keeps one copy of the string (the unity build emitted it once), in this unit's .rodata. A
+// literal in these inline ctors would put a copy into every unit that builds one (fe/all_in_one_fe's static
+// initialiser, the linked fe/ovstatehiscorelist) and change the linked ELF. Defined in fe/ovstateeventresults.
 extern const char D_0046E340[];
 
 // Two states that show the finishov screen.

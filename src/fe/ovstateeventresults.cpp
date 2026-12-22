@@ -321,6 +321,10 @@ void cOVState_FINAL_STANDINGS::onCreateScreen()
 #endif
 
 INCLUDE_RODATA("fe/ovstateeventresults", D_0046E340);
+#ifdef SKIP_ASM
+// The finish screens' hash name (fe/ovstateeventresults.h's inline constructors use it).
+const char D_0046E340[] = "finishov";
+#endif
 
 INCLUDE_RODATA("fe/ovstateeventresults", D_0046E360);
 

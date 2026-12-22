@@ -49,6 +49,14 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 // Lower-cases a string in place (src/util/bxustr; PSP name).
 void strtolower(char* string);
 
+#ifdef SKIP_ASM
+const char* kGameOptionLabelWidgetNames[4] = {"tSpeedUnit", "tAutoLoad", "tLanguage", 0};
+const char* kGameOptionLabelStrings[4] = {"kT_19Language", "kT_19SpeedUnits", "kT_19Widescreen", 0};
+const char* kGameOptionListWidgetNames[4] = {"1lb", "2lb", "4lb", 0};
+const char* kGameOptionHelpStrings[4] = {"kT_HELPLanguage", "kT_19HELPSpeedunits", "kT_19HELPWidescreen", 0};
+const char* kGameOptionHelpWidgetNames[4] = {"1 help text", "2 help text", "4 help text", 0};
+#else
+// The asm build has the strings in its INCLUDE_RODATA constants and in small data.
 extern const char D_0045DE00[];
 extern const char D_0045DE10[];
 extern const char D_0045DE20[];
@@ -69,6 +77,7 @@ const char* kGameOptionLabelStrings[4] = {D_0045DE30, D_0045DE40, D_0045DE50, 0}
 const char* kGameOptionListWidgetNames[4] = {D_004A1568, D_004A1570, D_004A1578, 0};
 const char* kGameOptionHelpStrings[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
 const char* kGameOptionHelpWidgetNames[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
+#endif
 
 // This unit's .sdata. Its string literals are shared by the front end's unity build, so they are
 // defined here for the functions linked from asm.
@@ -93,9 +102,14 @@ char D_004A1528[] = "7";
 char D_004A1530[] = "8";
 char D_004A1538[] = "barsps2";
 #endif
+#ifdef SKIP_ASM
+const char* kCalibrationImageNames[2] = { "brightps2", "barsps2" };
+#else
+// The asm build has the strings in its INCLUDE_RODATA constants and the guarded block above.
 extern char D_0045DD68[]; // "cFEPopupOptionReset", then "brightps2"
 extern char D_004A1538[];
 const char* kCalibrationImageNames[2] = { D_0045DD68 + 0x18, D_004A1538 };
+#endif
 #ifndef SKIP_ASM
 char D_004A1548[] = "156thx";
 char D_004A1550[] = "hl left";
@@ -113,9 +127,15 @@ char D_004A15A8[] = "5lb";
 char D_004A15B0[] = "6lb";
 char D_004A15B8[] = "7lb";
 #endif
+#ifdef SKIP_ASM
+const char* kpPadConfigDefaultPic = "CtrlPS2_default";
+const char* kpPadConfigProPic = "CtrlPS2_pro";
+#else
+// The asm build has the strings in this unit's INCLUDE_RODATA constants.
 extern char D_0045E038[]; // "t", then "CtrlPS2_default" and "CtrlPS2_pro"
 const char* kpPadConfigDefaultPic = D_0045E038 + 0x10;
 const char* kpPadConfigProPic = D_0045E038 + 0x20;
+#endif
 #ifndef SKIP_ASM
 char D_004A15C8[] = "3lb";
 #endif

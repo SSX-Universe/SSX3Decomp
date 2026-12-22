@@ -12,8 +12,8 @@ port) has no such pieces. This check says what such a build would lack:
 
 Each undefined name carries its retail section: .rodata/.data/.sdata/.lit4 (initialised data), .bss/.sbss
 (zero at start), .text (code) or not-in-retail (no retail address: usually a virtual function the C++ declares
-but retail never emitted). --data keeps only the variables. The *_stubs.cpp units are skipped: they #include
-their parent unit only for objdiff.
+but retail never emitted). --data keeps only the variables. The *_stubs.cpp units that #include their parent
+unit (only for objdiff) are skipped.
 
 Run after `python3 configure.py -a && ninja` (or -o). Prints nothing and exits 0 when the build is complete.
   --summary   counts only
@@ -51,6 +51,15 @@ def objects():
                 kind = "c"
             out[obj] = (kind, src)
     return out
+
+
+def includes_parent(src):
+    """A *_stubs.cpp unit that #includes another .cpp (its parent unity unit). fe/all_in_one_fe2_stubs and
+    util/all_in_one_util_stubs are real units with code and data of their own."""
+    if not src.endswith("_stubs.cpp"):
+        return False
+    with open(os.path.join(ROOT, src)) as f:
+        return re.search(r'^#include "[^"]+\.cpp"', f.read(), re.M) is not None
 
 
 def nm(path):
@@ -151,9 +160,9 @@ def main():
     lib_def = set()
     once = set()
     for obj, (kind, src) in objs.items():
-        if kind == "data" or (kind == "c" and src.endswith("_stubs.cpp")):
-            # *_stubs.cpp units #include their parent unit's source only so objdiff can compare the static
-            # initialiser's $I/$D stubs; a build from source compiles the parent, not these copies.
+        if kind == "data" or (kind == "c" and includes_parent(src)):
+            # *_stubs.cpp units that #include their parent unit's source do so only so objdiff can compare the
+            # static initialiser's $I/$D stubs; a build from source compiles the parent, not these copies.
             continue
         d, u = nm(obj)
         if kind == "lib":
