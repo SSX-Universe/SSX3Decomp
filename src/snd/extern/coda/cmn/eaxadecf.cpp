@@ -376,7 +376,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", __nw__Q23Snd12CEAXABLKDecfUi);
 #ifdef SKIP_ASM
 void* Snd::CEAXABLKDecf::operator new(unsigned int size)
 {
-    return CODANew[0](size);
+    return CODANew(size);
 }
 #endif
 
@@ -384,7 +384,7 @@ INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", __dl__Q23Snd12CEAXABLKDecfPv);
 #ifdef SKIP_ASM
 void Snd::CEAXABLKDecf::operator delete(void* p)
 {
-    CODADelete[0](p);
+    CODADelete(p);
 }
 #endif
 

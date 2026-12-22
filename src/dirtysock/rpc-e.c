@@ -131,15 +131,21 @@ typedef struct RpcListT {
     const void* pData;
 } RpcListT;
 
-extern RpcStateT _Rpc_State;
+#ifdef SKIP_ASM
+static RpcStateT _Rpc_State;
+#endif
 // The command that tells the module a call is queued, and the one that loads it: this unit's .data, each packet on
 // its own 64-byte boundary (the cache line the SIF DMA reads).
 RpcPacketT _Rpc_QueuedPacket __attribute__((aligned(64))) = { 0x10, { 0 }, 0, 0, 0xFFFFFFFF };
 RpcPacketT _Rpc_LoadPacket __attribute__((aligned(64))) = { 0x10, { 0 }, 0, 0, 0 };
-extern volatile int _Rpc_bCallSleep;          // gp+0x2A18: set while a synchronous call sleeps
+#ifdef SKIP_ASM
+volatile int _Rpc_bCallSleep;          // gp+0x2A18: set while a synchronous call sleeps (a common, like the next two)
+#endif
 unsigned int strlen(const char* pString);
 void* memcpy(void* pDest, const void* pSrc, unsigned int uSize);
-extern char _Rpc_aThreadStack[0x2000]; // descriptive name: the rpc thread's stack
+#ifdef SKIP_ASM
+static char _Rpc_aThreadStack[0x2000]; // descriptive name: the rpc thread's stack
+#endif
 void* sceSifAllocIopHeap(int iSize);
 unsigned int sceSifSetDma(RpcDmaT* pDma, int iCount);
 int sceSifDmaStat(unsigned int uId);
@@ -150,8 +156,10 @@ void _RpcThread(void* pParam);
 int RpcLoaded(void);
 unsigned int sceSifSendCmd(unsigned int uCommand, void* pPacket, int iSize, void* pSrc, void* pDest, int iLength);
 extern int _Rpc_bStarted; // gp+0x1AC0: set once RpcStartEE has run
-extern volatile int _Rpc_bThreadSleep; // gp+0x2A14: set while the rpc thread sleeps
-extern volatile int _Rpc_bDoneWait;          // gp+0x2A10: set while RpcDone waits for the queue's semaphore
+#ifdef SKIP_ASM
+volatile int _Rpc_bThreadSleep; // gp+0x2A14: set while the rpc thread sleeps
+volatile int _Rpc_bDoneWait;         // gp+0x2A10: set while RpcDone waits for the queue's semaphore
+#endif
 
 int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6,
              int* pResult, int iArg1Copy);

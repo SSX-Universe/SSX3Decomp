@@ -1,6 +1,10 @@
 #include "common.h"
 #include "snd.h"
 
+// The azimuth-to-speaker volume tables (PSP names).
+unsigned char* sndaztospkr_buf;
+unsigned char* sndaztospkr[6];
+
 INCLUDE_ASM("snd/cmn/satospkr", SNDI_equalpower__FP11SNDGAINPAIRiii);
 #ifdef SKIP_ASM
 void SNDI_equalpower(SNDGAINPAIR* gains, int az1, int az2, int az)

@@ -92,8 +92,8 @@ public:
 };
 
 // The CODA allocation hooks (set by CODASetNew and CODASetDelete; PSP names).
-extern void* (*CODANew[])(unsigned int size);
-extern void (*CODADelete[])(void* p);
+extern void* (*CODANew)(unsigned int size);
+extern void (*CODADelete)(void* p);
 
 // The EA-XA block decoder (PSP names; C++ in the PSP map).
 // Converts a raw 16-bit block (marked 0xEE) of the packet's data into samples.

@@ -1,6 +1,10 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
+// The library system object (NASCAR 2005 symbols), an RCMP::RCMP_SYSTEM that the static initialiser below
+// constructs in place; declared with the callback view of its layout (movieplayer.h).
+tRealMemFuncs RCMP::rcmp_sys;
+
 INCLUDE_ASM("decoder/cmn/rcmpbase", __Q24RCMP11RCMP_SYSTEM);
 #ifdef SKIP_ASM
 RCMP::RCMP_SYSTEM::RCMP_SYSTEM()

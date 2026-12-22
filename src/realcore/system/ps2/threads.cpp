@@ -9,7 +9,7 @@
 // The main thread (the PSP build's static s_PspMainThread, named for the PS2).
 THREAD s_Ps2MainThread = { { 0, 0 } };
 // The mutex THREAD_init creates; its use is not known yet.
-extern MUTEX threadmutex;
+MUTEX threadmutex;
 // reserved[0] of a thread that was set up ('PS2T').
 #define THREAD_MAGIC 0x50533254
 // Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by TIMER_setvideomode for the video mode.

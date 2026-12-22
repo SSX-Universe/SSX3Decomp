@@ -525,9 +525,9 @@ bool doRenderAirTargetGraph()
 INCLUDE_ASM("camera/race/racealgorithms", getAirPositionCamCSI__Fv);
 #ifdef SKIP_ASM
 // The splines the air and half pipe cameras evaluated last, null when they didn't (debug getters; PSP names).
-extern cCubicSplineInterpolant* positionCSI;
-extern cCubicSplineInterpolant* targetCSI;
-extern cCubicSplineInterpolant* halfpipeAngleCSI;
+cCubicSplineInterpolant* positionCSI;
+cCubicSplineInterpolant* targetCSI;
+cCubicSplineInterpolant* halfpipeAngleCSI;
 
 cCubicSplineInterpolant* getAirPositionCamCSI()
 {

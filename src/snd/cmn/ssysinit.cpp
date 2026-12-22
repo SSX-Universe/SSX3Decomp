@@ -148,9 +148,7 @@ int SNDSYS_restore()
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_inited);
 #ifdef SKIP_ASM
-extern signed char D_0050AA5C[];
-
 int SNDSYS_inited(void) {
-    return D_0050AA5C[0];
+    return sndgs.installed;
 }
 #endif

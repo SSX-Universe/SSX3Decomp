@@ -4,83 +4,98 @@
 // The MPEG-2 reference decoder's header parser (mpeg2decode's gethdr.c; the file name is the reference decoder's).
 // The PS2 build compiled it as C++: its call to Error is mangled, its own functions keep C names (mpeg2dec.h).
 
-// The reference decoder's globals (global.h).
-extern int horizontal_size;
-extern int vertical_size;
-extern int aspect_ratio_information;
-extern int frame_rate_code;
-extern int bit_rate_value;
-extern int vbv_buffer_size;
-extern int constrained_parameters_flag;
-extern int layer_id;
-extern int profile_and_level_indication;
-extern int progressive_sequence;
-extern int chroma_format;
-extern int low_delay;
-extern int frame_rate_extension_n;
-extern int frame_rate_extension_d;
-extern int profile;
-extern int level;
-extern float bit_rate;   // bit rate in bits per second (value * 400)
-extern float frame_rate;
-extern int video_format;
-extern int color_description;
-extern int color_primaries;
-extern int transfer_characteristics;
-extern int matrix_coefficients;
-extern int display_horizontal_size;
-extern int display_vertical_size;
-extern int lower_layer_prediction_horizontal_size;
-extern int lower_layer_prediction_vertical_size;
-extern int horizontal_subsampling_factor_m;
-extern int horizontal_subsampling_factor_n;
-extern int vertical_subsampling_factor_m;
-extern int vertical_subsampling_factor_n;
-extern int drop_flag;
-extern int hour;
-extern int minute;
-extern int sec;
-extern int frame;
-extern int closed_gop;
-extern int broken_link;
-extern int temporal_reference;
-extern int picture_coding_type;
-extern int vbv_delay;
-extern int full_pel_forward_vector;
-extern int forward_f_code;
-extern int full_pel_backward_vector;
-extern int backward_f_code;
-extern int f_code[2][2];
-extern int intra_dc_precision;
-extern int picture_structure; // 3: a frame picture
-extern int top_field_first;
-extern int frame_pred_frame_dct;
-extern int concealment_motion_vectors;
-extern int intra_vlc_format;
-extern int repeat_first_field;
-extern int chroma_420_type;
-extern int progressive_frame;
-extern int composite_display_flag;
-extern int v_axis;
-extern int field_sequence;
-extern int sub_carrier;
-extern int burst_amplitude;
-extern int sub_carrier_phase;
-extern int frame_center_horizontal_offset[3];
-extern int frame_center_vertical_offset[3];
-extern int lower_layer_temporal_reference;
-extern int lower_layer_horizontal_offset;
-extern int lower_layer_vertical_offset;
-extern int spatial_temporal_weight_code_table_index;
-extern int lower_layer_progressive_frame;
-extern int lower_layer_deinterlaced_field_select;
-extern int copyright_flag;
-extern int copyright_identifier;
-extern int original_or_copy;
-extern int copyright_number_1;
-extern int copyright_number_2;
-extern int copyright_number_3;
-extern int True_Framenum;
+// The reference decoder's globals (global.h), defined here, where retail has them: this unit's .bss holds them in
+// global.h's order, from Coded_Picture_Width (0x005094D4) to True_Framenum (0x0050A098). block_count and
+// Second_Field are the reference decoder's names for the two words the PS2 build never uses.
+int Coded_Picture_Width; // the coded width and height, and half of each
+int Coded_Picture_Height;
+int Chroma_Width;
+int Chroma_Height;
+int block_count; // not used by the PS2 build
+int Second_Field; // not used by the PS2 build
+int profile;
+int level;
+int horizontal_size;
+int vertical_size;
+int mb_width; // the width and height in macroblocks
+int mb_height;
+float bit_rate;   // bit rate in bits per second (value * 400)
+float frame_rate;
+int aspect_ratio_information;
+int frame_rate_code;
+int bit_rate_value;
+int vbv_buffer_size;
+int constrained_parameters_flag;
+int profile_and_level_indication;
+int progressive_sequence;
+int chroma_format;
+int low_delay;
+int frame_rate_extension_n;
+int frame_rate_extension_d;
+int video_format;
+int color_description;
+int color_primaries;
+int transfer_characteristics;
+int matrix_coefficients;
+int display_horizontal_size;
+int display_vertical_size;
+int temporal_reference;
+int picture_coding_type;
+int vbv_delay;
+int full_pel_forward_vector;
+int forward_f_code;
+int full_pel_backward_vector;
+int backward_f_code;
+int f_code[2][2];
+int intra_dc_precision;
+int picture_structure; // 3: a frame picture
+int top_field_first;
+int frame_pred_frame_dct;
+int concealment_motion_vectors;
+int intra_vlc_format;
+int repeat_first_field;
+int chroma_420_type;
+int progressive_frame;
+int composite_display_flag;
+int v_axis;
+int field_sequence;
+int sub_carrier;
+int burst_amplitude;
+int sub_carrier_phase;
+int frame_center_horizontal_offset[3];
+int frame_center_vertical_offset[3];
+int layer_id;
+int lower_layer_prediction_horizontal_size;
+int lower_layer_prediction_vertical_size;
+int horizontal_subsampling_factor_m;
+int horizontal_subsampling_factor_n;
+int vertical_subsampling_factor_m;
+int vertical_subsampling_factor_n;
+int lower_layer_temporal_reference;
+int lower_layer_horizontal_offset;
+int lower_layer_vertical_offset;
+int spatial_temporal_weight_code_table_index;
+int lower_layer_progressive_frame;
+int lower_layer_deinterlaced_field_select;
+int copyright_flag;
+int copyright_identifier;
+int original_or_copy;
+int copyright_number_1;
+int copyright_number_2;
+int copyright_number_3;
+int drop_flag;
+int hour;
+int minute;
+int sec;
+int frame;
+int closed_gop;
+int broken_link;
+layer_data base;
+layer_data* ld;
+int D_0050A08C; // three unused words between ld and True_Framenum (unnamed)
+int D_0050A090;
+int D_0050A094;
+int True_Framenum;
 // Update_Temporal_Reference_Tacking_Data's two statics (the reference decoder's names).
 extern int temporal_reference_wrap;
 extern int temporal_reference_old;

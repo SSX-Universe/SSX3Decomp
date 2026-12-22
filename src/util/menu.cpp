@@ -28,6 +28,10 @@ char D_004A39F0[] = ",";
 char D_004A39F8[] = "buffer";
 #endif
 
+#ifdef SKIP_ASM
+int (*gpMenuSortCompare)(cMenuItem*, cMenuItem*); // the comparison sortItems hands qsort's callback (small data)
+#endif
+
 INCLUDE_ASM("util/menu", __9cMenuItemi);
 #ifdef SKIP_ASM
 cMenuItem::cMenuItem(int id)

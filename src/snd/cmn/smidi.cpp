@@ -1,6 +1,11 @@
 #include "common.h"
 #include "snd.h"
 
+// The MIDI state (PSP name), and the sound system's global state right after it in retail's .bss (0x0050A120 and
+// 0x0050A8E8). Which unit defines sndgs isn't known: it is placed here, after sndms, as retail lays them out.
+SNDMIDISTATE sndms;
+SNDGLOBALSTATE sndgs;
+
 int lastpartial = 0;
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midigetseqindex__Fi);

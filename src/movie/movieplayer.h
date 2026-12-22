@@ -251,6 +251,7 @@ struct tRealMemFuncs {
     /* 0x0 */ void* (*Alloc)(const char* name, int size, int align, int offset, int flags);
     /* 0x4 */ bool (*Free)(void* ptr); // bool in On Tour's DWARF (RCMP_SYSTEM::FreeMemFunc)
     /* 0x8 */ int m_DefaultMemDir; // RCMP_SYSTEM's name; set to 0x400
+    /* 0xC */ void* Unknown0C;     // RCMP_SYSTEM's vtable pointer
 };
 
 // RCMP::rcmp_sys (NASCAR 2005 symbols): the library system object; its first 0xC bytes are the memory callbacks,

@@ -1,6 +1,10 @@
 #include "common.h"
 #include "render/lightman.h"
 
+#ifdef SKIP_ASM
+cLightMan* cLightMan::TheLightMan; // a gp-addressed common
+#endif
+
 INCLUDE_ASM("render/lightman", __9cLightMan);
 #ifdef SKIP_ASM
 cLightMan::cLightMan()

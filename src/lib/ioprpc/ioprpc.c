@@ -7,12 +7,13 @@
 #ifdef SKIP_ASM
 #include "sifrpc.h"
 
-extern unsigned char _IopRpc_bUp;                  // whether the RPC is up
-extern struct sceSifClientData _IopRpc_Client2;    // the bound client
-extern int _IopRpc_SendBuf[];                      // the call's arguments (0x80 bytes)
-extern int _IopRpc_RecvData[];                     // the call's reply (0x80 bytes)
-extern char _IopRpc_RecvBuf[];                     // the buffer the IOP side writes its status to
-extern int* _IopRpc_pRecv;                         // its uncached address
+// The unit's .bss (0x00526080 to 0x005261D0; the SIF buffers 64-aligned), and two commons.
+static int _IopRpc_SendBuf[32] __attribute__((aligned(64)));      // the call's arguments
+static struct sceSifClientData _IopRpc_Client2;                    // the bound client
+static int _IopRpc_RecvData[32] __attribute__((aligned(64)));     // the call's reply
+static char _IopRpc_RecvBuf[16] __attribute__((aligned(64)));     // the buffer the IOP side writes its status to
+unsigned char _IopRpc_bUp;                                         // whether the RPC is up
+int* _IopRpc_pRecv;                                                // its uncached address
 
 void IopRpcCall(int number, int first, int second, void* receive, int receiveSize);
 int IopRpcGetStatus(void);

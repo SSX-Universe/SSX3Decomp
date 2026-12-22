@@ -8,6 +8,8 @@
 #include "render/ps2scratchpad.h"
 #include "confman/cmrender.h"
 
+tFogSortKey cFogParticleMan::mSortKey[128];
+
 INCLUDE_ASM("visualfx/fog", __15cFogParticleMan);
 #ifdef SKIP_ASM
 cFogParticleMan::cFogParticleMan()

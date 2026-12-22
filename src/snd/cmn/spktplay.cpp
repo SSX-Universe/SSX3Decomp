@@ -52,7 +52,7 @@ struct SNDPACKETSTATE {
     /* 0x004 */ SNDIPACKETCALLBACK spcb[96];
     /* 0x304 */ SNDPACKETCHAN* ppc[32];
 };
-extern SNDPACKETSTATE sndpps;
+SNDPACKETSTATE sndpps;
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
 #ifdef SKIP_ASM

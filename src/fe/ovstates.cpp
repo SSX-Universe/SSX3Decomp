@@ -66,7 +66,7 @@ extern const char* kOverlayOptionLabelNames[];
 extern int kSimpleOverlayOptions[2];
 
 // The text getTimeString returns (PSP name: a static of getTimeString there).
-extern char strTime[];
+char strTime[0x20];
 
 INCLUDE_ASM("fe/ovstates", getTimeString__Fi);
 #ifdef SKIP_ASM

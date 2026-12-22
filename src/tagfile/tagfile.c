@@ -61,7 +61,9 @@ typedef struct TagFileDataT {
     char padA9[3];
 } TagFileDataT; // 0xAC
 
-extern TagFileDataT* _TagFileData; // NULL until TagFileInit
+#ifdef SKIP_ASM
+TagFileDataT* _TagFileData; // NULL until TagFileInit (a common)
+#endif
 
 int _TagFileConvertSFIOError(int error);
 int _TagFileConvertCryptError(int error);

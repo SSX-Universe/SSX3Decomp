@@ -345,6 +345,9 @@ void PATHI_servicetimer(void)
 }
 #endif
 
+// The projects (pfstate points at the selected one). Retail's only lib/path .bss, at 0x00517610.
+PATHPROJECT pfstates[4];
+
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 PATHPROJECT* pfstate = 0;

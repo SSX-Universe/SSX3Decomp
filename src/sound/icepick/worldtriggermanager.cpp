@@ -13,6 +13,10 @@
 #include "filesys.h"
 #include "realmem.h"
 
+#ifdef SKIP_ASM
+cWorldTriggerManager* gWorldTriggerManager; // small data
+#endif
+
 INCLUDE_ASM("sound/icepick/worldtriggermanager", WORLDTRIGGERMANAGER_Init__Fv);
 #ifdef SKIP_ASM
 void WORLDTRIGGERMANAGER_Init()

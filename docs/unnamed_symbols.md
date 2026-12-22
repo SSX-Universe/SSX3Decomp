@@ -53,6 +53,13 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
+- `D_0050A08C`, `D_0050A090`, `D_0050A094` (int, decoder/ps2/gethdr): three words of the MPEG decoder's .bss between `ld` and `True_Framenum`; no decompiled code uses them, and the reference decoder's globals in that place have no PS2 user to match them to (2026-12-22).
+- `D_00515D24` (unsigned int, snd/mix/smixer): the word after `sndmix` in the mixer's .bss; unused by decompiled code (2026-12-22).
+- `D_005371D0` (tKbRead[8], online/usbkeyboard): the read blocks cUsbKeyboard hands UsbKbdInit, one per keyboard; retail has it among the commons (0x528 bytes up to the next symbol, so it may be a larger object) (2026-12-22).
+- `D_00508F58` (unsigned int, world/chunkresolve): the script id of cChunkResolve's static colliderecord (colliderecord + 8), a data symbol of its own in retail: the constructor's store addresses it separately (writing the field instead loses the match). Not defined in the C++ build, since it lies inside colliderecord (2026-12-22).
+- `D_004A5B10` (unsigned char[2], lib/usbkbd/usbkbd): UsbKbdGetKeyText's result buffer, a small common (2026-12-22).
+- `D_004A4C08` (tAnimID, ai unity): the ai unity build's own copy of the header static kAnimIDInvalid (all_in_one_ai's static initialiser sets it up at gp+0x1B18); riderevent and wipeoutcontrol read it. Not defined in the C++ build: it is a file static of the unity unit (2026-12-22).
+- `D_004A5268`, `D_004A5270`, `D_004A5278` (tWorldPainterRegionType, sound unity): the sound unity build's copies of worldpainterquery.h's kWPR_MusicTrigger, kWPR_Mix and kWPR_Ambience (all_in_one_sound's static initialiser func_002B8818 sets them up); cSSXAudio reads them. Not defined in the C++ build, for the same reason (2026-12-22).
 
 
 | # | Symbol | Address | Seen in | Note |

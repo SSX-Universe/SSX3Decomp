@@ -48,8 +48,11 @@ extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSiz
 extern int (*snddtsinit)(int mode, int quality, char* state);
 extern int (*snddtsencode)(int* data, int output, char* work);
 
-extern tUnknown0050AC68* snddtsbitpos;
-extern tUnknown0050AC6C* snddtsstate;
+// The unit's .bss (retail has both in it, at 0x0050AC68 and 0x0050AC6C, so they are file statics).
+#ifdef SKIP_ASM
+static tUnknown0050AC68* snddtsbitpos;
+static tUnknown0050AC6C* snddtsstate;
+#endif
 // The encoder's tables (in .data: DTSENC_init rewrites snddtsbandlevels).
 float snddtsbandcos[24] = {
     0.500150621f, 0.501358449f, 0.50378871f, 0.507471144f, 0.51245147f, 0.518792689f, 0.526577294f, 0.535909832f,

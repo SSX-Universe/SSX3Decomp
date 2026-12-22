@@ -119,6 +119,8 @@ char D_004A2AA0[] = "|";
 char D_004A2AA8[] = ".cam";
 #endif
 
+tPauseState cPauseState::Stack[8];
+
 INCLUDE_ASM("main/game", __12cGameViewManUi);
 #ifdef SKIP_ASM
 // Makes the players' cameras; split screen draws less far.

@@ -9,7 +9,7 @@ namespace Snd {
 // The heap, output mode and heap size Snd::System keeps (PSP names).
 void* pheap = 0;
 OutputMode outputmode = OUTPUTMODE_PROLOGIC2;
-extern int heapsize; // .bss
+int heapsize;
 } // namespace Snd
 
 INCLUDE_ASM("snd/cmn/ssys", SetMaxBanks__Q23Snd6Systemi);
@@ -590,11 +590,9 @@ Snd::Result Snd::System::Init(const int headerversion)
 
 INCLUDE_ASM("snd/cmn/ssys", IsInited__Q23Snd6System);
 #ifdef SKIP_ASM
-extern signed char D_0050AA5C[];
-
 bool Snd::System::IsInited()
 {
-    return D_0050AA5C[0] == 1;
+    return sndgs.installed == 1;
 }
 #endif
 

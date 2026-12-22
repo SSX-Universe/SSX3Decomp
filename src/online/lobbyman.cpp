@@ -31,7 +31,9 @@
 // Data of this unit returned by address (unnamed; see docs/unnamed_symbols.md).
 extern unsigned int gLobbyServerAddress; // the lobby server's address when it is given directly (unnamed)
 extern int gRankListChannelBase; // added to 4 for the CHAN field of a rank list request (unnamed)
-extern float gChallengeLockTimer; // unnamed; set to 21 when a "lockChal" goes out
+#ifdef SKIP_ASM
+float gChallengeLockTimer; // unnamed; set to 21 when a "lockChal" goes out
+#endif
 extern float kLobbyTimeoutBroadband; // 60: the connection timeout on broadband (unnamed)
 extern float kLobbyTimeoutDefault; // 180: the timeout otherwise (unnamed)
 extern float kNetworkLatency; // 1/60: the race latency (unnamed)

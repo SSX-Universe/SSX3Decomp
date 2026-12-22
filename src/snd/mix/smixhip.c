@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("snd/mix/smixhip", MIX_sethighpass);
 #ifdef SKIP_ASM
@@ -20,7 +21,6 @@ typedef struct {
     char Unknown1B[0x105];
 } tHighpassNode;
 
-extern tMixVoice* D_00515D1C; // the mixer's voices
 extern unsigned short D_0050A912;    // the output rate
 
 void* SNDMEMI_allocz__Fi(int size);
@@ -39,7 +39,7 @@ void MIX_sethighpass(int voice, int cutoff)
     tMixVoice* voiceState;
     char* buf;
 
-    voiceState = D_00515D1C + voice;
+    voiceState = (tMixVoice*)sndmix.smv + voice;
     if (cutoff > 0) {
         if ((char*)voiceState->phps == 0) {
             tHighpassNode* node = (tHighpassNode*)SNDMEMI_allocz__Fi(0x120);

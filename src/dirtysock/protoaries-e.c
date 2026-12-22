@@ -38,15 +38,17 @@ int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int ar
 void* RpcAlloc(int size);
 void NetFree(void* ptr);
 
-// The call headers, one per command.
-extern int _ProtoAries_CreateCall[]; // descriptive name
-extern int _ProtoAries_DestroyCall[]; // descriptive name
-extern int _ProtoAries_ListenCall[]; // descriptive name
-extern int _ProtoAries_UnlistenCall[]; // descriptive name
-extern int _ProtoAries_StatusCall[]; // descriptive name
-extern int _ProtoAries_SendCall[]; // descriptive name
-extern int _ProtoAries_PeekCall[]; // descriptive name
-extern int _ProtoAries_RecvCall[]; // descriptive name
+// The call headers, one per command (the unit's .bss).
+#ifdef SKIP_ASM
+static int _ProtoAries_CreateCall[4]; // descriptive name
+static int _ProtoAries_DestroyCall[4]; // descriptive name
+static int _ProtoAries_ListenCall[4]; // descriptive name
+static int _ProtoAries_UnlistenCall[4]; // descriptive name
+static int _ProtoAries_StatusCall[4]; // descriptive name
+static int _ProtoAries_SendCall[4]; // descriptive name
+static int _ProtoAries_PeekCall[4]; // descriptive name
+static int _ProtoAries_RecvCall[4]; // descriptive name
+#endif
 extern char D_004A4BB8[]; // "" for an empty payload
 
 #define GET16(p) (((p)[0] << 8) | (p)[1])

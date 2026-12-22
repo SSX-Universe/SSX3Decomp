@@ -9,11 +9,13 @@
 
 // The inputs BuildDepthFogTable last built each view's table from; it returns early when none has changed.
 extern int gGlowFogTableBuilt[2];   // 1 once the view's table has been built
-extern int gGlowNearIndex[2];   // near index
-extern int gGlowFarIndex[2];   // far index
-extern int gGlowFogColour[2];   // fog colour (red, green, blue bytes)
-extern int gGlowFogExponent[2];   // exponent
-extern float gGlowFogDensity[2]; // density
+#ifdef SKIP_ASM
+int gGlowNearIndex[2];   // near index
+int gGlowFarIndex[2];   // far index
+int gGlowFogColour[2];   // fog colour (red, green, blue bytes)
+int gGlowFogExponent[2];   // exponent
+float gGlowFogDensity[2]; // density
+#endif
 
 // exp(x) as its Taylor series up to x^7. No PSP counterpart; retail evaluates the fog falloff this way
 // (bulletin 388).
@@ -140,7 +142,7 @@ void cPS2GraphicsMan::CopyFogSettings(int index)
 
 INCLUDE_ASM("render/ps2glow", QueueDepthFogPass__15cPS2GraphicsManiPPUlPPc);
 #ifdef SKIP_ASM
-extern char gDepthFogTables[]; // the depth fog tables, 1KB per view
+char gDepthFogTables[0x800]; // the depth fog tables, 1KB per view
 
 // Ported from DevvyDont's queueDepthFogPass.
 void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char** upload)

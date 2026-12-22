@@ -3,7 +3,11 @@
 #include "sndblkdecf.h"
 #include <string.h>
 
-extern unsigned char D_0050AA62;  // in sndgs (0x17A): the CPU byte the decoders get
+// The software mixer's state (PSP name), and the fast RAM MIX_create leaves over, right after it in retail's
+// .bss (unnamed).
+SNDMIXSTATE sndmix;
+unsigned int D_00515D24;
+
 extern float sndfx[];         // the effect send buffer
 
 INCLUDE_ASM("snd/mix/smixer", MIXI_interpolateto0__FPfT0);
@@ -295,7 +299,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         upip.totalframes = totalframes;
         upip.sustainstart = sustainstart;
         upip.sustainend = sustainend;
-        upip.cpu = D_0050AA62;
+        upip.cpu = sndgs.Unknown17A;
         upip.voice = voice;
         psmv->pups->restorefn = 0;
         psmv->pups->priority = 0xF0;

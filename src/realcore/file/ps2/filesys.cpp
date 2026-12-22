@@ -6,6 +6,12 @@
 #include "synctask.h"
 #include "thread.h"
 
+// The file system's state and memory (PSP names), and the current directory, which retail's .bss has right after
+// them (0x00519AB0 to 0x00519BF0; filedev uses it).
+FILE_FILEDEVICE gFileDevice;
+char* pFileDeviceMem[2];
+char currentdirectory[256];
+
 // This unit's .data: the disc path prefix FILESYS_setcurrentpath recognises, and the next operation number (1 to
 // 0xFFFFF; opcount, reserveop's static in the PSP build and filesys.cpp's in the MOH GC symbols).
 const char* hostroot[1] = { "cd:" };
@@ -249,9 +255,6 @@ INCLUDE_RODATA("realcore/file/ps2/filesys", D_00495D28);
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_completeop);
 #ifdef SKIP_ASM
-// The operation table (unnamed global), declared without a size so it is reached by its address, not $gp.
-extern FILEOPERATION_def* D_00519AD8[];
-
 void freehandle(HANDLE_def* handle);
 void freeop(FILEOPERATION_def* fop);
 
@@ -260,7 +263,7 @@ void freeop(FILEOPERATION_def* fop);
 // addbig frees its handle.
 int FILESYS_completeop(int op)
 {
-    FILEOPERATION_def* fop = &D_00519AD8[0][((OP_def*)&op)->sep.index];
+    FILEOPERATION_def* fop = &gFileDevice.oplist[((OP_def*)&op)->sep.index];
     int result = 0;
     switch (fop->status) {
     case 0:
@@ -847,9 +850,6 @@ void FILE_printinfo() {}
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);
 #ifdef SKIP_ASM
-// The added big files (unnamed; 0x34 into the file system's state).
-extern FILEBIG_def* D_00519AE4;
-
 // Finds a file without queueing an operation and stores its size in info. The name is either a plain file, which
 // is looked for on the device (when flags has bit 0) and then in the added big files, or "big|member" (or
 // "|member" for any big file). Returns 1 if it was found.
@@ -893,7 +893,7 @@ int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, tFileInfo* info
         return found;
     }
     if (type & 6) {
-        big = D_00519AE4;
+        big = gFileDevice.bigfilelist;
         while (big != 0 && !found) {
             if ((type & 4) && strcmp(big->handle->name, bigName) != 0) {
                 big = big->next;
@@ -950,17 +950,14 @@ FILEOPERATION_def* reserveop()
 }
 #endif
 
-// The file system's mutex (D_00519AC4), declared without a size so it is reached by its address, not $gp.
-extern MUTEX D_00519AC4[];
-
 INCLUDE_ASM("realcore/file/ps2/filesys", freeop__FP17FILEOPERATION_def);
 #ifdef SKIP_ASM
 // Clears the operation so it can be reserved again (reserveop).
 void freeop(FILEOPERATION_def* fop)
 {
-    MUTEX_lock(D_00519AC4);
+    MUTEX_lock(&gFileDevice.mutex);
     MEM_fill(fop, 0, sizeof(FILEOPERATION_def));
-    MUTEX_unlock(D_00519AC4);
+    MUTEX_unlock(&gFileDevice.mutex);
 }
 #endif
 
@@ -993,8 +990,8 @@ INCLUDE_ASM("realcore/file/ps2/filesys", freehandle__FP10HANDLE_def);
 // Returns a handle to the pool by clearing it.
 void freehandle(HANDLE_def* handle)
 {
-    MUTEX_lock(D_00519AC4);
+    MUTEX_lock(&gFileDevice.mutex);
     MEM_fill(handle, 0, sizeof(HANDLE_def));
-    MUTEX_unlock(D_00519AC4);
+    MUTEX_unlock(&gFileDevice.mutex);
 }
 #endif

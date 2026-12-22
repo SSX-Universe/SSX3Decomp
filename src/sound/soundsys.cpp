@@ -33,6 +33,10 @@ extern char D_00483288[];
 const char* kpSpeechConfigFilename = D_00483288 + 0x10;
 cSpeechSys* gpSpeechSys = 0;
 
+// The music streams' players and banks.
+tPathPlayer* gMusicStreamSlots[24];
+tPathBank gMusicBanks[24];
+
 INCLUDE_ASM("sound/soundsys", __9cSoundSys14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 cSoundSys::cSoundSys(eSOUNDDEF_MODE audioMode)

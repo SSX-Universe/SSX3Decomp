@@ -16,6 +16,8 @@ int availablefilesystems = 0;
 int hostreadpos = 0;
 const char* REAL_filedevice = "host0:"; // PSP name (filevars.cpp there: "host1:", read by FILESYS_getopts)
 int D_00450C54 = 0; // unreferenced
+// The host read FILEDEV_readexec runs (its .bss, at 0x00519C20).
+volatile FILEDEV_READREQ gReadRequest;
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
 #ifdef SKIP_ASM

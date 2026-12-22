@@ -77,18 +77,21 @@ typedef struct {
     /* 0x3C */ char* Buffer; // the sector buffer
 } tCdState;
 
-extern tCdState gDiscState;
+tCdState gDiscState; // the CD file system state (bx/ps2main reads its flags)
 tCdOptions cdoptions = { "", 0x100, 0, 0 };
 tCdFile* cdfilelist = 0;       // the raw file list
 unsigned int cdnumfiles = 0;   // the number of files in it
 int hashseed = 0x1505;       // the first hash seed (PSP name: UMDVD_init's, same value)
-extern char cdsectorbuffer[];  // the sector buffer
-extern char cdcurrentpath[];   // the path the directory walk is at
-extern int hashcollision;     // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
+// The unit's .bss (0x00519C80 to 0x0051ED84), in retail's order.
+#ifdef SKIP_ASM
+static char cdsectorbuffer[0x800] __attribute__((aligned(64)));  // the sector buffer
+static char cdcallbackstack[0x800]; // descriptive name: the callback thread's stack
+static char cdreaderstack[0x4000];  // descriptive name: the reader thread's stack
+static char cdcurrentpath[0x100];   // the path the directory walk is at
+static int hashcollision;           // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
+#endif
 extern char D_00495DE0[];      // "Named Dir"
 extern char D_00495DF0[];      // "/"
-extern char cdcallbackstack[];      // descriptive name: the callback thread's stack
-extern char cdreaderstack[];      // descriptive name: the reader thread's stack
 extern int D_004A30F0[];       // the global pointer
 
 // realmem.h and synctask.h are C++-only for now.

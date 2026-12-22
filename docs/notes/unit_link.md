@@ -155,6 +155,20 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
   the place it would have in that range stays there even when the code refers to another copy. pyelftools leaves
   the MIPS special section indices (0xFF03 small common) as numbers; `data_reloc_check.Obj` names them (the
   IndexError on camera/race/racealgorithms).
+- **Symbol assignments** (2026-12-22, defining the zero-initialised variables): a line `<unit> =<symbol> <address>`
+  assigns the symbol outright in the linker script (`"name" = 0xADDR;`, next to the PROVIDE lines, which it
+  replaces for that name). `unit_link_place.py` writes one per symbol when an object has more than one common of a
+  kind (C globals in retail's common area: dirtysock/rpc-e's `_Rpc_b*`, lib/ioprpc's `_IopRpc_bUp`/`_IopRpc_pRecv`;
+  C++ POD class statics: bx/memblockman's pools). A reference to a common goes through its symbol, and bss holds no
+  bytes, so the assignment is all the link needs. It doesn't work for a `.sbss`/`.bss` variable, global or not: the
+  assembler turns the references to it into section-relative ones, so its section needs its retail base, and its
+  variables must be laid out as in retail (a variable retail has apart, among the commons, goes in another unit:
+  render/bxps2ds's mTexStats is defined in render/bxps2tex).
+- **Zero-initialised variables and the INCLUDE_ASM build**: a definition outside `#ifdef SKIP_ASM` lands in the
+  INCLUDE_ASM object too, which the PAL builds (and the NTSC build, for units not linked from C++) link. A global
+  whose retail name is in config/undefined_syms_auto.txt (all the retail `.bss` ones) is assigned there, so it may
+  stay outside; a file static (the asm's references become section-relative) and a gp-addressed global that only
+  has a PROVIDE (most `.sbss` names and small commons) go under `#ifdef SKIP_ASM`.
 
 With an empty list nothing changes: the default build is the same as before.
 

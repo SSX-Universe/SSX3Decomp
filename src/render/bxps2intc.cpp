@@ -5,6 +5,8 @@
 #define VIF1_STAT (*reinterpret_cast<int*>(0x10003C00))
 #define VIF1_FBRST (*reinterpret_cast<volatile int*>(0x10003C10))
 
+cPS2IntC gPS2IntC;
+
 INCLUDE_ASM("render/bxps2intc", addHandlers__8cPS2IntC);
 #ifdef SKIP_ASM
 void cPS2IntC::addHandlers()

@@ -13,6 +13,11 @@
 #include "be/beintreward.h"
 #include "be/berules.h"
 #include "be/beintbagt.h"
+#include "be/be.h"
+#include "be/beintnetwork.h"
+#include "be/beintoption.h"
+#include "be/beintplayer.h"
+#include "be/beintstat.h"
 
 INCLUDE_ASM("be/all_in_one_be", func_0015AFE8__FPCce);
 #ifdef SKIP_ASM
@@ -39,6 +44,28 @@ cBERewardDB cBELibrary::rewardDB;
 cBEUserAwards cBELibrary::userAwards;
 cBERules gBERules; // PSP name; its constructor resets the rules
 #endif
+
+// The back end's plain-data statics: retail has them as commons (the area after the Sony libraries), so the be
+// unity build, whose tail this file is, defines them; listed in retail's address order.
+cBERaceDB cBELibrary::raceDB;
+tBEGrabPointsDB cBELibrary::grabPointsDB[85];
+cBEState* cBE::aBEState[3];
+tBERuleOptionDB cBERules::mRules;
+tBEStatDefault cBELibrary::statDefault[10];
+tBECharacterDB cBELibrary::characterDB[10];
+// The working copy of every career's trick table choices (the real name isn't known; retail has it among the
+// commons, so it may have been a class static).
+tBEBAGTData gBAGTChoices[3][10];
+cBEPlayerDB cBENetworkInterface::BackupPlayerDB[6];
+tBENetworkDB cBENetworkInterface::networkOpt;
+cBEPlayerDB cBENewPlayerInterface::tempPlayers[6];
+tBENetworkDB cBELibrary::networkDB;
+tBEStatDB cBEStatInterface::currentStat[3][10];
+tBEOptionDB cBEOptionInterface::mOption;
+tBEOptionDB cBELibrary::optionDB;
+cBEPlayerDB cBELibrary::playerDB[6];
+cBERaceDB cBENewRaceInterface::newRace;
+tBEHighScore cBELibrary::highScores[26][5];
 
 #include "worldpainter/worldpainterquery.h"
 

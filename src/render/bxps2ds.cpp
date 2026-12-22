@@ -225,7 +225,7 @@ void cGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
 #endif
 
 // Where closeList builds the tags of a list sent as a DMA subroutine (no source name).
-extern unsigned long gGSPacketCall[];
+unsigned long gGSPacketCall[30];
 
 INCLUDE_ASM("render/bxps2ds", closeList__9cGSPacketRPUli);
 #ifdef SKIP_ASM
@@ -713,7 +713,7 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
 
 INCLUDE_ASM("render/bxps2ds", RadixSortSlots__16cPS2DeferManager);
 #ifdef SKIP_ASM
-extern tDeferSortSlot temparray[]; // the radix sort's second buffer (July 17 assert "dst == temparray")
+tDeferSortSlot temparray[1024]; // the radix sort's second buffer (July 17 assert "dst == temparray")
 
 // Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
 void cPS2DeferManager::RadixSortSlots()

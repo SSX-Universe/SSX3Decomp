@@ -3,6 +3,9 @@
 #include "stream.h"
 #include <string.h>
 
+// The stream table, indexed by handle (PSP name; 32 entries in retail's .bss).
+SNDSTREAMCHANNEL* sndss[32];
+
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_startstream);
 #ifdef SKIP_ASM
 void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream)

@@ -2,7 +2,7 @@
 #include "snd.h"
 
 // The generator's six state words (PSP name), and the six constants the seed is added to (unnamed).
-extern unsigned int SNDIrandseed[6];
+unsigned int SNDIrandseed[6];
 unsigned int SNDIrandseedorig[6] = { 0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x0702C49C, 0x9E353F7D, 0x6FDF3B64 };
 
 INCLUDE_ASM("snd/cmn/srandom", SNDI_randomseed__FUi);

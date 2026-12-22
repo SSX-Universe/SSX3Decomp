@@ -18,9 +18,12 @@ typedef struct SocketLookupT {
     int iRef; // 0x58: the IOP side's lookup
 } SocketLookupT;
 
-extern RpcCallT _ProtoName_FreeCall; // _SocketLookupFree's binding (descriptive name)
-extern RpcCallT _ProtoName_DoneCall; // _SocketLookupDone's binding (descriptive name)
-extern RpcCallT _ProtoName_LookupCall; // _SocketLookup's binding (descriptive name)
+// The unit's .bss, in retail's order.
+#ifdef SKIP_ASM
+static RpcCallT _ProtoName_DoneCall; // _SocketLookupDone's binding (descriptive name)
+static RpcCallT _ProtoName_FreeCall; // _SocketLookupFree's binding (descriptive name)
+static RpcCallT _ProtoName_LookupCall; // _SocketLookup's binding (descriptive name)
+#endif
 int _SocketLookupDone(HostentT* pHost);
 void _SocketLookupFree(HostentT* pHost);
 void* RpcAlloc(int size);

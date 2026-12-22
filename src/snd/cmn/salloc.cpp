@@ -2,6 +2,8 @@
 #include "snd.h"
 
 int lasthandle = 0;
+// The channels SNDVOICEI_alloc has picked so far (PSP name and size).
+short sndvoicereserved[6];
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_isreserved__Fii);
 #ifdef SKIP_ASM

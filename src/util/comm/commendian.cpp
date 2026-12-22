@@ -223,7 +223,7 @@ int get_char(char** stream, char& value)
 #endif
 
 // The buffer a string is read into before it is copied.
-extern char gStringReadBuffer[1000];
+char gStringReadBuffer[1000];
 
 INCLUDE_ASM("util/comm/commendian", get_string__FPPcRPc);
 #ifdef SKIP_ASM
