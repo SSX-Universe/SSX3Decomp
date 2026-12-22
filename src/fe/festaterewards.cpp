@@ -88,6 +88,38 @@ char D_004A2018[] = "toys";
 char D_004A2020[] = "%d / %d";
 #endif
 
+#ifdef SKIP_ASM
+const char* kGalleryIconNames[4][8] = {
+    {"ic_0_0", "ic_0_1", "ic_0_2", "ic_0_3", "ic_0_4", "ic_0_5", "ic_0_6", "ic_0_7"},
+    {"ic_1_0", "ic_1_1", "ic_1_2", "ic_1_3", "ic_1_4", "ic_1_5", "ic_1_6", "ic_1_7"},
+    {"ic_2_0", "ic_2_1", "ic_2_2", "ic_2_3", "ic_2_4", "ic_2_5", "ic_2_6", "ic_2_7"},
+    {"ic_3_0", "ic_3_1", "ic_3_2", "ic_3_3", "ic_3_4", "ic_3_5", "ic_3_6", "ic_3_7"},
+};
+const char* kGalleryBackgroundNames[4][8] = {
+    {"bg_0_0", "bg_0_1", "bg_0_2", "bg_0_3", "bg_0_4", "bg_0_5", "bg_0_6", "bg_0_7"},
+    {"bg_1_0", "bg_1_1", "bg_1_2", "bg_1_3", "bg_1_4", "bg_1_5", "bg_1_6", "bg_1_7"},
+    {"bg_2_0", "bg_2_1", "bg_2_2", "bg_2_3", "bg_2_4", "bg_2_5", "bg_2_6", "bg_2_7"},
+    {"bg_3_0", "bg_3_1", "bg_3_2", "bg_3_3", "bg_3_4", "bg_3_5", "bg_3_6", "bg_3_7"},
+};
+const char* kPeakRoomTextModelNames[6] = {"txtmdl_0", "txtmdl_1", "txtmdl_2", "txtmdl_3", "txtmdl_4", 0};
+const char* kPeakRoomTextBlockNames[6] = {
+    "0text blocks", "1text blocks", "2text blocks", "3text blocks", "4text blocks", 0,
+};
+const char* kPeakRoomModelNames[6] = {"mdl_0", "mdl_1", "mdl_2", "mdl_3", "mdl_4", 0};
+const char* kPeakRoomModelBackNames[6] = {"mdl_back0", "mdl_back1", "mdl_back2", "mdl_back3", "mdl_back4", 0};
+const char* kPeakRoomCheckNames[6] = {"1check", "2check", "3check", "4check", "5check", 0};
+const char* kPeakRoomNoCheckNames[10] = {
+    "1nocheck", "2nocheck", "3nocheck", "4nocheck", "5nocheck", 0, "trph_race", "trph_freestyle", "trph_explore",
+    "trph_earn",
+};
+const char* kPeakRoomEventNames[4] = {"race", "freestyle", "explore", "earnings"};
+const char* kPeakRoomTrophyNames[4] = {"trph_race", "trph_freestyle", "trph_explore", "trph_earn"};
+const char* kTrophyRoomTrophyNames[6] = {"trophy", "event_0", "event_1", "event_2", "event_3", "event_4"};
+const char* kTrophyRoomTextBlockNames[6] = {
+    "0text blocks", "1text blocks", "2text blocks", "3text blocks", "4text blocks", "5text blocks",
+};
+#else
+// The asm build has the strings in .rodata and small data (fe/fefullkeyboard's and the guarded block above).
 extern char D_004A1CE0[];
 extern char D_004A1CE8[];
 extern char D_004A1CF0[];
@@ -219,6 +251,7 @@ const char* kPeakRoomEventNames[4] = {D_004A1F98, D_00467628, D_004A1FA0, D_0046
 const char* kPeakRoomTrophyNames[4] = {D_004675E8, D_004675F8, D_00467608, D_00467618};
 const char* kTrophyRoomTrophyNames[6] = {D_004A1FB8, D_004A1FC0, D_004A1FC8, D_004A1FD0, D_004A1FD8, D_004A1FE0};
 const char* kTrophyRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, D_00467528, D_00467538, D_004676B8};
+#endif
 
 INCLUDE_ASM("fe/festaterewards", getNumMedals__Fii);
 #ifdef SKIP_ASM
@@ -227,8 +260,6 @@ extern tEventLocationInfo gMedalsInfo[3][4][5];
 extern tARGB gSelectedColour;
 // The tint given to the icons of a gallery row (PSP name).
 extern tARGB gUnselectedColour;
-// A format string retail loads by absolute address (it is the single conversion for the dollar string).
-extern char D_004A1EE0[];
 
 int getNumMedals(int a, int b)
 {
@@ -312,7 +343,7 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
         unsigned short string[104];
         unsigned short value[104];
         unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_CMNYouEarnedNum"));
-        sprintf(value, D_004A1EE0, getDollarString(money));
+        sprintf(value, "%S", getDollarString(money));
         if (format) {
             sprintf(string, format, value);
             text->setUnicodeString(string);
@@ -727,25 +758,12 @@ INCLUDE_RODATA("fe/festaterewards", D_00466F30);
 
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__25cFEStateRewardGalleryBaseP8cUIThing);
 #ifdef SKIP_ASM
-// Strings retail loads by absolute address because they belong to other units or to .sdata: the menu
-// widget's name, the reward name captions, "%d", "slash", "/" and the empty string.
-extern const char D_0045DB90[];
-extern const char D_00466210[];
-extern const char D_00466228[];
-extern const char D_00466240[];
-extern const char D_00466258[];
-extern const char D_00466270[];
-extern const char D_00466288[];
-extern char D_004A1EE8[];
-extern char D_004A1EF0[];
-// The help text widget name (helptext).
-extern const char D_00460488[];
 // The widget names of the gallery's icons and their backgrounds, by row and column.
 
 void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
 {
     unsigned int name = pWidget->getHashName();
-    if (name == GetHashValue32(D_00460488)) {
+    if (name == GetHashValue32("helptext")) {
         mpHelpText = static_cast<cUIText*>(pWidget);
         pWidget->setVisible(false);
     } else if (name == GetHashValue32("arrow_up")) {
@@ -765,9 +783,9 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
         char value[16];
         sprintf(value, "%d", mNumUnlockedRewards);
         mpNumRewards->setAsciiString(value);
-    } else if (name == GetHashValue32(D_004A1EE8)) {
-        static_cast<cUIText*>(pWidget)->setAsciiString(D_004A1EF0);
-    } else if (name == GetHashValue32(D_0045DB90)) {
+    } else if (name == GetHashValue32("slash")) {
+        static_cast<cUIText*>(pWidget)->setAsciiString("/");
+    } else if (name == GetHashValue32("Menu0000")) {
         mpMenu = pWidget;
     } else if (name == GetHashValue32("Poster icon")) {
         cUIIcon* icon = static_cast<cUIIcon*>(pWidget);
@@ -816,17 +834,17 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
     } else if (name == GetHashValue32("reward name colon")) {
         cUIText* text = static_cast<cUIText*>(pWidget);
         if (mRewardType == 3) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466210));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPosterColon"));
         } else if (mRewardType == 4) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466228));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCardColon"));
         } else if (mRewardType == 5) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466240));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNArtColon"));
         } else if (mRewardType == 6) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466258));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNVideoColon"));
         } else if (mRewardType == 7) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466270));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNToyColon"));
         } else if (mRewardType == 8) {
-            text->setUnicodeStringByID(GetHashValue32(D_00466288));
+            text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCheatCharColon"));
         }
     } else if (name == GetHashValue32("reward name")) {
         mpRewardNameText = static_cast<cUIText*>(pWidget);
@@ -2181,11 +2199,6 @@ void cFEStateMountainRoom::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__20cFEStateMountainRoomP8cUIThing);
 #ifdef SKIP_ASM
-// The widget names "Front" and "peak1" to "peak3", loaded by absolute address.
-extern char D_004A1F20[];
-extern char D_004A1F28[];
-extern char D_004A1F30[];
-extern char D_004A1F38[];
 
 void cFEStateMountainRoom::onWidgetCreate(cUIThing* widget)
 {
@@ -2195,7 +2208,7 @@ void cFEStateMountainRoom::onWidgetCreate(cUIThing* widget)
     } else if (name == GetHashValue32("Group peak pass")) {
         mpPassGroup = widget;
         widget->setVisible(false);
-    } else if (name == GetHashValue32(D_004A1F20)) {
+    } else if (name == GetHashValue32("Front")) {
         mpPassFrontGroup = widget;
         widget->setVisible(false);
     } else if (name == GetHashValue32("peak pass")) {
@@ -2267,13 +2280,13 @@ void cFEStateMountainRoom::onWidgetCreate(cUIThing* widget)
         widget->setVisible(false);
     } else if (name == GetHashValue32("Peak pass text")) {
         widget->setMiscData(0);
-    } else if (name == GetHashValue32(D_004A1F28)) {
+    } else if (name == GetHashValue32("peak1")) {
         widget->setMiscData(1);
-    } else if (name == GetHashValue32(D_004A1F30)) {
+    } else if (name == GetHashValue32("peak2")) {
         widget->setMiscData(2);
-    } else if (name == GetHashValue32(D_004A1F38)) {
+    } else if (name == GetHashValue32("peak3")) {
         widget->setMiscData(3);
-    } else if (name == GetHashValue32(D_00460488)) {
+    } else if (name == GetHashValue32("helptext")) {
         mpHelpText = static_cast<cUIText*>(widget);
         widget->setVisible(false);
     }
@@ -2538,9 +2551,6 @@ void cFEStatePeakRoom::onCreateScreen()
 
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__16cFEStatePeakRoomP8cUIThing);
 #ifdef SKIP_ASM
-// The widget names "check" and "nocheck", loaded by absolute address.
-extern char D_004A1FA8[];
-extern char D_004A1FB0[];
 // The widget names of the four trophy rows and of their icons.
 // The widget names of the five medal rows: backgrounds, medals, texts, text blocks, check and cross marks.
 
@@ -2557,11 +2567,11 @@ void cFEStatePeakRoom::onWidgetCreate(cUIThing* widget)
             text->setUnicodeStringByID(GetHashValue32("kT_Peak1name"));
         }
     }
-    if (name == GetHashValue32(D_004A1FA8)) {
+    if (name == GetHashValue32("check")) {
         mpCheckElem = static_cast<cUIIcon*>(widget)->mpTextureElem;
-    } else if (name == GetHashValue32(D_004A1FB0)) {
+    } else if (name == GetHashValue32("nocheck")) {
         mpNoCheckElem = static_cast<cUIIcon*>(widget)->mpTextureElem;
-    } else if (name == GetHashValue32(D_00460488)) {
+    } else if (name == GetHashValue32("helptext")) {
         mpHelpText = static_cast<cUIText*>(widget);
         widget->setVisible(false);
     } else {
@@ -2788,18 +2798,15 @@ void cFEStateTrophyRoom::onGainFocus(cUIState* state)
 
 INCLUDE_ASM("fe/festaterewards", onWidgetCreate__18cFEStateTrophyRoomP8cUIThing);
 #ifdef SKIP_ASM
-// The widget names "bitmap" and "stats", loaded by absolute address.
-extern char D_004A1FE8[];
-extern char D_004A1FF0[];
 // The names of the title row and the five event rows, and of their "<n>text blocks" backgrounds.
 
 void cFEStateTrophyRoom::onWidgetCreate(cUIThing* widget)
 {
     unsigned int name = widget->getHashName();
-    if (name == GetHashValue32(D_004A1FE8)) {
+    if (name == GetHashValue32("bitmap")) {
         mpBigIcon = static_cast<cUIIcon*>(widget);
         updateBigArt(mCurSelection);
-    } else if (name == GetHashValue32(D_004A1FF0)) {
+    } else if (name == GetHashValue32("stats")) {
         mpStats = static_cast<cUIText*>(widget);
         widget->setVisible(false);
     } else if (name == GetHashValue32("screentitle")) {

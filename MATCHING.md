@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Render` | Matching | 100.00% | 1248 |
 | `cBXLoadIndicator::Show(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 24 |
 | `cBXLoadIndicator::Hide(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 40 |
-| `cOVStateHUD1P::onRender2D` | Partial | 94.73% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 94.71% | 19712 |
 
 ### `fe/ovstatelodge`
 

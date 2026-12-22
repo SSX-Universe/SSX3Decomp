@@ -940,3 +940,14 @@ PSP map and DWARF, the July 17 asserts and strings and its kick routine were che
 - `func_003673D0__10cPS2TexMan` (render/bxps2tex) and `func_00361F90__8cPS2IntC` (render/bxps2intc): empty in retail and in the July 17 build; `cPS2GraphicsMan::DrawFrame` calls both at the end of the frame. The PSP DrawFrame/SyncFrame have no counterpart call.
 - VU1 microprogram addresses still named `D_`: `D_0` (draw types 4 and 5: the particle and snow flake programs both start at 0), `D_70`/`D_80` (draw type 7: the character model calls; splat also uses these two for every other 0x70/0x80 `%lo` in the game), `D_408` (snow fluffs, also a data word in 352538.data), `D_2320`/`D_2358` (the grid mesh and world instance chains, shared with world/ps2chunkresolve). They aren't real labels in retail but numbers in VU1 micro memory, so a name for one would also land on unrelated uses. The ones used only by ps2graphicsman are now `Vu1...Entry` (descriptive).
 - Literal pools of the unmatched ps2graphicsman functions (will become string or array literals): `D_00492878` ("PS2GraphicsMan", construct), `D_00492888` ("DEFER MAN", Init), `D_00492898` (Init's dither table), `D_004928D8` ("cPS2GridMesh"), `D_004928E8` ("%dx%dx%d (%.2fk)", EnumerateDisplayModes), `D_00492DB0` (the double 1/ln 2, AddTexture), `D_00492E18` ("GridMeshMem", the cPS2GridMesh constructor). `D_0044B960` is 24 unreferenced zero words after modes.
+
+## fe: strings that stay named arrays in the C++ build (2026-12-22, data helper)
+
+Retail reads these as globals (gp-relative, or absolute with no relocation splat could label), so the C++ build defines
+them under their `D_` names instead of using literals. All are strings of the front-end unity units.
+
+- `D_004A1390` (" ", fe/all_in_one_fe, SKIP_ASM): the first unity unit's copy of fe/ovstates.h's " "; fe/festatenetmainmenu reads it gp-relative.
+- `D_0046E340` ("finishov", fe/ovstateeventresults, SKIP_ASM): the finish screens' hash name, used by the header's inline constructors.
+- `D_004A2570`, `D_004A2578` ("up", "down", fe/ovstaterewardslist, defined at the end of the file): the reward list's arrow widgets.
+- `D_004A25F8`, `D_004A2600` ("pghl", "ehl", fe/ovstatemap, defined at the end of the file): the map's highlight widgets.
+- `D_0046F598` to `D_0046F808` and `D_004A2448` to `D_004A2460` (fe/ovstatenewrecord, SKIP_ASM): the pause menu's option, help and icon names that fe/ovstatepause's tables point at (literals of those tables in retail, interleaved with fe/ovstatenewrecord's strings).

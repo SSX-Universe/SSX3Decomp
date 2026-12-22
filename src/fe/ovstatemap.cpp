@@ -40,23 +40,14 @@
 #include "main/gamemodeman.h"
 #include "realmem.h"
 
-extern char D_004A26E8[]; // the transport overlay's screen name
 // The unhighlighted pair of the map screen's text colours (shared with cOVState_MAP); the real names aren't known.
 extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
 extern const tARGB kMAPCOLOR_REGULAR;
 extern const tARGB kMAPCOLOR_HIGHLIGHTED; // the highlighted text colour
 extern cUISoundInterface gUISoundNull; // the silent default sound interface
-extern char D_004A25F8[]; // "pghl", the peak goal highlight
+extern char D_004A25F8[]; // "pghl", the peak goal highlight (defined at the end of this file)
 extern char D_004A2600[]; // "ehl", the event highlight
 
-extern char D_00471348[];
-extern char D_00471358[];
-extern char D_004713F0[];
-extern char D_00471400[];
-extern char D_00471410[];
-extern char D_00471438[];
-extern char D_00471448[];
-extern char D_00471478[];
 #ifdef SKIP_ASM
 // .sdata just before this file's piece in retail: it stays in the asm piece, because starting the C++ piece 4 bytes
 // earlier would move the 8-aligned literals below.
@@ -101,11 +92,23 @@ char D_004A2690[] = "%d%%";
 char D_004A2698[] = "%S %s";
 char D_004A26A0[] = "%S Jam";
 #endif
+#ifndef SKIP_ASM
+// The event path names by peak; the C++ build defines them at the end of this file. The asm build has the strings
+// in this unit's INCLUDE_RODATA constants.
+extern char D_00471348[];
+extern char D_00471358[];
+extern char D_004713F0[];
+extern char D_00471400[];
+extern char D_00471410[];
+extern char D_00471438[];
+extern char D_00471448[];
+extern char D_00471478[];
 const char* kEventPathPeak1[2] = { D_00471348, D_00471358 };
 const char* kEventPathPeak2a[2] = { D_004713F0, D_00471410 };
 const char* kEventPathPeak2b[2] = { D_004713F0, D_00471400 };
 const char* kEventPathPeak3a[2] = { D_00471438, D_00471448 };
 const char* kEventPathPeak3b[2] = { D_00471438, D_00471478 };
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A26D0[] = "SE_Run";
@@ -3054,7 +3057,7 @@ INCLUDE_ASM("fe/ovstatemap", onCreateScreen__18cOVState_TRANSPORT);
 #ifdef SKIP_ASM
 void cOVState_TRANSPORT::onCreateScreen()
 {
-    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32(D_004A26E8), 0);
+    mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("Map"), 0);
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
@@ -3761,3 +3764,19 @@ INCLUDE_RODATA("fe/ovstatemap", D_004719D0);
 
 INCLUDE_RODATA("fe/ovstatemap", D_004719E0);
 
+#ifdef SKIP_ASM
+// The two highlight names onWidgetEvent addresses (absolutely, so it sees them unsized: they are defined after it).
+// The asm build has them in the guarded small data block at the top.
+char D_004A25F8[] = "pghl";
+char D_004A2600[] = "ehl";
+#endif
+
+#ifdef SKIP_ASM
+// The event path names by peak (this unit's .sdata; in the asm build at the top). Defined at the end of this file in
+// the C++ build so their literals come after the functions' own, as in retail's .rodata.
+const char* kEventPathPeak1[2] = { "abc1path", "ass1path" };
+const char* kEventPathPeak2a[2] = { "dbc2path", "dra4path" };
+const char* kEventPathPeak2b[2] = { "dbc2path", "dss2path" };
+const char* kEventPathPeak3a[2] = { "ebc3path", "era5path" };
+const char* kEventPathPeak3b[2] = { "ebc3path", "ess3path" };
+#endif
