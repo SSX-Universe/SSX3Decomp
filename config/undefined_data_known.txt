@@ -1,0 +1,19 @@
+# Variables the C/C++ build still doesn't define, each with the reason. scripts/verify_build.sh fails when
+# `scripts/undefined_data.py --data` reports a name not listed here. Remove a line when its name gets defined.
+
+# Per-unity-unit copies of header file statics: defined when the unity unit (unity_ai, gameanimmap's unit,
+# all_in_one_sound) is compiled as one translation unit, not visible to the files that read them separately.
+D_004A4C08
+kAnimIDInvalid
+D_004A5268
+D_004A5270
+D_004A5278
+# Inside cChunkResolve's static colliderecord (+8): writing the field costs cChunkResolve's constructor its match.
+D_00508F58
+# sndgs fields used from C files (smixhip.c, spoutlat.c) that can't include the C++-only snd.h.
+D_0050A912
+D_0050AA5C
+# sound/midisys (linked from C++): retail has it 4 bytes before an 8-aligned pointer-to-member; GCC can't lay that out.
+gpMidiSys
+# A header const (replay.h) emitted by two inline units.
+kMCReplayFileVersion

@@ -5,7 +5,9 @@
 #     scripts/verify_build.sh             configure + build + compare
 #     scripts/verify_build.sh --clean     start from a clean tree (slow; for a suspected stale build)
 #     scripts/verify_build.sh --no-configure   build + compare only (the caller has just configured)
-# Exit status 0 only when the linked executable is identical to retail.
+# Then scripts/undefined_data.py checks that the C/C++ build defines every variable it uses (apart from the
+# names in config/undefined_data_known.txt), so a build from source alone keeps working.
+# Exit status 0 only when the linked executable is identical to retail and that check passes.
 cd "$(dirname "$0")/.." || exit 1
 . venv/bin/activate
 export WINEDEBUG=-all
@@ -26,10 +28,17 @@ result=1
 if [ $build -eq 0 ]; then
     sha1sum disc/SLUS_207.72 out/SLUS_207.72
     if cmp -s disc/SLUS_207.72 out/SLUS_207.72; then
-        echo "IDENTICAL"
         result=0
     else
         echo "DIFFERENT: $(cmp -l disc/SLUS_207.72 out/SLUS_207.72 | wc -l) bytes differ"
+    fi
+fi
+if [ $build -eq 0 ]; then
+    if ! python3 scripts/undefined_data.py --data --known config/undefined_data_known.txt; then
+        echo "DATA CHECK FAILED: the C/C++ build uses a variable it doesn't define (scripts/undefined_data.py --data)"
+        result=1
+    elif [ $result -eq 0 ]; then
+        echo "IDENTICAL"
     fi
 fi
 rm -f "$log"

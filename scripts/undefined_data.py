@@ -146,6 +146,8 @@ def main():
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--by-unit", action="store_true")
     ap.add_argument("--data", action="store_true", help="only variables (leave out code and not-in-retail names)")
+    ap.add_argument("--known", metavar="FILE",
+                    help="names in FILE (one per line, # comments) are expected: exit 0 unless something else shows up")
     a = ap.parse_args()
 
     objs = objects()
@@ -175,6 +177,12 @@ def main():
             c_undef[n].add(src)
 
     pats = load_ignore()
+    known = set()
+    if a.known:
+        for line in open(os.path.join(ROOT, a.known) if not os.path.isabs(a.known) else a.known):
+            line = line.split("#", 1)[0].strip()
+            if line:
+                known.add(line)
     ignored = lambda n: any(fnmatch.fnmatchcase(n, p) for p in pats)
 
     undefined = sorted(n for n in c_undef if n not in c_def and n not in lib_def and not ignored(n))
@@ -206,6 +214,11 @@ def main():
             print(f"undefined {n} [{kind[n]}]: {' '.join(sorted(c_undef[n]))}")
         for n in duplicate:
             print(f"duplicate {n}: {' '.join(o for o, _ in c_def[n])}")
+    if a.known:
+        new = [n for n in undefined + duplicate if n not in known]
+        if new:
+            print(f"new undefined or duplicate names (not in {a.known}): {' '.join(new)}")
+        return 1 if new else 0
     return 1 if undefined or duplicate else 0
 
 

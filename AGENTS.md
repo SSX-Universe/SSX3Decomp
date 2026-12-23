@@ -63,7 +63,8 @@ build must still give retail's bytes.
 
 - Keep each `INCLUDE_ASM` line when adding C++. The linked build uses the asm, objdiff compares the C++.
 - A function counts as done only when `scripts/check_func.py` reports `MATCH`.
-- Before finishing a batch, run `scripts/verify_build.sh`; it must print `IDENTICAL`.
+- Before finishing a batch, run `scripts/verify_build.sh`; it must print `IDENTICAL`. It also fails when the C/C++
+  build uses a variable it doesn't define: give a new variable a definition in its owning unit, not just an `extern`.
 - Don't set `gp_value` in the yaml, and don't remove `-fno-exceptions` or change the two assembler rules in
   `configure.py`.
 - When the PSP or prototype builds disagree with the retail PS2 assembly, the PS2 assembly wins.
@@ -126,6 +127,10 @@ or another agent, will review everything listed there.
     names, addresses and sizes plus a disassembler, and writes labelled asm rather than raw `.incbin` byte
     ranges, so the code still links when changes to the game code move addresses. The table has a column per
     version so the PAL builds use the same extractor with their own executables.
+  - **The C/C++ build defines its own data.** Every variable the game code uses is defined in C/C++ (2026-12-23),
+    so the extractor only has to supply the libraries and EA's hand-written assembly, never game data.
+    `scripts/verify_build.sh` keeps it that way: it runs `scripts/undefined_data.py --data` and fails on any name
+    not in `config/undefined_data_known.txt` (the few left, each with its reason).
   - **Two build paths.** (1) The matching build links those extracted `.s` files and must produce the retail
     SHA-1.
     (2) The SDK build links real Sony libraries instead: the release closest to retail's 2.7.0/2.7.1 that can
