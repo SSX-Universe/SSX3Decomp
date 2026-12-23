@@ -40,7 +40,6 @@
 #include "be/beintmission.h"
 
 #ifdef SKIP_ASM
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #endif
 
 #ifndef SKIP_ASM

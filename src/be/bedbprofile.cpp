@@ -18,7 +18,6 @@ cBEProfileLib::~cBEProfileLib()
 
 INCLUDE_ASM("be/bedbprofile", equipDefaultBolts__13cBEProfileLib);
 #ifdef SKIP_ASM
-extern tBERelationDB kDefaultRelation[];
 
 void cBEProfileLib::equipDefaultBolts()
 {

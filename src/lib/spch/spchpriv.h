@@ -206,12 +206,16 @@ extern int gSPCH_Initialized;                 /* gp+0x1730: SN114LIB_INIT_MAGIC 
 extern VOXBANKHDR** gVoxBanks;  /* gp+0x1734: slot table */
 extern int gNumBanks;                 /* gp+0x1738: slot count */
 extern void (*gSPCH_AddEvent)(int first, int count, ...); /* gp+0x173C: callback, set to SPCH_AddEventV */
+extern int gClearCycle;                 /* gp+0x1740 */
 extern int gGameNum;                 /* gp+0x1744 */
 extern int gDataRate;                 /* gp+0x1748: divisor for iSPCH_ConvertTime's percentage */
 extern int gPreLoadTicks;                 /* gp+0x174C: set by SPCH_SetPreLoadTicks */
+extern int gLastTick;                 /* gp+0x1750 */
+extern unsigned short gLastSubTick;                 /* gp+0x1754 */
 extern int gSPCHPlayStatus;                 /* gp+0x175C: re-entry guard */
 
 extern int gExtVecs[];             /* [2]: the clock callback read by SPCHEXT_gettick */
+extern int gFilterSetting[8];             /* SPCH_SetFilter's values */
 extern int multiple[];               /* 8 per-range scales for iSPCH_DecodeWeight */
 extern int gChosenKey[];               /* {key, value} checked by iSPCH_OneChosen */
 extern int gCallbacks[];

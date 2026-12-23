@@ -775,5 +775,5 @@ const char* const cGameAnimMap::GameAnimNames[kGAD_Num] = {"G_GATEROCK", "G_SIT_
 #ifdef SKIP_ASM
 // Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).
 // The blend priority of each rider animation sequencer (tAIAnimSequencerID, kSEQR_Num of them).
-extern const int kSequencerPriority[6] = {3, 2, 1, 0, 0, 0};
+const int kSequencerPriority[6] = {3, 2, 1, 0, 0, 0};
 #endif

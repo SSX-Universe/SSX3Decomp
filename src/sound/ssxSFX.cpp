@@ -2444,7 +2444,6 @@ void cSSXAudio::LandedMonsterCombo(cRider* pRider)
 
 INCLUDE_ASM("sound/ssxSFX", LoadTriggerBank__9cSSXAudioPcRi);
 #ifdef SKIP_ASM
-extern char D_004A35A8[]; // "": an array (sound/ssxAudio defines it), so its first byte is loaded
 
 // The case order and returns come from the GameCube build, whose copy compiles to identical code from this source with CodeWarrior.
 // Loads the named bank from the world bank folder into bank 3; returns 1 once it is loaded, else -1.

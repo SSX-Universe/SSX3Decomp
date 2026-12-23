@@ -5,9 +5,6 @@
 #include "sound/ssxaudio.h"
 #include "snd.h"
 
-// The one bank system (set by its constructor).
-extern cBankSys* gBankSys;
-
 #ifdef SKIP_ASM
 // .sdata just before this file's piece in retail: it stays in the asm piece (with it the C++ piece outgrows retail's).
 cBankSys* gBankSys = 0;
@@ -29,9 +26,6 @@ cBankSys::cBankSys(int MaxBanks, eSOUNDDEF_MODE audioMode)
     mPatch = new ("mPath", 0, 0) int[4];
 }
 #endif
-
-// The one bank system (set by its constructor, cleared here).
-extern cBankSys* gBankSys;
 
 INCLUDE_ASM("sound/banksys", _$_8cBankSys);
 #ifdef SKIP_ASM

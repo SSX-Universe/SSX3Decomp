@@ -28,6 +28,25 @@ struct tChallengeEventOptions {
     /* 0xC */ int Unknown0C;
 };
 extern tChallengeEventOptions kChallengeEventOptions_Default; // the first per-event table
+// The other per-event tables (fe/festatenetchallenge; no source names).
+extern tChallengeEventOptions kChallengeEventOptions1;
+extern tChallengeEventOptions kChallengeEventOptions2;
+extern tChallengeEventOptions kChallengeEventOptions3;
+extern tChallengeEventOptions kChallengeEventOptions4;
+extern tChallengeEventOptions kChallengeEventOptions5;
+// The riders' widget name prefixes (fe/festatenetchallenge).
+extern const char* kOnlineRiderWidgetPrefixes[30];
+// Widget names whose first character is overwritten with the stat's digit (fe/festatenetchallenge).
+extern char D_00441340[16]; // "0LeftValue"
+extern char D_00441350[16]; // "0RightValue"
+extern char D_00441360[24]; // "0LeftAttribute"
+extern char D_00441378[24]; // "0RightAttribute"
+// The netconfig path of each memory card slot, the network adaptor's name, and the memory card and port the
+// network configuration is read from (fe/festatenetconfig).
+extern const char* kNetConfigPaths[2];
+extern const char* kpNetAdaptorName;
+extern class cMemCard* gpNetConfigMemCard;
+extern int gNetConfigMemCardPort;
 
 // The online screens' class names come from the memory tags their allocations pass (cFEStateAuthDNAS from
 // the July 17 prototype). Only what decompiled code uses is declared.

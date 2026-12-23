@@ -31,6 +31,8 @@ int NetConnShutdown(void);
 char* NetConnMAC(void);
 // Waits ms milliseconds (5 when ms is 0).
 void NetConnSleep(int ms);
+// Set once NetConnStartup has run (dirtysock/netconnps2).
+extern int _NetConn_bStarted;
 #ifdef __cplusplus
 }
 #endif

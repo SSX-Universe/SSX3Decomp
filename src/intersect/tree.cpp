@@ -5,8 +5,6 @@
 #include "eamath.h"
 
 #ifdef SKIP_ASM
-// The eight starting axes (PSP name).
-extern const t4Vector gSphTreeAlignAxis[8];
 // Shell sort gap sizes (unnamed; see docs/unnamed_symbols.md).
 
 bool gIsBoxSphereInt(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& center, float radius,

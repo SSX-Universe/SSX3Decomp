@@ -771,5 +771,9 @@ public:
 };
 
 extern cSSXAudio* gSSXAudio;
+// The music volume scale (sound/ssxAudio).
+extern float gMusicScaling;
+// "" (sound/ssxAudio): declared as an array without a size, so its users load its first byte instead of folding it.
+extern char D_004A35A8[];
 
 #endif /* SOUND_SSXAUDIO_H */

@@ -19,7 +19,6 @@
 #include "ai/rideranim.h"
 #include "ui/uimenu.h"
 
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include "fe/ovstatepause.h"
 #include "ui/uiinput.h"
 #include "fe/feflowstate.h"

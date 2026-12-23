@@ -33,7 +33,6 @@ void cUISlider::setUIData(tUIBaseObject* pUIBase)
 
 INCLUDE_ASM("ui/uislider", onInput__9cUISliderPC8cUIInput);
 #ifdef SKIP_ASM
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 // Moves the slider, playing the screen's animation for that direction (keyframer events 8 and 9).
 bool cUISlider::onInput(const cUIInput* pInput)

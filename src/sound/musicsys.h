@@ -301,4 +301,7 @@ inline void cMusicSys::MUSIC_StoreDefaultActiveMap() {
     mDefaultActiveMap = PlayedSongMask;
 }
 
+// The trigger settings file's path (sound/musicsys; see docs/unnamed_symbols.md).
+extern const char* kpTriggerInfoFilename;
+
 #endif /* SOUND_MUSICSYS_H */

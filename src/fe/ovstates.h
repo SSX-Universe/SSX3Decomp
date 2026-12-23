@@ -310,4 +310,7 @@ inline cOVState_ONLINE_CHAT::~cOVState_ONLINE_CHAT()
 {
 }
 
+// The overlay menus' option label names (fe/ovstates; unnamed global).
+extern const char* kOverlayOptionLabelNames[10];
+
 #endif /* FE_OVSTATES_H */

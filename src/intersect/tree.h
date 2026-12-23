@@ -109,4 +109,7 @@ public:
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };
 
+// The eight starting axes (PSP name; intersect/intersect_init).
+extern const t4Vector gSphTreeAlignAxis[8];
+
 #endif /* INTERSECT_TREE_H */

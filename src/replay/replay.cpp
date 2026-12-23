@@ -48,7 +48,6 @@ eCamAlgoType instantReplayCams[9] = {
 int gReplayPadNum = 0;
 #endif
 // The default (silent) UI sounds, used when the UI engine has none.
-extern cUISoundInterface gUISoundNull;
 
 INCLUDE_ASM("replay/replay", cycleReplayCameraAlgorithm__7cReplay);
 #ifdef SKIP_ASM

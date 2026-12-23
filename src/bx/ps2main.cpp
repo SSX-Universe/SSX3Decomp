@@ -89,9 +89,6 @@ void raiseMainThreadPriority()
 
 INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMani);
 #ifdef SKIP_ASM
-extern int _gp;
-// The load thread's id.
-extern int gMainThreadId;
 
 void cPS2ExecutionMan::init(int)
 {

@@ -711,8 +711,6 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
 // 93.39%, see docs/problematic_functions.md.
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii);
 #ifdef SKIP_ASM
-// "UBERSUPER" (unnamed .sdata pointer; see docs/unnamed_symbols.md).
-extern const char* kpUberSuperLetters;
 
 // The letter's element is 30 + 2 * idx (with mode set, the mirrored order below) and its background the next one.
 void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int mode, int idx, t2Vector& scale,

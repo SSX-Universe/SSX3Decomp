@@ -62,4 +62,7 @@ public:
     static cGameAnimMap* TheGameAnimMap;
 };
 
+// Each sequencer's priority (animation/gameanimmap; see docs/unnamed_symbols.md).
+extern const int kSequencerPriority[6];
+
 #endif /* ANIMATION_GAMEANIMMAP_H */

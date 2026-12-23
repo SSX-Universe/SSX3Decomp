@@ -14,8 +14,6 @@
 #include "eamath.h"
 #include "sound/fileparser.h"
 
-extern float gMusicScaling; // the music volume scale (see sound/ssxAudio)
-extern char D_004A35A8[]; // "": an array (sound/ssxAudio defines it), so its first byte is loaded, not folded
 extern const char* kpMusicConfigFilename; // "data/config/music.inf", the song list cMusicSys reads
 
 // The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail

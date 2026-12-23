@@ -36,7 +36,6 @@ public:
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
 extern const char* kCalibrationImageNames[2]; // "brightps2", ...
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 inline cFEPopupVideoCalibration::~cFEPopupVideoCalibration()
 {

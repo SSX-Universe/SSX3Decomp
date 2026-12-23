@@ -44,4 +44,7 @@ inline cFEStateCharSelect::~cFEStateCharSelect()
 {
 }
 
+// The character at each place in the names menu (fe/festatecharselect; see docs/unnamed_symbols.md).
+extern char kCharSelectOrder[10];
+
 #endif /* FE_FESTATECHARSELECT_H */

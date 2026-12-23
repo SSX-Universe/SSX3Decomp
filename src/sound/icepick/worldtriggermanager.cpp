@@ -284,8 +284,6 @@ cWorldTriggerManager::~cWorldTriggerManager()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", LoadTriggerInfo__20cWorldTriggerManager);
 #ifdef SKIP_ASM
-// The trigger settings file's path (see docs/unnamed_symbols.md).
-extern const char* kpTriggerInfoFilename;
 
 bool cWorldTriggerManager::LoadTriggerInfo()
 {

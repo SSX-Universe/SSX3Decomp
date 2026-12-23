@@ -53,26 +53,14 @@
 #include "online/setupman.h"
 
 #ifdef SKIP_ASM
-// The room-name level prefixes formatPlayerLevel looks for (small data).
-extern const char* kpLevelElite;
-extern const char* kpLevelAdvanced;
-extern const char* kpLevelIntermediate;
-extern const char* kpLevelBeginner;
 extern const char* kpRankingFormat; // "%s %d", for the ranking
 extern const char* kpGamesPlayedFormat; // "%s %d", for the games played
 extern const char* kpWinRatioFormat; // the win ratio line's format
 extern const char* kpDisconnectsFormat; // "%s %d", for the disconnects
 extern const char* kpOverallRankingFormat; // "%s %d", for the overall ranking
-extern const char* kNetConfigPaths[2]; // the netconfig path of each memory card slot
-extern const char* kpNetAdaptorName;
-// Widget names whose first character is overwritten with the stat's digit.
-extern char D_00441340[]; // "0LeftValue"
-extern char D_00441350[]; // "0RightValue"
-extern char D_00441360[]; // "0LeftAttribute"
-extern char D_00441378[]; // "0RightAttribute"
-extern char kCharSelectOrder[];
-extern cMemCard* gpNetConfigMemCard;
-extern int gNetConfigMemCardPort;
+// The character at each place in the names menu (fe/festatecharselect.h declares it; that header would add another
+// unit's vtable to this unit's objects).
+extern char kCharSelectOrder[10];
 
 // What fillConnectionQuality reads (no source name).
 struct tNetPlayer {
@@ -95,13 +83,6 @@ struct tPlayerReply {
     /* 0x14 */ int Unknown14;
     /* 0x18 */ tLobbyPlayerStats Stats;
 };
-
-// The challenge popup's per-event tables (no source names).
-extern tChallengeEventOptions kChallengeEventOptions1;
-extern tChallengeEventOptions kChallengeEventOptions2;
-extern tChallengeEventOptions kChallengeEventOptions3;
-extern tChallengeEventOptions kChallengeEventOptions4;
-extern tChallengeEventOptions kChallengeEventOptions5;
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void showConnectionQuality(cUIScreen* screen, int unknown, int quality);

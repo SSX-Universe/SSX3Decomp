@@ -11,7 +11,6 @@ int RpcAliveEE(void);
 void RpcStartEE(int arg);
 void RpcSync(void);
 
-extern int _NetConn_bStarted; // gp+0x1AB0: set once NetConnStartup has run
 extern int _NetConn_pRef; // gp+0x1AB4: the IOP side's ref
 char _NetConn_strMac[24] = { 0 }; // descriptive name: the MAC string NetConnMAC builds once: '$' and 12 hex digits
 

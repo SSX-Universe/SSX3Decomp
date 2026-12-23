@@ -427,4 +427,7 @@ public:
     /* 0xC94 */ float mNISSkipMessageFrame;    // PSP name; size 0xC98 (cGame::load allocates it)
 };
 
+// "UBERSUPER" (fe/ovstatehud; unnamed .sdata pointer, see docs/unnamed_symbols.md).
+extern const char* kpUberSuperLetters;
+
 #endif /* FE_OVSTATEHUD_H */

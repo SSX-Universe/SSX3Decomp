@@ -8,9 +8,6 @@
 #include "ui/uithing.h"
 #include "ui/uisound.h"
 
-// The sound interface used when the engine has none (no source name).
-extern cUISoundInterface gUISoundNull;
-
 // A widget that pairs an entry with a value widget (PSP: base cUIThing, size 0x90; the July 17 prototype has its
 // vtable and accessors). Only what decompiled code uses is declared.
 class cUIPair : public cUIThing {

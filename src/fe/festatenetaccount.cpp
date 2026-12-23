@@ -37,8 +37,6 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-extern int gFEPath;
-
 // The data of event 0x102 (no source name).
 struct tNetErrorReply {
     /* 0x0 */ char Unknown00[0x8];

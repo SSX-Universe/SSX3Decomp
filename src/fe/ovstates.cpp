@@ -59,8 +59,7 @@ bool cOVStateManager::mShowPeakPassOverlay = 0;
 int cOVStateManager::mIsPauseDialog = 0;
 cPDATemplate* cOVStateManager::mpPDATemplate = 0;
 
-// The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
-extern const char* kOverlayOptionLabelNames[];
+// The labels of a one-option menu (unnamed global).
 // Declared with 2 entries although up to 5 may be indexed (only [0] is read in retail): an object of 8 bytes or
 // less is small data, which gives retail's gp-relative access. The real size isn't known.
 extern int kSimpleOverlayOptions[2];

@@ -14,10 +14,6 @@
 #include "ustr.h"
 #include <string.h>
 
-// Unnamed (see docs/unnamed_symbols.md).
-extern tARGB gStaticColour;
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
-
 INCLUDE_ASM("ui/uilistbox", __10cUIListBoxP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
 cUIListBox::cUIListBox(cUIScreen* pState, cUIThing* pParent) : cUIThing(pState, pParent)

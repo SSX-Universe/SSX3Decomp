@@ -765,4 +765,7 @@ public:
     static tBEHighScore* getHighScoreTable(int location, int gameEvent);
 };
 
+// The default relation table (be/be; see docs/unnamed_symbols.md).
+extern tBERelationDB kDefaultRelation[];
+
 #endif /* BE_BELIBRARY_H */

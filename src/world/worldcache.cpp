@@ -524,8 +524,6 @@ void cWorldCache::signalPageLoadComplete(unsigned int uiHullPage)
 
 INCLUDE_ASM("world/worldcache", updatePages__11cWorldCache);
 #ifdef SKIP_ASM
-// A second graphics manager pointer (small data; see docs/unnamed_symbols.md).
-extern cGraphicsMan* GrMan;
 
 // Retires the hull pages nothing has touched lately, then loads the queued page that matters most once the
 // stream is free.

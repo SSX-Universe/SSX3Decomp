@@ -717,8 +717,6 @@ typedef struct {
     int keyVal;  /* 0x18: iSPCH_GetDatID's */
 } UnkPlayInfo;
 
-extern int gClearCycle; /* gp+0x1740 */
-
 int iSPCH_GetDatID(EventSpec* key, int* out);
 int iSPCH_FindEventChannel(EventSpec* key, int* value);
 void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value);
@@ -1004,8 +1002,6 @@ static __inline__ char* iSPCH_GetSentenceRulesAddr(UnkEventRec* rec) {
 static __inline__ char* iSPCH_GetContextDataAddr(UnkEventRec* rec) {
     return iSPCH_GetSentenceRulesAddr(rec) + (((rec->extra >> 4) * 3 + 3) & ~3);
 }
-
-extern int gFilterSetting[];
 
 unsigned short* iSPCH_FindEvent(EventSpec* key);
 int iSPCH_FindEventChannel(EventSpec* key, int* channel);

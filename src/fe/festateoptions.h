@@ -136,8 +136,6 @@ extern const char* kGameOptionLabelStrings[];
 extern const char* kGameOptionListWidgetNames[];
 extern const char* kGameOptionHelpStrings[];
 extern const char* kGameOptionHelpWidgetNames[];
-// The colour of static text (PSP name; also ui/uitext).
-extern tARGB gStaticColour;
 // The two control layout picture names.
 extern const char* kpPadConfigDefaultPic;
 extern const char* kpPadConfigProPic;
