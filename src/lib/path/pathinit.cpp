@@ -130,7 +130,6 @@ int PATH_addmapfile(char* pmap)
 
 INCLUDE_ASM("lib/path/pathinit", PATH_createstream__FiPciPviiT1i);
 #ifdef SKIP_ASM
-// 98.06%: same behaviour, see docs/problematic_functions.md.
 // Makes a track for the track handle (bits 0-23: the track; bits 24-31: the project) that streams the file at path.
 // Returns 0, -13 when the track is taken, -18 when the library is not ready, or the stream's error.
 int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int requests, int maxchunks, char* mem,
@@ -179,15 +178,13 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
         }
 
         self->Track = track;
-        self->PreviousController = 0;
         self->Controller = pfstate->DefaultController;
-        self->State = 2;
+        self->PreviousController = 0;
         self->Volume = volscale;
         self->Latency = (unsigned short)latency;
         level.Level = -1;
         level.Unknown1 = 0;
         level.Node = 0xFFFF;
-        self->Unknown2E = -1;
         self->FadeTo = -1;
         self->FadeFrom = -1;
         self->FadeType = -1;
@@ -198,10 +195,12 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
         self->DryFadeType = -1;
         self->NumRequests = (unsigned char)requests;
         self->Levels[0] = level;
+        self->Levels[0].Level = 0x7F;
         self->Levels[1] = level;
         self->Levels[2] = level;
-        self->Levels[0].Level = 0x7F;
+        self->Unknown2E = -1;
         self->LoopNode = -1;
+        self->State = 2;
         if (latency < 0x32) {
             self->Streamed = 1;
         } else {

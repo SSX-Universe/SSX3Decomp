@@ -755,3 +755,16 @@ belongs after the first GetScreenWidth() call, with H read into its own local be
 
 A value clamped in place (`if (limit < size) size = limit;` on a parameter) is one pseudo less at the conditional
 move than `length = ... ? ... : size`, which can flip a sched1 register-weight tie (CDVD_readstep).
+
+## Stores of one constant: the store where its register dies goes first (2026-12-23)
+
+sched1's rank_for_schedule prefers, at equal priority, the insn with the lower register weight, and a store whose
+value register dies there has weight -1. So in a run of stores of one constant (or one variable), the store written
+*last* in the source is issued *first* once the constant is ready; the rest follow in source order. Read retail's
+order the other way round: the first store of a run in retail is the one the source wrote last. PATH_createstream
+matched this way (98.06% to MATCH, about 20 compiles): Unknown2E's -1 store is retail's first of the byte -1 stores,
+so it is written after the fades and the level copies; `State = 2` is issued after LoopNode's store, so it is written
+after LoopNode. A store also waits for an earlier load of memory it may alias (an anti dependence): writing
+`PreviousController = 0` after the `pfstate->DefaultController` read, and the State store after the `volscale`
+read, put them after those loads as in retail.
+

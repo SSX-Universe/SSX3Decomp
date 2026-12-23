@@ -694,8 +694,8 @@ void cRider::loadRider()
         // Pose the rider in the identity root pose to take the feet relative to the board and the look
         // references, riding forwards and then (turned round and flipped) fakie.
         tPose poses[2];
-        poses[0] = tPose::Identity;
         poses[1] = tPose::Identity;
+        poses[0] = tPose::Identity;
         bool active = false;
         AnimModel->transform(poses);
         tPose rightFoot = AnimModel->getSkelPose()[RightLeg.FootSkelIndex];

@@ -495,46 +495,9 @@ FrustumIntersector::FrustumIntersector(nash::Nash* nash, cOcclusionMan& om, cons
 
 INCLUDE_ASM("main/gamerender", render__5cGame);
 #ifdef SKIP_ASM
-// The box around the view frustum between nearPlane and farPlane: the eight corners of the inverse view's
-// axes at the two distances (PSP name; out of line in the PSP build).
-static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& frustum, float near, float _far)
-{
-    t4Matrix inverse(frustum);
-    reinterpret_cast<t4mat*>(&inverse)->invert();
-    // The rows of the inverse, read in place.
-    const t4Vector& x = static_cast<const t4Vector&>(inverse.Rows.XAxis);
-    const t4Vector& y = static_cast<const t4Vector&>(inverse.Rows.YAxis);
-    const t4Vector& z = static_cast<const t4Vector&>(inverse.Rows.ZAxis);
-    const t4Vector& offset = static_cast<const t4Vector&>(inverse.Rows.Offset);
-    t4Vector corner;
-    corner = near * (offset - z + x + y);
-    corner.Vector.W = 1.0f;
-    box.MinPoint = corner;
-    box.MaxPoint = corner;
-    corner = near * (offset - z + x - y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = near * (offset - z - x + y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = near * (offset - z - x - y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = _far * (offset + z - x - y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = _far * (offset + z - x + y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = _far * (offset + z + x - y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-    corner = _far * (offset + z + x + y);
-    corner.Vector.W = 1.0f;
-    box.add(corner);
-}
-
-// 95.23%: inverse row storage and corner addressing differ (see docs/problematic_functions.md).
+// 97.13%: &frustum is hoisted out of the view loop and the 0xFFCFFFFF mask spilled (see
+// docs/problematic_functions.md). The view box is written out here: the PSP has it as an out-of-line
+// calcboundboxfromfrustum, but inlining it gives the corner stores a frame base pointer retail doesn't have.
 bool cGame::render()
 {
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
@@ -577,7 +540,45 @@ bool cGame::render()
         cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0xD);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         tBoundBox box;
-        calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
+        // The box around the view frustum between the near and far planes: the eight corners of the inverse
+        // view's axes at the two distances (PSP calcboundboxfromfrustum).
+        const t4Matrix& netMatrix = cGraphicsMan::TheGraphicsMan->GetNetMatrix();
+        float nearPlane = camera->Near;
+        float farPlane = camera->Far;
+        t4Matrix inverse(netMatrix);
+        reinterpret_cast<t4mat*>(&inverse)->invert();
+        // The rows of the inverse, read in place.
+        const t4Vector& x = inverse.getXAxis();
+        const t4Vector& y = inverse.getYAxis();
+        const t4Vector& z = inverse.getZAxis();
+        const t4Vector& offset = inverse.getOffset();
+        tBoundBox& bounds = box;
+        t4Vector corner;
+        corner = nearPlane * (offset - z + x + y);
+        corner.Vector.W = 1.0f;
+        bounds.MinPoint = corner;
+        bounds.MaxPoint = corner;
+        corner = nearPlane * (offset - z + x - y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = nearPlane * (offset - z - x + y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = nearPlane * (offset - z - x - y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = farPlane * (offset + z - x - y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = farPlane * (offset + z - x + y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = farPlane * (offset + z + x - y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
+        corner = farPlane * (offset + z + x + y);
+        corner.Vector.W = 1.0f;
+        bounds.add(corner);
         FrustumIntersector frustum(BXNash, *OcclusionMan, box, World);
         renderBuckets();
         CrowdMan2d->renderFlashes();
