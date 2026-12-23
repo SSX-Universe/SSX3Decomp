@@ -42,7 +42,6 @@ snd/ps2/snddrv SNDPLATFORM_memalloc
 sound/ssxMusic ResetMusicLevel__9cSSXAudioP6cRider
 sound/ssxMusic UpdateMusic__9cSSXAudio
 sound/ssxSFX Lift__9cSSXAudioP6cRider
-tagfile/tagfile _TagFileAddTagToMap
 util/huffread HUFF_decompress__FPUcT0
 visualfx/avalanche renderLines__20tActiveAvalancheNode
 visualfx/dynamicsprayfx updateChunkySpray__15cDynamicSprayFX

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,009 | 99.64% |
-| Partial | 50 | 0.36% |
+| Matching | 14,010 | 99.65% |
+| Partial | 49 | 0.35% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,987,932 of 3,135,756 bytes (95.29%).
+Code matched: 2,988,060 of 3,135,756 bytes (95.29%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -107,7 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `be/beintnewrace` | 41 | 0 | 0 | 41 |
 | `inline/lobbyman_268890` | 41 | 0 | 0 | 41 |
-| `tagfile/tagfile` | 40 | 1 | 0 | 41 |
+| `tagfile/tagfile` | 41 | 0 | 0 | 41 |
 | `visualfx/avalanche` | 40 | 1 | 0 | 41 |
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -19614,7 +19614,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-40 matching, 1 partial, 0 not started (41 total)
+41 matching, 0 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19629,6 +19629,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_TagFileExtractTag` | Matching | 100.00% | 80 |
 | `_TagFileLocateTag` | Matching | 100.00% | 88 |
 | `_TagFileUpdateTag` | Matching | 100.00% | 88 |
+| `_TagFileAddTagToMap` | Matching | 100.00% | 128 |
 | `_TagFileCalculateChecksum` | Matching | 100.00% | 144 |
 | `_TagFileCalculateFileID` | Matching | 100.00% | 96 |
 | `_TagFileEncrypt` | Matching | 100.00% | 152 |
@@ -19658,7 +19659,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFileAlloc` | Matching | 100.00% | 240 |
 | `TagFileFree` | Matching | 100.00% | 152 |
 | `TagFileCalculateDataSize` | Matching | 100.00% | 64 |
-| `_TagFileAddTagToMap` | Partial | 91.34% | 128 |
 
 ### `ui/textureelement`
 
