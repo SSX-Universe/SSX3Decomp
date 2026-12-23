@@ -277,11 +277,14 @@ void _TagFileUpdateTag(int id, int index, const int* checksum)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileAddTagToMap);
 #ifdef SKIP_ASM
-// 91.34%: retail reloads _TagFileData after the checksum store, see docs/problematic_functions.md
+// The checksum goes through a plain int pointer: retail reloads _TagFileData after that store (a struct-member
+// store would be known not to alias it).
 unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* checksum)
 {
     TagFileMapEntryT* entry;
     unsigned int length;
+    TagFileMapEntryT* tag;
+    int* dst;
 
     if (_TagFileData->numTags == _TagFileData->maxTags) {
         return _TagFileData->dataEnd;
@@ -290,19 +293,22 @@ unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* checksum)
     if (_TagFileData->numTags == 0) {
         _TagFileData->tags->offset = 0;
     }
-    entry->id = id;
-    entry->size = size;
+    tag = entry;
+    tag->id = id;
+    tag->size = size;
     length = size + 12;
     if (length == 0) {
         length = 1;
     }
-    entry->checksum = *checksum;
+    dst = &tag->checksum;
+    *dst = *checksum;
     _TagFileData->numTags++;
-    _TagFileData->dataEnd = entry->offset + length;
+    entry = tag;
+    _TagFileData->dataEnd = tag->offset + length;
     if (_TagFileData->numTags != _TagFileData->maxTags) {
         entry[1].offset = _TagFileData->dataEnd;
     }
-    return entry->offset;
+    return tag->offset;
 }
 #endif
 
