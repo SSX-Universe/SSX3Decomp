@@ -77,7 +77,7 @@ int PATHI_beatinfo(PATHTRACK* track, PATHBEATINFO* info)
 
 INCLUDE_ASM("lib/path/pathnode", PATHI_calcwaitbeat__FP12PATHFINDNODEP9PATHTRACKP12PATHBEATINFO);
 #ifdef SKIP_ASM
-// 96.65%: same behaviour, see docs/problematic_functions.md.
+// 96.77%: same behaviour, see docs/problematic_functions.md.
 // Gives the part of a node to start on for a track, by the sync mode of the node it links to.
 int PATHI_calcwaitbeat(PATHFINDNODE* node, PATHTRACK* track, PATHBEATINFO* info)
 {
@@ -91,10 +91,11 @@ int PATHI_calcwaitbeat(PATHFINDNODE* node, PATHTRACK* track, PATHBEATINFO* info)
     if (track == 0 || track->NextNode == 0) {
         return (target->LinkAndSync & 0x300) == 0;
     }
+    unsigned int beatSync = 0x200;
     segment = PATHI_beatinfo(track, info);
     record = pfstate->StreamRecords[node->Sample - 1];
     timing = node->TimingAndBranches;
-    if ((target->LinkAndSync & 0x300) == 0x200) {
+    if ((target->LinkAndSync & 0x300) == beatSync) {
         int done = (unsigned int)info->Remaining / (unsigned int)info->BeatDuration;
         int count = ((timing >> 20) & 0xF) * ((timing >> 24) & 0xF);
         if (done > count) {
