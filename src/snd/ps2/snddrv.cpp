@@ -2062,7 +2062,8 @@ void SNDDRV_clipsegment(int* start, int* count)
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memalloc);
 #ifdef SKIP_ASM
 
-// 94.19% with different %hi copy and insert registers. See docs/problematic_functions.md.
+// 96.07% with different %hi copy and insert registers and the clip call's argument copies scheduled early. See
+// docs/problematic_functions.md.
 // Allocates sound memory (SNDPLATFORM_memalloc in DevvyDont's decomp): play location 0x100 takes size + 0x40 bytes
 // of IOP heap; otherwise it finds the first gap of the sorted segment table, clipped by SNDDRV_clipsegment, that holds
 // the size in 64-byte units, inserts the segment there and returns its byte address, or 0 when nothing fits.
@@ -2102,8 +2103,8 @@ char* SNDPLATFORM_memalloc(int type, int size)
                 gapStart = prev->start;
                 gapStart += prev->size;
             }
-            start = gapStart;
             length = segment->start - gapStart;
+            start = gapStart;
             SNDDRV_clipsegment(&start, &length);
             if (length >= size) {
                 for (j = SndDrvPs2.numsegments; i < j; j--) {
