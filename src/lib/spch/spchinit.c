@@ -3,8 +3,6 @@
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_GetExtVecs);
 #ifdef SKIP_ASM
-extern int gExtVecs[];
-
 void* SPCH_GetExtVecs(void) {
     return gExtVecs;
 }
@@ -46,8 +44,6 @@ void SPCH_Deinit(void) {
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_Init);
 #ifdef SKIP_ASM
-
-extern int gFilterSetting[];
 
 int SPCH_Init(int a, int b, int c) {
     int i;

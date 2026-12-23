@@ -39,10 +39,7 @@
 
 // A trick name's display string (a lookup in the gStrTrickNameGrab table; see docs/unnamed_symbols.md).
 const char* getGrabTrickName(int name);
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
-// The character at each place in the names menu (see docs/unnamed_symbols.md).
-extern char kCharSelectOrder[10];
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A13A8[] = "0pb";

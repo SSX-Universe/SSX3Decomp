@@ -162,4 +162,10 @@ void pathREAD_t3Vector(t3Vector* dest, const char* srcVect);
 void pathREAD_tInt32(int* dest, const char* src);
 void pathREAD_float(float* dest, const char* src);
 
+// The directory and path format of the playback file (PSP names; path/pathsys), and a playback file's path format
+// and extension (unnamed; see docs/unnamed_symbols.md).
+extern const char* kPlaybackPath;
+extern const char* kPlaybackBigFmt;
+extern const char* kpPlaybackFileFormat;
+
 #endif /* PATH_PATHSYS_H */

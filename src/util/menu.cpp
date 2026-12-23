@@ -7,6 +7,7 @@
 #include "argb.h"
 #include "render/font.h"
 #include "vector.h"
+#include "online/usbkeyboard.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -808,13 +809,6 @@ void cMenuSys::activate(int active)
 {
     Active = active;
 }
-#endif
-
-#ifdef SKIP_ASM
-// Inline in the PSP build: there is a pad with buttons to read.
-// The USB keyboard's object and reader (online/usbkeyboard, not decompiled).
-extern void* gpUsbKeyboard;
-bool readKey(void* keyboard, int port, int* vkey, int* asciiKey);
 #endif
 
 INCLUDE_ASM("util/menu", input__8cMenuSys);

@@ -345,4 +345,7 @@ static inline int gPointsToCash(int points)
 }
 #endif
 
+// "Air" (ai/ridermetrix; declared without a size so it isn't small data, see ai/ai's MotionStateNames).
+extern char D_004A0FD8[];
+
 #endif /* AI_RIDERMETRIX_H */

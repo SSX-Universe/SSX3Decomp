@@ -15,4 +15,7 @@ public:
     virtual void soundShutdown() {}
 };
 
+// The silent default sound interface (ui/uivector).
+extern cUISoundInterface gUISoundNull;
+
 #endif /* UI_UISOUND_H */

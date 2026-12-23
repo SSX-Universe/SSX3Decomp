@@ -1469,9 +1469,8 @@ INCLUDE_RODATA("ai/ai", D_00459D60);
 
 INCLUDE_RODATA("ai/ai", MotionStateNames);
 #ifdef SKIP_ASM
-// "Air" is ai/ridermetrix's named array; "Railslide" and "Handplant" are the literals above, shared with
-// ControlStateNames.
-extern char D_004A0FD8[];
+// "Air" is ai/ridermetrix's named array (D_004A0FD8, ai/ridermetrix.h); "Railslide" and "Handplant" are the literals
+// above, shared with ControlStateNames.
 const char* const MotionStateNames[] = {"Ground", D_004A0FD8, "Wipeout", "Static", "Railslide", "Handplant"};
 #endif
 

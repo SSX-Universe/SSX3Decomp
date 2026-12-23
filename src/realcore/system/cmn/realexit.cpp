@@ -1,5 +1,6 @@
 #include "common.h"
 #include "realexit.h"
+#include "realtimer.h"
 
 // The PSP build names this file exit.cpp; the unit is realexit because objects are named by basename and
 // sce/libkernl/exit already has exit.o.

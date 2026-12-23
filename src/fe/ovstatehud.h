@@ -54,6 +54,46 @@ struct cHUDRiderPart {
 extern int gHUDRiderPartLoaded; // set while the parts' icons and font are loaded; cleared with the last instance
 extern int gHUDRiderPartCount; // number of live cHUDRiderPart instances
 
+// The HUD colours (fe/all_in_one_fe2 defines them, each copied at start-up from its cfm_sav tuning value).
+extern const tARGB kUberGlowColourLevel1; // the uber glow colours by uber level: under 5, under 10, 10 and above
+extern const tARGB kUberGlowColourLevel2;
+extern const tARGB kUberGlowColourLevel3;
+extern const tARGB kUberGlowColourLevel4;
+extern const tARGB kUberPowerGlowColour; // the boost gauges while the uber glow runs
+extern const tARGB kBoostBarLowColour; // the boost gauge's three fill colours, low to high
+extern const tARGB kBoostBarMidColour;
+extern const tARGB kBoostBarHighColour;
+extern const tARGB kLandTrickPointColourPeak; // points and cash while they pop
+extern const tARGB kLandRepeatTrickPointColourPeak; // repeated trick points while they pop
+extern const tARGB kTrickColourLevel1; // the trick icon colours by count (1 to 5)
+extern const tARGB kTrickColourLevel2;
+extern const tARGB kTrickColourLevel3;
+extern const tARGB kTrickColourLevel4;
+extern const tARGB kTrickColourLevel5;
+extern const tARGB kTrickMultAnimColour; // the trick multiplier while it pops
+extern const tARGB kSSPlayerRankBoxColour; // the slopestyle place line behind the player's score
+extern const tARGB kGetCollectibleCountChangeColour;
+extern const tARGB kWipeoutRecoverFillColour; // the wipeout bar fill
+extern const tARGB kTimeExpiryWarningColour; // the timer while the time alert flashes
+extern const tARGB kBigRadioTextHeaderColour; // the big radio text: the first line, the other song lines, lines past the song lines
+extern const tARGB kBigRadioTextSongColour;
+extern const tARGB kBigRadioTextGeneralColour;
+extern const tARGB kPtChallengeSuccessColour; // the point challenge goal
+extern const tARGB kComboIncreaseAnimColour; // the combo bonus potential while it pops
+extern const tARGB kBonusIncreaseAnimColour; // the bonus potential while it pops
+extern const tARGB kEarnBonusConfirmAnimColour; // the earned combo while it pops
+extern const tARGB kMailColourNormal; // the element 61 icon, and while mMailAlertFlashFrame is over 0.5
+extern const tARGB kMailColourHilite;
+extern const tARGB kMessageBkgdColour; // the box behind the message
+extern const tARGB kRiderStatusValueMsgColour; // the time bonus
+extern const tARGB kFinishResultsMsgColour; // the finish text
+extern const tARGB kMissionStatusCompleteColour;
+extern const tARGB kMissionStatusIncompleteColour;
+extern const tARGB kMissionIDColour;
+extern const tARGB kOppPointDiffBehindColour; // red, amber and green for the point and time differences
+extern const tARGB kOppPointDiffJustBehindColour;
+extern const tARGB kOppPointDiffAheadColour;
+
 // The HUD elements: the index into a layout table of tHUDDef (gHUD1P one player, gHUDSplitScreen split screen,
 // 80 entries each). PSP names (gHUD1P has 92), placed by aligning the two tables in order: the matched entries
 // have the same sizes and colours and the PS2 draw layer is the PSP's minus 6 (minus 17 for the uber build
@@ -386,5 +426,8 @@ public:
     /* 0xB48 */ tTextPictLine mSkipMessage;  // PSP name: "<Press> @skip <to skip>"
     /* 0xC94 */ float mNISSkipMessageFrame;    // PSP name; size 0xC98 (cGame::load allocates it)
 };
+
+// "UBERSUPER" (fe/ovstatehud; unnamed .sdata pointer, see docs/unnamed_symbols.md).
+extern const char* kpUberSuperLetters;
 
 #endif /* FE_OVSTATEHUD_H */

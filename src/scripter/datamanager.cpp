@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "scripter/datamanager.h"
 #include "filesys.h"
+#include "abortmsg.h"
 
 INCLUDE_RODATA("scripter/datamanager", D_00481AB8);
 
@@ -33,13 +34,13 @@ INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
 void* cDataManager::AttachData(const char* pName, void* pData, int dataSize)
 {
     tDataInstanceInfo* instance = GetEmptyInstance();
-    int saved = REALabortflag[0];
+    int saved = REALabortflag;
     instance->pData = pData;
     instance->dataSize = dataSize;
     instance->isRoot = true;
-    REALabortflag[0] = 0;
+    REALabortflag = 0;
     int headerSize = BIG_sizeofheader(pData);
-    REALabortflag[0] = saved;
+    REALabortflag = saved;
     if (headerSize) {
         OnAttachDataBigFile(pName, pData, dataSize, instance->pUserData1, instance->pUserData2);
         AttachDataFromBigfile(pData, instance);
@@ -116,10 +117,10 @@ tDataInstanceInfo* cDataManager::AttachDataFromBigfile(void* pBigfile, tDataInst
     int index = 1;
     while (name) {
         char* member = static_cast<char*>(pBigfile) + offset;
-        int saved = REALabortflag[0];
-        REALabortflag[0] = 0;
+        int saved = REALabortflag;
+        REALabortflag = 0;
         int headerSize = BIG_sizeofheader(member);
-        REALabortflag[0] = saved;
+        REALabortflag = saved;
         if (headerSize) {
             pStartInstance = AttachDataFromBigfile(member, pStartInstance);
         } else {

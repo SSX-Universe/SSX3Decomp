@@ -547,9 +547,6 @@ void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
 
 INCLUDE_ASM("fe/ovstatepause", onCreateScreen__21cOVState_PAUSE_ONLINE);
 #ifdef SKIP_ASM
-extern const int gOnlinePauseMenu[]; // { 1, 3, 13 } (PSP name; the menu's options)
-// { 1, 13 }: the options while the user may not open the pause menu (PSP name; .sdata, defined in fe/all_in_one_fe2).
-extern const int gSystemInitiatedPauseMenu[2];
 void cOVState_PAUSE_ONLINE::onCreateScreen()
 {
     const int* list = gOnlinePauseMenu;

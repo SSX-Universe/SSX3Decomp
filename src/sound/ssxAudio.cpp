@@ -36,7 +36,6 @@
 
 // The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
 extern float gSFXScaling;
-extern float gMusicScaling;
 extern float gCharSpchScaling;
 extern float gDJSpchScaling;
 extern float gPASpchScaling;
@@ -56,7 +55,6 @@ extern float gRocoScaling;
 extern float gPsymonScaling;
 extern float gDeiterScaling;
 
-extern const char D_00482820[];
 cSSXAudio* gSSXAudio = 0;
 float gSFXScaling = 1.0f;
 float gMusicScaling = 1.0f;

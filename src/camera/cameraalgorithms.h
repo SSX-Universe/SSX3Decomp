@@ -685,4 +685,9 @@ public:
     /* 0x3C4 */ float HeightOffset;
 };
 
+// Set while the air camera's curves run, and while the half pipe camera's swing evaluates its curve (unnamed debug
+// globals of camera/cameraalgorithms; see cLookAtChaseAlgorithm::updateAirCam and getAirPositionCamCSI).
+extern int splineReady;
+extern int halfpipeSplineReady;
+
 #endif /* CAMERA_CAMERAALGORITHMS_H */

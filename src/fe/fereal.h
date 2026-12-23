@@ -91,6 +91,11 @@ public:
     /* 0xB5ADC */ int mWaitRenderNum;
 };
 
+// Set while the front end runs in the lodge: the save and load screen greys out two entries, and the game load
+// screen shows the leaving-the-lodge screen next (and clears it).
+extern bool gInLodge;
+// Set when the world circuit starts from the front end (the game load screen clears it).
+extern int gWorldCircuitFromFE;
 
 // Out-of-line copies in inline/fereal_1DCCB8 (#pragma implementation).
 

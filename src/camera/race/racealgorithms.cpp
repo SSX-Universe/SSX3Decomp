@@ -545,9 +545,6 @@ cCubicSplineInterpolant* getAirTargetCamCSI()
 
 INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmRC11cChaseSetupffff);
 #ifdef SKIP_ASM
-// Set while the air camera's curves run, with the two curves they read (unnamed debug globals; see
-// getAirPositionCamCSI/getAirTargetCamCSI above).
-extern int splineReady;
 
 // Adds the jump camera's vertical swoop: at take-off builds height curves for the look-at point and the eye (13 keys
 // over 4 s for a full air, the same keys stretched over the predicted air time once it is known), plays them while
@@ -841,8 +838,6 @@ cCubicSplineInterpolant* getHalfPipeAngleCSI()
 
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 #ifdef SKIP_ASM
-// Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see cLookAtChaseAlgorithm::updateAirCam above).
-extern int halfpipeSplineReady;
 
 // Swings the eye around the rider through a half pipe air, then blends it back to the chase pose over blendOutTime
 // seconds. Once the target's air predictor is done it mirrors the inbound look about the half pipe's normal, bends

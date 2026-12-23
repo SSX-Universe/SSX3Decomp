@@ -1,12 +1,7 @@
 // PSP sound/soundsys.cpp: cSoundSys, then the PATH music library's SND glue (pathxSND_*, PATHI_*), which July 17 also
 // puts in soundsys.cpp. The glue's types and shared declarations are in sound/pathxsnd.h.
 #include "common.h"
-// realtimer.h declares TIMERhz as an int, which the compiler reaches through gp; retail (PATH_milliseconds) reads it
-// with an absolute lui/%lo, as an array of unknown size would. Hide the header's declaration and declare the array.
-#define TIMERhz TIMERhzDeclaredByHeader
 #include "realtimer.h"
-#undef TIMERhz
-extern int TIMERhz[];
 #include "bx/bxutil.h"
 #include "sound/soundsys.h"
 #include "sound/musicsys.h"
@@ -815,7 +810,7 @@ INCLUDE_ASM("sound/soundsys", PATH_milliseconds__Fv);
 // Unnamed: the current time in milliseconds (the timer tick over TIMERhz, times 1000).
 unsigned int PATH_milliseconds()
 {
-    return (unsigned int)((float)TIMER_gettick() / (float)TIMERhz[0] * 1000.0f);
+    return (unsigned int)((float)TIMER_gettick() / (float)TIMERhz * 1000.0f);
 }
 #endif
 

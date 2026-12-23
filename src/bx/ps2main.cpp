@@ -17,6 +17,7 @@
 #include "thread.h"
 #include "bx/appman.h"
 #include "libcdvd.h"
+#include "cdvd.h"
 #include "sifcmd.h"
 
 #ifdef SKIP_ASM
@@ -88,9 +89,6 @@ void raiseMainThreadPriority()
 
 INCLUDE_ASM("bx/ps2main", init__16cPS2ExecutionMani);
 #ifdef SKIP_ASM
-extern int _gp;
-// The load thread's id.
-extern int gMainThreadId;
 
 void cPS2ExecutionMan::init(int)
 {
@@ -347,13 +345,12 @@ void clearDiscTrayOpened()
 INCLUDE_ASM("bx/ps2main", discTraySyncTask__Fv);
 #ifdef SKIP_ASM
 extern int gDiscTrayClearRequest; // set to clear the tray count on the next call
-extern int gDiscState[]; // the disc state flags (first word)
 
 // The disc tray sync task systemInit installs (unnamed): clears the tray count when asked, and when the flags show
 // the tray moved, notes whether it was opened, clears those flags and calls CDVD_recoverread.
 int discTraySyncTask()
 {
-    int flags = gDiscState[0];
+    int flags = gDiscState.Flags;
     unsigned int count[2];
     if (gDiscTrayClearRequest) {
         gDiscTrayClearRequest = 0;
@@ -366,7 +363,7 @@ int discTraySyncTask()
         if (count[1]) {
             gDiscTrayOpened = 1;
         }
-        gDiscState[0] &= ~6;
+        gDiscState.Flags &= ~6;
         CDVD_recoverread();
     }
     return 0;

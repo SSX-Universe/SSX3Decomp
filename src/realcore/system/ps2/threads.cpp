@@ -12,8 +12,6 @@ THREAD s_Ps2MainThread = { { 0, 0 } };
 MUTEX threadmutex;
 // reserved[0] of a thread that was set up ('PS2T').
 #define THREAD_MAGIC 0x50533254
-// Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by TIMER_setvideomode for the video mode.
-extern int timerlinerate;
 // "THREAD_yieldticks - ERROR SETTING WAKEUP ALARM." and a newline (unsplit .rodata).
 // The wakeup alarm handler (realcore/system/ps2/threads.cpp): wakes the thread passed as its argument.
 extern "C" int alarmwakeup(int alarm, unsigned short time, int thread);

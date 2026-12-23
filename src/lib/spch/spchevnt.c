@@ -18,10 +18,6 @@ unsigned short* iSPCH_FindEvent(EventSpec* key) {
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_InitEventQueue);
 #ifdef SKIP_ASM
-
-extern int gLastTick;   /* gp+0x1750 */
-extern unsigned short gLastSubTick; /* gp+0x1754 */
-
 void iSPCH_InitEventQueue(void) {
     int i;
     int j;
@@ -100,8 +96,6 @@ end:
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_AddEvent);
 #ifdef SKIP_ASM
 
-extern int gLastTick;            /* gp+0x1750 */
-extern unsigned short gLastSubTick; /* gp+0x1754 */
 extern int gAddEventStatus;            /* gp+0x1758: re-entry guard */
 
 int iSPCH_FindEventSlot(unsigned int level, int slot, int flag);
@@ -244,8 +238,6 @@ void SPCH_AddEventV(int first, int count, ...) {
 
 INCLUDE_ASM("lib/spch/spchevnt", iSPCH_ChooseEventSearch);
 #ifdef SKIP_ASM
-
-extern int gFilterSetting[];
 
 typedef struct {
     int first;            /* 0x0 */
@@ -610,8 +602,6 @@ void SPCH_PlayLastEvent(int index) {
 
 INCLUDE_ASM("lib/spch/spchevnt", SPCH_SetFilter);
 #ifdef SKIP_ASM
-extern int gFilterSetting[];
-
 void SPCH_SetFilter(int value, int index) {
     gFilterSetting[index] = value;
 }

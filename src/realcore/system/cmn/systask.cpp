@@ -17,8 +17,6 @@ SYNCTASK systemtasksubs[16];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search). Name and the next one's
 // from the MOH and GoldenEye (GC) symbol tables: systask.cpp's function statics reentry and lastsystemtask.
 int reentry = 0;
-// The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.
-extern volatile int libticks;
 // The tick of the last SYNCTASK_run.
 int lastsystemtask = 0;
 

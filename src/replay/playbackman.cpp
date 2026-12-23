@@ -29,9 +29,6 @@ char D_004A3430[] = "|";
 
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 #ifdef SKIP_ASM
-// The directory and path format of the playback file (PSP names).
-extern const char* kPlaybackPath;
-extern const char* kPlaybackBigFmt;
 
 // Records and plays with its own pad and input, on the first player's input map.
 cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
@@ -171,8 +168,6 @@ bool cPlaybackMan::isLoaded(unsigned int id)
 
 INCLUDE_ASM("replay/playbackman", load__12cPlaybackManUi);
 #ifdef SKIP_ASM
-// The path format and extension of a playback file (unnamed; see docs/unnamed_symbols.md).
-extern const char* kpPlaybackFileFormat;
 
 // Starts loading the mission's playback file in the background, if it isn't already in memory.
 bool cPlaybackMan::load(unsigned int id)

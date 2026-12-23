@@ -39,9 +39,6 @@ cFEStateCharSelect::cFEStateCharSelect(cUIEngine* engine, char userNum) : cFESta
 }
 #endif
 
-// The character at each place in the names menu (see docs/unnamed_symbols.md).
-extern char kCharSelectOrder[10];
-
 INCLUDE_ASM("fe/festatecharselect", onCreateScreen__18cFEStateCharSelect);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::onCreateScreen()

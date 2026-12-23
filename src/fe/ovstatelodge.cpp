@@ -617,7 +617,6 @@ void cFEStateBuyAttrib::onPopupEvent(cUIState* popup, unsigned int event)
 INCLUDE_ASM("fe/ovstatelodge", onWidgetEvent__17cFEStateBuyAttribP8cUIThingUi);
 #ifdef SKIP_ASM
 // The silent default sound interface, used when the engine has none.
-extern cUISoundInterface gUISoundNull;
 
 static inline void playEngineSound(cUIEngine* engine, int sound)
 {

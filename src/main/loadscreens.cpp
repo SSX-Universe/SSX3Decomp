@@ -540,11 +540,6 @@ bool cStartScreen::render()
 }
 #endif
 
-// Set to show the leaving-the-lodge loading screen next (cleared once shown), and a second flag cleared with the
-// world circuit one (small data; unnamed).
-extern int gInLodge;
-extern int gWorldCircuitFromFE;
-
 INCLUDE_ASM("main/loadscreens", load__15cGameLoadScreen);
 #ifdef SKIP_ASM
 // Builds the loading screen's UI engine (the "gl" screens) and picks the state for the coming game: leaving

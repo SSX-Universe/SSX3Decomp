@@ -44,7 +44,6 @@
 extern const tARGB kMAPCOLOR_REGULAR_LOCKED;
 extern const tARGB kMAPCOLOR_REGULAR;
 extern const tARGB kMAPCOLOR_HIGHLIGHTED; // the highlighted text colour
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 extern char D_004A25F8[]; // "pghl", the peak goal highlight (defined at the end of this file)
 extern char D_004A2600[]; // "ehl", the event highlight
 

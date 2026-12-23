@@ -136,8 +136,6 @@ extern const char* kGameOptionLabelStrings[];
 extern const char* kGameOptionListWidgetNames[];
 extern const char* kGameOptionHelpStrings[];
 extern const char* kGameOptionHelpWidgetNames[];
-// The colour of static text (PSP name; also ui/uitext).
-extern tARGB gStaticColour;
 // The two control layout picture names.
 extern const char* kpPadConfigDefaultPic;
 extern const char* kpPadConfigProPic;
@@ -145,7 +143,6 @@ extern const char* kpPadConfigProPic;
 int CheatToggle(const char* code);
 extern int gSavePromptUp; // set while the save prompt is up
 extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
-extern bool gInLodge; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int gFEPath;

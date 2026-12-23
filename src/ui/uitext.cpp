@@ -30,8 +30,6 @@ inline cUIText::tAttrText::tAttrText()
 
 INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-// The colour new text widgets start with, static and disabled (PSP name).
-extern tARGB gStaticColour;
 
 cUIText::cUIText(cUIScreen* pState, cUIThing* pParent) : cUIThing(pState, pParent)
 {

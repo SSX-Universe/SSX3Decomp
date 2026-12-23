@@ -50,8 +50,6 @@ char D_004A21A8[] = "place6";
 char D_004A21B0[] = "title1";
 #endif
 
-extern const char* kOverlayOptionLabelNames[]; // the overlay option label names (see unnamed_symbols.md)
-
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__23cOVState_HEAT_STANDINGS);
 #ifdef SKIP_ASM
 // Fills the heat standings: the track and event title, each rider's name with their heat 1, heat 2 and total

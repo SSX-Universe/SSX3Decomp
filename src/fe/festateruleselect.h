@@ -38,9 +38,6 @@ public:
     virtual ~cBraggingRightsMenu();
 };
 
-// 1 on the online path (see cFEStateNet::fePathIsOnline).
-extern int gFEPath;
-
 // The bragging rights screen. Only what decompiled code uses is declared.
 class cFEStateBraggingRights : public cFEStateNet {
 public:

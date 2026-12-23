@@ -41,7 +41,6 @@ public:
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
 
-extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 inline cFEPopupScreenPos::~cFEPopupScreenPos()
 {

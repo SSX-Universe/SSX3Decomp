@@ -46,7 +46,6 @@ int NetConnIdleDel(void (*func)(void* ref, unsigned int tick), void* ref)
 
 INCLUDE_ASM("dirtysock/netconn", NetConnIdle);
 #ifdef SKIP_ASM
-extern int _NetConn_bStarted;          // gp+0x1AB0: set once NetConnStartup (netconnps2) has run
 extern unsigned int _NetConn_uIdleTime; // gp+0x1ABC: when the rpc layer may next run
 void RpcDone(void);       // the rpc layer update (unplaced, see docs/notes/dirtysock_names.md)
 

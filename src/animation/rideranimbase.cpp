@@ -1460,8 +1460,6 @@ float cRiderAnimBase::getAIAnimEventTime(tAIAnimID aid, int eventID) const
 
 INCLUDE_ASM("animation/rideranimbase", play__14cRiderAnimBase9tAIAnimIDbf);
 #ifdef SKIP_ASM
-// Each sequencer's priority (see docs/unnamed_symbols.md).
-extern const int kSequencerPriority[];
 
 // Plays anim on its own sequencer; a negative blend time takes the animation's own.
 tAIAnimID cRiderAnimBase::play(tAIAnimID anid, bool isDupSeqAllowed, float blendIn)
