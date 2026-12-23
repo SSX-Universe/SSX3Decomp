@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,008 | 99.64% |
-| Partial | 51 | 0.36% |
+| Matching | 14,009 | 99.64% |
+| Partial | 50 | 0.36% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,986,452 of 3,135,756 bytes (95.24%).
+Code matched: 2,987,932 of 3,135,756 bytes (95.29%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -65,7 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/festateoptions` | 63 | 0 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
-| `snd/ps2/snddrv` | 60 | 2 | 0 | 62 |
+| `snd/ps2/snddrv` | 61 | 1 | 0 | 62 |
 | `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
 | `fe/ovstatemap` | 58 | 1 | 0 | 59 |
@@ -18493,7 +18493,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/ps2/snddrv`
 
-60 matching, 2 partial, 0 not started (62 total)
+61 matching, 1 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18536,6 +18536,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDDRV_setfxpair` | Matching | 100.00% | 96 |
 | `SNDDRV_azimuthgains` | Matching | 100.00% | 88 |
 | `SNDDRV_mirrorgains` | Matching | 100.00% | 352 |
+| `SNDPLATFORM_set3dpos(int)` | Matching | 100.00% | 1480 |
 | `SNDPLATFORM_asyncresolvetimbre` | Matching | 100.00% | 56 |
 | `SNDPLATFORM_playtimbre(SNDIPATCHHEADER*, void*, int, int, int, int, int)` | Matching | 100.00% | 1016 |
 | `SNDPLATFORM_download` | Matching | 100.00% | 32 |
@@ -18557,8 +18558,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPLATFORM_filteradd` | Matching | 100.00% | 192 |
 | `SNDPLATFORM_filterremove` | Matching | 100.00% | 184 |
 | `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
-| `SNDPLATFORM_set3dpos(int)` | Partial | 98.84% | 1480 |
-| `SNDPLATFORM_memalloc` | Partial | 94.12% | 520 |
+| `SNDPLATFORM_memalloc` | Partial | 96.07% | 520 |
 
 ### `snd/ps2/snddrv_tail`
 
