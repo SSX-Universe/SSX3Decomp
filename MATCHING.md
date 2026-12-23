@@ -1545,7 +1545,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 100.00% | 64 |
 | `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
 | `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
-| `cRailslideMotion::step` | Partial | 99.65% | 3672 |
+| `cRailslideMotion::step` | Partial | 99.75% | 3672 |
 
 ### `ai/motion/staticmotion`
 
@@ -2012,9 +2012,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::getGraftMask(int, char const *)` | Matching | 100.00% | 448 |
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
+| `cAnimModel::compile(bool)` | Partial | 99.97% | 3600 |
 | `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.96% | 1496 |
 | `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.86% | 3696 |
-| `cAnimModel::compile(bool)` | Partial | 99.62% | 3600 |
 
 ### `animation/animsequencer`
 
@@ -12350,7 +12350,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATHI_queuedrequests(PATHTRACK*)` | Matching | 100.00% | 128 |
 | `PATHI_pickclosestbranch(int, int, PATHFINDBRANCH*)` | Matching | 100.00% | 128 |
 | `PATHI_queuenode(PATHTRACK*)` | Partial | 99.73% | 1776 |
-| `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.65% | 328 |
+| `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.77% | 328 |
 
 ### `lib/path/pathserv`
 
