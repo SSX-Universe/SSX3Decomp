@@ -167,7 +167,7 @@ INCLUDE_ASM("animation/animmodel", compile__10cAnimModelb);
 // detail's blended matrices (one table per variant when allowVariance is set, else one per level of detail),
 // builds the inverse rest matrices and takes a copy of the graphics manager's texture references. From the PSP
 // cAnimModel::compile(bool); retail does the pose and matrix math inline on VU0.
-// 99.62% with register and spill differences. See docs/problematic_functions.md.
+// 99.97%: the two -1 constants' registers swapped. See docs/problematic_functions.md.
 void cAnimModel::compile(bool allowVariance)
 {
     char name[16];
@@ -198,6 +198,7 @@ void cAnimModel::compile(bool allowVariance)
 
     int morphIndex = 0;
     for (int i = 0; i < NumModelParts; i++) {
+        int noMorph = -1;
         int count = ModelRefs[i].NumBones;
         ModelRefs[i].PartMask = ((~0UL << (64 - count - numBones)) >> (64 - count)) << numBones;
         ModelRefs[i].PartBoneOffset = numBones;
@@ -209,7 +210,7 @@ void cAnimModel::compile(bool allowVariance)
         if (ModelRefs[i].NumMorphTargs > 0) {
             ModelRefs[i].PartMorphIndex = morphIndex++;
         } else {
-            ModelRefs[i].PartMorphIndex = -1;
+            ModelRefs[i].PartMorphIndex = noMorph;
         }
     }
 
