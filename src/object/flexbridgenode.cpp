@@ -68,12 +68,13 @@ INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
 #ifdef SKIP_ASM
 // Builds a two-row grid across the instance's first quad: each row runs from one corner to the next, with
 // the UVs and colours spread the same way, then pads the bounds and lists two triangles per grid cell.
-// 99.74%: four spill slots are rotated (see docs/problematic_functions.md).
 void cFlexBridgeNode::setupGrid()
 {
     cGraphicsMan* graphicsMan = GrMan;
     int width = Mesh.Width;
     int numFaces = (width - 1) * 2;
+    t2Vector* gridUVs = 0;
+    tARGB* gridColours = 0;
     int numVerts = width * 2;
     GridMesh = graphicsMan->CreateGridMesh(width, 2, 0x20000000);
     Verts = new ("BridgeVerts", 0x20000000, 0) t4Vector[numVerts];
@@ -82,8 +83,8 @@ void cFlexBridgeNode::setupGrid()
     t3Vector verts[4];
     t2Vector uvs[4];
     tARGB colours[4];
-    t2Vector* gridUVs = new ("TempBridgeUVs", 0x100, 0) t2Vector[numVerts];
-    tARGB* gridColours = new ("TempBridgeRGBs", 0x100, 0) tARGB[numVerts];
+    gridUVs = new ("TempBridgeUVs", 0x100, 0) t2Vector[numVerts];
+    gridColours = new ("TempBridgeRGBs", 0x100, 0) tARGB[numVerts];
     graphicsMan->GetMeshQuad(Instance, 0, verts, uvs, colours);
     for (int i = 0; i < width; i++) {
         float f = static_cast<float>(i);
