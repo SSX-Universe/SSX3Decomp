@@ -1581,7 +1581,6 @@ void SNDDRV_mirrorgains(int ang, float* x, float* y, int dx, int dy)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_set3dpos__Fi);
 #ifdef SKIP_ASM
-// 90.07%: same behaviour, see docs/problematic_functions.md.
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos(int key)
 {
@@ -1595,8 +1594,7 @@ void SNDPLATFORM_set3dpos(int key)
     if (sndgs.sso.set.outputchannels == 1) {
         for (i = 0; i < ch->numchan; i++) {
             int voice = ch->voices[i];
-            SndDrvPs2.UnknownE8C.Unknown0C[voice].balances[1] = 0.7071068f;
-            SndDrvPs2.UnknownE8C.Unknown0C[voice].balances[0] = 0.7071068f;
+            SndDrvPs2.UnknownE8C.Unknown0C[voice].balances[0] = SndDrvPs2.UnknownE8C.Unknown0C[voice].balances[1] = 0.7071068f;
         }
         if (ch->numchan == 6) {
             SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[5]].balances[0] = 0.0f;
