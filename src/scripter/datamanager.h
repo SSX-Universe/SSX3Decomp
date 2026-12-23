@@ -41,8 +41,6 @@ public:
     /* 0xC */ // vtable pointer
 };
 
-// Cleared while AttachData asks BIG_sizeofheader about the data (name unknown).
-extern int REALabortflag[]; // an int in .data (realcore/system/ps2/inittmr), declared without a size so it isn't reached by $gp
 
 
 // Out-of-line copies in inline/datamanager_2847A8 (#pragma implementation).

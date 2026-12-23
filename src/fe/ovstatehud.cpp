@@ -463,7 +463,6 @@ void cOVStateHUD1P::onCreateScreen()
 }
 #endif
 
-
 // Advances a looping animation frame (PSP inline).
 static inline void updateAnimPlayCycle(float& frameVar, float step, float maxFrame)
 {
@@ -491,11 +490,6 @@ INCLUDE_ASM("fe/ovstatehud", onUpdate__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 extern const unsigned int kGameEventHUDElem[]; // the HUD parts each game event shows (mRenderFlags bits), by event
 extern const char* kpBigRadioFirstLine; // the big radio box's first line
-// The uber glow colours by uber level: under 5, under 10, 10 and above.
-extern const tARGB kUberGlowColourLevel1;
-extern const tARGB kUberGlowColourLevel2;
-extern const tARGB kUberGlowColourLevel3;
-extern const tARGB kUberGlowColourLevel4;
 void updateRadarRiders(); // clears the unnamed rider table (updateRadarRiders.cpp)
 extern int gHUDTrackerShown; // set to whether the HUD shows its 0x40 part (read back by isHUDTrackerShown)
 
@@ -1127,27 +1121,6 @@ extern const float kComboCountOffsetX;
 extern const float kComboCountOffsetY;
 extern const float kComboIconGap;
 extern const float kComboSingleIconGap;
-// The HUD colours (runtime-initialised tARGB globals in .bss, not yet named).
-extern const tARGB kUberPowerGlowColour; // the boost gauges while the uber glow runs
-extern const tARGB kBoostBarLowColour; // the boost gauge's three fill colours, low to high
-extern const tARGB kBoostBarMidColour;
-extern const tARGB kBoostBarHighColour;
-extern const tARGB kLandTrickPointColourPeak; // points and cash while they pop
-extern const tARGB kLandRepeatTrickPointColourPeak; // repeated trick points while they pop
-extern const tARGB kTrickMultAnimColour; // the trick multiplier while it pops
-extern const tARGB kSSPlayerRankBoxColour; // the slopestyle place line behind the player's score
-extern const tARGB kTimeExpiryWarningColour; // the timer while the time alert flashes
-extern const tARGB kPtChallengeSuccessColour; // the point challenge goal
-extern const tARGB kComboIncreaseAnimColour; // the combo bonus potential while it pops
-extern const tARGB kBonusIncreaseAnimColour; // the bonus potential while it pops
-extern const tARGB kEarnBonusConfirmAnimColour; // the earned combo while it pops
-extern const tARGB kMailColourNormal; // the element 61 icon, and while mMailAlertFlashFrame is over 0.5
-extern const tARGB kMailColourHilite;
-extern const tARGB kMessageBkgdColour; // the box behind the message
-extern const tARGB kRiderStatusValueMsgColour; // the time bonus
-extern const tARGB kOppPointDiffBehindColour; // red, amber and green for the point and time differences
-extern const tARGB kOppPointDiffJustBehindColour;
-extern const tARGB kOppPointDiffAheadColour;
 
 // The race's AI (PSP name; a file-local helper there too).
 static inline cAI* AI()
@@ -3144,7 +3117,6 @@ INCLUDE_RODATA("fe/ovstatehud", D_0046ED40);
 INCLUDE_RODATA("fe/ovstatehud", D_0046ED68);
 
 INCLUDE_RODATA("fe/ovstatehud", D_0046ED78);
-
 
 #ifdef SKIP_ASM
 // Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).

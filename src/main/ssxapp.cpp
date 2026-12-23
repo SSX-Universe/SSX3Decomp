@@ -27,6 +27,7 @@
 #include "ui/uiengine.h"
 #include "scripter/ssxscriptengine.h"
 #include "render/graphicsman.h"
+#include "render/2drender.h"
 #include "util/consoleconfig.h"
 #include "sound/icepick/worldtriggermanager.h"
 #include "sound/ssxaudio.h"
@@ -47,8 +48,6 @@
 
 // Set when the command line turns the HUD off.
 
-// The 2D renderer object (one byte; created here, its class isn't named yet).
-extern void* G2D;
 // The load icon's embedded shape file (this unit's .rodata, below).
 extern const unsigned char kLoadIconShape[0x7E0]; // descriptive name
 
@@ -181,7 +180,7 @@ cSSXApp::cSSXApp()
 cPadCache* PadCache = 0;
 cSSXScriptEngine* ScriptEngine = 0;
 cSSXApp* SSXApp = 0;
-void* G2D = 0;
+c2DRender* G2D = 0;
 #endif
 
 INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
@@ -200,7 +199,7 @@ void cSSXApp::init(int ac, char** av)
     cGraphicsMan::TheGraphicsMan->Init();
     cLightMan::construct();
     cBezierMan::construct();
-    G2D = new ("2DRender", 0, 0) char;
+    G2D = new ("2DRender", 0, 0) c2DRender;
     for (int i = 0; i < 2; i++) {
         InputPads[i] = new ("InputPad", 0, 0) cInputPad;
     }

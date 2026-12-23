@@ -478,6 +478,9 @@ extern struct SNDDRVINITCMD snddrvinitcmd; // descriptive name
 extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);
 extern int (*snddtsinit)(int mode, int quality, char* state);
 extern int (*snddtsencode)(int* data, int output, char* work); // encodes one frame
+// The DTS encoder's LFE scale factor indices (snd/ps2/snddrv defines it; dtsencoder.c declares it too, as it can't
+// include this header).
+extern signed char snddtslfescale[4];
 extern int snddrvbound;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
 extern int snddrvthread;          // the sound thread
 extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
@@ -493,6 +496,65 @@ extern char snddrvsifcmddata[];       // descriptive name: the data passed to SN
 #ifdef __cplusplus
 }
 #endif
+
+// A queued packet (PSP type and field names). Size 0x20.
+struct SNDPACKETENTRY {
+    /* 0x00 */ int handle;
+    /* 0x04 */ int numframes : 31;
+    /* 0x04 */ int continuation : 1;
+    /* 0x08 */ void* psamples[6];
+};
+
+// A packet-player channel (PSP type and field names, at the PS2 offsets: the PS2 has no
+// outstandingplatformframes).
+struct SNDPACKETCHAN {
+    /* 0x00 */ volatile int shandle; // the bank sound playing the channel
+    /* 0x04 */ volatile int lastpackethandle;
+    /* 0x08 */ volatile unsigned int masterReleasePacket;
+    /* 0x0C */ volatile unsigned int masterCurrentPacket;
+    /* 0x10 */ volatile unsigned int numPacketsProcessed[6];
+    /* 0x28 */ volatile short playpacket[6];
+    /* 0x34 */ volatile short outstandingpackets[6];
+    /* 0x40 */ volatile short maxpackets;
+    /* 0x42 */ volatile signed char masterpacketchan;
+    /* 0x43 */ char pad;
+    /* 0x44 */ volatile short releasepacket;
+    /* 0x46 */ volatile short submitpacket;
+    /* 0x48 */ volatile unsigned int totalframes;
+    /* 0x4C */ volatile unsigned int outstandingframes;
+    /* 0x50 */ void* pplatformmem;
+    /* 0x54 */ void (*preleasefunc)(void* data, void* clientdata);
+    /* 0x58 */ void (*pframesfunc)(int chan, int frames, void* clientdata);
+    /* 0x5C */ void* pclientdata;
+    /* 0x60 */ SNDSAMPLEFORMAT sampleformat;
+    /* 0x64 */ void* ptsdata[6]; // SNDPKTPLAY_stop frees these (SNDMEMI_free)
+    /* 0x7C */ SNDPACKETENTRY pe[1];
+};
+
+// A callback the packet players queue for SNDPKTPLAYI_flushcallbackdata (PSP type and field names; the union's
+// member names are not in the DWARF). Size 0x8.
+struct SNDIPACKETCALLBACK {
+    /* 0x0 */ unsigned short type; // 0: frames freed; 1: a packet released
+    /* 0x2 */ unsigned short chan;
+    /* 0x4 */ union {
+        int frames;
+        void* data;
+    } u;
+};
+
+// The packet players' state (PSP type, field names and global name).
+struct SNDPACKETSTATE {
+    /* 0x000 */ int callbackindex;
+    /* 0x004 */ SNDIPACKETCALLBACK spcb[96];
+    /* 0x304 */ SNDPACKETCHAN* ppc[32];
+};
+extern SNDPACKETSTATE sndpps;
+
+// The effect send buffer, and the count of slices since it last had input.
+typedef struct {
+    /* 0x0000 */ float Samples[0x600];
+    /* 0x1800 */ int Idle;
+} tFxSend;
 
 int SNDPKTPLAYI_overhead(int maxpackets);
 // Bank sound voices (PSP names and signatures; C++-mangled on the PS2 too).

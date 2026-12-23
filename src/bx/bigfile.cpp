@@ -1,9 +1,7 @@
 #include "common.h"
 #include "filesys.h"
 #include "bx/bigfile.h"
-
-// The memory flags the file system allocates with (unnamed small data).
-extern int mb_default;
+#include "realmem.h"
 
 INCLUDE_ASM("bx/bigfile", __8cBigFile);
 #ifdef SKIP_ASM

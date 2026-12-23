@@ -135,4 +135,9 @@ inline cOVState_PAUSE_ONLINE_ERROR::~cOVState_PAUSE_ONLINE_ERROR()
 
 inline void cOVState_PAUSE_ONLINE_ERROR::onMenuGainFocus(cUIGroup *) {}
 
+// The online pause menu's options (PSP name; fe/all_in_one_fe2_stubs), and the options while the user may not open
+// the pause menu (PSP name; .sdata, fe/all_in_one_fe2).
+extern const int gOnlinePauseMenu[3];
+extern const int gSystemInitiatedPauseMenu[2];
+
 #endif /* FE_OVSTATEPAUSE_H */

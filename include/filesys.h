@@ -24,8 +24,14 @@ typedef struct FILESYSOPTS {
     /* 0x20 */ int Unknown20;
 } FILESYSOPTS;
 
-// The file system's options (the PSP's gFileSysOpts, 0x503E78 in its DWARF data).
+#ifdef __cplusplus
+extern "C" {
+#endif
+// The file system's options (the PSP's gFileSysOpts, 0x503E78 in its DWARF data; realcore/file/cmn/filesysopts).
 extern FILESYSOPTS gFileSysOpts;
+#ifdef __cplusplus
+}
+#endif
 
 // The disc file system's settings (realcore/file/ps2/cdvd), which FILESYS_getopts and FILESYS_setopts mirror into
 // gFileSysOpts (the real name isn't known).
@@ -35,11 +41,12 @@ typedef struct tCdOptions { // descriptive name
     /* 0x8 */ int MediaMode;  // sceCdMmode's media
     /* 0xC */ int Unknown0C;
 } tCdOptions;
-extern tCdOptions cdoptions;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+extern tCdOptions cdoptions;
 
 // Loads a whole file into a newly allocated buffer and stores its length in *size (if size isn't null).
 // Returns the buffer, or 0 if the file couldn't be read.

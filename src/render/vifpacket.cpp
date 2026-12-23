@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/vifpacket.h"
+#include "vu0micro.h"
 
 #include "eamath.h"
 
@@ -225,7 +226,6 @@ extern char D_8A0[];
 extern char D_8D8[];
 extern char D_910[];
 extern char D_930[];
-extern char D_948[];
 extern char D_980[];
 extern char D_9A0[];
 extern char D_A38[];

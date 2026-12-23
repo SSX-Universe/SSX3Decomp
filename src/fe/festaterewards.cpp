@@ -255,7 +255,6 @@ const char* kTrophyRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, 
 
 INCLUDE_ASM("fe/festaterewards", getNumMedals__Fii);
 #ifdef SKIP_ASM
-extern tEventLocationInfo gMedalsInfo[3][4][5];
 // The tint given to the selected reward icon (PSP name).
 extern tARGB gSelectedColour;
 // The tint given to the icons of a gallery row (PSP name).

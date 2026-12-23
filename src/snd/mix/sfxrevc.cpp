@@ -11,12 +11,6 @@ typedef struct {
     /* 0x08 */ int Counts[12];          // the node and link counts, by channel layout
 } MIXFXFILTHEADER;
 
-// The effect send buffer, and the count of slices since it last had input.
-typedef struct {
-    /* 0x0000 */ float Samples[0x600];
-    /* 0x1800 */ int Idle;
-} tFxSend;
-
 // The effect's globals, in retail's address order. Names from FIFA 2005's sfxrevc.o (GC map) and MOH Frontline;
 // SSX 3 has them at the same relative addresses (pheaderinfo..validstructoutputs, sndfx; filehead, modlist, conlist).
 MIXFXFILTHEADER* pheaderinfo;              // the header in use (&filehead)

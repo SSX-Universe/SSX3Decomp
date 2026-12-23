@@ -145,7 +145,6 @@ extern const char* kpPadConfigProPic;
 int CheatToggle(const char* code);
 extern int gSavePromptUp; // set while the save prompt is up
 extern int gReplayPadNum; // the pad of the last front-end input (PSP name)
-extern bool gInLodge; // when set, the save and load screen greys out two entries
 
 // 1 when the on-game group of the options is shown (unnamed; see docs/unnamed_symbols.md).
 extern int gFEPath;

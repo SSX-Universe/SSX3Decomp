@@ -59,6 +59,8 @@ extern int gNextBigChallengesLimit[3];
 extern const int gCollectiblesMedalLevel[][4];
 extern const int gBigChallengesMedalLevel[][4];
 extern const int gEarningsMedalLevel[];
+// [peak][trophy] the events that count towards a trophy (mGameEvent and mLocationID).
+extern const tEventLocationInfo gMedalsInfo[3][4][5];
 
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {

@@ -346,8 +346,6 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderWipeoutMeter__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPCQ213cOVStateHUD1P10tBarConfigfibR8t2Vectorf);
 #ifdef SKIP_ASM
-// The wipeout bar fill colour (a runtime-initialised tARGB global in .bss, not yet named).
-extern const tARGB kWipeoutRecoverFillColour;
 
 void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig* pConfig, float pct, int reflect, bool showHelpText,
                                        t2Vector& scaleMult, float alphaMult)
@@ -776,13 +774,6 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
 }
 #endif
 
-// The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, descriptive names.
-extern const tARGB kTrickColourLevel1;
-extern const tARGB kTrickColourLevel2;
-extern const tARGB kTrickColourLevel3;
-extern const tARGB kTrickColourLevel4;
-extern const tARGB kTrickColourLevel5;
-
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderTrickLevel__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefiiPC8t2VectorT4f);
 #ifdef SKIP_ASM
 void cOVStateHUD1P::renderTrickLevel(const tHUDDef* pHUDDef, int trickLevel, int reflect, const t2Vector* pOverrideCenterPos,
@@ -825,8 +816,6 @@ void cOVStateHUD1P::renderTrickLevel(const tHUDDef* pHUDDef, int trickLevel, int
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderFinishMessage__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoib);
 #ifdef SKIP_ASM
-// The finish text colour (a runtime-initialised tARGB global in .bss, not yet named).
-extern const tARGB kFinishResultsMsgColour;
 
 // The "fini" banner with the rider's final time (hh:mm:ss in the timed modes) or score centred under it, or the
 // "timeup" banner alone.
@@ -905,8 +894,6 @@ const cOVStateHUD1P::tHUDDef gHUDRank[9] = {
 };
 #endif
 
-extern const tARGB kGetCollectibleCountChangeColour;
-
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderSectionStatus__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
 #ifdef SKIP_ASM
 void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider* rider, int flags)
@@ -953,10 +940,6 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     mpHUDFont->setScale(one);
 }
 #endif
-
-extern const tARGB kMissionStatusCompleteColour;
-extern const tARGB kMissionStatusIncompleteColour;
-extern const tARGB kMissionIDColour;
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef);
 #ifdef SKIP_ASM
@@ -1014,7 +997,6 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
 }
 #endif
 
-
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderSpeed__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefP6cRideri);
 #ifdef SKIP_ASM
 void cOVStateHUD1P::renderSpeed(const tHUDDef* pHUDDef, cRider* pRider, int reflect)
@@ -1067,11 +1049,6 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* pHUDDef, cRider* pRider, int refl
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderBigRadio__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb);
 #ifdef SKIP_ASM
-// The big radio text colours: lines past the song lines, the first line and the other song lines (runtime-initialised
-// tARGB globals in .bss, descriptive names).
-extern const tARGB kBigRadioTextGeneralColour;
-extern const tARGB kBigRadioTextHeaderColour;
-extern const tARGB kBigRadioTextSongColour;
 
 // Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
 // to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD

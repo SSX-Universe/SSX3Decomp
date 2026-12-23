@@ -149,7 +149,6 @@ void cFEFlowState::setValue(char State, char Value)
 }
 #endif
 
-extern int gWorldCircuitFromFE; // set when the world circuit starts from the front end (the game load screen clears it)
 
 // True on the online front-end path (cFEStateNet::fePathIsOnline without a state).
 static inline bool onlinePath()

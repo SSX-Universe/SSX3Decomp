@@ -15,15 +15,6 @@
 #include "sound/ssxaudio.h"
 #include "sound/musicsys.h"
 
-#ifdef SKIP_ASM
-// The medal target tables (see docs/unnamed_symbols.md).
-extern const int gCollectiblesMedalLevel[][4];
-extern const int gBigChallengesMedalLevel[][4];
-extern const int gEarningsMedalLevel[];
-
-// [peak][trophy] the events that count towards a trophy (mGameEvent and mLocationID).
-extern const tEventLocationInfo gMedalsInfo[3][4][5];
-#endif
 
 // The next collectibles and big challenges counts that earn a reward (0: none left).
 int gNextCollectiblesLimit[3] = { 0, 0, 0 };
@@ -925,9 +916,6 @@ void cBERewardInterface::setPlayList(int iProfileIndex, int iCharacterID, unsign
 
 INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
-// Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern const int gCollectiblesMedalLevel[][4];
-
 int cBERewardInterface::getCollectibleMedalTarget(int peakID, eBEMedalID medal)
 {
     return gCollectiblesMedalLevel[peakID][medal];
@@ -936,9 +924,6 @@ int cBERewardInterface::getCollectibleMedalTarget(int peakID, eBEMedalID medal)
 
 INCLUDE_ASM("be/beintreward", getChallengesMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
-// Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern const int gBigChallengesMedalLevel[][4];
-
 int cBERewardInterface::getChallengesMedalTarget(int peakID, eBEMedalID medal)
 {
     return gBigChallengesMedalLevel[peakID][medal];
@@ -947,8 +932,6 @@ int cBERewardInterface::getChallengesMedalTarget(int peakID, eBEMedalID medal)
 
 INCLUDE_ASM("be/beintreward", getEarningsTarget__18cBERewardInterfacei);
 #ifdef SKIP_ASM
-extern const int gEarningsMedalLevel[];
-
 int cBERewardInterface::getEarningsTarget(int peakID)
 {
     return gEarningsMedalLevel[peakID];
