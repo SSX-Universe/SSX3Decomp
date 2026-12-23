@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,010 | 99.65% |
-| Partial | 49 | 0.35% |
+| Matching | 14,011 | 99.66% |
+| Partial | 48 | 0.34% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,988,060 of 3,135,756 bytes (95.29%).
+Code matched: 2,989,748 of 3,135,756 bytes (95.34%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -353,7 +353,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `lib/path/pathserv` | 12 | 0 | 0 | 12 |
 | `luno/lunovar` | 12 | 0 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
-| `object/flexbridgenode` | 11 | 1 | 0 | 12 |
+| `object/flexbridgenode` | 12 | 0 | 0 | 12 |
 | `object/floatingnode` | 12 | 0 | 0 | 12 |
 | `render/dmautil` | 12 | 0 | 0 | 12 |
 | `render/ps2glow` | 11 | 1 | 0 | 12 |
@@ -13952,13 +13952,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flexbridgenode`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFlexBridgeNode::cFlexBridgeNode(int, tInstanceRecord *, tMakeFlexBridgeData *)` | Matching | 100.00% | 400 |
 | `cFlexBridgeNode::cFlexBridgeNode(int, cBxReplayFrame *)` | Matching | 100.00% | 136 |
 | `cFlexBridgeNode::~cFlexBridgeNode(void)` | Matching | 100.00% | 312 |
+| `cFlexBridgeNode::setupGrid` | Matching | 100.00% | 1688 |
 | `cFlexBridgeNode::initSpringNodes` | Matching | 100.00% | 256 |
 | `cFlexBridgeNode::applyForce(tIntersectInfo const &, t4Vector const &)` | Matching | 100.00% | 664 |
 | `cFlexBridgeNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 408 |
@@ -13967,7 +13968,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlexBridgeNode::updateGrid` | Matching | 100.00% | 1448 |
 | `cFlexBridgeNode::render` | Matching | 100.00% | 440 |
 | `cFlexBridgeNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 88 |
-| `cFlexBridgeNode::setupGrid` | Partial | 99.74% | 1688 |
 
 ### `object/flexrailnode`
 
