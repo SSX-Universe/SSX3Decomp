@@ -221,9 +221,13 @@ static inline tDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cD
     return entry;
 }
 
-// 99.97% (same behaviour): only the order of the two addiu setting &rotation and &a before `b * a` differs (a
-// file-local `mul(a, b)` returning `b * a` matches; see docs/problematic_functions.md). Each cache loop has its own counter (one function-scope `i` swapped s1/s2 in the
-// mixed-patch loop).
+// r then l: l * r (the PSP's animscalemult takes its matrices in the same order).
+static inline t4Matrix DrawPatches_mul(const t4Matrix& r, const t4Matrix& l)
+{
+    return l * r;
+}
+
+// Each cache loop has its own counter (one function-scope `i` swapped s1/s2 in the mixed-patch loop).
 void cPS2BezierMan::DrawPatches()
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -253,8 +257,7 @@ void cPS2BezierMan::DrawPatches()
     {
         t4Matrix a(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, sinA, -cosA, 0.0f, 0.0f, cosA, sinA, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
         t4Matrix b(sinB, 0.0f, cosB, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -cosB, 0.0f, sinB, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-        const t4Matrix* pa = &a;
-        t4Matrix rotation = b * *pa;
+        t4Matrix rotation = DrawPatches_mul(a, b);
         mSpecularMatrix = rotation * gPatchBaseMatrix;
     }
 
