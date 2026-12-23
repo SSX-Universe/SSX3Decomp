@@ -17,23 +17,23 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-12-23</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">95.20%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">95.24%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="86" width="563.6" height="18" rx="4" class="done"/>
-  <rect x="587.6" y="86" width="28.4" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">2,985,308 of 3,135,756 bytes of code matched</text>
+  <rect x="24" y="86" width="563.8" height="18" rx="4" class="done"/>
+  <rect x="587.8" y="86" width="28.2" height="18" class="partial"/>
+  <text x="24" y="118" class="detail">2,986,452 of 3,135,756 bytes of code matched</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">99.63%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">99.64%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="146" width="589.8" height="18" rx="4" class="done"/>
-  <rect x="613.8" y="146" width="2.2" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">14,007 of 14,059 functions matched · 52 partial</text>
+  <rect x="24" y="146" width="589.9" height="18" rx="4" class="done"/>
+  <rect x="613.9" y="146" width="2.1" height="18" class="partial"/>
+  <text x="24" y="178" class="detail">14,008 of 14,059 functions matched · 51 partial</text>
   <text x="24" y="196" class="label">Data</text>
   <text x="616" y="196" class="pct" text-anchor="end">97.07%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="206" width="574.7" height="18" rx="4" class="done"/>
   <rect x="598.7" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">95,294 of 95,683 bytes of variables defined · 171,342 of 178,999 bytes of literals with their code matched (SDK data left out)</text>
+  <text x="24" y="238" class="detail">95,294 of 95,683 bytes of variables defined · 171,350 of 178,999 bytes of literals with their code matched (SDK data left out)</text>
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>
   <text x="24" y="304" class="label">Function names</text>

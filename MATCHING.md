@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,007 | 99.63% |
-| Partial | 52 | 0.37% |
+| Matching | 14,008 | 99.64% |
+| Partial | 51 | 0.36% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,985,308 of 3,135,756 bytes (95.20%).
+Code matched: 2,986,452 of 3,135,756 bytes (95.24%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -255,7 +255,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `decoder/cmn/rcmpbase` | 17 | 0 | 0 | 17 |
 | `inline/particle_3965C0` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
-| `lib/path/pathinit` | 16 | 1 | 0 | 17 |
+| `lib/path/pathinit` | 17 | 0 | 0 | 17 |
 | `main/crowdman2d` | 17 | 0 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
 | `mem/memalloc` | 17 | 0 | 0 | 17 |
@@ -12311,12 +12311,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/path/pathinit`
 
-16 matching, 1 partial, 0 not started (17 total)
+17 matching, 0 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `PATHI_init()` | Matching | 100.00% | 192 |
 | `PATH_addmapfile(char*)` | Matching | 100.00% | 672 |
+| `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Matching | 100.00% | 1144 |
 | `PATH_destroy(int)` | Matching | 100.00% | 440 |
 | `PATH_bytesperms(int, int)` | Matching | 100.00% | 472 |
 | `PATH_loadsubbank(int, int, int)` | Matching | 100.00% | 424 |
@@ -12331,7 +12332,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATH_unloadsubbank(int, int)` | Matching | 100.00% | 168 |
 | `PATH_setprojectparms(unsigned int, int, int)` | Matching | 100.00% | 192 |
 | `PATH_version()` | Matching | 100.00% | 16 |
-| `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Partial | 98.06% | 1144 |
 
 ### `lib/path/pathnode`
 
@@ -12855,7 +12855,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::renderFogVolumes(FrustumIntersector const &)` | Matching | 100.00% | 136 |
 | `cGame::renderLightHalos(FrustumIntersector const &, int)` | Matching | 100.00% | 160 |
 | `cGame::renderVideo` | Matching | 100.00% | 1208 |
-| `cGame::render` | Partial | 95.23% | 4208 |
+| `cGame::render` | Partial | 97.13% | 4208 |
 
 ### `main/gamestate`
 

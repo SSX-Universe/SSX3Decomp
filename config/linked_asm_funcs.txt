@@ -15,7 +15,6 @@ fe/ovstatehud onRender2D__13cOVStateHUD1P
 fe/ovstatemap onWidgetEvent__15cUITemplate_MAPP8cUIThingUi
 intersect/riderspheretree sphTreeRLE__FPUcT0ii
 lib/path/pathaction PATHI_serviceaction__FP9PATHEVENTP10PATHACTION
-lib/path/pathinit PATH_createstream__FiPciPviiT1i
 lib/path/pathnode PATHI_calcwaitbeat__FP12PATHFINDNODEP9PATHTRACKP12PATHBEATINFO
 lib/path/pathnode PATHI_queuenode__FP9PATHTRACK
 lib/spch/spchevnt iSPCH_AddEvent
