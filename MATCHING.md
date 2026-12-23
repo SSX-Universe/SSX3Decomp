@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,006 | 99.62% |
-| Partial | 53 | 0.38% |
+| Matching | 14,007 | 99.63% |
+| Partial | 52 | 0.37% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,980,668 of 3,135,756 bytes (95.05%).
+Code matched: 2,985,308 of 3,135,756 bytes (95.20%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -200,7 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/setupman_269008` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 22 | 0 | 0 | 22 |
 | `render/font` | 22 | 0 | 0 | 22 |
-| `render/ps2bezierman` | 20 | 2 | 0 | 22 |
+| `render/ps2bezierman` | 21 | 1 | 0 | 22 |
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `be/bedbprofile` | 20 | 0 | 0 | 20 |
@@ -15808,7 +15808,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-20 matching, 2 partial, 0 not started (22 total)
+21 matching, 1 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15821,6 +15821,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::ClearPatches` | Matching | 100.00% | 24 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 100.00% | 424 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 100.00% | 56 |
+| `cPS2BezierMan::DrawPatches` | Matching | 100.00% | 4640 |
 | `drawWireGrid(const t3Vector*, const t2Vector*, int)` | Matching | 100.00% | 504 |
 | `cPS2BezierMan::BuildVifCache(int, int)` | Matching | 100.00% | 640 |
 | `cPS2BezierMan::GetProjTexMask(tPatchRecord *)` | Matching | 100.00% | 104 |
@@ -15832,7 +15833,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `vuRandom(float*)` | Matching | 100.00% | 40 |
 | `cPS2BezierMan::DrawSparkles(tPatchRecord const *, tPatchEntry const *, unsigned long *&)` | Matching | 100.00% | 728 |
 | `cPS2BezierMan::QueueSparkles(unsigned long *&)` | Matching | 100.00% | 616 |
-| `cPS2BezierMan::DrawPatches` | Partial | 99.94% | 4640 |
 | `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.75% | 736 |
 
 ### `render/ps2glow`
