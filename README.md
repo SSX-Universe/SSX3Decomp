@@ -97,7 +97,7 @@ You need Linux (WSL2 works), wine, binutils for `mips-linux-gnu`, and the files 
 
 1. Clone the repository somewhere on the Linux filesystem (not under `/mnt/c` on WSL):
    ```bash
-   git clone https://github.com/GlitcherOG/SSX3Decomp
+   git clone https://github.com/SSX-Universe/SSX3Decomp
    cd SSX3Decomp
    ```
 2. Install the dependencies:
