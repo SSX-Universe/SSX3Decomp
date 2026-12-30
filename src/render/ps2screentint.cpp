@@ -409,23 +409,23 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
-// 83.47%: the loops share the scaled bottom coordinate and registers differ (docs/problematic_functions.md).
+// 97.4%: only the order of a few instructions at the start differs (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &ScreenTintStates[index];
-    int bottom = SavedScissor[index].H;
-    int width = SavedScissor[index].W;
-    int x = SavedScissor[index].X;
-    int y = SavedScissor[index].Y;
-    int left = x;
-    int u = x;
-    int framePage = FrameBufferPage;
-    int zPage = ZBufferPage;
-    int offsetY = (((0x1000 - bottom) / 2) + y) << 4;
+    int x, y, width, height, left, u, framePage, zPage, fillR, fillG, fillB;
+    framePage = FrameBufferPage;
+    zPage = ZBufferPage;
+    fillR = static_cast<int>(tint->FillR * 127.5f);
+    fillG = static_cast<int>(tint->FillG * 127.5f);
+    fillB = static_cast<int>(tint->FillB * 127.5f);
+    height = SavedScissor[index].H;
+    width = SavedScissor[index].W;
+    x = SavedScissor[index].X;
+    y = SavedScissor[index].Y;
+    left = u = x;
     int offsetX = (((0x1000 - width) / 2) + x) << 4;
-    int fillR = static_cast<int>(tint->FillR * 127.5f);
-    int fillG = static_cast<int>(tint->FillG * 127.5f);
-    int fillB = static_cast<int>(tint->FillB * 127.5f);
+    int offsetY = (((0x1000 - height) / 2) + y) << 4;
     int columns = width / 32;
     int fill = 0;
     if (fillR > 0 || fillG > 0 || fillB > 0) {
@@ -435,7 +435,6 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     p += 2;
     p[0] = (columns * 4 + (10 + (columns * 2 + 3) * fill)) | SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_PACKED, 1);
     p[1] = SCE_GIF_PACKED_AD;
-    bottom += y;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned long>(static_cast<unsigned int>(framePage)) | (static_cast<unsigned long>(frameWidth) << 16);
     p[3] = SCE_GS_FRAME_1;
@@ -447,7 +446,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     p[8] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
     p[9] = SCE_GS_XYOFFSET_1;
     p[10] = x | (static_cast<unsigned long>(x + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
-            | (static_cast<unsigned long>(bottom - 1) << 48);
+            | (static_cast<unsigned long>(y + height - 1) << 48);
     p[11] = SCE_GS_SCISSOR_1;
     p[12] = 5;
     p[13] = SCE_GS_CLAMP_1;
@@ -464,16 +463,15 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             | (static_cast<unsigned long>(static_cast<int>(tint->ColourB * 127.5f)) << 16) | 0x3F80000080000000;
     p[21] = SCE_GS_RGBAQ;
     p += 22;
-    int bottom16 = bottom << 4;
     for (int i = 0; i < columns; i++) {
         p[0] = ((u << 4) + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
         p[1] = SCE_GS_UV;
         p[2] = ((left << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = SCE_GS_XYZ2;
-        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>(bottom16 + 8) << 16);
+        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>(((y + height) << 4) + 8) << 16);
         p[5] = SCE_GS_UV;
-        p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
+        p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + ((y + height) << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[7] = SCE_GS_XYZ2;
         p += 8;
@@ -494,7 +492,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             p[0] = ((u << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[1] = SCE_GS_XYZ2;
-            p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
+            p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + ((y + height) << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[3] = SCE_GS_XYZ2;
             p += 4;

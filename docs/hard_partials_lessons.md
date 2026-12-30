@@ -796,3 +796,5 @@ pass (after 0.75f); `FXRand(500.0f)` moves it in the first. Check round km/h val
 - **A value built in one register from its first term** (`and a1; or a1,a1,..; or a1,a1,..`) is `v = a; v |= b; v |= c;`, not one expression.
 - **When gcse hoists a stack array's address out of a loop** and retail forms it in the loop preheader instead, the original passed the element to an inline (`fill(samples[i], colour)`). A local pointer, a reference or plain indexing all get hoisted (GetTexel).
 - **A frame 0x10 bigger with one more saved register** means one more value is live at the busiest point. Look for a value we fold into another register there and give it its own local.
+- **A sum kept in a high-priority register that our named local never gets:** try no local at all and write the sum out at each use; cse and gcse make their own pseudo for it (DrawScreenTintPass, `y + height`: 117 differing instructions to 35).
+- **Spill slots number in declaration order, scheduling follows assignment order.** When the two disagree in retail, the locals were declared together and assigned later (`int x, y, ...;`).
