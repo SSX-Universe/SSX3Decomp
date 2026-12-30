@@ -768,3 +768,26 @@ after LoopNode. A store also waits for an earlier load of memory it may alias (a
 `PreviousController = 0` after the `pfstate->DefaultController` read, and the State store after the `volscale`
 read, put them after those loads as in retail.
 
+
+## A capped expression written out twice, as a MIN macro does (2026-12-31)
+
+`float across = x * 1.5f < 1.0f ? x * 1.5f : 1.0f;` is not the same to the compiler as `float v = x * 1.5f; v < 1.0f ? v : 1.0f`.
+With a named value jump1 turns the ternary into a preset plus an `if`, and cse's path runs straight through it, so
+later 1.0f constants are replaced by the register the function already holds. With the expression written in both places
+(what a `MIN(a, b)` macro expands to) the arm still computes something at jump1, the join keeps two uses and the cse
+path stops there; the final code has the preset shape all the same. Signs of it: a fresh `lui/mtc1` or an extra
+`mov.s ft3, fs0` for a constant already in a register. It gave updateRockSpray (99.49% to MATCH) at once, and in
+updateChunkySpray the extra insns also pushed the `ids[i]` giv below "worth while", so the loop counts up as in retail.
+
+A float constant's loop hoisting depends on whether it comes from an inline: `Speed / 2.52f` has life 1 and stays in the
+loop, `Speed / cps2kph(70.0f)` has life 4 and is hoisted. `FXRand(1.0f) * kph2cps(18.0f)` puts 500.0f in the *second* loop
+pass (after 0.75f); `FXRand(500.0f)` moves it in the first. Check round km/h values for any speed constant.
+
+## Kept copies, leftover constants, one-call arguments (2026-12-31)
+
+- `const int stride = blockSize;` (a const local initialised from a variable) set in an earlier block than its uses keeps
+  its copy through cse and gcse; a plain local doesn't (cBlockMan::init).
+- A `li K` nothing uses is the constant of a comparison whose arms ended up identical and were merged: the source has an
+  if/else chain that assigns the same value in each arm (cSSXAudio::ResetMusicLevel).
+- Writing a nested call and its arithmetic directly in the outer call's argument list, instead of through locals, changes
+  the order of address evaluation and what the loop pass moves (cPS2GraphicsMan::EnumerateDisplayModes).

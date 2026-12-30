@@ -851,7 +851,6 @@ void cDynamicSprayFX::update()
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", updateRockSpray__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-// 99.49%: the clamps reuse fs0 for 1.0f where retail uses ft3. See docs/problematic_functions.md.
 // Updates emitter 3: rock spray off the board's edge on surfaces that have it, more likely the harder the rider
 // brakes or carves and the faster they go.
 void cDynamicSprayFX::updateRockSpray()
@@ -860,8 +859,8 @@ void cDynamicSprayFX::updateRockSpray()
     if (CanSpray && FXRand(1.0f) < Surface->RockSprayChance) {
         t4Vector position = BoardPos + BoardYAxis * 15.0f;
         jitterPosition(position);
-        float facing = EA::Math::fAbs(DigDir * VelocityDir) * 1.5f;
-        float across = facing < 1.0f ? facing : 1.0f;
+        float facing = EA::Math::fAbs(DigDir * VelocityDir);
+        float across = facing * 1.5f < 1.0f ? facing * 1.5f : 1.0f;
         float brake = (EA::Math::fAbs(Brake.Value) - 0.2f) * 3.0f;
         float carve = (EA::Math::fAbs(Carve) - -0.2f) * 0.8f + across;
         float braking = clampf(brake, 0.0f, 1.0f) * 0.3f;
@@ -887,14 +886,12 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateChunkySpray__15cDynamicSprayFX);
 // burst from the landing position along its normal; otherwise, on surfaces with chunky spray, they throw chunks off
 // the board edge, more likely the harder the rider carves or brakes and the faster they go. Carving chunks follow
 // the board wake's velocity on surfaces that ask for it.
-// 98.81%: the landing loop counts down where retail counts up, and 2.52 isn't hoisted (docs/problematic_functions.md).
 void cDynamicSprayFX::updateChunkySpray()
 {
     int ids[2] = { 2, 1 };
     float chances[2] = { Surface->SmallChunkySprayChanceScale, Surface->LargeChunkySprayChanceScale };
     if (LandingStrength > kph2cps(2.0f) && !Unknown114) {
         for (int i = 0; i < 2; i++) {
-            float maxScale = 1.0f; // the limit of both clamps below
             int id = ids[i];
             t4Vector position = LandingPos;
             if (RiderMotionState == MS_Wipeout) {
@@ -905,17 +902,15 @@ void cDynamicSprayFX::updateChunkySpray()
                 jitter.Vector.Y = FXRand(-55.0f, 55.0f);
                 position += jitter;
             }
-            float ratio = Speed / 2.52f;
-            float scale = ratio <= maxScale ? ratio : maxScale;
+            float scale = Speed / cps2kph(70.0f) <= 1.0f ? Speed / cps2kph(70.0f) : 1.0f;
             scale *= scale;
             if (!Surface->ImpactLarge) {
                 scale *= 0.4f;
             }
-            float strength = LandingStrength / kph2cps(30.0f);
-            float push = strength <= maxScale ? strength : maxScale;
+            float push = LandingStrength / kph2cps(30.0f) <= 1.0f ? LandingStrength / kph2cps(30.0f) : 1.0f;
             scale *= push;
             t4Vector velocity = LandingNormal * 1200.0f +
-                                t4Vector(FXRand(-500.0f, 500.0f), FXRand(-500.0f, 500.0f), FXRand(500.0f), 1.0f);
+                                t4Vector(FXRand(-500.0f, 500.0f), FXRand(-500.0f, 500.0f), FXRand(1.0f) * kph2cps(18.0f), 1.0f);
             velocity *= scale;
             velocity += Velocity * 0.75f;
             Emitters[id].update(&position, &velocity, &SprayColour, true, 1.0f / 60.0f);
@@ -965,9 +960,8 @@ void cDynamicSprayFX::updateChunkySpray()
                                side * EA::Math::fAbs(Carve) * Profiles[ids[i]].Unknown[3] * AbsSpeed;
                 }
             } else {
-                float ratio = Speed / 1250.0f;
                 t4Vector jitter(FXRand(-200.0f, 200.0f), FXRand(-200.0f, 200.0f), FXRand(1.0f) * 200.0f, 1.0f);
-                float scale = ratio <= 1.0f ? ratio : 1.0f;
+                float scale = Speed / kph2cps(45.0f) <= 1.0f ? Speed / kph2cps(45.0f) : 1.0f;
                 velocity = getVelocity() * 0.8f + GroundNormal * 1100.0f * scale + jitter * scale;
             }
             Emitters[id].update(&position, &velocity, &SprayColour, emit, 1.0f / 60.0f);
