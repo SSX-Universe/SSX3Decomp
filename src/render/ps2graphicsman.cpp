@@ -2034,19 +2034,17 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 88.54% (same behaviour): the 0x90 and bpp 0x94 words are addressed differently (see
-// docs/problematic_functions.md).
 // PSP name: the PS2 build also calls it from Init (slot 2). Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
 {
     NumDisplayModes = 8;
     DisplayModes = modes;
     for (int i = 0; i < NumDisplayModes; i++) {
-        const tDisplayMode& mode = modes[i];
-        int bpp = mode.FramePSM == SCE_GS_PSMCT16 ? 16 : (mode.FramePSM == SCE_GS_PSMCT24 ? 24 : 32);
-        float size = (GetBufferBlocks(modes[i].FrameWidth, modes[i].FrameHeight, modes[i].DisplayPSM,
-                                    modes[i].FramePSM, modes[i].ZPSM) << 8) / 1024.0f;
-        sprintf(modes[i].Name, "%dx%dx%d (%.2fk)", modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
+        sprintf(modes[i].Name, "%dx%dx%d (%.2fk)", modes[i].FrameWidth, modes[i].FrameHeight,
+                modes[i].FramePSM == SCE_GS_PSMCT16 ? 16 : (modes[i].FramePSM == SCE_GS_PSMCT24 ? 24 : 32),
+                (GetBufferBlocks(modes[i].FrameWidth, modes[i].FrameHeight, modes[i].DisplayPSM, modes[i].FramePSM,
+                                 modes[i].ZPSM)
+                 << 8) / 1024.0f);
     }
 }
 #endif

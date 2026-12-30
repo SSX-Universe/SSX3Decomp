@@ -721,7 +721,7 @@ public:
     int GetSongGroup();
     int MusicTransitionCallback(class cMonitorInstance* instance);
     void UpdateMusicFadeIn();
-    int ResetMusicLevel(class cRider* rider);
+    void ResetMusicLevel(class cRider* rider);
     int MusicRequestCallback(class cMonitorInstance* instance); // sound/ssxMusic
     int DJIntroCallback(class cMonitorInstance* instance); // sound/ssxMusic
     int IsSpeechPlaying(int arg);
