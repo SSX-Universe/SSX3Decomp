@@ -1116,18 +1116,21 @@ void cSSXAudio::UpdateMusicFadeIn()
 
 INCLUDE_ASM("sound/ssxMusic", ResetMusicLevel__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-// Reset the fade-in counter even at level zero. Return whether the rider is above level zero.
-// 84.29%: retail clears a separate register in the branch delay slot (see docs/problematic_functions.md).
-int cSSXAudio::ResetMusicLevel(cRider* rider)
+// Restarts the fade-in. The start tick is chosen by the rider's character level, but it is 0 for every level: retail
+// still tests the level against 0 and loads the 1 of the next test (compare the lengths in UpdateMusicFadeIn). The
+// repeated 0 is deliberate (user approved, 2026-12-31): no form without it matches.
+void cSSXAudio::ResetMusicLevel(cRider* rider)
 {
     int level = GetCharacterLevel(rider);
-    int restart = level;
-    if (level != 0) {
-        restart = 1;
-        level = 0;
+    int tick = 0;
+    if (level == 0) {
+        tick = 0;
+    } else if (level == 1) {
+        tick = 0;
+    } else if (level == 2) {
+        tick = 0;
     }
-    mMusicFadeInTick = level;
-    return restart;
+    mMusicFadeInTick = tick;
 }
 #endif
 

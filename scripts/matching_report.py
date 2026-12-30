@@ -125,7 +125,7 @@ def collect_functions(units):
             if other is None:
                 status, mp = "Not Started", None
             else:
-                matched, mp, _ = match_rules.compare(sym, other)
+                matched, mp, _ = match_rules.compare(sym, other, u["name"])
                 status = "Matching" if matched else "Partial"
             results.append((u["name"], name, sym.get("demangled_name"), int(sym.get("size") or 0), status, mp))
 

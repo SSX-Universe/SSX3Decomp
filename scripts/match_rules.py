@@ -27,6 +27,10 @@ A function matches when objdiff reports 100%, or when the only differences are:
     carry-adjusted high half (splat leaves a %hi raw when two branch paths share one lui).
   - a raw `op rt, 0xNNNN(reg)` against `op rt, %lo(symbol)(reg)` (a load/store whose %lo splat left raw):
     accepted when the low 16 bits are the symbol's address and the function also uses the symbol's %hi.
+  - a raw `addiu rd, rs, 0xNNNN` against `addiu rd, rs, %lo([.sdata]+off)`, an unnamed object in the unit's own
+    data (a local array's initialiser): accepted only when config/linked_cxx_sections.txt gives that whole
+    section of the unit a fixed retail address and address + off has exactly the immediate's low 16 bits.
+    User approved, 2026-12-31.
   - static-initialiser file statics (a mangled `_N<file>$name`, e.g. include/cfm_sav.h's colours): every
     including unit has its own copy at its own address, so each static is paired with the one retail address
     it meets as %hi/%lo(D_XXXXXXXX) in the same function, and that function's raw rows for the static
@@ -174,6 +178,42 @@ def _raw_hi_own_section(a, b):
     hi = int(r.group(1), 16) & 0xFFFF
     lo_addr, hi_addr = (hi << 16) - 0x8000, (hi << 16) + 0x7FFF
     return lo_addr <= DATA_END and hi_addr >= DATA_START
+
+
+OWN_SECTION_LO = re.compile(r"%lo\(\[(\.[a-z0-9.]+)\](?:\+(0x[0-9a-fA-F]+))?\)$")
+_section_addrs = None
+
+
+def _section_address(unit, section):
+    """The fixed retail address of a linked unit's whole section (config/linked_cxx_sections.txt), or None. Units whose
+    section is placed in pieces (.rodata.0x20) have no single address, so they return None."""
+    global _section_addrs
+    if _section_addrs is None:
+        import os
+        _section_addrs = {}
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config",
+                            "linked_cxx_sections.txt")
+        try:
+            for line in open(path):
+                f = line.split()
+                if len(f) >= 3 and not line.startswith("#"):
+                    _section_addrs[f[0], f[1]] = int(f[2], 16)
+        except OSError:
+            pass
+    return _section_addrs.get((unit, section))
+
+
+def _raw_lo_own_section(a, b, unit):
+    """Retail `addiu rd, rs, 0xNNNN` (splat left the %lo raw) against the C++'s `addiu rd, rs, %lo([.sdata]+off)`: the
+    same instruction when the unit's section has a known retail address and address + off gives the immediate."""
+    a, b = a.strip(), b.strip()
+    r, m = RAW_IMM_END.search(a), OWN_SECTION_LO.search(b)
+    if not a.startswith("addiu") or not r or not m or a[:r.start()].strip() != b[:m.start()].strip():
+        return False
+    base = _section_address(unit, m.group(1))
+    if base is None:
+        return False
+    return int(r.group(1), 16) & 0xFFFF == (base + int(m.group(2) or "0", 16)) & 0xFFFF
 
 
 SYM_OPERAND = re.compile(r"%(hi|lo)\(([A-Za-z_$][\w$:.]*)([+-]0x[0-9a-fA-F]+)?\)")
@@ -405,8 +445,8 @@ def _same_outside_relocs(a, b):
     return relocated
 
 
-def compare(left, right):
-    """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes)."""
+def compare(left, right, unit=None):
+    """left = retail symbol, right = compiled symbol (objdiff JSON), unit = the unit's name. Returns (matched, percent, notes)."""
     pct = left.get("match_percent") or 0.0
     if right is None:
         return False, pct, []
@@ -429,6 +469,9 @@ def compare(left, right):
             return True
         if _raw_hi_own_section(a, b):
             data_renames.add((RAW_IMM_END.search(a.strip()).group(1), OWN_SECTION_HI.search(b.strip()).group(0)))
+            return True
+        if _raw_lo_own_section(a, b, unit):
+            data_renames.add((RAW_IMM_END.search(a.strip()).group(1), OWN_SECTION_LO.search(b.strip()).group(0)))
             return True
         if smap and _same_static_copy(a, b, smap):
             return True

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-31.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,014 | 99.68% |
-| Partial | 45 | 0.32% |
+| Matching | 14,016 | 99.69% |
+| Partial | 43 | 0.31% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,991,532 of 3,135,756 bytes (95.40%).
+Code matched: 2,994,708 of 3,135,756 bytes (95.50%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -94,7 +94,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 47 | 0 | 0 | 47 |
 | `render/particle` | 47 | 0 | 0 | 47 |
-| `sound/ssxMusic` | 45 | 2 | 0 | 47 |
+| `sound/ssxMusic` | 46 | 1 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 45 | 0 | 0 | 45 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
@@ -208,7 +208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fememcard_1DDD28` | 20 | 0 | 0 | 20 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
-| `visualfx/dynamicsprayfx` | 19 | 1 | 0 | 20 |
+| `visualfx/dynamicsprayfx` | 20 | 0 | 0 | 20 |
 | `visualfx/splashfx` | 20 | 0 | 0 | 20 |
 | `worldpainter/worldpainterman` | 20 | 0 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 19 | 0 | 0 | 19 |
@@ -19246,7 +19246,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxMusic`
 
-45 matching, 2 partial, 0 not started (47 total)
+46 matching, 1 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19278,6 +19278,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::OnScriptMusicEvent(int, int)` | Matching | 100.00% | 1744 |
 | `cSSXAudio::RestartMusic` | Matching | 100.00% | 112 |
 | `cSSXAudio::UpdateMusicFadeIn` | Matching | 100.00% | 264 |
+| `cSSXAudio::ResetMusicLevel(cRider *)` | Matching | 100.00% | 56 |
 | `cSSXAudio::SetFrontEndMusicState(int)` | Matching | 100.00% | 192 |
 | `cSSXAudio::ReplayMusicStart` | Matching | 100.00% | 192 |
 | `cSSXAudio::ReplayMusicStop` | Matching | 100.00% | 104 |
@@ -19296,7 +19297,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StopMusic` | Matching | 100.00% | 32 |
 | `cSSXAudio::RestartFrontEndMusic` | Matching | 100.00% | 168 |
 | `cSSXAudio::UpdateMusic` | Partial | 99.78% | 1152 |
-| `cSSXAudio::ResetMusicLevel(cRider *)` | Partial | 84.29% | 56 |
 
 ### `sound/ssxSFX`
 
@@ -20856,7 +20856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-19 matching, 1 partial, 0 not started (20 total)
+20 matching, 0 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20868,6 +20868,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::findBones` | Matching | 100.00% | 1104 |
 | `cDynamicSprayFX::update` | Matching | 100.00% | 1384 |
 | `cDynamicSprayFX::updateRockSpray` | Matching | 100.00% | 1072 |
+| `cDynamicSprayFX::updateChunkySpray` | Matching | 100.00% | 3120 |
 | `cDynamicSprayFX::updateSnowTrail` | Matching | 100.00% | 464 |
 | `cDynamicSprayFX::resetBlink` | Matching | 100.00% | 104 |
 | `cDynamicSprayFX::updateBreathPuffs` | Matching | 100.00% | 1144 |
@@ -20879,7 +20880,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::render` | Matching | 100.00% | 128 |
 | `cDynamicSprayFX::updateLOD` | Matching | 100.00% | 360 |
 | `cDynamicSprayFX::resizeForView` | Matching | 100.00% | 304 |
-| `cDynamicSprayFX::updateChunkySpray` | Partial | 99.93% | 3120 |
 
 ### `visualfx/fog`
 
