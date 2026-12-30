@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-23.
+Snapshot as of 2026-12-31.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-23.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,011 | 99.66% |
-| Partial | 48 | 0.34% |
+| Matching | 14,014 | 99.68% |
+| Partial | 45 | 0.32% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,989,748 of 3,135,756 bytes (95.34%).
+Code matched: 2,991,532 of 3,135,756 bytes (95.40%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 135 | 0 | 0 | 135 |
-| `render/ps2graphicsman` | 128 | 6 | 0 | 134 |
+| `render/ps2graphicsman` | 129 | 5 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
@@ -208,7 +208,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fememcard_1DDD28` | 20 | 0 | 0 | 20 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
-| `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
+| `visualfx/dynamicsprayfx` | 19 | 1 | 0 | 20 |
 | `visualfx/splashfx` | 20 | 0 | 0 | 20 |
 | `worldpainter/worldpainterman` | 20 | 0 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 19 | 0 | 0 | 19 |
@@ -475,7 +475,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/cmpturn` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 7 | 0 | 0 | 7 |
-| `bx/blockman` | 6 | 1 | 0 | 7 |
+| `bx/blockman` | 7 | 0 | 0 | 7 |
 | `decoder/ps2/getbits` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
@@ -3039,17 +3039,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/blockman`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `initBlockManRecord(int*)` | Matching | 100.00% | 32 |
 | `cBlockMan::allignSize(int)` | Matching | 100.00% | 40 |
+| `cBlockMan::init(int, tBlockPoolDesc const *, int)` | Matching | 100.00% | 408 |
 | `cBlockMan::isBlock(void *)` | Matching | 100.00% | 32 |
 | `cBlockMan::alloc(int)` | Matching | 100.00% | 96 |
 | `cBlockMan::free(void *)` | Matching | 100.00% | 104 |
 | `cBlockMan::print` | Matching | 100.00% | 8 |
-| `cBlockMan::init(int, tBlockPoolDesc const *, int)` | Partial | 96.47% | 408 |
 
 ### `bx/bx`
 
@@ -12104,7 +12104,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 2192 |
 | `cRiderSphereTree::IsBoxCollision(t3Vector const &, t3Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 424 |
 | `cRiderSphereTree::Draw(void) const` | Matching | 100.00% | 8 |
-| `sphTreeRLE(unsigned char *, unsigned char *, int, int)` | Partial | 97.65% | 440 |
+| `sphTreeRLE(unsigned char *, unsigned char *, int, int)` | Partial | 98.15% | 440 |
 
 ### `intersect/runpacki`
 
@@ -15852,11 +15852,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::QueueTextureAdd(int, int, int, int, int, int, int, int, int, int, char **)` | Matching | 100.00% | 936 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::QueueGlowPass(int, unsigned long **, char **)` | Matching | 100.00% | 1128 |
-| `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
+| `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 99.75% | 1592 |
 
 ### `render/ps2graphicsman`
 
-128 matching, 6 partial, 0 not started (134 total)
+129 matching, 5 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15891,6 +15891,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Matching | 100.00% | 3896 |
 | `cPS2GraphicsMan::DrawCharShadowModel(tMdfModelHeader const *, char const *, tARGB const &)` | Matching | 100.00% | 1288 |
 | `cPS2GraphicsMan::SetShadowCharMatrices(t4Matrix const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 192 |
+| `cPS2GraphicsMan::EnumerateDisplayModes` | Matching | 100.00% | 304 |
 | `cPS2GraphicsMan::GetBufferBlocks(int, int, int, int, int)` | Matching | 100.00% | 248 |
 | `cPS2GraphicsMan::IsZFormatCompatible(int, int)` | Matching | 100.00% | 96 |
 | `cPS2GraphicsMan::ApplyDisplayMode(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Matching | 100.00% | 1024 |
@@ -15990,9 +15991,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tTenVectors::tTenVectors(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::Init` | Partial | 98.85% | 2088 |
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 98.78% | 1680 |
+| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 98.31% | 1704 |
 | `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.82% | 8520 |
-| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.53% | 1704 |
-| `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 88.54% | 304 |
 | `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 87.85% | 1200 |
 
 ### `render/ps2lightman`
@@ -16048,7 +16048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle8(int, int, char *, char *)` | Matching | 100.00% | 704 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 100.00% | 328 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 83.47% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 97.37% | 1592 |
 
 ### `render/renderToggles`
 
@@ -20856,7 +20856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/dynamicsprayfx`
 
-18 matching, 2 partial, 0 not started (20 total)
+19 matching, 1 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20867,6 +20867,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::setupEmitters` | Matching | 100.00% | 136 |
 | `cDynamicSprayFX::findBones` | Matching | 100.00% | 1104 |
 | `cDynamicSprayFX::update` | Matching | 100.00% | 1384 |
+| `cDynamicSprayFX::updateRockSpray` | Matching | 100.00% | 1072 |
 | `cDynamicSprayFX::updateSnowTrail` | Matching | 100.00% | 464 |
 | `cDynamicSprayFX::resetBlink` | Matching | 100.00% | 104 |
 | `cDynamicSprayFX::updateBreathPuffs` | Matching | 100.00% | 1144 |
@@ -20878,8 +20879,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::render` | Matching | 100.00% | 128 |
 | `cDynamicSprayFX::updateLOD` | Matching | 100.00% | 360 |
 | `cDynamicSprayFX::resizeForView` | Matching | 100.00% | 304 |
-| `cDynamicSprayFX::updateRockSpray` | Partial | 99.49% | 1072 |
-| `cDynamicSprayFX::updateChunkySpray` | Partial | 98.81% | 3120 |
+| `cDynamicSprayFX::updateChunkySpray` | Partial | 99.93% | 3120 |
 
 ### `visualfx/fog`
 

@@ -29,7 +29,6 @@ INCLUDE_ASM("bx/blockman", init__9cBlockManiPC14tBlockPoolDesci);
 #ifdef SKIP_ASM
 // Allocates one buffer holding the pool table and every pool's blocks, and links each pool's blocks into a
 // free list.
-// 96.47% (same behaviour): see docs/problematic_functions.md.
 void cBlockMan::init(int numPools, const tBlockPoolDesc* descs, int alignment)
 {
     Allignment = alignment;
@@ -50,9 +49,14 @@ void cBlockMan::init(int numPools, const tBlockPoolDesc* descs, int alignment)
         Groups[pool].FreeBlocks = reinterpret_cast<tMemBlock*>(blocks);
         Groups[pool].MemBlock = blocks;
         Groups[pool].MemBlockSize = poolSize;
-        for (int j = 0; j < descs[pool].NumBlocks - 1; j++) {
-            reinterpret_cast<tMemBlock*>(blocks + j * blockSize)->Next =
-                reinterpret_cast<tMemBlock*>(blocks + (j + 1) * blockSize);
+        int j = 0;
+        if (j < descs[pool].NumBlocks - 1) {
+            const int stride = blockSize; // const: GCC keeps it in its own register, as retail does
+            do {
+                reinterpret_cast<tMemBlock*>(blocks + j * stride)->Next =
+                    reinterpret_cast<tMemBlock*>(blocks + (j + 1) * stride);
+                j++;
+            } while (j < descs[pool].NumBlocks - 1);
         }
         reinterpret_cast<tMemBlock*>(blocks + blockSize * (descs[pool].NumBlocks - 1))->Next = 0;
         blocks += poolSize;

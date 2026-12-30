@@ -423,10 +423,8 @@ int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
 {
     unsigned char* out = start;
     unsigned char* end = in + len;
-    int one = 1;
-    int min = 2;
-    if (one < minRun) {
-        min = minRun;
+    if (minRun <= 1) {
+        minRun = 2;
     }
     while (in < end) {
         unsigned char* cursor = in;
@@ -434,20 +432,17 @@ int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
         int lit = 0;
         unsigned char* runEnd;
         while (run == 0 && lit < 0x7F && cursor < end) {
-            unsigned char runByte = *cursor;
             run = 1;
             runEnd = cursor + 1;
-            if (runByte == cursor[1] && runEnd < end) {
-                do {
-                    runEnd++;
-                    run++;
-                } while (runByte == *runEnd && runEnd < end && run < 0x7F);
+            while (*cursor == *runEnd && runEnd < end && run < 0x7F) {
+                runEnd++;
+                run++;
             }
             if (runEnd == end && run > 1) {
                 run--;
                 runEnd = end - 1;
             }
-            if (run < min) {
+            if (run < minRun) {
                 lit += run;
                 run = 0;
                 cursor = runEnd;
