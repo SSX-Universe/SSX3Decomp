@@ -791,3 +791,6 @@ pass (after 0.75f); `FXRand(500.0f)` moves it in the first. Check round km/h val
   if/else chain that assigns the same value in each arm (cSSXAudio::ResetMusicLevel).
 - Writing a nested call and its arithmetic directly in the outer call's argument list, instead of through locals, changes
   the order of address evaluation and what the loop pass moves (cPS2GraphicsMan::EnumerateDisplayModes).
+- **Loop counters and loop locals: check each loop's registers.** When retail keeps `i` in different registers in different loops of one function, each loop declared its own (`for (int i ...)`). One shared `int i` or shared local is a single global pseudo and moves everything around it (BuildDepthFogTable: 103 differing instructions to 37 from this alone).
+- **`x = bracket(lo, x, hi);` differs from using `bracket(lo, x, hi)` in place:** assigning back to the variable gives the extra copy and `movz` instead of `movn`.
+- **A value built in one register from its first term** (`and a1; or a1,a1,..; or a1,a1,..`) is `v = a; v |= b; v |= c;`, not one expression.
