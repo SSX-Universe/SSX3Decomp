@@ -1,6 +1,5 @@
 # unit function: Partial functions, written by scripts/matching_report.py. A unit in config/linked_cxx.txt
 # links these from retail's asm (scripts/asm_keep.py, docs/notes/unit_link.md).
-ai/motion/railslidemotion step__16cRailslideMotion
 ai/rider loadRider__6cRider
 animation/animmodel blend__10cAnimModeliPC15tAnimBlendFrameb
 animation/animmodel compile__10cAnimModelb

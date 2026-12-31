@@ -489,16 +489,67 @@ INCLUDE_RODATA("ai/rider", D_00457C20);
 
 INCLUDE_ASM("ai/rider", loadRider__6cRider);
 #ifdef SKIP_ASM
-// Whether a file's load has finished; takes its data and closes the load if so (PSP tRiderLoadList::updateDone).
-static inline bool isLoadDone(tRiderLoader* loader)
+// Whether a file's load has finished; takes its data and closes the load if so (PSP name).
+inline bool tRiderLoader::isLoadDone()
 {
-    if (!ASYNCFILE_getstatus(loader->FileOp)) {
+    if (!ASYNCFILE_getstatus(FileOp)) {
         return false;
     }
     int size;
-    ASYNCFILE_release(loader->FileOp, &loader->DataPtr, &size);
-    loader->FileOp = -1;
+    ASYNCFILE_release(FileOp, &DataPtr, &size);
+    FileOp = -1;
     return true;
+}
+
+// Starts loading the file (PSP name).
+inline void tRiderLoader::startLoad()
+{
+    FileOp = ASYNCFILE_load(FileName, 0x100);
+}
+
+// Hands finished models to the rider, unpacks finished textures and keeps up to ten loads going; true once
+// nothing is pending (PSP name).
+inline bool tRiderLoadList::updateDone(cRider* rider)
+{
+    int total = MdlLoadNum + TexLoadNum;
+    int pending = 0;
+    for (int i = 0; i < total; i++) {
+        if (LoadList[i].isLoadProcessed() || !LoadList[i].isLoadStarted()) {
+            continue;
+        }
+        if (!LoadList[i].isLoadDone()) {
+            pending++;
+            continue;
+        }
+        if (i < MdlLoadNum) {
+            rider->parsePartsFromBuf(LoadList[i].DataPtr);
+        } else {
+            int size = unpacksizez(LoadList[i].DataPtr);
+            if (size > 0) {
+                void* buf = MEM_alloc(LoadList[i].FileName, size, 0x100);
+                unpack(LoadList[i].DataPtr, buf);
+                MEM_free(LoadList[i].DataPtr);
+                LoadList[i].DataPtr = buf;
+            }
+        }
+    }
+    for (int j = 0; j < total && pending < 10; j++) {
+        if (LoadList[j].isLoadProcessed() || LoadList[j].isLoadStarted()) {
+            continue;
+        }
+        LoadList[j].startLoad();
+        pending++;
+    }
+    return pending == 0;
+}
+
+// Gives the model the loaded texture files (PSP name).
+inline void tRiderLoadList::addModelTextures(cAnimModel* model)
+{
+    int end = TexLoadNum + MdlLoadNum;
+    for (int i = MdlLoadNum; i < end; i++) {
+        model->addTextureFile(LoadList[i].DataPtr);
+    }
 }
 
 // The inverse rotation, copied then negated (the PS2 build's form of PSP tquat::invert here).
@@ -545,62 +596,14 @@ void cRider::loadRider()
         populateTexLoadList(bolts, count);
         LoadingState = RIDER_LOAD_FILES;
     }
-    case RIDER_LOAD_FILES: {
-        tRiderLoadList* list = MdlTexLoader;
-        int pending = 0;
-        int total = list->MdlLoadNum + list->TexLoadNum;
-        // A walked pointer: retail adds 0x104 to it for each ASYNCFILE_release (problematic_functions.md).
-        tRiderLoader* loader = list->LoadList;
-        for (int i = 0; i < total; i++, loader++) {
-            bool loaded = false;
-            if (loader->FileOp < 0 && loader->DataPtr) {
-                loaded = true;
-            }
-            if (loaded || loader->FileOp < 0) {
-                continue;
-            }
-            if (!isLoadDone(loader)) {
-                pending++;
-                continue;
-            }
-            if (i < list->MdlLoadNum) {
-                parsePartsFromBuf(loader->DataPtr);
-            } else {
-                int size = unpacksizez(loader->DataPtr);
-                if (size > 0) {
-                    void* buf = MEM_alloc(loader->FileName, size, 0x100);
-                    unpack(loader->DataPtr, buf);
-                    MEM_free(loader->DataPtr);
-                    loader->DataPtr = buf;
-                }
-            }
-        }
-        for (int j = 0; j < total && pending < 10; j++) {
-            tRiderLoader* loader = &list->LoadList[j];
-            bool loaded = false;
-            if (loader->FileOp < 0 && loader->DataPtr) {
-                loaded = true;
-            }
-            if (loaded || loader->FileOp >= 0) {
-                continue;
-            }
-            loader->FileOp = ASYNCFILE_load(loader->FileName, 0x100);
-            pending++;
-        }
-        if (!pending) {
+    case RIDER_LOAD_FILES:
+        if (MdlTexLoader->updateDone(this)) {
             LoadingState = RIDER_ADD_TEXTURES;
         }
         break;
-    }
-    case RIDER_ADD_TEXTURES: {
-        tRiderLoadList* list = MdlTexLoader;
-        cAnimModel* model = AnimModel;
-        int end = list->TexLoadNum + list->MdlLoadNum;
-        for (int i = list->MdlLoadNum; i < end; i++) {
-            model->addTextureFile(list->LoadList[i].DataPtr);
-        }
+    case RIDER_ADD_TEXTURES:
+        MdlTexLoader->addModelTextures(AnimModel);
         LoadingState = RIDER_COMPILE;
-    }
     case RIDER_COMPILE:
         mBoarderShadow->LockShadowTexture();
         AnimModel->compile(false);
@@ -694,46 +697,39 @@ void cRider::loadRider()
         // Pose the rider in the identity root pose to take the feet relative to the board and the look
         // references, riding forwards and then (turned round and flipped) fakie.
         tPose poses[2];
-        poses[1] = tPose::Identity;
         poses[0] = tPose::Identity;
-        bool active = false;
+        poses[1] = tPose::Identity;
         AnimModel->transform(poses);
         tPose rightFoot = AnimModel->getSkelPose()[RightLeg.FootSkelIndex];
         tPose leftFoot = AnimModel->getSkelPose()[LeftLeg.FootSkelIndex];
         tPose board = invertPose(AnimModel->getSkelPose()[BoardChildSkelIndex]);
-        {
-            tRelAnimRef& head = HeadRelAnim;
-            RightLeg.BoardRelativePose = board * rightFoot;
-            LeftLeg.BoardRelativePose = board * leftFoot;
-            head.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
-            TorsoRelAnim.RefQ =
-                invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
-            LegsRelAnim.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
-            RiderAnim->reset();
-            RiderAnim->setHeadingOffset(3.14159265f);
-            RiderAnim->setIsFlipped(true);
-            RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
-            RiderAnim->setupAnimation(false);
-            AnimModel->transform(poses);
-            head.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
-            TorsoRelAnim.FakieRefQ =
-                invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
-            LegsRelAnim.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
-            if (AnimModel->isPartEnabled(15, 0) || AnimModel->isPartEnabled(16, 0) ||
-                AnimModel->isPartEnabled(17, 0) || AnimModel->isPartEnabled(19, 0) ||
-                AnimModel->isPartEnabled(20, 0) || AnimModel->isPartEnabled(21, 0) ||
-                AnimModel->isPartEnabled(22, 0) || AnimModel->isPartEnabled(23, 0) ||
-                AnimModel->isPartEnabled(24, 0) || AnimModel->isPartEnabled(25, 0) ||
-                AnimModel->isPartEnabled(26, 0) || AnimModel->isPartEnabled(27, 0) ||
-                AnimModel->isPartEnabled(28, 0) || AnimModel->isPartEnabled(29, 0)) {
-                active = true;
-            }
-            head.IsActive = active;
-            TorsoRelAnim.IsActive = AnimModel->isPartEnabled(30, 0) || AnimModel->isPartEnabled(31, 0) ||
-                                    AnimModel->isPartEnabled(32, 0) || AnimModel->isPartEnabled(34, 0);
-            LegsRelAnim.IsActive = AnimModel->isPartEnabled(36, 0) || AnimModel->isPartEnabled(38, 0) ||
-                                   AnimModel->isPartEnabled(39, 0) || AnimModel->isPartEnabled(42, 0);
-        }
+        RightLeg.BoardRelativePose = board * rightFoot;
+        LeftLeg.BoardRelativePose = board * leftFoot;
+        HeadRelAnim.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
+        TorsoRelAnim.RefQ =
+            invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
+        LegsRelAnim.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
+        RiderAnim->reset();
+        RiderAnim->setHeadingOffset(3.14159265f);
+        RiderAnim->setIsFlipped(true);
+        RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
+        RiderAnim->setupAnimation(false);
+        AnimModel->transform(poses);
+        HeadRelAnim.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
+        TorsoRelAnim.FakieRefQ =
+            invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
+        LegsRelAnim.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
+        HeadRelAnim.IsActive = AnimModel->isPartEnabled(15, 0) || AnimModel->isPartEnabled(16, 0) ||
+            AnimModel->isPartEnabled(17, 0) || AnimModel->isPartEnabled(19, 0) ||
+            AnimModel->isPartEnabled(20, 0) || AnimModel->isPartEnabled(21, 0) ||
+            AnimModel->isPartEnabled(22, 0) || AnimModel->isPartEnabled(23, 0) ||
+            AnimModel->isPartEnabled(24, 0) || AnimModel->isPartEnabled(25, 0) ||
+            AnimModel->isPartEnabled(26, 0) || AnimModel->isPartEnabled(27, 0) ||
+            AnimModel->isPartEnabled(28, 0) || AnimModel->isPartEnabled(29, 0);
+        TorsoRelAnim.IsActive = AnimModel->isPartEnabled(30, 0) || AnimModel->isPartEnabled(31, 0) ||
+                                AnimModel->isPartEnabled(32, 0) || AnimModel->isPartEnabled(34, 0);
+        LegsRelAnim.IsActive = AnimModel->isPartEnabled(36, 0) || AnimModel->isPartEnabled(38, 0) ||
+                               AnimModel->isPartEnabled(39, 0) || AnimModel->isPartEnabled(42, 0);
         updateBoundBox(0);
         OverlapList->geteverything(BoundBox);
         updateActiveLights();

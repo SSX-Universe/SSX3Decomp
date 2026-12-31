@@ -11,12 +11,12 @@ Snapshot as of 2026-12-31.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,021 | 99.73% |
-| Partial | 38 | 0.27% |
+| Matching | 14,022 | 99.74% |
+| Partial | 37 | 0.26% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 3,000,500 of 3,135,756 bytes (95.69%).
+Code matched: 3,004,172 of 3,135,756 bytes (95.80%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -413,7 +413,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/asyncsys` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/focusbox` | 9 | 0 | 0 | 9 |
-| `ai/motion/railslidemotion` | 8 | 1 | 0 | 9 |
+| `ai/motion/railslidemotion` | 9 | 0 | 0 | 9 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `dirtysock/dirtyelf` | 9 | 0 | 0 | 9 |
@@ -1533,19 +1533,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/railslidemotion`
 
-8 matching, 1 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 100.00% | 160 |
 | `cRailslideMotion::setCrookedAngle(t4Vector const &)` | Matching | 100.00% | 360 |
+| `cRailslideMotion::step` | Matching | 100.00% | 3672 |
 | `cRailslideMotion::getRailUpNorm(t4Vector const &)` | Matching | 100.00% | 552 |
 | `cRailslideMotion::resolve` | Matching | 100.00% | 408 |
 | `cRailslideMotion::checkTerrainCollisions` | Matching | 100.00% | 1120 |
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 100.00% | 64 |
 | `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
 | `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
-| `cRailslideMotion::step` | Partial | 99.75% | 3672 |
 
 ### `ai/motion/staticmotion`
 
@@ -1711,7 +1711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateWind` | Matching | 100.00% | 352 |
 | `cRider::updateTestSurface` | Matching | 100.00% | 8 |
 | `cRider::syncCheckSum` | Matching | 100.00% | 64 |
-| `cRider::loadRider` | Partial | 99.33% | 4344 |
+| `cRider::loadRider` | Partial | 99.63% | 4344 |
 
 ### `ai/rideranim`
 
@@ -2014,7 +2014,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::compile(bool)` | Partial | 99.97% | 3600 |
 | `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.96% | 1496 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.86% | 3696 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.87% | 3696 |
 
 ### `animation/animsequencer`
 
@@ -15147,7 +15147,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CDVD_readstep` | Matching | 100.00% | 656 |
 | `CDVD_getentry` | Matching | 100.00% | 144 |
 | `CDVD_findentry` | Matching | 100.00% | 80 |
-| `CDVD_findfile` | Partial | 99.75% | 320 |
+| `CDVD_findfile` | Partial | 99.88% | 320 |
 
 ### `realcore/file/ps2/filedev`
 
@@ -16100,7 +16100,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDMABuffer::openUnpack(int, int, int, int)` | Matching | 100.00% | 56 |
 | `cDMABuffer::closeUnpack(int)` | Matching | 100.00% | 368 |
 | `func_00393008(const char*, ...)` | Matching | 100.00% | 64 |
-| `func_00393048(int, int)` | Partial | 98.11% | 3936 |
+| `func_00393048(int, int)` | Partial | 98.65% | 3936 |
 
 ### `render/vifpacket_tail`
 
@@ -20305,7 +20305,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `HUFF_is` | Matching | 100.00% | 176 |
 | `HUFF_size` | Matching | 100.00% | 80 |
 | `HUFF_decode` | Matching | 100.00% | 32 |
-| `HUFF_decompress(unsigned char *, unsigned char *)` | Partial | 99.49% | 3208 |
+| `HUFF_decompress(unsigned char *, unsigned char *)` | Partial | 99.50% | 3208 |
 
 ### `util/huffwrite`
 

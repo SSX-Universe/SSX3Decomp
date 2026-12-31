@@ -73,6 +73,12 @@ struct tRiderLoader {
         DataPtr = 0;
     }
     bool isSameFile(const char* fn) const { return strcmp(fn, FileName) == 0; }
+    // Whether the file's data has arrived, and whether its load is under way. The PSP tests processingState.
+    bool isLoadProcessed() const { return FileOp < 0 && DataPtr != 0; }
+    bool isLoadStarted() const { return FileOp >= 0; }
+    // Defined in ai/rider.cpp.
+    inline bool isLoadDone();
+    inline void startLoad();
 };
 
 // The files a rider loads (PSP tRiderLoadList): MdlLoadNum models first, then TexLoadNum textures. Size 0x2948.
@@ -113,6 +119,9 @@ struct tRiderLoadList {
         LoadList[end].init(fn);
         TexLoadNum++;
     }
+    // Defined in ai/rider.cpp.
+    inline bool updateDone(cRider* rider);
+    inline void addModelTextures(cAnimModel* model);
 };
 
 // What a rider knows about one other rider (PSP layout with 4-byte bools). Size 0x24.

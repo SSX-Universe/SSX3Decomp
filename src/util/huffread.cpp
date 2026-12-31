@@ -71,7 +71,7 @@ struct CODEXABOUT {
             while ((int)bits>=0);\
             bits <<= 1;\
             bitsleft -= (n-1);\
-            SQrefill();\
+            SQgetbits(v,0);\
         }\
         else\
         {\
@@ -123,14 +123,15 @@ char D_004A3990[] = "Huffman";
 
 INCLUDE_ASM("util/huffread", HUFF_decompress__FPUcT0);
 #ifdef SKIP_ASM
-// 99.49%: delta and comparison table addresses spill in reverse order, and the marker store reuses 1 (docs/problematic_functions.md).
+// 99.50%: the leap marker's store reuses the 1 of 1<<n (docs/problematic_functions.md). SQgetbits(v,0) only refills the
+// bits; the PSP build still sets v to 0 at both of its uses.
 int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 {
     unsigned int type;
     unsigned char clue;
     int ulen;
     unsigned int cmp;
-    int bitnum=0;
+    int bitnum;
     int cluelen=0;
     unsigned char *qs;
     unsigned char *qd;
@@ -157,7 +158,7 @@ int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 
             bitsleft = -16; /* init bit stream */
             bits = 0;
-            SQrefill();
+            SQgetbits(v,0);
 
             SQgetbits(type, 16);
 

@@ -568,7 +568,7 @@ void CDVD_restore(void)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_findfile);
 #ifdef SKIP_ASM
-// 99.75%: first-byte load and slash test use different registers, see docs/problematic_functions.md.
+// 99.88%: first-byte load and slash test use different registers, see docs/problematic_functions.md.
 // Looks a path up in the disc's hashed file table and gives its 1-based entry number (CDVD_findFileNumber in
 // DevvyDont's decomp). Builds an upper-cased copy of the path with a backslash turned into '/' and exactly
 // one leading '/', hashes it and binary-searches the table. Returns 1 and the number in *index when found, 0 otherwise.
@@ -580,12 +580,13 @@ int CDVD_findfile(const char* path, unsigned int mode, int* index)
     const char* pathCursor;
     char* found;
     char current;
+    int n;
 
     pathCursor = path;
-    current = *pathCursor++;
+    n = *pathCursor++;
     buffer[0] = '/';
     bufferCursor = buffer + 1;
-    if (current != '/') {
+    if (n != '/') {
         pathCursor = path;
     }
     while (*pathCursor != 0) {
@@ -610,7 +611,8 @@ int CDVD_findfile(const char* path, unsigned int mode, int* index)
         *index = 0;
         return 0;
     }
-    *index = (unsigned int)(found - gDiscState.Table) / (unsigned int)(cdoptions.NameLength + 0xC) + 1;
+    n = (unsigned int)(found - gDiscState.Table) / (unsigned int)(cdoptions.NameLength + 0xC) + 1;
+    *index = n;
     return 1;
 }
 #endif

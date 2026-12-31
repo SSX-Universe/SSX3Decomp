@@ -74,7 +74,6 @@ INCLUDE_ASM("ai/motion/railslidemotion", step__16cRailslideMotion);
 // Moves the rider one frame along the rail under the board: holds it on the rail, pulls or pushes it sideways by
 // the lean input, leans it into the rail pose and aligns it. With no board contact the rider is pushed away from
 // the rail instead.
-// 99.75% with an extra stack copy of the contact point. See docs/problematic_functions.md.
 void cRailslideMotion::step()
 {
     if (getControlState() == CS_UberGrind) {
@@ -102,14 +101,10 @@ void cRailslideMotion::step()
         info.Inst->m_pActiveNode->updateIntersectInfo(info);
     }
     SurfaceType = static_cast<eSurfaceType>(info.Stype);
-    cRider* rider = this;
-    rider->SurfacePos = t4Vector(info.Ipos);
-    rider->GroundVelocity = info.Ivel;
-    float relSpeed = 0.5f;
-    float speedNow = ~Velocity;
-    if (!(speedNow < kph2cps(20.0f))) {
-        relSpeed = speedNow * (1.0f / kph2cps(40.0f));
-    }
+    SurfacePos = info.Ipos;
+    GroundVelocity = info.Ivel;
+    float refSpeed = kph2cps(40.0f);
+    float relSpeed = 1.0f / refSpeed * (kph2cps(20.0f) > ~Velocity ? kph2cps(20.0f) : ~Velocity);
     float relSpeedSq = relSpeed * relSpeed;
     if (RailTime < 0.6f) {
         RailBoardTolScale.Value = 2.0f;

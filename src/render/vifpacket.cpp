@@ -257,9 +257,14 @@ long kBezierVUProgramsLevel3[12] = {VU_PROGRAM(D_930), VU_PROGRAM(D_930_1), VU_P
                        VU_PROGRAM(D_B00), VU_PROGRAM(D_B68), VU_PROGRAM(D_C48), VU_PROGRAM(D_C48_1),
                        VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0_1), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0_1)};
 t4Matrix gPatchBaseMatrix(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-// Two arrays with empty constructors (no names or users known; sizes from retail's loop counts: 6 by 6, then 8 by 8
-// with the inner loop gone, like m_vertices').
-t4Vector D_00504A00[6][6];
+// Two arrays with empty constructors (no names or users known): 6 by 6, then 8 by 8 with the inner loop gone, like
+// m_vertices', from retail's loop counts. One of them has elements with a constructed member past their start, which
+// the pair of points stands for (see docs/problematic_functions.md); together they fill 0x504A00-0x504D80.
+struct tUnknownPointPair {
+    t2Vector Unknown0;
+    t2Vector Unknown8;
+};
+tUnknownPointPair D_00504A00[6][6];
 t4Vector D_00504B90[8][8];
 t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
@@ -274,8 +279,8 @@ tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);
 
 INCLUDE_ASM("render/vifpacket", func_00393048__Fii);
 #ifdef SKIP_ASM
-// 98.11%: the same code but for global-alloc's choice of which hoisted high parts get s4/s6 (CrystalTintMin and
-// the depth fog colour in retail, the fog colour and CrystalTintMax here), see docs/problematic_functions.md.
+// 98.65%: the same code; the rows left are the second VU labels above (D_610_1 and so on) against retail's one name
+// per address, see docs/problematic_functions.md.
 // The render statics' initialiser (PSP: __sti__all_in_one_render_cpp), which GCC builds from the statics above and
 // the colours of cfm_sav.h. Its symbol gets this name through config/static_inits.txt
 // (scripts/rename_static_init.py).
