@@ -966,7 +966,7 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-/* 92.30% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
+/* 94.35% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
    iSPCH_CheckFrequency are inlined here from their real definitions, which are public inline functions: gcc defers
    those to the end of the file, so their out-of-line copies come last in retail and nothing calls them. */
 
@@ -986,6 +986,11 @@ typedef struct {
 /* VoxEvent accessors and the context-mask helpers, named from the NASCAR (GameCube) build's symbol table, where the
    speech library's spchpick.c keeps them out of line; nothing calls an out-of-line copy here, so they were static
    inline. The bodies are the PS2 code's reads. */
+/* Word offsets of the sentences (sentenceIndex and contextValues as in the SSX 2000 decomp). */
+static __inline__ unsigned short* sentenceIndex(UnkEventRec* rec) {
+    return rec->index;
+}
+
 static __inline__ int VoxEvent_GetNumContexts(UnkEventRec* rec) {
     return (rec->flags >> 3) & 1;
 }
@@ -1001,6 +1006,11 @@ static __inline__ char* iSPCH_GetSentenceRulesAddr(UnkEventRec* rec) {
 /* The context data after the sentence offsets and the two groups of 3-byte entries. */
 static __inline__ char* iSPCH_GetContextDataAddr(UnkEventRec* rec) {
     return iSPCH_GetSentenceRulesAddr(rec) + (((rec->extra >> 4) * 3 + 3) & ~3);
+}
+
+/* One mask per sentence, after the context word. */
+static __inline__ unsigned short* contextValues(UnkEventRec* rec) {
+    return (unsigned short*)(iSPCH_GetContextDataAddr(rec) + 4);
 }
 
 unsigned short* iSPCH_FindEvent(EventSpec* key);
@@ -1044,7 +1054,12 @@ typedef struct {
 } UnkLevel;
 
 __inline__ int iSPCH_CheckFrequency(UnkLevel* p) {
-    return iSPCH_Rand(100, -1) < p->level;
+    int ok = 0;
+
+    if (iSPCH_Rand(100, -1) < p->level) {
+        ok = 1;
+    }
+    return ok;
 }
 
 static __inline__ int iSPCH_TestValidParm(unsigned int word, unsigned int v, int j) {
@@ -1091,80 +1106,60 @@ int iSPCH_ChooseSentence(int* data) {
     int settings;
     unsigned int mask = 0;
     int hasContext;
-    int filterLength = 0;
+    int limit = 0;
     UnkEventRec* rec;
     int mode;
     int i = 0;
 
     key = *(EventSpec*)data;
     rec = (UnkEventRec*)iSPCH_FindEvent(&key);
-    if (rec == 0) {
-        goto end;
-    }
-    if (!iSPCH_FindEventChannel(&key, &channel)) {
-        goto end;
-    }
-    if (!iSPCH_RepeatEvent(rec, channel)) {
-        goto end;
-    }
-    mode = gFilterSetting[channel];
-    if (!(rec->flags & 1) && mode == 1) {
-        mode = 0;
-    }
-    if (mode != 0) {
-        filterLength = iSPCH_GetFilterLength(&key);
-    }
-    settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
-    iSPCH_OrderSentences((UnkWeights*)rec, order);
-    n = rec->count;
-    if (n <= 0) {
-        result = -1;
-        goto end;
-    }
-    hasContext = VoxEvent_GetNumContexts(rec);
-    if (hasContext) {
-        mask = iSPCH_MakeValidParmsMask(rec, (unsigned int*)data);
-    }
-    {
-        unsigned short* offsets = rec->index;
-
-        result = 0;
-        while (i < n) {
-            int index = order[i];
-            unsigned char* sentence;
-            int pass = 1;
-            int use;
-
-            /* A return, not a break: a break would let expand_end_loop rotate this exit test to the bottom. */
-            if (index < 0 || index >= n) {
-                return result;
+    if (rec != 0 && iSPCH_FindEventChannel(&key, &channel) && iSPCH_RepeatEvent(rec, channel)) {
+        mode = gFilterSetting[channel];
+        if (!(rec->flags & 1) && mode == 1) {
+            mode = 0;
+        }
+        if (mode != 0) {
+            limit = iSPCH_GetFilterLength(&key);
+        }
+        settings = iSPCH_GetRuleSettings(&key, rec, data, &missed);
+        iSPCH_OrderSentences((UnkWeights*)rec, order);
+        n = rec->count;
+        if (n <= 0) {
+            result = -1;
+        } else {
+            hasContext = VoxEvent_GetNumContexts(rec);
+            if (hasContext) {
+                mask = iSPCH_MakeValidParmsMask(rec, (unsigned int*)data);
             }
-            sentence = (unsigned char*)rec + offsets[index] * 4;
-            use = pass;
-            if (!iSPCH_CheckFrequency((UnkLevel*)sentence)) {
-                use = 0;
-            }
-            if (use && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
-                if (hasContext && ((unsigned short*)(iSPCH_GetContextDataAddr(rec) + 4))[index] != mask) {
-                    pass = 0;
+            result = 0;
+            while (result == 0 && i < n) {
+                int index = order[i];
+                int pass = 1;
+                VoxSentence* sentence;
+
+                /* A return, not a break: a break would let expand_end_loop rotate this exit test to the bottom. */
+                if (index < 0 || index >= n) {
+                    return result;
                 }
-                if (pass) {
-                    iSPCH_InitSentencePickInfo(&q);
-                    if (iSPCH_SentenceGetChoices(&q, (VoxSentence*)sentence, data, settings, missed, mode) > 0) {
-                        result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, filterLength);
-                        if (result != 0) {
-                            iSPCH_SaveChosenSentence(&q, channel, rec, sentence, index, data);
+                sentence = (VoxSentence*)((char*)rec + sentenceIndex(rec)[index] * 4);
+                if (iSPCH_CheckFrequency((UnkLevel*)sentence) && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
+                    if (hasContext && contextValues(rec)[index] != mask) {
+                        pass = 0;
+                    }
+                    if (pass) {
+                        iSPCH_InitSentencePickInfo(&q);
+                        if (iSPCH_SentenceGetChoices(&q, sentence, data, settings, missed, mode) > 0) {
+                            result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, limit);
+                            if (result != 0) {
+                                iSPCH_SaveChosenSentence(&q, channel, rec, sentence, index, data);
+                            }
                         }
                     }
                 }
-            }
-            i++;
-            if (result != 0) {
-                break;
+                i++;
             }
         }
     }
-end:
     return result;
 }
 #endif

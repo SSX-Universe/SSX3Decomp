@@ -87,7 +87,6 @@ t4Vector gLightAmbient;
 // Sets the renderer up: the VU0 programs, the DMA/VIF/GIF/GS reset, the packet and upload buffers, the render
 // thread with its semaphores and the GS and DMA channel 0 interrupt handlers, the display modes, the defer and
 // texture managers, then the default draw state, dither, clear colour, brightness, display format and viewport.
-// 98.85% (same behaviour): only the low half of the scratchpad clear differs. See docs/problematic_functions.md.
 void cPS2GraphicsMan::Init()
 {
     gVu0Patch.Unknown0 = sceDmaGetChan(0);
@@ -131,11 +130,13 @@ void cPS2GraphicsMan::Init()
     *reinterpret_cast<volatile int*>(0x10003C20) = 0;
     for (int i = 0; i < 10000; i++) {
     }
-    reinterpret_cast<unsigned long*>(0x70000000)[1] = 0;
-    reinterpret_cast<unsigned long*>(0x70000000)[0] = 0;
+    // An empty DMA tag at the start of the scratchpad, sent on channel 1; bit 31 of the address selects the scratchpad.
+    unsigned long* scratchpad = reinterpret_cast<unsigned long*>(0x70000000);
+    scratchpad[0] = 0;
+    scratchpad[1] = 0;
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
     }
-    *reinterpret_cast<volatile int*>(0x10009010) = 0x80000000;
+    *reinterpret_cast<volatile int*>(0x10009010) = (reinterpret_cast<unsigned int>(scratchpad) & 0x0FFFFFFF) | 0x80000000;
     *reinterpret_cast<volatile int*>(0x10009020) = 1;
     *reinterpret_cast<volatile int*>(0x10009000) = 0x101;
     while (*reinterpret_cast<volatile int*>(0x10009000) & 0x100) {
@@ -3110,23 +3111,52 @@ cIrradiance* getInstanceLights(tInstanceRecord* instance);
 // The texture-space projection of reflections (defined in render/vifpacket).
 extern t4Matrix gModelViewMatrix;
 
-// The byte hash of the defer manager's tables, as bxps2ds.cpp's deferTexHash (its helpers are file-local there).
-static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
+// The byte hash of a key that the defer manager's tables use; the three helpers are as in ps2bezierman.cpp.
+static inline unsigned char RenderModel_hash(int key)
 {
-    int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
-    int k = reinterpret_cast<int>(list) ^ texHash;
-    return ((k << 5) + k) ^ ((((k >> 8) << 5) + k) >> 8) ^ ((((k >> 16) << 5) + k) >> 16) ^
-           ((((k >> 24) << 5) + k) >> 24);
+    return ((key << 5) + key) ^ ((((key >> 8) << 5) + key) >> 8) ^ ((((key >> 16) << 5) + key) >> 16) ^
+           ((((key >> 24) << 5) + key) >> 24);
 }
 
-// 95.82%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
-// behaviour; register allocation and the stack frame differ (docs/problematic_functions.md).
+static inline unsigned char RenderModel_texHash(const cDrawStateList* list, cTexKey key)
+{
+    int texHash = static_cast<short>(key.Value) | (((static_cast<int>(key.Value) >> 16) + 2) << 16);
+    return RenderModel_hash(reinterpret_cast<int>(list) ^ texHash);
+}
+
+// Finds the defer entry for the draw state list and textures, or adds it.
+static inline tDeferEntry* RenderModel_find(cPS2DeferManager* deferMan, const cDrawStateList* list,
+                                                   cTexKey key, unsigned char hash, int unknown)
+{
+    tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
+    if (entry != 0) {
+        return entry;
+    }
+    tDeferEntry* newEntry = &deferMan->mStates[deferMan->mUsedStates++];
+    newEntry->DrawStateList = list;
+    newEntry->TexKey = key;
+    newEntry->ViewState = unknown;
+    newEntry->ChainHead = 0;
+    newEntry->Unknown14 = 0;
+    newEntry->mImmState = 0;
+    entry = newEntry;
+    int sortKey = getSortKey(list, key);
+    entry->Next = deferMan->Buckets[hash];
+    deferMan->Buckets[hash] = entry;
+    deferMan->SortSlots[deferMan->NumSortSlots].Key = sortKey;
+    deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
+    return entry;
+}
+
+// 98.59%: the 0xFF000 mask is hoisted one loop too far, and three stack slots are in another order
+// (docs/problematic_functions.md).
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                                   const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                                   const t4Matrix* animMats2, int flags)
 {
+    int i;
     int j;
     if (cRenderToggles::m_DisableMeshes != 0 || alpha == 0.0f) {
         return;
@@ -3153,18 +3183,15 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     tRenderModelScratch* scratch = static_cast<tRenderModelScratch*>(gpScratchpadWork);
     t4Vector* scaleV = &scratch->Scale;
-    int lit = flags & 1;
-    t4Matrix* boneMats = scratch->Bones;
+    t4Matrix* nextMatrix = scratch->Bones; // the matrices follow each other in the scratchpad
     const tModelRecord* model = instance->m_Model.m_pModel;
-    int packetData = lit ? model->m_iPacketData : instance->m_iPacketData;
-    t4Matrix* rows = boneMats + 24;
+    int packetData = flags & 1 ? model->m_iPacketData : instance->m_iPacketData;
     const tMaterialID* materialIds = materials->m_Materials;
-    t4Matrix* xform = rows + 1;
     const t4Matrix* bones = animMats;
-    t4Matrix* world = rows + 2;
-    t4Matrix* view = rows + 3;
-    t4Matrix* reflect = rows + 4;
-    t4Matrix* reflectTex = rows + 5;
+    t4Matrix* boneMats = nextMatrix;
+    nextMatrix += 24;
+    t4Matrix* rows = nextMatrix++;
+    t4Matrix* xform = nextMatrix++;
     m_pCurrentDrawState->m_bitGroups[0] =
         (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
     m_pCurrentDrawState->DMADataPtr(0);
@@ -3172,8 +3199,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                          model->m_fvVertexScale.Vector.Z * instance->m_fScale, 1.0f);
     (*xform) = transform;
     if (instance->m_sRenderFlags & 1) {
-        DeformMeshMatrix((*xform));
+        DeformMeshMatrix(*xform);
     }
+    t4Matrix* world = nextMatrix++;
     (*world) = (*xform);
     if (animMats == 0) {
         const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
@@ -3182,35 +3210,42 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             float s = instance->m_fScale;
             t4Vector scale(s, s, s, 1.0f);
             bones = boneMats;
-            t4Matrix* bone = boneMats;
-            for (int i = 0; i < model->m_iNumMeshes; i++, hier++, bone++) {
+            for (i = 0; i < model->m_iNumMeshes; i++, hier++) {
+                t4Matrix* bone = &boneMats[i];
                 if (hier->m_iParentID != -1) {
                     *bone = animscalemult(boneMats[hier->m_iParentID], *hier->m_MeshMatrix.m_pMatrix, scale);
                 } else {
                     *bone = *hier->m_MeshMatrix.m_pMatrix;
+                    t4Vector scaledOffset;
                     t4Vector offset = bone->getOffset();
-                    offset.Vector.X *= scale.Vector.X;
-                    offset.Vector.Y *= scale.Vector.Y;
-                    offset.Vector.Z *= scale.Vector.Z;
-                    offset.Vector.W *= scale.Vector.W;
-                    bone->setOffset(offset);
+                    scaledOffset.Vector.X = offset.Vector.X * scale.Vector.X;
+                    scaledOffset.Vector.Y = offset.Vector.Y * scale.Vector.Y;
+                    scaledOffset.Vector.Z = offset.Vector.Z * scale.Vector.Z;
+                    scaledOffset.Vector.W = offset.Vector.W * scale.Vector.W;
+                    bone->setOffset(scaledOffset);
                 }
             }
-        } else if (lit) {
+        } else if (flags & 1) {
             (*rows) = (*xform);
         }
     }
+    t4Matrix* view = nextMatrix++;
     (*view) = GetView();
+    t4Matrix* reflect = nextMatrix++;
+    t4Matrix* reflectTex = nextMatrix++;
     int reflectFlags = 0;
     if (model->m_iFlags & 2) {
-        t4Vector toModel =
-            t4Vector(0.0f, 0.0f, 0.0f, 1.0f) -
-            (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
-        t4Vector a = !t4Vector(0.0f, toModel.Vector.Y, toModel.Vector.Z, 0.0f);
-        t4Vector b = !t4Vector(toModel.Vector.X, 0.0f, toModel.Vector.Z, 0.0f);
-        t4Matrix turn(b.Vector.Z, a.Vector.Y * b.Vector.X, a.Vector.Z * b.Vector.X, 0.0f, 0.0f, a.Vector.Z, -a.Vector.Y, 0.0f, -b.Vector.X, a.Vector.Y * b.Vector.Z, a.Vector.Z * b.Vector.Z, 0.0f,
-                      0.0f, 0.0f, 0.0f, 1.0f);
-        (*view) = (*view) * turn;
+        {
+            // Turns the view so that the reflection faces the model's centre.
+            t4Vector eye(0.0f, 0.0f, 0.0f, 1.0f);
+            t4Vector centre = (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
+            t4Vector toModel = eye - centre;
+            t4Vector a = !t4Vector(0.0f, toModel[1], toModel[2], 0.0f);
+            t4Vector b = !t4Vector(toModel[0], 0.0f, toModel[2], 0.0f);
+            t4Matrix turn(b[2], a[1] * b[0], a[2] * b[0], 0.0f, 0.0f, a[2], -a[1], 0.0f, -b[0], a[1] * b[2], a[2] * b[2], 0.0f,
+                          0.0f, 0.0f, 0.0f, 1.0f);
+            (*view) = (*view) * turn;
+        }
         (*reflect) = (*world) * (*view);
         (*reflect).setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
         (*reflectTex) = (*reflect) * gModelViewMatrix;
@@ -3222,7 +3257,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         m_pCurrentDrawState->depthMaskMode(GM_ZMASK_ON);
     }
     const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
-    for (int i = 0; i < model->m_iNumMeshes; i++, hier++) {
+    for (i = 0; i < model->m_iNumMeshes; i++, hier++) {
         const tMeshRecord* mesh = hier->m_Mesh.m_pMesh;
         if (mesh == 0 || mesh->m_iNumContexts == 0) {
             continue;
@@ -3234,16 +3269,14 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 (*reflect).setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
                 (*reflectTex) = (*reflect) * gModelViewMatrix;
             }
-            if (lit) {
+            if (flags & 1) {
                 (*rows) = (*world);
             }
             scratch->Matrix = (*world).scale((*scaleV));
         }
         if (model->m_iNumMeshes >= 2 && (flags & 0x1020) == 0x1020) {
             t4Matrix clip = (*world) * CurrentNetMatrix;
-            t4Vector min(mesh->m_fvMin, 1.0f);
-            t4Vector max(mesh->m_fvMax, 1.0f);
-            if (ClipBoundBox(min, max, clip) == 1) {
+            if (ClipBoundBox(t4Vector(mesh->m_fvMin, 1.0f), t4Vector(mesh->m_fvMax, 1.0f), clip) == 1) {
                 continue;
             }
         }
@@ -3262,14 +3295,14 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             if (cRenderToggles::m_DisableMeshReflection != 0) {
                 matFlags &= ~0x600000;
             }
-            int deferred = (flags >> 11) & 1;
+            int deferred = (flags & 0x800) != 0;
             switch (matFlags & 0x180000) {
-            case 0x100000:
-                m_pCurrentDrawState->clampMode(GM_CLAMP_WRAPU_CLAMPV);
-                deferred = 0;
-                break;
             case 0x80000:
                 m_pCurrentDrawState->clampMode(GM_CLAMP_CLAMPU_WRAPV);
+                deferred = 0;
+                break;
+            case 0x100000:
+                m_pCurrentDrawState->clampMode(GM_CLAMP_WRAPU_CLAMPV);
                 deferred = 0;
                 break;
             case 0x180000:
@@ -3341,8 +3374,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                         m_pCurrentDrawState->alphaTestRef(0x14);
                     }
-                    matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
+                    matrix2 = reflectTex;
                     break;
                 case 0x600000:
                     if (deferred) {
@@ -3356,8 +3389,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                         m_pCurrentDrawState->alphaTestRef(0x14);
                     }
-                    matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
+                    matrix2 = reflectTex;
                     break;
                 case 0x620000:
                 case 0x660000: {
@@ -3366,8 +3399,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortKey(key);
-                    matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
+                    matrix2 = reflectTex;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                     m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3380,8 +3413,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortKey(key);
-                    matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
+                    matrix2 = reflectTex;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                     m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3393,8 +3426,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
                     m_pCurrentDrawState->alphaSortKey(key);
-                    matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
+                    matrix2 = reflectTex;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                     m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3405,43 +3438,25 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             unsigned long* start = VifPtr;
             unsigned long* packet =
                 UNCACHED_ACCEL(unsigned long*, start);
-            WriteModelHeader(scratch->Matrix, reinterpret_cast<const t4Vector*>((rows)),
-                          reinterpret_cast<int>((scaleV)), matrix2, irradiance, packetFlags, packet);
+            WriteModelHeader(scratch->Matrix, reinterpret_cast<const t4Vector*>(rows),
+                          reinterpret_cast<int>(scaleV), matrix2, irradiance, packetFlags, packet);
             packet[0] = static_cast<unsigned long>(context->m_iPacketData + packetData) << 32 | DMA_TAG_CALL;
             packet[1] = 0;
             packet += 2;
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
             if (alpha == 1.0f) {
                 tTexKeyPair pair;
-                // Through a pointer and as unsigned halfwords: July 17 stores both ids through a hoisted &pair
-                // and reads them with lhu.
-                tTexKeyPair* keyPair = &pair;
                 if (slot != 0) {
-                    keyPair->Ids.U = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[0]);
-                    keyPair->Ids.V = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[1]);
+                    pair.setStage(0, m_pCurrentDrawState->m_textureState.m_texid[0]);
+                    pair.setStage(1, m_pCurrentDrawState->m_textureState.m_texid[1]);
                     slot->State.m_bitGroups[2] =
                         (slot->State.m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (mpDeferMan->mActivePortIndex & DS_VIEWPORT_BITS);
                     cTexKey key;
                     key.Value = pair.Value;
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
-                    cPS2DeferManager* deferMan = mpDeferMan;
-                    int unknown = deferMan->mCurViewState;
+                    int unknown = mpDeferMan->mCurViewState;
                     unsigned char hash = RenderModel_texHash(list, key);
-                    tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
-                    if (entry == 0) {
-                        entry = &deferMan->mStates[deferMan->mUsedStates++];
-                        entry->DrawStateList = list;
-                        entry->TexKey = key;
-                        entry->ViewState = unknown;
-                        entry->ChainHead = 0;
-                        entry->Unknown14 = 0;
-                        entry->mImmState = 0;
-                        int sortKey = getSortKey(list, key);
-                        entry->Next = deferMan->Buckets[hash];
-                        deferMan->Buckets[hash] = entry;
-                        deferMan->SortSlots[deferMan->NumSortSlots].Key = sortKey;
-                        deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
-                    }
+                    tDeferEntry* entry = RenderModel_find(mpDeferMan, list, key, hash, unknown);
                     reinterpret_cast<tDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(start),
                                                                                 reinterpret_cast<unsigned int>(end));
                     VifPtr = end + 2;
@@ -5251,7 +5266,7 @@ static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned in
     return addr | ((num << 16) | (flg << 15)) | cmd;
 }
 
-// 87.85%: same logic; register allocation differs (retail's i/base are a6/a7, ours a5/a6) and retail moves each
+// 91.15%: same logic; register allocation differs (retail's i/base are a6/a7, ours a5/a6) and retail moves each
 // section's new p through a temporary register. See docs/problematic_functions.md.
 // Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
 // colours for each chunk, then the program call) and points the strips at their data in it.
@@ -5265,15 +5280,13 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     p[1] = 0;
     int strip = 0;
     unsigned long nreg = 3;
+    unsigned long prim = 0x5C;
     unsigned long regs = 0x412;
     p += 2;
     // Each chunk: the row/mode set-up, a GIF tag, the strip lengths, then the UVs, vertices and colours
     // (each padded to a quadword), then the program call.
     for (int i = 0; i < NumChunks; i++) {
-        int base = 0x1B;
-        if (i != 0) {
-            base = 0;
-        }
+        int base = i == 0 ? 0x1B : 0;
         p[0] = 0x0500000001000101;
         p[1] = static_cast<unsigned long>(DMA_TAG_REF) << 32;
         p[2] = 0x3F8000003F800000;
@@ -5281,8 +5294,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p += 4;
         p[0] = 0x0400000000000000;
         p[1] = static_cast<unsigned long>(base | 0x6C028000) << 32;
-        p[2] = SCE_GIF_SET_TAG(Chunks[i].NumVertices, 1, 1, 0x5C, SCE_GIF_PACKED, 0);
-        p[2] |= nreg << 60;
+        p[2] = SCE_GIF_SET_TAG(Chunks[i].NumVertices, 1, 1, prim, SCE_GIF_PACKED, nreg);
         p[3] = regs;
         p[4] = Chunks[i].NumStrips;
         p[5] = Chunks[i].NumVertices;
@@ -5291,7 +5303,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p += 8;
         short* lengths = reinterpret_cast<short*>(p);
         for (int j = 0; j < Chunks[i].NumStrips; j++) {
-            lengths[j] = stripLen;
+            *lengths++ = stripLen;
         }
         int lengthQwords = (Chunks[i].NumStrips * 2) / 16;
         p += (((Chunks[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
@@ -5333,10 +5345,10 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             strip++;
         }
     }
-    p[3] = 0x0100010100000000;
     p[0] = DMA_TAG_RET | 1;
-    p[2] = 0;
     p[1] = 0;
+    p[2] = 0;
+    p[3] = 0x0100010100000000;
 }
 #endif
 

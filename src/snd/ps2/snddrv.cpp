@@ -2060,8 +2060,6 @@ void SNDDRV_clipsegment(int* start, int* count)
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memalloc);
 #ifdef SKIP_ASM
 
-// 96.07% with different %hi copy and insert registers and the clip call's argument copies scheduled early. See
-// docs/problematic_functions.md.
 // Allocates sound memory (SNDPLATFORM_memalloc in DevvyDont's decomp): play location 0x100 takes size + 0x40 bytes
 // of IOP heap; otherwise it finds the first gap of the sorted segment table, clipped by SNDDRV_clipsegment, that holds
 // the size in 64-byte units, inserts the segment there and returns its byte address, or 0 when nothing fits.
@@ -2071,7 +2069,6 @@ char* SNDPLATFORM_memalloc(int type, int size)
     int length;
     int i;
     int j;
-    int gapStart;
     SNDDRVSEGMENT* segment;
     SNDDRVSEGMENT* prev;
 
@@ -2095,14 +2092,13 @@ char* SNDPLATFORM_memalloc(int type, int size)
         for (i = 0; i < SndDrvPs2.numsegments; i++) {
             segment = &SndDrvPs2.psegments[i];
             if (i == 0) {
-                gapStart = SndDrvPs2.memlimitlow;
+                start = SndDrvPs2.memlimitlow;
+                length = segment->start - start;
             } else {
                 prev = &SndDrvPs2.psegments[i - 1];
-                gapStart = prev->start;
-                gapStart += prev->size;
+                start = prev->start + prev->size;
+                length = segment->start - start;
             }
-            length = segment->start - gapStart;
-            start = gapStart;
             SNDDRV_clipsegment(&start, &length);
             if (length >= size) {
                 for (j = SndDrvPs2.numsegments; i < j; j--) {
@@ -2121,10 +2117,9 @@ char* SNDPLATFORM_memalloc(int type, int size)
         return 0;
     }
 insert:
-    // A new pointer here: reusing the loop's segment makes it prefer v1 and pushes gapStart off v1.
-    SNDDRVSEGMENT* slot = &SndDrvPs2.psegments[i];
-    slot->start = start;
-    slot->size = size;
+    segment = &SndDrvPs2.psegments[i];
+    segment->start = start;
+    segment->size = size;
     SndDrvPs2.numsegments++;
     return (char*)(start << 6);
 }

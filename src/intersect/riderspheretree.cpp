@@ -458,10 +458,10 @@ int sphTreeRLE(unsigned char* start, unsigned char* in, int len, int minRun)
             }
         }
         if (run != 0) {
-            run--;
-            MEM_fill(out++, run, 1);
+            MEM_fill(out, run - 1, 1);
+            out++;
             *out++ = *in++;
-            in += run;
+            in += run - 1;
         }
     }
     MEM_fill(out++, 0, 1);

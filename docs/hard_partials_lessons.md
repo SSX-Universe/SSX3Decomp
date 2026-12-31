@@ -54,6 +54,8 @@ start over.
 | A store in the `bnez` delay slot in ours, after the loop in retail | the assignment belongs after the loop | 5.4 |
 | A copy (`daddu a3, v0`) at a join in retail that ours doesn't have | gcse copy propagation removed it | 3.9 |
 | A near-tie swap in a call-free loop (e.g. t9/s0) | an insn that exists only before reload, like a parameter copy | 3.10 |
+| Stores of a zero vector but no `x - 0.0f` in retail, or `x - 0.0f` left in ours | the unit may have been built with `-ffast-math` (seen only in render/bxshadow; not decided, see its entry in problematic_functions.md) | - |
+| 1.0f shares a dead loop variable's register, and odd literals such as 0.00066688895f | the variable is set again after the loop (`minZ = 1.0f; maxZ = 3000.0f;`) and the formula is folded: 2/2999 | - |
 | One constant in two registers in retail, one register in ours | loop.c merged two hoisted constants | 4.4 |
 | A copy among the loop preheader's hoisted insns | the loop body held an invariant equal to that value | 4.4 |
 | `cvt.w.s` uses a different FP scratch register | reload picks it by what's live at the conversion | 4.6 |

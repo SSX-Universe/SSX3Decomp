@@ -11,12 +11,12 @@ Snapshot as of 2026-12-31.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,016 | 99.69% |
-| Partial | 43 | 0.31% |
+| Matching | 14,021 | 99.73% |
+| Partial | 38 | 0.27% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,994,708 of 3,135,756 bytes (95.50%).
+Code matched: 3,000,500 of 3,135,756 bytes (95.69%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 135 | 0 | 0 | 135 |
-| `render/ps2graphicsman` | 129 | 5 | 0 | 134 |
+| `render/ps2graphicsman` | 130 | 4 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
@@ -65,7 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/festateoptions` | 63 | 0 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
-| `snd/ps2/snddrv` | 61 | 1 | 0 | 62 |
+| `snd/ps2/snddrv` | 62 | 0 | 0 | 62 |
 | `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
 | `fe/ovstatemap` | 58 | 1 | 0 | 59 |
@@ -94,7 +94,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 47 | 0 | 0 | 47 |
 | `render/particle` | 47 | 0 | 0 | 47 |
-| `sound/ssxMusic` | 46 | 1 | 0 | 47 |
+| `sound/ssxMusic` | 47 | 0 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 45 | 0 | 0 | 45 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
@@ -240,7 +240,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/movieplayer_42E278` | 18 | 0 | 0 | 18 |
 | `inline/uiicon_3A4DF0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
-| `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
+| `intersect/riderspheretree` | 18 | 0 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
 | `realcore/file/ps2/cdvd` | 17 | 1 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
@@ -434,7 +434,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `realcore/file/ps2/filedev` | 9 | 0 | 0 | 9 |
-| `render/ps2screentint` | 8 | 1 | 0 | 9 |
+| `render/ps2screentint` | 9 | 0 | 0 | 9 |
 | `snd/extern/coda/cmn/eaxadecf` | 9 | 0 | 0 | 9 |
 | `snd/mix/stretch` | 9 | 0 | 0 | 9 |
 | `visualfx/boltonfx` | 9 | 0 | 0 | 9 |
@@ -12083,7 +12083,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/riderspheretree`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12104,7 +12104,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 2192 |
 | `cRiderSphereTree::IsBoxCollision(t3Vector const &, t3Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 424 |
 | `cRiderSphereTree::Draw(void) const` | Matching | 100.00% | 8 |
-| `sphTreeRLE(unsigned char *, unsigned char *, int, int)` | Partial | 98.15% | 440 |
+| `sphTreeRLE(unsigned char *, unsigned char *, int, int)` | Matching | 100.00% | 440 |
 
 ### `intersect/runpacki`
 
@@ -12512,7 +12512,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ConstantRuleSet` | Matching | 100.00% | 392 |
 | `iSPCH_InitSentencePickInfo` | Matching | 100.00% | 56 |
 | `iSPCH_CheckFrequency` | Matching | 100.00% | 56 |
-| `iSPCH_ChooseSentence` | Partial | 92.30% | 1016 |
+| `iSPCH_ChooseSentence` | Partial | 94.35% | 1016 |
 
 ### `lib/spch/spchrand`
 
@@ -15856,11 +15856,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-129 matching, 5 partial, 0 not started (134 total)
+130 matching, 4 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGraphicsMan::construct` | Matching | 100.00% | 56 |
+| `cPS2GraphicsMan::Init` | Matching | 100.00% | 2088 |
 | `cPS2GraphicsMan::Purge` | Matching | 100.00% | 144 |
 | `cPS2GraphicsMan::GetDisplayMode(int, int, int, int, int, int)` | Matching | 100.00% | 368 |
 | `cPS2GraphicsMan::SetDisplayMode(int, int, int, int, int, int)` | Matching | 100.00% | 88 |
@@ -15989,11 +15990,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `tTenVectors::tTenVectors(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
-| `cPS2GraphicsMan::Init` | Partial | 98.85% | 2088 |
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 98.78% | 1680 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 98.59% | 8520 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 98.31% | 1704 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.82% | 8520 |
-| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 87.85% | 1200 |
+| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 91.15% | 1200 |
 
 ### `render/ps2lightman`
 
@@ -16036,7 +16036,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2screentint`
 
-8 matching, 1 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16048,7 +16048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle8(int, int, char *, char *)` | Matching | 100.00% | 704 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 100.00% | 328 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 97.37% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Matching | 100.00% | 1592 |
 
 ### `render/renderToggles`
 
@@ -18493,7 +18493,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/ps2/snddrv`
 
-61 matching, 1 partial, 0 not started (62 total)
+62 matching, 0 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18552,13 +18552,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDDRV_dmatospr` | Matching | 100.00% | 192 |
 | `SNDDRV_dmafromspr` | Matching | 100.00% | 192 |
 | `SNDDRV_clipsegment` | Matching | 100.00% | 120 |
+| `SNDPLATFORM_memalloc` | Matching | 100.00% | 520 |
 | `SNDPLATFORM_memfree` | Matching | 100.00% | 216 |
 | `SNDPLATFORM_memlimits(int, int)` | Matching | 100.00% | 120 |
 | `SNDDRV_memlargest` | Matching | 100.00% | 416 |
 | `SNDPLATFORM_filteradd` | Matching | 100.00% | 192 |
 | `SNDPLATFORM_filterremove` | Matching | 100.00% | 184 |
 | `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
-| `SNDPLATFORM_memalloc` | Partial | 96.07% | 520 |
 
 ### `snd/ps2/snddrv_tail`
 
@@ -19246,7 +19246,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxMusic`
 
-46 matching, 1 partial, 0 not started (47 total)
+47 matching, 0 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19254,6 +19254,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::SetPlaylist(unsigned long)` | Matching | 100.00% | 352 |
 | `cSSXAudio::MusicBeatCallback(cMonitorInstance *)` | Matching | 100.00% | 1168 |
 | `cSSXAudio::func_0028C8C0(int)` | Matching | 100.00% | 8 |
+| `cSSXAudio::UpdateMusic` | Matching | 100.00% | 1152 |
 | `cSSXAudio::PlayPeakTransition` | Matching | 100.00% | 176 |
 | `cSSXAudio::PlayPodiumTheme` | Matching | 100.00% | 416 |
 | `cSSXAudio::StartEventMusic(int, int, int, int)` | Matching | 100.00% | 1264 |
@@ -19296,7 +19297,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::NextMapSong` | Matching | 100.00% | 344 |
 | `cSSXAudio::StopMusic` | Matching | 100.00% | 32 |
 | `cSSXAudio::RestartFrontEndMusic` | Matching | 100.00% | 168 |
-| `cSSXAudio::UpdateMusic` | Partial | 99.78% | 1152 |
 
 ### `sound/ssxSFX`
 

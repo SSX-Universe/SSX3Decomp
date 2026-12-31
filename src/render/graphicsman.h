@@ -328,8 +328,9 @@ struct sDrawState {
     }
     void alphaSortKey(unsigned int key)
     {
+        int value = (key << DS_ALPHASORTKEY_SHIFT) & DS_ALPHASORTKEY_BITS;
         int mask = ~DS_ALPHASORTKEY_BITS;
-        m_bitGroups[2] = (m_bitGroups[2] & mask) | ((key << DS_ALPHASORTKEY_SHIFT) & DS_ALPHASORTKEY_BITS);
+        m_bitGroups[2] = (m_bitGroups[2] & mask) | value;
     }
     void clampMode(int mode)
     {
@@ -346,7 +347,9 @@ struct sDrawState {
     void alphaFix(int arg, unsigned int elementid)
     {
         int shift = elementid * 8 + DS_ALPHAFIX_SHIFT;
-        m_bitGroups[0] = (m_bitGroups[0] & ~(0xFF << shift)) | ((arg << shift) & (0xFF << shift));
+        int value = (arg << shift) & (0xFF << shift);
+        int mask = ~(0xFF << shift);
+        m_bitGroups[0] = (m_bitGroups[0] & mask) | value;
     }
     void clampMode(int mode, unsigned int context)
     {

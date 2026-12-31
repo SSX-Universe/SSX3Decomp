@@ -21,6 +21,10 @@ union tTexKeyPair {
         short U;
         short V;
     } Ids;
+    short Stage[2]; // the same two ids by texture stage
+    // Descriptive names. Through the reference, retail's address of the pair stays in a register.
+    short& stage(int i) { return Stage[i]; }
+    void setStage(int i, unsigned short id) { stage(i) = id; }
     void set(short u, short v)
     {
         Ids.U = u;

@@ -196,7 +196,6 @@ INCLUDE_ASM("sound/ssxMusic", UpdateMusic__9cSSXAudio);
 // replays, above 2 s, the wind volume rises and the music volume falls with the jump's progress; the wind starts on
 // the first such frame (and music event 7 with the overlay). When the long jump ends the wind stops (event 8 when the
 // overlay was armed) and the music volume comes back.
-// 99.78%: only the FP registers of the two level clamps differ. See docs/problematic_functions.md.
 void cSSXAudio::UpdateMusic()
 {
     if (Unknown6250 > 0) {
@@ -260,18 +259,20 @@ have:
             if (cur < end) {
                 float ratio = cur / end;
                 int max = 127;
-                signed char level = static_cast<int>(EA::Math::fMax(EA::Math::fMin(full - ratio * 107.0f, full), 20.0f));
+                float level = full - ratio * 107.0f;
+                signed char slowed = static_cast<int>(EA::Math::fMax(EA::Math::fMin(level, full), 20.0f));
                 if (play) {
                     float music = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
-                    int aboveMin = level - 20;
+                    int aboveMin = slowed - 20;
                     float overlay = static_cast<float>(max - aboveMin) * (music * inv);
                     mOverlayLevel = overlay;
                     GetMusicSys()->MUSIC_SetLoopVolume(static_cast<int>(overlay * 100.0f));
                 }
-                level = static_cast<int>(EA::Math::fMax(EA::Math::fMin(full - (full - volume) * ratio, full), volume));
-                mWindVolume = static_cast<float>(max - level) * inv;
+                level = full - (full - volume) * ratio;
+                slowed = static_cast<int>((level <? full) >? volume);
+                mWindVolume = static_cast<float>(max - slowed) * inv;
                 if (play) {
-                    GetMusicSys()->MUSIC_SetVolume(level);
+                    GetMusicSys()->MUSIC_SetVolume(slowed);
                 }
             } else {
                 mWindVolume = (full - volume) * inv;
