@@ -125,8 +125,8 @@ public:
     }
     void setScale(const t2Vector& scale)
     {
-        Scale.Vector.X = BaseScale.Vector.X * scale.Vector.X;
-        Scale.Vector.Y = BaseScale.Vector.Y * scale.Vector.Y;
+        Scale.x() = BaseScale.x() * scale.x();
+        Scale.y() = BaseScale.y() * scale.y();
     }
 
     /* 0x00 */ int NumGlyphs;

@@ -11,12 +11,12 @@ Snapshot as of 2027-01-01.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,023 | 99.74% |
-| Partial | 36 | 0.26% |
+| Matching | 14,030 | 99.79% |
+| Partial | 29 | 0.21% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 3,004,524 of 3,135,756 bytes (95.81%).
+Code matched: 3,022,844 of 3,135,756 bytes (96.40%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,10 +31,10 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 135 | 0 | 0 | 135 |
-| `render/ps2graphicsman` | 130 | 4 | 0 | 134 |
+| `render/ps2graphicsman` | 134 | 0 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
-| `main/memcard` | 119 | 1 | 0 | 120 |
+| `main/memcard` | 120 | 0 | 0 | 120 |
 | `fe/festaterewards` | 119 | 0 | 0 | 119 |
 | `inline/graphicsman_393FA8` | 117 | 0 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
@@ -154,7 +154,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flexrailnode` | 30 | 0 | 0 | 30 |
 | `object/objnode` | 30 | 0 | 0 | 30 |
 | `inline/uimenu_3A4FE0` | 29 | 0 | 0 | 29 |
-| `lib/spch/spchevnt` | 28 | 1 | 0 | 29 |
+| `lib/spch/spchevnt` | 29 | 0 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
 | `fe/ovstatehud` | 27 | 1 | 0 | 28 |
 | `inline/ai_144068` | 28 | 0 | 0 | 28 |
@@ -169,7 +169,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 27 | 0 | 0 | 27 |
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
-| `av/cmn/avsubtitle` | 25 | 1 | 0 | 26 |
+| `av/cmn/avsubtitle` | 26 | 0 | 0 | 26 |
 | `camera/race/allspinchasealgo` | 26 | 0 | 0 | 26 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
@@ -2173,7 +2173,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `av/cmn/avsubtitle`
 
-25 matching, 1 partial, 0 not started (26 total)
+26 matching, 0 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2188,6 +2188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FindJust(char*, unsigned int)` | Matching | 100.00% | 312 |
 | `ReadNumber(char**, unsigned int*, int*)` | Matching | 100.00% | 272 |
 | `FindFirstCommand(char **, unsigned int *, char **, unsigned int *, unsigned int, unsigned int *)` | Matching | 100.00% | 384 |
+| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Matching | 100.00% | 2896 |
 | `RCMP::AV_SUBTITLE::AV_SUBTITLE(void)` | Matching | 100.00% | 104 |
 | `RCMP::AV_SUBTITLE::SetPosX(int)` | Matching | 100.00% | 8 |
 | `RCMP::AV_SUBTITLE::SetPosY(int)` | Matching | 100.00% | 8 |
@@ -2202,7 +2203,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RCMP::AV_SUBTITLE::SetR(unsigned int)` | Matching | 100.00% | 8 |
 | `RCMP::AV_SUBTITLE::SetG(unsigned int)` | Matching | 100.00% | 8 |
 | `RCMP::AV_SUBTITLE::SetB(unsigned int)` | Matching | 100.00% | 8 |
-| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.20% | 2896 |
 
 ### `av/ps2/ps2audioplayer`
 
@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Render` | Matching | 100.00% | 1248 |
 | `cBXLoadIndicator::Show(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 24 |
 | `cBXLoadIndicator::Hide(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 40 |
-| `cOVStateHUD1P::onRender2D` | Partial | 94.71% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 99.86% | 19712 |
 
 ### `fe/ovstatelodge`
 
@@ -9636,7 +9636,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 100.00% | 104 |
 | `cOVStateHiScoreList::~cOVStateHiScoreList(void)` | Matching | 100.00% | 40 |
 | `cFont::textf(float, float, char const *, ...)` | Matching | 100.00% | 64 |
-| `cOVStateHUD1P::renderBar(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 100.00% | 2048 |
+| `cOVStateHUD1P::renderBar(float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, float, float, tRect *)` | Matching | 100.00% | 2048 |
 | `cOVStateHUD1P::renderWipeoutMeter(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tBarConfig const *, float, int, bool, t2Vector &, float)` | Matching | 100.00% | 2064 |
 | `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 100.00% | 1440 |
 | `cOVStateHUD1P::calcElemPosX(float, float, float, int, int)` | Matching | 100.00% | 88 |
@@ -12418,13 +12418,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchevnt`
 
-28 matching, 1 partial, 0 not started (29 total)
+29 matching, 0 partial, 0 not started (29 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `iSPCH_FindEvent` | Matching | 100.00% | 200 |
 | `iSPCH_InitEventQueue` | Matching | 100.00% | 200 |
 | `iSPCH_FindEventSlot` | Matching | 100.00% | 376 |
+| `iSPCH_AddEvent` | Matching | 100.00% | 728 |
 | `SPCH_AddEventV` | Matching | 100.00% | 112 |
 | `iSPCH_ChooseEventSearch` | Matching | 100.00% | 752 |
 | `iSPCH_ChooseEvent` | Matching | 100.00% | 328 |
@@ -12450,7 +12451,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_InitFollowData` | Matching | 100.00% | 16 |
 | `iSPCH_EventInFollowGroup` | Matching | 100.00% | 88 |
 | `iSPCH_Callback_EventRule` | Matching | 100.00% | 48 |
-| `iSPCH_AddEvent` | Partial | 97.40% | 728 |
 
 ### `lib/spch/spchinit`
 
@@ -13023,7 +13023,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-119 matching, 1 partial, 0 not started (120 total)
+120 matching, 0 partial, 0 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13044,6 +13044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::writeSetSize(int)` | Matching | 100.00% | 32 |
 | `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 100.00% | 312 |
 | `cMCOverlayManager::setTitleString(int)` | Matching | 100.00% | 392 |
+| `cMCOverlayManager::SetState(tMCOverlayManagerState)` | Matching | 100.00% | 1592 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 100.00% | 56 |
 | `cMCOverlayManager::ManagerGainState` | Matching | 100.00% | 64 |
 | `cMCOverlayManager::ManagerLoseState` | Matching | 100.00% | 48 |
@@ -13146,7 +13147,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::GatherDeviceInfo(int)` | Matching | 100.00% | 448 |
 | `cMCOverlayManager::cMCOverlayManager(void)` | Matching | 100.00% | 576 |
 | `cMCOverlayManager::~cMCOverlayManager(void)` | Matching | 100.00% | 56 |
-| `cMCOverlayManager::SetState(tMCOverlayManagerState)` | Partial | 93.17% | 1592 |
 
 ### `main/mghelpers`
 
@@ -15856,7 +15856,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-130 matching, 4 partial, 0 not started (134 total)
+134 matching, 0 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15886,6 +15886,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, char const *, float, float, float, float, tARGB const &, float)` | Matching | 100.00% | 2080 |
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, unsigned short const *, float, float, float, float, tARGB const &, float)` | Matching | 100.00% | 2104 |
 | `cPS2GraphicsMan::DrawMenuStrip(int, tBxVertex const *, int)` | Matching | 100.00% | 880 |
+| `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 100.00% | 1680 |
 | `cPS2GraphicsMan::BeginMenuVertices(int)` | Matching | 100.00% | 464 |
 | `cPS2GraphicsMan::EndMenuVertices` | Matching | 100.00% | 272 |
 | `cPS2GraphicsMan::CreateGridMesh(int, int, int)` | Matching | 100.00% | 208 |
@@ -15934,6 +15935,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `WriteMatrixUnpack(const t4Matrix&, unsigned long*&)` | Matching | 100.00% | 88 |
 | `WriteLightUnpack(t4Vector const *, t4Vector const &, t4Vector const *, unsigned long *&)` | Matching | 100.00% | 136 |
 | `cPS2GraphicsMan::WriteModelHeader(t4Matrix const &, t4Vector const *, int, t4Matrix const *, t4Vector const *, int, unsigned long *&)` | Matching | 100.00% | 280 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Matching | 100.00% | 8520 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 100.00% | 408 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Matching | 100.00% | 648 |
 | `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicEmitter const *)` | Matching | 100.00% | 1344 |
@@ -15973,6 +15975,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GridMesh::Render(t4Matrix const *, tMaterialBlockRecord const *, t4Matrix *)` | Matching | 100.00% | 48 |
 | `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Matching | 100.00% | 672 |
 | `cPS2GridMesh::GetPacketSize(int, int)` | Matching | 100.00% | 632 |
+| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Matching | 100.00% | 1200 |
 | `addGarbageNode(tGarbageNode*, tGarbageNode**)` | Matching | 100.00% | 16 |
 | `purgeGarbageNodes(tGarbageNode*)` | Matching | 100.00% | 88 |
 | `cPS2GraphicsMan::UpdateFullScreenEffects(int)` | Matching | 100.00% | 72 |
@@ -15987,13 +15990,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SendTrailRibbon(tBxVertex **, int, int, int, int, bool, float, float)` | Matching | 100.00% | 1272 |
 | `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 100.00% | 552 |
 | `cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex **, int, int, int, int, int, float, float)` | Matching | 100.00% | 1040 |
+| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Matching | 100.00% | 1704 |
 | `cPS2GraphicsMan::SetScreenClearColour(tRGB const &)` | Matching | 100.00% | 128 |
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `tTenVectors::tTenVectors(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
-| `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 98.78% | 1680 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 98.59% | 8520 |
-| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 98.31% | 1704 |
-| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 91.15% | 1200 |
 
 ### `render/ps2lightman`
 

@@ -1473,7 +1473,6 @@ INCLUDE_ASM("render/ps2graphicsman", RenderIndexedTriList__15cPS2GraphicsManiiPC
 // Draws an indexed triangle list (the PSP cUIVector::render2D's call) straight to the GS: the vertices are moved
 // by offset and projected through the screen matrix (0x6B30) on VU0. Textured (a texture is set) they carry
 // their uvs and half their colour; untextured, flat colour with half alpha.
-// 98.78%: registers of the textured packet header differ (see docs/problematic_functions.md).
 void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
                                            const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
                                            const t3Vector& offset)
@@ -1492,10 +1491,8 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     unsigned long* start = VifPtr;
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     if (CurrentDrawState()->m_textureState.m_texid[0] >= 0) {
-        // 9 words a triangle, plus one to pad an odd count to a whole quadword. qwords holds the padding term
-        // first, so the padding test after the loop computes it again, as retail does.
-        int qwords = numTriangles & 1;
-        qwords += numTriangles * 9 / 2;
+        // 3 words a vertex, plus one to pad an odd count to a whole quadword.
+        int qwords = numTriangles * 9 / 2 + (numTriangles * 3 & 1);
         packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
@@ -3148,16 +3145,12 @@ static inline tDeferEntry* RenderModel_find(cPS2DeferManager* deferMan, const cD
     return entry;
 }
 
-// 98.59%: the 0xFF000 mask is hoisted one loop too far, and three stack slots are in another order
-// (docs/problematic_functions.md).
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                                   const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                                   const t4Matrix* animMats2, int flags)
 {
-    int i;
-    int j;
     if (cRenderToggles::m_DisableMeshes != 0 || alpha == 0.0f) {
         return;
     }
@@ -3176,6 +3169,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             flags |= 0x20;
         }
     }
+    int i;
+    int j;
+    const tMeshHeirarchyRecord* hier;
     const t4Vector* irradiance = 0;
     if (instance->m_iFlags & 0x4000) {
         flags |= 1;
@@ -3256,7 +3252,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         m_pCurrentDrawState->drawLayer(7);
         m_pCurrentDrawState->depthMaskMode(GM_ZMASK_ON);
     }
-    const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (i = 0; i < model->m_iNumMeshes; i++, hier++) {
         const tMeshRecord* mesh = hier->m_Mesh.m_pMesh;
         if (mesh == 0 || mesh->m_iNumContexts == 0) {
@@ -3475,10 +3471,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 VifPtr = end + 2;
                 PopDrawState();
                 PushDrawState();
-                m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
-                m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
-                m_pCurrentDrawState->alphaTestRef(0x14);
-                m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(static_cast<int>(alpha * 128.0f)), 0);
+                SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
+                int fix = static_cast<int>(alpha * 128.0f);
+                SetFixAlpha(fix, 0);
                 m_pCurrentDrawState->blendMode(GM_SRCxFIX__DSTxONE_MINUS_FIX);
                 AddDMAToWorld(start, end, true);
                 VifPtr = end + 2;
@@ -5263,19 +5258,17 @@ extern char D_2320[], D_2358[]; // the VU1 grid mesh programs (first chunk, late
 // does (a single expression folds the FLG constant into the address). No PSP counterpart (DevvyDont's inline).
 static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)
 {
-    return addr | ((num << 16) | (flg << 15)) | cmd;
+    return (addr | ((num << 16) | (flg << 15))) | (cmd << 24);
 }
 
-// 91.15%: same logic; register allocation differs (retail's i/base are a6/a7, ours a5/a6) and retail moves each
-// section's new p through a temporary register. See docs/problematic_functions.md.
 // Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
 // colours for each chunk, then the program call) and points the strips at their data in it.
 void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem)
 {
     unsigned int first = reinterpret_cast<unsigned int>(D_2320) >> 3;
     unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
-    MEM_fill(mem, 0, m_iDMASize << 4);
     unsigned long* p = reinterpret_cast<unsigned long*>(mem);
+    MEM_fill(p, 0, m_iDMASize << 4);
     p[0] = (m_iDMASize - 3) | DMA_TAG_CNT;
     p[1] = 0;
     int strip = 0;
@@ -5293,49 +5286,54 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p[3] = 0x3F8000003F800000;
         p += 4;
         p[0] = 0x0400000000000000;
-        p[1] = static_cast<unsigned long>(base | 0x6C028000) << 32;
+        p[1] = static_cast<unsigned long>(static_cast<unsigned int>(base) | 0x6C028000) << 32;
         p[2] = SCE_GIF_SET_TAG(Chunks[i].NumVertices, 1, 1, prim, SCE_GIF_PACKED, nreg);
         p[3] = regs;
         p[4] = Chunks[i].NumStrips;
         p[5] = Chunks[i].NumVertices;
         p[6] = 0;
-        p[7] = static_cast<unsigned long>(VifUnpackCode(base + 2, Chunks[i].NumStrips, 1, 0x66000000)) << 32;
+        p[7] = static_cast<unsigned long>(VifUnpackCode(base + 2, Chunks[i].NumStrips, 1, 0x66)) << 32;
         p += 8;
         short* lengths = reinterpret_cast<short*>(p);
         for (int j = 0; j < Chunks[i].NumStrips; j++) {
             *lengths++ = stripLen;
         }
         int lengthQwords = (Chunks[i].NumStrips * 2) / 16;
-        p += (((Chunks[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
+        unsigned long* lengthsEnd = ((Chunks[i].NumStrips * 2) & 15) ? p + (lengthQwords + 1) * 2 : p + lengthQwords * 2;
+        p = lengthsEnd;
         int vertAddr = base + 2 + Chunks[i].NumStrips;
-        p[0] = 0x5050505020000000;
         int uvAddr = vertAddr + Chunks[i].NumVertices;
         int colourAddr = uvAddr + Chunks[i].NumVertices;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(uvAddr, Chunks[i].NumVertices, 1, 0x75000000)) << 32;
+        p[0] = 0x5050505020000000;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(uvAddr, Chunks[i].NumVertices, 1, 0x75)) << 32;
         p += 2;
         short* uvs = reinterpret_cast<short*>(p);
         int uvQwords = (Chunks[i].NumVertices * 4) / 16;
-        p += (((Chunks[i].NumVertices * 4) & 15) ? uvQwords + 1 : uvQwords) * 2;
+        unsigned long* uvsEnd = ((Chunks[i].NumVertices * 4) & 15) ? p + (uvQwords + 1) * 2 : p + uvQwords * 2;
+        p = uvsEnd;
         p[0] = 0x4040404020000000;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Chunks[i].NumVertices, 1, 0x79000000)) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Chunks[i].NumVertices, 1, 0x79)) << 32;
         p += 2;
         short* verts = reinterpret_cast<short*>(p);
         int vertQwords = (Chunks[i].NumVertices * 6) / 16;
-        p += (((Chunks[i].NumVertices * 6) & 15) ? vertQwords + 1 : vertQwords) * 2;
+        unsigned long* vertsEnd = ((Chunks[i].NumVertices * 6) & 15) ? p + (vertQwords + 1) * 2 : p + vertQwords * 2;
+        p = vertsEnd;
         p[0] = 0x0100010100000000;
-        p[1] = static_cast<unsigned long>(VifUnpackCode(colourAddr, Chunks[i].NumVertices, 1, 0x6F000000)) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(colourAddr, Chunks[i].NumVertices, 1, 0x6F)) << 32;
         p += 2;
         short* colours = reinterpret_cast<short*>(p);
         int colourQwords = (Chunks[i].NumVertices * 2) / 16;
-        p += (((Chunks[i].NumVertices * 2) & 15) ? colourQwords + 1 : colourQwords) * 2;
+        unsigned long* coloursEnd = ((Chunks[i].NumVertices * 2) & 15) ? p + (colourQwords + 1) * 2 : p + colourQwords * 2;
+        p = coloursEnd;
         if (i == 0) {
             p[0] = 0;
             p[1] = static_cast<unsigned long>(first | VIF_MSCAL) << 32;
+            p += 2;
         } else {
             p[0] = 0;
             p[1] = static_cast<unsigned long>(next | VIF_MSCAL) << 32;
+            p += 2;
         }
-        p += 2;
         for (int j = 0; j < Chunks[i].NumStrips; j++) {
             int vertex = j * stripLen;
             strips[strip].Uvs = uvs + vertex * 2;
@@ -6060,7 +6058,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             head--;
             currentLine++;
         }
-        unsigned int unpack = 0x6C000000;
+        unsigned int unpack = 0x6C;
         packet[0] = DMA_TAG_CNT | 3;
         packet[1] = 0;
         packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
@@ -6168,8 +6166,6 @@ static inline void unpackColour(t4Vector& result, int colour)
     result.Vector.Z = colour & 0xFF;
 }
 
-// 98.3%: only two register pairs in the 4-bit branch and one instruction's place differ. See
-// docs/problematic_functions.md.
 // Samples a texture at (u, v), wrapped into the texture: the four texels around the point are read from the
 // texture's own copy of the data (32-bit, or 8-bit/4-bit indices into the clut, in GS-swizzled order) and blended
 // bilinearly. filter is ignored. A missing texture gives opaque magenta.
@@ -6230,8 +6226,10 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             int y2 = y & 2;
             int y4 = y & 4;
             y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
+            int page = x >> 7;
+            int column = ((x & 0x70) >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4);
             int x8 = x & 8;
-            x = ((x >> 7) << 6) + (((x & 0x70) >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
+            x = (page << 6) + column;
             bit = (((y * width) / 2 + x) << 5) + ((x8 << 1) + (y2 << 2));
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             colour = static_cast<int*>(info->mCLUTData)[(index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0)];
@@ -6240,11 +6238,12 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             int y70 = y & 0x70;
             int y2 = y & 2;
             int y4 = y & 4;
-            int low = (((x & 0x60) >> 2) + ((y & 0xC) >> 1)) + (y & 1);
-            y = ((y >> 7) << 5) + low;
-            int offset = (x & 0x18) + (y2 << 1);
-            x = ((x >> 7) << 6) + ((y70 >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
-            bit = (((y * width) / 2 + x) << 5) + offset;
+            y = ((y >> 7) << 5) + ((((x & 0x60) >> 2) + ((y & 0xC) >> 1)) + (y & 1));
+            int page = x >> 7;
+            int column = (y70 >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4);
+            int x18 = x & 0x18;
+            x = (page << 6) + column;
+            bit = (((y * width) / 2 + x) << 5) + (x18 + (y2 << 1));
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             if (bit & 4) {
                 index >>= 4;

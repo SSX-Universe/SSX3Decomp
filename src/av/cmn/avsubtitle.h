@@ -19,6 +19,7 @@ public:
 
     AV_SUBTITLE();
     ~AV_SUBTITLE() {}
+    static void* operator new[](unsigned int size);
     static void operator delete[](void* ptr);
     void SetPosX(int PosX);
     void SetPosY(int PosY);

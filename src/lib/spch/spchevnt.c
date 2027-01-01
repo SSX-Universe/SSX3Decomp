@@ -127,8 +127,7 @@ static __inline__ int UnkBank_value(EventSpec* key, int* value) {
     return result;
 }
 
-/* 97.40%: same behaviour; retail's level is a second test on linked after the if/else, resolved on the unlinked
-   path. See docs/problematic_functions.md. */
+/* Queues a copy of the event in data. A linked event (flag 0x20) goes behind the channel's last one. */
 int iSPCH_AddEvent(int* data) {
     EventSpec key;
     VoxEvent* rec;
@@ -164,13 +163,11 @@ int iSPCH_AddEvent(int* data) {
                 last = bb;
                 prev = aa;
                 src = gVoxEvents.voices[last].sound;
-            } else {
-                if (rec->priority < iSPCH_Rand(100, -1)) {
-                    goto end;
-                }
-                src = rec;
             }
-            v = iSPCH_FindEventSlot(src->level, slot, linked);
+            if (!linked && rec->priority < iSPCH_Rand(100, -1)) {
+                goto end;
+            }
+            v = iSPCH_FindEventSlot(linked ? src->level : rec->level, slot, linked);
             if (v < 0) {
                 if (linked) {
                     iSPCH_ClearEvent(last);

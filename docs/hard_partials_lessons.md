@@ -800,3 +800,11 @@ pass (after 0.75f); `FXRand(500.0f)` moves it in the first. Check round km/h val
 - **A frame 0x10 bigger with one more saved register** means one more value is live at the busiest point. Look for a value we fold into another register there and give it its own local.
 - **A sum kept in a high-priority register that our named local never gets:** try no local at all and write the sum out at each use; cse and gcse make their own pseudo for it (DrawScreenTintPass, `y + height`: 117 differing instructions to 35).
 - **Spill slots number in declaration order, scheduling follows assignment order.** When the two disagree in retail, the locals were declared together and assigned later (`int x, y, ...;`).
+
+## Joins: which statement was written in each arm (2027-01-01)
+
+- **A `nop` after a `jal` that several arms jump to, or a value copy kept right before that call, means the call was written in every arm** and jump2 merged the copies. Writing it once after the join gives different argument-move order and no leftover copy. cMCOverlayManager::SetState needed `SetFileSlotInfo(...)` in each arm.
+- **The place of a switch case decides what cross-jumping merges.** jump2 compares each jump with the code before its target label first, then with other jumps to the same label, latest in the source first. Moving a lone `flag = false; break;` case to its natural enum place changed whole-case merges into tail merges as in retail (SetState, 93.17% to MATCH).
+- **A test already decided on one path before a join is two sequential ifs, not if/else:** `if (linked) { A } if (!linked && B) return; f(linked ? x : y);`. jump threading sends the first test past the second, and cse then knows the flag in the fall-through block (iSPCH_AddEvent, 97.40% to MATCH).
+- **Callers show a function's parameter order.** Argument moves are scheduled in parameter order when nothing else separates them, so the order of integer and FP moves at the calls gives the declaration (renderBar).
+- **Slot order tells who never had a register.** Pseudos without a register after global-alloc get stack slots in declaration order; one that reload takes a register from gets its slot after those.

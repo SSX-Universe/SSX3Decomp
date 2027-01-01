@@ -387,6 +387,7 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
             strcpy(format, "%s-%s%04d");
             getProductCode(prefix, 0x100);
             sprintf(mFileName, format, prefix, name, mFileCursor + 1);
+            mpMemCard->SetFileSlotInfo("data/icon", 0);
         }
         else if (mFileType == kMCFileType_Settings)
         {
@@ -394,6 +395,7 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
             getProductCode(name, 0x200);
             getFileName(kMCFileType_Settings, prefix, 0x200);
             sprintf(mFileName, format, name, prefix, 1);
+            mpMemCard->SetFileSlotInfo("data/icon", 0);
         }
         else
         {
@@ -401,8 +403,8 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
             strcpy(format, "%s-%s%04d");
             getProductCode(prefix, 0x100);
             sprintf(mFileName, format, prefix, name, mFileCursor + 1);
+            mpMemCard->SetFileSlotInfo("data/icon", 0);
         }
-        mpMemCard->SetFileSlotInfo("data/icon", 0);
         mSaveInProgress = true;
         mWriteInProgress = true;
         mpMemCard->CreateFileSlot(&mFileName[0]);
@@ -511,6 +513,10 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
         mDisplayWaitTicks = 60;
         mCurrDeleteFile = 0;
         break;
+    case kMCOverlay_InitDeleteFailed:
+    case kMCOverlay_InitDeleteDone:
+        mSaveInProgress = false;
+        break;
     case kMCOverlay_CardInvalid:
     case kMCOverlay_CardDamaged:
         callbackConfirmInvalidCard();
@@ -521,10 +527,6 @@ void cMCOverlayManager::SetState(tMCOverlayManagerState state)
         break;
     case kMCOverlay_CardChanged:
         callbackCardChanged();
-        mSaveInProgress = false;
-        break;
-    case kMCOverlay_InitDeleteFailed:
-    case kMCOverlay_InitDeleteDone:
         mSaveInProgress = false;
         break;
     }

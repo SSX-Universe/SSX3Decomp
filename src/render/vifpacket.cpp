@@ -146,7 +146,6 @@ static inline int DS_ALPHASORTKEY_MASK(int elementid) { return (elementid << 10)
 static inline int DS_LAYER_MASK(int elementid) { return (elementid << 5) & 0x3E0; }
 static inline int DS_VIFCODESTATE_MASK(int elementid) { return (elementid << 6) & 0x3C0; }
 static inline int DS_VIFCODEINIT_MASK(int elementid) { return (elementid << 10) & 0xC00; }
-static inline int DS_ALPHAFIX_MASK(int elementid) { return (elementid << 12) & 0xFF000; }
 static inline int DS_VIEWPORT_MASK(int elementid) { return elementid & 0x1F; }
 static inline int DS_COLOURWRITEENABLE_MASK(int elementid) { return elementid & 0; }
 static inline int DS_BLENDOP_MASK(int elementid) { return elementid & 0; }
@@ -172,7 +171,7 @@ int DS_ALPHASORTKEY_MASKf = DS_ALPHASORTKEY_MASK(-1);
 int DS_LAYER_MASKf = DS_LAYER_MASK(-1);
 int DS_VIFCODESTATE_MASKf = DS_VIFCODESTATE_MASK(-1);
 int DS_VIFCODEINIT_MASKf = DS_VIFCODEINIT_MASK(-1);
-int DS_ALPHAFIX_MASKf = DS_ALPHAFIX_MASK(-1);
+int DS_ALPHAFIX_MASKf = DS_ALPHAFIX_MASK(0); // graphicsman.h's per-context form
 int DS_VIEWPORT_MASKf = DS_VIEWPORT_MASK(-1);
 int DS_COLOURWRITEENABLE_MASKf = DS_COLOURWRITEENABLE_MASK(-1);
 int DS_BLENDOP_MASKf = DS_BLENDOP_MASK(-1);

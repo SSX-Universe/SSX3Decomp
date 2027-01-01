@@ -297,8 +297,8 @@ public:
                       const tARGB& clr);
     // Unnamed: draws boost gauge set `set` as a bottom piece, numMidSegments middle pieces and a top piece, filled
     // from the bottom by fill (1.0 draws it all); rect, if given, receives the drawn area.
-    void renderBar(float fill, float sx, float sy, const tHUDDef* defs, char element, int set, // descriptive name
-                       const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
+    void renderBar(float fill, const tHUDDef* defs, char element, int set, const tBarConfig* bar, // descriptive name
+                   const tARGB& colour, int flags, float sx, float sy, tRect* rect);
     void renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo, int reflect, bool outOfTime);
     // One letter of "UBERSUPER" (PSP name): letter idx in the HUD font, with kind 1 or 2 also its background, and
     // with kind 2 the element colours and the glow. scale is the letter's scale (overwritten with the font scale).

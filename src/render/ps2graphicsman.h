@@ -690,9 +690,7 @@ inline void cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType type)
 
 inline void cPS2GraphicsMan::SetFixAlpha(int alpha, unsigned int context)
 {
-    unsigned int shift = context * 8 + DS_ALPHAFIX_SHIFT;
-    int* bits = &m_pCurrentDrawState->m_bitGroups[0];
-    *bits = (*bits & ~(0xFF << shift)) | (((alpha & 0xFF) << shift) & (0xFF << shift));
+    CurrentDrawState()->alphaFix(alpha, context);
 }
 
 inline void cPS2GraphicsMan::SetIrradiance(const cIrradiance& irradiance, int unknown)

@@ -226,8 +226,9 @@ struct tBoardWakeVertex;
 
 // The draw state field masks are per-context functions in the PSP build (DS_x_MASK(int context), e.g.
 // DS_ABLEND_MASK(c) = 0x1F << (c * 5 + 2), the shift blendMode uses here). The alpha test reference is the second
-// word's bits 12-19.
+// word's bits 12-19, the fixed alpha the first word's bits 12-19 (context 1: 20-27).
 inline int DS_ATESTREF_MASK(int elementid) { return 0xFF << (elementid * 8 + 12); }
+inline int DS_ALPHAFIX_MASK(int elementid) { return 0xFF << (elementid * 8 + 12); }
 // The depth and alpha test modes (PSP names; two bits each, at 23 and 20 on the PS2).
 inline int DS_ZTEST_MASK(int elementid) { return 3 << (elementid * 2 + 23); }
 inline int DS_ATEST_MASK(int elementid) { return 3 << (elementid * 2 + 20); }
@@ -344,12 +345,10 @@ struct sDrawState {
         int shift = context * 5 + DS_ABLEND_SHIFT;
         m_bitGroups[1] = (m_bitGroups[1] & ~(0x1F << shift)) | ((mode << shift) & (0x1F << shift));
     }
-    void alphaFix(int arg, unsigned int elementid)
+    void alphaFix(unsigned char arg, unsigned int elementid)
     {
-        int shift = elementid * 8 + DS_ALPHAFIX_SHIFT;
-        int value = (arg << shift) & (0xFF << shift);
-        int mask = ~(0xFF << shift);
-        m_bitGroups[0] = (m_bitGroups[0] & mask) | value;
+        m_bitGroups[0] = (m_bitGroups[0] & ~DS_ALPHAFIX_MASK(elementid)) |
+                         ((arg << (elementid * 8 + DS_ALPHAFIX_SHIFT)) & DS_ALPHAFIX_MASK(elementid));
     }
     void clampMode(int mode, unsigned int context)
     {

@@ -249,11 +249,7 @@ public:
     int getNumHUDfx() const { return NumHUDfx; } // PSP inline
     cHUDFX* getHUDfx(int id) // PSP inline
     {
-        cHUDFX* fx = 0;
-        if (HUDfx) {
-            fx = &HUDfx[id];
-        }
-        return fx;
+        return HUDfx ? &HUDfx[id] : 0;
     }
     bool hasActiveHUDfx(eHUDFXID hudFXID);
     void removeHUDfx(eHUDFXID hfx);

@@ -307,13 +307,18 @@ INCLUDE_RODATA("av/cmn/avsubtitle", D_00495340);
 
 INCLUDE_ASM("av/cmn/avsubtitle", Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi);
 #ifdef SKIP_ASM
+// Here and not in the header: its literal would add to the asm build's .rodata.
+inline void* RCMP::AV_SUBTITLE::operator new[](unsigned int size)
+{
+    return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
+}
+
 // The row whose values an empty or unreadable cell keeps.
 static inline int PreviousRow(int row)
 {
     return row - 1 > -1 ? row - 1 : 0;
 }
 
-// 96.19%: same behaviour, see docs/problematic_functions.md.
 // Reads the subtitles from a tab-separated text. The header row (the first row naming a known column) says which
 // column holds which setting; each row after it makes one subtitle, starting as a copy of the one before.
 void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
@@ -323,6 +328,8 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
         "FRAME", "STRINGID", "X", "Y", "WIDTH", "HEIGHT", "JUSTIFY_X", "JUSTIFY_Y", "SHAPE", "A", "R", "G", "B",
     };
     unsigned int lengths[13];
+    int headerRow = -1;
+    int rows = 0;
     int colFrame = -1;
     int colStrID = -1;
     int colWidth = -1;
@@ -339,8 +346,6 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
     int column;
     unsigned int pos;
     int lineStart;
-    int headerRow = -1;
-    int rows = 0;
     unsigned int row;
     unsigned int index;
 
@@ -350,7 +355,8 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
 
     char saved = 0;
     lineStart = 1;
-    for (pos = 0; pos < length; pos++) {
+    pos = 0;
+    while (pos < length) {
         if (text[pos] == '\t' || lineStart == 1) {
             lineStart = 0;
             if (headerRow == -1) {
@@ -367,6 +373,9 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
         if (text[pos] == '\n') {
             lineStart = 1;
             rows++;
+            pos++;
+        } else {
+            pos++;
         }
     }
 
@@ -376,22 +385,9 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
         return;
     }
 
-    {
-        int count = rows - headerRow - 1;
-        unsigned int* raw = static_cast<unsigned int*>(
-            RCMP::rcmp_sys.Alloc("", count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
-        int n = count - 1;
-        RCMP::AV_SUBTITLE* subtitles = reinterpret_cast<RCMP::AV_SUBTITLE*>(reinterpret_cast<char*>(raw) + 0x10);
-        RCMP::AV_SUBTITLE* subtitle = subtitles;
-        raw[0] = count;
-        while (n != -1) {
-            new (subtitle) RCMP::AV_SUBTITLE;
-            n--;
-            subtitle++;
-        }
-        mSubTitle = subtitles;
-        mNumberOfSubtitle = count;
-    }
+    rows = rows - headerRow - 1;
+    mSubTitle = new RCMP::AV_SUBTITLE[rows];
+    mNumberOfSubtitle = rows;
 
     column = 0;
     row = 0;
@@ -467,16 +463,17 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
         if (text[pos] == '\t' || lineStart == 1) {
             unsigned int len;
             unsigned int end;
-            if (lineStart == 0) {
+            if (lineStart != 1) {
                 pos++;
             }
             for (len = 0; pos + len < length; len++) {
-                if ((unsigned int)((unsigned char)text[pos + len] - '\t') < 2) {
+                if (text[pos + len] == '\t' || text[pos + len] == '\n') {
                     break;
                 }
             }
             end = pos + len;
-            if (end != length) {
+            bool cellEnds = end != length;
+            if (cellEnds) {
                 saved = text[end];
                 text[end] = 0;
             }
@@ -585,14 +582,15 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
                 mSubTitle[row].SetB(value);
             }
             column++;
-            if (end != length) {
+            bool cellCut = end != length;
+            if (cellCut) {
                 text[end] = saved;
             }
         } else {
             if (text[pos++] == '\n') {
+                column = 0;
                 row++;
                 mSubTitle[row < mNumberOfSubtitle - 1 ? row : mNumberOfSubtitle - 1] = mSubTitle[row - 1];
-                column = 0;
                 lineStart = 1;
             }
         }

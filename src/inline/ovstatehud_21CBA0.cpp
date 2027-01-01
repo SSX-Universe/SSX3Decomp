@@ -165,10 +165,10 @@ static inline void setQuadPos(tBxVertex* vertices, float x0, float y0, float x1,
     vertices[3].p.Vector.Y = y1;
 }
 
-INCLUDE_ASM("inline/ovstatehud_21CBA0", renderBar__13cOVStateHUD1PfffPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiP5tRect);
+INCLUDE_ASM("inline/ovstatehud_21CBA0", renderBar__13cOVStateHUD1PfPCQ213cOVStateHUD1P7tHUDDefciPCQ213cOVStateHUD1P10tBarConfigRC5tARGBiffP5tRect);
 #ifdef SKIP_ASM
-void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* defs, char element, int set,
-                                  const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect)
+void cOVStateHUD1P::renderBar(float fill, const tHUDDef* defs, char element, int set, const tBarConfig* bar,
+                              const tARGB& colour, int flags, float sx, float sy, tRect* rect)
 {
     t2Vector hudPos;
     t2Vector at;
