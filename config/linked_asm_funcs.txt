@@ -8,7 +8,6 @@ av/cmn/avsubtitle Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi
 camera/race/racealgorithms updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf
 dirtysock/lobbysort LobbyMSort
 fe/all_in_one_fe2 func_002127E8__Fii
-fe/messagecenter initMessageCategories__Fv
 fe/ovstatehud onRender2D__13cOVStateHUD1P
 fe/ovstatemap onWidgetEvent__15cUITemplate_MAPP8cUIThingUi
 lib/path/pathaction PATHI_serviceaction__FP9PATHEVENTP10PATHACTION

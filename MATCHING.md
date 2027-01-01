@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-31.
+Snapshot as of 2027-01-01.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-31.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,022 | 99.74% |
-| Partial | 37 | 0.26% |
+| Matching | 14,023 | 99.74% |
+| Partial | 36 | 0.26% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 3,004,172 of 3,135,756 bytes (95.80%).
+Code matched: 3,004,524 of 3,135,756 bytes (95.81%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -51,7 +51,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/fepopup` | 86 | 0 | 0 | 86 |
 | `sound/ssxAudio` | 86 | 0 | 0 | 86 |
 | `fe/festatenetmainmenu` | 85 | 0 | 0 | 85 |
-| `fe/messagecenter` | 83 | 1 | 0 | 84 |
+| `fe/messagecenter` | 84 | 0 | 0 | 84 |
 | `main/gamestate` | 82 | 1 | 0 | 83 |
 | `main/visualeffectsmenu` | 80 | 0 | 0 | 80 |
 | `fe/festatenetchallenge` | 79 | 0 | 0 | 79 |
@@ -6312,10 +6312,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/messagecenter`
 
-83 matching, 1 partial, 0 not started (84 total)
+84 matching, 0 partial, 0 not started (84 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `initMessageCategories()` | Matching | 100.00% | 352 |
 | `func_001E1450()` | Matching | 100.00% | 8 |
 | `updateMessages()` | Matching | 100.00% | 104 |
 | `postDueCategoryMessages(int)` | Matching | 100.00% | 136 |
@@ -6399,7 +6400,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_ViewPopup::showNextMessage` | Matching | 100.00% | 312 |
 | `cOVState_ViewPopup::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 136 |
 | `cOVState_ViewPopup::getSeriesPosition(int)` | Matching | 100.00% | 224 |
-| `initMessageCategories()` | Partial | 98.68% | 352 |
 
 ### `fe/ovstateautosave`
 
